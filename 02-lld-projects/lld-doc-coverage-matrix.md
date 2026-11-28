@@ -28,7 +28,7 @@ Coverage terms:
 | [dynamic-config-feature-flag](./dynamic-config-feature-flag/) | Yes | Yes | Yes | Yes | Yes | No | No | Yes | Yes | No | No | Yes |
 | [dynamic-config-service](./dynamic-config-service/) | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
 | [elevator-system](./elevator-system/) | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
-| [event-bus-pubsub-broker](./event-bus-pubsub-broker/) | No | Yes | Yes | Yes | No | No | No | No | No | No | No | No |
+| [event-bus-pubsub-broker](./event-bus-pubsub-broker/) | Yes | Yes | Yes | Yes | Yes | No | No | Yes | Yes | No | No | Yes |
 | [file-system](./file-system/) | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
 | [finite-state-machine](./finite-state-machine/) | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
 | [food-delivery-platform](./food-delivery-platform/) | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
