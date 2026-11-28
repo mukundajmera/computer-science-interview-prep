@@ -32,7 +32,7 @@ Coverage terms:
 | [file-system](./file-system/) | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
 | [finite-state-machine](./finite-state-machine/) | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
 | [food-delivery-platform](./food-delivery-platform/) | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
-| [food-delivery-system](./food-delivery-system/) | Yes | Yes | Yes | Yes | Yes | No | No | Yes | Yes | No | No | Yes |
+| [food-delivery-system](./food-delivery-system/) | Yes | Yes | Yes | Yes | Yes | Yes | No | Yes | Yes | Yes | No | Yes |
 | [hotel-management-system](./hotel-management-system/) | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
 | [hotel-reservation](./hotel-reservation/) | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
 | [in-memory-event-bus](./in-memory-event-bus/) | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
