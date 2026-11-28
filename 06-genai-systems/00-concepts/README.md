@@ -22,6 +22,7 @@ Core concepts and trade-offs for designing LLM-powered systems. Each topic build
 | [GenAI Design Patterns](./genai-design-patterns/) | RAG, Agent Loop, CoT, Guardrail Sandwich, Router, HITL, Feedback Loop | [All HLD Concepts](../../03-hld-concepts/) | ✅ |
 | [Model Adaptation & LoRA](./model-adaptation-lora/) | Full FT vs PEFT, Intrinsic Dimensionality, QLoRA, Multi-Tenant LoRA Serving | [Caching](../../03-hld-concepts/caching/), [Monitoring](../../03-hld-concepts/monitoring-observability/) | ✅ |
 | [RoPE Positional Embedding](./rope-positional-embedding/) | Absolute vs relative position, rotation matrix, NTK/YaRN context scaling | [Streaming & KV-Cache](./streaming-kv-cache/) | ✅ |
+| [Attention Variants: MHA, MQA & GQA](./attention-variants-gqa-mqa/) | What K/V heads are shared, KV-cache sizing per variant with worked math, quality vs memory trade-off | [Caching](../../03-hld-concepts/caching/) | ✅ |
 
 ---
 
@@ -42,6 +43,7 @@ Core concepts and trade-offs for designing LLM-powered systems. Each topic build
 12. GenAI Design Patterns     → Recurring architectural solutions
 13. Model Adaptation & LoRA   → PEFT, QLoRA and multi-tenant serving
 14. RoPE Positional Embedding → Scaling context windows via relative rotation
+15. Attention Variants        → MHA, MQA, GQA and the KV-cache memory dial
 ```
 
 ---
@@ -54,4 +56,4 @@ Core concepts and trade-offs for designing LLM-powered systems. Each topic build
 
 ---
 
-*Fourteen core concepts are live (✅). Check back or contribute! 🚀*
+*Fifteen core concepts are live (✅). Check back or contribute! 🚀*
