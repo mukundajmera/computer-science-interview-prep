@@ -23,6 +23,7 @@ Core concepts and trade-offs for designing LLM-powered systems. Each topic build
 | [Model Adaptation & LoRA](./model-adaptation-lora/) | Full FT vs PEFT, Intrinsic Dimensionality, QLoRA, Multi-Tenant LoRA Serving | [Caching](../../03-hld-concepts/caching/), [Monitoring](../../03-hld-concepts/monitoring-observability/) | ✅ |
 | [RoPE Positional Embedding](./rope-positional-embedding/) | Absolute vs relative position, rotation matrix, NTK/YaRN context scaling | [Streaming & KV-Cache](./streaming-kv-cache/) | ✅ |
 | [Attention Variants: MHA, MQA & GQA](./attention-variants-gqa-mqa/) | What K/V heads are shared, KV-cache sizing per variant with worked math, quality vs memory trade-off | [Caching](../../03-hld-concepts/caching/) | ✅ |
+| [Preference Alignment: RLHF, PPO & DPO](./dpo-preference-optimization/) | Reward modeling from preference pairs, PPO-based RLHF, DPO loss with worked math, failure modes | [Monitoring](../../03-hld-concepts/monitoring-observability/) | ✅ |
 
 ---
 
@@ -44,6 +45,7 @@ Core concepts and trade-offs for designing LLM-powered systems. Each topic build
 13. Model Adaptation & LoRA   → PEFT, QLoRA and multi-tenant serving
 14. RoPE Positional Embedding → Scaling context windows via relative rotation
 15. Attention Variants        → MHA, MQA, GQA and the KV-cache memory dial
+16. Preference Alignment      → RLHF, PPO and DPO for post-SFT preference tuning
 ```
 
 ---
@@ -56,4 +58,4 @@ Core concepts and trade-offs for designing LLM-powered systems. Each topic build
 
 ---
 
-*Fifteen core concepts are live (✅). Check back or contribute! 🚀*
+*Sixteen core concepts are live (✅). Check back or contribute! 🚀*
