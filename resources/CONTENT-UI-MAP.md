@@ -31,7 +31,7 @@ Quick-reference counts (auto-discovery means these grow without portal changes):
 | LLD Projects | 61 | `02-lld-projects/` |
 | HLD Concepts | 64 | `03-hld-concepts/` |
 | HLD Projects | 54 | `04-hld-projects/` |
-| GenAI Concepts | 18 | `06-genai-systems/00-concepts/` |
+| GenAI Concepts | 19 | `06-genai-systems/00-concepts/` |
 | GenAI LLD Projects | 17 | `06-genai-systems/01-llm-lld-projects/` |
 | GenAI HLD Projects | 16 | `06-genai-systems/02-llm-hld-projects/` |
 | Coding Pattern Packs | 27 | `05-coding-problems/` (10 unnumbered doc packs with Interview Mode coach answers plus 17 numbered executable practice packs `01-two-pointers` to `17-union-find`: `two-pointers`, `sliding-window`, `binary-search`, `bfs-dfs`, `dynamic-programming`, `greedy`, `backtracking`, `heap-priority-queue`, `trie`, `union-find`) |
@@ -58,7 +58,7 @@ filesystem** and **reachable through the portal UI**.
 | 3 | LLD Projects | `02-lld-projects/` | `<project>/` (PROBLEM.md, DESIGN.md, …) | `lldProjects` · `LLDProject[]` | `/lld` → `/lld/[project]` | LLD Projects | Scans subdirs | 61 |
 | 4 | HLD Concepts | `03-hld-concepts/` | `<concept>/` (THEORY.md, INTERVIEW-QA.md) | `hldConcepts` · `HLDConcept[]` | `/hld-concepts` → `/hld-concepts/[concept]` | HLD Concepts | Scans subdirs | 64 |
 | 5 | HLD Projects | `04-hld-projects/` | `<project>/` (PROBLEM.md, DESIGN.md, …) | `hldProjects` · `HLDProject[]` | `/hld` → `/hld/[project]` | HLD Projects | Scans subdirs | 54 |
-| 6 | GenAI Concepts | `06-genai-systems/00-concepts/` | `<concept>/README.md` | `genaiConcepts` · `GenAIConcept[]` | `/genai` → `/genai/concepts/[concept]` | GenAI Systems | Scans subdirs | 18 |
+| 6 | GenAI Concepts | `06-genai-systems/00-concepts/` | `<concept>/README.md` | `genaiConcepts` · `GenAIConcept[]` | `/genai` → `/genai/concepts/[concept]` | GenAI Systems | Scans subdirs | 19 |
 | 7 | GenAI LLD | `06-genai-systems/01-llm-lld-projects/` | `<project>/` (PROBLEM.md, …) | `genaiLLD` · `GenAILLDProject[]` | `/genai` → `/genai/lld/[project]` | (same nav) | Scans subdirs | 17 |
 | 8 | GenAI HLD | `06-genai-systems/02-llm-hld-projects/` | `<project>/` (PROBLEM.md, …) | `genaiHLD` · `GenAIHLDProject[]` | `/genai` → `/genai/hld/[project]` | (same nav) | Scans subdirs | 16 |
 | 9 | Coding Patterns | `05-coding-problems/` | `<topic>/README.md` | `codingTopics` · `CodingTopic[]` | `/coding` → `/coding/[topic]` | Coding Patterns | Scans subdirs | 27 |
