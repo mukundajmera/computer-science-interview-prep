@@ -25,7 +25,7 @@ Coverage terms:
 | [connect-four](./connect-four/) | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
 | [deck-of-cards](./deck-of-cards/) | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
 | [distributed-counter](./distributed-counter/) | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
-| [dynamic-config-feature-flag](./dynamic-config-feature-flag/) | No | Yes | Yes | Yes | No | No | No | No | No | No | No | No |
+| [dynamic-config-feature-flag](./dynamic-config-feature-flag/) | Yes | Yes | Yes | Yes | Yes | No | No | Yes | Yes | No | No | Yes |
 | [dynamic-config-service](./dynamic-config-service/) | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
 | [elevator-system](./elevator-system/) | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
 | [event-bus-pubsub-broker](./event-bus-pubsub-broker/) | No | Yes | Yes | Yes | No | No | No | No | No | No | No | No |
