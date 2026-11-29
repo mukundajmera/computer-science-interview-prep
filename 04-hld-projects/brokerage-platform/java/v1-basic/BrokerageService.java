@@ -37,15 +37,36 @@ final class Order {
     public final String orderId;
     public final String userId;
     public final String symbol;
-    public final OrderState state;
-    public final Instant updatedAt;
+    public final OrderSide side;
+    public final OrderType type;
+    public final long quantity;
+    public final Double limitPrice;
+    public OrderState state;
+    public long filledQuantity;
+    public Instant updatedAt;
 
+    /** Backward-compatible constructor (v1 interface shape). */
     Order(String orderId, String userId, String symbol, OrderState state, Instant updatedAt) {
+        this(orderId, userId, symbol, null, null, 0, null, state, 0, updatedAt);
+    }
+
+    Order(String orderId, String userId, String symbol, OrderSide side, OrderType type,
+          long quantity, Double limitPrice, OrderState state, long filledQuantity,
+          Instant updatedAt) {
         this.orderId = orderId;
         this.userId = userId;
         this.symbol = symbol;
+        this.side = side;
+        this.type = type;
+        this.quantity = quantity;
+        this.limitPrice = limitPrice;
         this.state = state;
+        this.filledQuantity = filledQuantity;
         this.updatedAt = updatedAt;
+    }
+
+    public long remainingQuantity() {
+        return quantity - filledQuantity;
     }
 }
 
