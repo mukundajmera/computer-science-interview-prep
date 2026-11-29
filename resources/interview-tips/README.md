@@ -22,6 +22,8 @@ Guides to excel in different interview formats.
 | 🧠 **AI Coding Interview Playbook** | Human + AI collaboration playbook for coding interviews | [ai-coding-interview-playbook.md](ai-coding-interview-playbook.md) |
 | 🔎 **AI Codebase Orientation** | Fast orientation workflow for multi-file interview codebases | [ai-codebase-orientation.md](ai-codebase-orientation.md) |
 | 🏋️ **AI Coding Practice Drills** | Timed drills and scoring loops for AI-enabled rounds | [ai-coding-practice-drills.md](ai-coding-practice-drills.md) |
+| 🗺️ **Engineering Strategy** | Staff-level strategy method, one-page platform plans, and interview answers | [engineering-strategy.md](engineering-strategy.md) |
+| 🧭 **Staff Engineer Archetypes** | Four staff-level role shapes, interviewer signals, and behavioral framing | [staff-engineer-archetypes.md](staff-engineer-archetypes.md) |
 | ⚠️ **Common Pitfalls** | Mistakes to avoid | [common-pitfalls.md](common-pitfalls.md) |
 
 ---
@@ -145,6 +147,8 @@ Guides to excel in different interview formats.
 - [AI Coding Interview Playbook](./ai-coding-interview-playbook.md) - Human + AI execution model
 - [AI Codebase Orientation](./ai-codebase-orientation.md) - First-10-minute workflow
 - [AI Coding Practice Drills](./ai-coding-practice-drills.md) - Timed rehearsal formats
+- [Engineering Strategy](./engineering-strategy.md) - Plain-language strategy method, one-page platform template, and practice Q&A
+- [Staff Engineer Archetypes](./staff-engineer-archetypes.md) - Four staff role shapes, accountabilities, and behavioral storytelling
 - [ML Generalization Primer](../../06-genai-systems/00-concepts/ml-generalization/README.md) - Overfitting/drift diagnostics for applied ML rounds
 
 ---
