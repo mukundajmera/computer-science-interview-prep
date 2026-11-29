@@ -6,6 +6,10 @@ on:
     branches:
       - main
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
@@ -45,22 +49,36 @@ jobs:
       - name: Run repository smoke checks
         run: PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/check_repo_smoke.py
 
+      - name: Run Python 3.8 syntax check
+        if: always()
+        run: PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/check_python38_syntax.py
+
+      - name: Run HLD project readiness check
+        if: always()
+        run: PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/check_hld_project_readiness.py
+
       - name: Run full Markdown link check
+        if: always()
         run: PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/check_markdown_links.py
 
       - name: Run full content inventory check
+        if: always()
         run: PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/check_content_inventory.py
 
       - name: Run portal tests
+        if: always()
         run: npm --prefix apps/portal run test
 
       - name: Build portal
+        if: always()
         run: npm --prefix apps/portal run build
 
       - name: Check portal static export
+        if: always()
         run: npm --prefix apps/portal run check:export
 
       - name: Compile Java smoke target
+        if: always()
         run: |
           mkdir -p /tmp/sdip-java-ci
           javac -d /tmp/sdip-java-ci 02-lld-projects/parking-lot/java/v1-basic/*.java
