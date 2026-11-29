@@ -16,7 +16,7 @@ Coverage terms:
 | [ad-click-aggregator](./ad-click-aggregator/) | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
 | [amazon-locker](./amazon-locker/) | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
 | [api-gateway](./api-gateway/) | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
-| [api-gateway-middleware](./api-gateway-middleware/) | No | Yes | Yes | Yes | No | No | No | No | No | No | No | No |
+| [api-gateway-middleware](./api-gateway-middleware/) | Yes | Yes | Yes | Yes | Yes | No | No | Yes | Yes | No | No | Yes |
 | [atm-system](./atm-system/) | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
 | [car-rental](./car-rental/) | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
 | [chess-game](./chess-game/) | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
