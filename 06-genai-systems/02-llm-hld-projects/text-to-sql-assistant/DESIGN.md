@@ -34,6 +34,9 @@ flowchart TD
     Sandbox_Executor --> Data_Warehouse
 ```
 
+- [Sandboxed SQL Validation & Execution Diagram](../../../diagrams/exec.mmd)
+- [Bounded SQL Self-Correction Loop Diagram](../../../diagrams/corr.mmd)
+
 ## 4. Model Selection & Routing
 - Code Llama or GPT-4 for SQL generation.
 - Fallback routing for high-complexity queries.

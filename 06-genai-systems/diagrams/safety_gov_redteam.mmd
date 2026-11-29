@@ -1,4 +1,33 @@
-graph LR;
-  A[Red Team] --> B[Attack Prompts];
-  B --> C[System Under Test];
-  C --> D[Evaluation];
+flowchart LR
+    subgraph RedTeam["Adversarial Red Team"]
+        PROBES["Attack Suites (Injection, Jailbreak, PII, Bias)"]
+        AUTO["Automated + Human Red-Teamers"]
+    end
+
+    subgraph SUT["System Under Test"]
+        INFILT["Input Filters (Injection, PII Mask, Rate Limit)"]
+        LLM["Aligned LLM + System Prompt Guardrails"]
+        OUTFILT["Output Filters (Toxicity, PII Scan, Citations)"]
+    end
+
+    subgraph Eval["Evaluation & Triage"]
+        SCORE["Measure ASR, Toxicity & Refusal Accuracy"]
+        HITL["Human Review & Severity Triage"]
+    end
+
+    subgraph Ops["Operational Safety & Governance"]
+        FIX["Update Guardrails, Prompts & Classifiers"]
+        GOV["Governance Board & Canary Rollout"]
+        MON["Production Monitoring & Kill Switch"]
+    end
+
+    AUTO -->|craft attacks| PROBES
+    PROBES -->|send payloads| INFILT
+    INFILT -->|allowed prompts| LLM
+    LLM -->|raw completions| OUTFILT
+    OUTFILT -->|responses & blocks| SCORE
+    SCORE -->|flag bypasses| HITL
+    HITL -->|prioritized findings| FIX
+    FIX -->|re-test & approve| GOV
+    GOV -->|gradual release| MON
+    MON -->|new incidents & drift| AUTO
