@@ -1,6 +1,8 @@
 """
-Stack Overflow - V1 Basic
-Core implementation with users, questions, answers, and voting.
+Stack Overflow - V2 Extended
+v1 (users, questions, answers, voting, tags) plus the two service
+features from the DESIGN.md contract that v1 left out:
+comments on any post, and top questions ranked by score.
 """
 
 from __future__ import annotations
@@ -50,6 +52,14 @@ class Vote:
     created_at: datetime = field(default_factory=datetime.now)
 
 
+@dataclass
+class Comment:
+    """A text comment attached to a question or an answer."""
+    author: User
+    text: str
+    created_at: datetime = field(default_factory=datetime.now)
+
+
 class Post:
     _counter = 0
 
@@ -59,6 +69,7 @@ class Post:
         self.author = author
         self.content = content
         self.votes: dict[str, Vote] = {}
+        self.comments: List[Comment] = []
         self.created_at = datetime.now()
         self._cached_score = 0
 
@@ -84,6 +95,9 @@ class Post:
 
     def _get_reputation_delta(self, vote_type: VoteType) -> int:
         return 10 if vote_type == VoteType.UPVOTE else -2
+
+    def add_comment(self, comment: Comment) -> None:
+        self.comments.append(comment)
 
     @property
     def score(self) -> int:
@@ -175,6 +189,17 @@ class StackOverflowService:
 
     def vote(self, voter: User, post: Post, vote_type: VoteType) -> bool:
         return post.add_vote(Vote(voter, vote_type))
+
+    def add_comment(self, author: User, post: Post, text: str) -> Comment:
+        comment = Comment(author, text)
+        post.add_comment(comment)
+        return comment
+
+    def get_top_questions(self, count: int) -> List[Question]:
+        """Questions ranked by score, highest first, capped at count."""
+        ranked = sorted(self.questions.values(),
+                        key=lambda q: q.score, reverse=True)
+        return ranked[:count]
 
     def search_by_tag(self, tag_name: str) -> List[Question]:
         return list(self.tags.get(tag_name.lower(), set()))
