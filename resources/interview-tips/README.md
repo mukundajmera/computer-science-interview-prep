@@ -25,6 +25,8 @@ Guides to excel in different interview formats.
 | 💰 **Capacity Planning & Cost** | Staff-level traffic-to-cost modeling, headroom rules, and cost trade-offs | [capacity-planning-and-cost.md](capacity-planning-and-cost.md) |
 | ⚖️ **Build vs. Buy** | Staff-level TCO, exit cost, lock-in, and weighted vendor scorecards | [build-vs-buy.md](build-vs-buy.md) |
 | 🛡️ **Architecture Review Defense** | Presenting designs, steel-manning objections, decision records, and concessions | [architecture-review-defense.md](architecture-review-defense.md) |
+| 🗺️ **Engineering Strategy** | Staff-level strategy method, one-page platform plans, and interview answers | [engineering-strategy.md](engineering-strategy.md) |
+| 🧭 **Staff Engineer Archetypes** | Four staff-level role shapes, interviewer signals, and behavioral framing | [staff-engineer-archetypes.md](staff-engineer-archetypes.md) |
 | ⚠️ **Common Pitfalls** | Mistakes to avoid | [common-pitfalls.md](common-pitfalls.md) |
 
 ---
@@ -151,6 +153,8 @@ Guides to excel in different interview formats.
 - [Capacity Planning & Cost](./capacity-planning-and-cost.md) - Staff-level traffic, storage, headroom, and monthly cost modeling
 - [Build vs. Buy](./build-vs-buy.md) - TCO, lock-in, exit cost, and weighted scorecards
 - [Architecture Review Defense](./architecture-review-defense.md) - Presenting proposals, steel-manning objections, and decision records
+- [Engineering Strategy](./engineering-strategy.md) - Plain-language strategy method, one-page platform template, and practice Q&A
+- [Staff Engineer Archetypes](./staff-engineer-archetypes.md) - Four staff role shapes, accountabilities, and behavioral storytelling
 - [ML Generalization Primer](../../06-genai-systems/00-concepts/ml-generalization/README.md) - Overfitting/drift diagnostics for applied ML rounds
 
 ---
