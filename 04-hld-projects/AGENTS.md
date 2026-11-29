@@ -17,6 +17,7 @@ Supports all system design case studies and templates in `04-hld-projects/`.
 - A narrowly approved educational simulator exception allows executable code.
   - Approved source paths: `04-hld-projects/<project>/java/` and `04-hld-projects/<project>/python/`.
   - Language/test rules: Java 11+ SE and Python 3.8+ standard libraries only. No external dependencies, package managers, or frameworks. Full behavior parity across Java and Python. Clean local verification required.
+- Run `python3 04-hld-projects/tools/lint_pack.py --all` to check every pack for all 8 docs, a `DESIGN` heading, a Mermaid block, 8+ pitfall bullets, and `Mid`/`Senior`/`Staff` headings in `FOLLOW-UPS.md`.
 - Perform editorial QA:
   - Review with `resources/CONSISTENCY-AUDIT.md` checklists.
   - Verify all internal and external links.
