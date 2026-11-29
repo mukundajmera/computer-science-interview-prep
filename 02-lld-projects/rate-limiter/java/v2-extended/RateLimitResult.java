@@ -13,6 +13,14 @@ public class RateLimitResult {
     private final long retryAfterMs;
     private final String algorithmUsed;
 
+    public RateLimitResult(boolean allowed, int remainingRequests, long resetTimeMs) {
+        this.allowed = allowed;
+        this.remainingRequests = remainingRequests;
+        this.resetTimeMs = resetTimeMs;
+        this.retryAfterMs = allowed ? 0 : Math.max(0, resetTimeMs - System.currentTimeMillis());
+        this.algorithmUsed = "TokenBucket";
+    }
+
     private RateLimitResult(Builder builder) {
         this.allowed = builder.allowed;
         this.remainingRequests = builder.remainingRequests;
@@ -26,6 +34,10 @@ public class RateLimitResult {
     }
 
     public int getRemainingRequests() {
+        return remainingRequests;
+    }
+
+    public int getRemainingTokens() {
         return remainingRequests;
     }
 
