@@ -1,7 +1,4 @@
-package models;
 
-import enums.TransactionType;
-import enums.TransactionStatus;
 import java.util.Date;
 import java.util.UUID;
 
