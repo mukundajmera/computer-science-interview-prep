@@ -1,8 +1,55 @@
+# Price Tracking Service — Follow-Up Questions
 
-# Price Tracking Service - Follow-Up Questions
+## Mid-level questions
 
-1. What changes at 10x traffic?
-2. How do you run multi-region with bounded inconsistency?
-3. How do you recover from projection/index corruption?
-4. How do you reduce cost without missing SLOs?
-5. What additional guardrails are needed for abuse and noisy tenants?
+### 1. How do you detect meaningful price changes at scale without storing redundant no-op rows?
+
+Normalize every crawl observation by currency, tax/shipping policy, and canonical `(merchant_id, merchant_sku)` or URL hash, then compare its `(amount_cents, currency, availability)` against the cached latest offer state before appending to `price_event`. Suppress no-op observations where price and stock status did not change, while still updating a lightweight `last_checked_at` freshness counter on the `offer` row so operators know the crawl succeeded. Enforce uniqueness on `(offer_id, observed_at, event_hash)` so retried collector deliveries cannot create duplicate history points, and emit `OfferChanged` to Kafka only when a material change occurs. This keeps both the append-only `price_event` store and downstream alert evaluators focused exclusively on real transitions.
+
+### 2. How do you handle scraper blocking, CAPTCHAs, and merchant rate limits gracefully?
+
+Classify crawl failures explicitly into DNS/timeout, HTTP 429/rate-limit, anti-bot/CAPTCHA challenge, and HTML parser mismatch rather than lumping them into generic retries. Maintain a per-merchant token bucket and error-rate circuit breaker in `merchant_budget` so rising 429 or challenge rates automatically lower `token_rate` or set `paused_until`, keeping existing prices readable while crawls drain. Route heavily protected or JS-rendered merchant pages to an isolated headless-browser worker pool—or prefer official merchant feeds and affiliate APIs where available—rather than hammering blocked endpoints with exponential retries. Send repeated parser mismatches to a dead-letter queue with the raw HTML artifact in object storage so engineers can patch extractors without losing crawl visibility.
+
+### 3. How do you deliver price-drop notification fan-out without sending duplicate alerts?
+
+Index active user subscriptions by `(product_id, state)` so when an `OfferChanged` event arrives, the alert evaluator scans only matching active alerts and filters by threshold, currency, merchant scope, and user quiet hours. For every matched alert, insert an `alert_delivery` record protected by a unique `dedupe_key = (user_id, alert_id, price_event_id, channel)` before enqueuing the email, push, or webhook job. Partition the `AlertMatched` Kafka topic by `product_id` and apply per-user and per-channel rate limits in delivery workers so a flash sale on a viral gadget buffers smoothly instead of overwhelming downstream mail or push providers. If an evaluator or delivery worker crashes and replays from its last committed Kafka offset, the unique `dedupe_key` guarantees the user never receives the same alert twice.
+
+### 4. How do you deduplicate merchant offers into canonical products without corrupting price charts?
+
+Keep `offer` (merchant-specific SKU, URL, currency, stock) strictly separate from `product` (canonical item) so one product aggregates multiple merchant offers without losing per-merchant history. Match incoming offers conservatively in deterministic priority order: merchant SKU/GTIN first, canonical URL hash second, structured-data identifiers third, and normalized title/brand/model last, sending ambiguous matches to manual or offline review instead of auto-merging across conflicting brands or variants. Record every merge or split in an append-only merge log so if two distinct items (such as a console and its controller) are mistakenly merged, operators can split the offer back and recompute product-level price charts cleanly. This prevents false "80% price drop" alerts caused by mismatched accessory SKUs.
+
+## Senior-level questions
+
+### 5. What changes at 10x traffic?
+
+At 10x baseline scale—rising from 30K to an assumed 300K peak price reads/s, 80K to 800K peak crawl fetches/s, and 100K to 1M peak price events/s during major sales—hot-product read contention, price-history write volume, and alert fan-out become the primary bottlenecks. At 1M accepted events/s and 80 bytes per normalized event, raw ingestion reaches `1,000,000 * 80 B * 86,400 = 6.9 TB/day` before compression (if sustained), so you must partition `price_event` by `(day, hash(offer_id))` across a horizontally sharded wide-column/TSDB cluster and compress older windows into hourly/daily OHLC rollups aggressively. On reads, put CDN edge caching with short TTLs (15–30 seconds) plus regional Redis replicas in front of `GET /api/v1/products/{product_id}` and serve charts from precomputed `price_rollup` buckets rather than scanning raw events. For alert fan-out on viral products with 1M+ watchers, shard alert evaluation by `(product_id, alert_bucket)` so one price drop fans out across many workers in parallel instead of stalling a single partition.
+
+### 6. How do you recover from projection/index corruption?
+
+Because raw `price_event` rows and the product merge/split log are append-only sources of truth, treat `offer.current_price`, Redis caches, search indexes, and `price_rollup` tables as rebuildable derived state. When a buggy parser or bad merge corrupts projections, immediately pause affected merchants via `POST /api/v1/crawl-jobs/{merchant_id}/pause` and disable affected alert channels via feature flags so bad data does not trigger false notifications. Replay valid `price_event` partitions from the wide-column store or Kafka archive into a fresh projection/rollup table using idempotent upserts keyed by `(offer_id, bucket_start, bucket_size)`. Under an assumption of 50M affected price events replayed at 100,000 events/sec across parallel backfill workers, rebuilding takes `50,000,000 / 100,000 = 500 seconds` (~8.3 minutes), after which you swap read aliases, invalidate Redis keys for touched products, and re-enable alert delivery.
+
+### 7. How do you reduce cost without missing SLOs?
+
+Start from the design's baseline assumption of 700M tracked merchant offers and 100K peak price events/s (~690 GB/day raw before compression): crawling every offer on a fixed 15-minute schedule would require `700M / 900s ≈ 778K fetches/s` continuously, nearly 10x the 80K/s peak budget. Instead, use adaptive crawl scheduling that polls the top 5% watched/volatile offers (`35M` offers) every 15 minutes (`35M / 900s ≈ 38.9K fetches/s`) and stretches the remaining 95% (`665M` long-tail offers) to 12–24 hour intervals (`665M / 86,400s ≈ 7.7K fetches/s`), cutting total crawl compute and proxy bandwidth by over 85% while meeting the freshness SLA. Suppress no-op price writes, retain raw `price_event` rows hot for 90 days while downsampling older history into compact daily OHLC `price_rollup` rows (min/max/open/close), and run stateless crawl parsers on spot instances. Together these controls cut crawl and storage spend dramatically while keeping product reads under 300 ms p95 and alerts under 15 minutes p95.
+
+### 8. What additional guardrails are needed for abuse and noisy tenants?
+
+Abuse hits price trackers from three angles: bots scraping your aggregated price-history APIs, malicious users submitting spam URLs to turn your crawlers into a DDoS amplifier, and merchants serving poisoned or cloaked prices. Enforce per-user and per-IP token-bucket rate limits on `GET /api/v1/products/{product_id}/price-history` and `POST /api/v1/products/track`, and require domain allow-listing plus per-merchant `merchant_budget` caps so user-submitted URLs can never overwhelm an arbitrary external site. Add anomaly sanity checks before emitting `OfferChanged`—for example, holding sudden >90% price drops or currency-flip spikes for a second-source verification crawl before fanning out millions of alerts. Enforce per-user alert quotas (such as max active alerts per account and per-day notification caps) so automated accounts cannot flood email/push quotas or degrade deliverability for legitimate shoppers.
+
+## Staff-level questions
+
+### 9. How do you run multi-region with bounded inconsistency?
+
+Deploy stateless read APIs, Redis current-price caches, and regional crawler pools close to target merchants and shoppers so EU merchants are crawled from EU egress IPs (capturing accurate regional pricing, VAT, and currency) and users get sub-300 ms reads locally. Assign each merchant a single home crawl region to enforce `merchant_budget` and `robots.txt` limits locally without cross-region lock coordination, then replicate normalized `OfferChanged` events and `price_rollup` updates asynchronously across regions. Keep user alerts co-located with the region that owns the user's marketplace/currency so alert evaluation runs against local price events within the 15-minute p95 SLA, exposing `last_observed_at` on product pages to make replication lag transparent. During a regional outage, serve cached product prices and degraded chart metadata from surviving regions while pausing crawls for merchants pinned to the impaired region until safe failover completes.
+
+### 10. How do you roll out new merchant parsers and pricing rules safely across hundreds of merchants?
+
+Never deploy parser changes globally because a single DOM selector change on a top retailer can misread a shipping fee as the item price and trigger hundreds of thousands of false alerts. Roll out new or updated merchant extractors in three gated stages: first run shadow extraction against live HTML artifacts and compare parsed prices against the previous extractor and manual golden samples; second enable current-offer projection for that single merchant while keeping alert evaluation in shadow mode; third enable live alert fan-out with an automated circuit breaker that halts notifications if alert volume exceeds 5x the merchant's rolling baseline. Tag every observation with `parser_version` and `crawl_run_id` so bad writes can be isolated, quarantined, and replayed cleanly if a retailer changes its page layout mid-sale.
+
+### 11. When should you build a custom crawling and extraction stack vs buy partner merchant feeds or managed scraping APIs?
+
+Prefer official merchant catalog APIs, affiliate price feeds, and direct retailer partnerships whenever available because they deliver structured SKUs, clean stock status, and legal compliance at a fraction of the engineering cost of maintaining brittle HTML scrapers. Use managed scraping or browser-rendering vendors for a small set of high-value, heavily protected merchants where bypassing anti-bot defenses would otherwise consume multiple engineers full time. Build and own the core platform—canonical product/offer modeling, adaptive frontier scheduling, append-only `price_event` storage, OHLC rollups, and idempotent alert fan-out—in-house because those components define alert accuracy, chart latency, and unit economics. Abstract data collection behind the `POST /api/v1/crawl-observations` contract so any merchant can migrate seamlessly from scraped HTML to a partner feed without touching downstream ingestion or alerting.
+
+### 12. How do you evolve the architecture and team operating model as the service expands into dynamic pricing intelligence and B2B feeds?
+
+Separate the consumer-facing product experience from the core pricing data platform by establishing clear internal SLAs around `PriceObserved`, `OfferChanged`, and canonical `product` / `offer` schemas. Split team ownership into Acquisition (feeds, crawlers, merchant budgets, parser health), Catalog & History (SKU matching, merge/split governance, `price_event` and `price_rollup` stores), and Engagement/Distribution (user alerts, notification deliverability, and B2B API tiers). Introduce tenant-isolated quotas, API keys, and tiered freshness SLAs so B2B analytics customers paying for 5-minute refresh on specific categories fund dedicated crawl capacity without starving consumer watchlists. Maintain strict compliance governance around robots policies, partner feed licensing, and data-redistribution terms so B2B resale never violates upstream merchant agreements.

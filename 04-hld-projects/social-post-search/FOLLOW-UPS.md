@@ -1,8 +1,55 @@
+# Social Post Search System — Follow-Up Questions
 
-# Social Post Search System - Follow-Up Questions
+## Mid-level questions
 
-1. What changes at 10x traffic?
-2. How do you run multi-region with bounded inconsistency?
-3. How do you recover from projection/index corruption?
-4. How do you reduce cost without missing SLOs?
-5. What additional guardrails are needed for abuse and noisy tenants?
+### 1. How do you keep indexing lag bounded while keeping post creation fast?
+
+Decouple post writes from search indexing with a transactional outbox: the Post Service commits the post and a `PostCreated` outbox event in one database transaction and returns `201 Created` with `indexingStatus: PENDING` immediately. Outbox publishers stream events to Kafka partitioned by `post_id` so indexing workers can tokenize, enrich, and upsert documents asynchronously without adding search-cluster latency to the create path. To hit the p95 < 30-second freshness target during traffic bursts, write newly arrived posts into a small, fast-refresh "recent posts" side index (refreshing every 1–2 seconds) while larger historical shards merge on calmer intervals. Expose `freshnessLagMs` on search responses and alert on per-partition consumer lag so operators catch backlogs before freshness SLOs breach.
+
+### 2. How do you balance relevance ranking vs recency when users search during live events?
+
+Use a two-stage ranking pipeline: first retrieve top candidates from the inverted index using BM25 text relevance combined with hard filters (language, time range, coarse visibility), then rerank the top few hundred candidates with a composite score blending text match, exponential recency decay, engagement quality, and author trust. Support explicit `sort=relevance` and `sort=recency` modes on `GET /api/v1/search/posts`, and boost recency decay automatically when query-volume anomaly detectors spot breaking-news spikes. Add per-author diversity caps during reranking so a single viral account or spam burst cannot occupy the entire first page of results. If the feature store is slow or unavailable, degrade cleanly to text relevance plus recency (`rankingMode: DEGRADED`) rather than timing out the search request.
+
+### 3. How do you enforce deletes, edits, and privacy changes without leaking hidden posts?
+
+Keep the Post DB as the source of truth and attach a monotonically increasing `version` to every `PostEdited`, `PostDeleted`, and `VisibilityChanged` outbox event so indexing workers ignore out-of-order stale messages. Route delete and visibility-downgrade events to a high-priority Kafka topic and persist tombstones for 90 days so a subsequent replay or backfill never resurrects a deleted post. For follower-only posts, blocks, mutes, and author suspensions, never rely solely on index-time ACL expansion—which cannot keep up when a celebrity gains or blocks millions of followers—and instead apply query-time deny-first filtering via the Privacy Graph Cache. If the Privacy Graph Cache is unreachable or stale past its TTL, fail closed by returning only verified `PUBLIC` posts or failing the request rather than risking a privacy leak.
+
+### 4. How do you implement stable pagination across distributed search shards when scores change?
+
+Avoid offset-based pagination (`page=50`), which forces every shard to score and sort `offset + limit` documents and produces duplicate or skipped posts as new content arrives. Instead, encode an opaque `nextCursor` containing the last item's composite `(score, createdAt, postId)` tuple so each shard can apply a deterministic range filter (`search_after`) in O(log N) over its posting lists. Keep cursor-derived queries pinned to the same `index_version` during rolling reindexes so a user paging through results does not jump between incompatible scoring scales. If a post is deleted between pages, the query-time filter simply skips it without shifting the remaining cursor boundary.
+
+## Senior-level questions
+
+### 5. What changes at 10x traffic?
+
+At 10x baseline load—rising from 20K avg / 150K peak QPS to an assumed 200K avg / 1.5M peak search QPS, and from 3K avg / 25K peak writes/sec to 30K avg / 250K peak writes/sec—both shard fan-out and index-refresh CPU saturate quickly. Under an assumption that one search replica sustains 1,500 QPS across a 20-shard hot tier, serving 1.5M peak QPS requires `1,500,000 / 1,500 = 1,000` replica-equivalents unless you absorb hot queries upstream. Introduce a tiered cache for anonymous/public trending queries (a 60% cache hit rate cuts peak cluster load from 1.5M to `600K QPS`), split the 500M active corpus into time-bucketed tiers (hot 7-day, warm 90-day, cold 2-year) so recency queries only fan out to recent shards, and batch celebrity/event indexing by term and author. Scale the Kafka outbox pipeline and stateless Query Service horizontally, and add early-termination sorting on posting lists so high-frequency terms stop scanning once enough top-scored hits are found.
+
+### 6. How do you recover from projection/index corruption?
+
+Because the Post DB and transactional outbox remain the canonical source of truth, treat any corrupted search index as a rebuildable derived view. Provision a clean index version (for example, `posts_v8`), enable dual-writing of live Kafka mutations to both `posts_v7` and `posts_v8`, and launch a throttled backfill job via `POST /api/v1/search/reindex` from a consistent Post DB snapshot while honoring 90-day delete tombstones. Under an assumption of 500M active posts reindexed at 50,000 docs/sec across a dedicated backfill pool, full rebuild takes `500,000,000 / 50,000 = 10,000 seconds` (~2.8 hours) without contending with live query replicas. Shadow-read a sample of production traffic against `posts_v8` to verify document counts, zero-result rates, and p95 latency, then atomically flip the `posts_current` read alias and keep the prior index warm briefly for instant rollback.
+
+### 7. How do you reduce cost without missing SLOs?
+
+Start from the design's corpus assumption of 500M active searchable posts and 5B archived posts: keeping all 5.5B posts on hot NVMe search nodes wastes memory and SSD IOPS on rarely queried old content. Split indices into hot (last 90 days on NVMe with 3x replicas for p95 < 300 ms), warm (90 days to 2 years on cheaper HDD/SSD nodes with 2x replicas and force-merged read-only segments), and cold/object-backed archive (older than 2 years queried only when the user explicitly expands the date range). Assume each indexed post consumes ~2 KB across inverted index and doc values (`500M * 2 KB = 1 TB` primary, `3 TB` with 3x replication); moving 80% of older active posts to warm storage with 2x replicas and compressed stored fields trims hot NVMe footprint by roughly 60–70% while keeping hot-window latency intact. Pair tiered storage with public query caching and two-stage ranking so heavy ML rerankers run only on the top 200 candidates instead of every matching document.
+
+### 8. What additional guardrails are needed for abuse and noisy tenants?
+
+Protect the search cluster on both the write and read paths because a single botnet or malformed query can trigger cluster-wide GC pauses. On writes, enforce per-author creation quotas, duplicate-text suppression, and spam/integrity penalties so coordinated keyword-stuffing campaigns cannot flood indexing queues or hijack trending terms. On reads, reject unbounded wildcard, leading-regex, and deeply nested boolean queries at the Query Service before fan-out, cap per-shard query timeouts (for example, 150 ms) with partial-result cancellation, and apply per-viewer and per-IP token buckets. Isolate anonymous/unauthenticated traffic and internal analytics tools onto separate replica pools so a scraping burst never degrades logged-in user search latency.
+
+## Staff-level questions
+
+### 9. How do you run multi-region with bounded inconsistency?
+
+Run read-local search clusters in every serving region so users get sub-300 ms search latency without cross-region round trips, while replicating canonical post mutations asynchronously via regional outbox relays or cross-region Kafka mirroring. Bound inconsistency explicitly by publishing a per-region `freshnessLagMs` metric and routing an author's own immediate read-after-write checks (or recent-post lookups) to their home region until replication catches up. Prioritize delete, block, and takedown events on a dedicated low-latency global replication channel so privacy and safety actions propagate across all regions within seconds even if bulk create indexing lags during a regional spike. During a regional outage, shift read traffic to the nearest healthy region via geo-DNS and pause non-critical reindexing jobs there to reserve CPU headroom for absorbed failover QPS.
+
+### 10. How do you safely roll out breaking analyzer, tokenizer, or ranking changes across languages?
+
+Never mutate analyzers or mappings in place because changing tokenization invalidates existing posting lists and causes silent recall drops. Create a versioned index (`posts_vN`) with the updated language analyzers, dual-write new mutations, backfill the target language or date slice, and run interleaved shadow queries comparing recall, NDCG, zero-result rate, and p99 latency per language cohort. Roll out new rankers behind percentage-based traffic splits and per-language kill switches, starting with 1% of queries and monitoring integrity metrics (spam rate, diversity, privacy-filter drop rate) alongside latency. Keep the previous index version live until post-cutover metrics stabilize so rollback is a single atomic alias flip rather than an emergency reindex.
+
+### 11. When should you build a custom inverted-index engine vs adopt Elasticsearch/OpenSearch or a managed search service?
+
+Adopt Elasticsearch, OpenSearch, or a managed search service for the first several years because building distributed segment merging, BM25 scoring, multi-language analyzers, and shard rebalancing from scratch takes a large specialist team and delays product delivery. Customize at the edges first—owning the Query Service, Privacy Graph Cache, two-stage ML reranker, and transactional outbox—while treating the search engine as a replaceable retrieval layer behind a clean internal interface. Consider building a custom in-memory real-time index only when scale reaches billions of daily posts, sub-second real-time visibility across hot events becomes a core product differentiator, or JVM GC pauses and license/managed-hosting margins make custom C++/Rust retrieval economically compelling. Even then, retain standard search engines for warm/cold historical tiers where real-time write churn is low.
+
+### 12. How do you align cross-team operating contracts between Post Storage, Search, Privacy/Trust, and Ranking teams?
+
+Define explicit ownership boundaries around the derived-view contract: Post Storage owns canonical durability and transactional outbox schema stability, Trust & Safety owns privacy-graph freshness and fail-closed policy rules, Ranking owns feature freshness and reranker latency budgets, and Search Infrastructure owns shard availability, reindexing pipelines, and retrieval SLOs. Enforce latency budgets per stage inside the Query Service (for example, 100 ms retrieval, 30 ms privacy filter, 70 ms rerank) with automatic degradation hooks so a slow ML model triggers `rankingMode: DEGRADED` without breaching the 300 ms p95 search SLO. Hold joint game days simulating Privacy Graph Cache outages, Kafka lag spikes, and poison-pill analyzer crashes so every team verifies its failure boundary under realistic load. Publish shared quality and cost scorecards (zero-result rate, freshness lag, cost per million queries) so ranking experiments cannot quietly double infrastructure spend.
