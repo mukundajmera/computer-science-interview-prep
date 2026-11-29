@@ -1,3 +1,34 @@
-graph LR;
-  A[Query Vector] --> B[Similarity Search];
-  B --> C[Top-K Results];
+flowchart LR
+    subgraph Query["Query Intake"]
+        UQ["User Query + Tenant ACL"]
+        QEMB["Embed Query Vector"]
+    end
+
+    subgraph Filtering["Metadata Filtering Strategy"]
+        FMODE{"Pre-Filter vs Post-Filter"}
+        PRE["Pre-Filter by Tenant / ACL Before ANN"]
+        POST["Run ANN First, Then Post-Filter"]
+    end
+
+    subgraph Retrieval["ANN Candidate Search"]
+        ANN["ANN Index Lookup (HNSW efSearch / IVF nprobe)"]
+        TOPK["Candidate Pool (top_k Vectors)"]
+    end
+
+    subgraph Ranking["Reranking & Output"]
+        RERANK["Optional Cross-Encoder / Reranker"]
+        FINAL["Final Top-K Chunks + Similarity Scores"]
+        GEN["Generator / RAG App Layer"]
+    end
+
+    UQ -->|encode| QEMB
+    UQ -->|extract tenant & ACL| FMODE
+    QEMB -->|query vector| FMODE
+    FMODE -->|strong isolation, lower compute| PRE
+    FMODE -->|maximize raw recall| POST
+    PRE -->|filtered subspace| ANN
+    POST -->|full index scan| ANN
+    ANN -->|nearest neighbors| TOPK
+    TOPK -->|refine ordering| RERANK
+    RERANK -->|ranked results| FINAL
+    FINAL -->|context chunks| GEN

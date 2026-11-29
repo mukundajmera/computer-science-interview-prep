@@ -198,7 +198,7 @@ graph TD;
   B --> C[Fast Model];
   B --> D[Smart Model];
 ```
-*Semantic Routing*
+*Semantic Routing* ([source](../../diagrams/route_semantic.mmd))
 
 ```mermaid
 graph LR;
@@ -206,5 +206,5 @@ graph LR;
   B -- Yes --> C[Fallback Model];
   B -- No --> D[Response];
 ```
-*Fallback Mechanism*
+*Fallback Mechanism* ([source](../../diagrams/route_fallback.mmd))
 
