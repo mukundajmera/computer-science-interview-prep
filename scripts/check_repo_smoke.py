@@ -76,6 +76,13 @@ CHECKS = [
         blocked_patterns=("BLOCKED ",),
     ),
     Check(
+        "check_java_all_compile",
+        ("python3", "scripts/check_java_all_compile.py"),
+        "Compile every Java version folder into a temp directory when javac is available.",
+        required_tool="python3",
+        default=False,
+    ),
+    Check(
         "check_markdown_links",
         (
             "python3",
