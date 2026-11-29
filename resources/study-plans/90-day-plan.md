@@ -29,18 +29,18 @@ A rigorous 12-13 week plan (~18 hrs/week) tailored specifically for Staff, Princ
 **Day 1-2: CAP, PACELC, & Consistency spectrum**
 - **Reading List:**
   - `00-theory/system-design-fundamentals/cap-theorem.md`
-  - `00-theory/distributed-systems/consistency-models.md` (Coming Soon 🔜)
+  - `00-theory/distributed-systems/quorum-consistency-and-anti-entropy.md`
 - **Milestone Deliverable:** Write a 1-page summary contrasting Linearizability vs Sequential Consistency vs Causal Consistency.
 
 **Day 3-4: Logical Clocks & Ordering**
 - **Reading List:**
-  - `00-theory/distributed-systems/vector-clocks.md` (Coming Soon 🔜)
+  - `00-theory/distributed-systems/logical-time-and-vector-clocks.md`
   - External Reading: Lamport Clocks, Vector Clocks, TrueTime (Spanner).
 - **Milestone Deliverable:** Design a conflict resolution mechanism for a collaborative text editor using Vector Clocks.
 
 **Day 5-6: Consensus Protocols - Paxos**
 - **Reading List:**
-  - `00-theory/distributed-systems/paxos.md` (Coming Soon 🔜)
+  - `00-theory/distributed-systems/paxos-consensus-variants.md`
   - External Reading: "Paxos Made Simple" by Leslie Lamport.
 - **Milestone Deliverable:** Explain the Basic Paxos flow (Prepare, Promise, Accept, Accepted) to a peer.
 
@@ -50,19 +50,19 @@ A rigorous 12-13 week plan (~18 hrs/week) tailored specifically for Staff, Princ
 
 **Day 8-9: Consensus Protocols - Raft**
 - **Reading List:**
-  - `00-theory/distributed-systems/raft.md` (Coming Soon 🔜)
+  - `00-theory/distributed-systems/raft-consensus-protocol.md`
   - External Reading: "In Search of an Understandable Consensus Algorithm".
 - **Milestone Deliverable:** Compare Leader Election and Log Replication in Raft vs Paxos.
 
 **Day 10-11: Coordination Services (ZooKeeper / etcd)**
 - **Reading List:**
-  - `00-theory/distributed-systems/zookeeper.md` (Coming Soon 🔜)
-  - `00-theory/distributed-systems/etcd.md` (Coming Soon 🔜)
+  - `03-hld-concepts/distributed-coordination/THEORY.md`
+  - etcd and Raft-based coordination services 🔜
 - **Milestone Deliverable:** Design a distributed lock manager using ZooKeeper's ephemeral nodes.
 
 **Day 12-13: Gossip Protocols & Failure Detection**
 - **Reading List:**
-  - `00-theory/distributed-systems/gossip-protocol.md` (Coming Soon 🔜)
+  - `00-theory/distributed-systems/swim-gossip-protocol.md`
 - **Milestone Deliverable:** Analyze the trade-offs of using Phi Accrual Failure Detector in a 10,000-node cluster.
 
 **Day 14: Phase 1 Assessment**
@@ -85,18 +85,18 @@ A rigorous 12-13 week plan (~18 hrs/week) tailored specifically for Staff, Princ
 
 **Day 15-16: B-Trees & B+Trees**
 - **Reading List:**
-  - `00-theory/databases/b-trees.md` (Coming Soon 🔜)
+  - `00-theory/data-structures/b-trees-and-b-plus-trees.md`
 - **Milestone Deliverable:** Calculate the depth of a B+Tree given a specific page size, key size, and billion-row dataset.
 
 **Day 17-19: Log-Structured Merge (LSM) Trees & SSTables**
 - **Reading List:**
-  - `00-theory/databases/lsm-trees.md` (Coming Soon 🔜)
+  - `00-theory/distributed-systems/wal-and-lsm-trees.md`
   - External Reading: LevelDB / RocksDB architecture.
 - **Milestone Deliverable:** Explain Write Amplification, Read Amplification, and Space Amplification in LSM trees.
 
 **Day 20-21: Columnar Storage & Data Warehouses**
 - **Reading List:**
-  - `00-theory/databases/columnar-databases.md` (Coming Soon 🔜)
+  - Columnar storage and data warehouses 🔜
 - **Milestone Deliverable:** Design an analytics pipeline utilizing Parquet files and an OLAP engine.
 
 ### Week 4: Replication & Partitioning
@@ -109,7 +109,7 @@ A rigorous 12-13 week plan (~18 hrs/week) tailored specifically for Staff, Princ
 
 **Day 24-25: Multi-Region Active-Active Architectures**
 - **Reading List:**
-  - `00-theory/databases/multi-region.md` (Coming Soon 🔜)
+  - `03-hld-concepts/multi-region-active-active/THEORY.md`
 - **Milestone Deliverable:** Design a multi-region user profile service handling split-brain scenarios and conflict resolution (e.g., CRDTs).
 
 **Day 26-27: Advanced Sharding Strategies**
@@ -137,30 +137,30 @@ A rigorous 12-13 week plan (~18 hrs/week) tailored specifically for Staff, Princ
 
 **Day 29-30: Two-Phase Commit (2PC) & Three-Phase Commit (3PC)**
 - **Reading List:**
-  - `00-theory/distributed-systems/2pc-3pc.md` (Coming Soon 🔜)
+  - `00-theory/distributed-systems/two-phase-and-three-phase-commit.md`
 - **Milestone Deliverable:** Identify the blocking problems in 2PC and how 3PC attempts to solve them (and why it still fails in network partitions).
 
 **Day 31-33: The Saga Pattern**
 - **Reading List:**
-  - `00-theory/microservices/saga-pattern.md` (Coming Soon 🔜)
+  - `03-hld-concepts/distributed-transactions-saga-outbox/THEORY.md`
 - **Milestone Deliverable:** Design a distributed order fulfillment process (Order -> Payment -> Inventory -> Shipping) using Choreography vs Orchestration.
 
 **Day 34-35: Outbox Pattern & Change Data Capture (CDC)**
 - **Reading List:**
-  - `00-theory/microservices/outbox-pattern.md` (Coming Soon 🔜)
-  - `00-theory/databases/cdc.md` (Coming Soon 🔜)
+  - `03-hld-concepts/distributed-transactions-saga-outbox/THEORY.md`
+  - Change Data Capture (CDC) standalone guide 🔜
 - **Milestone Deliverable:** Architect a reliable messaging system using Debezium (CDC) and the Outbox pattern to prevent dual-write failures.
 
 ### Week 6: Idempotency & Resiliency
 
 **Day 36-37: Designing Idempotent APIs**
 - **Reading List:**
-  - `00-theory/api-design/idempotency.md` (Coming Soon 🔜)
+  - `03-hld-concepts/idempotency/THEORY.md`
 - **Milestone Deliverable:** Create an API contract for a payment gateway utilizing Idempotency Keys and explain the lifecycle of a key.
 
 **Day 38-40: Circuit Breakers, Bulkheads, & Rate Limiting**
 - **Reading List:**
-  - `00-theory/resiliency/circuit-breaker.md` (Coming Soon 🔜)
+  - `03-hld-concepts/resilience-patterns/THEORY.md`
   - `06-genai-systems/README.md`
 - **Milestone Deliverable:** Define the configuration parameters (failure threshold, reset timeout) for a Circuit Breaker protecting a critical downstream payment service.
 
@@ -191,24 +191,24 @@ A rigorous 12-13 week plan (~18 hrs/week) tailored specifically for Staff, Princ
 
 **Day 45-47: Exactly-Once Semantics (EOS) in Streaming**
 - **Reading List:**
-  - `00-theory/distributed-systems/exactly-once-semantics.md` (Coming Soon 🔜)
+  - `03-hld-concepts/stream-processing/exactly-once-semantics.md`
 - **Milestone Deliverable:** Write a design doc explaining how transactional IDs and producer epochs enable EOS in Kafka.
 
 **Day 48-49: Real-time Data Pipelines & Stream Processing**
 - **Reading List:**
-  - `00-theory/data-engineering/stream-processing-frameworks.md` (Coming Soon 🔜)
+  - `03-hld-concepts/stream-processing/THEORY.md`
 - **Milestone Deliverable:** Design a real-time fraud detection pipeline using Flink and Kafka.
 
 ### Week 8: Advanced Streaming & Phase 4 Assessment
 
 **Day 50-52: Lambda vs Kappa Architectures**
 - **Reading List:**
-  - `00-theory/data-engineering/lambda-vs-kappa.md` (Coming Soon 🔜)
+  - Lambda vs. Kappa architectures 🔜
 - **Milestone Deliverable:** Compare the operational overhead of Lambda vs Kappa for a billion-event-per-day analytics platform.
 
 **Day 53-54: Handling Out-of-Order Events & Watermarks**
 - **Reading List:**
-  - `00-theory/data-engineering/event-time-and-watermarks.md` (Coming Soon 🔜)
+  - `03-hld-concepts/stream-processing/watermarks-and-event-time.md`
 - **Milestone Deliverable:** Implement (pseudocode) a tumbling window aggregator that handles late-arriving events using watermarks.
 
 **Day 55-56: Phase 4 Assessment**
@@ -231,29 +231,29 @@ A rigorous 12-13 week plan (~18 hrs/week) tailored specifically for Staff, Princ
 
 **Day 57-58: The Architecture Review Board (ARB)**
 - **Reading List:**
-  - `resources/interview-tips/architecture-review-defense.md` (Coming Soon 🔜)
+  - Architecture Review Board (ARB) defense guide 🔜
 - **Milestone Deliverable:** Prepare a 2-page pre-read document for an ARB defending a migration from a monolith to microservices.
 
 **Day 59-61: Cost Optimization & Capacity Planning**
 - **Reading List:**
-  - `resources/interview-tips/capacity-planning-and-cost.md` (Coming Soon 🔜)
+  - Capacity planning and cloud cost optimization 🔜
 - **Milestone Deliverable:** Create a cost-model for a multi-petabyte storage system comparing AWS S3, Glacier, and custom on-prem solutions.
 
 **Day 62-63: Build vs. Buy Decisions**
 - **Reading List:**
-  - `resources/interview-tips/build-vs-buy.md` (Coming Soon 🔜)
+  - Build vs. buy decision framework 🔜
 - **Milestone Deliverable:** Evaluate whether to use managed Kafka (Confluent Cloud) or self-hosted Kafka for a team of 10 engineers.
 
 ### Week 10: Organizational Leadership
 
 **Day 64-66: Engineering Strategy & Roadmapping**
 - **Reading List:**
-  - `resources/interview-tips/engineering-strategy.md` (Coming Soon 🔜)
+  - Engineering strategy and technical roadmapping 🔜
 - **Milestone Deliverable:** Draft a 6-month technical roadmap to deprecate a legacy billing system without disrupting revenue.
 
 **Day 67-68: Mentorship, Culture, & Conflict Resolution**
 - **Reading List:**
-  - `resources/interview-tips/staff-engineer-archetypes.md` (Coming Soon 🔜)
+  - Staff engineer archetypes, mentorship, and conflict resolution 🔜
 - **Milestone Deliverable:** Write a STAR response for a time you resolved a deep technical disagreement between two senior engineers.
 
 **Day 69-70: Phase 5 Assessment**
@@ -287,14 +287,14 @@ A rigorous 12-13 week plan (~18 hrs/week) tailored specifically for Staff, Princ
 
 **Day 76-77: Agentic Workflows & Tool Use**
 - **Reading List:**
-  - `06-genai-systems/02-llm-hld-projects/agentic-workflow-orchestrator/README.md` (Coming Soon 🔜)
+  - `06-genai-systems/02-llm-hld-projects/agentic-workflow-orchestrator/DESIGN.md`
 - **Milestone Deliverable:** Design the state management system for an autonomous coding agent that requires multi-step planning and execution.
 
 ### Week 12: GenAI Guardrails & Phase 6 Assessment
 
 **Day 78-79: GenAI Guardrails & Prompt Injection Defense**
 - **Reading List:**
-  - `06-genai-systems/00-concepts/genai-security-guardrails.md` (Coming Soon 🔜)
+  - `06-genai-systems/00-concepts/safety-governance/PROMPT-INJECTION-AND-GUARDRAILS.md`
 - **Milestone Deliverable:** Design a defense-in-depth pipeline (input sanitization, output evaluation) to prevent malicious prompt injection in a customer-facing chatbot.
 
 **Day 80-82: LLM Evaluation & Observability**
