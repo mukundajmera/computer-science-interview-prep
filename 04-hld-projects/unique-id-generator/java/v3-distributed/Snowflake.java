@@ -1,3 +1,5 @@
+package idgen.v3;
+
 public class Snowflake {
     private long workerId;
     private long sequence = 0;
