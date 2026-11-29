@@ -117,3 +117,5 @@ graph LR;
 ```
 *Multi-LoRA Serving*
 
+
+- [Multi-Tenant LoRA Serving Architecture](../../diagrams/lora_serve.mmd)

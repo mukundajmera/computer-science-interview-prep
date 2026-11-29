@@ -273,3 +273,5 @@ graph LR;
 ```
 *Time Per Output Token*
 
+
+- [Token Cost & Latency Budget Pipeline](../../diagrams/cross_cut_2.mmd)

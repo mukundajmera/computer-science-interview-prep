@@ -381,3 +381,6 @@ graph LR;
 ```
 *Agent Pattern*
 
+
+- [RAG Pattern Diagram](../../diagrams/gen_pat_rag.mmd)
+- [Agent Loop Pattern Diagram](../../diagrams/gen_pat_agent.mmd)
