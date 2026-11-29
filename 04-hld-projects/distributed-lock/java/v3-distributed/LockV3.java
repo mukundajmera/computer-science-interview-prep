@@ -1,3 +1,5 @@
+package lock.v3;
+
 public class LockV3 {
     private int token = 0;
     private boolean locked = false;
