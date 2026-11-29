@@ -2,6 +2,7 @@
  * Main game controller for Tic-Tac-Toe.
  */
 public class Game {
+    private final String gameId;
     private final Board board;
     private final Player[] players;
     private int currentPlayerIndex;
@@ -10,10 +11,15 @@ public class Game {
     private Position lastMove;
 
     public Game(Player player1, Player player2) {
-        this(player1, player2, Board.DEFAULT_SIZE);
+        this(null, player1, player2, Board.DEFAULT_SIZE);
     }
 
     public Game(Player player1, Player player2, int boardSize) {
+        this(null, player1, player2, boardSize);
+    }
+
+    public Game(String gameId, Player player1, Player player2, int boardSize) {
+        this.gameId = gameId;
         this.board = new Board(boardSize);
         this.players = new Player[]{player1, player2};
         this.winChecker = new WinChecker();
@@ -117,5 +123,9 @@ public class Game {
         state = GameState.NOT_STARTED;
         currentPlayerIndex = 0;
         lastMove = null;
+    }
+
+    public String getGameId() {
+        return gameId;
     }
 }

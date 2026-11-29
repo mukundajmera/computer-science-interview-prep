@@ -1,3 +1,5 @@
+package models;
+
 import enums.OrderStatus;
 import java.util.*;
 
