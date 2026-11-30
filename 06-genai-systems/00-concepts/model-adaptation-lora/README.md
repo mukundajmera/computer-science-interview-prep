@@ -117,3 +117,7 @@ graph LR;
 ```
 *Multi-LoRA Serving*
 
+## 📊 Diagrams
+
+- [LoRA architecture](../../diagrams/lora_arch.mmd) - shows LoRA's low-rank update: the input passes through the frozen pre-trained weight matrix and through the small A and B adapter matrices, and the two outputs are added.
+- [Multi-adapter LoRA serving](../../diagrams/lora_serve.mmd) - shows one base model serving many requests by swapping only the small adapter weights per request.

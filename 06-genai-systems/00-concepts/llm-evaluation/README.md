@@ -362,3 +362,7 @@ graph LR;
 ```
 *Online Evaluation Flow*
 
+## 📊 Diagrams
+
+- [Evaluation metrics](../../diagrams/llm_eval_metrics.mmd) - shows a response scored along two tracks: LLM-as-judge producing a qualitative score and exact match producing a strict metric.
+- [Online evaluation loop](../../diagrams/llm_eval_online.mmd) - shows online evaluation: implicit feedback from user interactions collected as telemetry and surfaced on a metrics dashboard.
