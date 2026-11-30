@@ -56,3 +56,8 @@ Common technologies involved:
 - [Database Replication](../database-replication/)
 - [Data Partitioning](../data-partitioning/)
 - [Write Scaling](../write-scaling/)
+
+## 📊 Diagrams
+
+- [Dual-write migration flow](./dual-write-migration-flow.mmd) - walks phase 1 of a live resharding migration: synchronous writes to the authoritative source database with best-effort asynchronous writes to the target.
+- [Cutover state machine](./sharding-cutover-fsm.mmd) - the resharding cutover as a state machine, from dual-write start through backfill and verification to the final read/write switchover.
