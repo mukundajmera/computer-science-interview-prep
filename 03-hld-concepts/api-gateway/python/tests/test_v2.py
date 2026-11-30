@@ -2,6 +2,11 @@ import unittest
 import hmac
 import hashlib
 import time
+import os
+import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
+
 from v2.gateway_v2 import GatewayV2, AuthFilter, RateLimitFilter
 
 class TestGatewayV2(unittest.TestCase):

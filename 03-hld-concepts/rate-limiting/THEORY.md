@@ -1,5 +1,7 @@
 # Rate Limiting
 
+**See also:** [Distributed Rate Limiting at Scale](../distributed-rate-limiting-scale/) - the deep dive on ultra-scale rate limiting architectures; this folder covers the foundational algorithms and interview Q&A.
+
 ## What is it?
 
 Rate limiting is a technique used to control the number of requests a client can make to a service within a specified time window. It protects services from being overwhelmed by too many requests and ensures fair resource allocation.

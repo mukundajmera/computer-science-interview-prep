@@ -1,4 +1,29 @@
-graph TD
-    Client --> API_Gateway
-    API_Gateway --> Service_A
-    API_Gateway --> Service_B
+flowchart LR
+    CL["Client (HTTP/2)"]
+    LB["L4/L7 Load Balancer (mTLS Termination)"]
+    E401["401 Unauthorized"]
+    JWKS["JWKS Cache / IdP"]
+    E429["429 Too Many Requests"]
+    RED[("Redis Cluster (Token Bucket)")]
+    SD["Service Discovery"]
+    E503["503 Service Unavailable"]
+    UP["Downstream Microservices"]
+    E502["502 / 504 Gateway Error"]
+
+    subgraph GatewayNode["Stateless Gateway Node (<10 ms P99 Filter Chain)"]
+        AUTH["1. Security / Auth Filter (JWT + Header Scrubbing)"] -->|"Valid Token"| RL["2. Rate Limit Filter (Local Token Batch)"]
+        RL -->|"Within Quota"| RT["3. Routing Filter (Path / Host Map)"]
+        RT -->|"Target Resolved"| CB["4. Circuit Breaker Filter (CLOSED / OPEN / HALF-OPEN)"]
+        CB -->|"CLOSED / HALF-OPEN"| PX["5. Proxy Execution (HTTP/2 to HTTP/1.1)"]
+    end
+
+    CL -->|"100k Peak QPS"| LB
+    LB -->|"Forward Request"| AUTH
+    AUTH -->|"Invalid / Expired"| E401
+    AUTH -->|"Cached JWKS (1 MB)"| JWKS
+    RL -->|"Quota Exceeded"| E429
+    RL -->|"Batch Refill (Lua Script)"| RED
+    RT -->|"Resolve Instances"| SD
+    CB -->|"OPEN: Fast-Fail"| E503
+    PX -->|"HTTP/1.1"| UP
+    PX -->|"Refused / Timeout"| E502

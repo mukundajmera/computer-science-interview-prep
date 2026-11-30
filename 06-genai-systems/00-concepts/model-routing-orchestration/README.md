@@ -208,3 +208,5 @@ graph LR;
 ```
 *Fallback Mechanism* ([source](../../diagrams/route_fallback.mmd))
 
+
+- [Multi-Tenant Isolation & Budget-Aware Routing](../../diagrams/cross_cut_4.mmd)

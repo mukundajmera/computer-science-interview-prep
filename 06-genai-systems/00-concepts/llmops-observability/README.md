@@ -443,3 +443,7 @@ Prompt leakage occurs when a user successfully convinces the LLM to output its o
 ## 35. Final Architectural Considerations
 
 The implementation of LLMOps requires a shift from reactive monitoring to proactive, continuous evaluation. The integration of robust OTel tracing, semantic caching, and strict CI/CD regression gates ensures that Generative AI applications remain secure, cost-effective, and aligned with user expectations. As the field matures, the standardizations around these practices will solidify, making the operationalization of foundation models as routine as traditional web services.
+
+### Diagram
+
+- [LLMOps Observability & Telemetry Signals](../../diagrams/cross_cut_3.mmd)

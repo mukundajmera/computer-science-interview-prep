@@ -21,3 +21,35 @@ The `v2-extended` version separates the concern of fetching prices from evaluati
 
 ### v3-optimized: Ring Buffer Store
 The `v3-optimized` version builds upon `v2-extended` by introducing a custom `RingBuffer` implementation for the `PriceHistoryStore`. This optimization bounds memory usage strictly by count rather than just a time-based retention sweep, ensuring stable heap usage under high-throughput conditions.
+
+## Key Design Decisions
+
+| Decision | Rationale | Alternative Rejected |
+|---|---|---|
+| Injected `Transport` for fetching | Deterministic tests; no real network in unit tests | Direct HTTP calls inside the collector |
+| Injected `Clock` for retention | Retention and crossing logic testable without sleeping | Wall-clock reads scattered through the store |
+| One alert per crossing | Prevents alert storms while a price stays past a threshold | Alert on every poll |
+| Drop out-of-order ticks | Keeps min/max history coherent without reordering cost | Buffer-and-reorder pipeline |
+| Ring buffer in v3 | Count-bounded memory under high tick volume | Time-only retention sweep |
+
+## Step-by-Step Plan
+
+1. v1: accept ticks via `recordPrice`, keep per-product summaries (min, max, current).
+2. v2: split collection from evaluation; add `PriceAlertSubscription` records, retention purge, and crossing detection.
+3. v3: swap the history store to the custom `RingBuffer` without changing the evaluation contract.
+4. Keep Java and Python behavior identical at every step; differences are naming only.
+
+## Risks and Mitigations
+
+- **Poll failures**: a merchant transport can fail; the collector treats failure as no tick, and tests simulate it deterministically via the injected transport.
+- **Subscription churn mid-tick**: evaluate subscriptions against a stable snapshot so an unsubscribe during evaluation cannot corrupt the pass.
+- **Threshold edge cases**: define crossing at the boundary exactly (crossing means moving from one side of the threshold to the other) and test both directions.
+- **Unbounded history**: v2 purges by retention window; v3 bounds by count; choose per deployment memory budget.
+
+## Test Strategy
+
+- Crossing fires exactly once, including the price hovering around the threshold across polls.
+- Out-of-order tick is dropped; max timestamp is unchanged.
+- Failed poll leaves state untouched; next successful poll resumes normally.
+- Unknown product tick is handled without corrupting known products.
+- Unsubscribe stops future alerts; existing history is unaffected.

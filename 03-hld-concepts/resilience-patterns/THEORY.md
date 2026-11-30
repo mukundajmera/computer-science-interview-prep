@@ -1,5 +1,7 @@
 # Resilience & Fault Tolerance Patterns
 
+**See also:** [Resilience](../resilience/) - the deep dive on cascading-failure defense (load shedding, graceful degradation); this folder is the pattern catalog and interview Q&A.
+
 ## 1. Anatomy of Cascading Failures
 Cascading failures occur when a failure in one part of a distributed system causes failures in other parts, leading to a system-wide outage. This typically starts with a localized issue (e.g., a slow database query or a network partition) that increases latency.
 - **Thread Pool Exhaustion**: As upstream services wait for the slow downstream service, their thread pools fill up with blocked threads. Once the thread pool is exhausted, the upstream service becomes unresponsive to its own clients, spreading the failure upwards.

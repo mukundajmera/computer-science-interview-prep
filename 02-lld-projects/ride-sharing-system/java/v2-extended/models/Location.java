@@ -1,3 +1,5 @@
+package models;
+
 /**
  * Location.java - GPS location.
  */

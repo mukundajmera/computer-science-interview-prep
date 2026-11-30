@@ -47,18 +47,3 @@ class PercentageSplit extends Split {
         return Math.round((totalAmount * percentage / 100.0) * 100.0) / 100.0;
     }
 }
-
-// Abstract Split class (duplicated for compilation)
-abstract class Split {
-    protected User user;
-
-    public Split(User user) {
-        this.user = user;
-    }
-
-    public User getUser() {
-        return user;
-    }
-
-    public abstract double getAmount();
-}

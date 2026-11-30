@@ -9,28 +9,16 @@ sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..',
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'v2-scaled')))
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'v3-distributed')))
 
-from live_comments_stream_service import LiveCommentsStreamService
 from live_comments_stream_service_v2 import LiveCommentsStreamServiceV2, ProjectionStore
 from distributed_live_comments_stream_service import DistributedLiveCommentsStreamService
 
 # V1 Dummy Implementation
-class DummyLiveCommentsStreamService:
-    def __init__(self):
-        self.comments = {}
-        self.id_counter = 1
-
-    def create(self, owner_id: str, payload: str) -> str:
-        obj_id = str(self.id_counter)
-        self.id_counter += 1
-        self.comments[obj_id] = payload
-        return obj_id
-
-    def get_by_id(self, object_id: str) -> Optional[str]:
-        return self.comments.get(object_id)
-
-    def mutate(self, object_id: str, mutation_payload: str, idempotency_key: str) -> None:
-        if object_id in self.comments:
-            self.comments[object_id] += mutation_payload
+from live_comments_stream_service import (
+    Comment,
+    InMemoryLiveCommentsStreamService,
+    Subscriber,
+    SubscriberStatus,
+)
 
 
 # V2 Dummy Implementation
@@ -137,13 +125,84 @@ class DummyDistributedLiveCommentsStreamService:
         return self.pubsub_topics
 
 
-def test_v1_basic():
-    service: LiveCommentsStreamService = DummyLiveCommentsStreamService()
-    obj_id = service.create("user1", "Hello V1")
-    assert service.get_by_id(obj_id) == "Hello V1"
+class LiveCommentsV1Test(unittest.TestCase):
+    """Real v1 core: per-stream log, fan-out backpressure, replay cursor."""
 
-    service.mutate(obj_id, " - appended", "key1")
-    assert service.get_by_id(obj_id) == "Hello V1 - appended"
+    def test_boundary_create_get_mutate(self):
+        service = InMemoryLiveCommentsStreamService()
+        comment_id = service.create("alice", "hello stream")
+        self.assertEqual("hello stream", service.get_by_id(comment_id))
+
+        service.mutate(comment_id, "edited body", "key-1")
+        self.assertEqual("edited body", service.get_by_id(comment_id))
+        # Replaying the same idempotency key is a no-op.
+        service.mutate(comment_id, "second edit", "key-1")
+        self.assertEqual("edited body", service.get_by_id(comment_id))
+        self.assertIsNone(service.get_by_id("no-such-id"))
+
+    def test_fanout_reaches_subscribers_in_order(self):
+        service = InMemoryLiveCommentsStreamService()
+        fast = Subscriber("fast", 10)
+        service.subscribe("s1", fast)
+        first = service.post_comment("s1", "alice", "c1")
+        service.post_comment("s1", "bob", "c2")
+        delivered = fast.poll()
+        self.assertEqual(["c1", "c2"], [c.body for c in delivered])
+        self.assertEqual("p01:000000000001", first.cursor)
+
+    def test_backpressure_lags_slow_subscriber_only(self):
+        service = InMemoryLiveCommentsStreamService()
+        slow = Subscriber("slow", 2)
+        fast = Subscriber("fast", 10)
+        service.subscribe("s1", slow)
+        service.subscribe("s1", fast)
+        for i in range(3):
+            service.post_comment("s1", "alice", f"c{i}")
+        # slow overflowed its 2-slot queue on the third comment.
+        self.assertEqual(SubscriberStatus.LAGGED, slow.status)
+        self.assertEqual([], slow.poll())
+        self.assertEqual(SubscriberStatus.ACTIVE, fast.status)
+        self.assertEqual(3, len(fast.poll()))
+        # A lagged subscriber receives nothing until it resumes.
+        service.post_comment("s1", "alice", "c3")
+        self.assertEqual(0, slow.pending_count())
+
+    def test_lagged_subscriber_catches_up_via_replay(self):
+        service = InMemoryLiveCommentsStreamService()
+        slow = Subscriber("slow", 2)
+        service.subscribe("s1", slow)
+        cursors = [service.post_comment("s1", "alice", f"c{i}").cursor for i in range(3)]
+        self.assertEqual(SubscriberStatus.LAGGED, slow.status)
+
+        # Resume from the last cursor it saw (the first one it queued).
+        replay = service.replay("s1", cursors[0], 100)
+        self.assertFalse(replay.gap)
+        self.assertEqual(["c1", "c2"], [c.body for c in replay.comments])
+        slow.resume()
+        service.post_comment("s1", "alice", "c3")
+        self.assertEqual(["c3"], [c.body for c in slow.poll()])
+
+    def test_replay_from_oldest_and_limit(self):
+        service = InMemoryLiveCommentsStreamService()
+        for i in range(5):
+            service.post_comment("s1", "alice", f"c{i}")
+        replay = service.replay("s1", None, 3)
+        self.assertEqual(["c0", "c1", "c2"], [c.body for c in replay.comments])
+
+    def test_replay_reports_gap_when_cursor_evicted(self):
+        service = InMemoryLiveCommentsStreamService()
+        first = service.post_comment("s1", "alice", "c0")
+        for i in range(1, 2100):  # exceed the 2000-comment retention window
+            service.post_comment("s1", "alice", f"c{i}")
+        replay = service.replay("s1", first.cursor, 10)
+        self.assertTrue(replay.gap)
+        self.assertEqual([], replay.comments)
+
+    def test_moderation_hides_comment_from_reads(self):
+        service = InMemoryLiveCommentsStreamService()
+        comment_id = service.create("alice", "spam")
+        service.set_visible(comment_id, False)
+        self.assertIsNone(service.get_by_id(comment_id))
 
 
 def test_v2_scaled():

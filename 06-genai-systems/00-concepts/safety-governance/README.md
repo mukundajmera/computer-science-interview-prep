@@ -307,3 +307,5 @@ graph LR;
 ```
 *Red Teaming Process* ([source](../../diagrams/safety_gov_redteam.mmd))
 
+
+- [End-to-End Request Path with Guardrails](../../diagrams/cross_cut_1.mmd)

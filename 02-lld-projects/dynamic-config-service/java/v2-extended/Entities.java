@@ -73,23 +73,49 @@ class FeatureFlag {
     private final String key;
     private final Variant defaultVariant;
     private final List<Rule> rules;
+    private final int rolloutPercentage;
+    private final Map<String, Variant> tenantOverrides;
 
     public FeatureFlag(String key, Variant defaultVariant, List<Rule> rules) {
+        this(key, defaultVariant, rules, 100, new HashMap<>());
+    }
+
+    public FeatureFlag(String key, Variant defaultVariant, List<Rule> rules,
+                       int rolloutPercentage, Map<String, Variant> tenantOverrides) {
         this.key = key;
         this.defaultVariant = defaultVariant;
         this.rules = rules == null ? new ArrayList<>() : rules;
+        this.rolloutPercentage = rolloutPercentage;
+        this.tenantOverrides = tenantOverrides == null ? new HashMap<>() : tenantOverrides;
     }
 
-    public Variant evaluate(UserContext context) {
+    public Variant evaluateRules(UserContext context) {
         for (Rule rule : rules) {
             if (rule.matches(context)) {
                 return rule.getResult();
             }
         }
-        return defaultVariant;
+        return null;
+    }
+
+    public Variant evaluate(UserContext context) {
+        Variant ruleResult = evaluateRules(context);
+        return ruleResult != null ? ruleResult : defaultVariant;
     }
 
     public String getKey() {
         return key;
+    }
+
+    public Variant getDefaultVariant() {
+        return defaultVariant;
+    }
+
+    public int getRolloutPercentage() {
+        return rolloutPercentage;
+    }
+
+    public Map<String, Variant> getTenantOverrides() {
+        return tenantOverrides;
     }
 }

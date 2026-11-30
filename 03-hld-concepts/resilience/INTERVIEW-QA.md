@@ -1,5 +1,7 @@
 # Interview Questions: Resilience
 
+**See also:** [Resilience & Fault Tolerance Patterns](../resilience-patterns/) - the pattern catalog (circuit breakers, retries, bulkheads); this folder is the deep dive on cascading-failure defense.
+
 Covers the folder's page on [cascading failure defense](cascading-failure-defense.md).
 
 ## Core Concepts
