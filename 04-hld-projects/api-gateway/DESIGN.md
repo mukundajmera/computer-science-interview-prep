@@ -93,6 +93,8 @@ GET /.well-known/jwks.json (Upstream dependency)
 
 ### Architecture Diagram
 
+- [Architecture Diagram Source](./diagrams/architecture.mmd)
+
 ```mermaid
 flowchart LR
     CL["Client (HTTP/2)"] --> LB["L4/L7 Load Balancer (mTLS Termination)"]

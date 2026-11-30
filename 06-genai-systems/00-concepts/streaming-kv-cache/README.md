@@ -321,3 +321,5 @@ graph LR;
 ```
 *PagedAttention Pattern*
 
+
+- [PagedAttention KV-Cache Diagram](../../diagrams/kv_cache_paged.mmd)

@@ -364,3 +364,5 @@ graph TD;
 ```
 *Retrieval Metrics Comparison*
 
+
+- [RAG Evaluation Metrics Diagram](../../diagrams/rag-eval-metrics.mmd)
