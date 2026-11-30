@@ -1,6 +1,10 @@
 import { slugToTitle } from "@/lib/utils";
 import { CODING_SUPPORT_DIRS } from "@/content/coding-policy";
-import { listDirs, listMarkdownFiles, fileExists } from "./loader";
+import { listDirs, listMarkdownFiles, fileExists, loadFile } from "./loader";
+import {
+  parseLearningFrontmatter,
+  type LearningMetadata,
+} from "./learning-metadata";
 import {
   filterAllowedPortalSourcePath,
   isBlockedBySourceProvenance,
@@ -378,4 +382,65 @@ export function buildRegistry(): ContentRegistry {
   };
 
   return _cachedRegistry;
+}
+
+/** Memoized learning metadata keyed by repo-relative markdown path */
+let _cachedLearningMetadata: Record<string, LearningMetadata> | null = null;
+
+/**
+ * Learning metadata for every content page that carries the optional
+ * frontmatter (resources/LEARNING-METADATA.md). Pages without frontmatter
+ * are absent from the map, so today's behavior is the default.
+ */
+export function getLearningMetadataByPath(): Record<string, LearningMetadata> {
+  if (_cachedLearningMetadata) return _cachedLearningMetadata;
+
+  const registry = buildRegistry();
+  const collected: Record<string, LearningMetadata> = {};
+  const collect = (path: string | null) => {
+    if (!path || collected[path] !== undefined) return;
+    const raw = loadFile(path);
+    if (raw === null) return;
+    const meta = parseLearningFrontmatter(raw);
+    if (meta) collected[path] = meta;
+  };
+
+  for (const t of registry.theory) collect(t.markdownFile);
+  for (const p of registry.patterns) {
+    collect(p.docs.readme);
+    collect(p.docs.theory);
+  }
+  for (const l of registry.lldProjects) {
+    collect(l.docs.problem);
+    collect(l.docs.design);
+  }
+  for (const c of registry.hldConcepts) {
+    collect(c.docs.theory);
+    collect(c.docs.interviewQA);
+  }
+  for (const h of registry.hldProjects) {
+    collect(h.docs.problem);
+    collect(h.docs.design);
+  }
+  for (const g of registry.genaiConcepts) collect(g.markdownFile);
+  for (const g of registry.genaiLLD) {
+    collect(g.docs.problem);
+    collect(g.docs.design);
+  }
+  for (const g of registry.genaiHLD) {
+    collect(g.docs.problem);
+    collect(g.docs.design);
+  }
+  for (const c of registry.codingTopics) collect(c.markdownFile);
+  for (const s of registry.caseStudies) collect(s.markdownFile);
+
+  _cachedLearningMetadata = collected;
+  return collected;
+}
+
+/** Learning metadata for one page, or null when it has none */
+export function getLearningMetadataForPath(
+  markdownFile: string
+): LearningMetadata | null {
+  return getLearningMetadataByPath()[markdownFile] ?? null;
 }

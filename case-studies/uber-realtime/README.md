@@ -1,3 +1,12 @@
+---
+minutes: 30
+difficulty: 3
+prerequisites:
+  - 00-theory/distributed-systems/fallacies-of-distributed-computing.md
+tags:
+  - case-study
+  - realtime
+---
 # Uber Real-time Matching Architecture
 
 A deep-dive into how Uber built their real-time driver-rider matching system to handle 100M+ rides per month.
