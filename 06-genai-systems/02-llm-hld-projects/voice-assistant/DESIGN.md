@@ -44,3 +44,8 @@ See the diagrams directory for detailed Mermaid visualizations.
 ## Section: Gateway Architecture
 
 The design centers around a WebRTC gateway deployed at edge PoPs. This gateway handles media negotiation and forwards audio streams to a centralized processing cluster via gRPC. The processing cluster orchestrates the ASR, LLM, and TTS services. We employ an event-driven architecture to manage asynchronous tasks such as user barge-in. State is maintained in a fast in-memory store like Redis (sub-millisecond latency [Source: Redis Documentation]) to track session contexts, enabling seamless conversation flow even if underlying microservices scale dynamically up to 1,000 nodes [Source: K8s Autoscaling Benchmarks].
+
+## 📊 Diagrams
+
+- [Edge placement](./diagrams/edge_placement.mmd) - shows user traffic routed to a nearby edge PoP for low-latency voice processing.
+- [Interruption sequence](./diagrams/interruption_sequence.mmd) - shows the barge-in sequence: a user interruption over WebRTC propagating to stop playback and generation.

@@ -468,3 +468,8 @@ Search is not a "set and forget" feature. To ensure the platform delivers the be
 - **A/B Testing Framework:** The API Gateway can route a percentage of traffic (e.g., 10%) to a "B" variant of the retrieval pipeline. This variant might use a different chunking strategy, a different embedding model, or a different `alpha` weight for Reciprocal Rank Fusion (RRF).
 - **Implicit Feedback Capture:** The platform tracks the `query_id` and the returned `chunk_ids`. If the downstream LLM application uses Chunk #2 to generate its answer (and cites it), the platform logs this as a positive interaction for Chunk #2.
 - **Statistical Significance:** After a week of A/B testing, the data science team compares the Click-Through Rate (CTR) or Citation Rate of the A and B pipelines to determine if the new tuning parameters should be rolled out globally.
+
+## 📊 Diagrams
+
+- [Index lifecycle](./diagrams/index-lifecycle.mmd) - shows the index job lifecycle as a state machine, from received through parsing and chunking toward a searchable index.
+- [Retrieval flow](./diagrams/retrieval-flow.mmd) - traces a retrieval request from the client through the API gateway to the retrieval service.
