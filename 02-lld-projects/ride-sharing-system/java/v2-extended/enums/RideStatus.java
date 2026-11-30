@@ -1,3 +1,5 @@
+package enums;
+
 /**
  * RideStatus.java - Status of a ride.
  */

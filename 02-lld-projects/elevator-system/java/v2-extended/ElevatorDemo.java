@@ -10,12 +10,6 @@ public class ElevatorDemo {
         ElevatorSystem.resetInstance();
         ElevatorSystem system = ElevatorSystem.getInstance(15, 3);
 
-        // Add observer
-        system.addObserverToAll(new DisplayPanel("Lobby"));
-
-        // Set SCAN dispatcher
-        system.setDispatcher(new SCANDispatcher());
-
         system.displayStatus();
 
         // Requests from different floors
