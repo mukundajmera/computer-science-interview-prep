@@ -1,5 +1,7 @@
 # Circuit Breaker
 
+> **See also:** [Circuit Breaker Engine](../circuit-breaker-engine/PROBLEM.md) - this project covers the classic three-state circuit breaker (CLOSED / OPEN / HALF_OPEN) with sliding-window thresholds; the engine sibling widens the scope to a general resilience wrapper around arbitrary callables with fallback responses.
+
 ## Problem Statement
 
 Design a Circuit Breaker engine that monitors external service calls, tracks failure rates and slow call rates, and automatically prevents subsequent calls to a failing service to prevent cascading failures.
