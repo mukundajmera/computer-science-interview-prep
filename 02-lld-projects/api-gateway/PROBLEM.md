@@ -1,5 +1,7 @@
 # Problem Statement: API Gateway
 
+> **See also:** [API Gateway Middleware](../api-gateway-middleware/PROBLEM.md) - this project covers the full gateway surface (routing, rate limiting, fault tolerance); the middleware sibling zooms into the filter-chain pipeline itself: request/response mutation and short-circuiting.
+
 Design and implement a low-level API Gateway that proxies client requests to backend services. 
 The system should demonstrate core API Gateway patterns, including routing, filtering, rate limiting, and fault tolerance via circuit breakers.
 

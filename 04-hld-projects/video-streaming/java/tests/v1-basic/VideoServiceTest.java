@@ -1,112 +1,109 @@
 package video.v1;
 
 import org.junit.jupiter.api.Test;
+import java.util.List;
 import java.util.Optional;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.UUID;
 import static org.junit.jupiter.api.Assertions.*;
 
+/** Tests the REAL v1 core in java/v1-basic (no local fakes). */
 class VideoServiceTest {
 
-    static class InMemoryVideoService implements VideoService {
-        private final Map<String, UploadSession> sessions = new HashMap<>();
-        private final Map<String, Video> videos = new HashMap<>();
-        private final Map<String, Manifest> manifests = new HashMap<>();
+    private InMemoryVideoService newService() {
+        return new InMemoryVideoService();
+    }
 
-        @Override
-        public UploadSession initUpload(InitUploadCommand command) {
-            String sessionId = UUID.randomUUID().toString();
-            String videoId = UUID.randomUUID().toString();
-            UploadSession session = new UploadSession(sessionId, videoId, UploadStatus.INITIATED, command.expectedParts, 0);
-            sessions.put(sessionId, session);
-            videos.put(videoId, new Video(videoId, command.ownerId, UploadStatus.INITIATED));
-            return session;
-        }
-
-        @Override
-        public UploadSession uploadPart(String sessionId, int partNumber, String etag) {
-            UploadSession session = sessions.get(sessionId);
-            if (session == null) {
-                throw new IllegalArgumentException("Session not found");
-            }
-            
-            UploadSession updated = new UploadSession(sessionId, session.videoId, 
-                UploadStatus.PARTIAL, session.expectedParts, session.uploadedParts + 1);
-            sessions.put(sessionId, updated);
-            return updated;
-        }
-
-        @Override
-        public Video completeUpload(String sessionId, String idempotencyKey) {
-            UploadSession session = sessions.get(sessionId);
-            if (session == null) {
-                throw new IllegalArgumentException("Session not found");
-            }
-            
-            Video video = videos.get(session.videoId);
-            Video updatedVideo = new Video(video.videoId, video.ownerId, UploadStatus.READY);
-            videos.put(session.videoId, updatedVideo);
-            
-            manifests.put(session.videoId, new Manifest(session.videoId, "/path/to/" + session.videoId, "ready"));
-            
-            return updatedVideo;
-        }
-
-        @Override
-        public Optional<Manifest> getManifest(String videoId) {
-            return Optional.ofNullable(manifests.get(videoId));
-        }
+    private Video readyVideo(InMemoryVideoService svc) {
+        UploadSession session = svc.initUpload(new InitUploadCommand("owner1", "title", 1_000_000L, 3));
+        svc.uploadPart(session.sessionId, 1, "etag-1");
+        svc.uploadPart(session.sessionId, 2, "etag-2");
+        svc.uploadPart(session.sessionId, 3, "etag-3");
+        return svc.completeUpload(session.sessionId, "complete-1");
     }
 
     @Test
-    void testInitUpload() {
-        VideoService service = new InMemoryVideoService();
-        InitUploadCommand cmd = new InitUploadCommand("user-1", "My Video", 10000L, 5);
-        
-        Object resultObj = service.initUpload(cmd);
-        assertTrue(resultObj instanceof UploadSession);
-        UploadSession session = (UploadSession) resultObj;
-        
+    void testChunkedUploadTracksParts() {
+        InMemoryVideoService svc = newService();
+        UploadSession session = svc.initUpload(new InitUploadCommand("owner1", "t", 100L, 2));
         assertEquals(UploadStatus.INITIATED, session.status);
-        assertEquals(5, session.expectedParts);
         assertEquals(0, session.uploadedParts);
-        assertNotNull(session.sessionId);
-        assertNotNull(session.videoId);
-    }
 
-    @Test
-    void testUploadPart() {
-        VideoService service = new InMemoryVideoService();
-        InitUploadCommand cmd = new InitUploadCommand("user-1", "My Video", 10000L, 5);
-        UploadSession initialSession = service.initUpload(cmd);
-        
-        Object resultObj = service.uploadPart(initialSession.sessionId, 1, "etag-1");
-        assertTrue(resultObj instanceof UploadSession);
-        UploadSession session = (UploadSession) resultObj;
-        
+        session = svc.uploadPart(session.sessionId, 1, "etag-a");
         assertEquals(UploadStatus.PARTIAL, session.status);
         assertEquals(1, session.uploadedParts);
-        assertEquals(initialSession.sessionId, session.sessionId);
+        // re-upload replaces, does not double count
+        session = svc.uploadPart(session.sessionId, 1, "etag-b");
+        assertEquals(1, session.uploadedParts);
     }
 
     @Test
-    void testCompleteUpload() {
-        VideoService service = new InMemoryVideoService();
-        InitUploadCommand cmd = new InitUploadCommand("user-1", "My Video", 10000L, 5);
-        UploadSession initialSession = service.initUpload(cmd);
-        service.uploadPart(initialSession.sessionId, 1, "etag-1");
-        
-        Object resultObj = service.completeUpload(initialSession.sessionId, "key-123");
-        assertTrue(resultObj instanceof Video);
-        Video video = (Video) resultObj;
-        
+    void testUploadPartValidation() {
+        InMemoryVideoService svc = newService();
+        UploadSession session = svc.initUpload(new InitUploadCommand("owner1", "t", 100L, 2));
+        assertThrows(IllegalArgumentException.class, () -> svc.uploadPart(session.sessionId, 0, "e"));
+        assertThrows(IllegalArgumentException.class, () -> svc.uploadPart(session.sessionId, 3, "e"));
+        assertThrows(IllegalArgumentException.class, () -> svc.uploadPart(session.sessionId, 1, ""));
+        assertThrows(IllegalArgumentException.class, () -> svc.uploadPart("nope", 1, "e"));
+    }
+
+    @Test
+    void testCompleteRequiresAllParts() {
+        InMemoryVideoService svc = newService();
+        UploadSession session = svc.initUpload(new InitUploadCommand("owner1", "t", 100L, 2));
+        svc.uploadPart(session.sessionId, 1, "etag-1");
+        assertThrows(IllegalStateException.class,
+                () -> svc.completeUpload(session.sessionId, "k1"));
+        assertFalse(svc.getManifest(session.videoId).isPresent());  // not READY
+    }
+
+    @Test
+    void testCompleteIsIdempotentPerKey() {
+        InMemoryVideoService svc = newService();
+        Video video = readyVideo(svc);
         assertEquals(UploadStatus.READY, video.status);
-        assertEquals(initialSession.videoId, video.videoId);
-        assertEquals("user-1", video.ownerId);
-        
-        Optional<Manifest> manifestOpt = service.getManifest(video.videoId);
-        assertTrue(manifestOpt.isPresent());
-        assertEquals("ready", manifestOpt.get().state);
+        Video replay = svc.completeUpload("any-session", "complete-1");  // same key
+        assertEquals(video.videoId, replay.videoId);  // same video, no re-processing
+    }
+
+    @Test
+    void testManifestAndRenditionLadder() {
+        InMemoryVideoService svc = newService();
+        Video video = readyVideo(svc);
+        Optional<Manifest> manifest = svc.getManifest(video.videoId);
+        assertTrue(manifest.isPresent());
+        assertEquals("ready", manifest.get().state);
+        assertEquals("/videos/" + video.videoId + "/master.m3u8", manifest.get().path);
+
+        List<Rendition> renditions = svc.listRenditions(video.videoId);
+        assertEquals(5, renditions.size());
+        assertEquals("240p", renditions.get(0).name);
+        assertEquals(400L, renditions.get(0).bitrateKbps);
+        assertEquals("1080p", renditions.get(4).name);
+    }
+
+    @Test
+    void testAdaptiveBitrateSelection() {
+        InMemoryVideoService svc = newService();
+        Video video = readyVideo(svc);
+        assertEquals("240p", svc.selectRendition(video.videoId, 100).get().name);    // floor
+        assertEquals("240p", svc.selectRendition(video.videoId, 400).get().name);    // exact
+        assertEquals("480p", svc.selectRendition(video.videoId, 2000).get().name); // highest <= bw
+        assertEquals("1080p", svc.selectRendition(video.videoId, 50_000).get().name);
+    }
+
+    @Test
+    void testUnknownVideo() {
+        InMemoryVideoService svc = newService();
+        assertFalse(svc.getManifest("nope").isPresent());
+        assertTrue(svc.listRenditions("nope").isEmpty());
+        assertFalse(svc.selectRendition("nope", 10_000).isPresent());
+    }
+
+    @Test
+    void testInitUploadValidation() {
+        InMemoryVideoService svc = newService();
+        assertThrows(IllegalArgumentException.class,
+                () -> svc.initUpload(new InitUploadCommand("o", "t", 0L, 1)));
+        assertThrows(IllegalArgumentException.class,
+                () -> svc.initUpload(new InitUploadCommand("o", "t", 100L, 0)));
     }
 }

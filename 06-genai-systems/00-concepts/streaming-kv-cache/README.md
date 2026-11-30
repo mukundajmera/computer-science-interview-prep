@@ -321,3 +321,7 @@ graph LR;
 ```
 *PagedAttention Pattern*
 
+## 📊 Diagrams
+
+- [KV cache flow](../../diagrams/kv_cache_flow.mmd) - shows the inference path: prompt prefill generates the KV cache, then the decode phase streams tokens while reusing it.
+- [Paged KV cache](../../diagrams/kv_cache_paged.mmd) - shows paged attention: logical KV blocks mapped through a page table onto physical blocks, so memory is allocated in pages instead of contiguous spans.

@@ -381,3 +381,7 @@ graph LR;
 ```
 *Agent Pattern*
 
+## 📊 Diagrams
+
+- [Agent pattern](../../diagrams/gen_pat_agent.mmd) - the agent pattern at a glance: a task flows to an agent that reaches for tools to complete it.
+- [RAG pattern](../../diagrams/gen_pat_rag.mmd) - the retrieval-augmented generation pattern at a glance: a query flows through retrieval before generation.

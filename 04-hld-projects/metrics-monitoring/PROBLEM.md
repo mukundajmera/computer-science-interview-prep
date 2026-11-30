@@ -1,5 +1,7 @@
 # Metrics Monitoring
 
+> **See also:** [Real-Time Metrics Platform](../realtime-metrics-platform/PROBLEM.md) - this project is the baseline monitoring platform (ingest, dashboards, threshold alerts at bounded latency); the sibling is the advanced version with higher ingest rates, stream-processing controls, and retention tiers.
+
 ## Problem Statement
 
 Design a monitoring platform that ingests metrics, serves dashboards, and evaluates threshold alerts with bounded latency.

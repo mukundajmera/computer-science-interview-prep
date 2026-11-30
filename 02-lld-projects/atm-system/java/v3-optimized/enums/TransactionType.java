@@ -1,4 +1,3 @@
-package enums;
 
 /**
  * TransactionType.java - Types of ATM transactions.

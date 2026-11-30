@@ -4,6 +4,9 @@
 
 Multi-region active-active runs independent read and write stacks across two or more geographic regions at the same time. Users connect to a nearby region for low-latency reads and writes, and another region absorbs traffic if a region fails. The core trade-off is physics versus coordination: accepting local writes avoids cross-ocean round trips (80–250 ms), so replication runs asynchronously and the system must handle stale reads, concurrent write conflicts, and split-brain partitions.
 
+> Runnable standard-library demos of the conflict-resolution strategies below (Java 11+, Python 3.8+): [ConflictResolutionDemo.java](java/ConflictResolutionDemo.java), [conflict_resolution_demo.py](python/conflict_resolution_demo.py).
+
+
 ## 🎯 What Problem It Solves
 
 - **Primary bottleneck or design pressure:** Single-region architectures suffer high round-trip latency for distant users and lose write availability during a regional outage.

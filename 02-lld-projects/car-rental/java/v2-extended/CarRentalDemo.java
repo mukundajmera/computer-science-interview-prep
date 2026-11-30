@@ -1,7 +1,3 @@
-import models.Customer;
-import enums.VehicleType;
-import models.Reservation;
-import models.Vehicle;
 import java.time.LocalDate;
 
 public class CarRentalDemo {

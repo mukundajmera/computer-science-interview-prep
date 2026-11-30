@@ -295,7 +295,7 @@ The meta-lesson for interviews and for real systems: durable architectures are t
 
 ## 16. Sources
 
-- "How Discord Stores Billions of Messages", Discord Engineering Blog, 2017 — the Cassandra data model: Snowflake-style IDs, channel-and-time-bucket partitioning, the move off the launch database.
-- "How Discord Stores Trillions of Messages", Discord Engineering Blog, 2023 — the ScyllaDB migration, the Rust data-services layer, request coalescing, and the operational motivations (GC pauses, repair cost, tombstones).
+- "How Discord Stores Billions of Messages", Discord Engineering Blog, 2017 — the Cassandra data model: Snowflake-style IDs, channel-and-time-bucket partitioning, the move off the launch database. <https://discord.com/blog/how-discord-stores-billions-of-messages>
+- "How Discord Stores Trillions of Messages", Discord Engineering Blog, 2023 — the ScyllaDB migration, the Rust data-services layer, request coalescing, and the operational motivations (GC pauses, repair cost, tombstones). <https://discord.com/blog/how-discord-stores-trillions-of-messages>
 
 All specific figures in this case study ("billions" in 2017, "trillions" in 2023) come from these two posts. Everything else numeric is either qualitative or a labelled estimate with its arithmetic shown. No text was copied from the sources.

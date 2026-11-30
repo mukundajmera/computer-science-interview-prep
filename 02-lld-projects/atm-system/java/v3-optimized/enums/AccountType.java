@@ -1,4 +1,3 @@
-package enums;
 
 /**
  * AccountType.java - Types of bank accounts.

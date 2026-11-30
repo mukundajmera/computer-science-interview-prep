@@ -1,4 +1,3 @@
-package enums;
 
 /**
  * ATMStateType.java - ATM machine states for State Pattern.

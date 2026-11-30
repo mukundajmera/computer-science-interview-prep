@@ -35,8 +35,11 @@ CHECKS = [
     Check(
         "check_portal",
         ("npm", "--prefix", "apps/portal", "run", "lint"),
-        "Run portal lint. Use npm run build separately for full portal build evidence.",
+        "Run portal lint. The Portal Pages workflow already runs this on every "
+        "pull request, so it is a non-default probe here; use --only check_portal "
+        "to run it on demand.",
         required_tool="npm",
+        default=False,
     ),
     Check(
         "check_python_smoke",
@@ -63,9 +66,8 @@ CHECKS = [
             "06-genai-systems/01-llm-lld-projects/embedding-service/python/tests",
             "-q",
         ),
-        "Run the non-default GenAI Python regression gate tracked as known debt.",
+        "Run the GenAI Python regression gate for the embedding-service project.",
         required_tool="python3",
-        default=False,
     ),
     Check(
         "check_java_smoke",
@@ -74,6 +76,13 @@ CHECKS = [
         required_tool="python3",
         default=False,
         blocked_patterns=("BLOCKED ",),
+    ),
+    Check(
+        "check_java_all_compile",
+        ("python3", "scripts/check_java_all_compile.py"),
+        "Compile every Java version folder into a temp directory when javac is available.",
+        required_tool="python3",
+        default=False,
     ),
     Check(
         "check_markdown_links",

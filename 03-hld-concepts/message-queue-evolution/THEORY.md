@@ -63,3 +63,9 @@ Message queue architectures have evolved significantly to address increasing req
 3. If a Kafka partition is completely full on disk, what happens and how do you recover?
 4. How does Pulsar achieve "zero rebalancing" when adding a new storage node?
 5. Design a system that needs both complex message routing and 3-year data retention. Which Gen would you pick and why?
+
+## 📊 Diagrams
+
+- [Kafka partition logs](./diagrams/kafka-partition-logs.mmd) - shows a Kafka topic split into partition logs, each an ordered append-only sequence that consumer-group members consume independently.
+- [Pulsar tiered storage](./diagrams/pulsar-tiered-storage.mmd) - shows Pulsar's separation of stateless compute brokers from storage, with completed segments offloaded to cheaper tiers.
+- [RabbitMQ topic-exchange routing](./diagrams/rabbitmq-exchange-routing.mmd) - shows a RabbitMQ topic exchange routing messages like `order.created` and `user.signup` to queues by binding pattern.

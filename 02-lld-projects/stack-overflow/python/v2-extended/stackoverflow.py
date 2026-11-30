@@ -1,4 +1,5 @@
-"""Stack Overflow Python Module."""
+"""Stack Overflow Python Module - v2 Extended.
+Adds comments on questions/answers and score-ranked top questions."""
 from enum import Enum
 from typing import Dict, List
 from datetime import datetime
@@ -15,6 +16,14 @@ class User:
     def add_reputation(self, points: int): self.reputation += points
     def __str__(self): return f"User[{self.username}, Rep: {self.reputation}]"
 
+class Comment:
+    """A text comment attached to a question or an answer."""
+    def __init__(self, author: User, text: str):
+        self.author = author
+        self.text = text
+        self.created_at = datetime.now()
+    def __str__(self): return f"{self.author.username}: {self.text}"
+
 class Answer:
     def __init__(self, id: str, content: str, author: User):
         self.id = id
@@ -23,6 +32,8 @@ class Answer:
         self.created_at = datetime.now()
         self.votes = 0
         self.is_accepted = False
+        self.comments: List[Comment] = []
+    def add_comment(self, c: Comment): self.comments.append(c)
     def vote(self, value: int): self.votes += value; self.author.add_reputation(value * 10)
     def accept(self): self.is_accepted = True; self.author.add_reputation(15)
     def __str__(self): return f"A[{self.id}]: by {self.author.username} (votes: {self.votes}{'✓' if self.is_accepted else ''})"
@@ -37,6 +48,8 @@ class Question:
         self.answers: List[Answer] = []
         self.tags: set = set()
         self.votes = 0
+        self.comments: List[Comment] = []
+    def add_comment(self, c: Comment): self.comments.append(c)
     def vote(self, value: int): self.votes += value; self.author.add_reputation(value * 5)
     def add_answer(self, a: Answer): self.answers.append(a)
     def __str__(self): return f"Q[{self.id}]: {self.title} (votes: {self.votes}, answers: {len(self.answers)})"
@@ -86,6 +99,18 @@ class StackOverflowService:
         a = self.answers.get(answer_id)
         if a: a.accept()
     
+    def add_comment(self, user_id: str, post_id: str, text: str) -> Comment:
+        user = self.users.get(user_id)
+        post = self.questions.get(post_id) if post_id.startswith("Q-") else self.answers.get(post_id)
+        if not user or not post: return None
+        c = Comment(user, text)
+        post.add_comment(c)
+        return c
+
+    def get_top_questions(self, count: int) -> List[Question]:
+        """Questions ranked by score, highest first, capped at count."""
+        return sorted(self.questions.values(), key=lambda q: q.votes, reverse=True)[:count]
+
     def search(self, keyword: str) -> List[Question]:
         kw = keyword.lower()
         return [q for q in self.questions.values() if kw in q.title.lower() or kw in q.content.lower()]

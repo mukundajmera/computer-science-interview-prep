@@ -1,4 +1,25 @@
-graph LR;
-  A[Request] --> B{Cache Hit?};
-  B -- Yes --> C[Return Cached];
-  B -- No --> D[Generate & Cache];
+flowchart LR
+    Client["Client Request"]
+    GW["API Gateway"]
+    SemLookup{"Semantic Cache Hit? (Similarity >= Threshold & TTL Valid)"}
+    ReturnCached["Return Cached Response (Skip Inference)"]
+    Guard["Guardrails & Post-Process"]
+    CacheStore[("Semantic Cache Store")]
+    ClientOut["Return Response to Client"]
+
+    subgraph MissPath["Cache Miss Path"]
+        Builder["Prompt Builder & Context Assembly"] -->|"Select Model Tier"| Router["Model Router / Cascade"]
+        Router -->|"Check Shared Prompt Prefix"| KVCheck{"Prefix / KV Cache Hit?"}
+        KVCheck -->|"Yes (Reuse Prefix KV)"| DecodeFast["O(n) Incremental Inference"]
+        KVCheck -->|"No (Full Prefill)"| PrefillFull["Compute Prefix KV & Store"]
+        PrefillFull -->|"Generate Tokens"| DecodeFast
+    end
+
+    Client -->|"Auth & Token Rate Limit"| GW
+    GW -->|"Embed Query + Context"| SemLookup
+    SemLookup -->|"Yes (Hit)"| ReturnCached
+    SemLookup -->|"No (Miss)"| Builder
+    DecodeFast -->|"Safety & Format Check"| Guard
+    Guard -->|"Write Entry + TTL"| CacheStore
+    Guard -->|"Stream Output"| ClientOut
+    ReturnCached -->|"Fast Path"| ClientOut

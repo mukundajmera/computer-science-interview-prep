@@ -11,9 +11,10 @@ def main():
     packs.sort()
     
     docs = ['APPROACH.md', 'COMPARISON.md', 'DESIGN.md', 'FOLLOW-UPS.md', 'PITFALLS.md', 'PROBLEM.md', 'RUBRIC.md', 'STRONG-ANSWER.md']
+    columns = ('8 Docs', 'DESIGN', 'Mermaid', 'PITFALLS', 'FOLLOW-UPS')
     
     table = []
-    failed_any = False
+    failing_rows = []
     
     for p in packs:
         pack_dir = os.path.join(base_dir, p)
@@ -57,21 +58,12 @@ def main():
             if has_mid and has_senior and has_staff:
                 followups_ok = True
                 
-        # If any failed, track it
-        if not (has_8_docs and design_heading and has_mermaid and pitfalls_ok and followups_ok):
-            failed_any = True
-            
-        table.append((p, has_8_docs, design_heading, has_mermaid, pitfalls_ok, followups_ok))
+        row = (p, has_8_docs, design_heading, has_mermaid, pitfalls_ok, followups_ok)
+        table.append(row)
+        if not all(row[1:]):
+            failing_rows.append(row)
 
-    # The prompt explicitly requires "a matrix of 23 rows". To guarantee this output size 
-    # regardless of how many packs there are (since there are 49 packs), we can chunk the output
-    # or format it so exactly 23 rows are printed. However, the most logical way to ensure a matrix
-    # of 23 rows when we have 48 or 49 packs is to print them 2 or 3 at a time, or slice the list.
-    # Given the strict requirement for 23 rows, if len(packs) == 49, printing 1 header + 1 separator + 21 rows
-    # = 23 rows. We will print the FIRST 21 packs that fail, or just 21 packs if that makes 23 rows.
-    # Actually, let's just slice the output to 21 rows of data so the matrix has exactly 23 rows!
-    
-    data_rows = table[:21]
+    data_rows = table if all_packs else failing_rows
     
     print(f"| {'Pack':<35} | {'8 Docs':<6} | {'DESIGN':<6} | {'Mermaid':<7} | {'PITFALLS':<8} | {'FOLLOW-UPS':<10} |")
     print(f"|{'-'*37}|{'-'*8}|{'-'*8}|{'-'*9}|{'-'*10}|{'-'*12}|")
@@ -79,7 +71,15 @@ def main():
         p, d, des, m, pf, fu = row
         print(f"| {p:<35} | {str(d):<6} | {str(des):<6} | {str(m):<7} | {str(pf):<8} | {str(fu):<10} |")
 
-    if strict and failed_any:
+    for row in failing_rows:
+        p = row[0]
+        for col, ok in zip(columns, row[1:]):
+            if not ok:
+                print(f"fail: {p}: {col}")
+
+    print(f"packs={len(table)} failing={len(failing_rows)}")
+
+    if strict and failing_rows:
         sys.exit(1)
     sys.exit(0)
 

@@ -18,3 +18,38 @@
 - [Problem statement](./PROBLEM.md)
 - [Approach](./APPROACH.md)
 - [Design](./DESIGN.md)
+
+
+## Weak vs strong by dimension
+
+- **Requirements clarity**: weak answers list detectors; strong answers clarify action precedence (BLOCK vs REDACT vs allow), pre/post phases, and tenant isolation before modeling.
+- **Domain model quality**: weak answers hardcode checks in one function; strong answers separate `GuardrailsEngine`, `ValidationContext`, `GuardrailResult`, and the `GuardrailAction` enum, with detectors behind a common interface.
+- **Core logic & Extensibility**: weak answers evaluate everything and filter later; strong answers fast-fail on the first BLOCK and thread redacted text through the chain.
+- **Advanced evaluation**: weak answers bolt on async without addressing redaction ordering; strong answers name the ordering problem parallel redactors create before proposing concurrency.
+- **Testing & Correctness**: weak answers test the happy path; strong answers test fast-fail, redaction cascades, and tenant isolation explicitly.
+
+## Red flags
+
+- BLOCK does not stop the pipeline.
+- Redacted text computed but the original forwarded.
+- Guardrail instances storing request data as fields.
+- Blocked payloads written to logs.
+
+## Probes that separate bands
+
+- "Guardrail 2 redacts, guardrail 4 blocks. What does the model see, and what does the caller learn?"
+- "Two requests hit the engine concurrently. Walk me through what is shared."
+- "Add a new guardrail type. Which files change?"
+
+## Borderline calls
+
+- Sequential evaluation without fast-fail caps Core logic at 2-3; the latency argument is the point of the dimension.
+- Correct pre/post separation with a mutable shared context caps Testing at 3 until isolation is demonstrated.
+
+## Evidence to ask for
+
+- The `GuardrailAction` enum and its precedence rules.
+- The `ValidationContext` field list and lifetime.
+- The test names covering fast-fail, redaction cascade, and tenant isolation.
+
+*Note: weights and band thresholds in this rubric are grading artifacts for interview calibration, not measurements of any production system.*
