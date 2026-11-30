@@ -70,3 +70,8 @@ In traditional TCP, a connection is identified by a 4-tuple: `(Source IP, Source
 3.  **How does QUIC handle congestion control given that it is built on top of UDP, which has no native congestion control?**
 4.  **Describe how Server-Sent Events (SSE) work over an HTTP connection. How does it handle reconnections compared to WebSockets?**
 5.  **Why did the industry choose to build QUIC on top of UDP rather than creating an entirely new IP protocol layer?**
+
+## 📊 Diagrams
+
+- [Stream multiplexing and head-of-line blocking](./diagrams/stream-multiplexing.mmd) - shows HTTP/2 multiplexing two streams over one TCP connection and how a lost packet stalls both (head-of-line blocking), the problem QUIC sets out to remove.
+- [TLS over TCP vs QUIC handshake](./diagrams/tls-tcp-vs-quic-handshake.mmd) - compares the TLS 1.3-over-TCP handshake (2 RTT before data) with QUIC's combined transport-and-crypto handshake, showing the round trips QUIC saves.
