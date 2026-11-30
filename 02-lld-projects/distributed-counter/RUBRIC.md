@@ -16,3 +16,38 @@
 ## 4. Code Quality & Modularity (20%)
 - **L4:** Code is clean and small.
 - **L5:** The thread probe hashing and resize lock logic are separated from the core increment flow.
+
+## Weak vs Strong per Dimension
+- **Concurrency handling:** weak answers add cells but keep a global lock on the write path; strong answers make the common update lock-free and reserve locking for structure changes.
+- **Resizing:** weak answers resize eagerly or without re-checking under the lock; strong answers lazy-allocate, re-verify inside `cellsBusy`, and cap at CPU count.
+- **Invariants:** weak answers call `get()` a snapshot; strong answers state the quiescence contract and refuse to build strict quotas on the sum.
+- **Code quality:** weak answers bury probe logic inside `increment`; strong answers isolate hashing, resize, and cell access so each is testable alone.
+
+## Red Flags
+- Read-modify-write on a cell without CAS or a lock.
+- Treating the concurrent sum as exact and building quota denial on it.
+- Resize that overwrites an array another thread just installed.
+- Claiming the design scales across machines; it is local memory only.
+
+## Mid-Interview Probes
+- Two threads resize at once: walk the lock acquisitions and say what each thread must re-check.
+- A `get()` runs during heavy writes: what does it return, and what can you honestly promise about it?
+- Why does striping stop helping when cells share a cache line, and what fixes it?
+
+## Anchoring a Score
+Score the resize path on the re-check-under-lock pattern; that single detail separates memorized `LongAdder` descriptions from understood ones.
+
+Rubric band thresholds are rubric artifacts that steer scoring conversations, not factual claims about the code.
+
+## Beginner vs Staff
+A beginner defends `synchronized` and stops. A Staff candidate earns each tier from a measured symptom, keeps reads honest about interleaving, and describes false sharing with the cache-line arithmetic rather than as folklore.
+
+## What Separates Levels in Practice
+The L4-to-L5 jump is recognizing contention as the enemy rather than correctness.
+
+The L5-to-L6/L7 jump is owning the read contract: candidates who volunteer "the sum is exact only after quiescence" are the ones who understand why the design exists.
+
+## Probe-to-Dimension Map
+- The resize probe scores dimension 2.
+- The interleaved-read probe scores dimensions 1 and 3 together.
+- The cache-line probe scores dimension 1 at the L6/L7 band.
