@@ -208,5 +208,8 @@ graph LR;
 ```
 *Fallback Mechanism* ([source](../../diagrams/route_fallback.mmd))
 
+## 📊 Diagrams
 
-- [Multi-Tenant Isolation & Budget-Aware Routing](../../diagrams/cross_cut_4.mmd)
+- [Fallback routing](../../diagrams/route_fallback.mmd) - shows a primary model with a fallback: failures route to the fallback model while successful calls return directly.
+- [Semantic routing](../../diagrams/route_semantic.mmd) - shows a router classifying each request and sending it to a fast model or a smart model based on difficulty.
+- [Multi-tenant isolation and budget-aware routing](../../diagrams/cross_cut_4.mmd) - shows tenant-aware cache keys (model, adapter, policy, tenant ID) feeding prefix-cache hits, cost-aware routing, and per-tenant budget accounting.

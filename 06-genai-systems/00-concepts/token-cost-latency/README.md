@@ -273,5 +273,8 @@ graph LR;
 ```
 *Time Per Output Token* ([source](../../diagrams/token_tpot.mmd))
 
+## 📊 Diagrams
 
-- [Token Cost & Latency Budget Pipeline](../../diagrams/cross_cut_2.mmd)
+- [Time per output token](../../diagrams/token_tpot.mmd) - shows TPOT: the steady decode-time cost between consecutive output tokens.
+- [Time to first token](../../diagrams/token_ttft.mmd) - shows TTFT decomposed: network latency plus prefill time before the first token arrives.
+- [Token cost and latency budget pipeline](../../diagrams/cross_cut_2.mmd) - shows the cost-aware path: semantic cache check, then a cost-aware model router, with cached responses short-circuiting generation.
