@@ -1,8 +1,4 @@
-package states;
 
-import enums.ATMStateType;
-import models.Card;
-import models.Account;
 
 /**
  * HasCardState.java - Card inserted, awaiting PIN.

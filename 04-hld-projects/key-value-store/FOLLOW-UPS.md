@@ -1,6 +1,57 @@
 # Follow-Ups: Key-Value Store
 
-1.  **How do you handle hot keys?**
-    *   *Answer:* Introduce an caching layer or perform local caching on the coordinator node if traffic is extremely skewed.
-2.  **How do you scale out the system?**
-    *   *Answer:* Add nodes. They gossip their presence, take over a subset of vnodes on the hash ring, and stream data from existing replicas.
+Targeted interview follow-up questions organized by seniority level (Mid, Senior, Staff), each paired with a concise model answer aligned with the `30`-node, `N = 3` Dynamo-style design in [DESIGN.md](./DESIGN.md).
+
+> **Related docs:** [PROBLEM](./PROBLEM.md) · [DESIGN](./DESIGN.md) · [APPROACH](./APPROACH.md) · [RUBRIC](./RUBRIC.md) · [STRONG-ANSWER](./STRONG-ANSWER.md) · [PITFALLS](./PITFALLS.md) · [COMPARISON](./COMPARISON.md)
+
+---
+
+## Mid-level questions
+
+### 1. How do you handle hot keys when one key gets 100x normal traffic?
+Consistent hashing distributes keys evenly across nodes, but it does not stop a single viral key from saturating the `N = 3` replicas that own it. For read-heavy hot keys, place a short-TTL in-memory cache on coordinator nodes or clients so repeat reads never hit the owning replicas, and allow `R = 1` reads to spread remaining load across all `3` replicas. For write-heavy hot keys such as global counters, salt the key across `k` shards (`key#0` through `key#(k-1)`) so writes fan out across the ring, then aggregate all `k` sub-keys on read. Pair both defenses with per-tenant rate limiting (`429 Too Many Requests`) so one noisy caller cannot starve neighboring keys sharing the same physical node.
+
+### 2. How do you scale out the cluster from 30 to 40 nodes without downtime?
+When `10` new nodes join the cluster, they announce themselves over the gossip protocol and claim `256` virtual nodes each on the `128-bit` hash ring, shifting roughly `25%` (`10 / 40`) of key ranges smoothly across all `30` existing nodes. Each new node enters a `JOINING` state and streams SSTable slices for its assigned token ranges from current owners while dual-receiving live writes for those ranges. Streaming bandwidth is rate-limited per node so background data movement does not saturate NVMe I/O or the `10 Gbps` NIC needed for live `300,000` peak QPS. Only after a new node finishes bootstrapping and verifies checksums does gossip transition it to `NORMAL` to serve reads, after which old owners drop the handed-off ranges during compaction.
+
+### 3. Why do we use virtual nodes instead of placing each physical server once on the hash ring?
+With only `30` physical tokens on a `128-bit` ring, random hash placement produces large gaps, leaving some nodes holding `2x–3x` more data and QPS than peers. Assigning `256` virtual nodes per physical node (`7,680` tokens total) reduces standard deviation in key-range ownership to a few percent without manual shard tuning. Virtual nodes also speed up failure recovery: when one node dies, its `256` small ranges are spread across all `29` surviving peers so recovery streaming runs in parallel rather than overloading one clockwise neighbor. Finally, heterogeneous hardware is easy to support by assigning proportionally more vnodes to larger NVMe nodes and fewer to smaller ones.
+
+### 4. How does tunable consistency work per request, and when would a client choose `ONE`, `QUORUM`, or `ALL`?
+Each key is replicated to `N = 3` AZ-distinct nodes, and the caller sets `R` or `W` per request via the `consistency` parameter. `QUORUM` (`R = 2, W = 2`) satisfies `R + W = 4 > 3`, guaranteeing that any strict read quorum overlaps any strict write quorum on at least one up-to-date replica while surviving `1` node or AZ failure within `p99 <= 15 ms`. A client chooses `ONE` (`R = 1` or `W = 1`, `p99 <= 8 ms`) for high-throughput, staleness-tolerant workloads like session caches or telemetry where availability under `2` replica failures outweighs immediate freshness. `ALL` (`R = 3` or `W = 3`) is reserved for rare admin or verification calls because any single replica outage causes immediate `503 QUORUM_NOT_MET` errors.
+
+---
+
+## Senior-level questions
+
+### 5. Why can deleted keys reappear in a Dynamo-style store, and how do tombstones prevent resurrection?
+In an LSM-tree store, SSTables are immutable, so `DELETE` appends a versioned tombstone (`is_tombstone = true`) rather than erasing old bytes in place. If `Node 3` is offline when a key is deleted on `Node 1` and `Node 2`, and those two nodes compact away the tombstone before `Node 3` recovers, `Node 3` will still hold the old live value and re-propagate it during anti-entropy repair. To prevent resurrection, tombstones are retained for `gc_grace_seconds = 7 days` while Merkle-tree anti-entropy runs every `24 hours`, giving every healthy replica multiple cycles to absorb the delete. Any node that remains offline longer than `7 days` is never allowed to rejoin with its stale SSTables; it is quarantined and bootstrapped fresh from healthy peers.
+
+### 6. How does an LSM-tree serve reads within `p99 <= 15 ms` when keys can span multiple SSTables?
+A read first checks the active in-memory MemTable and any frozen MemTables awaiting flush, returning immediately in sub-millisecond time for recently written keys. If not found, the engine checks SSTables from newest level to oldest, querying each SSTable's in-RAM **Bloom filter** first; because Bloom filters have zero false negatives and a configured `1%` false-positive rate (~10 bits/key), `~99%` of SSTables that do not contain the key are skipped without touching NVMe. For the remaining candidate SSTable, the engine binary-searches its in-RAM sparse index to locate the exact `4–16 KB` compressed block, checks the `64 GB` per-node block cache (`< 1 ms` hit), and performs at most one NVMe seek (`2–5 ms`) on a cache miss. Leveled compaction keeps non-overlapping key ranges per level beyond L0, bounding worst-case disk probes to one per level.
+
+### 7. Why is `R + W > N` not sufficient by itself to guarantee linearizable reads?
+First, if **sloppy quorum** is enabled during a node outage, a write acknowledged by `Node 1` and fallback `Node 4` (holding a hint for `Node 3`) satisfies `W = 2`, yet a subsequent strict read from `Node 2` and a newly recovered `Node 3` will not intersect `Node 4` and can return stale data. Second, even under strict quorum (`R = 2, W = 2, N = 3`), a partial write that succeeds on `Node 1` before timing out (failing `W = 2`) leaves `Node 1` with the new value while `Node 2` and `Node 3` hold the old value; one reader hitting `{Node 1, Node 2}` sees the new value while a subsequent reader hitting `{Node 2, Node 3}` sees the old value unless the first reader synchronously repairs `Node 2` before returning. Therefore, strict quorum gives read-your-writes overlap only when sloppy quorum is disabled and synchronous read repair is enforced on conflicting reads, and true linearizability still requires consensus (e.g., Raft or Paxos).
+
+### 8. How do you prevent vector clocks from growing without bound, and what is the trade-off of pruning?
+If vector clocks are keyed by client IDs across millions of clients, metadata grows unboundedly and quickly dwarfs the `1 KB` average record size. Instead, key vector clocks by **coordinator storage node IDs** (bounded to the `30`-node cluster) and cap each clock at `10` `(node_id, counter)` entries as specified in [DESIGN.md](./DESIGN.md). When a clock exceeds `10` entries, prune the oldest entry by `updated_at_ms` timestamp. The trade-off is that pruning can occasionally turn a true causal descendant into an apparent sibling (a false conflict) if a very old node entry is dropped, but it never causes silent data loss because the client simply reconciles the harmless sibling on the next read.
+
+---
+
+## Staff-level questions
+
+### 9. How would you extend this design to multi-datacenter active-active replication without blowing up the `p99 <= 15 ms` latency budget?
+Expand the replication topology to `N = 6` (`3` replicas across `3` AZs in Region A and `3` replicas across `3` AZs in Region B) using a region-aware placement strategy on the ring. Route clients to their nearest region and default to `LOCAL_QUORUM` (`2` of `3` local replicas), which preserves the `p99 <= 15 ms` in-region latency while a coordinator asynchronously forwards a single compressed batch per remote region (a remote coordinator fans it out locally, cutting cross-WAN bandwidth by `3x`). Callers needing cross-region durability on every write can opt into `EACH_QUORUM` (`2` in Region A + `2` in Region B), explicitly paying the cross-region WAN RTT (assumed `40–100 ms` depending on region pair). Because active-active writes across regions can collide during WAN partitions, vector clocks (or CRDTs for structured values) plus cross-region Merkle-tree anti-entropy reconcile divergent branches once connectivity heals.
+
+### 10. How do you diagnose and prevent LSM compaction storms from causing cascading latency failures across the cluster?
+Compaction storms occur when high write bursts (`60,000` peak writes/s) or bulk backfills trigger simultaneous multi-level SSTable merges across several nodes, saturating NVMe IOPS and starving foreground reads and gossip heartbeats. Once gossip heartbeats are delayed by I/O stalls, the phi-accrual detector marks busy nodes `SUSPECT` or `DOWN`, causing coordinators to redirect traffic and accumulate hints that further amplify load when the node recovers. Prevent this by choosing **leveled compaction** (smaller, incremental merges instead of large size-tiered spikes), capping compaction throughput (`MB/s`) and concurrent compaction threads, isolating the WAL on dedicated NVMe or higher I/O priority, and staggering scheduled anti-entropy repairs across nodes. On the write path, enforce backpressure when L0 SSTable count crosses a high-water mark rather than letting uncompacted files grow unboundedly.
+
+### 11. How do you tune gossip failure detection to avoid both slow failover and false-positive flapping?
+A fixed heartbeat timeout forces an ugly choice: a short timeout (e.g., `2 s`) triggers false `DOWN` flips during minor GC pauses or network jitter, causing unnecessary hint storms, while a long timeout (e.g., `60 s`) leaves coordinators timing out against dead replicas. Use a **phi-accrual failure detector** over `1 s` gossip rounds, which tracks the sliding window of recent heartbeat inter-arrival times and computes `phi` (the negative log probability that a node is still alive). Set `phi >= 8` (roughly `10–15 s` under normal variance) to mark a peer `SUSPECT` and avoid routing new reads to it, while waiting for a higher threshold or corroborated peer reports before declaring it `DOWN` and triggering long-running vnode replacement. Separate **transient unavailability** (handled cheaply by bounded `3-hour` hinted handoff) from **permanent replacement** (operator-approved or delayed ring membership change) so transient flaps never trigger terabyte-scale SSTable rebalancing.
+
+### 12. When a cluster undergoes a long-running anti-entropy repair with Merkle trees, how do you avoid memory and I/O overload on `10 TB` of data?
+Building a single Merkle tree over an entire node's `~1 TB` of replicated data would either consume too much RAM or produce coarse leaf buckets that force large false-positive transfers when one key differs. Instead, build one compact Merkle tree per **virtual node range** (`256` small trees per node, each covering `~3.9 GB` of replicated data at `30 TB / 7,680` tokens) with bounded depth (e.g., `15` levels = `32,768` leaves and `65,535` total `32 B` SHA-256 hashes = `~2 MB` per tree, or `~512 MB` if all `256` were resident at once, and usually built lazily one vnode at a time). Run incremental anti-entropy by repairing only SSTables modified since the last successful repair cycle (tracking repaired vs unrepaired sets) rather than re-hashing cold immutable files every `24 hours`. Throttle Merkle-tree read I/O and subrange streaming so background repair stays below `10–15%` of each node's NVMe bandwidth.
+
+---
+
+*See [DESIGN.md](./DESIGN.md) for baseline sizing and [RUBRIC.md](./RUBRIC.md) for how depth on these follow-ups maps to Senior and Staff hiring signals.*

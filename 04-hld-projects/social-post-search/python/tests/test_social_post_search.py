@@ -1,155 +1,80 @@
-import sys
 import os
-import uuid
-import pytest
-from typing import Optional, List, Dict
+import sys
+import unittest
 
-# Dynamically add the directories to sys.path to resolve hyphenated directories
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'v1-basic')))
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'v2-scaled')))
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'v3-distributed')))
 
-from social_post_search_service import SocialPostSearchService
-from social_post_search_service_v2 import SocialPostSearchServiceV2, ProjectionStore
-from distributed_social_post_search_service import DistributedSocialPostSearchService, DistributedIdempotencyStore
+from social_post_search_service import InMemorySocialPostSearchService  # noqa: E402
 
-class InMemorySocialPostSearchService:
-    """Dummy implementation for v1-basic"""
-    def __init__(self):
-        self.data_store: Dict[str, str] = {}
-        self.inverted_index: Dict[str, List[str]] = {}
 
-    def create(self, owner_id: str, payload: str) -> str:
-        object_id = str(uuid.uuid4())
-        self.data_store[object_id] = payload
+class SocialPostSearchTest(unittest.TestCase):
+    """Tests the REAL v1 core in python/v1-basic (no local fakes)."""
 
-        # Tokenize
-        tokens = payload.lower().replace(",", "").replace(".", "").split()
-        for token in tokens:
-            if token not in self.inverted_index:
-                self.inverted_index[token] = []
-            self.inverted_index[token].append(object_id)
+    def new_service(self):
+        clock = iter(range(1_000_000, 2_000_000))
+        return InMemorySocialPostSearchService(clock_ms=lambda: next(clock))
 
-        return object_id
+    def test_publish_and_and_query(self):
+        svc = self.new_service()
+        svc.publish_post("u1", "hello world from python")
+        svc.publish_post("u2", "hello java world")
+        svc.publish_post("u3", "unrelated post entirely")
+        self.assertEqual(len(svc.search("hello world", 10)), 2)
+        self.assertEqual(svc.search("hello missing", 10), [])
+        self.assertEqual(svc.search("   ", 10), [])
 
-    def get_by_id(self, object_id: str) -> Optional[str]:
-        return self.data_store.get(object_id)
+    def test_case_and_punctuation_insensitive_tokenize(self):
+        svc = self.new_service()
+        svc.publish_post("u1", "Hello, WORLD!")
+        self.assertEqual(len(svc.search("hello world", 10)), 1)
+        self.assertEqual(len(svc.search("HeLLo", 10)), 1)
 
-    def mutate(self, object_id: str, mutation_payload: str, idempotency_key: str) -> None:
-        if object_id in self.data_store:
-            self.data_store[object_id] += " " + mutation_payload
+    def test_tf_idf_ranking_prefers_higher_tf(self):
+        svc = self.new_service()
+        svc.publish_post("u1", "python python python is mentioned a lot")
+        svc.publish_post("u2", "python is mentioned once here ok")
+        hits = svc.search("python", 10)
+        self.assertEqual(len(hits), 2)
+        self.assertGreater(hits[0].score, hits[1].score)
+        self.assertTrue(hits[0].post.text.startswith("python python python"))
 
-    def search_by_keyword(self, keyword: str) -> List[str]:
-        object_ids = self.inverted_index.get(keyword.lower(), [])
-        return [self.data_store[oid] for oid in object_ids]
+    def test_edit_refreshes_index(self):
+        svc = self.new_service()
+        post = svc.publish_post("u1", "original content about cats")
+        svc.edit_post(post.post_id, "rewritten content about dogs")
+        self.assertEqual(svc.search("cats", 10), [])
+        self.assertEqual(len(svc.search("dogs", 10)), 1)
+        self.assertEqual(len(svc.search("content", 10)), 1)
 
-class InMemorySocialPostSearchServiceV2:
-    """Dummy implementation for v2-scaled"""
-    def __init__(self):
-        self.data_store: Dict[str, str] = {}
-        self.relevance_scores: Dict[str, int] = {}
-        self.cache: Dict[str, str] = {}
+    def test_delete_removes_postings(self):
+        svc = self.new_service()
+        p1 = svc.publish_post("u1", "delete me later")
+        svc.publish_post("u2", "delete nothing here")
+        self.assertTrue(svc.delete_post(p1.post_id))
+        self.assertFalse(svc.delete_post(p1.post_id))
+        hits = svc.search("delete", 10)
+        self.assertEqual(len(hits), 1)
+        self.assertEqual(hits[0].post.text, "delete nothing here")
 
-    def create(self, owner_id: str, payload: str) -> str:
-        object_id = str(uuid.uuid4())
-        self.data_store[object_id] = payload
-        self.relevance_scores[object_id] = 0
-        self.cache[object_id] = payload
-        return object_id
+    def test_boundary_create_get_mutate(self):
+        svc = self.new_service()
+        post_id = svc.create("u1", "first version about apples")
+        self.assertIsNotNone(svc.get_by_id(post_id))
+        svc.mutate(post_id, "second version about oranges", "m1")
+        self.assertEqual(svc.search("apples", 10), [])
+        self.assertEqual(len(svc.search("oranges", 10)), 1)
+        svc.mutate(post_id, "third version about pears", "m1")  # replay: no-op
+        self.assertEqual(len(svc.search("oranges", 10)), 1)
+        self.assertEqual(svc.search("pears", 10), [])
 
-    def publish_mutation(self, object_id: str, mutation_payload: str, idempotency_key: str) -> None:
-        if object_id in self.data_store:
-            if "like" in mutation_payload.lower():
-                self.relevance_scores[object_id] += 1
+    def test_recency_breaks_score_ties(self):
+        svc = self.new_service()
+        svc.publish_post("u1", "tied score post")
+        newer = svc.publish_post("u2", "tied score post")
+        hits = svc.search("tied score", 10)
+        self.assertEqual(len(hits), 2)
+        self.assertEqual(hits[0].post.post_id, newer.post_id)
 
-    def read_recent(self, limit: int) -> List[str]:
-        # Sort by relevance
-        sorted_items = sorted(
-            self.data_store.items(),
-            key=lambda item: self.relevance_scores.get(item[0], 0),
-            reverse=True
-        )
-        return [payload for oid, payload in sorted_items[:limit]]
 
-class InMemoryDistributedSocialPostSearchService:
-    """Dummy implementation for v3-distributed"""
-    def __init__(self):
-        self.regional_stores: Dict[str, Dict[str, str]] = {}
-        self.idempotency_keys: Dict[str, bool] = {}
-
-    def create(self, owner_id: str, payload: str, region: str) -> str:
-        object_id = str(uuid.uuid4())
-        if region not in self.regional_stores:
-            self.regional_stores[region] = {}
-        self.regional_stores[region][object_id] = payload
-        return object_id
-
-    def mutate_with_replay_token(self, object_id: str, mutation_payload: str, idempotency_key: str, replay_token: str) -> None:
-        if idempotency_key in self.idempotency_keys:
-            return  # Already processed
-        self.idempotency_keys[idempotency_key] = True
-
-    def read_region_view(self, region: str, limit: int) -> List[str]:
-        region_data = self.regional_stores.get(region, {})
-        return list(region_data.values())[:limit]
-
-    def distributed_search_and_merge(self) -> List[str]:
-        all_results = []
-        for region, data in self.regional_stores.items():
-            all_results.extend(data.values())
-        return all_results
-
-def test_v1_basic_search():
-    service = InMemorySocialPostSearchService()
-    id1 = service.create("user1", "Python is great for scripting")
-    id2 = service.create("user2", "I love python development")
-
-    assert service.get_by_id(id1) == "Python is great for scripting"
-
-    results = service.search_by_keyword("python")
-    assert len(results) == 2
-    assert "Python is great for scripting" in results
-    assert "I love python development" in results
-
-    script_results = service.search_by_keyword("scripting")
-    assert len(script_results) == 1
-    assert "Python is great for scripting" in script_results
-
-def test_v2_scaled_ranking():
-    service = InMemorySocialPostSearchServiceV2()
-    id1 = service.create("u1", "Post 1")
-    id2 = service.create("u2", "Post 2")
-    id3 = service.create("u3", "Post 3")
-
-    # Simulate likes to increase ranking
-    service.publish_mutation(id2, "like", "key1")
-    service.publish_mutation(id2, "like", "key2")
-    service.publish_mutation(id1, "like", "key3")
-
-    recent_posts = service.read_recent(3)
-    assert len(recent_posts) == 3
-    assert recent_posts[0] == "Post 2"
-    assert recent_posts[1] == "Post 1"
-    assert recent_posts[2] == "Post 3"
-
-def test_v3_distributed_search_merge():
-    service = InMemoryDistributedSocialPostSearchService()
-    service.create("u1", "NA Post 1", "NA")
-    service.create("u2", "NA Post 2", "NA")
-    service.create("u3", "EU Post 1", "EU")
-
-    na_view = service.read_region_view("NA", 10)
-    assert len(na_view) == 2
-
-    eu_view = service.read_region_view("EU", 10)
-    assert len(eu_view) == 1
-
-    merged = service.distributed_search_and_merge()
-    assert len(merged) == 3
-    assert "NA Post 1" in merged
-    assert "NA Post 2" in merged
-    assert "EU Post 1" in merged
-
-    # Check idempotency
-    service.mutate_with_replay_token("id", "mut", "idem1", "token1")
-    service.mutate_with_replay_token("id", "mut", "idem1", "token2") # Should do nothing
+if __name__ == "__main__":
+    unittest.main()

@@ -1,3 +1,5 @@
+package models;
+
 /**
  * MenuItem.java - Restaurant menu item.
  */

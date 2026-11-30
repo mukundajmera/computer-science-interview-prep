@@ -1,5 +1,7 @@
 # Interview Questions: Monitoring & Observability
 
+**See also:** [Observability](../observability/) - the deep dive on distributed tracing and OpenTelemetry; this folder is the short-form theory and interview Q&A overview.
+
 ## Basic Questions
 
 ### 1. What are the three pillars of observability?

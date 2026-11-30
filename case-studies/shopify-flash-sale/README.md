@@ -291,15 +291,15 @@ Pod-style tenant isolation assumes tenants are independent: if the workload is d
 
 ## 15. Sources
 
-- "A Pods Architecture to Allow Shopify to Scale" (Shopify Engineering, 2018): pod structure, per-shop isolation, why not one stack per merchant.
-- "Surviving Flashes of High-Write Traffic Using Scriptable Load Balancers, Part II" (Shopify Engineering, 2017): the load-balancer admission queue, per-shop throttling, and the polling-page design for flash sales. (Part I covers the traffic shape and motivation.)
-- "Shard Balancing: Moving Shops Confidently with Zero-Downtime at Terabyte-scale" (Shopify Engineering, 2021): shop moves between pods via copy, binlog tailing, and cutover.
-- "E-Commerce at Scale: Inside Shopify's Tech Stack" (Shopify Engineering, 2018): the sharded modular monolith and its components.
-- "High Availability by Offloading Work Into the Background" (Shopify Engineering, 2021): moving non-critical work off the request path.
-- "A Commerce-Centric Approach to Queuing Fairly at High Throughput" (Logan Martel, Strange Loop, 2022): queue fairness, arrival tokens, and retry-safe positioning.
-- "Performance Testing At Scale—for BFCM and Beyond" (Shopify Engineering, 2023) and "How We Prepare Shopify for BFCM" (Shopify Engineering, 2025): readiness discipline, load testing at multiples of prior peak, degradation exercises.
-- "Shopify's Architecture to Handle the World's Biggest Flash Sales" (InfoQ presentation, 2022): overview talk tying pods, queueing, and flash-sale handling together.
-- "Shopify merchants drive record-high $11.5 billion in sales over Black Friday Cyber Monday" (Shopify News, 2024): all BFCM 2024 scale figures quoted above, including the $4.6M peak minute, 284M edge and 80M+ app-server requests per minute, 17 trillion database writes, and 91M+ tracked packages.
+- "A Pods Architecture to Allow Shopify to Scale" (Shopify Engineering, 2018) <https://shopify.engineering/a-pods-architecture-to-allow-shopify-to-scale>: pod structure, per-shop isolation, why not one stack per merchant.
+- "Surviving Flashes of High-Write Traffic Using Scriptable Load Balancers, Part II" (Shopify Engineering, 2017) <https://shopify.engineering/surviving-flashes-of-high-write-traffic-using-scriptable-load-balancers-part-ii>: the load-balancer admission queue, per-shop throttling, and the polling-page design for flash sales. (Part I covers the traffic shape and motivation.) <https://shopify.engineering/surviving-flashes-of-high-write-traffic-using-scriptable-load-balancers-part-i>
+- "Shard Balancing: Moving Shops Confidently with Zero-Downtime at Terabyte-scale" (Shopify Engineering, 2021) <https://shopify.engineering/mysql-database-shard-balancing-terabyte-scale>: shop moves between pods via copy, binlog tailing, and cutover.
+- "E-Commerce at Scale: Inside Shopify's Tech Stack" (Shopify Engineering, 2018) <https://shopify.engineering/e-commerce-at-scale-inside-shopifys-tech-stack>: the sharded modular monolith and its components.
+- "High Availability by Offloading Work Into the Background" (Shopify Engineering, 2021) <https://shopify.engineering/high-availability-background-jobs>: moving non-critical work off the request path.
+- "A Commerce-Centric Approach to Queuing Fairly at High Throughput" (Logan Martel, Strange Loop, 2022) <https://thestrangeloop.com/2022/a-commerce-centric-approach-to-queuing-fairly-at-high-throughput.html>: queue fairness, arrival tokens, and retry-safe positioning.
+- "Performance Testing At Scale—for BFCM and Beyond" (Shopify Engineering, 2023) <https://shopify.engineering/scale-performance-testing> and "How We Prepare Shopify for BFCM" (Shopify Engineering, 2025) <https://shopify.engineering/bfcm-readiness-2025>: readiness discipline, load testing at multiples of prior peak, degradation exercises.
+- "Shopify's Architecture to Handle the World's Biggest Flash Sales" (InfoQ presentation, 2022) <https://www.infoq.com/presentations/shopify-architecture-flash-sale/>: overview talk tying pods, queueing, and flash-sale handling together.
+- "Shopify merchants drive record-high $11.5 billion in sales over Black Friday Cyber Monday" (Shopify News, 2024) <https://www.shopify.com/news/bfcm-data-2024>: all BFCM 2024 scale figures quoted above, including the $4.6M peak minute, 284M edge and 80M+ app-server requests per minute, 17 trillion database writes, and 91M+ tracked packages.
 - "Shopify merchants drive record-high $9.3 billion in Black Friday-Cyber Monday sales" (Shopify News, 2023): the prior-year sales baseline.
 - "Protecting your store from selling to bots" (Shopify Help Center, current): merchant-facing bot protection during flash sales.
 

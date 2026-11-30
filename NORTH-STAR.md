@@ -53,7 +53,7 @@
 | Item | README Claims | Actual | Issue |
 |------|-------------|--------|-------|
 | Theory topics | 15 | 25+ files across 6 areas | Count semantics unclear — "15 topics" vs. 25+ individual files. **Recommendation:** treat the 6 top-level sub-areas as the canonical topic count, or update README to say "6 areas, 25+ articles". |
-| GenAI Systems | "🔜 Coming Soon" | 12 concepts + 9 LLD (coded) + 7 HLD (designed) | Historical status label is outdated; live status belongs in `resources/CONTENT-UI-MAP.md`. |
+| GenAI Systems | "🚧 active" (Concepts plus LLD/HLD tracks) | 18 concepts + 17 LLD projects + 16 HLD projects (including 2 deprecated eval redirects) | README no longer says "Coming Soon"; see [`resources/CONTENT-UI-MAP.md`](resources/CONTENT-UI-MAP.md) for live status. |
 | HLD Concepts tracker | Lists "CAP Theorem" | No `cap-theorem/` directory exists | Phantom entry; `monitoring-observability/` was missing from tracker instead |
 
 #### Dead / Empty Sections

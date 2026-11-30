@@ -1,9 +1,5 @@
 package v3_optimized;
 
-import v1_basic.ClickEvent;
-import v1_basic.AggregationKey;
-import v2_extended.WindowStrategy;
-import v2_extended.EventDeduplicator;
 import java.util.List;
 
 public class AdClickAggregator {

@@ -1,182 +1,90 @@
 import org.junit.jupiter.api.Test;
+import java.util.List;
+import java.util.concurrent.atomic.AtomicLong;
 import static org.junit.jupiter.api.Assertions.*;
 
-import java.util.*;
-import java.util.stream.Collectors;
-
+/** Tests the REAL v1 core in java/v1-basic (no local fakes). */
 public class SocialPostSearchTest {
 
-    // v1-basic Dummy Implementation
-    static class InMemorySocialPostSearchService implements SocialPostSearchService {
-        private final Map<String, String> dataStore = new HashMap<>();
-        private final Map<String, List<String>> invertedIndex = new HashMap<>();
-
-        @Override
-        public String create(String ownerId, String payload) {
-            String id = UUID.randomUUID().toString();
-            dataStore.put(id, payload);
-
-            // Simple tokenization for search by keyword
-            String[] tokens = payload.toLowerCase().split("\\W+");
-            for (String token : tokens) {
-                if (token.isEmpty()) continue;
-                invertedIndex.computeIfAbsent(token, k -> new ArrayList<>()).add(id);
-            }
-            return id;
-        }
-
-        @Override
-        public Optional<String> getById(String id) {
-            return Optional.ofNullable(dataStore.get(id));
-        }
-
-        @Override
-        public void mutate(String id, String mutationPayload, String idempotencyKey) {
-            if (dataStore.containsKey(id)) {
-                dataStore.put(id, dataStore.get(id) + " " + mutationPayload);
-            }
-        }
-
-        // Exposing a simple search for the test
-        public List<String> searchByKeyword(String keyword) {
-            List<String> ids = invertedIndex.getOrDefault(keyword.toLowerCase(), Collections.emptyList());
-            return ids.stream().map(dataStore::get).collect(Collectors.toList());
-        }
-    }
-
-    // v2-scaled Dummy Implementation
-    static class InMemorySocialPostSearchServiceV2 implements SocialPostSearchServiceV2 {
-        private final Map<String, String> dataStore = new HashMap<>();
-        private final Map<String, Integer> relevanceScores = new HashMap<>();
-        private final Map<String, String> cache = new HashMap<>();
-
-        @Override
-        public String create(String ownerId, String payload) {
-            String id = UUID.randomUUID().toString();
-            dataStore.put(id, payload);
-            relevanceScores.put(id, 0);
-            cache.put(id, payload); // Cache the latest payload
-            return id;
-        }
-
-        @Override
-        public void publishMutation(String id, String mutationPayload, String idempotencyKey) {
-            if (dataStore.containsKey(id)) {
-                // E.g., mutation could be a like, which increases relevance
-                if (mutationPayload.contains("like")) {
-                    relevanceScores.put(id, relevanceScores.get(id) + 1);
-                }
-            }
-        }
-
-        @Override
-        public List<String> readRecent(int limit) {
-            return dataStore.entrySet().stream()
-                .sorted((a, b) -> Integer.compare(relevanceScores.get(b.getKey()), relevanceScores.get(a.getKey())))
-                .limit(limit)
-                .map(Map.Entry::getValue)
-                .collect(Collectors.toList());
-        }
-    }
-
-    // v3-distributed Dummy Implementation
-    static class InMemoryDistributedSocialPostSearchService implements DistributedSocialPostSearchService {
-        private final Map<String, Map<String, String>> regionalStores = new HashMap<>();
-        private final Map<String, Boolean> idempotencyKeys = new HashMap<>();
-
-        @Override
-        public String create(String ownerId, String payload, String region) {
-            String id = UUID.randomUUID().toString();
-            regionalStores.computeIfAbsent(region, k -> new HashMap<>()).put(id, payload);
-            return id;
-        }
-
-        @Override
-        public void mutateWithReplayToken(String id, String mutationPayload, String idempotencyKey, String replayToken) {
-            if (idempotencyKeys.putIfAbsent(idempotencyKey, true) != null) {
-                return; // Already processed
-            }
-            // Mutate logic...
-        }
-
-        @Override
-        public List<String> readRegionView(String region, int limit) {
-            Map<String, String> regionData = regionalStores.getOrDefault(region, Collections.emptyMap());
-            return regionData.values().stream()
-                .limit(limit)
-                .collect(Collectors.toList());
-        }
-
-        // Expose a method to merge search results across shards for testing
-        public List<String> distributedSearchAndMerge() {
-            List<String> allResults = new ArrayList<>();
-            for (Map<String, String> regionData : regionalStores.values()) {
-                allResults.addAll(regionData.values());
-            }
-            return allResults;
-        }
+    private InMemorySocialPostSearchService newService() {
+        AtomicLong clock = new AtomicLong(1_000_000L);
+        return new InMemorySocialPostSearchService(clock::incrementAndGet);
     }
 
     @Test
-    public void testV1BasicSearchByKeyword() {
-        InMemorySocialPostSearchService service = new InMemorySocialPostSearchService();
-        String id1 = service.create("user1", "Hello world, this is a social post search test");
-        String id2 = service.create("user2", "Another post with keyword hello");
+    public void testPublishAndAndQuery() {
+        InMemorySocialPostSearchService svc = newService();
+        svc.publishPost("u1", "hello world from java");
+        svc.publishPost("u2", "hello python world");
+        svc.publishPost("u3", "unrelated post entirely");
 
-        assertTrue(service.getById(id1).isPresent());
-
-        List<String> searchResults = service.searchByKeyword("hello");
-        assertEquals(2, searchResults.size());
-        assertTrue(searchResults.contains("Hello world, this is a social post search test"));
-        assertTrue(searchResults.contains("Another post with keyword hello"));
-
-        List<String> specificSearch = service.searchByKeyword("search");
-        assertEquals(1, specificSearch.size());
-        assertEquals("Hello world, this is a social post search test", specificSearch.get(0));
+        List<PostHit> hits = svc.search("hello world", 10);
+        assertEquals(2, hits.size());  // AND: needs both terms
+        assertTrue(svc.search("hello missing", 10).isEmpty());
+        assertTrue(svc.search("   ", 10).isEmpty());
     }
 
     @Test
-    public void testV2ScaledCachingAndRelevance() {
-        InMemorySocialPostSearchServiceV2 service = new InMemorySocialPostSearchServiceV2();
-        String id1 = service.create("user1", "Post 1");
-        String id2 = service.create("user2", "Post 2");
-        String id3 = service.create("user3", "Post 3");
-
-        // Add some 'likes'
-        service.publishMutation(id2, "like", "key1");
-        service.publishMutation(id2, "like", "key2");
-        service.publishMutation(id1, "like", "key3");
-
-        // Read recent should be ordered by relevance (likes) -> Post 2, Post 1, Post 3
-        List<String> recentPosts = service.readRecent(3);
-        assertEquals(3, recentPosts.size());
-        assertEquals("Post 2", recentPosts.get(0));
-        assertEquals("Post 1", recentPosts.get(1));
-        assertEquals("Post 3", recentPosts.get(2));
+    public void testCaseAndPunctuationInsensitiveTokenize() {
+        InMemorySocialPostSearchService svc = newService();
+        svc.publishPost("u1", "Hello, WORLD!");
+        assertEquals(1, svc.search("hello world", 10).size());
+        assertEquals(1, svc.search("HeLLo", 10).size());
     }
 
     @Test
-    public void testV3DistributedShardSearchMerge() {
-        InMemoryDistributedSocialPostSearchService service = new InMemoryDistributedSocialPostSearchService();
+    public void testTfIdfRankingPrefersHigherTf() {
+        InMemorySocialPostSearchService svc = newService();
+        svc.publishPost("u1", "java java java is mentioned a lot");
+        svc.publishPost("u2", "java is mentioned once here ok");
+        List<PostHit> hits = svc.search("java", 10);
+        assertEquals(2, hits.size());
+        assertTrue(hits.get(0).score > hits.get(1).score);
+        assertTrue(hits.get(0).post.text.startsWith("java java java"));
+    }
 
-        service.create("user1", "Post in US-East", "US-EAST");
-        service.create("user2", "Another Post in US-East", "US-EAST");
-        service.create("user3", "Post in EU-West", "EU-WEST");
+    @Test
+    public void testEditRefreshesIndex() {
+        InMemorySocialPostSearchService svc = newService();
+        Post post = svc.publishPost("u1", "original content about cats");
+        svc.editPost(post.postId, "rewritten content about dogs");
+        assertTrue(svc.search("cats", 10).isEmpty());          // old postings gone
+        assertEquals(1, svc.search("dogs", 10).size());        // new postings live
+        assertEquals(1, svc.search("content", 10).size());     // shared term kept
+    }
 
-        List<String> usEastView = service.readRegionView("US-EAST", 10);
-        assertEquals(2, usEastView.size());
+    @Test
+    public void testDeleteRemovesPostings() {
+        InMemorySocialPostSearchService svc = newService();
+        Post p1 = svc.publishPost("u1", "delete me later");
+        svc.publishPost("u2", "delete nothing here");
+        assertTrue(svc.deletePost(p1.postId));
+        assertFalse(svc.deletePost(p1.postId));  // already gone
+        List<PostHit> hits = svc.search("delete", 10);
+        assertEquals(1, hits.size());
+        assertEquals("delete nothing here", hits.get(0).post.text);
+    }
 
-        List<String> euWestView = service.readRegionView("EU-WEST", 10);
-        assertEquals(1, euWestView.size());
+    @Test
+    public void testBoundaryCreateGetMutate() {
+        InMemorySocialPostSearchService svc = newService();
+        String id = svc.create("u1", "first version about apples");
+        assertTrue(svc.getById(id).isPresent());
+        svc.mutate(id, "second version about oranges", "m1");
+        assertTrue(svc.search("apples", 10).isEmpty());
+        assertEquals(1, svc.search("oranges", 10).size());
+        svc.mutate(id, "third version about pears", "m1");  // replay: no-op
+        assertEquals(1, svc.search("oranges", 10).size());
+        assertTrue(svc.search("pears", 10).isEmpty());
+    }
 
-        List<String> mergedResults = service.distributedSearchAndMerge();
-        assertEquals(3, mergedResults.size());
-        assertTrue(mergedResults.contains("Post in US-East"));
-        assertTrue(mergedResults.contains("Another Post in US-East"));
-        assertTrue(mergedResults.contains("Post in EU-West"));
-
-        // Idempotency check
-        service.mutateWithReplayToken("id", "mutation", "idem-key-1", "token1");
-        service.mutateWithReplayToken("id", "mutation", "idem-key-1", "token2"); // Should be ignored
+    @Test
+    public void testRecencyBreaksScoreTies() {
+        InMemorySocialPostSearchService svc = newService();
+        svc.publishPost("u1", "tied score post");
+        Post newer = svc.publishPost("u2", "tied score post");
+        List<PostHit> hits = svc.search("tied score", 10);
+        assertEquals(2, hits.size());
+        assertEquals(newer.postId, hits.get(0).post.postId);
     }
 }

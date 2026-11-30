@@ -15,7 +15,7 @@ import java.time.Duration;
 // Cached Product Service with Elasticsearch
 // ============================================================================
 
-public class CachedProductService {
+class CachedProductService {
     
     private final ProductRepository productRepository;
     private final Cache<String, Product> productCache;
@@ -158,7 +158,6 @@ class SagaOrderService {
     private final InventoryService inventoryService;
     private final PaymentService paymentService;
     private final MessageQueue messageQueue;
-    private final SagaOrchestrator sagaOrchestrator;
     
     public SagaOrderService(OrderRepository orderRepository,
                             RedisCartService cartService,
@@ -170,7 +169,6 @@ class SagaOrderService {
         this.inventoryService = inventoryService;
         this.paymentService = paymentService;
         this.messageQueue = messageQueue;
-        this.sagaOrchestrator = new SagaOrchestrator();
     }
     
     /**

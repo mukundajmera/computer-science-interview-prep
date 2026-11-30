@@ -15,3 +15,34 @@
 
 ## Spatial Search Strategy
 Since we only have to build an in-memory application without external DB constraints, we can calculate distances sequentially. If the system was larger, a quad-tree or GeoHash index would be used. For this project, filtering drivers by IDLE state and sorting by Euclidean distance is sufficient.
+
+## Lock Granularity Plan
+- The global driver map is locked only long enough to snapshot candidates.
+- Each candidate `Driver` carries its own lock; the IDLE-to-ACCEPTED transition happens under that per-driver lock.
+- Trip and driver locks are never held nested in conflicting orders; assignment is the one place both change, and the ordering rule is stated there.
+
+## Pricing Model
+- The surge multiplier is a step function of `activeRequests / availableDrivers`: `1.0`, `1.5`, `2.0`.
+- Zero supply is a defined case: requests with no drivers get the cap multiplier instead of a division by zero.
+- Price estimation happens before assignment, so the quoted fare never depends on which driver won the race.
+
+## Key Decisions
+| Decision | Choice | Why |
+| --- | --- | --- |
+| Candidate selection | Snapshot IDLE drivers, sort by distance | Ranking work happens outside the global lock. |
+| Allocation | Per-driver atomic transition | One winner per driver; losers fall through to the next candidate. |
+| Pricing inputs | Counters updated on every request and state change | Surge reflects the live market, not a periodic batch. |
+| Failure handling | Roll back driver state on assignment failure | No ghost drivers stuck in ACCEPTED without a trip. |
+
+## Time-Boxed Plan (45 minutes)
+- **0-10m:** Entities, the FSM, and the allocation invariant.
+- **10-25m:** v1: register, request, nearest-IDLE search, atomic assign.
+- **25-35m:** v2: supply/demand counters and the step multiplier with the zero-supply case.
+- **35-45m:** v3 discussion (geohash buckets, fine-grained locks) plus the rollback trace.
+
+## Risks to Name Early
+- Locking the whole engine during search-and-assign serializes the marketplace; snapshot, then lock per driver.
+- Surge without a zero-supply branch crashes exactly when the market is tightest.
+Anchor every claim to a named entity or API from the version list.
+The rollback rule is part of the design, not an afterthought.
+State the zero-supply pricing branch before writing the formula.

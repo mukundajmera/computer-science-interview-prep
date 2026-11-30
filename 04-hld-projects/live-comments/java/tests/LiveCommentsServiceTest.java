@@ -2,33 +2,9 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 import java.util.*;
+import java.util.stream.Collectors;
 
 public class LiveCommentsServiceTest {
-
-    // v1-basic dummy implementation
-    static class DummyLiveCommentsStreamService implements LiveCommentsStreamService {
-        private final Map<String, String> comments = new HashMap<>();
-        private int idCounter = 1;
-
-        @Override
-        public String create(String ownerId, String payload) {
-            String id = String.valueOf(idCounter++);
-            comments.put(id, payload);
-            return id;
-        }
-
-        @Override
-        public Optional<String> getById(String id) {
-            return Optional.ofNullable(comments.get(id));
-        }
-
-        @Override
-        public void mutate(String id, String mutationPayload, String idempotencyKey) {
-            if (comments.containsKey(id)) {
-                comments.put(id, comments.get(id) + mutationPayload);
-            }
-        }
-    }
 
     // v2-scaled dummy implementation
     static class DummyLiveCommentsStreamServiceProjectionStore implements LiveCommentsStreamServiceProjectionStore {
@@ -143,15 +119,105 @@ public class LiveCommentsServiceTest {
         }
     }
 
+    // v1-basic: real core (per-stream log, fan-out backpressure, replay cursor)
     @Test
-    void testV1Basic() {
-        LiveCommentsStreamService service = new DummyLiveCommentsStreamService();
-        String id = service.create("user1", "Hello Live");
-        assertTrue(service.getById(id).isPresent());
-        assertEquals("Hello Live", service.getById(id).get());
+    void boundaryCreateGetMutate() {
+        InMemoryLiveCommentsStreamService service = new InMemoryLiveCommentsStreamService();
+        String commentId = service.create("alice", "hello stream");
+        assertEquals(Optional.of("hello stream"), service.getById(commentId));
 
-        service.mutate(id, " - appended", "key1");
-        assertEquals("Hello Live - appended", service.getById(id).get());
+        service.mutate(commentId, "edited body", "key-1");
+        assertEquals(Optional.of("edited body"), service.getById(commentId));
+        // Replaying the same idempotency key is a no-op.
+        service.mutate(commentId, "second edit", "key-1");
+        assertEquals(Optional.of("edited body"), service.getById(commentId));
+        assertEquals(Optional.empty(), service.getById("no-such-id"));
+    }
+
+    @Test
+    void fanoutReachesSubscribersInOrder() {
+        InMemoryLiveCommentsStreamService service = new InMemoryLiveCommentsStreamService();
+        Subscriber fast = new Subscriber("fast", 10);
+        service.subscribe("s1", fast);
+        Comment first = service.postComment("s1", "alice", "c1");
+        service.postComment("s1", "bob", "c2");
+        List<Comment> delivered = fast.poll();
+        assertEquals(List.of("c1", "c2"),
+                delivered.stream().map(c -> c.body).collect(Collectors.toList()));
+        assertEquals("p01:000000000001", first.cursor);
+    }
+
+    @Test
+    void backpressureLagsSlowSubscriberOnly() {
+        InMemoryLiveCommentsStreamService service = new InMemoryLiveCommentsStreamService();
+        Subscriber slow = new Subscriber("slow", 2);
+        Subscriber fast = new Subscriber("fast", 10);
+        service.subscribe("s1", slow);
+        service.subscribe("s1", fast);
+        for (int i = 0; i < 3; i++) {
+            service.postComment("s1", "alice", "c" + i);
+        }
+        // slow overflowed its 2-slot queue on the third comment.
+        assertEquals(Subscriber.Status.LAGGED, slow.status());
+        assertTrue(slow.poll().isEmpty());
+        assertEquals(Subscriber.Status.ACTIVE, fast.status());
+        assertEquals(3, fast.poll().size());
+        // A lagged subscriber receives nothing until it resumes.
+        service.postComment("s1", "alice", "c3");
+        assertEquals(0, slow.pendingCount());
+    }
+
+    @Test
+    void laggedSubscriberCatchesUpViaReplay() {
+        InMemoryLiveCommentsStreamService service = new InMemoryLiveCommentsStreamService();
+        Subscriber slow = new Subscriber("slow", 2);
+        service.subscribe("s1", slow);
+        String[] cursors = new String[3];
+        for (int i = 0; i < 3; i++) {
+            cursors[i] = service.postComment("s1", "alice", "c" + i).cursor;
+        }
+        assertEquals(Subscriber.Status.LAGGED, slow.status());
+
+        // Resume from the last cursor it saw (the first one it queued).
+        InMemoryLiveCommentsStreamService.ReplayResult replay = service.replay("s1", cursors[0], 100);
+        assertFalse(replay.gap);
+        assertEquals(List.of("c1", "c2"),
+                replay.comments.stream().map(c -> c.body).collect(Collectors.toList()));
+        slow.resume();
+        service.postComment("s1", "alice", "c3");
+        assertEquals(List.of("c3"),
+                slow.poll().stream().map(c -> c.body).collect(Collectors.toList()));
+    }
+
+    @Test
+    void replayFromOldestAndLimit() {
+        InMemoryLiveCommentsStreamService service = new InMemoryLiveCommentsStreamService();
+        for (int i = 0; i < 5; i++) {
+            service.postComment("s1", "alice", "c" + i);
+        }
+        InMemoryLiveCommentsStreamService.ReplayResult replay = service.replay("s1", null, 3);
+        assertEquals(List.of("c0", "c1", "c2"),
+                replay.comments.stream().map(c -> c.body).collect(Collectors.toList()));
+    }
+
+    @Test
+    void replayReportsGapWhenCursorEvicted() {
+        InMemoryLiveCommentsStreamService service = new InMemoryLiveCommentsStreamService();
+        Comment first = service.postComment("s1", "alice", "c0");
+        for (int i = 1; i < 2100; i++) {  // exceed the 2000-comment retention window
+            service.postComment("s1", "alice", "c" + i);
+        }
+        InMemoryLiveCommentsStreamService.ReplayResult replay = service.replay("s1", first.cursor, 10);
+        assertTrue(replay.gap);
+        assertTrue(replay.comments.isEmpty());
+    }
+
+    @Test
+    void moderationHidesCommentFromReads() {
+        InMemoryLiveCommentsStreamService service = new InMemoryLiveCommentsStreamService();
+        String commentId = service.create("alice", "spam");
+        service.setVisible(commentId, false);
+        assertEquals(Optional.empty(), service.getById(commentId));
     }
 
     @Test

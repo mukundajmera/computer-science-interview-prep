@@ -8,7 +8,6 @@ import java.util.Map;
 import java.util.Queue;
 import java.net.URI;
 import java.net.URISyntaxException;
-import v1_basic.CrawlRequest;
 
 public class ShardQueue {
     private final Map<String, Queue<CrawlRequest>> shards = new HashMap<>();

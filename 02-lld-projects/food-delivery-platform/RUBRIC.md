@@ -23,3 +23,30 @@
 -   **L6/L7 (Staff/Senior Staff)**: Clean, readable, well-structured code. Thread-safe order state updates and driver assignment (handling race conditions where two orders might try to claim the same driver with advanced locking or atomic references).
 -   **L5 (Senior)**: Clean, readable code. Basic concurrency controls applied (e.g., `threading.Lock` or `synchronized`) with an understanding of performance bottlenecks.
 -   **L4 (Mid-level)**: Functional code that solves the intuitive minimum problem, but lacks complete concurrency controls.
+
+## Weak vs Strong Signals
+- **Clarification:** weak answers jump to entities; strong answers first ask who can reject, when totals can change, and what "release at most once" covers.
+- **Architecture:** weak answers put dispatch and pricing inside manager classes; strong answers show `PricingStrategy` and dispatch strategy interfaces, as the v3 code does with `SurgePricingStrategy implements PricingStrategy`.
+- **State & dispatch:** weak answers mutate state fields directly; strong answers use expected-current-plus-next transitions (the v3 `Order.transitionState(expectedCurrent, nextState)` shape).
+- **Concurrency:** weak answers synchronize everything; strong answers put the atomic step exactly where the race is: assignment and transition.
+
+## Red Flags
+- A transition method that sets state without checking the current state.
+- Find-driver and assign-driver as two separate unlocked calls.
+- Surge multipliers hardcoded in order logic.
+- Release code that can run twice for one cancel.
+
+## Mid-Interview Probes
+- Two orders dispatch against one available driver: trace the atomic assignment and say what the loser does.
+- A cancel lands while the driver is en route: which releases run, in what order, and what stops a retry from repeating them?
+- Surge doubles mid-checkout: which price does the customer pay, and where is that decided?
+
+## Anchoring a Score
+Score the state machine on the transition guard, not the state list; every candidate draws the same five states.
+
+Rubric band thresholds are rubric artifacts that steer scoring conversations, not factual claims about the code.
+
+## Beginner vs Staff
+A beginner models the happy path and calls the edge cases "error handling". A Staff candidate designs from the invariants: linear states, atomic assignment, at-most-once release, exact totals, and then the happy path is just the trace where nothing goes wrong.
+Use the probes to separate pattern-naming from invariant-keeping; the first is rehearsed, the second is not.
+Weight dimension 3 highest in practice; it is where the races live.

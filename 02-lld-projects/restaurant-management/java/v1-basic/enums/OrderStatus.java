@@ -1,3 +1,5 @@
+package enums;
+
 /**
  * OrderStatus.java - Status of restaurant order.
  */

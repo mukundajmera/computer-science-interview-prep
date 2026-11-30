@@ -1,6 +1,5 @@
 package v3_optimized;
 
-import v1_basic.ClickEvent;
 
 public class LateEventHandler {
     private final long maxLatenessMs;

@@ -102,3 +102,8 @@ mTLS ensures traffic between microservices is encrypted and mutually authenticat
 3. Explain how SPIRE manages to rotate mTLS certificates across thousands of nodes without causing service disruption.
 4. How would you design authorization (RBAC vs ABAC) in a highly distributed microservice architecture?
 5. How can you prevent a compromised microservice from exploiting other services (Confused Deputy problem)?
+
+## 📊 Diagrams
+
+- [mTLS in a service mesh](./diagrams/mtls-service-mesh.mmd) - shows SPIFFE/SPIRE attestation issuing SVID certificates to workloads and Envoy sidecars establishing mutual TLS between two services.
+- [OAuth 2.0 with PKCE](./diagrams/oauth-pkce-exchange.mmd) - walks the authorization-code flow with PKCE: code_verifier generation, challenge exchange at the auth server, and token use against the resource server.

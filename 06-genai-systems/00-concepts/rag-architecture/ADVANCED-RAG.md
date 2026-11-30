@@ -364,3 +364,10 @@ Sometimes RAG must strictly obey business logic (e.g., "Never recommend a produc
 
 ### Evaluating Ingestion Staleness
 If the time delta between a document being created in the source system and its chunk being available in the vector index exceeds the SLA, the RAG system fails at freshness. Advanced architectures use CDC (Change Data Capture) streams directly from the source SQL databases to trigger near-real-time ingestion pipelines.
+
+## 📊 Diagrams
+
+- [Agentic RAG loop](../../diagrams/advanced-rag-agentic.mmd) - shows an agent LLM deciding whether it needs information, calling a search tool, and folding the observation back into its next step.
+- [Graph RAG extraction](../../diagrams/advanced-rag-graph.mmd) - shows an LLM extractor turning a document into entity nodes and typed relationships (for example, a person linked to an organization) for graph-based retrieval.
+- [Hybrid retrieval with RRF](../../diagrams/advanced-rag-hybrid.mmd) - shows BM25 keyword search and vector search running in parallel over the same query and their results merged with Reciprocal Rank Fusion.
+- [HyDE retrieval](../../diagrams/advanced-rag-hyde.mmd) - shows Hypothetical Document Embeddings: the LLM drafts a hypothetical answer document, which is embedded and used for the vector search instead of the raw query.
