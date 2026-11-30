@@ -38,10 +38,10 @@ Quick-reference counts (auto-discovery means these grow without portal changes):
 | Case Studies | 19 | `case-studies/` |
 | Quizzes | 41 | `quizzes/` (networking-fundamentals, database-internals, os-concurrency, security-auth, design-patterns, lld-projects, lld-interview-framework, hld-concepts, hld-projects, infra-technologies, two-pointers, sliding-window, binary-search, bfs-dfs, dynamic-programming, greedy, backtracking, heap-priority-queue, trie, union-find, ai-coding-interview, ai-coding-interviews, applied-ml-system-design, genai-system-design, behavioral-interviews, salary-negotiation, distributed-systems-core, graph-algorithms, monotonic-stack, intervals-sweepline, bit-manipulation) |
 | Interview Problems | 104 | `solutions/` (curated non-coding list plus auto-discovered coding pattern packs from `solutions/coding-*.md`) |
-| Resources | 48 | `resources/{study-plans,cheatsheets,interview-tips,templates}/` public learner resource files (excludes category README files) |
+| Resources | 53 | `resources/{study-plans,cheatsheets,interview-tips,templates}/` public learner resource files (excludes category README files) |
 | Flashcard Decks | 28 | `flashcards/` (design-patterns, lld-concepts, hld-concepts, infra-technologies, ai-coding-interview, ai-coding-interviews, applied-ml-system-design, genai-system-design, two-pointers, sliding-window, binary-search, bfs-dfs, dynamic-programming, greedy, backtracking, heap-priority-queue, trie, union-find, behavioral-interviews, salary-negotiation, distributed-systems-core) |
 | Prompt Workflow Files | 0 | `prompts/` (not published in this public repository) |
-| Executable Sample Files | 287 | `00-theory/`, `03-hld-concepts/`, and `06-genai-systems/00-concepts/` source samples; excludes tests and `__init__.py` |
+| Executable Sample Files | 305 | `00-theory/`, `03-hld-concepts/`, and `06-genai-systems/00-concepts/` source samples; excludes tests and `__init__.py` |
 | Mermaid Diagrams | 29 | `diagrams/` (23 patterns + 6 components) |
 
 ---
@@ -65,7 +65,7 @@ filesystem** and **reachable through the portal UI**.
 | 10 | Case Studies | `case-studies/` | `<study>/README.md` | `caseStudies` · `CaseStudy[]` | `/case-studies` → `/case-studies/[study]` | Case Studies | Scans subdirs |19 |
 | 11 | Quizzes | `quizzes/` | `*-quiz.md` (answers in `answers/`) | *(not in registry — uses `listMarkdownFiles` directly)* | `/quizzes` → `/quizzes/[quiz]` | Quizzes | Scans `*-quiz.md` files | 41 |
 | 12 | Interview Mode | `solutions/` + project dirs | Curated non-coding list plus `solutions/coding-*.md` | *(not in registry — uses `interviews.ts`)* | `/interview` → `/interview/[type]/[project]` | Interview Mode | Curated non-coding entries plus coding solution scan | 104 |
-| 13 | Resources | `resources/{study-plans,cheatsheets,interview-tips,templates}/` | `<resource>.md` excluding category `README.md` files | *(not in registry — uses `resources.ts`)* | `/resources` → `/resources/[category]` → `/resources/[category]/[resource]` | Resources | Scans approved resource categories | 48 |
+| 13 | Resources | `resources/{study-plans,cheatsheets,interview-tips,templates}/` | `<resource>.md` excluding category `README.md` files | *(not in registry — uses `resources.ts`)* | `/resources` → `/resources/[category]` → `/resources/[category]/[resource]` | Resources | Scans approved resource categories | 53 |
 
 ### Coverage Notes
 
