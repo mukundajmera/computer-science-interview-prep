@@ -2,8 +2,6 @@ package v3_optimized;
 
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.Map;
-import v1_basic.AggregationKey;
-import v1_basic.AggregationStore;
 
 public class ShardedStateStore implements AggregationStore {
     private final PartitionRouter router;

@@ -1,6 +1,4 @@
-package states;
 
-import models.Card;
 
 /**
  * ATMState.java - State interface for ATM State Pattern.

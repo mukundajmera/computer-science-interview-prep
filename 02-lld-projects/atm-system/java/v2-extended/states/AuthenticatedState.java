@@ -1,10 +1,4 @@
-package states;
 
-import enums.ATMStateType;
-import enums.TransactionType;
-import models.Card;
-import models.Account;
-import models.Transaction;
 
 /**
  * AuthenticatedState.java - PIN validated, ready for transactions.

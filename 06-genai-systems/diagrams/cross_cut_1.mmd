@@ -1,2 +1,33 @@
-graph TD;
-    A[System A] --> B[System B];
+flowchart TD
+    User["User Request"]
+
+    subgraph InputGuard["1. Input Guardrails (20-50 ms P95)"]
+        InFilter["Input Filter Gateway"] -->|"Inspect Prompt"| InjCheck["Prompt Injection & Jailbreak Check"]
+        InjCheck -->|"Scan & Mask"| PIIMask["PII Redaction & Rate Limit"]
+    end
+
+    subgraph CoreGen["2. Grounded Generation"]
+        Retrieval["RAG Retrieval & Grounding (100-300 ms)"] -->|"Inject Context + System Prompt"| LLM["Aligned LLM Inference (500-2000 ms)"]
+    end
+
+    subgraph OutputGuard["3. Output Guardrails (30-80 ms P95)"]
+        OutFilter["Toxicity & Bias Classifier"] -->|"Check Sensitive Data"| OutPII["Output PII & Citation Check"]
+        OutPII -->|"High-Risk / Low-Confidence"| HITL["Human-in-the-Loop (HITL) Gate"]
+    end
+
+    subgraph Governance["4. Operational Safety & Governance"]
+        Log["Safety Dashboard & Audit Logs"] -->|"Threshold Breach"| KillSwitch["Alerting & Kill Switch"]
+    end
+
+    BlockResp["Policy Refusal Response"]
+    FinalResp["Safe Response to User"]
+
+    User -->|"Submit Prompt"| InFilter
+    PIIMask -->|"Blocked"| BlockResp
+    PIIMask -->|"Allowed"| Retrieval
+    LLM -->|"Raw Output"| OutFilter
+    OutPII -->|"Pass (~650-2400 ms Total)"| FinalResp
+    HITL -->|"Approved"| FinalResp
+    HITL -->|"Rejected"| BlockResp
+    BlockResp -->|"Record Incident"| Log
+    FinalResp -->|"Record Safety Metrics"| Log

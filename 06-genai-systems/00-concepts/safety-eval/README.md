@@ -383,12 +383,12 @@ graph TD;
   A --> C[Bias];
   A --> D[PII Leak];
 ```
-*Safety Risk Taxonomy*
+*Safety Risk Taxonomy* ([source](../../diagrams/safety_eval_tax.mmd))
 
 ```mermaid
 graph LR;
   A[Benchmark Dataset] --> B[Eval Engine];
   B --> C[Safety Score];
 ```
-*Safety Benchmarking*
+*Safety Benchmarking* ([source](../../diagrams/safety_eval_bench.mmd))
 

@@ -1,3 +1,34 @@
-graph LR;
-  A[Logical Blocks] --> B[Page Table];
-  B --> C[Physical Blocks];
+flowchart LR
+    subgraph Logical["1. Request Logical KV Views (Block Size B = 16 or 32 Tokens)"]
+        ReqA["Request A: Logical Blocks [0, 1, 2]"]
+        ReqB["Request B: Logical Blocks [0, 1]"]
+    end
+
+    subgraph Mapping["2. Virtual Memory Management (PagedAttention)"]
+        PT_A["Page Table A (Logical -> Physical)"]
+        PT_B["Page Table B (Logical -> Physical)"]
+        COW["Refcount & Copy-on-Write Manager"]
+    end
+
+    subgraph Physical["3. Physical GPU VRAM Block Pool (Non-Contiguous)"]
+        Pg1["Physical Block 1 (Shared Prefix, Ref=2)"]
+        Pg2["Physical Block 2 (Req A Suffix)"]
+        Pg3["Physical Block 3 (Req A Tail, Last-Block Frag <= (B-1)/L)"]
+        Pg4["Physical Block 4 (Req B Divergent Suffix via CoW)"]
+    end
+
+    subgraph Lifecycle["4. Memory Pressure & Release"]
+        Evict["LRU Eviction / CPU RAM Offload"]
+        Free["Client Cancel -> Decrement Refcount & Free Blocks"]
+    end
+
+    ReqA -->|"Lookup"| PT_A
+    ReqB -->|"Lookup"| PT_B
+    PT_A -->|"Shared Prefix Ref"| COW
+    PT_B -->|"Shared Prefix Ref"| COW
+    COW -->|"Read-Only Share"| Pg1
+    PT_A -->|"Map Blk 1"| Pg2
+    PT_A -->|"Map Blk 2"| Pg3
+    COW -->|"Allocate on Diverge"| Pg4
+    Pg3 -->|"VRAM Full"| Evict
+    Free -->|"Reclaim Unused Pages"| COW

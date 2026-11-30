@@ -1,7 +1,4 @@
-package states;
 
-import enums.ATMStateType;
-import models.Card;
 
 /**
  * IdleState.java - ATM waiting for card.

@@ -1,3 +1,7 @@
+package pricing;
+
+import models.Vehicle;
+
 public class HourlyPricing implements PricingStrategy {
     private static final double HOURLY_RATE_FACTOR = 0.1; // 10% of daily rate
     

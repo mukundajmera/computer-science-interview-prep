@@ -383,3 +383,5 @@ graph LR;
 ```
 *Vector Database Structure*
 
+
+- [RAG Vector Indexing & Retrieval Diagram](../../diagrams/rag_vector.mmd)
