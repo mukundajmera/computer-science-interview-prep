@@ -113,6 +113,7 @@ sequenceDiagram
             Orchestrator->>User: Final Result
             break
         end
+        end
     end
 ```
 
@@ -120,7 +121,7 @@ sequenceDiagram
 
 ```mermaid
 graph TD;
-  subgraph Working Memory (Context Window)
+  subgraph WorkingMemory ["Working Memory (Context Window)"]
     A[Current Prompt]
     B[Recent Turn History]
     C[Immediate Tool Outputs]
@@ -135,7 +136,7 @@ graph TD;
   F -->|Extract Knowledge| E;
   D -->|Fetch Past Sessions| F;
   E -->|Semantic Search| F;
-  F -->|Inject Relevant Context| Working Memory;
+  F -->|Inject Relevant Context| WorkingMemory;
 ```
 
 ### 3. Multi-Agent Supervisor Pattern

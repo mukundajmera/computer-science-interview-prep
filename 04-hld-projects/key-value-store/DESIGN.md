@@ -204,8 +204,8 @@ We use a consistent hash ring with virtual nodes to map keys to nodes.
 
 ```mermaid
 graph TD
-    Client -->|get(key) / put(key, value)| CoordinatorNode
-    CoordinatorNode -->|hash(key)| HashRing
+    Client -->|"get(key) / put(key, value)"| CoordinatorNode
+    CoordinatorNode -->|"hash(key)"| HashRing
     HashRing --> Replica1
     HashRing --> Replica2
     HashRing --> Replica3

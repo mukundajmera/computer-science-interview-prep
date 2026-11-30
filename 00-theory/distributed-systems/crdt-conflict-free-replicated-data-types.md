@@ -222,10 +222,10 @@ public class CRDTs {
 
 ```mermaid
 graph TD
-    A[State A: {x}] --> C[Merged State: {x, y}]
-    B[State B: {y}] --> C
-    C --> E[Final State: {x, y, z}]
-    D[State C: {z}] --> E
+    A["State A: {x}"] --> C["Merged State: {x, y}"]
+    B["State B: {y}"] --> C
+    C --> E["Final State: {x, y, z}"]
+    D["State C: {z}"] --> E
     
     style C stroke:#333,stroke-width:2px
     style E stroke:#333,stroke-width:2px

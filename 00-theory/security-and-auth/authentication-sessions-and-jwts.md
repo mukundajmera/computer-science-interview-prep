@@ -114,9 +114,9 @@ flowchart TD
     end
 
     subgraph Stateless [Stateless JWT Architecture]
-        MicroserviceA[Microservice A\n(CPU Verification)]
-        MicroserviceB[Microservice B\n(CPU Verification)]
-        JWKS[JWKS Endpoint\n(Identity Provider)]
+        MicroserviceA["Microservice A\n(CPU Verification)"]
+        MicroserviceB["Microservice B\n(CPU Verification)"]
+        JWKS["JWKS Endpoint\n(Identity Provider)"]
         
         MicroserviceA -->|Periodic Fetch| JWKS
         MicroserviceB -->|Periodic Fetch| JWKS

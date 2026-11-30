@@ -527,7 +527,7 @@ erDiagram
 
     GROUP {
         uuid group_id PK
-        uuid conversation_id FK UK
+        uuid conversation_id FK, UK
         string name
         string description
         string group_picture_url

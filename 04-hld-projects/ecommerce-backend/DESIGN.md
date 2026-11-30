@@ -774,7 +774,7 @@ erDiagram
 
     CART {
         uuid cart_id PK
-        uuid user_id FK UK
+        uuid user_id FK, UK
         string status "active/abandoned/converted"
         float subtotal "Denormalized"
         string currency
@@ -848,7 +848,7 @@ erDiagram
 
     PAYMENT {
         uuid payment_id PK
-        uuid order_id FK UK
+        uuid order_id FK, UK
         uuid payment_method_id FK
         float amount
         string currency

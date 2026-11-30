@@ -146,9 +146,9 @@ flowchart TD
     end
 
     OrderSvc -->|Depends Exclusively On| Interface
-    Interface <|.. Stripe
-    Interface <|.. PayPal
-    Interface <|.. Mock
+    Stripe -.-> Interface
+    PayPal -.-> Interface
+    Mock -.-> Interface
 
     style ClientLayer fill:#e3f2fd,stroke:#1565c0
     style AbstractionBarrier fill:#fff3e0,stroke:#e65100

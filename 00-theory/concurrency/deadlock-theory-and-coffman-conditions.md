@@ -198,11 +198,11 @@ When transaction $T_{old}$ and $T_{young}$ contend for the same row lock:
 flowchart TD
     Contention{"Transaction Ti requests a lock held by Tj"}
 
-    Contention -->|Wait-Die Protocol (Non-Preemptive)| WD{"Is Ti older than Tj?\n[T(Ti) < T(Tj)]"}
+    Contention -->|"Wait-Die Protocol (Non-Preemptive)"| WD{"Is Ti older than Tj?\n[T(Ti) < T(Tj)]"}
     WD -->|Yes: Older waits| WD_Wait["Ti is allowed to WAIT"]
     WD -->|No: Younger dies| WD_Die["Ti DIES (Rollback & restart with original timestamp)"]
 
-    Contention -->|Wound-Wait Protocol (Preemptive)| WW{"Is Ti older than Tj?\n[T(Ti) < T(Tj)]"}
+    Contention -->|"Wound-Wait Protocol (Preemptive)"| WW{"Is Ti older than Tj?\n[T(Ti) < T(Tj)]"}
     WW -->|Yes: Older preempts| WW_Wound["Ti WOUNDS Tj (Tj is aborted and rolled back)"]
     WW -->|No: Younger waits| WW_Wait["Ti is allowed to WAIT"]
 
