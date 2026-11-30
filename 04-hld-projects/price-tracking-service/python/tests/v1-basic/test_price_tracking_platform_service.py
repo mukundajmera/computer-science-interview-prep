@@ -1,60 +1,87 @@
 import sys
 import os
-from typing import Optional
-import uuid
+import unittest
 
 # Insert base directory into path for dynamic imports
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', 'v1-basic')))
 
-from price_tracking_platform_service import PriceTrackingPlatformService
+from price_tracking_platform_service import InMemoryPriceTrackingService  # noqa: E402
 
-class InMemoryPriceTrackingPlatformService:
-    def __init__(self):
-        self.items = {}
-        self.idempotency_keys = {}
 
-    def create(self, owner_id: str, payload: str) -> str:
-        object_id = str(uuid.uuid4())
-        self.items[object_id] = payload
-        return object_id
+class PriceTrackingPlatformServiceTest(unittest.TestCase):
+    """Tests the REAL v1 core in python/v1-basic (no local fakes)."""
 
-    def get_by_id(self, object_id: str) -> Optional[str]:
-        return self.items.get(object_id)
+    def new_service(self):
+        clock = iter(range(1_000_000, 2_000_000))
+        return InMemoryPriceTrackingService(clock_ms=lambda: next(clock))
 
-    def mutate(self, object_id: str, mutation_payload: str, idempotency_key: str) -> None:
-        if idempotency_key in self.idempotency_keys:
-            return
-        if object_id in self.items:
-            self.items[object_id] = mutation_payload
-            self.idempotency_keys[idempotency_key] = "PROCESSED"
+    def test_boundary_create_get_mutate(self):
+        svc = self.new_service()
+        rule_id = svc.create("user1", "product-9")
+        self.assertIsNotNone(svc.get_by_id(rule_id))
+        svc.mutate(rule_id, "15000", "m1")
+        self.assertEqual(svc.get_rule(rule_id).target_price_cents, 15000)
+        svc.mutate(rule_id, "999", "m1")  # idempotent replay is a no-op
+        self.assertEqual(svc.get_rule(rule_id).target_price_cents, 15000)
 
-def test_create_and_get():
-    service: PriceTrackingPlatformService = InMemoryPriceTrackingPlatformService()
-    object_id = service.create("user1", "payload1")
-    assert object_id is not None
-    
-    result = service.get_by_id(object_id)
-    assert result == "payload1"
+    def test_alert_fires_at_or_below_target(self):
+        svc = self.new_service()
+        rule = svc.add_watch("user1", "product-1", 10_000)
+        self.assertEqual(svc.record_price("product-1", 12_000), [])
+        fired = svc.record_price("product-1", 9_999)
+        self.assertEqual(len(fired), 1)
+        self.assertEqual(fired[0].rule_id, rule.rule_id)
+        self.assertEqual(fired[0].price_cents, 9_999)
+        self.assertEqual(fired[0].target_price_cents, 10_000)
 
-def test_mutate_updates_payload():
-    service: PriceTrackingPlatformService = InMemoryPriceTrackingPlatformService()
-    object_id = service.create("user1", "payload1")
-    
-    service.mutate(object_id, "payload2", "idem1")
-    result = service.get_by_id(object_id)
-    assert result == "payload2"
+    def test_dedupe_while_price_stays_below_target(self):
+        svc = self.new_service()
+        svc.add_watch("user1", "product-1", 10_000)
+        self.assertEqual(len(svc.record_price("product-1", 10_000)), 1)  # fires at target
+        self.assertEqual(svc.record_price("product-1", 9_500), [])       # no spam
+        self.assertEqual(svc.record_price("product-1", 8_000), [])
+        self.assertEqual(len(svc.notifications()), 1)
 
-def test_mutate_idempotency():
-    service: PriceTrackingPlatformService = InMemoryPriceTrackingPlatformService()
-    object_id = service.create("user1", "payload1")
-    
-    service.mutate(object_id, "payload2", "idem1")
-    service.mutate(object_id, "payload3", "idem1") # Ignored
-    
-    result = service.get_by_id(object_id)
-    assert result == "payload2"
+    def test_rearm_after_recovery(self):
+        svc = self.new_service()
+        svc.add_watch("user1", "product-1", 10_000)
+        self.assertEqual(len(svc.record_price("product-1", 9_000)), 1)
+        self.assertEqual(svc.record_price("product-1", 11_000), [])      # re-arm
+        self.assertEqual(len(svc.record_price("product-1", 9_500)), 1)   # fires again
+        self.assertEqual(len(svc.notifications()), 2)
 
-def test_get_non_existent():
-    service: PriceTrackingPlatformService = InMemoryPriceTrackingPlatformService()
-    result = service.get_by_id("nonexistent")
-    assert result is None
+    def test_disabled_rules_never_fire(self):
+        svc = self.new_service()
+        svc.add_watch("user1", "product-1", 0)
+        self.assertEqual(svc.record_price("product-1", 0), [])
+        self.assertEqual(svc.record_price("product-1", 1), [])
+        self.assertEqual(svc.notifications(), [])
+
+    def test_multiple_rules_evaluate_independently(self):
+        svc = self.new_service()
+        svc.add_watch("user1", "product-1", 10_000)
+        svc.add_watch("user2", "product-1", 8_000)
+        self.assertEqual(len(svc.record_price("product-1", 9_000)), 1)
+        self.assertEqual(len(svc.record_price("product-1", 7_000)), 1)
+        self.assertEqual(len(svc.notifications()), 2)
+
+    def test_price_history_and_latest(self):
+        svc = self.new_service()
+        self.assertIsNone(svc.latest_price("product-1"))
+        svc.record_price("product-1", 5_000)
+        svc.record_price("product-1", 4_800)
+        svc.record_price("product-1", 4_900)
+        self.assertEqual(svc.latest_price("product-1").price_cents, 4_900)
+        history = svc.price_history("product-1", 2)
+        self.assertEqual([p.price_cents for p in history], [4_800, 4_900])
+
+    def test_reject_negative_values(self):
+        svc = self.new_service()
+        with self.assertRaises(ValueError):
+            svc.add_watch("u", "p", -1)
+        with self.assertRaises(ValueError):
+            svc.record_price("p", -1)
+
+
+if __name__ == "__main__":
+    unittest.main()

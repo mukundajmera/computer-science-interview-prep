@@ -1,46 +1,34 @@
 /**
- * Splitwise - V1 Basic
- * 
- * User class representing a person in the expense sharing system.
+ * Splitwise - V3 Optimized.
+ * Represents a user in the Splitwise system.
  */
 public class User {
-    private final String id;
+    private final String userId;
     private final String name;
     private final String email;
 
-    public User(String id, String name, String email) {
-        this.id = id;
+    public User(String userId, String name, String email) {
+        this.userId = userId;
         this.name = name;
         this.email = email;
     }
 
-    public String getId() {
-        return id;
-    }
+    public String getUserId() { return userId; }
+    public String getName() { return name; }
+    public String getEmail() { return email; }
 
-    public String getName() {
-        return name;
-    }
-
-    public String getEmail() {
-        return email;
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof User)) return false;
+        return userId.equals(((User) o).userId);
     }
 
     @Override
-    public boolean equals(Object obj) {
-        if (this == obj) return true;
-        if (obj == null || getClass() != obj.getClass()) return false;
-        User user = (User) obj;
-        return id.equals(user.id);
-    }
-
-    @Override
-    public int hashCode() {
-        return id.hashCode();
-    }
+    public int hashCode() { return userId.hashCode(); }
 
     @Override
     public String toString() {
-        return name;
+        return "User(id=" + userId + ", name=" + name + ")";
     }
 }

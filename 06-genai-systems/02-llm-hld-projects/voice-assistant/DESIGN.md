@@ -10,8 +10,8 @@ This document details the chosen architecture for the voice assistant. It outlin
 - Barge-in capabilities (user can interrupt the assistant)
 
 ### Non-Functional Requirements
-- High availability (99.9%)
-- Strict latency limits (TTFA < 500ms)
+- High availability (`99.9%` scenario target)
+- Strict latency limits (`TTFA < 500 ms` post-endpointing scenario target)
 - Scalability to handle high concurrent sessions
 
 ### GenAI-Specific Requirements
@@ -21,26 +21,28 @@ This document details the chosen architecture for the voice assistant. It outlin
 
 ## 2. 📊 Back-of-Envelope Estimation
 
-- Target Latency: < 500ms TTFA
-- Concurrent Sessions: 10,000
-- Audio Bitrate: 32 kbps (Opus)
-- Network Bandwidth: ~320 Mbps
+All values below are illustrative scenario assumptions:
+
+- Target Latency: `< 500 ms` post-endpointing TTFA
+- Concurrent Sessions: `10,000`
+- Audio Bitrate: `32 kbps` (Opus, per direction)
+- Network Bandwidth: `10,000 × 32 kbps = 320 Mbps` per direction (`640 Mbps` full-duplex before packet-header overhead)
 
 ## 3. 🏗️ Architecture Design
 
 See the diagrams directory for detailed Mermaid visualizations.
 
-### Latency Budget Table
+### Latency Budget Table (Illustrative Scenario Assumption)
 
 | Component | Target Latency | Notes |
 | :--- | :--- | :--- |
-| Network RTT | 50ms | Optimized via Edge PoPs |
-| VAD / Endpointing | 50ms | Includes 500ms silence threshold |
-| ASR Processing | 100ms | Streaming chunk processing |
-| LLM TTFT | 150ms | Time to first text token |
-| TTS Synthesis | 150ms | First audio chunk generation |
-| **Total TTFA** | **500ms** | End-to-end user perceived latency |
+| Network RTT | `50 ms` | Optimized via Edge PoPs |
+| VAD / Endpointing Commit | `50 ms` | End-of-turn commit overhead (separate from the tuned silence-wait window) |
+| ASR Processing | `100 ms` | Streaming chunk finalization |
+| LLM TTFT | `150 ms` | Time to first text token / speakable clause |
+| TTS Synthesis | `150 ms` | First audio chunk generation |
+| **Total Post-Endpointing TTFA** | **`500 ms`** | `50 + 50 + 100 + 150 + 150 = 500 ms` |
 
 ## Section: Gateway Architecture
 
-The design centers around a WebRTC gateway deployed at edge PoPs. This gateway handles media negotiation and forwards audio streams to a centralized processing cluster via gRPC. The processing cluster orchestrates the ASR, LLM, and TTS services. We employ an event-driven architecture to manage asynchronous tasks such as user barge-in. State is maintained in a fast in-memory store like Redis (sub-millisecond latency [Source: Redis Documentation]) to track session contexts, enabling seamless conversation flow even if underlying microservices scale dynamically up to 1,000 nodes [Source: K8s Autoscaling Benchmarks].
+The design centers around a WebRTC gateway deployed at edge PoPs. This gateway handles media negotiation and forwards audio streams to a centralized processing cluster via gRPC. The processing cluster orchestrates the ASR, LLM, and TTS services. We employ an event-driven architecture to manage asynchronous tasks such as user barge-in. State is maintained in a fast in-memory store (such as Redis) to track active session contexts with low lookup latency, enabling stateless orchestration services to scale horizontally as concurrent call volume grows.

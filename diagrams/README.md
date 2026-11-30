@@ -95,6 +95,8 @@ classDiagram
 | [Recommendation Feature Store Architecture](../06-genai-systems/02-llm-hld-projects/recommendation-feature-store/diagrams/architecture.mmd) | Recommendation system with feature store | `flowchart TD` |
 | [Recommendation Feature Store Sequence](../06-genai-systems/02-llm-hld-projects/recommendation-feature-store/diagrams/sequence.mmd) | Request flow for recommendations | `sequenceDiagram` |
 | [Recommendation Feature Store Data Flow](../06-genai-systems/02-llm-hld-projects/recommendation-feature-store/diagrams/data_flow.mmd) | Data pipeline for feature updates | `flowchart LR` |
+| [SQL Self-Correction Loop](./corr.mmd) | Bounded error-driven SQL repair loop | `flowchart TD` |
+| [Sandboxed SQL Execution](./exec.mmd) | AST validation, RLS injection, and read-only execution | `flowchart TD` |
 
 ### Design Pattern Diagrams
 

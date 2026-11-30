@@ -1,3 +1,21 @@
-graph LR;
-  A[Task] --> B[Agent];
-  B --> C[Tools];
+flowchart TD
+    Task["User Task"]
+    Init["Initialize Agent State & Iteration Counter"]
+    Guard{"Iterations < Max Limit?"}
+    Fallback["Return Partial Result / Timeout Error"]
+    Answer["Return Final Answer to User"]
+
+    subgraph AgentLoop["Agent Loop (Plan -> Act -> Observe -> Repeat)"]
+        Plan["1. Plan (ReAct / Plan-and-Execute Reasoning)"] -->|"Select Tool + Arguments"| Registry["Tool Registry & Schema Lookup"]
+        Registry -->|"Invoke Tool"| Act["2. Act (Action Executor / Idempotent Tool Call)"]
+        Act -->|"Raw Tool Output"| Observe["3. Observe (Observation Parser)"]
+        Observe -->|"Append to Context"| State["Working Memory & Trace State"]
+        State -->|"Check Termination Condition"| Done{"Goal Satisfied?"}
+    end
+
+    Task -->|"Start"| Init
+    Init -->|"Check Budget"| Guard
+    Guard -->|"Exceeded"| Fallback
+    Guard -->|"Within Budget"| Plan
+    Done -->|"No (Continue Loop)"| Guard
+    Done -->|"Yes (Terminate)"| Answer

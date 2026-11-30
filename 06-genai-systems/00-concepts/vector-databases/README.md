@@ -109,12 +109,12 @@ graph TD;
   B --> C[IVF Clusters];
   C --> D[Storage];
 ```
-*ANN Indexing*
+*ANN Indexing* ([source](../../diagrams/vdb_ann.mmd))
 
 ```mermaid
 graph LR;
   A[Query Vector] --> B[Similarity Search];
   B --> C[Top-K Results];
 ```
-*Vector Search Flow*
+*Vector Search Flow* ([source](../../diagrams/vdb_search.mmd))
 

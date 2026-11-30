@@ -13,6 +13,8 @@
 - Isolation
 
 ### Diagram 1: Architecture
+
+- [Architecture Diagram](./diagrams/architecture.mmd)
 ```mermaid
 flowchart TD
     A[API Gateway] --> B[Control Plane]
