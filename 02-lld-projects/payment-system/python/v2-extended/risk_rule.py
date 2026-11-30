@@ -7,4 +7,3 @@ class RiskRule:
 
     def describe(self) -> str:
         return f"RiskRule:{self.id}"
-# Substantive change for review
