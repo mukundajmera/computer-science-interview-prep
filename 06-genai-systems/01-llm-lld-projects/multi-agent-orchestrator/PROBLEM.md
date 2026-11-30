@@ -21,3 +21,40 @@ The following features are out of scope for the current baseline implementation,
 - **Hierarchical agent topologies:** (Unimplemented Advanced Extension) Routing logic is currently flat; nested supervisors are not yet supported.
 - **Human-in-the-loop review checkpoints:** (Unimplemented Advanced Extension) The system does not currently pause and await manual human authorization before continuing execution.
 - **Async parallel tool calling:** (Unimplemented Advanced Extension) Agent processing is strictly sequential and synchronous.
+
+## Why this is hard
+
+The agents are stochastic: the same input can produce different outputs across runs. The orchestrator cannot rely on agent behavior for its own guarantees, so every safety property (termination, loop bounds, state integrity) must live in the deterministic supervisor. Designing that boundary, what the engine enforces versus what it delegates, is the core of the problem.
+
+## Clarifications to ask before coding
+
+- Is the agent registry fixed for a run, or can it change mid-flight?
+- Must the engine be deterministic given the same message sequence? (Here: yes, per NFR 1.)
+- What counts as consensus: an explicit keyword, a structured signal, or supervisor judgment?
+- Is halting terminal, or must a run be resumable from saved state?
+- Are turns wall-clock bounded too, or only count bounded?
+
+## End-to-end scenario
+
+1. Caller invokes `dispatch_goal("research and implement X", max_turns=10)`.
+2. The supervisor sends the goal to the starting agent (e.g., Researcher) and records the message in `history`.
+3. Each agent returns an `AgentMessage` naming its recipient; the supervisor routes it, checks the signature against `seen_signatures`, and appends to history.
+4. Bulky outputs (research, code) land on the `blackboard`; messages stay lightweight envelopes.
+5. The run ends in exactly one of four ways: `CONSENSUS_REACHED`, `Cycle detected`, `Turn exhaustion`, or `Unknown recipient: <name>`.
+
+## Constraints
+
+- Python 3.8+ standard library only; no external orchestration frameworks.
+- Public APIs are fixed: `dispatch_goal(goal, max_turns=10) -> OrchestrationResult` and `process(message, state) -> AgentMessage`.
+- `history` is append-only; `blackboard` is mutable but shared.
+
+## Out of scope
+
+- Hierarchical supervisors, human-in-the-loop checkpoints, and async parallel tool calling are unimplemented extensions, listed for interview discussion only.
+- Real LLM calls: agents may be stubs; the engine's determinism is what is under test.
+
+## Interview framing
+
+- Time-box: this is a 45-minute LLD problem; land the supervisor loop, `AgentState`, and the four halt paths before discussing extensions.
+- Depth over breadth: one correct termination argument beats three sketched agent types.
+- The extensions list is a menu for the last ten minutes, not part of the baseline deliverable.
