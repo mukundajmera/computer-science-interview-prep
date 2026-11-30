@@ -25,3 +25,50 @@ Use this guide to structure a strong interview response.
 ## 6. Closing Summary
 
 > **Say:** "In summary, this inference engine maximizes throughput via continuous batching, eliminates memory waste using PagedAttention, and guarantees smooth streaming via chunked pre-fill. For models exceeding a single GPU's capacity, I've integrated tensor parallelism across the worker pool, allowing us to serve multi-billion parameter models at scale."
+
+## Facts to have on call
+
+- The bottleneck claim: LLM serving is memory-bandwidth bound, not compute bound; decode iterations are the expensive part.
+- Continuous batching: iteration-level scheduling; a request leaving the batch is replaced on the very next iteration.
+- PagedAttention: fixed-size blocks (the example uses 16 tokens) with a per-request block table, eliminating internal and external fragmentation.
+- Chunked pre-fill: long prompts split into chunks (the example uses 512 tokens) processed alongside decode tokens to keep inter-token latency smooth.
+- Tensor parallelism for models exceeding one GPU.
+
+## Trade-offs to name unprompted
+
+| Choice | Benefit | Cost |
+|---|---|---|
+| Continuous batching over static | No GPU cycles wasted on the longest request | Scheduler complexity; preemption policy needed |
+| PagedAttention block allocation | Near-zero fragmentation, higher batch density | Block-table indirection on every attention read |
+| Chunked pre-fill | Smooth inter-token latency during long prompts | Pre-fill takes more wall-clock iterations |
+| Tensor parallelism | Serves models too large for one GPU | Cross-GPU communication on every layer |
+
+## Failure mode to volunteer
+
+"The failure I would volunteer is prefill-decode interference: one 10k-token prompt can stall the decode stream for every other tenant in the batch, and it shows up as jitter, not as a clean error. That is exactly what chunked pre-fill addresses. The second is queueing behavior under overload: when the waiting queue grows, you need an explicit admission policy, or latency SLAs fail silently while throughput looks healthy."
+
+## What not to claim
+
+- Do not claim continuous batching removes queueing; it removes batch-slot waste, and overload still queues.
+- Do not claim PagedAttention is free; the block table adds indirection, and the win is fragmentation, not raw speed.
+- Do not claim tensor parallelism scales linearly; interconnect becomes the limit.
+
+## Likely follow-up Q&A
+
+- **Q: Why is decode memory-bound?** A: Each generated token reads the full KV cache and model weights but does little arithmetic per byte; bandwidth, not FLOPs, is the constraint.
+- **Q: What happens when VRAM fills mid-decode?** A: The scheduler needs a preemption policy: swap a request's blocks to CPU or recompute later; name one and its cost.
+- **Q: How do you handle a request with a huge prompt and tiny output?** A: Chunked pre-fill keeps its cost from stalling others; scheduling can also prioritize short-decode requests for latency.
+
+## Structuring the 45 minutes
+
+- 0-5 min: frame memory-bandwidth vs compute; state the two core problems (unpredictable output lengths, KV cache footprint).
+- 5-15 min: architecture walk: gateway, scheduler, block manager, GPU worker pool.
+- 15-30 min: the two deep dives: continuous batching, then PagedAttention with the OS virtual-memory analogy.
+- 30-40 min: pre-fill/decode interference and chunked pre-fill; overload and admission policy.
+- 40-45 min: closing summary and follow-up Q&A.
+
+## Cross-links
+
+- [Problem statement](./PROBLEM.md)
+- [Design](./DESIGN.md)
+- [Follow-ups](./FOLLOW-UPS.md)
