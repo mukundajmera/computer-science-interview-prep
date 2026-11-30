@@ -118,3 +118,7 @@ graph LR;
 ```
 *Vector Search Flow* ([source](../../diagrams/vdb_search.mmd))
 
+## 📊 Diagrams
+
+- [ANN index structures](../../diagrams/vdb_ann.mmd) - shows inserts landing in approximate-nearest-neighbor structures such as an HNSW graph or IVF clusters before storage.
+- [Vector similarity search](../../diagrams/vdb_search.mmd) - shows the query path: a query vector run through similarity search returning top-k results.
