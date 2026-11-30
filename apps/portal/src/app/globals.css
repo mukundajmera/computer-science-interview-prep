@@ -2,6 +2,52 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --background: #ffffff;
+  --foreground: #111827;
+  --muted: #4b5563;
+  --surface: #f9fafb;
+  --border: #e5e7eb;
+  --accent: #2563eb;
+  --accent-foreground: #ffffff;
+}
+
+.dark {
+  --background: #030712;
+  --foreground: #f3f4f6;
+  --muted: #9ca3af;
+  --surface: #111827;
+  --border: #1f2937;
+  --accent: #60a5fa;
+  --accent-foreground: #030712;
+}
+
 body {
-  @apply bg-white text-gray-900 antialiased;
+  @apply antialiased;
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+/* Prose follows the theme tokens */
+.prose {
+  color: var(--foreground);
+}
+.prose :where(h1, h2, h3, h4, strong, th):not(:where([class])) {
+  color: var(--foreground);
+}
+.prose :where(a):not(:where([class])) {
+  color: var(--accent);
+}
+.prose :where(blockquote, figcaption, td):not(:where([class])) {
+  color: var(--muted);
+}
+.prose :where(pre):not(:where([class])) {
+  background-color: var(--surface);
+  color: var(--foreground);
+}
+.prose :where(code):not(:where([class])) {
+  color: var(--foreground);
+}
+.prose :where(thead, tr, blockquote, hr):not(:where([class])) {
+  border-color: var(--border);
 }

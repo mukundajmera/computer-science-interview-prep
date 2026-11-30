@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import "./globals.css";
 import { buildSectionSummaries } from "@/content/section-summaries";
 import { buildSearchIndex } from "@/content/search-index";
@@ -37,6 +38,10 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
+        {/* Set the theme class before first paint to avoid a theme flash */}
+        <Script id="theme-init" strategy="beforeInteractive">
+          {`(function(){try{var t=window.localStorage.getItem("sdp-theme");if(t==="dark"||(t!=="light"&&window.matchMedia("(prefers-color-scheme: dark)").matches)){document.documentElement.classList.add("dark");}}catch(e){}})()`}
+        </Script>
         <AppShell
           searchEntries={searchEntries}
           sections={sections}
