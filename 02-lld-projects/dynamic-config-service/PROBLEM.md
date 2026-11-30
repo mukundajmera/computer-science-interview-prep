@@ -1,5 +1,7 @@
 # Problem: Dynamic Feature Flag Engine
 
+> **See also:** [Dynamic Config Feature Flag](../dynamic-config-feature-flag/PROBLEM.md) - this project emphasizes the flag engine angle (multi-variant values, segment targeting, percentage rollouts, change listeners); the sibling frames the same domain as an in-memory service evaluated against a user context.
+
 ## Description
 Design and implement a dynamic configuration and feature flag engine that can evaluate feature flags based on user attributes, apply percentage-based rollouts, handle change listeners, and provide sensible fallbacks. The system must support multi-variant flags (not just booleans).
 

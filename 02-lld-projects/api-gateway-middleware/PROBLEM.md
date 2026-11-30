@@ -1,5 +1,7 @@
 # Low-Level Design: API Gateway & Middleware Pipeline
 
+> **See also:** [API Gateway](../api-gateway/PROBLEM.md) - this project focuses on the middleware filter-chain pipeline; the sibling covers the wider gateway, including backend routing and circuit-breaker fault tolerance.
+
 ## Problem Statement
 
 Design a simple, extensible API Gateway module focusing on its middleware pipeline (Filter Chain) processing capabilities. 
