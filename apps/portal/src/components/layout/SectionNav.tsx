@@ -27,12 +27,12 @@ export function SectionNav({ sections }: SectionNavProps) {
             className={`flex items-center gap-2 rounded-lg px-3 py-2 text-sm transition-colors ${
               active
                 ? "bg-blue-50 font-semibold text-blue-700"
-                : "text-gray-600 hover:bg-gray-50 hover:text-gray-900"
+                : "text-muted hover:bg-surface hover:text-foreground"
             }`}
           >
             <span>{section.emoji}</span>
             <span className="min-w-0 flex-1 truncate">{section.label}</span>
-            <span className="shrink-0 text-xs text-gray-400">
+            <span className="shrink-0 text-xs text-muted">
               {section.summary}
             </span>
           </Link>

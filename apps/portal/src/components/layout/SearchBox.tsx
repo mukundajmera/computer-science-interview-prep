@@ -44,7 +44,7 @@ export function SearchBox({ entries }: SearchBoxProps) {
         placeholder="Search topics, quizzes, projects..."
         aria-controls={hasSearchQuery ? listId : undefined}
         aria-describedby={statusId}
-        className="h-10 w-full rounded-lg border border-gray-200 bg-white px-3 text-sm outline-none transition focus:border-blue-400 focus:ring-2 focus:ring-blue-100"
+        className="h-10 w-full rounded-lg border border-border bg-background px-3 text-sm text-foreground outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/25"
       />
       <p id={statusId} className="sr-only" aria-live="polite">
         {resultStatus}
@@ -52,19 +52,19 @@ export function SearchBox({ entries }: SearchBoxProps) {
       {hasSearchQuery && (
         <ul
           id={listId}
-          className="absolute left-0 right-0 top-12 z-50 overflow-hidden rounded-lg border bg-white shadow-lg"
+          className="absolute left-0 right-0 top-12 z-50 overflow-hidden rounded-lg border border-border bg-background shadow-lg"
         >
           {results.map((result) => (
             <li key={result.href} className="border-b last:border-b-0">
               <Link
                 href={result.href}
                 onClick={() => setQuery("")}
-                className="block px-4 py-3 text-sm hover:bg-gray-50"
+                className="block px-4 py-3 text-sm hover:bg-surface"
               >
-                <span className="font-medium text-gray-900">{result.title}</span>
-                <span className="ml-2 text-xs text-gray-500">{result.section}</span>
+                <span className="font-medium text-foreground">{result.title}</span>
+                <span className="ml-2 text-xs text-muted">{result.section}</span>
                 {result.description ? (
-                  <span className="mt-1 block text-xs text-gray-500">
+                  <span className="mt-1 block text-xs text-muted">
                     {result.description}
                   </span>
                 ) : null}
@@ -72,7 +72,7 @@ export function SearchBox({ entries }: SearchBoxProps) {
             </li>
           ))}
           {results.length === 0 ? (
-            <li className="px-4 py-3 text-sm text-gray-500">No results found.</li>
+            <li className="px-4 py-3 text-sm text-muted">No results found.</li>
           ) : null}
         </ul>
       )}
