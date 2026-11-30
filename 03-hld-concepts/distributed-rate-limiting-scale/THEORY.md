@@ -1,5 +1,7 @@
 # Distributed Rate Limiting at Scale
 
+**See also:** [Rate Limiting](../rate-limiting/) - the short-form foundations and interview Q&A; this folder is the deep dive on ultra-scale architectures.
+
 ## Overview
 
 As systems scale to millions of requests per second (1M+ QPS), standard rate limiting algorithms and implementations begin to bottleneck. A naive approach of checking a centralized datastore (like Redis) on every single request introduces unacceptable latency, costs, and risks of cascading failures.

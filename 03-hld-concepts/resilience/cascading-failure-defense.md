@@ -1,5 +1,7 @@
 # Cascading Failure Defense: Load Shedding, Graceful Degradation & Priority Queues
 
+**See also:** [Resilience & Fault Tolerance Patterns](../resilience-patterns/) - the pattern catalog (circuit breakers, retries, bulkheads); this folder is the deep dive on cascading-failure defense.
+
 Cascading failures occur in distributed systems when a localized failure or overload condition triggers a chain reaction, progressively degrading or crashing downstream components. A common scenario involves increased latency leading to connection pool exhaustion, causing timeouts and retries that further amplify the load on an already struggling service. Mitigating such failures requires a defense-in-depth strategy encompassing techniques such as Load Shedding, Graceful Degradation, Priority Drop Queues, and Concurrency Limiters.
 
 ## Graceful Degradation

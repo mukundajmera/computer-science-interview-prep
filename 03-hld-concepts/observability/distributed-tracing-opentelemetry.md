@@ -1,5 +1,7 @@
 # Distributed Tracing & OpenTelemetry — W3C TraceContext, Sampling, Span Propagation
 
+**See also:** [Monitoring & Observability](../monitoring-observability/) - the short-form theory and interview overview of metrics, logs and traces; this folder holds the distributed-tracing/OpenTelemetry deep dive.
+
 ## Introduction to Distributed Tracing
 
 In modern microservices architectures, a single user request often traverses dozens of interconnected services before a response is returned. Traditional logging falls short in providing a holistic view of the request's journey. Distributed tracing solves this problem by tracking requests across process and network boundaries, allowing engineers to visualize the entire request lifecycle.
