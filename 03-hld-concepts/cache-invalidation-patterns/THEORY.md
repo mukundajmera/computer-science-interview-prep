@@ -253,3 +253,9 @@ Implementing these rigorous caching strategies requires careful integration into
 In an e-commerce flash sale, a single item (the "hot key") experiences millions of reads per second, while inventory counts (writes) update constantly.
 - **The Problem**: A standard cache with a 1-second TTL will cause a Cache Breakdown every single second, hammering the database.
 - **The Solution**: A multi-tier architecture is employed. The L1 cache uses XFetch with a highly aggressive $\beta$ to continuously probabilistically refresh the L2 cache via Kafka workers. The application reads instantly from L1. If the item goes out of stock, the database CDC pipeline instantly publishes an L1 invalidation event, ensuring the "Buy" button is disabled fleet-wide in milliseconds, preventing overselling while maintaining zero database read load.
+
+## 📊 Diagrams
+
+- [Cache avalanche with TTL jitter](./diagrams/cache-avalanche.mmd) - traces a nightly batch job loading 100,000 keys at once and how TTL jitter spreads their expirations so they do not miss against the database simultaneously.
+- [Cache breakdown (thundering herd)](./diagrams/cache-breakdown.mmd) - shows a hot key expiring under concurrent traffic and how a distributed lock / singleflight lets one request rebuild the value while the rest wait.
+- [Cache penetration](./diagrams/cache-penetration.mmd) - shows attacker-driven queries for keys that never exist, and how a Bloom filter short-circuits them before they reach the cache or database.
