@@ -28,7 +28,12 @@ def tracked_test_files(root: Path) -> List[str]:
         stdout=subprocess.PIPE,
         check=True,
     )
-    return sorted(name for name in result.stdout.splitlines() if name)
+    # git pathspec globs let "*" cross "/", so keep only real test_*.py basenames.
+    return sorted(
+        name
+        for name in result.stdout.splitlines()
+        if name and Path(name).name.startswith("test_") and name.endswith(".py")
+    )
 
 
 def unit_for(test_file: str) -> str:
@@ -48,7 +53,11 @@ def pytest_available() -> bool:
     return importlib.util.find_spec("pytest") is not None
 
 
-def run_unit(root: Path, unit: str, timeout: int) -> bool:
+NO_TESTS_COLLECTED = 5
+
+
+def run_unit(root: Path, unit: str, timeout: int) -> str:
+    """Return "PASS", "SKIP" (a test_*.py module with no tests, e.g. a helper) or "FAIL"."""
     if pytest_available():
         command = [sys.executable, "-m", "pytest", "-p", "no:cacheprovider", unit, "-q"]
     else:
@@ -67,8 +76,10 @@ def run_unit(root: Path, unit: str, timeout: int) -> bool:
             check=False,
         )
     except subprocess.TimeoutExpired:
-        return False
-    return result.returncode == 0
+        return "FAIL"
+    if result.returncode == NO_TESTS_COLLECTED:
+        return "SKIP"
+    return "PASS" if result.returncode == 0 else "FAIL"
 
 
 def main(argv: Sequence[str] | None = None) -> int:
@@ -102,9 +113,9 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     failures = 0
     for unit in units:
-        passed = run_unit(root, unit, args.timeout)
-        print(("PASS " if passed else "FAIL ") + unit)
-        failures += 0 if passed else 1
+        status = run_unit(root, unit, args.timeout)
+        print(status + " " + unit)
+        failures += 1 if status == "FAIL" else 0
 
     print(f"python-test-runner: {len(units) - failures} passed, {failures} failed, {len(units)} folders")
     return 1 if failures else 0

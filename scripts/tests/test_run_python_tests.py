@@ -84,6 +84,33 @@ class RunPythonTestsTest(unittest.TestCase):
         self.assertIn("FAIL proj_beta/python/tests", result.stdout)
         self.assertIn("1 passed, 1 failed, 2 folders", result.stdout)
 
+    def test_helper_module_named_test_prefix_is_skipped_not_failed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            build_repo(root)
+            helper = root / "proj_gamma/python/v1/test_case.py"
+            helper.parent.mkdir(parents=True)
+            helper.write_text("class TestCase:\n    pass\n")
+            subprocess.run(["git", "add", "proj_gamma"], cwd=str(root), check=True)
+
+            result = self.run_script(root, "--only", "gamma")
+
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("SKIP proj_gamma/python/v1", result.stdout)
+
+    def test_non_test_file_inside_test_prefixed_folder_is_ignored(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            build_repo(root)
+            helper = root / "proj_delta/test_helpers/imports.py"
+            helper.parent.mkdir(parents=True)
+            helper.write_text("X = 1\n")
+            subprocess.run(["git", "add", "proj_delta"], cwd=str(root), check=True)
+
+            result = self.run_script(root, "--list")
+
+        self.assertNotIn("proj_delta/test_helpers", result.stdout)
+
     def test_only_matching_nothing_passes_vacuously(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
