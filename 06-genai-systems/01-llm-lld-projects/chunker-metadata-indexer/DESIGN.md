@@ -339,3 +339,7 @@ erDiagram
 | Embedding cache | Decorator around embedding call | Decorator |
 | Pipeline orchestrator | New `Pipeline` class composing stages | Builder / Chain |
 | Persistence layer | New `IndexBackend` subclass | Strategy |
+
+## 📊 Diagrams
+
+- [Chunking flow](./diagrams/chunking-flow.mmd) - traces a document through the ingestion pipeline into the chunker and metadata indexer.
