@@ -17,6 +17,8 @@ const MODULES = {
   "safe-content.mjs": "src/content/safe-content.ts",
   "source-provenance.mjs": "src/content/source-provenance.ts",
   "resource-policy.mjs": "src/content/resource-policy.ts",
+  "learning-metadata.mjs": "src/content/learning-metadata.ts",
+  "draft-detection.mjs": "src/content/draft-detection.ts",
   "loader.mjs": "src/content/loader.ts",
   "registry.mjs": "src/content/registry.ts",
   "route-manifest.mjs": "src/content/route-manifest.ts",
@@ -34,6 +36,8 @@ const SPECIFIER_MAP = [
   ["from \"./safe-content\"", 'from "./safe-content.mjs"'],
   ["from \"./coding-policy\"", 'from "./coding-policy.mjs"'],
   ["from \"./source-provenance\"", 'from "./source-provenance.mjs"'],
+  ["from \"./learning-metadata\"", 'from "./learning-metadata.mjs"'],
+  ["from \"./draft-detection\"", 'from "./draft-detection.mjs"'],
 ];
 
 function buildModules() {
