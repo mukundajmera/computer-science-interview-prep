@@ -22,6 +22,9 @@ Guides to excel in different interview formats.
 | 🧠 **AI Coding Interview Playbook** | Human + AI collaboration playbook for coding interviews | [ai-coding-interview-playbook.md](ai-coding-interview-playbook.md) |
 | 🔎 **AI Codebase Orientation** | Fast orientation workflow for multi-file interview codebases | [ai-codebase-orientation.md](ai-codebase-orientation.md) |
 | 🏋️ **AI Coding Practice Drills** | Timed drills and scoring loops for AI-enabled rounds | [ai-coding-practice-drills.md](ai-coding-practice-drills.md) |
+| 💰 **Capacity Planning & Cost** | Staff-level traffic-to-cost modeling, headroom rules, and cost trade-offs | [capacity-planning-and-cost.md](capacity-planning-and-cost.md) |
+| ⚖️ **Build vs. Buy** | Staff-level TCO, exit cost, lock-in, and weighted vendor scorecards | [build-vs-buy.md](build-vs-buy.md) |
+| 🛡️ **Architecture Review Defense** | Presenting designs, steel-manning objections, decision records, and concessions | [architecture-review-defense.md](architecture-review-defense.md) |
 | ⚠️ **Common Pitfalls** | Mistakes to avoid | [common-pitfalls.md](common-pitfalls.md) |
 
 ---
@@ -145,6 +148,9 @@ Guides to excel in different interview formats.
 - [AI Coding Interview Playbook](./ai-coding-interview-playbook.md) - Human + AI execution model
 - [AI Codebase Orientation](./ai-codebase-orientation.md) - First-10-minute workflow
 - [AI Coding Practice Drills](./ai-coding-practice-drills.md) - Timed rehearsal formats
+- [Capacity Planning & Cost](./capacity-planning-and-cost.md) - Staff-level traffic, storage, headroom, and monthly cost modeling
+- [Build vs. Buy](./build-vs-buy.md) - TCO, lock-in, exit cost, and weighted scorecards
+- [Architecture Review Defense](./architecture-review-defense.md) - Presenting proposals, steel-manning objections, and decision records
 - [ML Generalization Primer](../../06-genai-systems/00-concepts/ml-generalization/README.md) - Overfitting/drift diagnostics for applied ML rounds
 
 ---
