@@ -1,3 +1,10 @@
+---
+minutes: 20
+difficulty: 1
+tags:
+  - design-patterns
+  - creational
+---
 # Factory Method Pattern
 
 > Define an interface for creating an object, but let subclasses decide which class to instantiate.

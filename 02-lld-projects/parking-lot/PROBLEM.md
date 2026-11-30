@@ -1,3 +1,10 @@
+---
+minutes: 30
+difficulty: 1
+tags:
+  - lld
+  - oop
+---
 # Parking Lot System
 
 ## Problem Statement

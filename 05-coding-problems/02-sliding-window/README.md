@@ -1,3 +1,11 @@
+---
+minutes: 20
+difficulty: 1
+prerequisites:
+  - 05-coding-problems/01-two-pointers/README.md
+tags:
+  - coding-patterns
+---
 # 🪟 Sliding Window Pattern Pack
 
 A focused coding pattern pack for contiguous ranges, rolling metrics, and interview problems where state can be updated as the range moves.
