@@ -16,3 +16,41 @@ Design a multi-tenant enterprise Retrieval-Augmented Generation (RAG) system. Th
 *   **Retrieval:** Hybrid retrieval (dense embeddings + BM25 keyword search) aggregated via Reciprocal Rank Fusion (RRF).
 *   **Filtering:** Single-stage in-engine ACL filtering to avoid post-filter recall cliffs.
 *   **Reranking:** Cross-encoder reranking.
+
+## Why this is hard
+
+The difficulty is not retrieval quality; it is retrieval quality under a security constraint. ACL filtering, if applied naively after retrieval, destroys recall: the top-k fills with documents the user cannot see, leaving the generator starved. Moving the filter into the engine solves recall but forces every chunk to carry ACL state, and that makes ingestion, revocation, caching, and citation all security-sensitive. Every stage has to state its trust boundary.
+
+## Clarifications to ask before designing
+
+- Are ACLs user-level, group-level, or both (RBAC vs ABAC)?
+- What revocation delay is tolerable, and is it a compliance question?
+- Is the sub-500ms p95 measured to first token or to full response?
+- Are cross-tenant queries ever legitimate?
+- Which sources are in scope at launch (Confluence, Drive, Jira, S3 are listed; connectors are work)?
+
+## End-to-end scenario
+
+1. A Confluence page is created or updated; the CDC connector emits a change event.
+2. Ingestion chunks the page; every chunk inherits the page's ACL list and tenant ID.
+3. Chunks are indexed into both the vector store and the BM25 index.
+4. A user queries; both retrieval paths return ACL-filtered candidates (~100 per path).
+5. RRF fuses the lists deterministically; the cross-encoder reranks the top 20-30.
+6. The LLM answers using only the filtered context; the application verifies every cited chunk_id against that context.
+7. The user's access is later revoked; CDC emits an update, and every affected chunk's `acl_list` is corrected, with the propagation window documented.
+
+## Constraints
+
+- 1,000 tenants, 100M documents, sub-500ms p95 retrieval (scenario assumptions, per the notes above).
+- No post-filter-only designs: the recall-cliff argument is central to the problem.
+
+## Out of scope
+
+- Model selection and training for embeddings or the generator.
+- Connector implementation details per source system.
+- Billing, quotas, and per-tenant cost attribution.
+
+## Interview framing
+
+- Time-box: land the ACL filtering decision, the hybrid retrieval path, and the trust boundaries before discussing scale numbers.
+- The scenario numbers (1,000 tenants, 100M docs, sub-500ms p95) are assumptions to design against, per the notes, not benchmarks to cite.

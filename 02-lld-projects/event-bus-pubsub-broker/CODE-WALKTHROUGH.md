@@ -106,3 +106,11 @@ python3 -m pytest -q -p no:cacheprovider 02-lld-projects/event-bus-pubsub-broker
 - **`v3-optimized` (Scalable Partition Assignment, Observability, Pluggable Storage):**
   - Assign each partition exclusively to one active consumer per group with automatic rebalancing on join/leave, preserving strict per-partition ordering even under parallel async consumption.
   - Add consumer lag metrics, per-topic throughput counters, graceful broker shutdown/drain hooks, and a `StorageStrategy` interface for optional disk-backed or compacted logs.
+
+## `v3-optimized`: Partitioned Topics, Cursor-Aware Bounded Queues
+
+The v3 track (`java/v3-optimized/CursorSubscriptionBroker.java`, `python/v3-optimized/cursor_broker.py`) gives every subscriber its own cursor over a partitioned topic:
+
+- **Partitioned topics.** Keyed messages hash to one partition so per-key ordering holds; keyless messages round-robin. Poll returns per-partition batches, and ordering is only guaranteed within a partition - the same contract Kafka exposes.
+- **Per-subscriber cursors.** Each subscriber keeps an absolute next-to-read offset per partition (`subscribe(id, fromBeginning)` chooses the start). Polling advances the cursor (poll-commit), two subscribers read the same retained log independently, and a late subscriber can start from the retained base or from now.
+- **Bounded queues with cursor-driven backpressure.** Because cursors are absolute offsets (not v1/v2's log indices), a full partition can evict its oldest message once every cursor has passed it. A publish that would drop a message some subscriber has not consumed is rejected instead, so the backpressure signal tracks the slowest subscriber rather than raw capacity - v2's reject-newest policy could not do this without re-keying offsets.

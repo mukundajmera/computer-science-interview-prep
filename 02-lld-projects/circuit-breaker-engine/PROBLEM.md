@@ -1,5 +1,7 @@
 # Problem Statement: Circuit Breaker & Resilience Engine
 
+> **See also:** [Circuit Breaker](../circuit-breaker/PROBLEM.md) - this project is a broader resilience engine wrapping arbitrary callables; the sibling drills into the canonical three-state circuit breaker state machine on its own.
+
 ## Background
 In modern distributed systems, remote calls (like HTTP requests to microservices, database connections, or 3rd-party API integrations) can fail or experience significant latency due to network issues, service degradation, or outages. If a service repeatedly tries to call a failing upstream service, it can lead to resource exhaustion (like thread pool depletion), cascading failures across the system, and a poor user experience. 
 

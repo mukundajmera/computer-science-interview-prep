@@ -63,11 +63,11 @@ classDiagram
 
 ## 📁 Implementations
 
-| Version | Description | Location |
-|---------|-------------|----------|
-| v1-basic | Eager initialization | Coming Soon |
-| v2-variant | Double-checked locking | Coming Soon |
-| v3-advanced | Enum singleton | Coming Soon |
+| Version | Description | Location | Status |
+|---------|-------------|----------|--------|
+| v1-basic | Eager initialization (Java) / `__new__` singleton with `DatabaseConnection` (Python) | [Java](./java/v1-basic/) / [Python](./python/v1-basic/) | ✅ ([Java test](./java/tests/SingletonTest.java) / [Python test](./python/tests/test_singleton.py)) |
+| v2-variant | Double-checked locking (Java) / module-level config & thread-safe singleton (Python) | [Java](./java/v2-variant/) / [Python](./python/v2-variant/) | Missing Java and Python tests |
+| v3-advanced | Enum (`DatabaseConnection`) & Bill Pugh singleton (Java) / metaclass & decorator singleton (Python) | [Java](./java/v3-advanced/) / [Python](./python/v3-advanced/) | Missing Java and Python tests |
 
 ## 🔗 Related Patterns
 

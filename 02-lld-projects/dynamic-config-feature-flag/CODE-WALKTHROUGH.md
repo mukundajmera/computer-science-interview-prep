@@ -99,3 +99,13 @@ python3 -m pytest -q -p no:cacheprovider 02-lld-projects/dynamic-config-feature-
 
 - **`v2-extended`:** Multi-rule prioritized targeting chains (ordered allowlist -> rule segments -> percentage fallback per flag), flag metadata (`owner`, `expirationAt`, audit log of version history), semantic-version comparator (`SemVerCondition` for rules like `appVersion >= "2.0.0"`), and sticky anonymous-to-authenticated identifier fallback (`userId` -> `deviceId`).
 - **`v3-optimized`:** Asynchronous non-blocking observer dispatch so slow listeners cannot stall control-plane updates, evaluation telemetry counters for stale-flag detection, snapshot export/import for local file bootstrap fallback, and read-side caching/compiled predicates for high-QPS rule trees.
+
+## `v3-optimized`: Lock-Free Snapshot Reads with a Versioned Watch List
+
+The v3 track (`java/v3-optimized/SnapshotFlagStore.java`, `python/v3-optimized/snapshot_store.py`) replaces per-read locking with copy-on-write snapshots:
+
+- **Lock-free reads.** `snapshot()` is one atomic reference load (the GIL makes the equivalent assignment atomic in Python) that returns an immutable `FlagSet`. Readers evaluate against that point-in-time view; a writer can never block or tear a read, and an in-flight read never sees a half-applied update.
+- **Copy-on-write writes.** A writer takes a single writer lock, copies the flag map, applies the change, and publishes a brand-new `FlagSet` with the next version. Old snapshots stay valid for readers still holding them.
+- **Versioned watch list.** Every write appends a `FlagChange` carrying the version it produced. Watchers register with a watermark and `poll` for changes above it; the watermark advances on each poll. A slow or disconnected watcher misses nothing - it catches up from its own version instead of stalling the control plane.
+
+Compared with v1's `ConfigurationStore` (lock around every operation) and v2's sync loop, v3 moves all coordination cost to the rare write path, which is the right trade for read-heavy flag evaluation.

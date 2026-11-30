@@ -1,3 +1,7 @@
+package pricing;
+
+import models.Vehicle;
+
 public class WeeklyPricing implements PricingStrategy {
     private static final double WEEKLY_DISCOUNT = 0.85; // 15% discount
     

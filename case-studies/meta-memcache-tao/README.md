@@ -297,9 +297,9 @@ Being explicit about the boundary conditions strengthens an interview answer:
 
 ## 13. Sources
 
-- "Scaling Memcache at Facebook" (NSDI, USENIX, 2013): the memcache tier, leases, regional pools, mcsqueal invalidation, gutter servers, cold-cluster warmup, UDP gets, incast congestion control.
-- "TAO: Facebook's Distributed Data Store for the Social Graph" (USENIX ATC, 2013): the object/association model, ID sharding, leader and follower cache tiers, write-through leaders, consistency model, and the billion-reads-per-second scale figure.
-- Facebook engineering announcements on crossing one billion monthly active users (Facebook, 2012), for the user-scale figure.
+- "Scaling Memcache at Facebook" (NSDI, USENIX, 2013) <https://www.usenix.org/conference/nsdi13/technical-sessions/presentation/nishtala>: the memcache tier, leases, regional pools, mcsqueal invalidation, gutter servers, cold-cluster warmup, UDP gets, incast congestion control.
+- "TAO: Facebook's Distributed Data Store for the Social Graph" (USENIX ATC, 2013) <https://www.usenix.org/conference/atc13/technical-sessions/presentation/bronson>: the object/association model, ID sharding, leader and follower cache tiers, write-through leaders, consistency model, and the billion-reads-per-second scale figure.
+- Facebook engineering announcements on crossing one billion monthly active users (Facebook, 2012) <https://investor.atmeta.com/investor-news/press-release-details/2012/Facebook-Reports-Third-Quarter-2012-Results/default.aspx>, for the user-scale figure.
 
 No text is copied from these sources; the descriptions above are original explanations of the published designs. Later public write-ups cover successors and refinements (for example the mcrouter routing layer and the evolution of TAO's replication); this case study intentionally anchors on the two papers because they are the stable, citable record of the core design.
 

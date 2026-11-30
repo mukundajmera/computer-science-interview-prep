@@ -1,8 +1,5 @@
 package v2_extended;
 
-import v1_basic.ClickEvent;
-import v1_basic.InMemoryAggregationStore;
-import v1_basic.QueryService;
 
 public class AdClickAggregatorDemo {
     public static void main(String[] args) {

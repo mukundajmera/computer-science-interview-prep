@@ -135,12 +135,12 @@ graph TD;
   A[Token Vector] --> B[Rotation Matrix];
   B --> C[Rotated Vector];
 ```
-*RoPE Rotation*
+*RoPE Rotation* ([source](../../diagrams/rope_rot.mmd))
 
 ```mermaid
 graph LR;
   A[Position ID] --> B[Base Frequency];
   B --> C[Scaling YaRN NTK];
 ```
-*Context Extension*
+*Context Extension* ([source](../../diagrams/rope_scale.mmd))
 

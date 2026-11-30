@@ -1,5 +1,7 @@
 # Problem: Dynamic Configuration & Feature Flag Service
 
+> **See also:** [Dynamic Config Service](../dynamic-config-service/PROBLEM.md) - this project frames feature flags as a service with user-context evaluation for A/B tests and kill switches; the sibling drills into the engine mechanics: multi-variant values, targeting rules, rollouts, and listeners.
+
 ## Overview
 Design and implement an in-memory Dynamic Configuration and Feature Flag Service. A Feature Flag service allows developers to enable, disable, or modify features in a live application without deploying new code. This is critical for A/B testing, gradual rollouts, and kill switches.
 

@@ -1,4 +1,37 @@
-graph TD;
-  A[Request] --> B[Router];
-  B --> C[Fast Model];
-  B --> D[Smart Model];
+flowchart TD
+    subgraph Intake["Query Intake"]
+        QUERY["User Query"]
+        BUDGET["Tenant SLA & Cost Budget"]
+    end
+
+    subgraph Router["Model Router"]
+        CLF["Query Classifier (BERT / Embeddings / Rules)"]
+        INTENT["Extract Complexity & Task Intent"]
+        POLICY["Policy Engine (Rules / Weighted Score / Budget)"]
+    end
+
+    subgraph Tiers["Model Tiers"]
+        SMALL["Small / Fast Model (7-13B, Trivial Queries)"]
+        MED["Medium / Specialist Model (Code / Translate)"]
+        LARGE["Large Model (Complex / 100K Context)"]
+    end
+
+    subgraph Post["Verification & Observability"]
+        CONF["Confidence & Format Check"]
+        RESP["Final Response"]
+        OBS["Per-Tier Cost & Quality Metrics"]
+    end
+
+    QUERY -->|classify| CLF
+    CLF -->|labels| INTENT
+    INTENT -->|complexity + intent| POLICY
+    BUDGET -->|quota & SLA| POLICY
+    POLICY -->|simple query| SMALL
+    POLICY -->|domain task| MED
+    POLICY -->|complex reasoning| LARGE
+    SMALL -->|candidate output| CONF
+    MED -->|candidate output| CONF
+    LARGE -->|candidate output| CONF
+    CONF -->|low confidence escalation| LARGE
+    CONF -->|validated| RESP
+    RESP -->|track routing accuracy| OBS

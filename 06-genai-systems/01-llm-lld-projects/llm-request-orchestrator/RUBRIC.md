@@ -18,3 +18,37 @@
 - [Problem statement](./PROBLEM.md)
 - [Approach](./APPROACH.md)
 - [Design](./DESIGN.md)
+
+## Weak vs strong by dimension
+
+- **Requirements clarity**: weak candidates start coding a single provider client; strong ones enumerate fallback, circuit breaking, retry, and rate limiting as explicit requirements first.
+- **Domain model quality**: weak models leak provider SDK types across the boundary; strong models keep `LLMProvider` an interface with adapters and a unified response envelope.
+- **Reliability & Fault tolerance**: weak answers retry everything including 400s; strong answers classify errors, jitter backoff, and trip the breaker on consecutive failures only.
+- **Streaming & Response handling**: weak answers buffer the whole stream; strong answers yield tokens through a cancellable generator.
+- **Extensibility & Tests**: weak answers need live API keys to test; strong answers ship a mock provider with configurable latency and failure modes.
+
+## Red flags
+
+- Retrying non-retriable errors (400-class) or retrying without jitter.
+- Circuit breaker that trips on a single failure or never half-opens.
+- Provider-specific response fields reaching the caller.
+- Tests that call real providers.
+
+## Probes that separate bands
+
+- "Your breaker is open. A health-check succeeds. What state are you in?" (half-open, one trial request.)
+- "A client disconnects mid-stream. Walk every layer that finds out."
+- "Show me where a 429 differs from a 503 in your code."
+
+## Borderline calls
+
+- Fallback without circuit breaking lands between 2 and 3 on Reliability; award 3 only with correct error classification.
+- A unified envelope that leaks one provider's metadata caps Streaming at 3.
+
+## Evidence to ask for
+
+- The error taxonomy and where each class is handled.
+- The breaker's state transitions and failure counter scope.
+- The mock provider's failure configuration surface.
+
+*Note: weights and band thresholds in this rubric are grading artifacts for interview calibration, not measurements of any production system.*

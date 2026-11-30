@@ -203,3 +203,8 @@ In distributed systems where distributed transactions (like Two-Phase Commit) ar
 - A Saga is a sequence of local transactions, where each transaction updates data within a single service.
 - If a local transaction fails, the Saga executes compensating transactions to undo the changes made by the preceding transactions.
 - While not a strict isolation level, Sagas provide eventual consistency and are crucial for handling long-running distributed processes.
+
+## 📊 Diagrams
+
+- [Concurrency anomaly family](./diagrams/isolation-anomalies.mmd) - maps the anomaly hierarchy (dirty write G0, dirty read G1, and beyond) so each isolation level can be read as the set of anomalies it rules out.
+- [MVCC read view](./diagrams/mvcc-read-view.mmd) - shows how a transaction's read view is built from its min/max transaction ID bounds so it sees only versions committed before its snapshot.
