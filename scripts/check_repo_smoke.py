@@ -35,8 +35,11 @@ CHECKS = [
     Check(
         "check_portal",
         ("npm", "--prefix", "apps/portal", "run", "lint"),
-        "Run portal lint. Use npm run build separately for full portal build evidence.",
+        "Run portal lint. The Portal Pages workflow already runs this on every "
+        "pull request, so it is a non-default probe here; use --only check_portal "
+        "to run it on demand.",
         required_tool="npm",
+        default=False,
     ),
     Check(
         "check_python_smoke",
