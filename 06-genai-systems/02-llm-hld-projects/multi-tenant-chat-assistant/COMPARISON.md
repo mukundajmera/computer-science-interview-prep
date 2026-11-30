@@ -42,7 +42,7 @@
 
 - [Problem statement](./PROBLEM.md)
 - [Design](./DESIGN.md)
-- [Follow-ups](./FOLLOW-UPS.md)
+- [Pitfalls](./PITFALLS.md)
 
 ## Scenario walkthrough
 
