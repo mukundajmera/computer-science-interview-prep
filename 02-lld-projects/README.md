@@ -30,10 +30,10 @@ Practical LLD interview problems with progressive Java and Python implementation
 | [Connect Four](./connect-four/) | ⭐⭐⭐ | ✅ |
 | [Deck of Cards](./deck-of-cards/) | ⭐⭐⭐ | ✅ |
 | [Distributed Counter](./distributed-counter/) | ⭐⭐⭐ | ✅ |
-| [Dynamic Config Feature Flag](./dynamic-config-feature-flag/) | ⭐⭐⭐ | 🔜 |
+| [Dynamic Config Feature Flag](./dynamic-config-feature-flag/) | ⭐⭐⭐ | ✅ |
 | [Dynamic Config Service](./dynamic-config-service/) | ⭐⭐⭐ | ✅ |
 | [Elevator System](./elevator-system/) | ⭐⭐⭐ | ✅ |
-| [Event Bus Pub-Sub Broker](./event-bus-pubsub-broker/) | ⭐⭐⭐ | 🔜 |
+| [Event Bus Pub-Sub Broker](./event-bus-pubsub-broker/) | ⭐⭐⭐ | ✅ |
 | [File System](./file-system/) | ⭐⭐⭐ | ✅ |
 | [Finite State Machine](./finite-state-machine/) | ⭐⭐⭐ | ✅ |
 | [Food Delivery Platform](./food-delivery-platform/) | ⭐⭐⭐ | ✅ |
