@@ -21,3 +21,34 @@ This guide outlines a coherent progression from a basic concept to a Staff-level
 
 ### 4. Failure Handling & Trade-offs (Staff)
 **Say:** "System crashes are handled by replaying the append-only WAL. Crucially, the WAL is only deleted *after* an SSTable is successfully `fsync`'d to disk. In a simulated environment, synchronous flushes work, but in a production system subject to explicit I/O capacity limits, I would shift compaction to a background thread and introduce Bloom Filters to optimize the read path (see `FOLLOW-UPS.md`)."
+
+## Facts to Have on Call
+- Write cost is one sequential append plus a sorted-map insert; the expensive part (disk seeks) is deferred to flush and compaction.
+- A sorted MemTable is what makes the flush a sequential write and the later merge a k-way merge instead of a re-sort.
+- Bloom filters answer "definitely absent" or "maybe present"; only the first answer lets you skip I/O.
+- Tombstones are records, not flags: they must survive until a merge covers every older copy of the key.
+
+## Beginner vs Staff Framing
+Beginners describe the components; Staff candidates describe the orderings: WAL before MemTable, flush before WAL deletion, newest table before older ones, merged file before old-file deletion. Every guarantee in this design is an ordering guarantee, and saying so out loud is what the top band rewards.
+
+## Trade-Offs to Defend
+| Choice | Cost accepted | What defends it |
+| --- | --- | --- |
+| Sequential log writes | Reads scan multiple tiers | Write-heavy workloads win; compaction bounds read cost. |
+| Immutable SSTables | Old versions occupy disk until compaction | Immutability makes merging and caching trivial. |
+| Synchronous flush/compact | Write stalls at threshold | Simplicity and deterministic fixtures; background threads are a named extension. |
+| One store-wide lock | No write parallelism | Correctness first in an exercise; finer locking is the follow-up. |
+
+## What Not to Claim
+- Do not claim exactly-once or production-grade durability; the harness simulates crashes at named points, and acknowledged operations recover under that contract only.
+- Do not claim deletes free space immediately; tombstones hold the space until a covering merge.
+- Do not claim the Bloom filter speeds up hits; it only skips I/O for definite absences.
+
+## Recovery Narrative Worth Memorizing
+"On startup I replay the WAL into a fresh MemTable. Complete lines re-apply idempotently; a torn tail line is discarded because it was never acknowledged. Orphaned `.tmp` files from an interrupted flush or compaction are deleted before replay, so the read hierarchy only ever sees fully written tables."
+
+That one paragraph demonstrates durability, idempotence, and file-swap safety together, and it usually converts the failure-handling segment from interrogation into confirmation.
+
+## Closing Line
+"If we had more time, the next step is background compaction with an atomic table-list swap, plus a sparse index per SSTable; each removes a cost I accepted deliberately here."
+Keep the delivery honest: every claim maps to a version that exists in the tree.
