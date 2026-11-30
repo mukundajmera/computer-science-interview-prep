@@ -89,3 +89,7 @@ graph TD
 
 ## Code and Tests
 This directory (`postgresql/`) is the canonical location for implementation examples and tests.
+
+## 📊 Diagrams
+
+- [MVCC and vacuum lifecycle](./diagrams/mvcc-vacuum-lifecycle.mmd) - traces a tuple's life from INSERT through xmin/xmax visibility across concurrent transactions to the AutoVacuum worker reclaiming dead row versions.

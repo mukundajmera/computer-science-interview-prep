@@ -16,10 +16,10 @@ Stripe needs to process thousands of transactions per second, reliably track the
 - **Scalability:** The architecture must scale horizontally as payment volume grows globally.
 
 ### Scale Metrics
-- **Volume:** Millions of transactions processed daily.
-- **Throughput:** High thousands of transactions per second (TPS) globally.
-- **Data Size:** Petabytes of transaction data stored securely.
-- **Availability:** 99.999% uptime required for critical paths.
+- **Volume:** Millions of transactions processed daily (approximate, unsourced).
+- **Throughput:** High thousands of transactions per second (TPS) globally (approximate, unsourced).
+- **Data Size:** Petabytes of transaction data stored securely (approximate, unsourced).
+- **Availability:** 99.999% uptime required for critical paths (design target; approximate, unsourced).
 - **Consistency:** Strict serializability for core financial records.
 
 ---
@@ -364,6 +364,12 @@ Stripe's engineering culture emphasizes continuous improvement and learning from
 
 ---
 
+## Sources
+
+- "Ledger: Stripe's system for tracking and validating money movement", Stripe Engineering Blog <https://stripe.com/blog/ledger-stripe-system-for-tracking-and-validating-money-movement> — the company's own description of its ledger: double-entry movement tracking, immutability, and reconciliation.
+- "Designing robust and predictable APIs with idempotency", Stripe Engineering Blog <https://stripe.com/blog/idempotency> — the idempotency-key design this case study's retry-safety discussion is based on.
+
+The scale figures in "Scale Metrics" (millions of daily transactions, high thousands of TPS, petabytes, 99.999% availability) are illustrative design targets: no primary Stripe source publishes them, so they are marked approximate, unsourced.
 ## Related Repo Content
 
 ### Similar HLD Projects

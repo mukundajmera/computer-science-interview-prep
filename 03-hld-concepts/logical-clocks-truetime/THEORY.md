@@ -206,3 +206,8 @@ The journey from physical clocks to TrueTime represents a fundamental evolution 
 3. **Vector Clocks:** Solved concurrency detection and enabled conflict resolution (Dynamo, Riak), but introduced significant spatial overhead and complexity.
 4. **Hybrid Logical Clocks (HLC):** Combined physical time with causal tracking, providing a practical, software-only solution for modern NewSQL databases (CockroachDB, YugabyteDB).
 5. **TrueTime:** Addressed the root cause by fixing the physical clock itself. By introducing atomic hardware and bounded uncertainty, Spanner achieves perfect global linearizability with minimal overhead, proving that sometimes, hardware is the ultimate solution to a software problem.
+
+## 📊 Diagrams
+
+- [Spanner commit wait](./spanner-commit-wait.mmd) - shows a Spanner write taking a commit timestamp from the TrueTime API and waiting out the uncertainty bound before acknowledging, which is what buys external consistency.
+- [Vector clock causality](./vector-clock-causality.mmd) - traces vector clocks across three nodes, showing how per-node counters merge on message receipt so causal relationships become comparable.

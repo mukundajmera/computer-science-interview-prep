@@ -381,3 +381,6 @@ graph LR;
 ```
 *Function Calling Pattern*
 
+## 📊 Diagrams
+
+- [Agent loop](../../diagrams/agent_loop.mmd) - the core agent cycle: observe, think, act, execute the tool call, and feed the result back into the next observation.

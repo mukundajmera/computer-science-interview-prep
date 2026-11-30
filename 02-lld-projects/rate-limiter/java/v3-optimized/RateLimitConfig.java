@@ -1,56 +1,29 @@
 /**
- * Rate Limiter - V1 Basic
+ * Rate Limiter - V3 Optimized
  * 
- * Token Bucket algorithm implementation.
- * Simple rate limiting with configurable bucket size and refill rate.
- */
-
-/**
- * Result of a rate limit check.
- */
-class RateLimitResult {
-    private final boolean allowed;
-    private final int remainingTokens;
-    private final long resetTimeMs;
-
-    public RateLimitResult(boolean allowed, int remainingTokens, long resetTimeMs) {
-        this.allowed = allowed;
-        this.remainingTokens = remainingTokens;
-        this.resetTimeMs = resetTimeMs;
-    }
-
-    public boolean isAllowed() {
-        return allowed;
-    }
-
-    public int getRemainingTokens() {
-        return remainingTokens;
-    }
-
-    public long getResetTimeMs() {
-        return resetTimeMs;
-    }
-
-    @Override
-    public String toString() {
-        return String.format("RateLimitResult{allowed=%s, remaining=%d, resetMs=%d}",
-                allowed, remainingTokens, resetTimeMs);
-    }
-}
-
-/**
  * Configuration for rate limiting.
  */
-class RateLimitConfig {
-    private final int bucketCapacity;      // Maximum tokens in bucket
+public class RateLimitConfig {
+    private final int bucketCapacity;      // Maximum tokens / requests per window
     private final double refillRatePerMs;  // Tokens added per millisecond
+    private final long windowSizeMs;       // Window size in milliseconds
 
     public RateLimitConfig(int bucketCapacity, int refillPerSecond) {
-        this.bucketCapacity = bucketCapacity;
-        this.refillRatePerMs = refillPerSecond / 1000.0;
+        this(bucketCapacity, refillPerSecond / 1000.0,
+                refillPerSecond > 0 ? Math.max(1L, (long) (bucketCapacity * 1000.0 / refillPerSecond)) : 1000L);
+    }
+
+    public RateLimitConfig(int maxRequests, double refillRatePerMs, long windowSizeMs) {
+        this.bucketCapacity = maxRequests;
+        this.refillRatePerMs = refillRatePerMs;
+        this.windowSizeMs = windowSizeMs;
     }
 
     public int getBucketCapacity() {
+        return bucketCapacity;
+    }
+
+    public int getMaxRequests() {
         return bucketCapacity;
     }
 
@@ -58,19 +31,21 @@ class RateLimitConfig {
         return refillRatePerMs;
     }
 
+    public long getWindowSizeMs() {
+        return windowSizeMs;
+    }
+
     /**
      * Create a config for X requests per second.
      */
     public static RateLimitConfig perSecond(int requestsPerSecond) {
-        return new RateLimitConfig(requestsPerSecond, requestsPerSecond);
+        return new RateLimitConfig(requestsPerSecond, requestsPerSecond / 1000.0, 1000L);
     }
 
     /**
      * Create a config for X requests per minute.
      */
     public static RateLimitConfig perMinute(int requestsPerMinute) {
-        // Allow burst up to per-second equivalent, refill over minute
-        int burstCapacity = Math.max(1, requestsPerMinute / 60);
-        return new RateLimitConfig(burstCapacity, requestsPerMinute / 60);
+        return new RateLimitConfig(requestsPerMinute, requestsPerMinute / 60000.0, 60000L);
     }
 }

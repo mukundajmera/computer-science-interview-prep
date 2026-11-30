@@ -86,8 +86,8 @@ The Core Concepts 06-09 integration is now implemented across learning, practice
 |---|-------------|------|-----------|
 | 1 | **CAP Theorem & Consistency Models** article | `00-theory/system-design-fundamentals/cap-theorem.md` | ✅ Created as standalone theory article for distributed systems trade-off discussions |
 | 2 | **Back-of-Envelope Estimation** article | `00-theory/system-design-fundamentals/back-of-envelope.md` | ✅ Created with interview-oriented QPS/storage/bandwidth estimation flow |
-| 3 | **Common Trade-offs Cheatsheet** | `00-theory/cheat-sheets/common-tradeoffs.md` | Quick-reference for latency vs consistency, SQL vs NoSQL, push vs pull, etc. |
-| 4 | **GenAI Fundamentals Primer** | `00-theory/genai-fundamentals/README.md` | Bridge article: "What every system designer should know about LLMs" — tokens, embeddings, inference, fine-tuning basics |
+| 3 | **Common Trade-offs Cheatsheet** | `00-theory/cheat-sheets/design-tradeoffs.md` | Quick-reference for latency vs consistency, SQL vs NoSQL, push vs pull, etc. |
+| 4 | **GenAI Fundamentals Primer** | `06-genai-systems/00-concepts/README.md` | Bridge article: "What every system designer should know about LLMs" — tokens, embeddings, inference, fine-tuning basics |
 | 5 | **Concurrency in LLD** article | `00-theory/system-design-fundamentals/concurrency-in-lld.md` | ✅ Created as canonical correctness/coordination/scarcity bridge to advanced LLD modules |
 | 6 | **Merkle Tree** article | `00-theory/big-data-structures/merkle-tree.md` | ✅ Created as the canonical hash-tree, proof-path, and anti-entropy synchronization primer |
 | 7 | **Trie** article | `00-theory/big-data-structures/trie.md` | ✅ Created as the canonical prefix-index, autocomplete, wildcard, and compressed-trie primer |
@@ -100,10 +100,10 @@ The Core Concepts 06-09 integration is now implemented across learning, practice
 
 | # | New Artifact | Path | Rationale |
 |---|-------------|------|-----------|
-| 1 | **Pattern Selection Flowchart** | `01-design-patterns/PATTERN-SELECTION.md` | Interactive decision tree: "Given problem X, which pattern?" Consolidates `pattern-decision-tree.md` cheatsheet into the patterns section |
-| 2 | **Pattern Comparison Tables** | `01-design-patterns/COMPARISONS.md` | Strategy vs State, Factory vs Abstract Factory, Adapter vs Facade, Decorator vs Proxy — side-by-side tables |
-| 3 | **Common Pitfalls per Category** | `01-design-patterns/PITFALLS.md` | "Top mistakes when applying creational / structural / behavioral patterns" — sourced from interview feedback |
-| 4 | **Patterns-in-LLD Cross-Reference** | `01-design-patterns/LLD-CROSS-REFERENCE.md` | Table mapping each pattern → which LLD projects use it, with links |
+| 1 | **Pattern Selection Flowchart** | `01-design-patterns/PATTERN-SELECTION-GUIDE.md` | Interactive decision tree: "Given problem X, which pattern?" Consolidates `pattern-decision-tree.md` cheatsheet into the patterns section |
+| 2 | **Pattern Comparison Tables** | `01-design-patterns/PATTERN-COMPARISONS.md` | Strategy vs State, Factory vs Abstract Factory, Adapter vs Facade, Decorator vs Proxy — side-by-side tables |
+| 3 | **Common Pitfalls per Category** | `01-design-patterns/PATTERN-SELECTION-GUIDE.md` | "Top mistakes when applying creational / structural / behavioral patterns" — sourced from interview feedback |
+| 4 | **Patterns-in-LLD Cross-Reference** | `01-design-patterns/PATTERN-SELECTION-GUIDE.md` | Table mapping each pattern → which LLD projects use it, with links |
 
 ---
 
@@ -116,8 +116,8 @@ The Core Concepts 06-09 integration is now implemented across learning, practice
 | 1 | **Scoring Rubric per project** | `02-lld-projects/<project>/RUBRIC.md` | Dimensions: requirements gathering, class design, pattern usage, extensibility, edge cases — each scored 1-5 |
 | 2 | **Common Pitfalls per project** | `02-lld-projects/<project>/PITFALLS.md` | Top 5 mistakes interviewers see for each problem |
 | 3 | **Follow-Up Variants** | `02-lld-projects/<project>/FOLLOW-UPS.md` | "What if we add X?", "How would this change at scale?" — 3-5 variants per project |
-| 4 | **LLD Comparison Matrix** | `02-lld-projects/COMPARISON-MATRIX.md` | Table comparing all LLD projects by complexity, patterns used, data structures, and key design decisions |
-| 5 | **Self-Review Checklist** | `02-lld-projects/SELF-REVIEW-CHECKLIST.md` | Generic post-practice checklist: "Did I identify all entities?", "Did I apply SOLID?", etc. |
+| 4 | **LLD Comparison Matrix** | `02-lld-projects/lld-doc-coverage-matrix.md` | Table comparing all LLD projects by complexity, patterns used, data structures, and key design decisions |
+| 5 | **Self-Review Checklist** | `resources/interview-tips/lld-checklist.md` | Generic post-practice checklist: "Did I identify all entities?", "Did I apply SOLID?", etc. |
 
 ---
 
@@ -127,10 +127,10 @@ The Core Concepts 06-09 integration is now implemented across learning, practice
 
 | # | New Artifact | Path | Rationale |
 |---|-------------|------|-----------|
-| 1 | **Concept Comparison Tables** | `03-hld-concepts/COMPARISONS.md` | Side-by-side: "Caching vs CDN", "Sharding vs Replication", "Message Queues vs Event Streams" |
-| 2 | **When-to-Use Decision Guide** | `03-hld-concepts/DECISION-GUIDE.md` | Flowchart: given a requirement (high availability, low latency, high throughput), which concepts to apply |
-| 3 | **Interview Follow-Ups** | `03-hld-concepts/FOLLOW-UPS.md` | Common interviewer follow-up questions per concept: "What happens when the cache goes down?", "How do you handle hot partitions?" |
-| 4 | **Concept-to-System Map** | `03-hld-concepts/SYSTEM-MAP.md` | Table: which HLD projects (04) and case studies use each concept |
+| 1 | **Concept Comparison Tables** | `03-hld-concepts/TECHNOLOGY-SELECTION.md` | Side-by-side: "Caching vs CDN", "Sharding vs Replication", "Message Queues vs Event Streams" |
+| 2 | **When-to-Use Decision Guide** | `03-hld-concepts/pattern-selection/THEORY.md` | Flowchart: given a requirement (high availability, low latency, high throughput), which concepts to apply |
+| 3 | **Interview Follow-Ups** | `03-hld-concepts/pattern-selection/INTERVIEW-QA.md` | Common interviewer follow-up questions per concept: "What happens when the cache goes down?", "How do you handle hot partitions?" |
+| 4 | **Concept-to-System Map** | `resources/cheatsheets/hld-components-map.md` | Table: which HLD projects (04) and case studies use each concept |
 | 5 | **Real-time Updates Pack** | `03-hld-concepts/real-time-updates/` | Channel selection, downgrade rules, fanout patterns with Java/Python demos |
 | 6 | **Contention Control Pack** | `03-hld-concepts/contention-control/` | Optimistic vs pessimistic vs serial queue vs distributed lock with escalation matrix and demos |
 | 7 | **Workflow Orchestration Pack** | `03-hld-concepts/workflow-orchestration/` | Durable saga/orchestrator triggers, idempotency, compensation with demos |
@@ -219,8 +219,8 @@ The Core Concepts 06-09 integration is now implemented across learning, practice
 
 | # | New Artifact | Path | Rationale |
 |---|-------------|------|-----------|
-| 1 | **Cross-Study Comparison Table** | `case-studies/COMPARISON-TABLE.md` | Matrix: all current studies compared by scale, primary patterns, data stores, key trade-offs |
-| 2 | **Interview Relevance Guide** | `case-studies/INTERVIEW-GUIDE.md` | "If asked to design X, study Y" — maps interview problems to most relevant case studies |
+| 1 | **Cross-Study Comparison Table** | `case-studies/README.md` | Matrix: all current studies compared by scale, primary patterns, data stores, key trade-offs |
+| 2 | **Interview Relevance Guide** | `case-studies/README.md` | "If asked to design X, study Y" — maps interview problems to most relevant case studies |
 | 3 | **GenAI Case Studies** (concurrent work detected) | `case-studies/chatgpt-inference/README.md`, `case-studies/github-copilot/README.md` | Modern GenAI architecture case studies to complement the GenAI track; source/provenance review required before acceptance |
 
 ---
@@ -231,9 +231,9 @@ The Core Concepts 06-09 integration is now implemented across learning, practice
 
 | # | New Artifact | Path | Rationale |
 |---|-------------|------|-----------|
-| 1 | **Integrated Study Plan** | `resources/study-plans/integrated-plan.md` | Single plan weaving classic SD + GenAI SD + practice, replacing the need to cross-reference multiple plans |
-| 2 | **GenAI Interview Checklist** | `resources/interview-tips/genai-checklist.md` | Complements existing `lld-checklist.md` and `hld-checklist.md` |
-| 3 | **Practice Template: GenAI HLD** | `resources/templates/genai-hld-template.md` | Complements existing `lld-template.md` and `hld-template.md` |
+| 1 | **Integrated Study Plan** | `resources/study-plans/60-day-plan.md` | Single plan weaving classic SD + GenAI SD + practice, replacing the need to cross-reference multiple plans |
+| 2 | **GenAI Interview Checklist** | `resources/cheatsheets/genai-system-design-one-pager.md` | Complements existing `lld-checklist.md` and `hld-checklist.md` |
+| 3 | **Practice Template: GenAI HLD** | `resources/templates/practice-genai-hld.md` | Complements existing `lld-template.md` and `hld-template.md` |
 | 4 | **Behavioral Interview Suite** | `resources/interview-tips/behavioral-*.md` + `resources/templates/behavioral-story-template.md` | Adds interviewer-signal-based behavioral preparation, pitfalls, and practice loops |
 | 5 | **Salary Negotiation Suite** | `resources/interview-tips/salary-negotiation-playbook.md` + `resources/templates/practice-salary-negotiation.md` + `resources/templates/salary-negotiation-mock-scorecard.md` | Adds offer-stage negotiation framework, simulation template, and scoring workflow with Global/India adaptations |
 
@@ -322,22 +322,22 @@ case-studies/github-copilot/
 
 | Concept | File | Status |
 |---------|------|--------|
-| RAG Architecture | `00-concepts/rag-architecture/README.md` | ✅ Exists |
-| LLM-Oriented System Design | `00-concepts/llm-system-design/README.md` | ✅ Exists |
-| Prompting, Tools & Agents | `00-concepts/prompting-tools-agents/README.md` | ✅ Exists |
-| Safety & Governance | `00-concepts/safety-governance/README.md` | ✅ Exists |
-| LLM Evaluation | `00-concepts/llm-evaluation/README.md` | ✅ Exists |
-| Safety & Eval (consolidated) | `00-concepts/safety-eval/README.md` | ✅ Exists — combines safety-governance + llm-evaluation into a single reference sheet |
-| Vector Databases | `00-concepts/vector-databases/README.md` | ✅ Exists; currentness review tracked |
-| Model Routing & Orchestration | `00-concepts/model-routing-orchestration/README.md` | ✅ Exists; currentness review tracked |
-| Streaming & KV-Cache | `00-concepts/streaming-kv-cache/README.md` | ✅ Exists; currentness review tracked |
+| RAG Architecture | `06-genai-systems/00-concepts/rag-architecture/README.md` | ✅ Exists |
+| LLM-Oriented System Design | `06-genai-systems/00-concepts/llm-system-design/README.md` | ✅ Exists |
+| Prompting, Tools & Agents | `06-genai-systems/00-concepts/prompting-tools-agents/README.md` | ✅ Exists |
+| Safety & Governance | `06-genai-systems/00-concepts/safety-governance/README.md` | ✅ Exists |
+| LLM Evaluation | `06-genai-systems/00-concepts/llm-evaluation/README.md` | ✅ Exists |
+| Safety & Eval (consolidated) | `06-genai-systems/00-concepts/safety-eval/README.md` | ✅ Exists — combines safety-governance + llm-evaluation into a single reference sheet |
+| Vector Databases | `06-genai-systems/00-concepts/vector-databases/README.md` | ✅ Exists; currentness review tracked |
+| Model Routing & Orchestration | `06-genai-systems/00-concepts/model-routing-orchestration/README.md` | ✅ Exists; currentness review tracked |
+| Streaming & KV-Cache | `06-genai-systems/00-concepts/streaming-kv-cache/README.md` | ✅ Exists; currentness review tracked |
 
 **Cross-cutting concepts:**
 
 | Concept | File | Status |
 |---------|------|--------|
-| Token / Cost / Latency Planning | `00-concepts/token-cost-latency/README.md` | ✅ Exists; currentness review tracked |
-| GenAI Design Patterns | `00-concepts/genai-design-patterns/README.md` | ✅ Exists; currentness review tracked |
+| Token / Cost / Latency Planning | `06-genai-systems/00-concepts/token-cost-latency/README.md` | ✅ Exists; currentness review tracked |
+| GenAI Design Patterns | `06-genai-systems/00-concepts/genai-design-patterns/README.md` | ✅ Exists; currentness review tracked |
 
 ### LLD Components (9 total)
 
@@ -381,27 +381,25 @@ case-studies/github-copilot/
 # 00-theory (4 new files)
 00-theory/system-design-fundamentals/cap-theorem.md
 00-theory/system-design-fundamentals/back-of-envelope.md
-00-theory/cheat-sheets/common-tradeoffs.md
-00-theory/genai-fundamentals/README.md
+00-theory/cheat-sheets/design-tradeoffs.md
+06-genai-systems/00-concepts/README.md
 
-# 01-design-patterns (4 new files)
-01-design-patterns/PATTERN-SELECTION.md
-01-design-patterns/COMPARISONS.md
-01-design-patterns/PITFALLS.md
-01-design-patterns/LLD-CROSS-REFERENCE.md
+# 01-design-patterns (2 files)
+01-design-patterns/PATTERN-SELECTION-GUIDE.md
+01-design-patterns/PATTERN-COMPARISONS.md
 
 # 02-lld-projects (section-level files + per-project files)
-02-lld-projects/COMPARISON-MATRIX.md
-02-lld-projects/SELF-REVIEW-CHECKLIST.md
+02-lld-projects/lld-doc-coverage-matrix.md
+resources/interview-tips/lld-checklist.md
 02-lld-projects/<each project>/RUBRIC.md
 02-lld-projects/<each project>/PITFALLS.md
 02-lld-projects/<each project>/FOLLOW-UPS.md
 
 # 03-hld-concepts (4 new files)
-03-hld-concepts/COMPARISONS.md
-03-hld-concepts/DECISION-GUIDE.md
-03-hld-concepts/FOLLOW-UPS.md
-03-hld-concepts/SYSTEM-MAP.md
+03-hld-concepts/TECHNOLOGY-SELECTION.md
+03-hld-concepts/pattern-selection/THEORY.md
+03-hld-concepts/pattern-selection/INTERVIEW-QA.md
+resources/cheatsheets/hld-components-map.md
 
 # 04-hld-projects (per-project files)
 04-hld-projects/<each project>/RUBRIC.md
@@ -500,16 +498,15 @@ case-studies/github-copilot/
 06-genai-systems/01-llm-lld-projects/evaluation-harness/        # fill existing stub
 06-genai-systems/02-llm-hld-projects/RUBRIC.md
 
-# case-studies (4 new files)
-case-studies/COMPARISON-TABLE.md
-case-studies/INTERVIEW-GUIDE.md
+# case-studies (3 files)
+case-studies/README.md
 case-studies/chatgpt-inference/README.md
 case-studies/github-copilot/README.md
 
 # resources (3 new files)
-resources/study-plans/integrated-plan.md
-resources/interview-tips/genai-checklist.md
-resources/templates/genai-hld-template.md
+resources/study-plans/60-day-plan.md
+resources/cheatsheets/genai-system-design-one-pager.md
+resources/templates/practice-genai-hld.md
 
 # flashcards (3 new files)
 flashcards/hld-concepts.md

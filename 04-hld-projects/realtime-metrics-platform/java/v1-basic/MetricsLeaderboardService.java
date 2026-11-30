@@ -11,9 +11,37 @@ interface LeaderboardProjection {
     LeaderboardSnapshot snapshot(String leaderboardId, int limit);
 }
 
-record LeaderboardEntry(String actorId, double score, long updatedAtMs) {}
+final class LeaderboardEntry {
+    private final String actorId;
+    private final double score;
+    private final long updatedAtMs;
 
-record LeaderboardSnapshot(String leaderboardId, List<LeaderboardEntry> entries, long computedAtMs) {}
+    LeaderboardEntry(String actorId, double score, long updatedAtMs) {
+        this.actorId = actorId;
+        this.score = score;
+        this.updatedAtMs = updatedAtMs;
+    }
+
+    String actorId() { return actorId; }
+    double score() { return score; }
+    long updatedAtMs() { return updatedAtMs; }
+}
+
+final class LeaderboardSnapshot {
+    private final String leaderboardId;
+    private final List<LeaderboardEntry> entries;
+    private final long computedAtMs;
+
+    LeaderboardSnapshot(String leaderboardId, List<LeaderboardEntry> entries, long computedAtMs) {
+        this.leaderboardId = leaderboardId;
+        this.entries = entries;
+        this.computedAtMs = computedAtMs;
+    }
+
+    String leaderboardId() { return leaderboardId; }
+    List<LeaderboardEntry> entries() { return entries; }
+    long computedAtMs() { return computedAtMs; }
+}
 
 /**
  * Service boundary for metric and activity leaderboards.

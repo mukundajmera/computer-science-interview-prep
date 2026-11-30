@@ -1,5 +1,7 @@
 # Problem Statement: Event Bus / Pub-Sub Broker (Kafka Lite)
 
+> **See also:** [In-Memory Event Bus](../in-memory-event-bus/PROBLEM.md) - this project is a Kafka-lite broker built around topic management and pub-sub decoupling; the sibling focuses on partitions and consumer-group delivery semantics.
+
 ## Objective
 Design and implement an in-memory Event Bus / Publish-Subscribe Broker. The system should decouple message producers from message consumers using a topic-based messaging model.
 

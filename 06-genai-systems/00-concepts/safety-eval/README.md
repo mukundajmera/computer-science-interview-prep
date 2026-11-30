@@ -383,12 +383,16 @@ graph TD;
   A --> C[Bias];
   A --> D[PII Leak];
 ```
-*Safety Risk Taxonomy*
+*Safety Risk Taxonomy* ([source](../../diagrams/safety_eval_tax.mmd))
 
 ```mermaid
 graph LR;
   A[Benchmark Dataset] --> B[Eval Engine];
   B --> C[Safety Score];
 ```
-*Safety Benchmarking*
+*Safety Benchmarking* ([source](../../diagrams/safety_eval_bench.mmd))
 
+## 📊 Diagrams
+
+- [Safety benchmarking](../../diagrams/safety_eval_bench.mmd) - shows a safety benchmark dataset run through an eval engine that produces a safety score.
+- [Safety risk taxonomy](../../diagrams/safety_eval_tax.mmd) - shows the risk taxonomy: safety risks broken into categories such as toxicity, bias, and PII leakage.

@@ -7,4 +7,3 @@ class RetryPolicy:
 
     def describe(self) -> str:
         return f"RetryPolicy:{self.id}"
-# Substantive change for review

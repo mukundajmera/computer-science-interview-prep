@@ -198,7 +198,7 @@ graph TD;
   B --> C[Fast Model];
   B --> D[Smart Model];
 ```
-*Semantic Routing*
+*Semantic Routing* ([source](../../diagrams/route_semantic.mmd))
 
 ```mermaid
 graph LR;
@@ -206,5 +206,10 @@ graph LR;
   B -- Yes --> C[Fallback Model];
   B -- No --> D[Response];
 ```
-*Fallback Mechanism*
+*Fallback Mechanism* ([source](../../diagrams/route_fallback.mmd))
 
+## 📊 Diagrams
+
+- [Fallback routing](../../diagrams/route_fallback.mmd) - shows a primary model with a fallback: failures route to the fallback model while successful calls return directly.
+- [Semantic routing](../../diagrams/route_semantic.mmd) - shows a router classifying each request and sending it to a fast model or a smart model based on difficulty.
+- [Multi-tenant isolation and budget-aware routing](../../diagrams/cross_cut_4.mmd) - shows tenant-aware cache keys (model, adapter, policy, tenant ID) feeding prefix-cache hits, cost-aware routing, and per-tenant budget accounting.
