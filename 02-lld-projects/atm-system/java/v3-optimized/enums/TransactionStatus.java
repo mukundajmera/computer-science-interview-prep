@@ -1,4 +1,3 @@
-package enums;
 
 /**
  * TransactionStatus.java - Status of a transaction.
