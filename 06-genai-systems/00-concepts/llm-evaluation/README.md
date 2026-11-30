@@ -362,6 +362,8 @@ graph LR;
 ```
 *Online Evaluation Flow*
 
+## 📊 Diagrams
 
-- [Offline & Online Evaluation Feedback Loop](../../diagrams/cross_cut_5.mmd)
-- [Online Evaluation Flow](../../diagrams/llm_eval_online.mmd)
+- [Evaluation metrics](../../diagrams/llm_eval_metrics.mmd) - shows a response scored along two tracks: LLM-as-judge producing a qualitative score and exact match producing a strict metric.
+- [Online evaluation loop](../../diagrams/llm_eval_online.mmd) - shows online evaluation: implicit feedback from user interactions collected as telemetry and surfaced on a metrics dashboard.
+- [Offline & online evaluation feedback loop](../../diagrams/cross_cut_5.mmd) - shows the offline trust gate (golden set, automated metrics, human review) feeding canary deployment, with online telemetry feeding the next golden set.
