@@ -208,3 +208,7 @@ graph LR;
 ```
 *Fallback Mechanism*
 
+## 📊 Diagrams
+
+- [Fallback routing](../../diagrams/route_fallback.mmd) - shows a primary model with a fallback: failures route to the fallback model while successful calls return directly.
+- [Semantic routing](../../diagrams/route_semantic.mmd) - shows a router classifying each request and sending it to a fast model or a smart model based on difficulty.

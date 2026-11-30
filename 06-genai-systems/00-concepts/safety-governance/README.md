@@ -307,3 +307,7 @@ graph LR;
 ```
 *Red Teaming Process*
 
+## 📊 Diagrams
+
+- [Input and output filtering](../../diagrams/safety_gov_filter.mmd) - shows guardrail placement: an input filter before the LLM and an output filter after it, so both directions are checked.
+- [Red-teaming loop](../../diagrams/safety_gov_redteam.mmd) - shows red-teaming: attack prompts fired at the system under test, with the results fed into evaluation.

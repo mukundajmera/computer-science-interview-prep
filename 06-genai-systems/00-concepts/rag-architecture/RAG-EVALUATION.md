@@ -364,3 +364,8 @@ graph TD;
 ```
 *Retrieval Metrics Comparison*
 
+## 📊 Diagrams
+
+- [Retrieval metric behavior](../../diagrams/rag-eval-metrics.mmd) - shows how the same target document at rank 3 reads differently across metrics: Recall@5 counts it, MRR scores 1/3, and NDCG discounts it heavily.
+- [Evaluation pipeline](../../diagrams/rag-eval-pipeline.mmd) - shows the offline loop: golden-dataset test queries run through the RAG system, answers scored by an LLM judge, and results pushed to a metrics dashboard.
+- [RAG triad evaluation](../../diagrams/rag-eval-triad.mmd) - shows the RAG triad: the evaluator scores context relevance, groundedness, and answer relevance across the query-context-answer chain.

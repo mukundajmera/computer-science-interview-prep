@@ -144,3 +144,7 @@ graph LR;
 ```
 *Context Extension*
 
+## 📊 Diagrams
+
+- [Rotary position embedding](../../diagrams/rope_rot.mmd) - shows RoPE's core operation: a token vector multiplied by a rotation matrix so position is encoded as rotation.
+- [RoPE scaling for longer context](../../diagrams/rope_scale.mmd) - shows context extension: position IDs passed through base-frequency scaling (NTK, YaRN) so positions beyond training length stay resolvable.

@@ -273,3 +273,7 @@ graph LR;
 ```
 *Time Per Output Token*
 
+## 📊 Diagrams
+
+- [Time per output token](../../diagrams/token_tpot.mmd) - shows TPOT: the steady decode-time cost between consecutive output tokens.
+- [Time to first token](../../diagrams/token_ttft.mmd) - shows TTFT decomposed: network latency plus prefill time before the first token arrives.

@@ -392,3 +392,7 @@ graph LR;
 ```
 *Safety Benchmarking*
 
+## 📊 Diagrams
+
+- [Safety benchmarking](../../diagrams/safety_eval_bench.mmd) - shows a safety benchmark dataset run through an eval engine that produces a safety score.
+- [Safety risk taxonomy](../../diagrams/safety_eval_tax.mmd) - shows the risk taxonomy: safety risks broken into categories such as toxicity, bias, and PII leakage.
