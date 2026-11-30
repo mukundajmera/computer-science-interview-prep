@@ -1,4 +1,6 @@
+package idgen.v2;
 import java.util.UUID;
+
 public class UUIDGen {
     public UUID nextId() {
         return UUID.randomUUID();

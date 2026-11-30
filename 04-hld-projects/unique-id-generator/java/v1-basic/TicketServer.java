@@ -1,3 +1,5 @@
+package idgen.v1;
+
 public class TicketServer {
     private long val = 0;
     public long nextId() {
