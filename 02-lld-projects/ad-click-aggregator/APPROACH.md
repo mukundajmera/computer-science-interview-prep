@@ -15,3 +15,37 @@ Click fraud and network retries often lead to duplicate events. To ensure billin
 
 ## State Management
 Maintaining the state of active windows requires careful consideration. Storing it entirely in memory is fast but volatile. We use a hybrid approach: active windows are kept in memory for high-speed increments, but in **v3-optimized**, we periodically snapshot this state to local persistent storage (e.g. standard file I/O). If a processing node crashes, a new node can resume from the last offset and reload the state from the persistent snapshot, ensuring exactly-once processing semantics without data loss.
+
+## Key Decisions and Why
+| Decision | Alternative rejected | Why |
+| --- | --- | --- |
+| Event time over processing time | Server receipt time | Billing must reflect when the click happened; mobile reconnects make receipt time meaningless for history. |
+| Watermarks to close windows | Fixed clock-time cutoffs | Cutoffs mis-file every delayed event; watermarks make lateness an explicit, measurable policy. |
+| Late events to a dead-letter queue | Dropping or double-counting them | Dropping loses billable clicks; double-counting corrupts billing; the DLQ preserves them for reconciliation. |
+| Bloom filter plus exact set | Exact set alone | The probabilistic filter accelerates the common "new event" path; the exact check keeps billing exact. |
+| Snapshot plus replay for recovery | Pure in-memory state | Crash recovery needs both: the snapshot restores aggregates, replay from the last offset closes the gap. |
+
+## Step-by-Step Plan (v3 shape)
+1. Model the event: identity, event-time timestamp, and attribution dimensions, kept separate from any query DTO.
+2. Route ingestion through `PartitionRouter` so each key's events serialize onto one partition; the v3 code names this class.
+3. Deduplicate on arrival: bitset fast path, exact set confirmation; duplicates counted exactly once.
+4. File the event into its window in `ShardedStateStore` (implements `AggregationStore` in the v3 code); counters increment per key per window.
+5. Advance watermarks; on window close, commit the aggregate and hand late arrivals to `LateEventHandler` for the DLQ path.
+6. Snapshot state on the `CompactionScheduler`; recovery reloads the snapshot and replays from the recorded offset.
+
+## Risks and Mitigations
+- **Watermark too aggressive**: premature window closes push valid traffic into the DLQ; monitor DLQ rate as the policy's feedback signal.
+- **Dedup set growth**: the exact event set grows with volume; bound it to the dedup horizon (no duplicate legitimately arrives days later) and expire with the watermark.
+- **Snapshot stalls**: snapshotting under load can block ingestion; snapshot per shard and schedule via `CompactionScheduler` so partitions rotate.
+- **Replay ambiguity**: replayed events must re-pass dedup; the dedup horizon must cover the replay window or recovery double-counts.
+
+## Trade-Offs to Name Up Front
+- In-memory speed versus durability: active windows live in RAM for increment speed, and the snapshot/replay pair is the price of surviving a crash.
+- Watermark tightness: earlier closes mean fresher committed aggregates and more DLQ traffic; later closes mean the opposite. There is no correct watermark, only a stated one.
+- Standard-library constraint: no Redis, no Kafka; the bitset, the exact set, and file-I/O snapshots are deliberately in-stdlib, which caps scale and is the honest boundary of this design.
+
+## Invariants
+- A duplicate event ID moves the billing aggregate exactly once, however many times it arrives.
+- Window semantics are deterministic: the same event stream always produces the same committed aggregates.
+- A closed window never changes in place; corrections arrive only via the reconciliation path.
+- Ingest schema and query DTOs stay separate, per the rubric's red flags.
