@@ -66,9 +66,8 @@ CHECKS = [
             "06-genai-systems/01-llm-lld-projects/embedding-service/python/tests",
             "-q",
         ),
-        "Run the non-default GenAI Python regression gate tracked as known debt.",
+        "Run the GenAI Python regression gate for the embedding-service project.",
         required_tool="python3",
-        default=False,
     ),
     Check(
         "check_java_smoke",
