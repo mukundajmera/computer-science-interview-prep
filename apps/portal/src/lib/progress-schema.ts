@@ -5,10 +5,32 @@ export const PROGRESS_ID_ALIASES: Record<string, string> = {
   "theory-system-design-fundamentals-ml-generalization": "genai-concept-ml-generalization",
 };
 
+export const REVIEWS_VERSION = 1;
+
+/** One flashcard's scheduling state, mirroring CardReviewState in
+ *  lib/spaced-repetition.ts (declared structurally to keep this module
+ *  dependency-free). */
+export interface StoredCardReview {
+  easeFactor: number;
+  intervalDays: number;
+  repetitions: number;
+  dueAt: string;
+  lastReviewedAt: string;
+}
+
+/** Versioned spaced-repetition map, keyed by `flashcard:<deckId>:<cardId>` */
+export interface ReviewsState {
+  version: typeof REVIEWS_VERSION;
+  cards: Record<string, StoredCardReview>;
+}
+
 export interface ProgressState {
   version: typeof CURRENT_PROGRESS_VERSION;
   completed: Record<string, string>;
   legacyCompleted: Record<string, string>;
+  /** Present only once a review has been recorded; v1 data without it is
+   *  preserved as-is (lazy, lossless migration). */
+  reviews?: ReviewsState;
 }
 
 export interface NormalizeProgressOptions {
@@ -26,6 +48,34 @@ export function emptyProgressState(): ProgressState {
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function isStoredCardReview(value: unknown): value is StoredCardReview {
+  if (!isRecord(value)) return false;
+  return (
+    typeof value.easeFactor === "number" &&
+    Number.isFinite(value.easeFactor) &&
+    typeof value.intervalDays === "number" &&
+    Number.isFinite(value.intervalDays) &&
+    typeof value.repetitions === "number" &&
+    Number.isFinite(value.repetitions) &&
+    typeof value.dueAt === "string" &&
+    Number.isFinite(new Date(value.dueAt).getTime()) &&
+    typeof value.lastReviewedAt === "string" &&
+    Number.isFinite(new Date(value.lastReviewedAt).getTime())
+  );
+}
+
+/** Keep only well-formed card entries; drop anything else without failing */
+function normalizeReviewsState(raw: unknown): ReviewsState | undefined {
+  if (!isRecord(raw) || raw.version !== REVIEWS_VERSION || !isRecord(raw.cards)) {
+    return undefined;
+  }
+  const cards: Record<string, StoredCardReview> = {};
+  for (const [id, review] of Object.entries(raw.cards)) {
+    if (isStoredCardReview(review)) cards[id] = review;
+  }
+  return { version: REVIEWS_VERSION, cards };
 }
 
 function mergeTimestamp(target: Record<string, string>, id: string, timestamp: string) {
@@ -85,7 +135,7 @@ export function normalizeProgressState(
     }
   } else {
     if (isRecord(raw)) {
-      const possibleOldIds = Object.keys(raw).filter(k => k !== "completed" && k !== "legacyCompleted" && k !== "version");
+      const possibleOldIds = Object.keys(raw).filter(k => k !== "completed" && k !== "legacyCompleted" && k !== "version" && k !== "reviews");
       if (possibleOldIds.length > 0 && !raw.completed) {
         for (const [id, timestamp] of Object.entries(raw)) {
           ingestCompleted(state, id, timestamp, normalizedOptions);
@@ -104,6 +154,8 @@ export function normalizeProgressState(
       }
     }
   }
+  const reviews = normalizeReviewsState(raw.reviews);
+  if (reviews) state.reviews = reviews;
   return state;
 }
 
@@ -180,6 +232,23 @@ export function parseProgressExportFile(
     };
   }
 
+  if (parsed.reviews !== undefined) {
+    if (
+      !isRecord(parsed.reviews) ||
+      parsed.reviews.version !== REVIEWS_VERSION ||
+      !isRecord(parsed.reviews.cards) ||
+      !Object.values(parsed.reviews.cards).every(isStoredCardReview)
+    ) {
+      return {
+        ok: false,
+        error:
+          "The reviews field is not a version " +
+          REVIEWS_VERSION +
+          " card-review map.",
+      };
+    }
+  }
+
   return { ok: true, state: normalizeProgressState(parsed, options) };
 }
 
@@ -200,6 +269,23 @@ export function mergeProgressStates(
   }
   for (const [id, timestamp] of Object.entries(incoming.legacyCompleted)) {
     mergeTimestamp(merged.legacyCompleted, id, timestamp);
+  }
+  if (current.reviews || incoming.reviews) {
+    const cards: Record<string, StoredCardReview> = {};
+    for (const source of [current.reviews, incoming.reviews]) {
+      if (!source) continue;
+      for (const [id, review] of Object.entries(source.cards)) {
+        const existing = cards[id];
+        if (
+          !existing ||
+          new Date(review.lastReviewedAt).getTime() >=
+            new Date(existing.lastReviewedAt).getTime()
+        ) {
+          cards[id] = review;
+        }
+      }
+    }
+    merged.reviews = { version: REVIEWS_VERSION, cards };
   }
   return merged;
 }

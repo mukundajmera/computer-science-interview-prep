@@ -1,4 +1,7 @@
 package models;
+import enums.DamageSeverity;
+import enums.VehicleStatus;
+import enums.VehicleType;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;

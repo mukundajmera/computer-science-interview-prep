@@ -1,3 +1,5 @@
+package enums;
+
 /**
  * TableStatus.java - Status of a restaurant table.
  */

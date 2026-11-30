@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import "./globals.css";
 import { buildSectionSummaries } from "@/content/section-summaries";
 import { buildSearchIndex } from "@/content/search-index";
@@ -37,6 +38,20 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-gray-900 focus:shadow-lg dark:focus:bg-gray-900 dark:focus:text-gray-100"
+        >
+          Skip to main content
+        </a>
+        {/* AppShell owns the <main> element; give it the skip-link target id */}
+        <Script id="main-content-landmark" strategy="afterInteractive">
+          {`document.querySelector("main")?.setAttribute("id", "main-content");`}
+        </Script>
+        {/* Set the theme class before first paint to avoid a theme flash */}
+        <Script id="theme-init" strategy="beforeInteractive">
+          {`(function(){try{var t=window.localStorage.getItem("sdp-theme");if(t==="dark"||(t!=="light"&&window.matchMedia("(prefers-color-scheme: dark)").matches)){document.documentElement.classList.add("dark");}}catch(e){}})()`}
+        </Script>
         <AppShell
           searchEntries={searchEntries}
           sections={sections}

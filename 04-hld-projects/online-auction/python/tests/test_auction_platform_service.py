@@ -1,37 +1,16 @@
 import sys
 import os
 import pytest
+import unittest
 from typing import Optional, List, Dict
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'v1-basic'))
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'v2-scaled'))
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'v3-distributed'))
 
-from auction_platform_service import AuctionPlatformService
+from auction_platform_service import InMemoryAuctionPlatformService
 from auction_platform_service_v2 import AuctionPlatformServiceV2, ProjectionStore
 from distributed_auction_platform_service import DistributedAuctionPlatformService, DistributedIdempotencyStore
-
-class InMemoryAuctionPlatformV1:
-    def __init__(self):
-        self.items: Dict[str, Dict] = {}
-        self.next_id = 1
-        self.mutations = []
-
-    def create(self, owner_id: str, payload: str) -> str:
-        item_id = str(self.next_id)
-        self.next_id += 1
-        self.items[item_id] = {"owner": owner_id, "payload": payload}
-        return item_id
-
-    def get_by_id(self, object_id: str) -> Optional[str]:
-        item = self.items.get(object_id)
-        return item["payload"] if item else None
-
-    def mutate(self, object_id: str, mutation_payload: str, idempotency_key: str) -> None:
-        if object_id in self.items:
-            # We just track mutations for verification
-            self.mutations.append((object_id, mutation_payload, idempotency_key))
-
 
 class InMemoryProjectionStore:
     def __init__(self):
@@ -112,22 +91,97 @@ class InMemoryDistributedAuctionPlatform:
         return []
 
 
-def test_v1_create_and_get():
-    service: AuctionPlatformService = InMemoryAuctionPlatformV1()
-    item_id = service.create("user1", "Item A")
-    
-    assert item_id == "1"
-    assert service.get_by_id(item_id) == "Item A"
-    assert service.get_by_id("999") is None
+class FakeClock:
+    def __init__(self, start_ms=1_000_000.0):
+        self.now_ms = start_ms
+
+    def __call__(self):
+        return self.now_ms
 
 
-def test_v1_mutate():
-    service: AuctionPlatformService = InMemoryAuctionPlatformV1()
-    item_id = service.create("user1", "Item A")
-    service.mutate(item_id, "Bid 100", "idem-1")
-    
-    assert len(service.mutations) == 1
-    assert service.mutations[0] == (item_id, "Bid 100", "idem-1")
+def make_auction(clock, reserve=0, start=0, increment=100,
+                 duration_ms=3_600_000.0, sniping_ms=0):
+    service = InMemoryAuctionPlatformService(clock_ms=clock)
+    auction = service.create_auction("seller-1", "Vintage watch", start, reserve,
+                                     increment, duration_ms, sniping_ms)
+    return service, auction
+
+
+class AuctionV1Test(unittest.TestCase):
+    """Real v1 core: listings, min-increment bids, anti-sniping, settlement."""
+
+    def test_boundary_create_get_mutate(self):
+        service = InMemoryAuctionPlatformService()
+        auction_id = service.create("seller-1", "Vintage watch")
+        self.assertIn("Vintage watch", service.get_by_id(auction_id) or "")
+        service.mutate(auction_id, "Rare vintage watch", "key-1")
+        auction = service.get_auction(auction_id)
+        self.assertEqual("Rare vintage watch", auction.title)
+        service.mutate(auction_id, "hijacked", "key-1")  # replay: no-op
+        self.assertEqual("Rare vintage watch", auction.title)
+        self.assertIsNone(service.get_by_id("no-such-id"))
+
+    def test_first_bid_must_meet_start_price(self):
+        clock = FakeClock()
+        service, auction = make_auction(clock, start=500)
+        with self.assertRaises(ValueError):
+            service.place_bid(auction.auction_id, "bob", 499, "k-low")
+        bid = service.place_bid(auction.auction_id, "bob", 500, "k-ok")
+        self.assertEqual(500, bid.amount_cents)
+        self.assertEqual(1, len(auction.bids))
+
+    def test_min_increment_rule(self):
+        clock = FakeClock()
+        service, auction = make_auction(clock, start=1000, increment=100)
+        service.place_bid(auction.auction_id, "bob", 1000, "k-b1")
+        with self.assertRaises(ValueError):
+            service.place_bid(auction.auction_id, "amy", 1050, "k-b2")
+        bid = service.place_bid(auction.auction_id, "amy", 1100, "k-b2")
+        self.assertEqual("amy", bid.bidder_id)
+        self.assertEqual(2, len(auction.bids))
+
+    def test_idempotent_bid_replay_does_not_double_append(self):
+        clock = FakeClock()
+        service, auction = make_auction(clock)
+        first = service.place_bid(auction.auction_id, "bob", 1000, "k-same")
+        replay = service.place_bid(auction.auction_id, "bob", 1000, "k-same")
+        self.assertEqual(first.bid_id, replay.bid_id)
+        self.assertEqual(1, len(auction.bids))
+
+    def test_bid_after_close_rejected(self):
+        clock = FakeClock()
+        service, auction = make_auction(clock, duration_ms=60_000.0)
+        clock.now_ms += 60_001.0
+        with self.assertRaises(ValueError):
+            service.place_bid(auction.auction_id, "bob", 1000, "k-late")
+
+    def test_anti_sniping_extends_close(self):
+        clock = FakeClock()
+        service, auction = make_auction(clock, duration_ms=60_000.0, sniping_ms=10_000.0)
+        original_close = auction.close_at_ms
+        clock.now_ms += 55_000.0  # 5s before close: inside the window
+        service.place_bid(auction.auction_id, "bob", 1000, "k-snipe")
+        self.assertEqual(clock.now_ms + 10_000.0, auction.close_at_ms)
+        self.assertNotEqual(original_close, auction.close_at_ms)
+
+    def test_settlement_sells_when_reserve_met(self):
+        clock = FakeClock()
+        service, auction = make_auction(clock, reserve=2000)
+        service.place_bid(auction.auction_id, "bob", 1500, "k-b1")
+        service.place_bid(auction.auction_id, "amy", 2500, "k-b2")
+        settlement = service.close_and_settle(auction.auction_id)
+        self.assertTrue(settlement.sold)
+        self.assertEqual("amy", settlement.winner_id)
+        self.assertEqual(2500, settlement.amount_cents)
+
+    def test_settlement_unsold_when_reserve_unmet(self):
+        clock = FakeClock()
+        service, auction = make_auction(clock, reserve=2000)
+        service.place_bid(auction.auction_id, "bob", 1500, "k-b1")
+        settlement = service.close_and_settle(auction.auction_id)
+        self.assertFalse(settlement.sold)
+        self.assertIsNone(settlement.winner_id)
+        self.assertEqual(0, settlement.amount_cents)
 
 
 def test_v2_publish_and_read_recent():

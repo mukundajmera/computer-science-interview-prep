@@ -8,7 +8,7 @@ export function PageHeader({ title, description }: PageHeaderProps) {
     <header>
       <h1 className="text-2xl font-bold">{title}</h1>
       {description ? (
-        <p className="mt-1 text-gray-600">{description}</p>
+        <p className="mt-1 text-muted">{description}</p>
       ) : null}
     </header>
   );

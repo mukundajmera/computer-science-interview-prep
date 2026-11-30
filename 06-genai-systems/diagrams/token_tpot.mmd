@@ -1,4 +1,32 @@
-graph LR;
-  A[Token 1] --> B[TPOT];
-  B --> C[Token 2];
-  C --> D[TPOT];
+flowchart LR
+    subgraph Start["End of Prefill"]
+        T1["First Token Emitted (After TTFT)"]
+        KVC["Populated KV-Cache"]
+    end
+
+    subgraph Decode["Autoregressive Decode Loop (Per Output Token)"]
+        READ["Read KV-Cache (Memory-Bandwidth Bound)"]
+        STEP["Single-Token Forward Pass"]
+        SAMPLE["Sample Next Token"]
+        APPEND["Append K, V to KV-Cache"]
+        STREAM["Stream Token to Client"]
+        DONE{"EOS or Max Tokens?"}
+    end
+
+    subgraph Metrics["TPOT & Optimizations"]
+        TPOT["TPOT = 1 / TPS (Typical 10-50 ms, 20-100 TPS)"]
+        TOTAL["Total Latency = TTFT + N * TPOT"]
+        OPT["Optimize: Batching, Quantization, Speculative Decoding"]
+    end
+
+    T1 -->|enter decode| READ
+    KVC -->|load past states| READ
+    READ -->|compute logits| STEP
+    STEP -->|select token| SAMPLE
+    SAMPLE -->|update cache| APPEND
+    SAMPLE -->|deliver chunk| STREAM
+    APPEND -->|check stop| DONE
+    DONE -->|next token| READ
+    DONE -->|finished N tokens| TPOT
+    TPOT -->|aggregate| TOTAL
+    OPT -->|reduce per-token time| STEP

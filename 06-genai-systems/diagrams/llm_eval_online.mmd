@@ -1,4 +1,26 @@
-graph LR;
-  A[User Interaction] --> B[Implicit Feedback];
-  B --> C[Telemetry];
-  C --> D[Metrics Dashboard];
+flowchart LR
+    subgraph Serving["1. Live Production Path"]
+        Traffic["Live User Traffic"] -->|"Generate"| LLM["Production LLM Service"]
+        LLM -->|"Stream Output"| UX["User Interaction (Thumbs-Up/Down, Escalations)"]
+    end
+
+    subgraph Capture["2. Telemetry & Sampling"]
+        Telemetry["Telemetry & Feedback Logger"] -->|"Sample 5-10% Responses"| Sampler["Async Evaluation Sampler"]
+    end
+
+    subgraph Scoring["3. Continuous Evaluation"]
+        Judge["Auto-Score Pipeline (LLM-as-Judge)"] -->|"Low-Confidence / Escalated"| Annotate["Human Annotation Queue"]
+    end
+
+    subgraph Action["4. Monitoring & Improvement"]
+        Dash["Metrics Dashboard & Trending"]
+        Alert["Alerting & Drift Investigation"]
+        Golden["Golden Set v+1 (Offline Regression Suite)"]
+    end
+
+    UX -->|"Explicit & Implicit Signals"| Telemetry
+    LLM -->|"Latency & Token Logs"| Telemetry
+    Sampler -->|"Grade Quality & Safety"| Judge
+    Judge -->|"Aggregate Metrics"| Dash
+    Judge -->|"Score Drops Below Threshold"| Alert
+    Annotate -->|"Verified Labels"| Golden

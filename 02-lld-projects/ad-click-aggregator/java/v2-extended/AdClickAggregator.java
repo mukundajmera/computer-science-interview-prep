@@ -1,8 +1,5 @@
 package v2_extended;
 
-import v1_basic.AggregationKey;
-import v1_basic.AggregationStore;
-import v1_basic.ClickEvent;
 import java.util.List;
 
 public class AdClickAggregator {

@@ -1,4 +1,32 @@
-graph TD;
-  A[Vector Insert] --> B[HNSW Graph];
-  B --> C[IVF Clusters];
-  C --> D[Storage];
+flowchart TD
+    subgraph Ingest["Ingestion Pipeline"]
+        DOCS["Documents & Chunks"]
+        EMB["Embedding Model (High-Dim Vectors)"]
+        META["Metadata Extractor (Tenant, Doc Type, ACL)"]
+    end
+
+    subgraph Indexes["ANN Index Builders"]
+        ROUTE{"Select Index by Recall / Latency / Memory SLO"}
+        FLAT["Flat / Brute-Force (Exact Recall Baseline)"]
+        HNSW["HNSW Graph (M, efConstruction)"]
+        IVF["IVF Clusters (nlist Inverted Lists)"]
+        PQ["PQ / IVF-PQ (Compressed Vectors)"]
+    end
+
+    subgraph Store["Storage & Partitioning"]
+        VSTORE["Tenant-Partitioned Vector Index Storage"]
+        MSTORE["Metadata & ACL Filter Index"]
+    end
+
+    DOCS -->|encode text| EMB
+    DOCS -->|extract attributes| META
+    EMB -->|insert vectors| ROUTE
+    ROUTE -->|tiny corpus| FLAT
+    ROUTE -->|default prod recall| HNSW
+    ROUTE -->|fast build, tunable probes| IVF
+    ROUTE -->|memory-constrained scale| PQ
+    FLAT -->|persist| VSTORE
+    HNSW -->|persist graph| VSTORE
+    IVF -->|persist centroids & lists| VSTORE
+    PQ -->|persist codes| VSTORE
+    META -->|index attributes| MSTORE

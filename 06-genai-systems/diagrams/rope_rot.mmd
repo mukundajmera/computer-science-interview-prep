@@ -1,3 +1,41 @@
-graph TD;
-  A[Token Vector] --> B[Rotation Matrix];
-  B --> C[Rotated Vector];
+flowchart TD
+    subgraph Input["Input Embeddings"]
+        Q["Query Vector q (dim d)"]
+        K["Key Vector k (dim d)"]
+        POS["Absolute Positions m and n"]
+    end
+
+    subgraph Freq["Base Frequency Schedule"]
+        PAIR["Pair Dimensions into d/2 2D Coordinates"]
+        THETA["Geometric Frequencies theta_i = 10000^(-2(i-1)/d)"]
+        LOCAL["Low Dimensions: High-Freq Local Rotation"]
+        GLOBAL["High Dimensions: Low-Freq Long-Range Rotation"]
+    end
+
+    subgraph Rotate["2D Givens / Complex-Plane Rotation"]
+        RQ["Rotate q by m * theta_i"]
+        RK["Rotate k by n * theta_i"]
+        KV["Store Rotated k' in KV Cache"]
+    end
+
+    subgraph Attn["Relative Attention Score"]
+        DOT["Inner Product of f(q,m) and f(k,n)"]
+        REL["Depends Only on Relative Distance (m - n)"]
+        SCORE["Attention Weights via Softmax"]
+    end
+
+    Q -->|split pairs| PAIR
+    K -->|split pairs| PAIR
+    PAIR -->|assign frequency| THETA
+    THETA -->|fast rotation| LOCAL
+    THETA -->|slow rotation| GLOBAL
+    LOCAL -->|angle m * theta_i| RQ
+    GLOBAL -->|angle m * theta_i| RQ
+    POS -->|position m| RQ
+    POS -->|position n| RK
+    THETA -->|angle n * theta_i| RK
+    RK -->|cache rotated keys| KV
+    RQ -->|rotated q'| DOT
+    KV -->|rotated k'| DOT
+    DOT -->|trig identity cos((m-n)theta)| REL
+    REL -->|scaled dot-product| SCORE

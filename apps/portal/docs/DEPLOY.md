@@ -40,6 +40,16 @@ The build, the export check and the static preview server all read the same vari
 
 Each exported page's referenced `_next` JavaScript chunks are summed, and the route fails when its total exceeds **530,000 bytes**. The budget is the measured worst route on the 2026-11-28 baseline build plus 15 percent headroom, rounded up to the next 1,000 bytes: 460,186 bytes (`progress/index.html`, the heaviest of 777 routes) times 1.15 is 529,214, so 530,000. SITE-10 re-baselines this number after the theme, reading-layout and search work lands, so treat 530,000 as a tripwire against regressions, not a target.
 
+### Per-route baseline
+
+`scripts/route-js-baseline.json` records each route's first-load JavaScript (779 routes, recorded 2026-11-30; heaviest: `progress/index.html` at 467,200 bytes). After the absolute budget above, `check:export` also fails when any route's total is more than **15 percent over its recorded baseline**, and the failure names the route, the measured bytes, the baseline and the limit. Routes too new to have a baseline entry are still gated by the absolute budget.
+
+Re-baselining is always deliberate, never automatic. After a change that intentionally makes pages heavier:
+
+1. Build: `GITHUB_PAGES=true npm --prefix apps/portal run build`.
+2. Re-record: `npm --prefix apps/portal run check:export -- --rebaseline`.
+3. Review the diff of `apps/portal/scripts/route-js-baseline.json` and commit it with the change that caused the growth.
+
 ## 6. Baseline (2026-11-28)
 
 Measured from a real build on this machine:

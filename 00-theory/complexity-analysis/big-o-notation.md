@@ -1,3 +1,10 @@
+---
+minutes: 15
+difficulty: 1
+tags:
+  - fundamentals
+  - complexity
+---
 # Big O Notation
 
 Understanding time and space complexity is fundamental for coding interviews, algorithm design, and distributed systems architecture.

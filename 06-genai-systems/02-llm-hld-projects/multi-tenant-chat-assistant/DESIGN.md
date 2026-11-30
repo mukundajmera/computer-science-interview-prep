@@ -390,3 +390,7 @@ ClickHouse (batch analytics):
 ---
 
 *See [APPROACH.md](./APPROACH.md) for step-by-step thinking and [PROBLEM.md](./PROBLEM.md) for requirements. Diagrams available in [diagrams/](./diagrams/).*
+
+## 📊 Diagrams
+
+- [Chat flow](./diagrams/chat-flow.mmd) - traces a chat message from the user through the API gateway to the chat service in the multi-tenant assistant.

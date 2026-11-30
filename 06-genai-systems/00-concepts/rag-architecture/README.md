@@ -383,3 +383,7 @@ graph LR;
 ```
 *Vector Database Structure*
 
+## 📊 Diagrams
+
+- [RAG flow](../../diagrams/rag_flow.mmd) - shows the end-to-end RAG path: query to retriever, vector database lookup, ranking, generation, and response.
+- [Vector retrieval internals](../../diagrams/rag_vector.mmd) - shows the retrieval side: the embedding model feeding an ANN index over vector storage that serves retrieval.

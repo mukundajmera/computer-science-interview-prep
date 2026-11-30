@@ -305,5 +305,10 @@ graph LR;
   B --> C[System Under Test];
   C --> D[Evaluation];
 ```
-*Red Teaming Process*
+*Red Teaming Process* ([source](../../diagrams/safety_gov_redteam.mmd))
 
+## 📊 Diagrams
+
+- [Input and output filtering](../../diagrams/safety_gov_filter.mmd) - shows guardrail placement: an input filter before the LLM and an output filter after it, so both directions are checked.
+- [Red-teaming loop](../../diagrams/safety_gov_redteam.mmd) - shows red-teaming: attack prompts fired at the system under test, with the results fed into evaluation.
+- [End-to-end request path with guardrails](../../diagrams/cross_cut_1.mmd) - shows the full guarded path: input filters with prompt-injection checks and PII redaction before the model, output filters after it.

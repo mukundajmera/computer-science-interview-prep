@@ -477,3 +477,8 @@ When architecting the reranking module, engineers must consider multiple factors
 
 Another critical aspect of reranking involves state management and failover. The reranker considers multiple signals: semantic relevance, document freshness (critical for news), domain authority (favoring reputable sites), and user engagement metrics. For instance, if the primary cluster degrades, the system must gracefully fallback. Documents are often grouped by domain to ensure source diversity. We don't want all 10 citations coming from the same website.
 
+## 📊 Diagrams
+
+- [Search architecture](./diagrams/arch.mmd) - shows the serving architecture: client through the API gateway to a search orchestrator that uses an LLM for query decomposition.
+- [Query cost distribution](./diagrams/cost.mmd) - breaks down per-query cost: LLM generation dominates, followed by the web retrieval API and reranking compute.
+- [Query sequence](./diagrams/seq.mmd) - traces a query from the client through the API to the search engine.
