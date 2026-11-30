@@ -362,3 +362,6 @@ graph LR;
 ```
 *Online Evaluation Flow*
 
+
+- [Offline & Online Evaluation Feedback Loop](../../diagrams/cross_cut_5.mmd)
+- [Online Evaluation Flow](../../diagrams/llm_eval_online.mmd)

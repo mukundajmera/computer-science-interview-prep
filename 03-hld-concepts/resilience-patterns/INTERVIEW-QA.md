@@ -1,5 +1,7 @@
 # Resilience & Fault Tolerance Patterns - Interview Q&A
 
+**See also:** [Resilience](../resilience/) - the deep dive on cascading-failure defense (load shedding, graceful degradation); this folder is the pattern catalog and interview Q&A.
+
 1. **Q: How does a circuit breaker prevent cascading failures?**
    **A:** By stopping requests to a failing downstream service before they are sent. This prevents upstream services from wasting resources (threads, connections, memory) waiting for timeouts, which would otherwise lead to thread pool exhaustion and systemic failure.
 

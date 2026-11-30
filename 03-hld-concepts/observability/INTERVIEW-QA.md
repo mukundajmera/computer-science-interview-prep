@@ -1,5 +1,7 @@
 # Interview Questions: Observability
 
+**See also:** [Monitoring & Observability](../monitoring-observability/) - the short-form theory and interview overview of metrics, logs and traces; this folder holds the distributed-tracing/OpenTelemetry deep dive.
+
 Covers the folder's page on [distributed tracing and OpenTelemetry](distributed-tracing-opentelemetry.md).
 
 ## Core Concepts

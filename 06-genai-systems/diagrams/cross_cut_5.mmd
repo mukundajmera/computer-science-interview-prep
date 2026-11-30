@@ -1,2 +1,22 @@
-graph TD;
-    I[System I] --> J[System J];
+flowchart TD
+    GoldenNext["Feed to Golden Set v+1"]
+
+    subgraph Offline["1. Offline Pre-Deployment Evaluation (CI/CD)"]
+        Golden["Golden Test Set + Adversarial Prompts"] -->|"Batch Run"| BatchExec["Execute Model / Full RAG System"]
+        BatchExec -->|"Auto Metrics (F1, Faithfulness, ASR)"| AutoScore["Automated Metrics & LLM-as-Judge"]
+        AutoScore -->|"Edge Cases"| HumanRev["Human Expert Review"]
+        HumanRev -->|"Composite Trust Score"| Gate{"Trust Gate >= Threshold?"}
+        Gate -->|"Fail"| BlockRel["Block Release & Iterate"]
+        Gate -->|"Pass"| Canary["Shadow / Canary Deployment"]
+    end
+
+    subgraph Online["2. Online Production Evaluation Loop"]
+        Live["Live Production Traffic"] -->|"Log Interactions"| Sampler["Sample 5-10% Responses + User Feedback"]
+        Sampler -->|"Async Grading"| ProdJudge["Production LLM-as-Judge & Guardrail Checks"]
+        ProdJudge -->|"Trending"| Dash["Quality & Safety Dashboard"]
+        ProdJudge -->|"Score Drop"| Alert["Drift Alert & Rollback Trigger"]
+    end
+
+    Canary -->|"Serve Users"| Live
+    ProdJudge -->|"Curate Failure Cases"| GoldenNext
+    GoldenNext -->|"Expand Benchmark"| Golden

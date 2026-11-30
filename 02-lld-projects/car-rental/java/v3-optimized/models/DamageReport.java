@@ -1,4 +1,5 @@
 package models;
+import enums.DamageSeverity;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;

@@ -2,17 +2,22 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * Rate Limiter - V1 Basic
+ * Rate Limiter - V2 Extended
  * 
- * Main rate limiter class using Token Bucket algorithm.
- * Simple implementation for single-threaded use.
+ * Main rate limiter class supporting pluggable RateLimitAlgorithm strategies.
  */
 public class RateLimiter {
-    private final TokenBucket algorithm;
-    private final Map<String, TokenBucketState> clientStates;
+    private final RateLimitAlgorithm algorithm;
+    private final RateLimitConfig config;
+    private final Map<String, ClientState> clientStates;
 
     public RateLimiter(RateLimitConfig config) {
-        this.algorithm = new TokenBucket(config);
+        this(new TokenBucket(config), config);
+    }
+
+    public RateLimiter(RateLimitAlgorithm algorithm, RateLimitConfig config) {
+        this.algorithm = algorithm;
+        this.config = config;
         this.clientStates = new HashMap<>();
     }
 
@@ -27,19 +32,19 @@ public class RateLimiter {
             throw new IllegalArgumentException("Client key cannot be null or empty");
         }
 
-        TokenBucketState state = getOrCreateState(clientKey);
-        return algorithm.tryAcquire(state);
+        ClientState state = getOrCreateState(clientKey);
+        return algorithm.tryAcquire(state, config);
     }
 
     /**
      * Get remaining requests for a client without consuming quota.
      */
     public int getRemainingRequests(String clientKey) {
-        TokenBucketState state = clientStates.get(clientKey);
+        ClientState state = clientStates.get(clientKey);
         if (state == null) {
-            return algorithm.getRemainingTokens(algorithm.createInitialState());
+            return config.getMaxRequests();
         }
-        return algorithm.getRemainingTokens(state);
+        return algorithm.getRemainingRequests(state, config);
     }
 
     /**
@@ -52,7 +57,7 @@ public class RateLimiter {
     /**
      * Get or create state for a client.
      */
-    private TokenBucketState getOrCreateState(String clientKey) {
+    private ClientState getOrCreateState(String clientKey) {
         return clientStates.computeIfAbsent(clientKey, k -> algorithm.createInitialState());
     }
 

@@ -1,3 +1,5 @@
+package models;
+
 /**
  * Rider.java - Ride passenger.
  */

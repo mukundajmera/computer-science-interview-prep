@@ -1,2 +1,27 @@
 flowchart TD
-  A --> B
+    Tenant["Tenant Client"]
+    GW["API Gateway & Tenant Isolation"]
+    CP["Control Plane & GPU-Hour Costing"]
+
+    subgraph DataLayer["1. Data Curation & Validation"]
+        Curate["Data Curation (PII & Toxicity Filter)"] -->|"Encrypted Per-Tenant Key"| Tokenize["Tokenization & Shard Prep"]
+    end
+
+    subgraph TrainLayer["2. Scheduling & Distributed Training"]
+        Sched["Priority Job Scheduler"] -->|"Allocate GPUs"| Cluster["LoRA Training Cluster (Frozen Base + Low-Rank Adapters)"]
+        Cluster -->|"Periodic Snapshots"| Ckpt[("Distributed Checkpointing Store")]
+    end
+
+    subgraph ReleaseLayer["3. Evaluation, Registry & Serving"]
+        EvalGate{"Evaluation Gates Pass?"} -->|"Fail"| Reject["Reject & Notify Tenant"]
+        EvalGate -->|"Pass"| Reg[("Versioned Adapter Registry")]
+        Reg -->|"Hot-Swap Weights"| Serve["Multi-Tenant Inference Serving (vLLM + Routing Headers)"]
+        Serve -->|"Quality Regression"| Rollback["Rollback Controller"]
+        Rollback -->|"Restore Prior Version"| Reg
+    end
+
+    Tenant -->|"Auth & Encrypted Dataset"| GW
+    GW -->|"Validate LoRA Rank/Alpha & Cost Budget"| CP
+    CP -->|"Submit Dataset"| Curate
+    Tokenize -->|"Enqueue Job"| Sched
+    Cluster -->|"Trained Adapter (10-50 MB)"| EvalGate

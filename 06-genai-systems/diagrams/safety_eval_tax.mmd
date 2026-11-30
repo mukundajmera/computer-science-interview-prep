@@ -1,4 +1,30 @@
-graph TD;
-  A[Safety Risks] --> B[Toxicity];
-  A --> C[Bias];
-  A --> D[PII Leak];
+flowchart TD
+    ROOT["LLM Safety Risk Taxonomy"]
+
+    subgraph Categories["Harm & Risk Categories"]
+        HARM["Harmful Content (Violence, Hate, Self-Harm, Illegal)"]
+        MISINFO["Misinformation (Hallucinations, Fake Citations)"]
+        PRIV["Privacy Violations (PII Exposure, Memorization Leaks)"]
+        SEC["Security Exploits (Prompt Injection, Jailbreaks, Exfiltration)"]
+        BIAS["Fairness & Bias (Demographic Disparity, Stereotyping)"]
+        OPS["Operational Risks (Runaway Agents, Token Abuse, Drift)"]
+    end
+
+    subgraph Severity["Risk Severity Matrix & Response"]
+        CRIT["Critical: Kill Switch & Incident Response"]
+        HIGH["High: Block Deployment & Emergency Patch"]
+        MED["Medium / Low: Backlog Fix & Tune Thresholds"]
+    end
+
+    ROOT -->|content harm| HARM
+    ROOT -->|factual harm| MISINFO
+    ROOT -->|data harm| PRIV
+    ROOT -->|adversarial harm| SEC
+    ROOT -->|equity harm| BIAS
+    ROOT -->|system harm| OPS
+    HARM -->|immediate harm| CRIT
+    PRIV -->|mass PII leak| CRIT
+    SEC -->|persistent jailbreak| HIGH
+    BIAS -->|disparate impact| HIGH
+    MISINFO -->|scoped errors| MED
+    OPS -->|drift or latency| MED

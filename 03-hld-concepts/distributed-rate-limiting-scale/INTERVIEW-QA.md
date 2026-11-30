@@ -1,5 +1,7 @@
 # Distributed Rate Limiting at Scale - Interview Q&A
 
+**See also:** [Rate Limiting](../rate-limiting/) - the short-form foundations and interview Q&A; this folder is the deep dive on ultra-scale architectures.
+
 These staff-level questions test the depth of understanding regarding distributed systems, concurrency, clock synchronization, and high-availability design patterns in the context of rate limiting.
 
 ### 1. How does the Sliding Window Counter handle bursts at the edge of window boundaries better than a Fixed Window, without the memory cost of a Sliding Window Log?

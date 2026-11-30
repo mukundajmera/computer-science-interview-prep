@@ -60,7 +60,13 @@ public class AvailabilityService {
     private InventoryRepository inventoryRepository;
     private OrderRepository orderRepository;
 
-    public AvailabilityService() {}
+    /** Default wiring: real in-memory collaborators (was left null in the skeleton). */
+    public AvailabilityService() {
+        InMemoryQuickCommerce.CenterResolver centers = new InMemoryQuickCommerce.CenterResolver();
+        this.resolver = centers;
+        this.inventoryRepository = new InMemoryQuickCommerce.Inventory(centers);
+        this.orderRepository = new InMemoryQuickCommerce.Orders();
+    }
     
     public AvailabilityService(NearbyCenterResolver resolver, InventoryRepository inventoryRepository, OrderRepository orderRepository) {
         this.resolver = resolver;
@@ -72,7 +78,11 @@ public class AvailabilityService {
         List<String> centers = resolver.resolve(lat, lng, 10);
         List<AvailabilityItem> results = new java.util.ArrayList<>();
         for (String centerId : centers) {
-            List<AvailabilityItem> centerItems = inventoryRepository.query(centerId, query, page, pageSize);
+            // Use the eta-aware overload when the repo supports shopper location.
+            List<AvailabilityItem> centerItems = inventoryRepository instanceof InMemoryQuickCommerce.Inventory
+                    ? ((InMemoryQuickCommerce.Inventory) inventoryRepository)
+                        .queryFrom(centerId, query, page, pageSize, lat, lng)
+                    : inventoryRepository.query(centerId, query, page, pageSize);
             for (AvailabilityItem item : centerItems) {
                 if (results.size() < pageSize) {
                     results.add(item);

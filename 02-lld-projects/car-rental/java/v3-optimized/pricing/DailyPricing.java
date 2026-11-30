@@ -1,3 +1,7 @@
+package pricing;
+
+import models.Vehicle;
+
 public class DailyPricing implements PricingStrategy {
     @Override
     public double calculatePrice(Vehicle vehicle, long durationHours, double surgeMultiplier) {
