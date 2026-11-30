@@ -29,12 +29,12 @@ export function ContentList({
   variant = "compact",
 }: ContentListProps) {
   if (items.length === 0) {
-    return <p className="text-gray-500">{emptyText}</p>;
+    return <p className="text-muted">{emptyText}</p>;
   }
 
   const gridClass = columns === "two" ? "grid gap-2 sm:grid-cols-2" : "space-y-2";
   const spacingClass = variant === "comfortable" ? "p-4" : "p-3";
-  const hoverClass = variant === "comfortable" ? "hover:shadow-md" : "hover:bg-gray-50";
+  const hoverClass = variant === "comfortable" ? "hover:shadow-md" : "hover:bg-surface";
 
   return (
     <div className={gridClass}>
@@ -50,12 +50,12 @@ export function ContentList({
               <span className="min-w-0">
                 <span className="block font-medium">{item.title}</span>
                 {item.meta ? (
-                  <span className="mt-1 inline-block rounded bg-gray-100 px-2 py-0.5 text-xs text-gray-600">
+                  <span className="mt-1 inline-block rounded bg-surface px-2 py-0.5 text-xs text-muted">
                     {item.meta}
                   </span>
                 ) : null}
                 {item.description ? (
-                  <span className="mt-1 block text-sm text-gray-500">
+                  <span className="mt-1 block text-sm text-muted">
                     {item.description}
                   </span>
                 ) : null}
@@ -64,11 +64,11 @@ export function ContentList({
             {item.difficulty ? (
               <DifficultyBadge difficulty={item.difficulty} />
             ) : item.status ? (
-              <span className="shrink-0 text-xs uppercase tracking-wide text-gray-500">
+              <span className="shrink-0 text-xs uppercase tracking-wide text-muted">
                 {item.status}
               </span>
             ) : item.actionLabel ? (
-              <span className="shrink-0 text-sm text-gray-500">
+              <span className="shrink-0 text-sm text-muted">
                 {item.actionLabel}
               </span>
             ) : null}
@@ -80,7 +80,7 @@ export function ContentList({
             <div
               key={item.id}
               aria-disabled="true"
-              className={`flex items-center justify-between gap-3 rounded-lg border border-dashed text-gray-500 ${spacingClass}`}
+              className={`flex items-center justify-between gap-3 rounded-lg border border-dashed text-muted ${spacingClass}`}
             >
               {content}
             </div>

@@ -3,6 +3,7 @@ import { Breadcrumb } from "@/components/layout/Breadcrumb";
 import { SearchBox } from "@/components/layout/SearchBox";
 import { SectionNav } from "@/components/layout/SectionNav";
 import { ProgressBadge } from "@/components/progress/ProgressBadge";
+import { ThemeToggle } from "@/components/layout/ThemeToggle";
 import { MobileNav } from "@/components/layout/MobileNav";
 import type { PortalSectionSummary } from "@/content/section-summaries";
 import type { SearchEntry } from "@/content/search-index";
@@ -22,7 +23,7 @@ export function AppShell({
 }) {
   return (
     <>
-      <header className="sticky top-0 z-30 border-b bg-white/95 backdrop-blur">
+      <header className="sticky top-0 z-30 border-b border-border bg-background/95 backdrop-blur">
         <div className="mx-auto flex min-h-14 max-w-screen-2xl flex-wrap items-center gap-3 px-4 py-2">
           <MobileNav sections={sections} />
           <Link
@@ -33,9 +34,10 @@ export function AppShell({
             🎯 <span className="hidden sm:inline">System Design Prep</span>
           </Link>
           <div className="min-w-0 flex-1 flex justify-end gap-4 items-center">
-            <Link href="/progress" className="hidden sm:inline text-sm font-medium text-gray-600 hover:text-gray-900">Progress</Link>
-            <Link href="/flashcards" className="hidden sm:inline text-sm font-medium text-gray-600 hover:text-gray-900">Flashcards</Link>
-            <Link href="/resources" className="hidden sm:inline text-sm font-medium text-gray-600 hover:text-gray-900">Resources</Link>
+            <Link href="/progress" className="hidden sm:inline text-sm font-medium text-muted hover:text-foreground">Progress</Link>
+            <Link href="/flashcards" className="hidden sm:inline text-sm font-medium text-muted hover:text-foreground">Flashcards</Link>
+            <Link href="/resources" className="hidden sm:inline text-sm font-medium text-muted hover:text-foreground">Resources</Link>
+            <ThemeToggle />
             <ProgressBadge totalItems={totalItems} />
             <div className="w-full max-w-xs ml-4">
               <SearchBox entries={searchEntries} />
@@ -45,7 +47,7 @@ export function AppShell({
       </header>
 
       <div className="mx-auto flex max-w-screen-2xl">
-        <aside className="sticky top-14 hidden h-[calc(100vh-3.5rem)] w-56 shrink-0 overflow-y-auto border-r p-4 md:block">
+        <aside className="sticky top-14 hidden h-[calc(100vh-3.5rem)] w-56 shrink-0 overflow-y-auto border-r border-border p-4 md:block">
           <SectionNav sections={sections} />
         </aside>
 
