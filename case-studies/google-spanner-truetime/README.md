@@ -351,6 +351,11 @@ The Spanserver process continuously queries the local datacenter's TrueTime daem
 
 ---
 
+## Sources
+
+- "Spanner: Google's Globally-Distributed Database", Corbett et al., OSDI 2012 (USENIX) <https://www.usenix.org/conference/osdi12/technical-sessions/presentation/corbett/> — the original paper: TrueTime, the uncertainty interval, commit wait, and external consistency.
+- "Spanner: Becoming a SQL System", Bacon et al., SIGMOD 2017 <https://research.google/pubs/spanner-becoming-a-sql-system/> — the SQL retrofit described in the history section.
+- Google Cloud Spanner documentation <https://cloud.google.com/spanner/docs> — current splits, replication, and instance behavior; the vendor-operated counterpart of the papers.
 ## Related Repo Content
 
 ### Similar HLD Projects

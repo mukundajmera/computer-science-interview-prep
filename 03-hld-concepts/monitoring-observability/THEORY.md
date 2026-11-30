@@ -1,5 +1,7 @@
 # Monitoring & Observability
 
+**See also:** [Observability](../observability/) - the deep dive on distributed tracing and OpenTelemetry; this folder is the short-form theory and interview Q&A overview.
+
 ## What is it?
 
 Observability is the ability to understand the internal state of a system by examining its external outputs (metrics, logs, traces).

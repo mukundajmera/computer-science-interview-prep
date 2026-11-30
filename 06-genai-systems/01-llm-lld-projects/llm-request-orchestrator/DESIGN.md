@@ -374,3 +374,7 @@ CircuitOpenError (not a ProviderError — raised by orchestrator)
 | Fallback provider chain | Wrap multiple providers in orchestrator | Chain of Responsibility |
 | Async execution | Add `async_execute()` alongside `execute()` | Template Method |
 | Request timeout | Add deadline parameter to LLMRequest | Decorator |
+
+## 📊 Diagrams
+
+- [Orchestrator flow](./diagrams/orchestrator-flow.mmd) - shows a client agent's call sequenced through the request orchestrator step by step.

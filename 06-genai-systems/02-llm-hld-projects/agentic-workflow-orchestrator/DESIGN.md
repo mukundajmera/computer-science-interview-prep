@@ -288,3 +288,7 @@ Output format (JSON):
 ---
 
 *See [APPROACH.md](./APPROACH.md) for step-by-step thinking and [PROBLEM.md](./PROBLEM.md) for requirements. Diagrams available in [diagrams/](./diagrams/).*
+
+## 📊 Diagrams
+
+- [Task execution](./diagrams/task-execution.mmd) - shows a task submitted through the Task API onto the task queue for execution.

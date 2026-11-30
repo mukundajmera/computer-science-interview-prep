@@ -384,3 +384,7 @@ Associated tests live in `python/tests/test_evaluation_harness_v2.py`.
   - mismatched slice input handling
   - drift severity classification
   - tolerance-aware regression results
+
+## 📊 Diagrams
+
+- [Evaluation flow](./diagrams/eval-flow.mmd) - shows the evaluation runner driving a test suite through a model adapter and collecting the results.

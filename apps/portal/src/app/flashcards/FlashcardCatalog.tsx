@@ -4,11 +4,27 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { FlashcardDeck } from "@/content/flashcards";
 import { DifficultyBadge } from "@/components/content/DifficultyBadge";
+import { isDue, type CardReviewState } from "@/lib/spaced-repetition";
+import { parseProgressState, STORAGE_KEY } from "@/lib/progress-schema";
+
+/** Due count for a deck: never-reviewed cards plus reviews due now */
+function dueCountForDeck(deckId: string, cardCount: number, cards: Record<string, CardReviewState>, now: Date): number {
+  const prefix = `flashcard:${deckId}:`;
+  let reviewed = 0;
+  let dueReviewed = 0;
+  for (const [key, review] of Object.entries(cards)) {
+    if (!key.startsWith(prefix)) continue;
+    reviewed += 1;
+    if (isDue(review, now)) dueReviewed += 1;
+  }
+  return Math.max(0, cardCount - reviewed) + dueReviewed;
+}
 
 export function FlashcardCatalog({ decks }: { decks: FlashcardDeck[] }) {
   const [search, setSearch] = useState("");
   const [categoryTab, setCategoryTab] = useState<string>("All");
   const [progressMap, setProgressMap] = useState<Record<string, number>>({});
+  const [dueMap, setDueMap] = useState<Record<string, number>>({});
 
   useEffect(() => {
     const newProgressMap: Record<string, number> = {};
@@ -23,6 +39,17 @@ export function FlashcardCatalog({ decks }: { decks: FlashcardDeck[] }) {
       } catch { }
     }
     setProgressMap(newProgressMap);
+
+    try {
+      const state = parseProgressState(localStorage.getItem(STORAGE_KEY));
+      const cards = state.reviews?.cards ?? {};
+      const now = new Date();
+      const newDueMap: Record<string, number> = {};
+      for (const deck of decks) {
+        newDueMap[deck.id] = dueCountForDeck(deck.id, deck.cardCount, cards, now);
+      }
+      setDueMap(newDueMap);
+    } catch {}
   }, [decks]);
 
   const categories = ["All", "HLD", "LLD", "Coding", "GenAI", "Behavioral"];
@@ -74,6 +101,11 @@ export function FlashcardCatalog({ decks }: { decks: FlashcardDeck[] }) {
                     <span className="text-gray-500">{deck.cardCount} cards</span>
                     <DifficultyBadge difficulty={deck.difficulty} />
                   </div>
+                  {(dueMap[deck.id] ?? 0) > 0 && (
+                    <div className="text-sm text-blue-700 font-medium" aria-label={`${dueMap[deck.id]} cards due today`}>
+                      {dueMap[deck.id]} due today
+                    </div>
+                  )}
                   {progress > 0 && (
                     <div className="w-full bg-gray-200 rounded-full h-2">
                       <div className="bg-blue-600 h-2 rounded-full" style={{ width: `${progress}%` }}></div>

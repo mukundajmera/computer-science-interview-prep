@@ -1,6 +1,4 @@
-package models;
 
-import enums.AccountType;
 
 /**
  * Account.java - Bank account with balance and PIN management.

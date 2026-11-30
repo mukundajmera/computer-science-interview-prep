@@ -29,7 +29,7 @@ public class CrawlCoordinator {
                 while (tasksDone < tasksPerThread && running) {
                     if (backpressure.acquire()) {
                         try {
-                            v1_basic.CrawlRequest req = queue.dequeue(host);
+                            CrawlRequest req = queue.dequeue(host);
                             if (req != null) {
                                 completed.add(req.getUrl());
                                 tasksDone++;

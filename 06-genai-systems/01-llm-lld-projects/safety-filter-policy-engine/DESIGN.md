@@ -387,3 +387,7 @@ Tests are covered by `python/tests/test_safety_filter_v2.py`.
   - score/confidence routing behavior
   - review queue assignment by context
   - v2 to v1 action mapping correctness
+
+## 📊 Diagrams
+
+- [Policy flow](./diagrams/policy-flow.mmd) - shows a user request passing ingress into the filter pipeline for policy evaluation.

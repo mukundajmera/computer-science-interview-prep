@@ -232,14 +232,12 @@ function isNextJavaScriptUrl(url) {
   return withoutQuery.includes(nextAssetPrefix) && withoutQuery.endsWith(".js");
 }
 
-// Sums the bytes of every distinct Next chunk a route's HTML references and
-// fails when any route exceeds the budget. Reported per route so the owner
-// sees exactly which page got heavier.
-export function validateJsBudget(
-  rootDir = outDir,
-  budgetBytes = PER_ROUTE_JS_BUDGET_BYTES
-) {
-  const failures = [];
+// Sums the bytes of every distinct Next chunk a route's HTML references.
+// This is the route's first-load JavaScript for the static export: every
+// chunk the page pulls in before it can render. Returned per route so the
+// budget and the baseline checks share one measurement.
+export function measureRouteJs(rootDir = outDir) {
+  const routeBytes = new Map();
 
   for (const filePath of walkIndexFiles(rootDir)) {
     const relativeFile = path.relative(rootDir, filePath).split(path.sep).join("/");
@@ -264,6 +262,21 @@ export function validateJsBudget(
       // A missing chunk is already reported by validateInternalLinks.
     }
 
+    routeBytes.set(relativeFile, totalBytes);
+  }
+
+  return routeBytes;
+}
+
+// Fails when any route exceeds the absolute budget. Reported per route so
+// the owner sees exactly which page got heavier.
+export function validateJsBudget(
+  rootDir = outDir,
+  budgetBytes = PER_ROUTE_JS_BUDGET_BYTES
+) {
+  const failures = [];
+
+  for (const [relativeFile, totalBytes] of measureRouteJs(rootDir)) {
     if (totalBytes > budgetBytes) {
       failures.push(
         `${relativeFile}: ${totalBytes} bytes of JavaScript exceeds the ${budgetBytes} byte budget`
@@ -276,6 +289,75 @@ export function validateJsBudget(
       `Per-route JavaScript size budget exceeded:\n${failures
         .slice(0, 120)
         .join("\n")}`
+    );
+  }
+}
+
+// SITE-23 (AT-121): per-route recorded baseline. route-js-baseline.json is a
+// committed snapshot of each route's first-load JavaScript; the check fails
+// when a route grows more than JS_BASELINE_SLACK_PERCENT over its recorded
+// number. Re-baselining is always a deliberate `check:export -- --rebaseline`
+// run plus a commit, never an automatic rewrite.
+export const JS_BASELINE_SLACK_PERCENT = 15;
+
+const defaultJsBaselinePath = path.join(
+  portalRoot,
+  "scripts",
+  "route-js-baseline.json"
+);
+
+export function loadJsBaseline(baselinePath = defaultJsBaselinePath) {
+  if (!fs.existsSync(baselinePath)) return null;
+  const parsed = JSON.parse(fs.readFileSync(baselinePath, "utf-8"));
+  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+    throw new Error(`Invalid JavaScript baseline file: ${baselinePath}`);
+  }
+  return parsed;
+}
+
+export function writeJsBaseline(
+  rootDir = outDir,
+  baselinePath = defaultJsBaselinePath
+) {
+  const measured = measureRouteJs(rootDir);
+  const sorted = Object.fromEntries(
+    [...measured.entries()].sort(([a], [b]) => a.localeCompare(b))
+  );
+  fs.writeFileSync(baselinePath, `${JSON.stringify(sorted, null, 2)}\n`);
+  return measured.size;
+}
+
+// Fails when a route with a recorded baseline is more than slackPercent over
+// it, naming the route, the measured bytes, the baseline and the limit.
+// Routes without a baseline entry (new pages) are still gated by the
+// absolute budget in validateJsBudget.
+export function validateJsBaseline(
+  rootDir = outDir,
+  baseline,
+  slackPercent = JS_BASELINE_SLACK_PERCENT
+) {
+  if (!baseline) return;
+
+  const measured = measureRouteJs(rootDir);
+  const failures = [];
+
+  for (const [relativeFile, baselineBytes] of Object.entries(baseline)) {
+    if (!measured.has(relativeFile)) continue;
+    const totalBytes = measured.get(relativeFile);
+    const limitBytes = Math.ceil((baselineBytes * (100 + slackPercent)) / 100);
+
+    if (totalBytes > limitBytes) {
+      failures.push(
+        `${relativeFile}: ${totalBytes} bytes of JavaScript is more than ${slackPercent} percent over the recorded baseline of ${baselineBytes} bytes (limit ${limitBytes} bytes)`
+      );
+    }
+  }
+
+  if (failures.length > 0) {
+    throw new Error(
+      `Per-route JavaScript baseline exceeded:\n${failures
+        .slice(0, 120)
+        .join("\n")}\nIf this growth is intentional, re-baseline with: npm --prefix apps/portal run check:export -- --rebaseline`
     );
   }
 }
@@ -370,6 +452,8 @@ export function validateRevealRoutePairs(
 }
 
 function main() {
+  const rebaseline = process.argv.includes("--rebaseline");
+
   assertExists("index.html");
   assertExists("_next");
   for (const page of representativePages) assertExists(page);
@@ -377,6 +461,22 @@ function main() {
   validateRevealRoutePairs();
   validateInternalLinks();
   validateJsBudget();
+
+  if (rebaseline) {
+    const recorded = writeJsBaseline();
+    console.log(
+      `route-js-baseline: recorded ${recorded} routes in scripts/route-js-baseline.json`
+    );
+  }
+
+  const baseline = loadJsBaseline();
+  if (baseline) {
+    validateJsBaseline(undefined, baseline);
+  } else {
+    console.log(
+      "static-export: no recorded JavaScript baseline; absolute budget check only"
+    );
+  }
 
   console.log("static-export: ok");
 }

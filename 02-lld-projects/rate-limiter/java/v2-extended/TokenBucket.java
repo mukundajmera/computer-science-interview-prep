@@ -1,5 +1,5 @@
 /**
- * Rate Limiter - V1 Basic
+ * Rate Limiter - V2 Extended
  * 
  * Token Bucket algorithm - core implementation.
  * Tokens are added at a constant rate and consumed by requests.
@@ -8,13 +8,16 @@
 /**
  * State for a single client's token bucket.
  */
-class TokenBucketState {
+class TokenBucketState implements ClientState {
     private double tokens;
     private long lastRefillTimeMs;
+    private final long createdAt;
 
     public TokenBucketState(double initialTokens) {
+        long now = System.currentTimeMillis();
         this.tokens = initialTokens;
-        this.lastRefillTimeMs = System.currentTimeMillis();
+        this.lastRefillTimeMs = now;
+        this.createdAt = now;
     }
 
     public double getTokens() {
@@ -32,6 +35,16 @@ class TokenBucketState {
     public void setLastRefillTimeMs(long lastRefillTimeMs) {
         this.lastRefillTimeMs = lastRefillTimeMs;
     }
+
+    @Override
+    public long getCreatedAt() {
+        return createdAt;
+    }
+
+    @Override
+    public int getMemoryUsage() {
+        return 48;
+    }
 }
 
 /**
@@ -42,24 +55,40 @@ class TokenBucketState {
  * - Smooth rate limiting over time
  * - O(1) time and space per operation
  */
-class TokenBucket {
-    private final RateLimitConfig config;
+public class TokenBucket implements RateLimitAlgorithm {
+    private final RateLimitConfig defaultConfig;
+
+    public TokenBucket() {
+        this.defaultConfig = null;
+    }
 
     public TokenBucket(RateLimitConfig config) {
-        this.config = config;
+        this.defaultConfig = config;
+    }
+
+    @Override
+    public String getAlgorithmName() {
+        return "TokenBucket";
     }
 
     /**
      * Create initial state for a new client.
      */
+    @Override
     public TokenBucketState createInitialState() {
-        return new TokenBucketState(config.getBucketCapacity());
+        double initial = defaultConfig != null ? defaultConfig.getBucketCapacity() : -1.0;
+        return new TokenBucketState(initial);
     }
 
     /**
      * Refill tokens based on elapsed time.
      */
-    private void refillTokens(TokenBucketState state, long currentTimeMs) {
+    private void refillTokens(TokenBucketState state, RateLimitConfig config, long currentTimeMs) {
+        if (state.getTokens() < 0) {
+            state.setTokens(config.getBucketCapacity());
+            state.setLastRefillTimeMs(currentTimeMs);
+            return;
+        }
         long elapsedMs = currentTimeMs - state.getLastRefillTimeMs();
         
         if (elapsedMs > 0) {
@@ -74,32 +103,42 @@ class TokenBucket {
     }
 
     /**
-     * Try to acquire a token for a request.
+     * Try to acquire a token for a request using the default config.
      */
     public RateLimitResult tryAcquire(TokenBucketState state) {
+        return tryAcquire(state, defaultConfig);
+    }
+
+    @Override
+    public RateLimitResult tryAcquire(ClientState state, RateLimitConfig config) {
+        TokenBucketState bucketState = (TokenBucketState) state;
         long currentTimeMs = System.currentTimeMillis();
         
         // Refill tokens based on elapsed time
-        refillTokens(state, currentTimeMs);
+        refillTokens(bucketState, config, currentTimeMs);
         
-        if (state.getTokens() >= 1.0) {
+        if (bucketState.getTokens() >= 1.0) {
             // Consume a token
-            state.setTokens(state.getTokens() - 1.0);
+            bucketState.setTokens(bucketState.getTokens() - 1.0);
             
-            return new RateLimitResult(
-                true,
-                (int) state.getTokens(),
-                calculateResetTime(currentTimeMs)
-            );
+            return RateLimitResult.builder()
+                .allowed(true)
+                .remainingRequests((int) bucketState.getTokens())
+                .resetTimeMs(calculateResetTime(config, currentTimeMs))
+                .retryAfterMs(0)
+                .algorithmUsed(getAlgorithmName())
+                .build();
         } else {
             // No tokens available
-            long waitTimeMs = (long) ((1.0 - state.getTokens()) / config.getRefillRatePerMs());
+            long waitTimeMs = (long) ((1.0 - bucketState.getTokens()) / config.getRefillRatePerMs());
             
-            return new RateLimitResult(
-                false,
-                0,
-                currentTimeMs + waitTimeMs
-            );
+            return RateLimitResult.builder()
+                .allowed(false)
+                .remainingRequests(0)
+                .resetTimeMs(currentTimeMs + waitTimeMs)
+                .retryAfterMs(waitTimeMs)
+                .algorithmUsed(getAlgorithmName())
+                .build();
         }
     }
 
@@ -107,12 +146,18 @@ class TokenBucket {
      * Get remaining tokens without consuming.
      */
     public int getRemainingTokens(TokenBucketState state) {
-        long currentTimeMs = System.currentTimeMillis();
-        refillTokens(state, currentTimeMs);
-        return (int) state.getTokens();
+        return getRemainingRequests(state, defaultConfig);
     }
 
-    private long calculateResetTime(long currentTimeMs) {
+    @Override
+    public int getRemainingRequests(ClientState state, RateLimitConfig config) {
+        TokenBucketState bucketState = (TokenBucketState) state;
+        long currentTimeMs = System.currentTimeMillis();
+        refillTokens(bucketState, config, currentTimeMs);
+        return (int) bucketState.getTokens();
+    }
+
+    private long calculateResetTime(RateLimitConfig config, long currentTimeMs) {
         // Reset when bucket would be full
         return currentTimeMs + (long) (config.getBucketCapacity() / config.getRefillRatePerMs());
     }

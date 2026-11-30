@@ -297,4 +297,9 @@ Worked example (illustrative estimate, arithmetic shown):
 
 This case study uses widely known public facts about Snowflake's architecture: the three-layer design, micro-partitions with automatic per-column statistics, virtual warehouses with per-second credit billing, result caching, time travel, and zero-copy cloning are all documented in Snowflake's public documentation, marketing materials, and conference talks. Figures noted as "commonly cited" (the 50-500 MB micro-partition range, the 24-hour result cache, the 1-day default and 90-day maximum time travel windows, the 7-day fail-safe period, the 60-second resume minimum, and the 10% cloud services allowance) are long-standing public values that the vendor can change; verify against current documentation before quoting in a design document. All worked examples are illustrative estimates with the arithmetic shown.
 
+
+Primary sources:
+
+- "The Snowflake Elastic Data Warehouse", Dageville et al., SIGMOD 2016 <https://dl.acm.org/doi/10.1145/2882903.2903741> (author-hosted copy: <https://www.snowflake.com/resource/sigmod-2016-paper-snowflake-elastic-data-warehouse/>) — the three-layer architecture, micro-partitions, and the separation of storage and compute.
+- Snowflake documentation: Understanding Snowflake Table Structures <https://docs.snowflake.com/en/user-guide/tables-micro-partitions> — micro-partitions and per-column statistics as currently documented.
 *End of Case Study*

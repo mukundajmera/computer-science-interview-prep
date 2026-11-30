@@ -95,7 +95,7 @@ class RepoSmokeCommandSurfaceTest(unittest.TestCase):
         self.assertNotIn("check_java_smoke", result.stdout)
         self.assertNotIn("check_coding_problem_python_drivers", result.stdout)
         self.assertNotIn("check_coding_problem_java_drivers", result.stdout)
-        self.assertNotIn("check_python_failing", result.stdout)
+        self.assertIn("DRY-RUN check_python_failing:", result.stdout)
         self.assertNotIn("check_mermaid", result.stdout)
 
     def test_checkpoint_profile_dry_run_adds_boundary_checks(self):
@@ -105,7 +105,7 @@ class RepoSmokeCommandSurfaceTest(unittest.TestCase):
         self.assertIn("DRY-RUN check_scripts:", result.stdout)
         self.assertIn("DRY-RUN check_checkpoint_boundary:", result.stdout)
         self.assertNotIn("check_java_smoke", result.stdout)
-        self.assertNotIn("check_python_failing", result.stdout)
+        self.assertIn("DRY-RUN check_python_failing:", result.stdout)
         self.assertNotIn("check_mermaid", result.stdout)
 
     def test_release_profile_dry_run_adds_boundary_checks(self):
@@ -115,7 +115,7 @@ class RepoSmokeCommandSurfaceTest(unittest.TestCase):
         self.assertIn("DRY-RUN check_scripts:", result.stdout)
         self.assertIn("DRY-RUN check_checkpoint_boundary:", result.stdout)
         self.assertNotIn("check_java_smoke", result.stdout)
-        self.assertNotIn("check_python_failing", result.stdout)
+        self.assertIn("DRY-RUN check_python_failing:", result.stdout)
         self.assertNotIn("check_mermaid", result.stdout)
 
     def test_only_overrides_release_profile_selection(self):

@@ -8,32 +8,6 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Collections;
 
-// Dummy implementation for v1
-class InMemoryAuctionPlatformV1 implements AuctionPlatformService {
-    private final Map<String, String> items = new HashMap<>();
-    private int nextId = 1;
-    public final List<String> mutations = new ArrayList<>();
-
-    @Override
-    public String create(String ownerId, String payload) {
-        String id = String.valueOf(nextId++);
-        items.put(id, payload);
-        return id;
-    }
-
-    @Override
-    public Optional<String> getById(String id) {
-        return Optional.ofNullable(items.get(id));
-    }
-
-    @Override
-    public void mutate(String id, String mutationPayload, String idempotencyKey) {
-        if (items.containsKey(id)) {
-            mutations.add(id + ":" + mutationPayload + ":" + idempotencyKey);
-        }
-    }
-}
-
 // Dummy implementation for v2
 class InMemoryProjectionStore implements AuctionPlatformServiceProjectionStore {
     private final Map<String, String> projections = new HashMap<>();
@@ -142,25 +116,111 @@ class InMemoryDistributedAuctionPlatform implements DistributedAuctionPlatformSe
 
 public class AuctionPlatformServiceTest {
 
-    @Test
-    public void testV1CreateAndGet() {
-        AuctionPlatformService service = new InMemoryAuctionPlatformV1();
-        String id = service.create("user1", "Item A");
-        
-        assertEquals("1", id);
-        assertTrue(service.getById(id).isPresent());
-        assertEquals("Item A", service.getById(id).get());
-        assertFalse(service.getById("999").isPresent());
+    // v1-basic: real core (listings, min-increment bids, anti-sniping, settlement)
+    static class FakeClock {
+        long nowMs = 1_000_000L;
     }
 
     @Test
-    public void testV1Mutate() {
-        InMemoryAuctionPlatformV1 service = new InMemoryAuctionPlatformV1();
-        String id = service.create("user1", "Item A");
-        service.mutate(id, "Bid 100", "idem-1");
-        
-        assertEquals(1, service.mutations.size());
-        assertEquals(id + ":Bid 100:idem-1", service.mutations.get(0));
+    public void testV1BoundaryCreateGetMutate() {
+        InMemoryAuctionPlatformService service = new InMemoryAuctionPlatformService();
+        String auctionId = service.create("seller-1", "Vintage watch");
+        assertTrue(service.getById(auctionId).orElse("").contains("Vintage watch"));
+        service.mutate(auctionId, "Rare vintage watch", "key-1");
+        assertEquals("Rare vintage watch", service.getAuction(auctionId).get().title);
+        service.mutate(auctionId, "hijacked", "key-1");  // replay: no-op
+        assertEquals("Rare vintage watch", service.getAuction(auctionId).get().title);
+        assertEquals(Optional.empty(), service.getById("no-such-id"));
+    }
+
+    @Test
+    public void testV1FirstBidMustMeetStartPrice() {
+        FakeClock clock = new FakeClock();
+        InMemoryAuctionPlatformService service =
+                new InMemoryAuctionPlatformService(() -> clock.nowMs);
+        Auction auction = service.createAuction("seller-1", "t", 500, 0, 100, 3_600_000L, 0);
+        assertThrows(IllegalStateException.class,
+                () -> service.placeBid(auction.auctionId, "bob", 499, "k-low"));
+        Bid bid = service.placeBid(auction.auctionId, "bob", 500, "k-ok");
+        assertEquals(500, bid.amountCents);
+        assertEquals(1, auction.bidHistory().size());
+    }
+
+    @Test
+    public void testV1MinIncrementRule() {
+        FakeClock clock = new FakeClock();
+        InMemoryAuctionPlatformService service =
+                new InMemoryAuctionPlatformService(() -> clock.nowMs);
+        Auction auction = service.createAuction("seller-1", "t", 1000, 0, 100, 3_600_000L, 0);
+        service.placeBid(auction.auctionId, "bob", 1000, "k-b1");
+        assertThrows(IllegalStateException.class,
+                () -> service.placeBid(auction.auctionId, "amy", 1050, "k-b2"));
+        Bid bid = service.placeBid(auction.auctionId, "amy", 1100, "k-b2");
+        assertEquals("amy", bid.bidderId);
+        assertEquals(2, auction.bidHistory().size());
+    }
+
+    @Test
+    public void testV1IdempotentBidReplayDoesNotDoubleAppend() {
+        FakeClock clock = new FakeClock();
+        InMemoryAuctionPlatformService service =
+                new InMemoryAuctionPlatformService(() -> clock.nowMs);
+        Auction auction = service.createAuction("seller-1", "t", 0, 0, 100, 3_600_000L, 0);
+        Bid first = service.placeBid(auction.auctionId, "bob", 1000, "k-same");
+        Bid replay = service.placeBid(auction.auctionId, "bob", 1000, "k-same");
+        assertEquals(first.bidId, replay.bidId);
+        assertEquals(1, auction.bidHistory().size());
+    }
+
+    @Test
+    public void testV1BidAfterCloseRejected() {
+        FakeClock clock = new FakeClock();
+        InMemoryAuctionPlatformService service =
+                new InMemoryAuctionPlatformService(() -> clock.nowMs);
+        Auction auction = service.createAuction("seller-1", "t", 0, 0, 100, 60_000L, 0);
+        clock.nowMs += 60_001L;
+        assertThrows(IllegalStateException.class,
+                () -> service.placeBid(auction.auctionId, "bob", 1000, "k-late"));
+    }
+
+    @Test
+    public void testV1AntiSnipingExtendsClose() {
+        FakeClock clock = new FakeClock();
+        InMemoryAuctionPlatformService service =
+                new InMemoryAuctionPlatformService(() -> clock.nowMs);
+        Auction auction = service.createAuction("seller-1", "t", 0, 0, 100, 60_000L, 10_000L);
+        long originalClose = auction.closeAtMs;
+        clock.nowMs += 55_000L;  // 5s before close: inside the window
+        service.placeBid(auction.auctionId, "bob", 1000, "k-snipe");
+        assertEquals(clock.nowMs + 10_000L, auction.closeAtMs);
+        assertNotEquals(originalClose, auction.closeAtMs);
+    }
+
+    @Test
+    public void testV1SettlementSellsWhenReserveMet() {
+        FakeClock clock = new FakeClock();
+        InMemoryAuctionPlatformService service =
+                new InMemoryAuctionPlatformService(() -> clock.nowMs);
+        Auction auction = service.createAuction("seller-1", "t", 0, 2000, 100, 3_600_000L, 0);
+        service.placeBid(auction.auctionId, "bob", 1500, "k-b1");
+        service.placeBid(auction.auctionId, "amy", 2500, "k-b2");
+        Settlement settlement = service.closeAndSettle(auction.auctionId);
+        assertTrue(settlement.sold);
+        assertEquals("amy", settlement.winnerId);
+        assertEquals(2500, settlement.amountCents);
+    }
+
+    @Test
+    public void testV1SettlementUnsoldWhenReserveUnmet() {
+        FakeClock clock = new FakeClock();
+        InMemoryAuctionPlatformService service =
+                new InMemoryAuctionPlatformService(() -> clock.nowMs);
+        Auction auction = service.createAuction("seller-1", "t", 0, 2000, 100, 3_600_000L, 0);
+        service.placeBid(auction.auctionId, "bob", 1500, "k-b1");
+        Settlement settlement = service.closeAndSettle(auction.auctionId);
+        assertFalse(settlement.sold);
+        assertNull(settlement.winnerId);
+        assertEquals(0, settlement.amountCents);
     }
 
     @Test

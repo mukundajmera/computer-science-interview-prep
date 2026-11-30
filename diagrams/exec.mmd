@@ -1,3 +1,34 @@
 flowchart TD
-    SQL_Validator --> Sandbox_Executor
-    Sandbox_Executor --> Data_Warehouse
+    subgraph Input["Generated Query"]
+        SQL["LLM-Generated SQL"]
+        AUTH["Verified Auth Session (Tenant ID)"]
+    end
+
+    subgraph Validation["Deterministic SQL_Validator"]
+        AST["AST Parser (Allow Single SELECT Only)"]
+        BLOCK["Reject INSERT / UPDATE / DELETE / DROP & Stacked Queries"]
+        RLS["Inject Parameterized RLS Filter (WHERE tenant_id = ?)"]
+    end
+
+    subgraph Sandbox["Sandbox_Executor"]
+        ROLE["Read-Only Database Credentials"]
+        LIMITS["Enforce Query Timeout, Row Limit & Scan-Byte Cap"]
+        RUN["Execute Bounded Read Query"]
+    end
+
+    subgraph Warehouse["Data_Warehouse & Feedback"]
+        DW["Data Warehouse"]
+        RES["Formatted Result Set"]
+        FEEDBACK["Return DB Error to Self-Correction Loop"]
+    end
+
+    SQL -->|parse statement| AST
+    AST -->|mutating or invalid| BLOCK
+    AST -->|valid SELECT| RLS
+    AUTH -->|bind tenant identity| RLS
+    RLS -->|secured SQL| ROLE
+    ROLE -->|apply resource caps| LIMITS
+    LIMITS -->|dispatch| RUN
+    RUN -->|read-only query| DW
+    DW -->|rows returned| RES
+    DW -->|syntax or runtime error| FEEDBACK

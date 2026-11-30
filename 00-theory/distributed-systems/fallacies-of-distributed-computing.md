@@ -1,3 +1,10 @@
+---
+minutes: 10
+difficulty: 1
+tags:
+  - distributed-systems
+  - fundamentals
+---
 # Fallacies of Distributed Computing
 
 When engineers move from single-process applications to networked services, they often carry over assumptions that hold inside one machine but fail across a network. First compiled by L. Peter Deutsch and colleagues at Sun Microsystems in the 1990s, the **Eight Fallacies of Distributed Computing** name the hidden assumptions behind most production outages.

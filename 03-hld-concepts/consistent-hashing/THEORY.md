@@ -1,3 +1,10 @@
+---
+minutes: 25
+difficulty: 2
+tags:
+  - hld
+  - distributed-systems
+---
 # Consistent Hashing
 
 Consistent hashing is a key-placement strategy that minimizes remapping when nodes are added or removed.
