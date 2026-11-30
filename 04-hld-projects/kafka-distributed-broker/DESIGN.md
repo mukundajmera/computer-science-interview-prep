@@ -170,3 +170,7 @@ This design specifies a bounded educational simulation model.
 
 ---
 **Real-world reference**: See how LinkedIn solved this in the [LinkedIn case study](../../case-studies/linkedin-feed/)
+
+## 📊 Diagrams
+
+- [Replication flow](./diagrams/replication.mmd) - traces replication: a producer writing to the leader broker with followers replicating before consumers read.
