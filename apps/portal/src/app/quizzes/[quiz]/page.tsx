@@ -5,6 +5,7 @@ import { getQuizEntry, listQuizSlugs } from "@/content/quizzes";
 import { slugToTitle } from "@/lib/utils";
 import { QuizViewer } from "@/components/interview/QuizViewer";
 import { getStructuredQuiz } from "@/content/quiz-parser";
+import { BestScoreBadge } from "../best-score-badge";
 
 interface Props {
   params: { quiz: string };
@@ -38,6 +39,11 @@ export default async function QuizPage({ params }: Props) {
       <h1 className="mb-4 text-2xl font-bold">
         📋 {slugToTitle(params.quiz)} Quiz
       </h1>
+      <BestScoreBadge
+        slug={params.quiz}
+        total={structuredQuiz?.questions.length ?? 0}
+        bands={structuredQuiz?.bands ?? []}
+      />
       <QuizViewer
         quizHtml={quizHtml}
         answersHref={quiz.hasAnswers ? `../../reveal/quiz-answer/${params.quiz}/` : null}
