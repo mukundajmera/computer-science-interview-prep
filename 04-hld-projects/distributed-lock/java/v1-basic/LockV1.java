@@ -1,11 +1,10 @@
-public class LockV2 {
+package lock.v1;
+
+public class LockV1 {
     private boolean locked = false;
-    private long expires = 0;
     public synchronized boolean acquire() {
-        long now = System.currentTimeMillis();
-        if (!locked || now > expires) {
+        if (!locked) {
             locked = true;
-            expires = now + 1000;
             return true;
         }
         return false;
@@ -14,7 +13,7 @@ public class LockV2 {
         locked = false;
     }
     public static void main(String[] args) {
-        LockV2 l = new LockV2();
+        LockV1 l = new LockV1();
         // Test 1
         assert l.acquire();
         // Test 2
