@@ -4,12 +4,6 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-import v1_basic.CrawlRequest;
-import v1_basic.HtmlParser;
-import v1_basic.UrlFetcher;
-import v2_extended.PolitenessPolicy;
-import v2_extended.RobotsPolicy;
-import v2_extended.UrlCanonicalizer;
 
 public class Crawler {
     private final ShardQueue queue;

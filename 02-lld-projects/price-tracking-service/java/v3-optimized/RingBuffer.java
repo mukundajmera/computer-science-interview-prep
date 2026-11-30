@@ -1,9 +1,11 @@
 package v3_optimized;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.locks.ReentrantLock;
-import java.util.HashMap;
 
 public class RingBuffer {
     
@@ -28,7 +30,7 @@ public class RingBuffer {
             }
         }
 
-        public boolean addTick(String productId, String merchantId, v2_extended.PriceRecord record) {
+        public boolean addTick(String productId, String merchantId, PriceRecord record) {
             PriceRingBuffer buffer = getOrCreateBuffer(productId, merchantId);
             return buffer.add(record);
         }
@@ -55,9 +57,9 @@ public class RingBuffer {
         }
     }
 
-    public static class OptimizedPriceHistoryStore implements v2_extended.PriceHistoryStore {
+    public static class OptimizedPriceHistoryStore implements PriceHistoryStore {
         private final OptimizedPriceTracker tracker;
-        private final Map<String, Map<String, java.util.List<v2_extended.PriceRecord>>> history = new ConcurrentHashMap<>();
+        private final Map<String, Map<String, List<PriceRecord>>> history = new ConcurrentHashMap<>();
         private final long retentionSeconds;
         private final java.time.Clock clock;
 
@@ -68,10 +70,10 @@ public class RingBuffer {
         }
 
         @Override
-        public void addPriceTick(String productId, String merchantId, v2_extended.PriceRecord record) {
+        public void addPriceTick(String productId, String merchantId, PriceRecord record) {
             if (tracker.addTick(productId, merchantId, record)) {
                 history.computeIfAbsent(productId, k -> new ConcurrentHashMap<>())
-                       .computeIfAbsent(merchantId, k -> new java.util.ArrayList<>())
+                       .computeIfAbsent(merchantId, k -> new ArrayList<>())
                        .add(record);
             }
             cleanup(productId, merchantId);
@@ -84,14 +86,14 @@ public class RingBuffer {
         }
 
         @Override
-        public java.util.List<v2_extended.PriceRecord> getHistory(String productId, String merchantId) {
+        public List<PriceRecord> getHistory(String productId, String merchantId) {
             return history.getOrDefault(productId, new ConcurrentHashMap<>())
-                          .getOrDefault(merchantId, new java.util.ArrayList<>());
+                          .getOrDefault(merchantId, new ArrayList<>());
         }
 
         private void cleanup(String productId, String merchantId) {
             long cutoffTime = clock.instant().getEpochSecond() - retentionSeconds;
-            java.util.List<v2_extended.PriceRecord> records = history.getOrDefault(productId, new ConcurrentHashMap<>()).get(merchantId);
+            List<PriceRecord> records = history.getOrDefault(productId, new ConcurrentHashMap<>()).get(merchantId);
             if (records != null) {
                 records.removeIf(record -> record.timestamp < cutoffTime);
             }
@@ -100,13 +102,13 @@ public class RingBuffer {
 
     public static class PriceRingBuffer {
         private final int size;
-        private final v2_extended.PriceRecord[] buffer;
+        private final PriceRecord[] buffer;
         private int head = 0;
         private int count = 0;
         
         private long runningSum = 0;
         private Integer allTimeLow = null;
-        private v2_extended.PriceRecord lastRecord = null;
+        private PriceRecord lastRecord = null;
         
         private final int bloomSize = 1024;
         private final boolean[] bloomFilter = new boolean[bloomSize];
@@ -115,7 +117,7 @@ public class RingBuffer {
 
         public PriceRingBuffer(int size) {
             this.size = size;
-            this.buffer = new v2_extended.PriceRecord[size];
+            this.buffer = new PriceRecord[size];
         }
 
         private int[] hashFuncs(String val) {
@@ -131,7 +133,7 @@ public class RingBuffer {
             }
         }
 
-        public boolean add(v2_extended.PriceRecord record) {
+        public boolean add(PriceRecord record) {
             lock.lock();
             try {
                 String recordKey = record.timestamp + ":" + record.priceCents;
@@ -152,7 +154,7 @@ public class RingBuffer {
                     } else {
                         for (int i = 0; i < count; i++) {
                             int idx = (head - 1 - i + size) % size;
-                            v2_extended.PriceRecord item = buffer[idx];
+                            PriceRecord item = buffer[idx];
                             if (item != null && item.timestamp == record.timestamp && item.priceCents == record.priceCents) {
                                 isExactDup = true;
                                 break;
@@ -175,7 +177,7 @@ public class RingBuffer {
                 }
 
                 if (count == size) {
-                    v2_extended.PriceRecord oldest = buffer[head];
+                    PriceRecord oldest = buffer[head];
                     if (oldest != null) {
                         runningSum -= oldest.priceCents;
                     }
@@ -225,5 +227,16 @@ public class RingBuffer {
                 lock.unlock();
             }
         }
+    }
+
+    public static void main(String[] args) {
+        System.out.println("=== Price Tracking Service v3 - Optimized RingBuffer Demo ===");
+        OptimizedPriceTracker tracker = new OptimizedPriceTracker(3);
+        tracker.addTick("prod-1", "merchant-a", new PriceRecord(1000L, 1999, true));
+        tracker.addTick("prod-1", "merchant-a", new PriceRecord(1001L, 1899, true));
+        tracker.addTick("prod-1", "merchant-a", new PriceRecord(1001L, 1899, true)); // duplicate ignored
+        tracker.addTick("prod-1", "merchant-a", new PriceRecord(1002L, 1799, true));
+        System.out.println("Stats for prod-1/merchant-a: " + tracker.getStats("prod-1", "merchant-a"));
+        System.out.println("=== Demo Complete ===");
     }
 }

@@ -1,9 +1,8 @@
 /**
- * Chess Game - V1 Basic
- * 
- * Position on the chess board.
+ * Chess Game - V3 Optimized.
+ * Position value object plus the shared enums (same semantics as v1).
  */
-public class Position {
+public final class Position {
     private final int row;  // 0-7 (rank 1-8)
     private final int col;  // 0-7 (file a-h)
 
@@ -12,40 +11,21 @@ public class Position {
         this.col = col;
     }
 
-    public int getRow() {
-        return row;
-    }
+    public int getRow() { return row; }
+    public int getCol() { return col; }
 
-    public int getCol() {
-        return col;
-    }
+    public boolean isValid() { return row >= 0 && row < 8 && col >= 0 && col < 8; }
 
-    public boolean isValid() {
-        return row >= 0 && row < 8 && col >= 0 && col < 8;
-    }
-
-    /**
-     * Convert to algebraic notation (e.g., "e4")
-     */
     public String toAlgebraic() {
-        char file = (char) ('a' + col);
-        int rank = row + 1;
-        return "" + file + rank;
+        return "" + (char) ('a' + col) + (row + 1);
     }
 
-    /**
-     * Create position from algebraic notation.
-     */
     public static Position fromAlgebraic(String notation) {
         if (notation == null || notation.length() != 2) {
             throw new IllegalArgumentException("Invalid notation: " + notation);
         }
-        char file = notation.charAt(0);
-        char rank = notation.charAt(1);
-        
-        int col = file - 'a';
-        int row = rank - '1';
-        
+        int col = notation.charAt(0) - 'a';
+        int row = notation.charAt(1) - '1';
         Position pos = new Position(row, col);
         if (!pos.isValid()) {
             throw new IllegalArgumentException("Invalid position: " + notation);
@@ -53,43 +33,33 @@ public class Position {
         return pos;
     }
 
+    /** Flat 0-63 board index (row-major, a1 == 0). */
+    public int toIndex() { return row * 8 + col; }
+
+    /** Inverse of toIndex. */
+    public static Position fromIndex(int index) { return new Position(index / 8, index % 8); }
+
     @Override
-    public boolean equals(Object obj) {
-        if (this == obj) return true;
-        if (obj == null || getClass() != obj.getClass()) return false;
-        Position other = (Position) obj;
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Position)) return false;
+        Position other = (Position) o;
         return row == other.row && col == other.col;
     }
 
     @Override
-    public int hashCode() {
-        return 31 * row + col;
-    }
+    public int hashCode() { return 31 * row + col; }
 
     @Override
-    public String toString() {
-        return toAlgebraic();
-    }
+    public String toString() { return toAlgebraic(); }
 }
 
-/**
- * Enumeration for piece colors.
- */
 enum Color {
     WHITE, BLACK;
 
-    public Color opposite() {
-        return this == WHITE ? BLACK : WHITE;
-    }
+    public Color opposite() { return this == WHITE ? BLACK : WHITE; }
 }
 
-/**
- * Enumeration for game states.
- */
 enum GameState {
-    ACTIVE,
-    CHECK,
-    CHECKMATE,
-    STALEMATE,
-    RESIGNED
+    ACTIVE, CHECK, CHECKMATE, STALEMATE, RESIGNED
 }

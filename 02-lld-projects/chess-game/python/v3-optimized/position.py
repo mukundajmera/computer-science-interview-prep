@@ -1,7 +1,7 @@
 """
-Chess Game - V1 Basic
+Chess Game - V3 Optimized
 
-Position and enums for chess game.
+Position and enums for chess game (same value semantics as v1).
 """
 from enum import Enum
 from dataclasses import dataclass
@@ -43,17 +43,23 @@ class Position:
         """Create position from algebraic notation."""
         if len(notation) != 2:
             raise ValueError(f"Invalid notation: {notation}")
-        
         file = notation[0]
         rank = notation[1]
-        
         col = ord(file) - ord('a')
         row = int(rank) - 1
-        
         pos = cls(row, col)
         if not pos.is_valid():
             raise ValueError(f"Invalid position: {notation}")
         return pos
+
+    def to_index(self) -> int:
+        """Flat 0-63 board index (row-major, a1 == 0)."""
+        return self.row * 8 + self.col
+
+    @classmethod
+    def from_index(cls, index: int) -> 'Position':
+        """Inverse of to_index."""
+        return cls(*divmod(index, 8))
 
     def __str__(self) -> str:
         return self.to_algebraic()

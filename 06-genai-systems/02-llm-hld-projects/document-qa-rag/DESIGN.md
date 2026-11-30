@@ -449,3 +449,7 @@ Conversation context in Redis:
 ---
 
 *See [APPROACH.md](./APPROACH.md) for step-by-step thinking and [PROBLEM.md](./PROBLEM.md) for requirements. Diagrams available in [diagrams/](./diagrams/).*
+
+## 📊 Diagrams
+
+- [Query flow](./diagrams/query-flow.mmd) - traces a document question from the user through the API gateway to the query service.

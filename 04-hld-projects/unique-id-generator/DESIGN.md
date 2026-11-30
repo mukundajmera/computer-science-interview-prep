@@ -2,7 +2,7 @@
 
 > **Evidence Contract Note:** This document adheres to the `curriculum-evidence-contract.md`.
 > Target Layer: Core
-> Scale figures below are scenario assumptions for interview sizing. Runnable prototypes live in [`java/`](./java/) (`TicketServer.java`, `UUIDGen.java`, `Snowflake.java`) and [`python/`](./python/) (`v1_ticket.py`, `v2_uuid.py`, `v3_snowflake.py`).
+> Scale figures below are scenario assumptions for interview sizing. Runnable prototypes live in [`java/`](./java/) and [`python/`](./python/), one file per version folder: `v1-basic` (ticket server), `v2-scaled` (UUIDv4) and `v3-distributed` (Snowflake-style) in both languages.
 
 > **How this pack differs from [`distributed-unique-id-snowflake`](../distributed-unique-id-snowflake/DESIGN.md):** This pack covers the full evolutionary progression across ID generation strategies — comparing database ticket servers, UUIDv4/UUIDv7, ULID, and 64-bit Snowflake-style generators, including both single and batch allocation APIs and matching v1–v3 reference implementations. The sibling [`distributed-unique-id-snowflake`](../distributed-unique-id-snowflake/DESIGN.md) pack zooms in exclusively on a single-ID Snowflake deployment backed by ZooKeeper ephemeral sequential nodes.
 

@@ -1,2 +1,30 @@
-graph TD;
-    E[System E] --> F[System F];
+flowchart TD
+    App["GenAI Application"]
+    Registry["Prompt & Model Registry"]
+    Chain["Instrumented LLM Chain (llm.chain)"]
+    Collector["OTel Collector"]
+
+    subgraph Tracing["1. OpenTelemetry Instrumentation"]
+        GenSpan["llm.generate Span (Model, Provider, Tokens)"] -->|"Invoke Provider"| Provider["LLM Provider API (Streaming)"]
+        Provider -->|"First Token"| TTFT["Record TTFT Event"]
+        Provider -->|"Completion Tokens"| EndSpan["End Span (Prompt/Completion Tokens, TPOT)"]
+    end
+
+    subgraph Privacy["2. In-Stream PII Redaction"]
+        RuleRed["Rule-Based Regex Redaction (SSN, Email)"] -->|"Context Scan"| NERRed["NER-Based Redaction Processor"]
+    end
+
+    subgraph Backend["3. Observability & Control Loops"]
+        TraceDB["Trace & Artifact Log Store"]
+        CostQuota["Per-Tenant Cost Attribution & Quotas"]
+        Drift["Model Drift & Prompt-Leakage Scanner"] -->|"Regression Detected"| Alerts["Alerting & CI/CD Regression Gate"]
+    end
+
+    App -->|"Fetch Versioned Template"| Registry
+    Registry -->|"Template + Model Version"| Chain
+    Chain -->|"Start Child Span"| GenSpan
+    EndSpan -->|"Export Span"| RuleRed
+    NERRed -->|"Sanitized Spans & Logs"| Collector
+    Collector -->|"Store Traces"| TraceDB
+    Collector -->|"Attribute Usage"| CostQuota
+    Collector -->|"Track Quality"| Drift

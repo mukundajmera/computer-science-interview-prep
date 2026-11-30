@@ -1,3 +1,12 @@
+---
+minutes: 30
+difficulty: 3
+prerequisites:
+  - 00-theory/distributed-systems/fallacies-of-distributed-computing.md
+tags:
+  - case-study
+  - messaging
+---
 # WhatsApp Messaging Architecture
 
 A deep-dive into how WhatsApp built the world's most efficient messaging platform, delivering 100B+ messages daily to 2B+ users.

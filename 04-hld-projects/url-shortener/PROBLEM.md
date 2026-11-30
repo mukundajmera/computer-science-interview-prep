@@ -1,3 +1,13 @@
+---
+minutes: 35
+difficulty: 2
+prerequisites:
+  - 03-hld-concepts/caching/THEORY.md
+  - 03-hld-concepts/consistent-hashing/THEORY.md
+tags:
+  - hld
+  - system-design
+---
 # URL Shortener System
 
 ## Problem Statement

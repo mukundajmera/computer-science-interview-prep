@@ -1,3 +1,17 @@
-graph TD;
-  A[Query] --> B[Retrieval];
-  B --> C[Generation];
+flowchart LR
+    subgraph Offline["1. Offline Indexing Pipeline"]
+        Docs["Private & Recent Documents"] -->|"Split Text"| Chunk["Chunking Pipeline"]
+        Chunk -->|"Encode Chunks"| EmbedOff["Embedding Model"]
+        EmbedOff -->|"Store Vectors + Metadata"| VecDB[("Vector Database")]
+    end
+
+    subgraph Online["2. Online Retrieval & Generation"]
+        Query["User Query"] -->|"Encode Query"| EmbedOn["Query Embedding"]
+        EmbedOn -->|"Vector Similarity Search"| Retriever["Retriever (Top-K Candidates)"]
+        Retriever -->|"Score & Reorder"| Rerank["Reranker"]
+        Rerank -->|"Inject Top Chunks"| Prompt["Prompt Template & Context Assembly"]
+        Prompt -->|"Grounded Prompt"| LLM["LLM Generator"]
+        LLM -->|"Synthesize Output"| Resp["Grounded Response + Source Citations"]
+    end
+
+    VecDB -->|"Return Matching Chunks"| Retriever

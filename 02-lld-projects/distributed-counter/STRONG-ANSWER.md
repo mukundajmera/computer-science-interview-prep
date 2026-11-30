@@ -22,3 +22,31 @@ The core **correctness invariant** is that the total sum of `base` plus all acti
 
 ## 5. Staff Follow-Up (40-45 min)
 **Say:** "While the problem is often called a 'distributed counter', it is important to clarify that this is a single-node thread-safe counter. If we needed a true network distributed counter, we would use CRDTs or a consensus system, which introduces completely different latency and partition tolerance trade-offs."
+
+## Facts to Have on Call
+- CPU cache lines are typically 64 bytes; two hot cells on one line invalidate each other across cores.
+- Increment is O(1) amortized; `get()` is O(cells), and cells cap near the core count.
+- The v3 Java code keeps everything in `Counter.java`: a package-private `Cell` class plus `increment()`, `increment(long x)`, and `get()`.
+- The re-check-inside-the-lock pattern is what makes resize safe; without it, late threads overwrite fresh arrays.
+
+## Trade-Offs to Defend
+| Choice | Cost accepted | Defense |
+| --- | --- | --- |
+| Non-atomic `get()` | No strict quotas on the sum | Metrics need throughput; quotas get a serialized path instead. |
+| Lazy cell allocation | One-time resize cost under first contention | Low-contention workloads never pay for striping. |
+| Probe rehashing on collision | Extra loop iterations | A losing thread must move, not spin, to guarantee progress. |
+
+## What Not to Claim
+- Do not call the concurrent sum a snapshot or a consistent read.
+- Do not call this design distributed; it shards cache lines, not machines.
+- Do not promise linear scaling beyond the CPU count; the cap is the point.
+
+## Closing Line
+"Every mechanism here is earned by a measured contention symptom, and every guarantee stops exactly where the contract says it stops."
+
+## Failure Mode to Volunteer
+Two threads detect contention on a full array and race to resize. The first installs the doubled array under `cellsBusy`; the second must re-read the array reference after acquiring the lock and find the work already done. Walking this trace aloud, slowly, is the highest-value minute of the interview.
+
+## Beginner vs Staff
+A beginner lists `LongAdder` features. A Staff candidate derives them: base CAS until contended, cells until the array fights back, resize until cores are the limit, and a read contract that stays honest the whole way.
+Keep every claim anchored to the three versions that exist in the tree.

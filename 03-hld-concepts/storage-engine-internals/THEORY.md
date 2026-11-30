@@ -97,3 +97,8 @@ B+ Trees use a Write-Ahead Log (WAL) to ensure durability and atomicity. The **A
 3. **How does SSD wear-leveling interact with B+ Tree in-place updates vs LSM-Tree compactions?**
 4. **How do B+ Trees and LSM-Trees differ when executing range queries?**
 5. **If a key is updated very frequently (e.g., a counter), which storage engine is preferred and why?**
+
+## 📊 Diagrams
+
+- [B-tree node split](./diagrams/btree-split.mmd) - shows a B-tree node split: an overfull node dividing its keys and promoting a separator key into the parent.
+- [LSM-tree write lifecycle](./diagrams/lsm-lifecycle.mmd) - the LSM-tree write path as a state machine: WAL append, insert into the active MemTable, freezing at the size threshold, then flush and compaction.

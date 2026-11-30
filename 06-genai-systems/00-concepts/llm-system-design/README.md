@@ -315,3 +315,7 @@ graph LR;
 ```
 *Semantic Caching Flow*
 
+## 📊 Diagrams
+
+- [LLM serving architecture](../../diagrams/llm_sys_arch.mmd) - shows the serving path: client through API gateway and load balancer to the LLM service with its KV cache.
+- [Response caching](../../diagrams/llm_sys_cache.mmd) - shows the cache check in front of generation: a hit returns the cached response, a miss generates and stores it.

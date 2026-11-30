@@ -275,3 +275,7 @@ Where: N = total messages, W = window_size, R = max_recent, S = messages being s
 | Memory events | MemoryObserver interface | Observer |
 | Strategy composition | CompositeMemory wrapping multiple strategies | Composite / Chain |
 | Token-aware summarization | Summarizer receives token budget | Strategy |
+
+## 📊 Diagrams
+
+- [Memory lifecycle](./diagrams/memory-lifecycle.mmd) - shows how conversation turns flow between the user, the application, and the memory store across the memory lifecycle.

@@ -1,3 +1,30 @@
 flowchart TD
-    Error --> Self_Correction
-    Self_Correction --> LLM_Model
+    subgraph Trigger["SQL Execution Failure"]
+        EXEC["Sandbox SQL Execution"]
+        ERR["DB Error (Syntax, Unknown Column, or Type Mismatch)"]
+    end
+
+    subgraph Loop["Bounded Self-Correction Loop"]
+        CHECK{"Retry Count Below Max (2-3)?"}
+        CTX["Assemble Failing SQL + Error Message + Retrieved Schema"]
+        LLM["LLM_Model (SQL Repair Prompt)"]
+        VAL["AST Validator & RLS Re-Check"]
+    end
+
+    subgraph Exit["Resolution"]
+        OK["Valid Result Set Returned to User"]
+        CLARIFY["Stop Retries & Ask User to Clarify"]
+        LOG["Log Recovery Rate & Execution Accuracy"]
+    end
+
+    EXEC -->|query fails| ERR
+    EXEC -->|query succeeds| OK
+    ERR -->|inspect budget| CHECK
+    CHECK -->|within retry cap| CTX
+    CHECK -->|cap exceeded| CLARIFY
+    CTX -->|repair request| LLM
+    LLM -->|revised SQL| VAL
+    VAL -->|safe read-only SELECT| EXEC
+    VAL -->|blocked unsafe SQL| CLARIFY
+    OK -->|record telemetry| LOG
+    CLARIFY -->|record failure| LOG

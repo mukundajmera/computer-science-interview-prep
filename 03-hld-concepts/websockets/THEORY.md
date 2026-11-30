@@ -408,3 +408,7 @@ While you can invent your own JSON-based subprotocol (like `v2.myapp`), several 
     *   It defines messages for initiating a subscription (`subscribe`), pushing data when an event occurs (`next`), handling errors (`error`), and terminating the subscription (`complete`).
 
 By relying on standard subprotocols, developers can use existing client and server libraries rather than writing custom parsers and state machines for every new application.
+
+## 📊 Diagrams
+
+- [Scaling backplane](./diagrams/scaling-backplane.mmd) - shows WebSocket scaling at the edge: stateful gateway connections with a backplane fanning broadcasts out across gateway servers.

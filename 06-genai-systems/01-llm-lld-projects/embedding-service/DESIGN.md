@@ -268,3 +268,7 @@ flowchart LR
 | Embedding quantization | Post-processing step in `EmbeddingService` | Decorator |
 | Dimension reduction | New method on `EmbeddingService` | Pipeline |
 | Multi-model routing | Router class selecting model by input properties | Strategy + Factory |
+
+## 📊 Diagrams
+
+- [Batching flow](./diagrams/batching-flow.mmd) - shows a client's embedding request passing through the API and cache layer before requests are batched to the model.

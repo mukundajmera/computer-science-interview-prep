@@ -1,5 +1,16 @@
 # Distributed Workflow Orchestrator - Strong Answer
 
+## Time-Boxed Plan (45 Minutes)
+
+| Segment | Time | Content |
+|---------|------|---------|
+| Control/data plane split | 0-7 min | Orchestrator services vs user workers; long-poll contract |
+| State storage | 7-15 min | Event sourcing, replay, determinism contract |
+| Dispatch | 15-23 min | History Service + Matching Service; atomic event + task transaction |
+| Failure modes | 23-32 min | Leases, heartbeats, task tokens, orchestrator crash mid-transition |
+| Scale + history bounds | 32-40 min | Partitioning, 50k event cap, Continue-As-New, retention |
+| Extensions + wrap | 40-45 min | Signals/queries, multi-region failover, numbers recap |
+
 ## 1. Structure the Approach
 
 A strong candidate will immediately clarify that the system consists of a "Control Plane" (the orchestrator) and a "Data Plane" (the user's worker processes).
@@ -29,3 +40,28 @@ Demonstrate operational awareness by handling worker crashes.
 Connect the design back to the provided constraints (e.g., 6.48 TB/day).
 
 > **Say:** "Because we are generating terabytes of event history daily, we need a horizontally scalable database like CockroachDB or Cassandra, partitioned by `namespace_id` and `workflow_id`. Additionally, event histories cannot grow infinitely because the replay cost becomes too high. I'll enforce a maximum history limit and provide a `Continue-As-New` primitive, allowing a workflow to yield its current state and start fresh with an empty history."
+
+## 6. The One Transaction That Matters
+
+> **Say:** "If I had to reduce the whole design to one guarantee, it is this: the history event and the next task dispatch commit in ONE atomic transaction. Every recovery story - worker crash, orchestrator crash, retry storm - reduces to 'the transition either happened completely or not at all.'"
+
+## Numbers to Have on Call
+
+- ~6.48 TB/day of event history at scale; partition by `(namespace_id, workflow_id)`.
+- Max history length ~50k events before replay cost forces `Continue-As-New`.
+- `task_queues` keyed `(namespace_id, queue_name, scheduled_time, task_id)`; leases + heartbeats guard dispatch.
+- Store: strongly consistent distributed SQL (CockroachDB/Spanner) or Cassandra with LWT - per-execution serialization is the requirement, not global ordering.
+- Workers long-poll `poll-workflow-task` / `poll-activity-task`; activities heartbeat to renew leases.
+
+## What a Weak Answer Sounds Like
+
+"Workers poll a queue, retry on failure, and we store state in Redis." No history, no determinism, no fencing - every crash becomes an ops incident and every retry risks a duplicate side effect. The sections above exist to make each of those failures impossible by construction.
+
+## Beginner vs Staff
+
+### Beginner
+- Recites Temporal features.
+### Staff
+- Derives them: replay needs determinism, dispatch needs the atomic event+task transaction, leases need fencing tokens, and unbounded histories need Continue-As-New - each mechanism answers a named failure.
+- Draws the control-plane/data-plane line unprompted and keeps user code strictly outside the orchestrator's trust boundary.
+

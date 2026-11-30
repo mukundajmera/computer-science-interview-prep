@@ -263,7 +263,7 @@ graph TD;
   B --> C[Prefill Time];
   C --> D[TTFT];
 ```
-*Time To First Token*
+*Time To First Token* ([source](../../diagrams/token_ttft.mmd))
 
 ```mermaid
 graph LR;
@@ -271,5 +271,10 @@ graph LR;
   B --> C[Token 2];
   C --> D[TPOT];
 ```
-*Time Per Output Token*
+*Time Per Output Token* ([source](../../diagrams/token_tpot.mmd))
 
+## 📊 Diagrams
+
+- [Time per output token](../../diagrams/token_tpot.mmd) - shows TPOT: the steady decode-time cost between consecutive output tokens.
+- [Time to first token](../../diagrams/token_ttft.mmd) - shows TTFT decomposed: network latency plus prefill time before the first token arrives.
+- [Token cost and latency budget pipeline](../../diagrams/cross_cut_2.mmd) - shows the cost-aware path: semantic cache check, then a cost-aware model router, with cached responses short-circuiting generation.
