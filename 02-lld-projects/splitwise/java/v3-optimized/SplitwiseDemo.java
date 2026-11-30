@@ -1,82 +1,44 @@
+import java.util.Arrays;
 import java.util.List;
 
 /**
- * Splitwise - V1 Basic Demo
+ * Splitwise - V3 Optimized demo.
+ * Shows equal/exact/percentage splits, settlement payments, and the
+ * heap-based debt simplification that settles a group in at most
+ * n-1 transfers.
  */
 public class SplitwiseDemo {
-
     public static void main(String[] args) {
-        System.out.println("=== Splitwise Demo ===\n");
+        System.out.println("==================================================");
+        System.out.println("Splitwise Demo - v3 Optimized");
+        System.out.println("==================================================");
 
         ExpenseManager manager = new ExpenseManager();
+        manager.addUser(new User("U1", "Alice", "alice@email.com"));
+        manager.addUser(new User("U2", "Bob", "bob@email.com"));
+        manager.addUser(new User("U3", "Charlie", "charlie@email.com"));
+        manager.addUser(new User("U4", "Diana", "diana@email.com"));
 
-        // Create users
-        User alice = new User("1", "Alice", "alice@email.com");
-        User bob = new User("2", "Bob", "bob@email.com");
-        User charlie = new User("3", "Charlie", "charlie@email.com");
+        // Equal split: Alice pays $100 for dinner among all four.
+        manager.addExpense(100.0, "Dinner", "U1", SplitType.EQUAL,
+                Arrays.asList("U1", "U2", "U3", "U4"));
+        // Exact split: Bob pays $60, specific shares.
+        manager.addExpense(60.0, "Taxi", "U2", SplitType.EXACT,
+                Arrays.asList("U1", "U2", "U3"), Arrays.asList(20.0, 20.0, 20.0));
+        // Percentage split: Charlie pays $200.
+        manager.addExpense(200.0, "Hotel", "U3", SplitType.PERCENTAGE,
+                Arrays.asList("U1", "U2", "U3", "U4"),
+                Arrays.asList(10.0, 20.0, 40.0, 30.0));
 
-        manager.addUser(alice);
-        manager.addUser(bob);
-        manager.addUser(charlie);
-
-        System.out.println("Users added: Alice, Bob, Charlie\n");
-
-        // Expense 1: Alice pays $300 for dinner, split equally
-        System.out.println("--- Expense 1 ---");
-        Expense dinner = Expense.createEqualExpense(
-            "Dinner at restaurant",
-            300.0,
-            alice,
-            List.of(alice, bob, charlie)
-        );
-        manager.addExpense(dinner);
-        System.out.println(dinner);
-        System.out.println("Split: $100 each");
-
-        // Expense 2: Bob pays $150 for movie, split equally
-        System.out.println("\n--- Expense 2 ---");
-        Expense movie = Expense.createEqualExpense(
-            "Movie tickets",
-            150.0,
-            bob,
-            List.of(alice, bob, charlie)
-        );
-        manager.addExpense(movie);
-        System.out.println(movie);
-        System.out.println("Split: $50 each");
-
-        // Show balances
-        System.out.println("\n--- Current Balances ---");
+        System.out.println("\n--- Balances ---");
         manager.showBalances();
 
-        // Expense 3: Charlie pays $90 for groceries
-        System.out.println("\n--- Expense 3 ---");
-        Expense groceries = Expense.createEqualExpense(
-            "Groceries",
-            90.0,
-            charlie,
-            List.of(alice, bob, charlie)
-        );
-        manager.addExpense(groceries);
-        System.out.println(groceries);
-
-        // Final balances
-        System.out.println("\n--- Final Balances ---");
-        manager.showBalances();
-
-        // Show Alice's balance
-        System.out.println("\n--- Alice's Balance Summary ---");
-        var aliceBalances = manager.getBalance(alice.getId());
-        for (var entry : aliceBalances.entrySet()) {
-            User other = manager.getUser(entry.getKey());
-            double amount = entry.getValue();
-            if (amount > 0) {
-                System.out.printf("Alice owes %s: $%.2f%n", other.getName(), amount);
-            } else {
-                System.out.printf("%s owes Alice: $%.2f%n", other.getName(), -amount);
-            }
+        System.out.println("\n--- Simplified settlements (at most n-1 transfers) ---");
+        List<ExpenseManager.Settlement> settlements = manager.getSimplifiedSettlements();
+        for (ExpenseManager.Settlement s : settlements) {
+            System.out.println("  " + s);
         }
-
-        System.out.println("\n=== Demo Complete ===");
+        System.out.println("  " + settlements.size() + " transfers for "
+                + manager.getAllBalances().size() + " balance rows");
     }
 }
