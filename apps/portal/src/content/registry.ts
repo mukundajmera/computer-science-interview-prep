@@ -1,6 +1,7 @@
 import { slugToTitle } from "@/lib/utils";
 import { CODING_SUPPORT_DIRS } from "@/content/coding-policy";
-import { listDirs, listMarkdownFiles, fileExists } from "./loader";
+import { listDirs, listMarkdownFiles, fileExists, loadFile } from "./loader";
+import { isDraftContent, type DraftFlag } from "./draft-detection";
 import {
   filterAllowedPortalSourcePath,
   isBlockedBySourceProvenance,
@@ -137,6 +138,24 @@ function checkDoc(base: string, name: string): string | null {
 
 /** Memoized registry — computed once per process (build or dev server) */
 let _cachedRegistry: ContentRegistry | null = null;
+
+/** Hrefs of draft (stub) pages, memoized alongside the registry */
+let _cachedDraftHrefs: ReadonlySet<string> | null = null;
+
+/** Mark an item as draft when its main document is a stub page */
+type DraftableItem = { href: string } & DraftFlag;
+
+function flagDraft(item: DraftableItem, mainDoc: string | null): void {
+  if (!mainDoc) return;
+  const raw = loadFile(mainDoc);
+  if (raw !== null && isDraftContent(raw)) item.draft = true;
+}
+
+/** Hrefs of draft pages: reachable by direct URL, hidden from search */
+export function getDraftHrefs(): ReadonlySet<string> {
+  if (!_cachedDraftHrefs) buildRegistry();
+  return _cachedDraftHrefs ?? new Set();
+}
 
 /** Build the full content registry by scanning the repo tree (memoized) */
 export function buildRegistry(): ContentRegistry {
@@ -363,6 +382,29 @@ export function buildRegistry(): ContentRegistry {
       markdownFile: readme,
     });
   }
+
+  const draftHrefs = new Set<string>();
+  const flagAll = <T extends { href: string }>(
+    items: T[],
+    mainDoc: (item: T) => string | null
+  ) => {
+    for (const item of items) {
+      flagDraft(item as DraftableItem, mainDoc(item));
+      if ((item as DraftableItem).draft) draftHrefs.add(item.href);
+    }
+  };
+  flagAll(theory, (t: TheoryArticle) => t.markdownFile as string | null);
+  flagAll(patterns, (p: DesignPattern) => p.docs.readme ?? p.docs.theory);
+  flagAll(lldProjects, (l: LLDProject) => l.docs.problem);
+  flagAll(hldConcepts, (c: HLDConcept) => c.docs.theory);
+  flagAll(hldProjects, (h: HLDProject) => h.docs.problem);
+  flagAll(genaiConcepts, (g: GenAIConcept) => g.markdownFile);
+  flagAll(genaiLLD, (g: GenAILLDProject) => g.docs.problem);
+  flagAll(genaiHLD, (g: GenAIHLDProject) => g.docs.problem);
+  flagAll(codingTopics, (c: CodingTopic) => (fileExists(c.markdownFile) ? c.markdownFile : null));
+  flagAll(caseStudies, (c: CaseStudy) => (fileExists(c.markdownFile) ? c.markdownFile : null));
+  _cachedDraftHrefs = draftHrefs;
+  console.log(`[registry] draft pages (kept out of search): ${draftHrefs.size}`);
 
   _cachedRegistry = {
     theory,
