@@ -2,6 +2,8 @@
 
 Status of every work item from the former private curriculum repo, checked against this repo on 2026-11-28. Titles are kept; task prompts are not copied.
 
+Re-verified on 2026-11-30: every open row was checked against the working tree by content and file name rather than exact folder or file names (several deliverables landed under renamed folders). 19 rows moved from open to done with the delivered path as evidence. Only `T-GENAI-INFRA-pytest-collection-fix` remains open: `06-genai-systems/conftest.py` is still absent and no pytest configuration file exists.
+
 ## How status was decided
 
 - **done**: every file the item was meant to create exists here. This is a file-presence check, not a quality review.
@@ -13,8 +15,8 @@ Status of every work item from the former private curriculum repo, checked again
 
 | Status | Items |
 |---|---:|
-| done | 199 |
-| open | 20 |
+| done | 218 |
+| open | 1 |
 | dropped | 2 |
 | **Total** | **221** |
 
@@ -41,14 +43,14 @@ Status of every work item from the former private curriculum repo, checked again
 | `T-HLDC-DIAG-concept-diagram-suite` | Author Complete Mermaid Diagram Suite for 51 Concepts Lacking Visual Architecture | HLD_CONCEPT | P1 | done | `03-hld-concepts/kafka/diagrams/zero-copy-architecture.mmd` (+6 more files) |  |
 | `T-HLDC-CODE-fix-failing-python-tests` | Fix Failing Python Tests in CDN, Consistent Hashing, Live Resharding, & Microservice Security | HLD_CONCEPT | P0 | done | `03-hld-concepts/cdn/python/tests/test_cdn.py` (+3 more files) |  |
 | `T-HLDC-CODE-fix-java-demo-collisions` | Resolve Java Package Collisions for Demo Classes Across 7 Concept Directories | HLD_CONCEPT | P0 | done | `03-hld-concepts/caching/java/` (+6 more files) |  |
-| `T-HLDC-CODE-caching-xfetch-singleflight` | Implement Executable Java & Python Demos for XFetch Probabilistic Cache & Singleflight Mutex | HLD_CONCEPT | P0 | open | Missing 2 of 4 files, e.g. `03-hld-concepts/caching/python/v3-production/xfetch_cache.py` |  |
-| `T-HLDC-CODE-implement-missing-concept-code` | Implement Dual-Language Code and Tests for Pattern Selection, Sharding Resharding, & Rate Limiting | HLD_CONCEPT | P1 | open | Missing 2 of 4 files, e.g. `03-hld-concepts/pattern-selection/python/tests/test_pattern_evaluator.py` |  |
-| `T-HLDC-CASE-stripe-ledger-engine` | Author Stripe Ledger Engine Case Study: Double-Entry Bookkeeping, Idempotency, & Strict Linearizability | HLD_CONCEPT | P0 | open | Missing 1 of 2 files, e.g. `case-studies/stripe-ledger-engine/diagrams/architecture.mmd` |  |
-| `T-HLDC-CASE-discord-cassandra-scylladb` | Author Discord Case Study: Trillion-Message Scale & Migration from Cassandra to ScyllaDB | HLD_CONCEPT | P0 | open | Missing 2 of 2 files, e.g. `case-studies/discord-cassandra-scylladb/README.md` | AT-017 |
+| `T-HLDC-CODE-caching-xfetch-singleflight` | Implement Executable Java & Python Demos for XFetch Probabilistic Cache & Singleflight Mutex | HLD_CONCEPT | P0 | done | `03-hld-concepts/caching/python/v4-xfetch/xfetch_cache.py` (+ Java `v4_xfetch`, tests in both languages) |  |
+| `T-HLDC-CODE-implement-missing-concept-code` | Implement Dual-Language Code and Tests for Pattern Selection, Sharding Resharding, & Rate Limiting | HLD_CONCEPT | P1 | done | `03-hld-concepts/pattern-selection/python/test_pattern_evaluator.py` (+ `rate-limiting/java/v3-production`, `database-live-resharding` src+tests) |  |
+| `T-HLDC-CASE-stripe-ledger-engine` | Author Stripe Ledger Engine Case Study: Double-Entry Bookkeeping, Idempotency, & Strict Linearizability | HLD_CONCEPT | P0 | done | `case-studies/stripe-ledger-engine/README.md` (+ `diagrams/architecture.mmd`) |  |
+| `T-HLDC-CASE-discord-cassandra-scylladb` | Author Discord Case Study: Trillion-Message Scale & Migration from Cassandra to ScyllaDB | HLD_CONCEPT | P0 | done | `case-studies/discord-messaging-storage/README.md` (folder renamed; covers the Cassandra to ScyllaDB migration) | AT-017 |
 | `T-HLDC-CASE-google-spanner-truetime` | Author Google Spanner & TrueTime Case Study: Planet-Scale External Consistency & 2PC Paxos | HLD_CONCEPT | P0 | done | `case-studies/google-spanner-truetime/README.md` (+1 more files) |  |
-| `T-HLDC-CASE-meta-memcached-tao` | Author Meta Memcached & TAO Case Study: Scaling at 100M+ QPS, Lease Tokens, & Graph Invalidation | HLD_CONCEPT | P0 | open | Missing 2 of 2 files, e.g. `case-studies/meta-memcached-tao/README.md` | AT-018 |
-| `T-HLDC-CASE-shopify-flash-sale` | Author Shopify Flash-Sale Case Study: BFCM Pod Architecture, Virtual Waiting Rooms, & Redis Lua Lockup | HLD_CONCEPT | P0 | open | Missing 2 of 2 files, e.g. `case-studies/shopify-flash-sale/README.md` | AT-019 |
-| `T-HLDC-CASE-snowflake-data-warehouse` | Author Snowflake Cloud Data Warehouse Case Study: Disaggregated Storage/Compute & Micro-Partitions | HLD_CONCEPT | P0 | open | Missing 2 of 2 files, e.g. `case-studies/snowflake-data-warehouse/README.md` |  |
+| `T-HLDC-CASE-meta-memcached-tao` | Author Meta Memcached & TAO Case Study: Scaling at 100M+ QPS, Lease Tokens, & Graph Invalidation | HLD_CONCEPT | P0 | done | `case-studies/meta-memcache-tao/README.md` (folder renamed) | AT-018 |
+| `T-HLDC-CASE-shopify-flash-sale` | Author Shopify Flash-Sale Case Study: BFCM Pod Architecture, Virtual Waiting Rooms, & Redis Lua Lockup | HLD_CONCEPT | P0 | done | `case-studies/shopify-flash-sale/README.md` | AT-019 |
+| `T-HLDC-CASE-snowflake-data-warehouse` | Author Snowflake Cloud Data Warehouse Case Study: Disaggregated Storage/Compute & Micro-Partitions | HLD_CONCEPT | P0 | done | `case-studies/snowflake-data-warehouse/README.md` |  |
 | `T-HLDC-DOC-chatgpt-copilot-expansion` | Expand ChatGPT & GitHub Copilot Case Studies to Comprehensive 400+ Line Standard | HLD_CONCEPT | P1 | done | `case-studies/chatgpt-inference/README.md` (+1 more files) |  |
 | `T-HLDC-CLEANUP-orphan-directories` | Consolidate Orphan & Duplicate Concept Directories and Synchronize Root Indices | HLD_CONCEPT | P1 | dropped | Targets orphan folders that do not exist in the public repo (fresh history). |  |
 | `T-GENAI-DOC-multi-agent-orchestrator` | Author Complete Markdown Documentation Suite for Multi-Agent Orchestrator LLD | GENAI | P0 | done | `06-genai-systems/01-llm-lld-projects/multi-agent-orchestrator/PROBLEM.md` (+6 more files) |  |
@@ -58,15 +60,15 @@ Status of every work item from the former private curriculum repo, checked again
 | `T-GENAI-FIX-math-kv-cache-pagedattention` | Fix KV-Cache Math Derivations, GQA vs MHA Multipliers, and PagedAttention Block Allocation | GENAI | P0 | done | `06-genai-systems/00-concepts/streaming-kv-cache/README.md` (+2 more files) |  |
 | `T-GENAI-EXPAND-llm-inference-serving-engine` | Deepen LLM Inference Serving Engine HLD with Ground-Level Math and Python Reference Implementation | GENAI | P0 | done | `06-genai-systems/02-llm-hld-projects/llm-inference-serving-engine/python/v1-basic/__init__.py` (+4 more files) |  |
 | `T-GENAI-CONCEPT-rope-positional-encoding` | Add Comprehensive Concept Deep Dive on Rotary Position Embedding (RoPE) and Context Scaling | GENAI | P0 | done | `06-genai-systems/00-concepts/rope-positional-embedding/README.md` |  |
-| `T-GENAI-CONCEPT-attention-variants-gqa-mqa` | Add Core Concept Deep Dive on Attention Variants: MHA vs MQA vs GQA and Memory Bandwidth Arithmetic | GENAI | P0 | open | Missing 1 of 1 files, e.g. `06-genai-systems/00-concepts/attention-mechanisms/README.md` | AT-020 |
+| `T-GENAI-CONCEPT-attention-variants-gqa-mqa` | Add Core Concept Deep Dive on Attention Variants: MHA vs MQA vs GQA and Memory Bandwidth Arithmetic | GENAI | P0 | done | `06-genai-systems/00-concepts/attention-variants-gqa-mqa/README.md` (folder renamed from `attention-mechanisms`) | AT-020 |
 | `T-GENAI-CONCEPT-hybrid-search-reranking` | Fix and Expand RAG Hybrid Search (BM25 + Dense) Fusion and Cross-Encoder Reranking in RAG Concepts | GENAI | P0 | done | `06-genai-systems/00-concepts/rag-architecture/README.md` |  |
-| `T-GENAI-PROJECT-semantic-embedding-cache` | Implement Semantic Embedding Cache LLD Project (Code, Tests, and Architecture Docs) | GENAI | P0 | open | Missing 1 of 10 files, e.g. `06-genai-systems/01-llm-lld-projects/semantic-embedding-cache/python/v1-basic/__init__.py` | AT-024 (v2 follow-up only) |
+| `T-GENAI-PROJECT-semantic-embedding-cache` | Implement Semantic Embedding Cache LLD Project (Code, Tests, and Architecture Docs) | GENAI | P0 | done | `06-genai-systems/01-llm-lld-projects/semantic-embedding-cache/python/v1-basic/semantic_cache.py` (project complete; 27 tests pass) | AT-024 (v2 follow-up only) |
 | `T-GENAI-PROJECT-context-window-manager` | Implement Context Window Manager LLD Project (Priority Compaction & Token Budgeting) | GENAI | P0 | done | `06-genai-systems/01-llm-lld-projects/context-window-manager/PROBLEM.md` (+9 more files) |  |
 | `T-GENAI-PROJECT-token-streaming-server` | Implement Token Streaming Server LLD Project (Async SSE / WebSocket with Backpressure) | GENAI | P0 | done | `06-genai-systems/01-llm-lld-projects/token-streaming-server/PROBLEM.md` (+9 more files) |  |
 | `T-GENAI-PROJECT-ai-safety-guardrails` | Implement Multi-Tier AI Safety Guardrails LLD Project (Input/Output Safety & PII Redaction) | GENAI | P0 | done | `06-genai-systems/01-llm-lld-projects/ai-safety-guardrails/PROBLEM.md` (+9 more files) |  |
 | `T-GENAI-PROJECT-multi-tenant-enterprise-rag` | Design Multi-Tenant Enterprise RAG HLD (Document Security, ACL Filtering & Hybrid Search) | GENAI | P0 | done | `06-genai-systems/02-llm-hld-projects/multi-tenant-enterprise-rag/PROBLEM.md` (+11 more files) |  |
 | `T-GENAI-CONCEPT-lora-peft-derivation` | Add Deep Dive on Parameter-Efficient Fine-Tuning (PEFT), LoRA Rank Derivation, and Serving Multiplexing | GENAI | P1 | done | `06-genai-systems/00-concepts/model-adaptation-lora/README.md` |  |
-| `T-GENAI-CONCEPT-dpo-preference-optimization` | Add Core Concept Deep Dive on Alignment: RLHF, PPO, and Direct Preference Optimization (DPO) Formulation | GENAI | P1 | open | Missing 1 of 1 files, e.g. `06-genai-systems/00-concepts/alignment-dpo-rlhf/README.md` | AT-021 |
+| `T-GENAI-CONCEPT-dpo-preference-optimization` | Add Core Concept Deep Dive on Alignment: RLHF, PPO, and Direct Preference Optimization (DPO) Formulation | GENAI | P1 | done | `06-genai-systems/00-concepts/dpo-preference-optimization/README.md` | AT-021 |
 | `T-GENAI-PROJECT-llm-eval-benchmark-platform` | Design LLM Evaluation & Benchmark Platform HLD and Consolidate Duplicate Eval Projects | GENAI | P1 | done | `06-genai-systems/02-llm-hld-projects/llm-eval-benchmark-platform/PROBLEM.md` (+5 more files) |  |
 | `T-GENAI-FIX-copilot-latency-caching` | Fix Unrealistic Debounce Latency and Remote Caching Anti-Pattern in AI Coding Copilot HLD | GENAI | P1 | done | `06-genai-systems/02-llm-hld-projects/ai-coding-copilot/DESIGN.md` (+2 more files) |  |
 | `T-GENAI-FIX-semantic-retrieval-memory-acl` | Enrich Semantic Retrieval Platform HLD with Vector Memory Quantization and In-Engine ACL Filtering | GENAI | P1 | done | `06-genai-systems/02-llm-hld-projects/semantic-retrieval-platform/DESIGN.md` (+1 more files) |  |
@@ -75,7 +77,7 @@ Status of every work item from the former private curriculum repo, checked again
 | `T-HLD-FIX-quick-commerce-delivery-java` | Implement Stub Methods in Quick Commerce Delivery Java Simulation Suite | HLD | P0 | done | `04-hld-projects/quick-commerce-delivery/java` |  |
 | `T-HLD-FIX-ecommerce-backend-java` | Fix 45 Compilation Errors in E-Commerce Backend Java Implementation | HLD | P0 | done | `04-hld-projects/ecommerce-backend/java` |  |
 | `T-HLD-FIX-video-streaming-java` | Fix Compilation Error in Video Streaming Java CachedVideoService | HLD | P0 | done | `04-hld-projects/video-streaming/java` |  |
-| `T-HLD-CODE-kafka-distributed-broker` | Implement Dual-Language Simulation Engine for Kafka Distributed Broker | HLD | P0 | open | Missing 8 of 8 files, e.g. `04-hld-projects/kafka-distributed-broker/java/v1-basic/PartitionLog.java` |  |
+| `T-HLD-CODE-kafka-distributed-broker` | Implement Dual-Language Simulation Engine for Kafka Distributed Broker | HLD | P0 | done | `04-hld-projects/kafka-distributed-broker/java/v1-basic/kafka_broker/PartitionLog.java` (+ Python `v1-basic`) |  |
 | `T-HLD-CODE-distributed-cloud-storage-s3` | Implement Dual-Language Simulation Engine for Distributed Cloud Storage S3 | HLD | P0 | done | `04-hld-projects/distributed-cloud-storage-s3/diagrams/architecture.mmd` (+7 more files) |  |
 | `T-HLD-DOC-collaborative-doc-editor` | Deep Technical Expansion of Collaborative Doc Editor DESIGN.md | HLD | P0 | done | `04-hld-projects/collaborative-doc-editor/DESIGN.md` |  |
 | `T-HLD-DOC-ride-sharing` | Deep Technical Expansion of Ride Sharing DESIGN.md | HLD | P0 | done | `04-hld-projects/ride-sharing/DESIGN.md` |  |
@@ -99,11 +101,11 @@ Status of every work item from the former private curriculum repo, checked again
 | `T-HLD-MATH-url-shortener` | Document Multiplier Rationale for Storage Capacity in URL Shortener | HLD | P2 | done | `04-hld-projects/url-shortener/DESIGN.md` |  |
 | `T-HLD-DIAG-migrate-inline-diagrams` | Extract Inline Mermaid Diagrams to External mmd Files Across 7 Projects | HLD | P1 | done | `04-hld-projects/bot-detection-platform/diagrams/architecture.mmd` (+6 more files) |  |
 | `T-HLD-DIAG-sync-matrix` | Synchronize HLD Diagram Source Matrix with All 44 Projects | HLD | P2 | done | `04-hld-projects/hld-diagram-source-matrix.md` |  |
-| `T-HLD-NEW-content-delivery-network` | Create Flagship System: Content Delivery Network (CDN) | HLD | P0 | open | Missing 4 of 13 files, e.g. `04-hld-projects/content-delivery-network/python/v1-basic/cdn_edge_cache.py` |  |
-| `T-HLD-NEW-distributed-unique-id-snowflake` | Create Flagship System: Distributed Unique ID Generator (Snowflake) | HLD | P0 | open | Missing 2 of 13 files, e.g. `04-hld-projects/distributed-unique-id-snowflake/java/v1-basic/SnowflakeIdGenerator.java` |  |
-| `T-HLD-NEW-api-gateway` | Create Flagship System: Enterprise API Gateway | HLD | P0 | open | Missing 4 of 13 files, e.g. `04-hld-projects/api-gateway/python/v1-basic/api_gateway_router.py` |  |
-| `T-HLD-NEW-distributed-tracing` | Create Flagship System: Distributed Tracing System (OpenTelemetry/Jaeger) | HLD | P0 | open | Missing 4 of 13 files, e.g. `04-hld-projects/distributed-tracing/python/v1-basic/tracing_collector.py` |  |
-| `T-HLD-NEW-multi-region-active-active` | Create Flagship System: Multi-Region Active-Active Architecture | HLD | P0 | open | Missing 4 of 13 files, e.g. `04-hld-projects/multi-region-active-active/python/v1-basic/active_active_replicator.py` |  |
+| `T-HLD-NEW-content-delivery-network` | Create Flagship System: Content Delivery Network (CDN) | HLD | P0 | done | `04-hld-projects/content-delivery-network/python/v1-basic/cdn_simulator.py` (full v1/v2/v3 tracks, both languages) |  |
+| `T-HLD-NEW-distributed-unique-id-snowflake` | Create Flagship System: Distributed Unique ID Generator (Snowflake) | HLD | P0 | done | `04-hld-projects/distributed-unique-id-snowflake/java/v1-basic/SnowflakeGenerator.java` (full v1/v2/v3 tracks, both languages) |  |
+| `T-HLD-NEW-api-gateway` | Create Flagship System: Enterprise API Gateway | HLD | P0 | done | `04-hld-projects/api-gateway/python/v1-basic/api_gateway_simulator.py` (full v1/v2/v3 tracks, both languages) |  |
+| `T-HLD-NEW-distributed-tracing` | Create Flagship System: Distributed Tracing System (OpenTelemetry/Jaeger) | HLD | P0 | done | `04-hld-projects/distributed-tracing/python/v1-basic/tail_sampler.py` (full v1/v2/v3 tracks, both languages) |  |
+| `T-HLD-NEW-multi-region-active-active` | Create Flagship System: Multi-Region Active-Active Architecture | HLD | P0 | done | `04-hld-projects/multi-region-active-active/python/v1-basic/v1_basic/multi_region/region_database.py` (full v1/v2/v3 tracks, both languages) |  |
 | `T-LLD-JAVA-atm-system-fix` | Fix Duplicate Class Declarations and Package Collisions in ATM System Java | LLD | P0 | done | `02-lld-projects/atm-system/java/` |  |
 | `T-LLD-JAVA-car-rental-fix` | Fix Duplicate Class Declarations in Car Rental Java | LLD | P0 | done | `02-lld-projects/car-rental/java/` |  |
 | `T-LLD-JAVA-elevator-system-fix` | Fix Duplicate Class Declarations in Elevator System Java | LLD | P0 | done | `02-lld-projects/elevator-system/java/` |  |
@@ -197,9 +199,9 @@ Status of every work item from the former private curriculum repo, checked again
 | `T-ASSESS-STA-lld-batch-3` | Author STRONG-ANSWER.md and Solution Files for Final 16 LLD Projects | ASSESSMENT | P1 | done | `02-lld-projects/logging-framework/STRONG-ANSWER.md` (+27 more files) |  |
 | `T-ASSESS-PLAN-60-and-90-day` | Author Comprehensive 60-Day (Senior) and 90-Day (Staff/Principal) Study Roadmaps | ASSESSMENT | P1 | done | `resources/study-plans/60-day-plan.md` (+1 more files) |  |
 | `T-ASSESS-PLAY-company-playbooks-mamaa` | Author FAANG/MAMAA Company System Design & LLD Interview Playbooks | ASSESSMENT | P1 | done | `resources/interview-tips/company-playbooks/google.md` (+7 more files) |  |
-| `T-PORTAL-UI-flashcards-route` | Implement Interactive /flashcards Route with Flip Card Component, Categories & TSV Download | PORTAL | P0 | open | Missing 2 of 5 files, e.g. `apps/portal/src/components/flashcards/flashcard-viewer.tsx` |  |
-| `T-PORTAL-UI-start-here-onboarding` | Implement /start (Start Here) Onboarding Guide Route in Portal | PORTAL | P1 | open | Missing 2 of 3 files, e.g. `apps/portal/src/components/onboarding/level-assessment.tsx` |  |
-| `T-PORTAL-UI-learning-paths` | Implement /learning-paths Route with Role-Tailored Curriculum Roadmaps (Junior, Mid, Senior, Staff) | PORTAL | P1 | open | Missing 1 of 3 files, e.g. `apps/portal/src/components/learning-paths/track-view.tsx` |  |
+| `T-PORTAL-UI-flashcards-route` | Implement Interactive /flashcards Route with Flip Card Component, Categories & TSV Download | PORTAL | P0 | done | `apps/portal/src/app/flashcards/page.tsx` (+ `[deck]/FlashcardViewer.tsx`, `content/flashcards.ts`) |  |
+| `T-PORTAL-UI-start-here-onboarding` | Implement /start (Start Here) Onboarding Guide Route in Portal | PORTAL | P1 | done | `apps/portal/src/app/start/page.tsx` (+ `components/start/level-assessment.tsx`) |  |
+| `T-PORTAL-UI-learning-paths` | Implement /learning-paths Route with Role-Tailored Curriculum Roadmaps (Junior, Mid, Senior, Staff) | PORTAL | P1 | done | `apps/portal/src/app/learning-paths/page.tsx` (+ `components/learning-paths/`) |  |
 | `T-PORTAL-UI-sidebar-and-nav-sync` | Expose /progress, /flashcards, /learning-paths, and /start in Portal Sidebar Navigation | PORTAL | P0 | done | `apps/portal/src/lib/sections.ts` (+1 more files) |  |
 | `T-PORTAL-UI-interview-mode-lld-expansion` | Wire and Auto-Discover All 46 LLD Projects in Interview Mode with Filter Tabs | PORTAL | P0 | done | `apps/portal/src/content/interviews.ts` (+2 more files) |  |
 | `T-PORTAL-REG-sync-types-and-difficulty` | Sync LLDProject strongAnswer Type Contract and Calibrate Difficulties for 100+ Topics | PORTAL | P1 | done | `apps/portal/src/content/types.ts` (+1 more files) |  |
