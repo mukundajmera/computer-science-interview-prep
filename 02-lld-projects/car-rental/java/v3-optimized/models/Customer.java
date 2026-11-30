@@ -1,4 +1,5 @@
 package models;
+import enums.ReservationStatus;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;

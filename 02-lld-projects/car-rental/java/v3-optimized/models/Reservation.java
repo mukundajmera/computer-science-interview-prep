@@ -1,4 +1,7 @@
 package models;
+import enums.InsuranceType;
+import enums.ReservationStatus;
+import pricing.PricingStrategy;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
