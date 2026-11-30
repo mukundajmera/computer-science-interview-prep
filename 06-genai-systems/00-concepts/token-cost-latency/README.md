@@ -263,7 +263,7 @@ graph TD;
   B --> C[Prefill Time];
   C --> D[TTFT];
 ```
-*Time To First Token*
+*Time To First Token* ([source](../../diagrams/token_ttft.mmd))
 
 ```mermaid
 graph LR;
@@ -271,7 +271,7 @@ graph LR;
   B --> C[Token 2];
   C --> D[TPOT];
 ```
-*Time Per Output Token*
+*Time Per Output Token* ([source](../../diagrams/token_tpot.mmd))
 
 
 - [Token Cost & Latency Budget Pipeline](../../diagrams/cross_cut_2.mmd)
