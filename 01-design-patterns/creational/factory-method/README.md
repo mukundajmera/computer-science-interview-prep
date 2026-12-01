@@ -1,3 +1,10 @@
+---
+minutes: 20
+difficulty: 1
+tags:
+  - design-patterns
+  - creational
+---
 # Factory Method Pattern
 
 > Define an interface for creating an object, but let subclasses decide which class to instantiate.
@@ -78,11 +85,11 @@ classDiagram
 
 ## 📁 Implementations
 
-| Version | Description | Location |
-|---------|-------------|----------|
-| v1-basic | Shape factory | Coming Soon |
-| v2-variant | Document factory | Coming Soon |
-| v3-advanced | Plugin system | Coming Soon |
+| Version | Description | Location | Status |
+|---------|-------------|----------|--------|
+| v1-basic | Notification factory (`Email`, `SMS`, `Push`) | [Java](./java/v1-basic/) / [Python](./python/v1-basic/) | ✅ ([Java test](./java/tests/FactoryMethodTest.java) / [Python test](./python/tests/test_factory_method.py)) |
+| v2-variant | Parameterized vehicle factory (`Car`, `Motorcycle`, `Truck`) | [Java](./java/v2-variant/) / [Python](./python/v2-variant/) | Missing Java and Python tests |
+| v3-advanced | Registry-based payment processor factory with runtime registration | [Java](./java/v3-advanced/) / [Python](./python/v3-advanced/) | Missing Java and Python tests |
 
 ## 🔗 Related Patterns
 

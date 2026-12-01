@@ -1,3 +1,10 @@
+---
+minutes: 30
+difficulty: 3
+tags:
+  - genai
+  - alignment
+---
 # Concept: Preference Alignment (RLHF, PPO, DPO)
 
 ## 1. Where Preference Alignment Fits

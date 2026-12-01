@@ -1,3 +1,12 @@
+---
+minutes: 40
+difficulty: 2
+prerequisites:
+  - 00-theory/complexity-analysis/big-o-notation.md
+tags:
+  - lld
+  - data-structures
+---
 # LRU Cache
 
 ## Problem Statement

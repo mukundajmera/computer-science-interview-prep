@@ -15,7 +15,7 @@ import java.time.Duration;
 // Global E-commerce Platform
 // ============================================================================
 
-public class GlobalEcommercePlatform {
+class GlobalEcommercePlatform {
     
     private final Map<String, RegionService> regions;
     private final GeoRouter geoRouter;

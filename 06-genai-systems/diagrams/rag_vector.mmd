@@ -1,4 +1,18 @@
-graph LR;
-  A[Embedding Model] --> B[ANN Index];
-  B --> C[Vector Storage];
-  C --> D[Retrieval];
+flowchart LR
+    subgraph Ingestion["1. Offline Indexing Pipeline"]
+        Src["Raw Sources (PDFs, Wikis, DBs, S3)"] -->|"Extract & Normalize"| Parse["Parse & Clean"]
+        Parse -->|"256-512 Tokens, 10-20% Overlap"| Chunk["Document Chunker"]
+        Chunk -->|"Encode Segments"| EmbedIngest["Embedding Model"]
+        EmbedIngest -->|"Write Vectors + Metadata (Tenant, ACL)"| VecStore[("Vector Storage & Metadata")]
+        VecStore -->|"Build Index"| ANN["ANN Index (HNSW / IVF / PQ)"]
+    end
+
+    subgraph Retrieval["2. Online Vector Retrieval"]
+        Query["User Query"] -->|"Encode Query"| EmbedQ["Query Embedder"]
+        EmbedQ -->|"Apply Tenant / ACL Pre-Filter"| Filter["Metadata Pre-Filter"]
+        Filter -->|"ANN Search (top_k)"| Search["Similarity Search Engine"]
+        Search -->|"Top Candidates"| Rerank["Cross-Encoder Reranker"]
+        Rerank -->|"Top-K Ranked Chunks"| Context["Context Assembly -> LLM Generator"]
+    end
+
+    ANN -->|"Candidate Vectors"| Search

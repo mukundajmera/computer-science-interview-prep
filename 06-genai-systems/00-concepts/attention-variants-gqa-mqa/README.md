@@ -1,3 +1,10 @@
+---
+minutes: 25
+difficulty: 2
+tags:
+  - genai
+  - transformers
+---
 # Concept: Attention Variants (MHA, MQA, GQA)
 
 ## 1. Why Attention Variants Exist

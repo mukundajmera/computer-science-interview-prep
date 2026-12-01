@@ -1,4 +1,5 @@
 package models;
+import enums.PaymentStatus;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;

@@ -173,6 +173,12 @@ Status meanings:
 | `03-hld-concepts/microservices-communication/python/v1-simple/simple_service_call.py` | tested | Same-language test suite present. |
 | `03-hld-concepts/microservices-communication/python/v2-realistic/circuit_breaker.py` | tested | Same-language test suite present. |
 | `03-hld-concepts/microservices-communication/python/v3-production/retry_with_backoff.py` | tested | Same-language test suite present. |
+| `03-hld-concepts/mlops/java/FeatureStoreDemo.java` | illustrative-only | No same-language test suite present. |
+| `03-hld-concepts/mlops/java/MlopsDemosTest.java` | illustrative-only | No same-language test suite present. |
+| `03-hld-concepts/mlops/java/ModelServingDemo.java` | illustrative-only | No same-language test suite present. |
+| `03-hld-concepts/mlops/python/feature_store.py` | illustrative-only | No same-language test suite present. |
+| `03-hld-concepts/mlops/python/model_serving.py` | illustrative-only | No same-language test suite present. |
+| `03-hld-concepts/mlops/python/test_mlops_demos.py` | illustrative-only | No same-language test suite present. |
 | `03-hld-concepts/mongodb/java/v1-simple/Demo.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/mongodb/java/v1-simple/DocumentStoreEngine.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/mongodb/python/v1-simple/document_store_engine.py` | tested | Same-language test suite present. |
@@ -186,6 +192,10 @@ Status meanings:
 | `03-hld-concepts/monitoring-observability/python/v3-production/alert_window_evaluator.py` | tested | Same-language test suite present. |
 | `03-hld-concepts/monitoring-observability/python/v3-production/alerting_system.py` | tested | Same-language test suite present. |
 | `03-hld-concepts/monitoring-observability/python/v3-production/cardinality_guard.py` | tested | Same-language test suite present. |
+| `03-hld-concepts/multi-region-active-active/java/ConflictResolutionDemo.java` | illustrative-only | No same-language test suite present. |
+| `03-hld-concepts/multi-region-active-active/java/ConflictResolutionDemoTest.java` | illustrative-only | No same-language test suite present. |
+| `03-hld-concepts/multi-region-active-active/python/conflict_resolution_demo.py` | illustrative-only | No same-language test suite present. |
+| `03-hld-concepts/multi-region-active-active/python/test_conflict_resolution_demo.py` | illustrative-only | No same-language test suite present. |
 | `03-hld-concepts/mysql/java/v1-simple/Demo.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/mysql/java/v1-simple/InnoDBEngineSimulator.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/mysql/python/v1-simple/innodb_engine_simulator.py` | tested | Same-language test suite present. |
@@ -196,13 +206,17 @@ Status meanings:
 | `03-hld-concepts/nosql-databases/java/v1-simple/Demo.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/nosql-databases/java/v1-simple/LsmKeyStore.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/nosql-databases/python/v1-simple/lsm_key_store.py` | tested | Same-language test suite present. |
-| `03-hld-concepts/object-storage/java/V1ChecksummedStore.java` | illustrative-only | No same-language test suite present. |
-| `03-hld-concepts/object-storage/java/V2ChunkedReplicatedStore.java` | illustrative-only | No same-language test suite present. |
-| `03-hld-concepts/object-storage/java/V3XorParityStore.java` | illustrative-only | No same-language test suite present. |
+| `03-hld-concepts/object-storage/java/V1ChecksummedStore.java` | tested | Same-language test suite present. |
+| `03-hld-concepts/object-storage/java/V2ChunkedReplicatedStore.java` | tested | Same-language test suite present. |
+| `03-hld-concepts/object-storage/java/V3XorParityStore.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/object-storage/python/test_object_storage.py` | illustrative-only | No same-language test suite present. |
 | `03-hld-concepts/object-storage/python/v1_checksummed.py` | illustrative-only | No same-language test suite present. |
 | `03-hld-concepts/object-storage/python/v2_chunked_replicated.py` | illustrative-only | No same-language test suite present. |
 | `03-hld-concepts/object-storage/python/v3_xor_parity.py` | illustrative-only | No same-language test suite present. |
+| `03-hld-concepts/observability/java/TracingDemo.java` | illustrative-only | No same-language test suite present. |
+| `03-hld-concepts/observability/java/TracingDemoTest.java` | illustrative-only | No same-language test suite present. |
+| `03-hld-concepts/observability/python/test_tracing_demo.py` | illustrative-only | No same-language test suite present. |
+| `03-hld-concepts/observability/python/tracing_demo.py` | illustrative-only | No same-language test suite present. |
 | `03-hld-concepts/pacelc-theorem/java/src/PacelcSimulator.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/pacelc-theorem/python/pacelc_simulator.py` | tested | Same-language test suite present. |
 | `03-hld-concepts/pattern-selection/java/ConsistencyLevel.java` | illustrative-only | No same-language test suite present. |
@@ -248,6 +262,10 @@ Status meanings:
 | `03-hld-concepts/resilience-patterns/java/src/main/java/resilience/ResilienceOrchestrator.java` | illustrative-only | No same-language test suite present. |
 | `03-hld-concepts/resilience-patterns/java/src/test/java/resilience/ResilienceOrchestratorTest.java` | illustrative-only | No same-language test suite present. |
 | `03-hld-concepts/resilience-patterns/python/src/resilience_orchestrator.py` | tested | Same-language test suite present. |
+| `03-hld-concepts/resilience/java/ResilienceDemo.java` | illustrative-only | No same-language test suite present. |
+| `03-hld-concepts/resilience/java/ResilienceDemoTest.java` | illustrative-only | No same-language test suite present. |
+| `03-hld-concepts/resilience/python/resilience_demo.py` | illustrative-only | No same-language test suite present. |
+| `03-hld-concepts/resilience/python/test_resilience_demo.py` | illustrative-only | No same-language test suite present. |
 | `03-hld-concepts/search-systems/java/v1-simple/Demo.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/search-systems/java/v1-simple/InvertedIndexSearch.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/search-systems/python/v1-simple/inverted_index_search.py` | tested | Same-language test suite present. |

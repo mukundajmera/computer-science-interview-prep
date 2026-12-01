@@ -206,3 +206,8 @@ While both solve distributed consensus, their approaches differ:
   - **Raft**: Enforces a strict, contiguous log sequence. Entries must be committed in order, and there are no "holes" in the log.
   - **Multi-Paxos**: Allows instances to be agreed upon out-of-order. This can create "holes" in the log that must be filled before the state machine can advance, but it can potentially offer higher concurrency for independent operations.
 - **Understandability**: Raft separates consensus into distinct subproblems (leader election, log replication, safety) with fewer edge cases, making it significantly easier to implement and reason about correctly compared to the monolithic and complex nature of Multi-Paxos.
+
+## 📊 Diagrams
+
+- [Leader election](./diagrams/raft-election-fsm.mmd) - traces a follower timing out, becoming a candidate, and collecting votes to win a Raft election and become leader.
+- [Log replication](./diagrams/raft-log-replication.mmd) - shows a client write flowing through the leader to followers' logs and committing once a majority acknowledges.

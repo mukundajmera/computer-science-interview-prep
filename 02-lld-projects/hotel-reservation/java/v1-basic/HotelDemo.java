@@ -2,16 +2,15 @@ import enums.RoomType;
 import models.Guest;
 import models.Reservation;
 import models.Room;
-import java.time.*;
-import java.time.temporal.ChronoUnit;
-import java.util.*;
+import java.time.LocalDate;
+import java.util.List;
 
 public class HotelDemo {
     public static void main(String[] args) {
         System.out.println("=== Hotel Reservation System v1 - Basic Demo ===\n");
         
-        // Create hotel
-        Hotel hotel = new Hotel("H001", "Grand Hotel");
+        // Get hotel instance
+        Hotel hotel = Hotel.getInstance("Grand Hotel");
         
         // Add rooms
         System.out.println("--- Adding Rooms ---");
@@ -22,9 +21,11 @@ public class HotelDemo {
         hotel.addRoom(new Room("301", RoomType.DELUXE, 3));
         hotel.addRoom(new Room("401", RoomType.SUITE, 4));
         
-        // Create guests
+        // Register guests
         Guest guest1 = new Guest("G001", "John Smith", "john@email.com", "555-0101");
         Guest guest2 = new Guest("G002", "Jane Doe", "jane@email.com", "555-0102");
+        hotel.registerGuest(guest1);
+        hotel.registerGuest(guest2);
         
         // Search for available rooms
         System.out.println("\n--- Search Available Rooms ---");
@@ -67,12 +68,15 @@ public class HotelDemo {
         Room room301 = hotel.searchAvailableRooms(checkIn, checkOut, RoomType.DELUXE).get(0);
         Reservation res3 = hotel.makeReservation(guest2, room301, checkIn, checkOut);
         System.out.println("Created: " + res3);
-        hotel.cancelReservation(res3.getReservationId());
+        res3.cancel();
         System.out.println("After cancellation: " + res3.getStatus());
         
-        // List all reservations
-        System.out.println("\n--- All Reservations ---");
-        for (Reservation res : hotel.getAllReservations()) {
+        // List guest reservations
+        System.out.println("\n--- Guest Reservations ---");
+        for (Reservation res : guest1.getReservationHistory()) {
+            System.out.println(res);
+        }
+        for (Reservation res : guest2.getReservationHistory()) {
             System.out.println(res);
         }
         

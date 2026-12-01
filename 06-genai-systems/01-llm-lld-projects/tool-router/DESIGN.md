@@ -281,3 +281,7 @@ flowchart LR
 | JSON Schema validation | Replace `ParameterSchema` internals | Strategy |
 | Retry on handler failure | New `ToolMiddleware` subclass | Chain of Responsibility |
 | Tool groups / namespaces | Extend `ToolRegistry` with prefix routing | Composite |
+
+## 📊 Diagrams
+
+- [Execution flow](./diagrams/execution-flow.mmd) - shows an LLM's tool call checked by the schema validator and repair engine before the router executes it.

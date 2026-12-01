@@ -25,3 +25,32 @@
 ## Cross-links
 - [Problem Statement](./PROBLEM.md)
 - [Pitfalls](./PITFALLS.md)
+
+## Additional follow-ups to prepare
+
+1. **How would you make `fire` thread-safe if multiple threads feed events?**
+   - *Answer strategy*: Either document `fire` as single-threaded by contract and hand concurrency to an external actor/queue, or serialize `fire` with a lock. Discuss why locking inside the engine risks holding the lock across user-supplied actions (deadlock and reentrancy hazards).
+2. **How do guards get access to business data without the engine knowing the domain?**
+   - *Answer strategy*: The guard is a predicate over the generic `Context`; the engine passes context through and never inspects it. This keeps the engine domain-agnostic while guards stay strongly typed at the call site.
+3. **How would you support multiple listeners, and what happens if one throws?**
+   - *Answer strategy*: Iterate a listener list after the pointer update. Decide policy: let the exception bubble (state already advanced, so no rollback) or catch per-listener so one bad observer cannot silence the rest.
+4. **How would you validate a machine configuration at build time?**
+   - *Answer strategy*: In the builder, check for a single start state, unreachable states, transitions referencing unknown states, and terminal states with outbound transitions (if disallowed). Fail fast at `build()`, not at first `fire`.
+
+## Level expectations
+
+- **Mid-level**: answers the wildcard and cyclic questions with the map and entry/exit-action semantics, and can sketch the fire lifecycle from memory.
+- **Senior**: raises thread-safety and exception policy unprompted, and distinguishes internal transitions from self-transitions.
+- **Staff**: frames the design choices as contracts (who owns concurrency, who owns rollback), and can extend to hierarchical machines or persistent hydration without breaking the existing API.
+
+## Extension interactions
+
+- Hierarchical machines interact with the wildcard question: a `*` transition at the parent level becomes the natural fallback after nested machines decline an event.
+- The async event queue interacts with the exception probe: a background worker turns action exceptions into a queue-processing policy question (drop, dead-letter, or stop the world).
+
+## Questions to ask back
+
+- "Do events need to be processed in strict arrival order, or is concurrent firing acceptable?"
+- "Is the machine topology fixed at startup, or must states and transitions be added at runtime?"
+- "Should a failed transition be silent, return a status, or throw?"
+- "Are entry/exit actions allowed to fire further events (reentrancy), or is that forbidden by contract?"

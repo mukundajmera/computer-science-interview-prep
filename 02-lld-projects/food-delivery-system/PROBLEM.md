@@ -1,5 +1,7 @@
 # Food Delivery System (e.g., DoorDash, UberEats, Zomato)
 
+> **See also:** [Food Delivery Platform](../food-delivery-platform/PROBLEM.md) - this project centers on the order lifecycle and state notifications across customers, restaurants, and drivers; the platform sibling adds driver dispatch and demand-based dynamic pricing.
+
 ## Problem Statement
 
 Design a Food Delivery System that connects customers, restaurants, and delivery drivers. Customers can view restaurant menus, place orders, and track their delivery status. Restaurants can manage their menus and accept/prepare orders. Drivers can view available orders, accept them, and deliver them to customers. The system should manage order states and notify relevant parties of any changes.

@@ -1,6 +1,6 @@
 import { listInterviewProblems } from "@/content/interviews";
 import { listQuizAnswerSlugs, listQuizSlugs } from "@/content/quizzes";
-import { buildRegistry } from "@/content/registry";
+import { buildRegistry, getDraftHrefs } from "@/content/registry";
 import {
   listResourceCategoryEntries,
   listResourceEntries,
@@ -31,8 +31,12 @@ export function buildSearchIndex(): SearchEntry[] {
     interviewProblems: listInterviewProblems(),
   });
 
+  const draftHrefs = getDraftHrefs();
+
   cachedSearchIndex = manifest.routes
     .filter((route) => route.source !== "reveal")
+    // Drafts stay reachable by direct URL but out of search results
+    .filter((route) => !draftHrefs.has(route.href))
     .map((route) => {
       const description =
         route.description ?? route.difficulty ?? route.status ?? "";

@@ -1,5 +1,5 @@
 """
-Stack Overflow V1 Basic - Demo
+Stack Overflow V2 Extended - Demo
 """
 
 from stack_overflow import (
@@ -8,7 +8,7 @@ from stack_overflow import (
 
 
 def main():
-    print("=== Stack Overflow V1 (Basic) Demo ===\n")
+    print("=== Stack Overflow V2 (Extended) Demo ===\n")
     
     StackOverflowService.reset_instance()
     service = StackOverflowService()
@@ -67,7 +67,17 @@ def main():
     # Search by tag
     results = service.search_by_tag("python")
     print(f"\nSearch 'python': {len(results)} questions found")
-    
+
+    # v2: comments on posts
+    service.add_comment(alice, question, "Also curious about PyPy here.")
+    service.add_comment(charlie, bob_answer, "Does this hold for CPython 3.12?")
+    print(f"\nComments on question: {len(question.comments)}")
+    print(f"Comments on Bob's answer: {len(bob_answer.comments)}")
+
+    # v2: top questions by score
+    top = service.get_top_questions(5)
+    print(f"Top questions: {[q.title for q in top]}")
+
     print("\n=== Demo Complete ===")
 
 

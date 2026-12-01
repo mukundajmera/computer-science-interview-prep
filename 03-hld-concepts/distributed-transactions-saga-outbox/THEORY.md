@@ -57,3 +57,8 @@ The **Transactional Inbox Pattern** provides idempotent consumer processing:
 1. The consumer receives a message and checks if its unique ID (or idempotency key) exists in an `inbox` table.
 2. If it does not exist, the consumer processes the business logic and inserts the message ID into the `inbox` table within the **same local transaction**.
 3. If the message ID already exists, the consumer safely ignores the duplicate message.
+
+## 📊 Diagrams
+
+- [Orchestrated saga state machine](./diagrams/saga-orchestration-fsm.mmd) - an orchestrated saga as a state machine, from the first local transaction (CreateOrder) through each step's success path or compensating rollback.
+- [Transactional outbox with CDC](./diagrams/transactional-outbox-cdc.mmd) - shows the outbox pattern: the state change and outbox record committed atomically in one transaction, then change data capture publishing the event asynchronously.

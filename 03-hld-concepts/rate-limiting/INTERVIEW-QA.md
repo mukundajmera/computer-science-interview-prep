@@ -1,5 +1,7 @@
 # Interview Questions: Rate Limiting
 
+**See also:** [Distributed Rate Limiting at Scale](../distributed-rate-limiting-scale/) - the deep dive on ultra-scale rate limiting architectures; this folder covers the foundational algorithms and interview Q&A.
+
 ## Basic Questions
 
 ### 1. What is rate limiting and why do we need it?

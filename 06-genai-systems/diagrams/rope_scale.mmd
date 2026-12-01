@@ -1,3 +1,41 @@
-graph LR;
-  A[Position ID] --> B[Base Frequency];
-  B --> C[Scaling YaRN NTK];
+flowchart LR
+    subgraph Inputs["Long-Context Request"]
+        POS["Position ID m Beyond L_train"]
+        BASE["Base Frequency theta_i = 10000^(-2(i-1)/d)"]
+        EXT{"Target Length L_target vs L_train"}
+    end
+
+    subgraph Strategies["Context Extension Methods"]
+        PI["Position Interpolation: Scale m by L_train / L_target"]
+        NTK["NTK-Aware RoPE: Increase Base Above 10000"]
+        DNTK["Dynamic NTK: Adjust Base per Sequence at Inference"]
+        YARN["YaRN: Split Frequency Bands + Softmax Temp"]
+    end
+
+    subgraph Bands["YaRN Frequency Band Treatment"]
+        HF["High-Freq Band: No Interpolation (Preserve Local Detail)"]
+        MF["Mid-Freq Band: Gradual Ramp"]
+        LF["Low-Freq Band: Linear Interpolation"]
+    end
+
+    subgraph Output["Extended Attention"]
+        ROT["Scaled Rotation Angles"]
+        ATTN["Long-Context Attention (e.g., 8K to 128K)"]
+    end
+
+    POS -->|exceeds pre-training window| EXT
+    BASE -->|frequency progression| EXT
+    EXT -->|linear scaling| PI
+    EXT -->|static base shift| NTK
+    EXT -->|runtime sequence length| DNTK
+    EXT -->|band-wise scaling| YARN
+    YARN -->|local tokens| HF
+    YARN -->|transition band| MF
+    YARN -->|long-range tokens| LF
+    PI -->|compressed resolution| ROT
+    NTK -->|non-uniform shift| ROT
+    DNTK -->|zero short-ctx loss| ROT
+    HF -->|preserve| ROT
+    MF -->|blend| ROT
+    LF -->|interpolate| ROT
+    ROT -->|apply to Q and K| ATTN

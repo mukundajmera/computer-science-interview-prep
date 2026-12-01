@@ -9,10 +9,6 @@ import java.util.HashSet;
 import java.net.URI;
 import java.net.URISyntaxException;
 
-import v1_basic.CrawlRequest;
-import v1_basic.CrawlResult;
-import v1_basic.UrlFetcher;
-import v1_basic.HtmlParser;
 
 public class Crawler {
     private final UrlCanonicalizer canonicalizer;

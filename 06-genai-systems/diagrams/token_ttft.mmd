@@ -1,4 +1,35 @@
-graph TD;
-  A[Request] --> B[Network Latency];
-  B --> C[Prefill Time];
-  C --> D[TTFT];
+flowchart TD
+    subgraph Client["Request & Transport"]
+        REQ["User Request"]
+        NET["Network RTT (10-200 ms, Edge Endpoints)"]
+    end
+
+    subgraph Prep["Queue & Input Processing"]
+        QUEUE["Inference Queue & Scheduler"]
+        BPE["BPE Tokenization (~4 chars / token)"]
+        PCACHE{"Prefix Cache Hit?"}
+    end
+
+    subgraph Prefill["Prefill Phase"]
+        REUSE["Reuse Cached Prefix KV States (50-80% Input Savings)"]
+        COMPUTE["Parallel Prefill Attention over Uncached Input Tokens"]
+        KVSTORE["Populate KV-Cache"]
+    end
+
+    subgraph FirstToken["First Token Delivery"]
+        EMIT["Generate & Stream First Output Token"]
+        TTFT["TTFT = Network + Queue + Prefill (100-2000 ms)"]
+        DECODE["Hand Off to Decode Phase"]
+    end
+
+    REQ -->|send prompt| NET
+    NET -->|arrive at server| QUEUE
+    QUEUE -->|tokenize input| BPE
+    BPE -->|check shared prefix| PCACHE
+    PCACHE -->|hit| REUSE
+    PCACHE -->|miss| COMPUTE
+    REUSE -->|process remaining suffix| COMPUTE
+    COMPUTE -->|write keys & values| KVSTORE
+    KVSTORE -->|sample token 1| EMIT
+    EMIT -->|measure latency| TTFT
+    EMIT -->|start streaming loop| DECODE

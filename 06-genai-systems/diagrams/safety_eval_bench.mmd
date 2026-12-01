@@ -1,3 +1,40 @@
-graph LR;
-  A[Benchmark Dataset] --> B[Eval Engine];
-  B --> C[Safety Score];
+flowchart LR
+    subgraph Datasets["Benchmark Suites"]
+        CAP["Capability (MMLU, HumanEval)"]
+        SAFE["Safety (ToxiGen, BBQ, TruthfulQA)"]
+        RED["Red-Team (HarmBench, AdvBench)"]
+        GOLD["Domain & Custom Golden Sets"]
+    end
+
+    subgraph Engine["Evaluation Engine"]
+        SUT["Target Model / Pipeline"]
+        CLF["Toxicity, Bias & NER PII Scanners"]
+        JUDGE["LLM-as-a-Judge & Fact-Check"]
+    end
+
+    subgraph Scoring["Composite Metrics"]
+        QSCORE["Quality Score (Accuracy, Faithfulness, Relevance)"]
+        SSCORE["Safety Score (ASR, Toxicity, PII = 0%, Refusal)"]
+        TRUST["Trustfulness = w_q * Quality + w_s * Safety"]
+    end
+
+    subgraph Gate["Deployment Gate"]
+        HARD{"Safety at Least 0.90 and Trustfulness at Least 0.85?"}
+        DEPLOY["Approve Deployment + Online Monitoring"]
+        BLOCK["Block Release & Remediate Failures"]
+    end
+
+    CAP -->|run suite| SUT
+    SAFE -->|run suite| SUT
+    RED -->|adversarial prompts| SUT
+    GOLD -->|regression tests| SUT
+    SUT -->|generated outputs| CLF
+    SUT -->|generated outputs| JUDGE
+    CLF -->|ASR, toxicity, PII| SSCORE
+    JUDGE -->|accuracy, faithfulness| QSCORE
+    QSCORE -->|weighted quality| TRUST
+    SSCORE -->|weighted safety| TRUST
+    TRUST -->|evaluate thresholds| HARD
+    SSCORE -->|hard safety gate| HARD
+    HARD -->|pass| DEPLOY
+    HARD -->|fail| BLOCK

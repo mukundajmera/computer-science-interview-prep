@@ -1,4 +1,31 @@
-graph TD;
-  A[Target Doc at Rank 3] --> B[Recall@5 = 1];
-  A --> C[MRR = 1/3];
-  A --> D[NDCG heavily discounted];
+flowchart TD
+    Query["Eval Query + Ground Truth Labels"]
+    Retriever["RAG Retriever (Top-K, e.g., K=5)"]
+    Generator["LLM Generator"]
+    GenEvalGate["LLM-as-a-Judge Evaluator"]
+    Report["CI/Eval Regression Gate & Dashboard"]
+
+    subgraph RetrievalEval["1. Retrieval Metrics (Example: Target Doc at Rank 3)"]
+        Recall["Recall@5 = 1 (Rank 3 <= 5; Ignores Order)"]
+        MRR["MRR = 1/3 = 0.333 (Single-Hop Focus)"]
+        NDCG["NDCG@K (Discounted by Position, Normalized by IDCG)"]
+    end
+
+    subgraph GenerationEval["2. Generation Metrics"]
+        Faith["Faithfulness / Groundedness (Supported Claims / Total)"]
+        Rel["Answer Relevance (Directness to Query)"]
+    end
+
+    Query -->|"Retrieve"| Retriever
+    Retriever -->|"Binary Presence in Top-K"| Recall
+    Retriever -->|"First Relevant Position (1/r)"| MRR
+    Retriever -->|"Graded Relevance / log2(rank)"| NDCG
+    Retriever -->|"Pass Top-K Context Chunks"| Generator
+    Generator -->|"Generated Answer"| GenEvalGate
+    GenEvalGate -->|"Decompose Claims vs Context"| Faith
+    GenEvalGate -->|"Check Alignment with User Query"| Rel
+    Recall -->|"Retrieval Score"| Report
+    MRR -->|"Ranking Score"| Report
+    NDCG -->|"Graded Ranking Score"| Report
+    Faith -->|"Hallucination Gate"| Report
+    Rel -->|"Utility Gate"| Report

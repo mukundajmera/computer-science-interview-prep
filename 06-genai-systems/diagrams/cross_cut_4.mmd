@@ -1,2 +1,32 @@
-graph TD;
-    G[System G] --> H[System H];
+flowchart LR
+    Req["Tenant Request"]
+    KeyGen["Cache Key: Model + Tokenizer + Adapter + RoPE + Tenant ID + Policy"]
+    PrefixCache{"Tenant Prefix Cache Hit?"}
+    Resp["Return Response"]
+
+    subgraph Isolation["1. Tenant Boundary & Fair Scheduling"]
+        Auth["Tenant Auth & SLA Tier Lookup"] -->|"Enforce Limits"| Quota["Per-Tenant Quota & Rate Limiter"]
+        Quota -->|"Prevent Noisy Neighbour"| Queue["Isolated Per-Tenant Request Queue"]
+    end
+
+    subgraph Routing["2. Budget & Complexity Routing"]
+        Router["Complexity & Budget-Aware Router"] -->|"Simple / Budget-Constrained"| FastModel["Small Model (7-13B)"]
+        Router -->|"Hard / High-SLA"| LargeModel["Large Model (Frontier)"]
+    end
+
+    subgraph Cascade["3. Confidence Escalation & Failover"]
+        Conf{"Confidence >= Threshold?"}
+        Failover["Secondary Provider Failover"]
+    end
+
+    Req -->|"Authenticate"| Auth
+    Queue -->|"Build Isolated Key"| KeyGen
+    KeyGen -->|"Check Tenant Partition"| PrefixCache
+    PrefixCache -->|"Reuse Safe KV State"| Router
+    PrefixCache -->|"Cold Start"| Router
+    FastModel -->|"Evaluate Logprobs / Validation"| Conf
+    Conf -->|"Yes"| Resp
+    Conf -->|"No (Escalate)"| LargeModel
+    LargeModel -->|"Primary Healthy"| Resp
+    LargeModel -->|"Timeout / 5xx"| Failover
+    Failover -->|"Recovered"| Resp

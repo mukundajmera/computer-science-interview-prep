@@ -338,3 +338,7 @@ erDiagram
 | Batch queries | New method on `RetrievalPipeline` | Interface evolution |
 | Result caching | LRU decorator around `retrieve` | Decorator |
 | Async pipeline | `async` variants of retrieve/rank | Adapter |
+
+## 📊 Diagrams
+
+- [Ranking flow](./diagrams/ranking-flow.mmd) - shows the retrieval pipeline running dense retrieval followed by ranking for a user query.

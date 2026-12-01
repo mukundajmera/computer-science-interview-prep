@@ -132,3 +132,7 @@ graph LR;
 ```
 *Data Slicing Evaluation*
 
+## 📊 Diagrams
+
+- [Drift monitoring loop](../../diagrams/ml_drift.mmd) - shows production data watched by a distribution monitor, with detected drift triggering retraining or re-evaluation.
+- [Slice-based evaluation](../../diagrams/ml_slices.mmd) - shows a dataset broken into slices that are each evaluated separately, so weak subpopulations stop hiding inside aggregate metrics.

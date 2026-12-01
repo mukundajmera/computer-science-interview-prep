@@ -1,3 +1,27 @@
-graph LR;
-  A[Request Adapter 1] --> B[Base Model];
-  B --> C[Adapter 1 Weights];
+flowchart LR
+    Outputs["Tenant Responses"]
+
+    subgraph Ingress["1. Multi-Tenant Request Batching"]
+        R1["Request 1 (Adapter 1)"] -->|"Enqueue"| Batcher["Continuous Request Batcher"]
+        R2["Request 2 (Adapter 2)"] -->|"Enqueue"| Batcher
+        R3["Request 3 (Adapter N)"] -->|"Enqueue"| Batcher
+    end
+
+    subgraph HostMem["2. CPU Host RAM Adapter Store"]
+        StoreA["Adapter 1 Weights (A1, B1)"]
+        StoreB["Adapter 2 Weights (A2, B2)"]
+        StoreN["Adapter N Weights (AN, BN)"]
+    end
+
+    subgraph GPU["3. GPU VRAM (Punica / S-LoRA Multiplexing)"]
+        BaseW["Frozen Base Model W0 (Loaded Once in VRAM)"] -->|"Base Activations"| Merge["Merge: W0*x + (alpha/r) * B*A*x"]
+        ActiveCache["GPU Adapter Cache (Active A, B Matrices)"] -->|"Batched Compute"| BGMV["Batched Segmented GEMM (BGMV) CUDA Kernel"]
+        BGMV -->|"Low-Rank Delta"| Merge
+    end
+
+    Batcher -->|"Shared Forward Pass"| BaseW
+    Batcher -->|"Dynamic Adapter Fetch"| ActiveCache
+    StoreA -->|"Fetch on Demand"| ActiveCache
+    StoreB -->|"Fetch on Demand"| ActiveCache
+    StoreN -->|"Fetch on Demand"| ActiveCache
+    Merge -->|"Per-Tenant Token Stream"| Outputs

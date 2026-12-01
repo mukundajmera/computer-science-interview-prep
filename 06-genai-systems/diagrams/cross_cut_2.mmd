@@ -1,2 +1,29 @@
-graph TD;
-    C[System C] --> D[System D];
+flowchart LR
+    Req["User Request"]
+    SemCache{"Semantic / Prefix Cache Hit?"}
+    CachedResp["Return Cached Response"]
+    Router["Cost-Aware Model Router"]
+    ClientOut["Client Response"]
+    Meter["Cost Ledger & Quota Tracker"]
+
+    subgraph InputOpt["1. Input Token Optimization"]
+        Tok["BPE Tokenizer (Count Input Tokens)"] -->|"Trim Redundancy"| Comp["Prompt Compression (30-60% Input Savings)"]
+        Comp -->|"Enforce Window"| Budget["Context & Token Budget Manager"]
+    end
+
+    subgraph Serving["2. Inference & Latency Stages"]
+        SmallLLM["Small Model (e.g., Mini Tier)"] -->|"Compute Prompt KV"| Prefill["Prefill Phase (Drives TTFT)"]
+        LargeLLM["Frontier Model"] -->|"Compute Prompt KV"| Prefill
+        Prefill -->|"Stream Tokens"| Decode["Autoregressive Decode (Drives TPOT)"]
+        Decode -->|"Enforce max_tokens"| OutCtrl["Output Length Control (20-50% Output Savings)"]
+    end
+
+    Req -->|"Raw Prompt"| Tok
+    Budget -->|"Lookup"| SemCache
+    SemCache -->|"Semantic Hit (100% Savings)"| CachedResp
+    SemCache -->|"Miss / Prefix Hit (50-80% Input Savings)"| Router
+    Router -->|"Simple Query"| SmallLLM
+    Router -->|"Complex Query"| LargeLLM
+    OutCtrl -->|"Stream to Client"| ClientOut
+    OutCtrl -->|"Input + Output Token Counts"| Meter
+    CachedResp -->|"Record Cache Hit"| Meter

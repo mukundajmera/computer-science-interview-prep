@@ -1,3 +1,12 @@
+---
+minutes: 30
+difficulty: 1
+prerequisites:
+  - 04-hld-projects/url-shortener/PROBLEM.md
+tags:
+  - hld
+  - system-design
+---
 # Pastebin
 
 ## Problem Statement

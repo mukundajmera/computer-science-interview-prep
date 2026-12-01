@@ -127,3 +127,10 @@ data: {"id": "cmpl-1", "choices": [{"text": "tinuous"}]}
 data: {"id": "cmpl-1", "choices": [{"text": " batching"}]}
 ...
 ```
+
+## 📊 Diagrams
+
+- [Serving architecture](../../../diagrams/llm-serving-architecture.mmd) - shows the serving path: clients through the API gateway to a router backed by a global queue, prefix cache manager, scheduler, and GPU worker pools.
+- [Request sequence](../../../diagrams/llm-serving-request-sequence.mmd) - traces one request: enqueue at the router, prefill dispatch to a GPU worker, decode-time token streaming, and continuous batching of new requests into free slots.
+- [Paged KV cache](../../../diagrams/llm-paged-kv-cache.mmd) - shows the logical KV cache mapped through a block table onto physical GPU memory pages.
+- [GPU cluster topology](../../../diagrams/gpu-cluster-topology.mmd) - shows the GPU fabric: NVLink within a node and InfiniBand across nodes.

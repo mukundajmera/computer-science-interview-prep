@@ -294,3 +294,7 @@ erDiagram
 | Multi-model profiles | Config-driven `TokenBudget` factory | Factory |
 | Streaming assembly | Yield sections lazily in `build()` | Iterator |
 | Cached token counts | Dirty-flag per section in builder | Cache / Proxy |
+
+## 📊 Diagrams
+
+- [Prompt assembly flow](./diagrams/prompt-flow.mmd) - shows the PromptBuilder assembling a prompt, including few-shot example selection.

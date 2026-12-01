@@ -135,12 +135,16 @@ graph TD;
   A[Token Vector] --> B[Rotation Matrix];
   B --> C[Rotated Vector];
 ```
-*RoPE Rotation*
+*RoPE Rotation* ([source](../../diagrams/rope_rot.mmd))
 
 ```mermaid
 graph LR;
   A[Position ID] --> B[Base Frequency];
   B --> C[Scaling YaRN NTK];
 ```
-*Context Extension*
+*Context Extension* ([source](../../diagrams/rope_scale.mmd))
 
+## 📊 Diagrams
+
+- [Rotary position embedding](../../diagrams/rope_rot.mmd) - shows RoPE's core operation: a token vector multiplied by a rotation matrix so position is encoded as rotation.
+- [RoPE scaling for longer context](../../diagrams/rope_scale.mmd) - shows context extension: position IDs passed through base-frequency scaling (NTK, YaRN) so positions beyond training length stay resolvable.

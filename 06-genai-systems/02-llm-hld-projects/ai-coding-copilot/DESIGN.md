@@ -375,3 +375,7 @@ IDE Extension → POST /feedback (fire-and-forget)
 ---
 
 *See [APPROACH.md](./APPROACH.md) for step-by-step thinking and [PROBLEM.md](./PROBLEM.md) for requirements. Diagrams available in [diagrams/](./diagrams/).*
+
+## 📊 Diagrams
+
+- [Completion flow](./diagrams/completion-flow.mmd) - shows a completion request flowing from the IDE extension through the API gateway to the completion service.

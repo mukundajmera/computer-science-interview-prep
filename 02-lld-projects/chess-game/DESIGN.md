@@ -462,44 +462,27 @@ Special: En passant, promotion to any piece at last rank
 
 ---
 
-## Check/Checkmate Detection (v3)
+## V3 Optimized Engine
 
-### Check Detection Algorithm
-```
-isCheck(color):
-    1. Find king of given color
-    2. For each opponent piece:
-       - Check if piece can attack king's position
-       - If any can, king is in check
-    3. Return result
-    
-    Time: O(opponent_pieces × max_moves_per_piece)
-```
+The v3 track replaces per-piece polymorphic move generation with a
+table-driven engine:
 
-### Checkmate Detection Algorithm
-```
-isCheckmate(color):
-    1. If not in check, return false
-    2. For each piece of given color:
-       - For each valid move of that piece:
-         - Simulate the move
-         - Check if still in check
-         - Undo the move
-         - If any move escapes check, not checkmate
-    3. If no escaping move found, return true
-    
-    Time: O(my_pieces × my_moves × opponent_pieces × opponent_moves)
-```
-
-### Stalemate Detection
-```
-isStalemate(color):
-    1. If in check, return false
-    2. For each piece of given color:
-       - If piece has any valid move that doesn't result in check
-       - Return false
-    3. Return true (no legal moves, but not in check)
-```
+- **Array board + precomputed attack tables.** Flat `Piece[64]` (a1 == 0);
+  knight, king and pawn attacks come from tables built once at load;
+  sliders use ray scans over precomputed direction sets. Pieces are
+  lightweight `(color, type)` values.
+- **Cheap check detection.** `isSquareAttacked(sq, byColor)` answers from
+  the tables plus 4-ray scans; no opponent move generation per query.
+- **Move-undo instead of board copying.** `push(move)` returns an
+  `UndoInfo` (captured piece + square, castling rights, en passant square,
+  halfmove clock); `pop(move, undo)` restores state in O(1).
+- **Full legal rules.** Castling (KQkq rights bitmask, safe transit
+  squares), en passant (including the pinned-en-passant case, caught by
+  the generic make/undo legality test), all four promotions, and FEN
+  load/save (`setupFen`/`toFen`) for test positions.
+- **Validation.** `perft(depth)` on the start position yields
+  20 / 400 / 8902 at depths 1/2/3 in both languages, which only holds when
+  castling, en passant, promotion and check evasion are all correct.
 
 ---
 

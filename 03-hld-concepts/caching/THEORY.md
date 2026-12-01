@@ -1,3 +1,10 @@
+---
+minutes: 25
+difficulty: 2
+tags:
+  - hld
+  - caching
+---
 # Caching
 
 Caching stores high-reuse data in a fast tier to reduce latency and shield slower backends.

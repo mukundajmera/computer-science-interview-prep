@@ -1,5 +1,7 @@
 # Real-Time Metrics Platform
 
+> **See also:** [Metrics Monitoring](../metrics-monitoring/PROBLEM.md) - this project is the advanced sibling (higher ingest, stricter real-time behavior, retention tiers); the baseline project covers the core monitoring loop with simpler constraints.
+
 ## Positioning
 
 This project is the **advanced sibling** of [Metrics Monitoring](../metrics-monitoring/). Use this version when interview constraints require higher ingest rates, stricter real-time behavior, and richer stream-processing controls.

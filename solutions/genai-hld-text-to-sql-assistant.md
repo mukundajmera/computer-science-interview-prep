@@ -108,3 +108,9 @@ flowchart TD
 | Schema Grounding | RAG over schema metadata plus a semantic layer for business metrics. | Dumps the full DDL into the prompt or ignores join metadata. |
 | Reliability | Bounded error-driven self-correction loop and execution-accuracy evals. | Returns unexecuted SQL or retries indefinitely on DB errors. |
 | Performance | Tenant-scoped semantic/SQL caching and complexity-based model routing. | Runs the heaviest model uncached on every repeated dashboard query. |
+
+## 📊 Diagrams
+
+- [Text2SQL architecture](../diagrams/arch.mmd) - shows the serving path: user through the API gateway to the Text2SQL service, which combines schema retrieval with the LLM.
+- [Self-correction loop](../diagrams/corr.mmd) - shows an execution or validation error feeding back into the model for a corrected query.
+- [Sandboxed execution](../diagrams/exec.mmd) - shows validated SQL running in a sandbox executor against the data warehouse.

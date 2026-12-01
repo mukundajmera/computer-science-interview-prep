@@ -22,3 +22,35 @@ Assess candidates based on their handling of concurrency, memory management, and
 - **Excellent:** Calculates an absolute deadline (`time.monotonic() + timeout_sec`) *before* the wait loop, recalculating the `time_left = deadline - time.monotonic()` for each iteration to handle spurious wakeups without exceeding the total budget.
 - **Adequate:** Applies a static timeout to individual `wait()` calls, meaning multiple wakeups could cause the total wait time to exceed the intended limit.
 - **Poor:** Blocks indefinitely (`wait()` with no timeout) causing permanent thread leaks if the producer hangs.
+
+## Weak vs strong across dimensions
+
+- The concurrency dimension dominates (40%) because every other guarantee depends on it: a candidate who nails buffer management but races on `_head`/`_tail` has built nothing.
+- Strong candidates volunteer the `yield` outside the lock; weak ones discover the deadlock only when asked about the HTTP framework thread.
+- Strong memory answers name the invariant (`_size <= _max_size`) and where it is maintained; weak answers describe the buffer shape without invariants.
+
+## Red flags
+
+- `time.sleep()` polling instead of condition variables.
+- Lock held across a network `yield`.
+- Unbounded buffer with no drop policy.
+- `wait()` without a timeout and no deadline math.
+
+## Probes that separate bands
+
+- "The client stalls for ten minutes. Walk the buffer, the producer, and the drop counter."
+- "Why `while` around `wait()` instead of `if`?" (spurious wakeups.)
+- "Your timeout is per-iteration. How long can the total wait actually be?" (unbounded; deadline must be absolute.)
+
+## Borderline calls
+
+- Correct locking with sleep-polling sits between Adequate and Excellent on concurrency; latency and CPU cost are the deciding argument.
+- Drop-oldest implemented but not defended as a policy choice earns Adequate on backpressure, not Excellent.
+
+## Evidence to ask for
+
+- The condition-variable wait loop and its predicate.
+- The ring-buffer index arithmetic and the `_dropped` counter.
+- The deadline computation and where `time_left` is recalculated.
+
+*Note: dimension weights in this rubric are grading artifacts for interview calibration, not measurements of any production system.*

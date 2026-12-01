@@ -1,4 +1,39 @@
-graph LR;
-  A[Primary Model] --> B{Fails?};
-  B -- Yes --> C[Fallback Model];
-  B -- No --> D[Response];
+flowchart LR
+    subgraph Ingress["Request Entry"]
+        REQ["User Request"]
+        PRIMARY["Primary Model Tier (Fast / Cheap)"]
+    end
+
+    subgraph Checks["Health & Quality Evaluation"]
+        ERR{"API Error, Timeout, or Rate Limit?"}
+        RETRY["Retry with Exponential Backoff"]
+        CONF{"Confidence Meets Threshold tau?"}
+        VAL["Check Logprobs & Output Validation"]
+    end
+
+    subgraph Fallback["Fallback & Escalation Chain"]
+        SECOND["Fallback / Heavy Model Tier"]
+        CACHE["Fallback Cached Response"]
+        DEGRADE["Graceful Error / Degraded Reply"]
+    end
+
+    subgraph Egress["Delivery & Telemetry"]
+        RESP["Return Response to User"]
+        METRICS["Log Latency, Escalation & Failure Metrics"]
+    end
+
+    REQ -->|dispatch| PRIMARY
+    PRIMARY -->|response or fault| ERR
+    ERR -->|transient failure| RETRY
+    RETRY -->|retry succeeds| VAL
+    RETRY -->|retries exhausted| SECOND
+    ERR -->|succeeded| VAL
+    VAL -->|score confidence| CONF
+    CONF -->|high confidence| RESP
+    CONF -->|low confidence below tau| SECOND
+    SECOND -->|fallback succeeds| RESP
+    SECOND -->|secondary unavailable| CACHE
+    CACHE -->|cache hit| RESP
+    CACHE -->|cache miss| DEGRADE
+    DEGRADE -->|return notice| RESP
+    RESP -->|emit telemetry| METRICS

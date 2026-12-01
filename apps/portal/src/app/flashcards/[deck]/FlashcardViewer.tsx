@@ -4,6 +4,46 @@ import { useState, useEffect, useCallback } from "react";
 import { Flashcard } from "@/content/flashcards";
 import { MarkdownRenderer } from "@/components/content/MarkdownRenderer";
 import Link from "next/link";
+import {
+  scheduleReview,
+  dueCardIds,
+  type CardReviewState,
+  type ReviewGrade,
+} from "@/lib/spaced-repetition";
+import {
+  parseProgressState,
+  STORAGE_KEY,
+} from "@/lib/progress-schema";
+
+/** Reviews are keyed per card inside the shared progress object */
+export function reviewKey(deckId: string, cardId: string): string {
+  return `flashcard:${deckId}:${cardId}`;
+}
+
+function loadReviews(deckId: string): Record<string, CardReviewState> {
+  try {
+    const state = parseProgressState(localStorage.getItem(STORAGE_KEY));
+    const all = state.reviews?.cards ?? {};
+    const prefix = `flashcard:${deckId}:`;
+    const out: Record<string, CardReviewState> = {};
+    for (const [key, value] of Object.entries(all)) {
+      if (key.startsWith(prefix)) out[key] = value;
+    }
+    return out;
+  } catch {
+    return {};
+  }
+}
+
+function saveReview(deckId: string, cardId: string, next: CardReviewState) {
+  try {
+    const state = parseProgressState(localStorage.getItem(STORAGE_KEY));
+    const cards = { ...(state.reviews?.cards ?? {}) };
+    cards[reviewKey(deckId, cardId)] = next;
+    state.reviews = { version: 1, cards };
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch {}
+}
 
 interface RenderedFlashcard extends Flashcard {
   frontHtml: string;
@@ -21,6 +61,8 @@ export function FlashcardViewer({ deckId, cards: initialCards }: FlashcardViewer
   const [isFlipped, setIsFlipped] = useState(false);
   const [isShuffled, setIsShuffled] = useState(false);
   const [progress, setProgress] = useState<Record<string, string>>({});
+  const [reviews, setReviews] = useState<Record<string, CardReviewState>>({});
+  const [dueOnly, setDueOnly] = useState(false);
 
   useEffect(() => {
     try {
@@ -29,6 +71,7 @@ export function FlashcardViewer({ deckId, cards: initialCards }: FlashcardViewer
         setProgress(JSON.parse(data));
       }
     } catch {}
+    setReviews(loadReviews(deckId));
   }, [deckId]);
 
   const saveProgress = (cardId: string, grade: string) => {
@@ -39,14 +82,34 @@ export function FlashcardViewer({ deckId, cards: initialCards }: FlashcardViewer
     } catch {}
   };
 
+  /** Grade the current card: schedule the next review (SM-2) and persist it */
+  const gradeCard = (cardId: string, grade: ReviewGrade) => {
+    const key = reviewKey(deckId, cardId);
+    const next = scheduleReview(reviews[key], grade, new Date());
+    const newReviews = { ...reviews, [key]: next };
+    setReviews(newReviews);
+    saveReview(deckId, cardId, next);
+    saveProgress(cardId, grade.charAt(0).toUpperCase() + grade.slice(1));
+  };
+
+  const cardIds = cards.map((c) => c.id);
+  const dueIds = dueCardIds(
+    Object.fromEntries(
+      Object.entries(reviews).map(([k, v]) => [k.replace(`flashcard:${deckId}:`, ""), v])
+    ),
+    cardIds,
+    new Date()
+  );
+  const displayedCards = dueOnly ? cards.filter((c) => dueIds.includes(c.id)) : cards;
+
   const handleFlip = useCallback(() => {
     setIsFlipped(prev => !prev);
   }, []);
 
   const handleNext = useCallback(() => {
     setIsFlipped(false);
-    setCurrentIndex(prev => (prev < cards.length - 1 ? prev + 1 : prev));
-  }, [cards.length]);
+    setCurrentIndex(prev => prev + 1);
+  }, []);
 
   const handlePrev = useCallback(() => {
     setIsFlipped(false);
@@ -103,8 +166,21 @@ export function FlashcardViewer({ deckId, cards: initialCards }: FlashcardViewer
   };
 
   if (cards.length === 0) return <div>No cards in this deck.</div>;
+  if (displayedCards.length === 0) {
+    return (
+      <div className="flex flex-col h-full items-center justify-center gap-4">
+        <p className="text-gray-600">No cards due today in this deck.</p>
+        <button
+          onClick={() => { setDueOnly(false); setCurrentIndex(0); }}
+          className="px-4 py-2 bg-blue-600 text-white rounded-md"
+        >
+          Review all cards
+        </button>
+      </div>
+    );
+  }
 
-  const currentCard = cards[currentIndex];
+  const currentCard = displayedCards[Math.min(currentIndex, displayedCards.length - 1)];
   const currentGrade = progress[currentCard.id];
 
   return (
@@ -115,7 +191,16 @@ export function FlashcardViewer({ deckId, cards: initialCards }: FlashcardViewer
         <Link href="/flashcards" className="text-blue-600 hover:underline">
           &larr; Back to Decks
         </Link>
-        <div className="flex gap-2">
+        <div className="flex gap-2 items-center">
+          <span className="text-sm text-gray-500" aria-label="cards due today">
+            {dueIds.length} due today
+          </span>
+          <button
+            onClick={() => { setDueOnly(prev => !prev); setCurrentIndex(0); setIsFlipped(false); }}
+            className={`px-3 py-1 text-sm rounded ${dueOnly ? "bg-blue-100 text-blue-800" : "bg-gray-100 text-gray-700"}`}
+          >
+            {dueOnly ? "Reviewing due" : "Review due"}
+          </button>
           <button 
             onClick={toggleShuffle} 
             className={`px-3 py-1 text-sm rounded ${isShuffled ? "bg-blue-100 text-blue-800" : "bg-gray-100 text-gray-700"}`}
@@ -173,10 +258,10 @@ export function FlashcardViewer({ deckId, cards: initialCards }: FlashcardViewer
       <div className="w-full max-w-2xl mt-8 flex flex-col gap-4">
         {/* Grading Buttons - Only show when flipped */}
         <div className={`flex justify-center gap-2 sm:gap-4 transition-opacity duration-300 ${isFlipped ? "opacity-100" : "opacity-0 pointer-events-none"}`}>
-          <button onClick={(e) => { e.stopPropagation(); saveProgress(currentCard.id, "Again"); handleNext(); }} className="px-4 py-2 bg-red-100 text-red-700 hover:bg-red-200 rounded-md font-medium">Again</button>
-          <button onClick={(e) => { e.stopPropagation(); saveProgress(currentCard.id, "Hard"); handleNext(); }} className="px-4 py-2 bg-orange-100 text-orange-700 hover:bg-orange-200 rounded-md font-medium">Hard</button>
-          <button onClick={(e) => { e.stopPropagation(); saveProgress(currentCard.id, "Good"); handleNext(); }} className="px-4 py-2 bg-blue-100 text-blue-700 hover:bg-blue-200 rounded-md font-medium">Good</button>
-          <button onClick={(e) => { e.stopPropagation(); saveProgress(currentCard.id, "Easy"); handleNext(); }} className="px-4 py-2 bg-green-100 text-green-700 hover:bg-green-200 rounded-md font-medium">Easy</button>
+          <button onClick={(e) => { e.stopPropagation(); gradeCard(currentCard.id, "again"); handleNext(); }} className="px-4 py-2 bg-red-100 text-red-700 hover:bg-red-200 rounded-md font-medium">Again</button>
+          <button onClick={(e) => { e.stopPropagation(); gradeCard(currentCard.id, "hard"); handleNext(); }} className="px-4 py-2 bg-orange-100 text-orange-700 hover:bg-orange-200 rounded-md font-medium">Hard</button>
+          <button onClick={(e) => { e.stopPropagation(); gradeCard(currentCard.id, "good"); handleNext(); }} className="px-4 py-2 bg-blue-100 text-blue-700 hover:bg-blue-200 rounded-md font-medium">Good</button>
+          <button onClick={(e) => { e.stopPropagation(); gradeCard(currentCard.id, "easy"); handleNext(); }} className="px-4 py-2 bg-green-100 text-green-700 hover:bg-green-200 rounded-md font-medium">Easy</button>
         </div>
 
         {/* Navigation */}
@@ -189,11 +274,11 @@ export function FlashcardViewer({ deckId, cards: initialCards }: FlashcardViewer
             &larr; Prev
           </button>
           <div className="text-sm">
-            {currentIndex + 1} / {cards.length}
+            {currentIndex + 1} / {displayedCards.length}
           </div>
           <button 
             onClick={handleNext}
-            disabled={currentIndex === cards.length - 1}
+            disabled={currentIndex >= displayedCards.length - 1}
             className="px-4 py-2 disabled:opacity-50 hover:text-gray-900"
           >
             Next &rarr;

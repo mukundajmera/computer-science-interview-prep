@@ -312,3 +312,7 @@ Dragonfly is a modern, highly optimized in-memory store compatible with the Redi
 
 ### DynamoDB (with DAX)
 For AWS-native architectures, DynamoDB combined with DAX (DynamoDB Accelerator) provides microsecond latency caching natively integrated with a highly durable NoSQL database, eliminating the need to manage cache invalidation manually in the application layer.
+
+## 📊 Diagrams
+
+- [Event loop and I/O threads](./diagrams/event-loop-io-threads.mmd) - shows client connections served by multi-threaded I/O workers for socket read/write (I/O offload since Redis 6, revised threading in Redis 8) around the main event loop.
