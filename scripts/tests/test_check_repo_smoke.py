@@ -133,6 +133,77 @@ class RepoSmokeCommandSurfaceTest(unittest.TestCase):
         self.assertIn("scripts/check_checkpoint_boundary.py", result.stdout)
         self.assertNotIn("PASS", result.stdout)
 
+    NEW_REPORTS = [
+        "check_doc_depth",
+        "check_unit_structure",
+        "check_doc_headings",
+        "check_version_tracks",
+        "check_diagram_presence",
+        "check_code_fences",
+        "check_doc_duplication",
+        "check_quiz_flashcard_format",
+        "check_coding_problem_report",
+    ]
+
+    def test_new_checkers_are_listed_but_not_in_the_default_run(self):
+        listing = self.run_script("--list")
+        default = self.run_script("--dry-run")
+
+        self.assertEqual(listing.returncode, 0, listing.stdout + listing.stderr)
+        self.assertEqual(default.returncode, 0, default.stdout + default.stderr)
+        for name in self.NEW_REPORTS + ["check_mermaid_sources"]:
+            self.assertIn(name, listing.stdout)
+            self.assertNotIn("DRY-RUN %s:" % name, default.stdout)
+
+    def test_fast_profile_dry_run_selects_cheap_checkers_only(self):
+        result = self.run_script("--dry-run", "--profile", "fast")
+
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        for name in self.NEW_REPORTS + ["check_mermaid_sources", "check_markdown_links", "check_secret_artifacts"]:
+            self.assertIn("DRY-RUN %s:" % name, result.stdout)
+        for name in ["check_scripts", "check_portal", "check_python_smoke", "check_python_failing",
+                     "check_java_smoke", "check_coding_problem_python_drivers", "check_checkpoint_boundary"]:
+            self.assertNotIn("DRY-RUN %s:" % name, result.stdout)
+
+    def test_fast_profile_cannot_recurse_into_the_runner_or_test_discovery(self):
+        import importlib.util
+
+        spec = importlib.util.spec_from_file_location("smoke_runner_under_test", str(SCRIPT))
+        module = importlib.util.module_from_spec(spec)
+        sys.modules[spec.name] = module
+        try:
+            spec.loader.exec_module(module)
+        finally:
+            sys.modules.pop(spec.name, None)
+
+        names = [check.name for check in module.selected_checks(None, "fast")]
+        self.assertEqual(len(names), len(set(names)))
+        for check in module.selected_checks(None, "fast"):
+            text = " ".join(check.command)
+            self.assertNotIn("check_repo_smoke", text, check.name)
+            self.assertNotIn("unittest", text, check.name)
+            self.assertNotIn("discover", text, check.name)
+            self.assertFalse(check.unsafe_driver_execution, check.name)
+        self.assertNotIn("check_scripts", names)
+
+    def test_advisory_checker_reports_instead_of_passing(self):
+        result = self.run_script("--only", "check_diagram_presence")
+
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("REPORT check_diagram_presence: advisory", result.stdout)
+        self.assertNotIn("PASS check_diagram_presence", result.stdout)
+
+    def test_fast_profile_runs_to_completion_without_failures(self):
+        result = subprocess.run(
+            [sys.executable, str(SCRIPT), "--profile", "fast"],
+            cwd=str(REPO_ROOT), text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+            check=False, timeout=110,
+        )
+
+        self.assertEqual(result.returncode, 0, result.stdout[-2000:] + result.stderr)
+        self.assertIn("REPORT check_doc_headings", result.stdout)
+        self.assertNotIn("FAIL ", result.stdout)
+
     def test_unknown_check_exits_with_usage_error(self):
         result = self.run_script("--only", "missing_check")
 
