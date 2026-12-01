@@ -96,6 +96,52 @@ The decode phase of generation is memory-bandwidth bound: producing one token re
 
 "The cache math is 2 times layers times KV heads times head dimension times bytes per parameter, per token. For a 70B-class model with 80 layers and head dim 128 in FP16, that is about 2.5 MB per token for MHA, 327 KB for GQA-8, and 40 KB for MQA. Serving cares because decode is memory-bandwidth bound: a smaller cache means bigger batches, more throughput, and lower cost per token. That is why most modern open models ship with GQA."
 
+## Architecture Diagrams
+
+The first diagram shows how the three variants differ: the same four query heads, with four, two, or one shared K/V head. The second shows where the KV-cache sits in one decode step, which is why the K/V head count sets both memory size and bandwidth.
+
+```mermaid
+flowchart LR
+    subgraph MHA["MHA: 4 query heads, 4 K/V heads"]
+        mq1["Q1"] --> mk1["K/V 1"]
+        mq2["Q2"] --> mk2["K/V 2"]
+        mq3["Q3"] --> mk3["K/V 3"]
+        mq4["Q4"] --> mk4["K/V 4"]
+    end
+    subgraph GQA["GQA: 4 query heads, 2 K/V heads"]
+        gq1["Q1"] --> gk1["K/V group 1"]
+        gq2["Q2"] --> gk1
+        gq3["Q3"] --> gk2["K/V group 2"]
+        gq4["Q4"] --> gk2
+    end
+    subgraph MQA["MQA: 4 query heads, 1 K/V head"]
+        sq1["Q1"] --> sk["K/V shared"]
+        sq2["Q2"] --> sk
+        sq3["Q3"] --> sk
+        sq4["Q4"] --> sk
+    end
+```
+*Query-to-K/V head mapping. GQA with G groups interpolates between the two ends.*
+
+```mermaid
+flowchart TD
+    Tok["New token hidden state"] --> QP["Query projection: H query heads"]
+    Tok --> KVP["K/V projection: H_kv heads"]
+    KVP --> App["Append new K and V to the KV-cache"]
+    App --> Cache["KV-cache in GPU memory, size scales with H_kv"]
+    Cache --> Attn["Attention: each query head reads its group's K and V"]
+    QP --> Attn
+    Attn --> Out["Next-token logits"]
+```
+*One decode step. The cache read is the memory-bandwidth cost that fewer K/V heads reduce.*
+
+## Diagrams
+
+Standalone diagram sources in the shared GenAI diagram folder:
+
+- [KV-cache flow](../../diagrams/kv_cache_flow.mmd) - shows a prompt going through prefill, KV-cache generation, decode, and token streaming.
+- [Paged KV-cache](../../diagrams/kv_cache_paged.mmd) - shows PagedAttention: logical blocks per request, page tables, a shared prefix block with copy-on-write, and eviction under memory pressure.
+
 ## 10. Cross-links
 
 - GenAI concepts: [Streaming & KV-Cache](../streaming-kv-cache/), [LLM Inference Serving](../inference-serving/)
