@@ -66,7 +66,8 @@ def load_allowlist(path: Path) -> Dict[str, str]:
     try:
         text = path.read_text(encoding="utf-8")
     except OSError as error:
-        raise SystemExit("unit-structure: cannot read allowlist %s: %s" % (path, error.strerror or error))
+        print("unit-structure: cannot read allowlist %s: %s" % (path, error.strerror or error), file=sys.stderr)
+        raise SystemExit(2)
     for raw in text.splitlines():
         line = raw.strip()
         if not line or line.startswith("#"):

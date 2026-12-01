@@ -83,7 +83,7 @@ class UnitStructureTest(unittest.TestCase):
     def test_missing_allowlist_file_is_a_clean_error(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             result = self.run_script(Path(tmp), "--allowlist", str(Path(tmp) / "nope.txt"))
-            self.assertNotEqual(0, result.returncode)
+            self.assertEqual(2, result.returncode)
             self.assertIn("cannot read allowlist", result.stderr)
             self.assertNotIn("Traceback", result.stderr)
 
