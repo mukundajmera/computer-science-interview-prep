@@ -31,7 +31,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import check_doc_headings as headings_mod  # noqa: E402
 import check_unit_structure as structure_mod  # noqa: E402
 
-NAME_RE = re.compile(r"^[a-z0-9][a-z0-9-]*$")
+NAME_RE = re.compile(r"[a-z0-9][a-z0-9-]*")
 SMALL_WORDS = {"and", "of", "to", "vs", "the", "a", "an", "in", "for", "on", "or"}
 ACRONYMS = {"api", "hld", "lld", "qps", "sla", "slo", "rag", "llm", "cap", "uml", "cdn", "db",
             "ai", "genai", "faq", "qa", "id", "ui", "sql", "http", "grpc", "tcp"}
@@ -123,9 +123,15 @@ def main(argv: Sequence[str] | None = None) -> int:
         print("scaffold-unit: unknown section %r; choose one of: %s"
               % (args.section, ", ".join(structure_mod.SECTIONS)), file=sys.stderr)
         return 2
-    if not NAME_RE.match(args.name):
+    if not NAME_RE.fullmatch(args.name):
         print("scaffold-unit: bad unit name %r; use lowercase letters, digits and hyphens" % args.name,
               file=sys.stderr)
+        return 2
+    if not 0.0 <= args.threshold <= 1.0:
+        print("scaffold-unit: --threshold must be between 0 and 1, got %s" % args.threshold, file=sys.stderr)
+        return 2
+    if args.min_units < 0:
+        print("scaffold-unit: --min-units must not be negative, got %d" % args.min_units, file=sys.stderr)
         return 2
     root = args.root.resolve()
     if not root.is_dir():

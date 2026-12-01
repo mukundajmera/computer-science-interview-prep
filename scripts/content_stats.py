@@ -30,6 +30,8 @@ IGNORED_DIRS = {"test_helpers", "tools", "__pycache__", "node_modules", "diagram
 TRACK_RE = re.compile(r"^v[123](?:[-_].*)?$")
 FENCE_RE = re.compile(r"^[ \t]*(?:```|~~~)[ \t]*mermaid\b", re.MULTILINE | re.IGNORECASE)
 TEST_NAME_RE = re.compile(r"(^test_.*\.py$|.*_test\.py$|.*Test\.java$|.*Tests\.java$|^Test.*\.java$)")
+# TestHelper.java, TestUtils.java and similar support classes start with "Test" but hold no tests.
+TEST_SUPPORT_RE = re.compile(r"^Test.*(Helper|Helpers|Util|Utils|Data|Fixture|Fixtures|Base|Support)\.java$")
 
 
 def hidden(parts: Sequence[str]) -> bool:
@@ -48,15 +50,21 @@ def unit_stats(unit: Path) -> Dict[str, int]:
             if TRACK_RE.match(path.name) and len(parts) == 2 and parts[0] in ("java", "python"):
                 stats["tracks"] += 1
             continue
-        if path.suffix == ".mmd":
+        if not path.is_file():
+            continue  # broken symlink or special file
+        if path.suffix.lower() == ".mmd":
             stats["diagrams"] += 1
         elif path.suffix.lower() == ".md":
-            text = path.read_text(encoding="utf-8", errors="replace")
+            try:
+                text = path.read_text(encoding="utf-8", errors="replace")
+            except OSError as error:
+                print("content-stats: cannot read %s: %s" % (path, error.strerror or error), file=sys.stderr)
+                raise SystemExit(2)
             stats["diagrams"] += len(FENCE_RE.findall(text))
             if len(parts) == 1:
                 stats["docs"] += 1
                 stats["words"] += len(text.split())
-        if TEST_NAME_RE.match(path.name):
+        if TEST_NAME_RE.match(path.name) and not TEST_SUPPORT_RE.match(path.name):
             stats["tests"] += 1
     return stats
 
@@ -80,7 +88,11 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     parser.add_argument("--root", type=Path, default=Path.cwd(), help="Repository root.")
     parser.add_argument("--format", choices=("text", "json"), default="text", help="Output format.")
     args = parser.parse_args(argv if argv is not None else sys.argv[1:])
-    stats = collect(args.root.resolve())
+    root = args.root.resolve()
+    if not root.is_dir():
+        print("content-stats: root %s is not a directory" % root, file=sys.stderr)
+        return 2
+    stats = collect(root)
     if args.format == "json":
         print(json.dumps(stats, indent=2, sort_keys=True))
         return 0

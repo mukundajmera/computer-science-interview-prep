@@ -77,6 +77,43 @@ class ContentStatsTests(unittest.TestCase):
         self.assertEqual(json.loads(raw)["04-hld-projects"]["units"], 1)
         self.assertEqual(before, after)
 
+    def test_nonexistent_root_exits_two(self):
+        import contextlib
+        err = io.StringIO()
+        with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stderr(err):
+            code, _text = run(Path(tmp) / "absent")
+        self.assertEqual(code, 2)
+        self.assertIn("not a directory", err.getvalue())
+
+    def test_broken_symlink_is_skipped(self):
+        import os
+        with tempfile.TemporaryDirectory() as tmp:
+            write(tmp, "04-hld-projects/a/PROBLEM.md", "one two")
+            link = Path(tmp) / "04-hld-projects/a/GONE.md"
+            try:
+                os.symlink(str(Path(tmp) / "missing-target.md"), str(link))
+            except (OSError, NotImplementedError):
+                self.skipTest("symlinks not available")
+            stats = cs.collect(Path(tmp))["04-hld-projects"]
+        self.assertEqual(stats["docs"], 1)
+
+    def test_uppercase_mmd_counts_as_a_diagram(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            write(tmp, "04-hld-projects/a/PROBLEM.md", "one")
+            write(tmp, "04-hld-projects/a/diagrams/Arch.MMD", "graph TD")
+            stats = cs.collect(Path(tmp))["04-hld-projects"]
+        self.assertEqual(stats["diagrams"], 1)
+
+    def test_test_support_classes_are_not_counted_as_tests(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            write(tmp, "04-hld-projects/a/PROBLEM.md", "one")
+            for name in ("TestHelper.java", "TestUtils.java", "TestData.java", "TestFixtures.java"):
+                write(tmp, "04-hld-projects/a/java/tests/" + name)
+            write(tmp, "04-hld-projects/a/java/tests/TestParking.java")
+            write(tmp, "04-hld-projects/a/java/tests/ParkingTest.java")
+            stats = cs.collect(Path(tmp))["04-hld-projects"]
+        self.assertEqual(stats["tests"], 2)
+
 
 if __name__ == "__main__":
     unittest.main()

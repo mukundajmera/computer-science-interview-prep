@@ -322,21 +322,27 @@ class MarkdownLinkCheckerTest(unittest.TestCase):
         self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
         self.assertIn("missing-anchor", result.stdout)
 
-    @unittest.expectedFailure
-    def test_known_gap_link_text_in_heading_uses_visible_text_only(self):
+    def test_link_text_in_heading_uses_visible_text_only(self):
         # GitHub builds the anchor from the visible text ("link-text-heading").
-        # The checker currently keeps the URL text too. Documented, not fixed here:
-        # scripts/check_markdown_links.py is outside this task's allowed files.
         result = self.run_anchor_case(
             "# Target\n\n## [Link text](http://example.com/x) heading\n",
             ["link-text-heading"],
         )
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
-    @unittest.expectedFailure
-    def test_known_gap_combining_marks_are_kept_in_anchors(self):
+    def test_reference_and_image_links_in_heading_use_visible_text(self):
+        result = self.run_anchor_case(
+            "# Target\n\n## [Ref text][r] and ![alt](pic.png) end\n\n[r]: http://example.com\n",
+            ["ref-text-and-alt-end"],
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_decomposed_accent_is_kept_in_anchor(self):
+        result = self.run_anchor_case("# Target\n\n## Cafe\u0301 menu\n", ["cafe\u0301-menu"])
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_combining_marks_are_kept_in_anchors(self):
         # GitHub keeps combining marks (Devanagari vowel signs, decomposed accents).
-        # The checker currently drops them. Documented, not fixed here.
         result = self.run_anchor_case(
             "# Target\n\n## \u0928\u092e\u0938\u094d\u0924\u0947 \u0926\u0941\u0928\u093f\u092f\u093e\n",
             ["\u0928\u092e\u0938\u094d\u0924\u0947-\u0926\u0941\u0928\u093f\u092f\u093e"],

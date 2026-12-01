@@ -117,10 +117,19 @@ class ScaffoldUnitTest(unittest.TestCase):
             bad_section = run_script(root, "--section", "99-nope", "--name", "x")
             self.assertEqual(bad_section.returncode, 2)
             self.assertIn("unknown section", bad_section.stderr)
-            for name in ("Bad Name", "../escape", "-lead", "UPPER"):
+            for name in ("Bad Name", "../escape", "-lead", "UPPER", "trailing\n"):
                 bad_name = run_script(root, "--section", SECTION, "--name=" + name)
                 self.assertEqual(bad_name.returncode, 2, name)
                 self.assertIn("bad unit name", bad_name.stderr)
+
+    def test_threshold_and_min_units_are_range_checked(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            for flag, value in (("--threshold", "1.5"), ("--threshold", "-0.1"), ("--min-units", "-1")):
+                result = run_script(Path(tmp), "--section", SECTION, "--name", "x", flag, value)
+                self.assertEqual(result.returncode, 2, flag + value)
+                self.assertIn("must", result.stderr)
+            ok = run_script(Path(tmp), "--section", SECTION, "--name", "x", "--threshold", "1")
+            self.assertEqual(ok.returncode, 0, ok.stderr)
 
     def test_missing_root_exits_two(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

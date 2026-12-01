@@ -122,6 +122,23 @@ class CliTest(unittest.TestCase):
             self.assertEqual(result.returncode, 2)
             self.assertIn("cannot read allowlist", result.stderr)
 
+    def test_undecodable_allowlist_exits_two(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            allow = Path(tmp) / "allow.txt"
+            allow.write_bytes(b"\xff\xfe\x00bad\n")
+            result = run_script(Path(tmp), "--allowlist", str(allow))
+            self.assertEqual(result.returncode, 2)
+            self.assertIn("cannot read allowlist", result.stderr)
+
+    def test_directory_named_like_markdown_is_skipped(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "weird.md").mkdir()
+            write(root, "ok.md", "Fine.\n")
+            result = run_script(root)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn("checked 1 files", result.stdout)
+
     def test_missing_root_exits_two(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             result = run_script(Path(tmp) / "absent")

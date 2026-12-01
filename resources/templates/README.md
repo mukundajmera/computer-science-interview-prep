@@ -82,7 +82,7 @@ Audit notes:
 
 - Before this audit the table above listed 17 of the 19 templates. `curriculum-evidence-contract.md` and `distributed-systems-architecture-rubric.md` were missing and are now listed.
 - The authoring (pack and concept) templates were filed under "Interview Practice Templates". They are scaffolds for authors, so they now have their own table.
-- Only the practice templates are linked from study plans. Pack templates have no inbound links from other documents; the contributor playbook links only the evidence contract.
+- Only the practice templates are linked from study plans. Pack templates have no inbound links from other learner-facing documents; the contributor playbook links only the evidence contract.
 
 ---
 
