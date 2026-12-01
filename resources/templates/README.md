@@ -19,6 +19,17 @@ Blank templates for practice. Use these to structure your interview answers.
 |----------|---------|------|
 | 🏗️ **LLD Practice** | Time-boxed rubric, scoring, and checklist for LLD interviews | [practice-lld.md](practice-lld.md) |
 | 🌐 **HLD Practice** | Time-boxed rubric, scoring, and checklist for HLD interviews | [practice-hld.md](practice-hld.md) |
+| 💬 **Salary Negotiation Practice** | Time-boxed rubric, scoring, and checklist for offer-stage negotiation drills | [practice-salary-negotiation.md](practice-salary-negotiation.md) |
+| 🧾 **Salary Negotiation Mock Scorecard** | Structured worksheet for logging rounds, risks, and debrief actions | [salary-negotiation-mock-scorecard.md](salary-negotiation-mock-scorecard.md) |
+| 🧠 **HLD Core Concepts Practice** | Time-boxed rubric for CAP/sharding/hashing/capacity judgment drills | [practice-hld-core-concepts.md](practice-hld-core-concepts.md) |
+| 🤖 **GenAI HLD Practice** | Time-boxed rubric, scoring, and checklist for GenAI SD interviews | [practice-genai-hld.md](practice-genai-hld.md) |
+
+### 🧰 Authoring Templates (for people adding or reviewing content)
+
+These are not learner worksheets. They list the files and sections a new unit must have. Pick the one that matches the unit type.
+
+| Template | Purpose | Link |
+|----------|---------|------|
 | 🧱 **HLD Concept Pack** | Canonical structure for distributed-systems concept pages | [hld-concept-template.md](hld-concept-template.md) |
 | 🌐 **HLD Project Pack** | Required files and sections for full HLD case studies | [hld-project-pack-template.md](hld-project-pack-template.md) |
 | 🏗️ **LLD Project Pack** | Required files and sections for LLD project packs | [lld-project-pack-template.md](lld-project-pack-template.md) |
@@ -26,10 +37,8 @@ Blank templates for practice. Use these to structure your interview answers.
 | 🤖 **GenAI Concept Pack** | Required structure for GenAI concept docs | [genai-concept-template.md](genai-concept-template.md) |
 | 🧩 **GenAI LLD Project Pack** | Required structure for GenAI LLD project packs | [genai-lld-project-template.md](genai-lld-project-template.md) |
 | 🧠 **GenAI HLD Project Pack** | Required structure for GenAI HLD project packs | [genai-hld-project-template.md](genai-hld-project-template.md) |
-| 💬 **Salary Negotiation Practice** | Time-boxed rubric, scoring, and checklist for offer-stage negotiation drills | [practice-salary-negotiation.md](practice-salary-negotiation.md) |
-| 🧾 **Salary Negotiation Mock Scorecard** | Structured worksheet for logging rounds, risks, and debrief actions | [salary-negotiation-mock-scorecard.md](salary-negotiation-mock-scorecard.md) |
-| 🧠 **HLD Core Concepts Practice** | Time-boxed rubric for CAP/sharding/hashing/capacity judgment drills | [practice-hld-core-concepts.md](practice-hld-core-concepts.md) |
-| 🤖 **GenAI HLD Practice** | Time-boxed rubric, scoring, and checklist for GenAI SD interviews | [practice-genai-hld.md](practice-genai-hld.md) |
+| 📐 **Curriculum Evidence Contract** | Shared rules for levels, scope, assumptions versus facts, and provenance that every authoring template follows | [curriculum-evidence-contract.md](curriculum-evidence-contract.md) |
+| 🏛️ **Distributed Systems Architecture Rubric** | Staff-level scoring bands for consensus, transactions, sharding, time and overload | [distributed-systems-architecture-rubric.md](distributed-systems-architecture-rubric.md) |
 
 ### 🏆 Coach Answers
 
@@ -43,6 +52,37 @@ Example "strong answer" outlines for flagship problems — hidden by default in 
 | URL Shortener | HLD | [solutions/hld-url-shortener.md](../../solutions/hld-url-shortener.md) |
 | Core Concepts Scaling Judgment | HLD Concept Drill | [solutions/hld-core-concepts-scaling-judgment.md](../../solutions/hld-core-concepts-scaling-judgment.md) |
 | Document Q&A (RAG) | GenAI HLD | [solutions/genai-hld-document-qa-rag.md](../../solutions/genai-hld-document-qa-rag.md) |
+
+---
+
+## 🗺️ Which Template Applies to Which Unit Type
+
+This audit lists all 19 templates in this folder (this README is the 20th file). Each row names where the template is meant to be used.
+
+| Unit type or activity | Folder | Template |
+|-----------------------|--------|----------|
+| Practice an LLD problem | `02-lld-projects/` | [lld-template.md](lld-template.md), [practice-lld.md](practice-lld.md) |
+| Practice an HLD problem | `04-hld-projects/` | [hld-template.md](hld-template.md), [practice-hld.md](practice-hld.md) |
+| Practice a concept drill | `03-hld-concepts/`, `00-theory/` | [practice-hld-core-concepts.md](practice-hld-core-concepts.md) |
+| Practice a GenAI design problem | `06-genai-systems/` | [practice-genai-hld.md](practice-genai-hld.md) |
+| Prepare behavioral stories | `resources/interview-tips/` | [behavioral-story-template.md](behavioral-story-template.md) |
+| Practice offer negotiation | `resources/interview-tips/` | [practice-salary-negotiation.md](practice-salary-negotiation.md), [salary-negotiation-mock-scorecard.md](salary-negotiation-mock-scorecard.md) |
+| Author an LLD project pack | `02-lld-projects/<unit>/` | [lld-project-pack-template.md](lld-project-pack-template.md) |
+| Author an HLD project pack | `04-hld-projects/<unit>/` | [hld-project-pack-template.md](hld-project-pack-template.md) |
+| Author an HLD concept page | `03-hld-concepts/<unit>/` | [hld-concept-template.md](hld-concept-template.md) |
+| Author a coding pattern pack | `05-coding-problems/` | [coding-pattern-pack-template.md](coding-pattern-pack-template.md) |
+| Author a GenAI concept page | `06-genai-systems/00-concepts/<unit>/` | [genai-concept-template.md](genai-concept-template.md) |
+| Author a GenAI LLD project | `06-genai-systems/01-llm-lld-projects/<unit>/` | [genai-lld-project-template.md](genai-lld-project-template.md) |
+| Author a GenAI HLD project | `06-genai-systems/02-llm-hld-projects/<unit>/` | [genai-hld-project-template.md](genai-hld-project-template.md) |
+| Review any learner-facing topic | any unit | [topic-review-rubric.md](topic-review-rubric.md) |
+| Check shared curriculum rules | any authoring change | [curriculum-evidence-contract.md](curriculum-evidence-contract.md) |
+| Score a staff-level distributed systems answer | HLD practice | [distributed-systems-architecture-rubric.md](distributed-systems-architecture-rubric.md) |
+
+Audit notes:
+
+- Before this audit the table above listed 17 of the 19 templates. `curriculum-evidence-contract.md` and `distributed-systems-architecture-rubric.md` were missing and are now listed.
+- The authoring (pack and concept) templates were filed under "Interview Practice Templates". They are scaffolds for authors, so they now have their own table.
+- Only the practice templates are linked from study plans. Pack templates have no inbound links from other documents; the contributor playbook links only the evidence contract.
 
 ---
 
