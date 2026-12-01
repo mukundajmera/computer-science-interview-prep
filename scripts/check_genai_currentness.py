@@ -8,7 +8,8 @@ import json
 import re
 import sys
 from dataclasses import asdict, dataclass
-from datetime import date
+from collections import Counter
+from datetime import date, timedelta
 from pathlib import Path
 from typing import Sequence
 
@@ -455,10 +456,67 @@ def compare(root: Path) -> tuple[list[Finding], dict[str, int]]:
     return findings, summary
 
 
+URL_RE = re.compile(r"https?://\S+")
+
+
+def ledger_report(
+    rows_by_path: dict[str, list[dict[str, str]]],
+    today: date,
+    stale_days: int = 90,
+    bulk_min_rows: int = 20,
+    due_soon_days: int = 30,
+) -> dict[str, int]:
+    """Count ledger rows by evidence quality and review timing. Never changes any date.
+
+    source-verified  status is validated, primary_source has an http(s) URL, verified_on is a date
+    unverified       any other row (watchlist, refresh-needed, deferred, no URL, or no valid date)
+    stale            verified_on is more than stale_days before today
+    bulk-dated       verified_on is shared by at least bulk_min_rows rows (a bulk stamp, not a
+                     per-claim check)
+    review_due_*     review_due already passed, or falls within due_soon_days from today
+    """
+    rows = [row for group in rows_by_path.values() for row in group]
+    verified_dates = Counter(row["verified_on"] for row in rows)
+    report = {
+        "rows": len(rows),
+        "source-verified": 0,
+        "unverified": 0,
+        "stale": 0,
+        "bulk-dated": 0,
+        "review-due-overdue": 0,
+        "review-due-soon": 0,
+        "review-due-later": 0,
+        "review-due-invalid": 0,
+    }
+    for row in rows:
+        verified_on = parse_date(row["verified_on"])
+        review_due = parse_date(row["review_due"])
+        if row["status"].lower() == "validated" and URL_RE.search(row["primary_source"]) and verified_on:
+            report["source-verified"] += 1
+        else:
+            report["unverified"] += 1
+        if verified_on is not None and verified_on < today - timedelta(days=stale_days):
+            report["stale"] += 1
+        if verified_dates[row["verified_on"]] >= bulk_min_rows:
+            report["bulk-dated"] += 1
+        if review_due is None:
+            report["review-due-invalid"] += 1
+        elif review_due < today:
+            report["review-due-overdue"] += 1
+        elif review_due <= today + timedelta(days=due_soon_days):
+            report["review-due-soon"] += 1
+        else:
+            report["review-due-later"] += 1
+    return report
+
+
 def parse_args(argv: Sequence[str]) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", default=".", help="Repository root to scan.")
     parser.add_argument("--format", choices=("text", "json"), default="text", help="Output format.")
+    parser.add_argument("--report", action="store_true", help="Also print ledger evidence and review-due counts (read-only).")
+    parser.add_argument("--today", help="ISO date to measure against (default: today); for repeatable reports.")
+    parser.add_argument("--stale-days", type=int, default=90, help="Age in days after which verified_on counts as stale.")
     return parser.parse_args(argv)
 
 
@@ -466,15 +524,25 @@ def main(argv: Sequence[str]) -> int:
     args = parse_args(argv)
     root = Path(args.root).resolve()
     findings, summary = compare(root)
+    report = None
+    if args.report:
+        today = parse_date(args.today) if args.today else date.today()
+        if today is None:
+            print("genai-currentness: --today must be an ISO date (YYYY-MM-DD)", file=sys.stderr)
+            return 2
+        ledger_rows, _ledger_findings, _exists = parse_currentness_ledger(root)
+        report = ledger_report(ledger_rows, today, args.stale_days)
 
     if args.format == "json":
-        print(json.dumps({"ok": not findings, "summary": summary, "findings": [asdict(finding) for finding in findings]}, indent=2))
+        print(json.dumps({"ok": not findings, "summary": summary, **({"ledger-report": report} if report else {}), "findings": [asdict(finding) for finding in findings]}, indent=2))
     else:
         print(
             "summary: "
             f"genai-volatile-claim-groups={summary['genai-volatile-claim-groups']} "
             f"genai-hld-interviews={summary['genai-hld-interviews']}"
         )
+        if report is not None:
+            print("ledger-report: " + " ".join(f"{key}={value}" for key, value in report.items()))
         for finding in findings:
             print(f"{finding.kind}: {finding.target}: {finding.path}: {finding.message}")
         if not findings:
