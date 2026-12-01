@@ -12,6 +12,7 @@ from __future__ import annotations
 import argparse
 import importlib.util
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -78,6 +79,9 @@ def run_unit(root: Path, unit: str, timeout: int) -> str:
     except subprocess.TimeoutExpired:
         return "FAIL"
     if result.returncode == NO_TESTS_COLLECTED:
+        return "SKIP"
+    # unittest before Python 3.12 exits 0 when it finds no tests, so read its summary line.
+    if result.returncode == 0 and re.search(r"^Ran 0 tests\b", result.stdout, re.MULTILINE):
         return "SKIP"
     return "PASS" if result.returncode == 0 else "FAIL"
 
