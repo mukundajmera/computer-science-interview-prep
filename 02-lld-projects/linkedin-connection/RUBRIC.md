@@ -35,14 +35,14 @@ the specific operational realities of linkedin-connection?
 
 ## 2. API Design & System Interface (15%)
 
-Evaluates how well the candidate handles api design & system interface specifically for the linkedin-connection architecture.
+Evaluates how well the candidate handles API design & system interface specifically for the linkedin-connection architecture.
 
 - **Excellent (4/4)**: Flawless execution. Proactively fulfills these criteria:
   - Designs clear endpoints for sending/accepting/rejecting requests.
   - Includes endpoints for querying connections with cursor-based pagination.
   - Considers API payload size when returning graph data.
   - Provides bulk endpoints for importing contacts.
-  - Demonstrates absolute mastery of advanced api design & system interface patterns. Requires zero interviewer hints to identify edge cases.
+  - Demonstrates absolute mastery of advanced API design & system interface patterns. Requires zero interviewer hints to identify edge cases.
 
 - **Good (3/4)**: Solid understanding with minor gaps. Covers the main
 requirements listed above but might miss nuances. Needs slight prompting to
@@ -53,7 +53,7 @@ heavily on interviewer hints. The approach is naive or tightly coupled,
 struggling with complex trade-offs.
 
 - **Poor (1/4)**: Significant flaws. Fails to complete core requirements.
-Fundamental misunderstanding of api design & system interface concepts. Design
+Fundamental misunderstanding of API design & system interface concepts. Design
 would fail catastrophically in production.
 
 **Interviewer Focus**: Pay close attention to how they justify their decisions

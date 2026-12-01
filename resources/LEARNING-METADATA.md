@@ -43,7 +43,7 @@ Inline lists (`tags: [a, b]`) and block lists (as above) are both accepted.
 ## Tooling
 
 - `apps/portal/src/content/learning-metadata.ts` parses the block at build
-  time (hand-written parser, no yaml package).
+  time (hand-written parser, no YAML package).
 - `apps/portal/src/content/registry.ts` exposes the parsed metadata through
   `getLearningMetadataByPath()` / `getLearningMetadataForPath()`.
 - `scripts/check_learning_metadata.py` validates every frontmatter block in

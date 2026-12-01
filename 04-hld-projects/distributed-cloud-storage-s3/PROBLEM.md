@@ -1,6 +1,6 @@
 # Problem Statement: Distributed Cloud Storage (S3)
 
-## System to Design
+## Problem Statement
 Design a distributed object storage system similar to Amazon S3.
 
 ## Core User Value

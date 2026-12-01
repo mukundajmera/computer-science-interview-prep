@@ -29,7 +29,7 @@ Design a brokerage platform that shows near-real-time prices and lets users plac
 
 - 20M DAU.
 - 5M+ orders/day.
-- 100K+ concurrent websocket subscribers during market open.
+- 100K+ concurrent WebSocket subscribers during market open.
 - Highly bursty traffic around open, close, and major news events.
 
 ### Out of Scope

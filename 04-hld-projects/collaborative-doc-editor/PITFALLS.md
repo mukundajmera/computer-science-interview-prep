@@ -7,7 +7,7 @@ Low-latency delivery does not guarantee convergence under concurrent edits.
 Without base version/op IDs, server cannot safely transform or reject stale edits.
 
 ## 3. Single Node Session Assumption
-A single websocket node becomes a bottleneck and availability risk.
+A single WebSocket node becomes a bottleneck and availability risk.
 
 ## 4. Missing Replay-on-Reconnect
 Clients reconnecting without replay drift from canonical state.

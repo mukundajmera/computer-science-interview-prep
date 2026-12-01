@@ -1,6 +1,6 @@
 # Problem Statement: Token Streaming Server
 
-## Overview
+## Problem Statement
 
 Modern LLM generation often takes several seconds to complete, making low-latency user experiences dependent on streaming partial responses as they are generated. The **Token Streaming Server** bridges asynchronous token generation (the LLM engine) and HTTP clients expecting Server-Sent Events (SSE). It handles buffering, connectivity events, and lifecycle management for a single generation request.
 

@@ -5,7 +5,7 @@ The foundational message queue implementation handles basic pub/sub, partitioned
 
 ### 1. Dynamic Partition Reassignment and Rebalancing
 Currently, if a broker node is added to the cluster to handle increased load, existing partitions are not automatically moved to utilize the new hardware.
-- **Action Item:** Implement a cluster management component (historically reliant on Zookeeper, but moving towards internal Raft consensus like KRaft) that continuously monitors node health, CPU, and disk utilization. We need algorithms to gracefully migrate partition replicas from hot nodes to underutilized nodes without interrupting client read/write operations.
+- **Action Item:** Implement a cluster management component (historically reliant on ZooKeeper, but moving towards internal Raft consensus like KRaft) that continuously monitors node health, CPU, and disk utilization. We need algorithms to gracefully migrate partition replicas from hot nodes to underutilized nodes without interrupting client read/write operations.
 - **Trade-off:** Data migration consumes massive network bandwidth and disk I/O. We must implement strict throttling mechanisms to ensure that rebalancing does not starve active producers and consumers of network resources, potentially impacting real-time Service Level Agreements (SLAs).
 
 ### 2. Tiered Storage for Infinite Retention

@@ -16,8 +16,8 @@ Grouped by the level at which a strong answer becomes expected, with the directi
 
 ## Senior level
 
-1. **How do we scale to millions of websocket connections?**
-   - **Expected direction:** Use regional websocket gateways, session sharding by document ID, and connection fanout isolation. The sizing driver is egress fanout (~10 GB/s peak from 200K active docs x 50 connections each), so gateways partition by document and scale horizontally; operation processing is a separate tier.
+1. **How do we scale to millions of WebSocket connections?**
+   - **Expected direction:** Use regional WebSocket gateways, session sharding by document ID, and connection fanout isolation. The sizing driver is egress fanout (~10 GB/s peak from 200K active docs x 50 connections each), so gateways partition by document and scale horizontally; operation processing is a separate tier.
 
 2. **How do we support >100 viewers on a hot document?**
    - **Expected direction:** Split active editor and passive viewer channels; preserve writer constraints. Viewers receive a cheaper read-only stream (batched ops, no cursor per viewer, possibly slight delay); the 50-connection fanout assumption holds for editors, while viewer scale is handled by a broadcast tier that never touches the write path.

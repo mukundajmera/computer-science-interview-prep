@@ -1,6 +1,6 @@
 # E-commerce Backend - Problem Statement
 
-## Overview
+## Problem Statement
 Design a scalable e-commerce backend similar to Amazon that supports product catalog, shopping cart, order management, inventory control, and payment processing.
 
 ---

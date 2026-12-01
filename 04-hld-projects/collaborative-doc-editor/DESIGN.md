@@ -395,7 +395,7 @@ To guarantee correctness during chaotic events, we outline the exact state owner
 - [x] I skipped clarifying requirements (Addressed: Defined real-time, offline, and durability requirements).
 - [x] I did estimates that did not influence design (Addressed: Connected 10M sockets to memory requirements).
 - [x] I assumed single-writer semantics (Addressed: Deep dive on CRDT/OT concurrent writes).
-- [x] I treated websocket delivery order as global consistency (Addressed: Explained server sequencing and conflict resolution).
+- [x] I treated WebSocket delivery order as global consistency (Addressed: Explained server sequencing and conflict resolution).
 - [x] I missed reconnect replay protocol (Addressed: Included `last_seen_op_id` and State Vector sync).
 - [x] I did not mention failure handling (Addressed: Detailed node crash and partition recovery).
 - [x] I did not articulate trade-offs explicitly (Addressed: Table provided).

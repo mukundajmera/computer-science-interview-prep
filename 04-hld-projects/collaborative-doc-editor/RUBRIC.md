@@ -26,7 +26,7 @@
 
 ### 3. API Design
 - **1:** No realtime contract.
-- **3:** Basic REST and websocket endpoint.
+- **3:** Basic REST and WebSocket endpoint.
 - **5:** Operation frame semantics, replay token, and error handling defined.
 
 ### 4. Data Model

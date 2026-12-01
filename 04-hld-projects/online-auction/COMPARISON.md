@@ -28,7 +28,7 @@ Compares the options [DESIGN.md](./DESIGN.md) already names for each contested d
 
 | Candidate | Behavior | Liability | Result |
 |---------|-------------|-------|----------|
-| Async outbox/fanout | Bid transaction writes an outbox row; workers deliver websocket updates and notifications | Notifications lag under worker backlog | Chosen - bid p99 (<200ms) never waits on a notification provider |
+| Async outbox/fanout | Bid transaction writes an outbox row; workers deliver WebSocket updates and notifications | Notifications lag under worker backlog | Chosen - bid p99 (<200ms) never waits on a notification provider |
 | Synchronous notify on bid | Bid call blocks until watchers are told | A slow channel inflates bid latency and couples availability | Rejected - violates the latency and failure-isolation targets |
 
 ## Multi-region writes

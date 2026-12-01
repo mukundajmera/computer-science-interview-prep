@@ -322,7 +322,7 @@ Here are the flows that make up the system:
 - **Variant 4 (Continuous Recrawl):** Implement adaptive freshness scoring. Pages that change frequently (e.g., news homepages) get shorter `next_fetch_at` intervals compared to static archives.
 - **Variant 5 (Video/Image Processing):** Add a sidecar pipeline where the parser extracts image/video URLs, pushing them to a separate specialized queue that uses different download workers with higher memory/bandwidth capacities, avoiding blocking standard HTML fetchers.
 - **Variant 6 (Deep Web Crawling):** Integrate an authenticated session manager that injects valid cookies and handles form submissions for specific configured domains, significantly increasing crawling depth at the cost of operational complexity.
-- **Variant 7 (Javascript Rendering):** Instead of parsing raw HTML, route high-priority dynamic pages to a headless browser pool (e.g., Puppeteer) which renders the page before extracting the links.
+- **Variant 7 (JavaScript Rendering):** Instead of parsing raw HTML, route high-priority dynamic pages to a headless browser pool (e.g., Puppeteer) which renders the page before extracting the links.
 - **Variant 8 (Cost-optimized startup):** Replace Cassandra/S3 with a unified PostgreSQL database using JSONB for metadata and a simple local disk or low-tier object storage, scaling down queueing to basic Redis lists until growth dictates Mercator.
 
 ---

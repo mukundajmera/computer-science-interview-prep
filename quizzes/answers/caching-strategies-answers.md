@@ -45,7 +45,7 @@
 **Explanation:** Redis Cluster intentionally avoids a standard consistent hashing ring. Instead, it statically partitions the keyspace into exactly 16,384 hash slots, mapping keys to slots using `CRC16(key) mod 16384`. Nodes are assigned a subset of these slots.
 **Distractor breakdowns:**
 - *A (Consistent hashing ring):* While common in other systems (like Cassandra or Memcached clients), Redis Cluster explicitly chose slots to simplify resharding and explicit node assignment.
-- *C (External coordinator):* Redis Cluster uses a peer-to-peer gossip protocol for state coordination, specifically avoiding external dependencies like Zookeeper.
+- *C (External coordinator):* Redis Cluster uses a peer-to-peer gossip protocol for state coordination, specifically avoiding external dependencies like ZooKeeper.
 - *D (Alphabetically):* Keys are hashed to ensure uniform distribution, not sorted alphabetically which would cause severe hotspots.
 
 ### Question 7

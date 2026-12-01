@@ -1,6 +1,6 @@
 # Distributed Workflow Orchestrator - Problem Statement
 
-## Problem Context
+## Problem Statement
 
 Modern microservice architectures often involve complex, long-running business processes that span multiple independent services. Examples include order fulfillment, user onboarding, or CI/CD pipelines. Managing these distributed transactions requires handling failures, retries, state persistence, and coordination across boundaries. A Distributed Workflow Orchestrator provides a reliable platform for defining, executing, and monitoring these stateful workflows.
 

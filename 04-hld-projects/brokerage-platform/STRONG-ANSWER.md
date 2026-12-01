@@ -8,7 +8,7 @@ Say: "I will optimize the design around correctness of orders, positions, and au
 - Set consistency priority for order state.
 
 ## 5-10 min: Estimates
-- Model peak websocket subscribers at market open.
+- Model peak WebSocket subscribers at market open.
 - Estimate daily order volume and retry amplification.
 
 ## 10-15 min: API + Entities
@@ -25,5 +25,5 @@ Say: "I will optimize the design around correctness of orders, positions, and au
 3. Replay and reconciliation safety.
 
 ## 40-45 min: Trade-offs + Wrap
-- Chosen now: low-latency websocket fanout and strongly consistent order transitions.
+- Chosen now: low-latency WebSocket fanout and strongly consistent order transitions.
 - Revisit trigger: if reconciliation lag or pending-state tail grows above SLO.

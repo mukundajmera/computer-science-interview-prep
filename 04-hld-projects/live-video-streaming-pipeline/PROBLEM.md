@@ -1,6 +1,6 @@
 # Live Video Streaming Pipeline - Problem Statement
 
-## 1. Description
+## 1. Problem Statement
 Design a live video streaming pipeline capable of ingesting video from thousands of live creators and distributing it to millions of concurrent viewers globally with low glass-to-glass latency. The system should support platforms similar to Twitch or YouTube Live.
 
 ## 2. Core User Value
