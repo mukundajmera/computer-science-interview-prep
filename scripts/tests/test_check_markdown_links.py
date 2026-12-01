@@ -333,9 +333,25 @@ class MarkdownLinkCheckerTest(unittest.TestCase):
     def test_reference_and_image_links_in_heading_use_visible_text(self):
         result = self.run_anchor_case(
             "# Target\n\n## [Ref text][r] and ![alt](pic.png) end\n\n[r]: http://example.com\n",
-            ["ref-text-and-alt-end"],
+            ["ref-text-and--end"],
         )
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_badge_link_in_heading_vanishes_from_the_anchor(self):
+        # GitHub: "# Awesome React [![Awesome](badge.svg)](url)" has the anchor "awesome-react-".
+        result = self.run_anchor_case(
+            "# Target\n\n## Awesome React [![Awesome](badge.svg)](https://github.com/sindresorhus/awesome)\n",
+            ["awesome-react-"],
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_badge_url_does_not_leak_into_the_anchor(self):
+        result = self.run_anchor_case(
+            "# Target\n\n## Awesome React [![Awesome](badge.svg)](https://github.com/x/y)\n",
+            ["awesome-react-awesomehttpsgithubcomxy"],
+        )
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("missing-anchor", result.stdout)
 
     def test_decomposed_accent_is_kept_in_anchor(self):
         result = self.run_anchor_case("# Target\n\n## Cafe\u0301 menu\n", ["cafe\u0301-menu"])
