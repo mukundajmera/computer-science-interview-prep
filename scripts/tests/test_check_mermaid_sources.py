@@ -1,3 +1,4 @@
+import os
 import subprocess
 import sys
 import tempfile
@@ -107,6 +108,79 @@ class MermaidSourcesCheckerTest(unittest.TestCase):
 
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn("mermaid-sources: ok (1 files)", result.stdout)
+
+    def run_render(self, root: Path, mmdc: str):
+        env = dict(os.environ, MMDC_PATH=mmdc)
+        return subprocess.run(
+            [sys.executable, str(SCRIPT), "--root", str(root), "--render-all"],
+            text=True,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            env=env,
+            check=False,
+        )
+
+    def fake_mmdc(self, directory: Path) -> str:
+        path = directory / "fake-mmdc"
+        path.write_text(
+            "#!/bin/sh\n"
+            "[ \"$1\" = \"-V\" ] && exit 0\n"
+            "if grep -q BROKEN \"$2\"; then echo 'Parse error in diagram' >&2; exit 1; fi\n"
+            "cp \"$2\" \"$4\"\n",
+            encoding="utf-8",
+        )
+        path.chmod(0o755)
+        return str(path)
+
+    def test_render_all_without_mmdc_is_blocked_not_pass(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            init_repo(root)
+            stage_file(root, "a.mmd", b"flowchart TD\n    A --> B\n")
+
+            result = self.run_render(root, str(root / "no-such-mmdc"))
+
+        self.assertEqual(result.returncode, 3, result.stdout + result.stderr)
+        self.assertIn("BLOCKED", result.stdout)
+        self.assertNotIn("mermaid-sources: ok", result.stdout)
+
+    def test_render_all_renders_files_and_fenced_blocks(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            init_repo(root)
+            stage_file(root, "a.mmd", b"flowchart TD\n    A --> B\n")
+            stage_file(root, "doc.md", b"# T\n\n```mermaid\nflowchart TD\n    X --> Y\n```\n\n```python\nx = 1\n```\n")
+            fake = self.fake_mmdc(root)
+
+            result = self.run_render(root, fake)
+
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("mermaid-render: 2/2 diagrams rendered", result.stdout)
+
+    def test_render_all_reports_a_failing_diagram(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            init_repo(root)
+            stage_file(root, "a.mmd", b"flowchart TD\n    A --> B\n")
+            stage_file(root, "doc.md", b"```mermaid\nflowchart TD\n    BROKEN\n```\n")
+            fake = self.fake_mmdc(root)
+
+            result = self.run_render(root, fake)
+
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn("doc.md:1: render-failed: Parse error in diagram", result.stdout)
+        self.assertIn("mermaid-render: 1/2 diagrams rendered", result.stdout)
+
+    def test_default_run_does_not_render(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            init_repo(root)
+            stage_file(root, "a.mmd", b"flowchart TD\n    A --> B\n")
+
+            result = self.run_script(root)
+
+        self.assertEqual(result.returncode, 0)
+        self.assertNotIn("mermaid-render", result.stdout)
 
 
 if __name__ == "__main__":
