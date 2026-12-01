@@ -11,6 +11,7 @@ Thank you for your interest in contributing to the System Design Interview Prep 
 - [📖 Documentation Standards](#-documentation-standards)
 - [🔢 Versioning Approach](#-versioning-approach)
 - [🔄 Pull Request Process](#-pull-request-process)
+- [🛤️ Parallel Work Lanes](#-parallel-work-lanes)
 - [📁 File Naming Conventions](#-file-naming-conventions)
 - [🧪 Testing Requirements](#-testing-requirements)
 - [📜 Code of Conduct](#-code-of-conduct)
@@ -446,6 +447,31 @@ docs: Fix broken links in CONCEPTS.md
 
 fix: Correct time complexity in LRU Cache
 ```
+
+---
+
+## 🛤️ Parallel Work Lanes
+
+Several people (or agents) can work at the same time without conflicts if each change stays in one lane. A lane is a set of files that only one open change should edit at once. There is no CODEOWNERS file; the lanes below are the rule instead.
+
+| Lane | Files | Rule |
+|------|-------|------|
+| Unit docs | One unit folder's documents, for example `04-hld-projects/chat-service/*.md` | One open change per unit |
+| Unit code track | One unit's `java/` or `python/` folder, one language at a time | One open change per unit and language |
+| Coding problem | One folder under `05-coding-problems/problem-bank/` | One open change per problem |
+| Practice assets | One file under `quizzes/`, `flashcards/` or `flashcard-answer-keys/` | One open change per file |
+| Case studies, solutions, theory | One file under `case-studies/`, `solutions/` or `00-theory/` | One open change per file |
+| Portal | `apps/portal/` | Serialized: one open change at a time, because tests and shared components overlap |
+| Hotspots | `README.md` counts, `resources/CONTENT-UI-MAP.md`, inventories and registries, `scripts/`, `.github/workflows/` | Tooling and sync changes only, one at a time |
+
+How to use the map:
+
+1. Name the lane before you start and check that no open pull request already edits the same files.
+2. Keep a change inside its lane. If it needs a hotspot file (a count, an inventory, the UI map), leave that to a separate tooling or sync change.
+3. Two changes in the same lane go one after the other, each starting from the latest `main`.
+4. Changes in different lanes can be reviewed and merged in any order.
+
+The backlog under `docs/backlog/world-class/` uses the same lanes: tasks in one lane are chained with `depends_on`, and each task lists the only files it may touch.
 
 ---
 
