@@ -115,9 +115,9 @@ Not all similar code represents shared domain knowledge. Two functions that coin
 flowchart TD
     Start{"Encountering duplicated or similar code"} --> Instances{"How many times has this logic been written?"}
 
-    Instances -->|First Time (N = 1)| WriteOnce["Write it simply. No abstraction."]
-    Instances -->|Second Time (N = 2)| Tolerate["Tolerate Duplication!\nSimilarities may be accidental.\nWait for requirements to stabilize."]
-    Instances -->|Third Time (N = 3+)| CheckContext{"Do all 3 instances share the same fundamental reason to change?"}
+    Instances -->|"First Time (N = 1)"| WriteOnce["Write it simply. No abstraction."]
+    Instances -->|"Second Time (N = 2)"| Tolerate["Tolerate Duplication!\nSimilarities may be accidental.\nWait for requirements to stabilize."]
+    Instances -->|"Third Time (N = 3+)"| CheckContext{"Do all 3 instances share the same fundamental reason to change?"}
 
     CheckContext -->|No: Different domain reasons| KeepSeparate["Keep separate! Avoid unifying unrelated domains under a leaky generic interface."]
     CheckContext -->|Yes: Shared authoritative concept| RefactorDRY["Refactor: Extract a single clean, well-tested abstraction or utility."]

@@ -53,5 +53,5 @@ flowchart TD
     IndexShards -->|Early Termination Hits| Ranker
     DocStore -->|Hydrate Snippets| Ranker
     FeatureStore -->|Fetch Signals| Ranker
-    Ranker -->|Ranked Results\n(Graceful Degradation)| SearchGateway
+    Ranker -->|"Ranked Results\n(Graceful Degradation)"| SearchGateway
     SearchGateway -->|JSON Response| SearchClient

@@ -126,7 +126,11 @@ stateDiagram-v2
     }
     
     %% Highlight blocking state
-    note right of P_Ready: BLOCKING STATE:\nIf Coordinator crashes here,\nParticipant must wait indefinitely.
+    note right of P_Ready
+        BLOCKING STATE:
+        If Coordinator crashes here,
+        Participant must wait indefinitely.
+    end note
 ```
 
 ### 3PC State Machine
