@@ -22,7 +22,7 @@ Common failure patterns when designing a multi-channel notification dispatcher a
 
 - **Pitfall**: Immediately re-enqueueing a rate-limited notification back into the main priority queue (as `v2-extended` `Dispatcher.processOne` / `process_one` does when `rateLimiter.acquire` returns `false`).
 - **Why it hurts**: High-priority rate-limited messages are polled and re-inserted in a tight loop, burning CPU cycles and starving other channels whose rate limits still have headroom.
-- **Better**: Route rate-limited and failed notifications into a delayed `retryQueue` (`DelayedNotification` in Java / `(next_retry_time, notification)` in Python) with exponential backoff and jitter, as introduced in `v3-optimized` `Dispatcher.handleRetry` / `_handle_retry`.
+- **Better**: Route rate-limited and failed notifications into a delayed `retryQueue` (`DelayedNotification` in Java / `(next_retry_time, notification)` in Python) with backoff, as introduced in `v3-optimized` `Dispatcher.handleRetry` / `_handle_retry`. That version uses deterministic exponential backoff (1000 * 2^attempts ms) and no jitter, so add jitter when many notifications fail at once and would otherwise retry in lockstep.
 
 ## 4. Holding Dispatcher Locks Across Network I/O
 
