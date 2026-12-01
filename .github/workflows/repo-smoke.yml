@@ -65,6 +65,59 @@ jobs:
         if: always()
         run: PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/check_content_inventory.py
 
+      # Count ratchet for the advisory content checkers. These scripts exit 0 by
+      # default because the repository still carries known debt, so a plain run
+      # proves nothing. This step records the debt measured on main as explicit
+      # numbers below and fails when a count goes UP. A count that goes down is
+      # printed as a prompt to lower the number here. This is a ratchet, not full
+      # enforcement: the existing findings are not fixed, and a count cannot tell
+      # one fixed finding apart from one new finding added in the same change.
+      - name: Ratchet advisory checker findings (fails when a count rises)
+        if: always()
+        run: |
+          PYTHONDONTWRITEBYTECODE=1 python3 -B - <<'PYEOF'
+          import re
+          import subprocess
+          import sys
+
+          # script, regex that captures the finding count from its summary line, baseline
+          BASELINE = [
+              ("check_unit_structure.py", r"(\d+) missing", 15),
+              ("check_doc_headings.py", r"(\d+) with gaps", 46),
+              ("check_version_tracks.py", r"(\d+) findings", 469),
+              ("check_diagram_presence.py", r"(\d+) without a diagram", 38),
+              ("check_code_fences.py", r"(\d+) findings", 1019),
+              ("check_doc_duplication.py", r"(\d+) repeated paragraphs", 174),
+              ("check_quiz_flashcard_format.py", r"(\d+) findings", 1),
+              ("check_coding_problem_report.py", r"(\d+) findings", 276),
+          ]
+
+          failed = False
+          for script, pattern, baseline in BASELINE:
+              proc = subprocess.run(
+                  [sys.executable, "-B", "scripts/" + script],
+                  stdout=subprocess.PIPE,
+                  stderr=subprocess.STDOUT,
+                  universal_newlines=True,
+              )
+              lines = [ln for ln in proc.stdout.splitlines() if ln.strip()]
+              summary = lines[-1] if lines else ""
+              match = re.search(pattern, summary)
+              if proc.returncode != 0 or not match:
+                  print("FAIL %s: exit %d, no usable summary line: %r" % (script, proc.returncode, summary))
+                  failed = True
+                  continue
+              count = int(match.group(1))
+              if count > baseline:
+                  print("FAIL %s: %d findings, baseline %d (new findings introduced)" % (script, count, baseline))
+                  failed = True
+              elif count < baseline:
+                  print("OK   %s: %d findings, baseline %d (lower the baseline in repo-smoke.yml)" % (script, count, baseline))
+              else:
+                  print("OK   %s: %d findings, equal to baseline" % (script, count))
+          sys.exit(1 if failed else 0)
+          PYEOF
+
       - name: Run portal tests
         if: always()
         run: npm --prefix apps/portal run test
