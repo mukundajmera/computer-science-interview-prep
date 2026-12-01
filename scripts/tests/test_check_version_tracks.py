@@ -66,6 +66,16 @@ class VersionTrackTests(unittest.TestCase):
             code, out, _ = run(tmp, "--strict")
             self.assertEqual(code, 0, out)
 
+    def test_marker_needs_left_boundary(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            for name in ("v1-basic", "v2-extended", "v3-optimized"):
+                touch(tmp, "04-hld-projects/g/python/%s/m.py" % name)
+            touch(tmp, "04-hld-projects/g/python/tests/test_dev2.py")
+            touch(tmp, "04-hld-projects/g/python/tests/TestV3Foo.py")
+            _, out, _ = run(tmp)
+            self.assertIn("python: v2 has no tests", out)
+            self.assertNotIn("python: v3 has no tests", out)
+
     def test_genai_does_not_require_java_but_other_sections_do(self):
         with tempfile.TemporaryDirectory() as tmp:
             full_lang(tmp, "06-genai-systems/00-concepts/g", "python")
@@ -73,7 +83,7 @@ class VersionTrackTests(unittest.TestCase):
             code, out, _ = run(tmp)
             self.assertEqual(code, 0)
             self.assertNotIn("06-genai-systems/00-concepts/g/java", out)
-            self.assertIn("TRACK 02-lld-projects/c/java: no java folder", out)
+            self.assertIn("TRACK 02-lld-projects/c/java: no java track folders found", out)
 
     def test_allowlist_and_stale_entry(self):
         with tempfile.TemporaryDirectory() as tmp:

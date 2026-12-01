@@ -16,6 +16,9 @@ number (for example test_x_v2.py or TestV2Foo.java). Tests with no version
 marker count for v1. In GenAI units (06-genai-systems) only Python is
 expected, so a missing java folder is not reported.
 
+Gap: a unit with no v* track folder in any language is not found at all, so it
+receives no TRACK finding (the unit-structure checker covers missing code).
+
 Advisory by default (exit 0); --strict exits 1 on a non-allowlisted finding.
 Read-only, standard library only.
 
@@ -69,7 +72,7 @@ def tracks_with_tests(lang_dir: Path) -> Set[str]:
         rel = path.relative_to(tests_dir)
         text = "/".join(rel.parts)
         marks = {a or b for a, b in MARKER_RE.findall(text.replace("_", " ").replace("-", " "))}
-        marks |= {m for m in TRACKS if re.search(r"[Vv]%s(?![0-9])" % m, text)}
+        marks |= {m for m in TRACKS if re.search(r"(?:(?<![A-Za-z0-9])v|V)%s(?![0-9])" % m, text)}
         covered |= marks if marks else {"1"}
     return covered
 
@@ -114,7 +117,7 @@ def findings(root: Path) -> Tuple[List[Tuple[str, str, str]], int]:
                 continue
             key = "%s/%s" % (unit, lang)
             if lang not in langs:
-                out.append((key, "TRACK", "no %s folder with version tracks" % lang))
+                out.append((key, "TRACK", "no %s track folders found (%s is expected outside GenAI units)" % (lang, lang)))
                 continue
             checked += 1
             tracks = track_dirs(langs[lang])
