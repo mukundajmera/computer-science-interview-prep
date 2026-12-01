@@ -138,6 +138,32 @@ Evaluating autonomous agents is significantly more complex than evaluating state
 
 ---
 
+## When to Use
+
+Reach for an agent, MCP, or tiered memory when the work has these traits:
+
+- **The path is not known up front.** The model must pick the next step from what the last tool returned, such as triaging a support ticket or debugging a failing build.
+- **The task needs live data or side effects.** A fixed prompt cannot read a calendar, query a database, or file a ticket. A tool call can.
+- **Several teams or products share the same tools.** MCP gives one tool contract that every host application can reuse, instead of one custom integration per model and per product.
+- **The conversation outlives one context window.** Support histories, long research sessions and personal assistants need episodic and semantic memory, because the working window cannot hold them.
+
+Prefer a simpler design when a single prompt with retrieval answers the question, when the steps are fixed and a workflow engine can run them, or when a wrong action is costly and no approval step is possible. A fixed pipeline is cheaper, easier to test, and has a predictable bill.
+
+## Trade-offs
+
+| Choice | What you gain | What it costs |
+|--------|---------------|---------------|
+| Agent loop instead of a fixed workflow | Handles open-ended tasks and recovers from tool errors | Variable latency and token spend per request, and runs are harder to reproduce |
+| More tools in the registry | More tasks within reach | Tool selection gets less accurate and prompts grow with every schema |
+| MCP instead of direct tool wiring | One reusable tool contract, and tool servers can change without touching the host | An extra network hop, a server to run and secure, and a standard that is still changing |
+| Tiered memory instead of a longer context window | Lower cost per turn and recall beyond the window | Write and forget policies to maintain, and stale or conflicting memories to clean up |
+| Higher iteration cap | More chances to finish hard tasks | More cost and more room for loops and unsafe action chains |
+| Human approval before side effects | Limits the damage from a bad action | Slower runs and an interrupted user experience |
+
+A practical default is to start with the smallest loop that works: a few well-described tools, a hard iteration and token budget, working memory only, and approval gates on irreversible actions. Add memory tiers and more tools only when evaluations show a specific gap.
+
+---
+
 ## Extended Topic Dive: The Evolution of Autonomous Systems
 
 The journey from simple reactive bots to proactive, autonomous agents is marked by significant architectural shifts. Understanding these transitions is key to designing robust systems.
@@ -363,6 +389,10 @@ The evolution from simple chatbots to sophisticated, agentic systems requires a 
 
 See the accompanying `INTERVIEW-QA.md` for a deep dive into specific technical questions and edge cases related to these architectures.
 
+## Architecture Diagrams
+
+The diagrams below show the memory and tool path (an agent reads working memory, calls tools through a router, then writes back to long-term memory), the message flow between an MCP host and a server, and how an orchestrator routes tools.
+
 ```mermaid
 graph TD;
   A[User Request] --> B[Working Memory];
@@ -403,3 +433,9 @@ graph LR;
 ```
 *Tool Routing Mechanics*
 
+## Diagrams
+
+Standalone diagram sources in the shared GenAI diagram folder:
+
+- [Agent loop](../../diagrams/agent_loop.mmd) - shows the observe, think, act cycle, with each tool result fed back into the next observation.
+- [Agent loop with guardrails](../../diagrams/gen_pat_agent.mmd) - shows the plan, act, observe loop with a tool registry, working-memory state, an iteration budget, a goal check, and a fallback when the budget runs out.
