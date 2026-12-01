@@ -3,7 +3,8 @@
 
 For each 05-coding-problems/problem-bank/lc-*/ folder it checks:
   NO-SOLUTIONS   solutions.json lists no solutions
-  MISSING-LANG   a listed solution has no java/<id>/ or python/<id>/ folder
+  MISSING-LANG   a solutions.json id has no java/<id>/ or python/<id>/ folder (a folder may exist
+                 under a different name; the message lists the folders that are there)
   NO-CASES       cases.json has no cases
   NO-COMPLEXITY  a listed solution has no timeComplexity or spaceComplexity in solutions.json
   NO-README-COMPLEXITY  README.md has no heading that mentions complexity
@@ -72,7 +73,9 @@ def inspect(problem: Path) -> Tuple[List[Finding], Dict[str, Any]]:
         have = [i for i in ids if (problem / lang / i).is_dir()]
         stats[lang] = len(have)
         for missing in sorted(set(ids) - set(have)):
-            findings.append(("MISSING-LANG", name, "no %s folder for %s" % (lang, missing)))
+            present = sorted(d.name for d in (problem / lang).iterdir() if d.is_dir()) if (problem / lang).is_dir() else []
+            findings.append(("MISSING-LANG", name, "no %s/%s folder (solutions.json id has no matching folder; %s has: %s)"
+                             % (lang, missing, lang, ", ".join(present) or "nothing")))
     cases, error = read_json(problem / "cases.json")
     if error:
         findings.append(("BAD-FILE", name, error))
@@ -115,6 +118,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     problems = sorted(p for p in bank.glob("lc-*") if p.is_dir()) if bank.is_dir() else []
     flagged = 0
     excused = 0
+    by_kind: Dict[str, int] = {}
     used: Set[str] = set()
     totals = {"solutions": 0, "cases": 0}
     for problem in problems:
@@ -131,12 +135,14 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                 excused += 1
             else:
                 flagged += 1
+                by_kind[kind] = by_kind.get(kind, 0) + 1
                 print("%s %s: %s" % (kind, name, message))
     stale = sorted(n for n in allow if n not in used)
     for name in stale:
         print("STALE-ALLOW %s: allowlisted but no finding" % name)
-    print("coding-problem-report: %d problems, %d solutions, %d cases, %d findings, %d allowlisted, %d stale allowlist entries"
-          % (len(problems), totals["solutions"], totals["cases"], flagged, excused, len(stale)))
+    kinds = ", ".join("%s=%d" % (kind, by_kind[kind]) for kind in sorted(by_kind)) or "none"
+    print("coding-problem-report: %d problems, %d solutions, %d cases, %d findings (%s), %d allowlisted, %d stale allowlist entries"
+          % (len(problems), totals["solutions"], totals["cases"], flagged, kinds, excused, len(stale)))
     return 1 if (args.strict and flagged) else 0
 
 

@@ -42,7 +42,7 @@ class ProblemReportTests(unittest.TestCase):
             make(tmp, "lc-0001-a")
             code, out, _ = run(tmp, "--strict")
             self.assertEqual(code, 0, out)
-            self.assertIn("1 problems, 1 solutions, 1 cases, 0 findings", out)
+            self.assertIn("1 problems, 1 solutions, 1 cases, 0 findings (none)", out)
 
     def test_each_gap_is_reported(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -52,7 +52,8 @@ class ProblemReportTests(unittest.TestCase):
             self.assertEqual(code, 1)
             for kind in ("NO-PATTERNS", "NO-CASES", "NO-README-COMPLEXITY", "MISSING-LANG", "NO-COMPLEXITY"):
                 self.assertIn(kind + " lc-0002-b", out)
-            self.assertIn("no python folder for solution-1", out)
+            self.assertIn("no python/solution-1 folder", out)
+            self.assertIn("(MISSING-LANG=2, NO-CASES=1,", out)
 
     def test_no_solutions_and_bad_json(self):
         with tempfile.TemporaryDirectory() as tmp:
