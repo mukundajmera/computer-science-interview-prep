@@ -282,5 +282,79 @@ class GenAICurrentnessCheckerTest(unittest.TestCase):
         )
 
 
+def report_row(status="validated", source="https://example.com/doc", verified="2026-11-20", due="2027-02-01"):
+    return {"primary_source": source, "verified_on": verified, "review_due": due, "status": status}
+
+
+class LedgerReportTest(unittest.TestCase):
+    TODAY = date(2026, 12, 1)
+
+    def report(self, rows, **kwargs):
+        from scripts import check_genai_currentness as cgc
+
+        return cgc.ledger_report({"a.md": rows}, self.TODAY, **kwargs)
+
+    def test_source_verified_needs_validated_status_url_and_date(self):
+        result = self.report([
+            report_row(),
+            report_row(status="watchlist"),
+            report_row(source="internal notes"),
+            report_row(verified="not-a-date"),
+        ])
+        self.assertEqual(result["rows"], 4)
+        self.assertEqual(result["source-verified"], 1)
+        self.assertEqual(result["unverified"], 3)
+
+    def test_stale_uses_verified_on_age(self):
+        result = self.report([report_row(verified="2026-08-01"), report_row(verified="2026-11-20")], stale_days=90)
+        self.assertEqual(result["stale"], 1)
+        self.assertEqual(self.report([report_row(verified="2026-08-01")], stale_days=200)["stale"], 0)
+
+    def test_review_due_buckets(self):
+        result = self.report([
+            report_row(due="2026-11-30"),
+            report_row(due="2026-12-15"),
+            report_row(due="2027-06-01"),
+            report_row(due="soon"),
+        ])
+        self.assertEqual(result["review-due-overdue"], 1)
+        self.assertEqual(result["review-due-soon"], 1)
+        self.assertEqual(result["review-due-later"], 1)
+        self.assertEqual(result["review-due-invalid"], 1)
+
+    def test_bulk_dated_counts_shared_verified_dates(self):
+        rows = [report_row(verified="2026-10-04") for _ in range(3)] + [report_row(verified="2026-11-01")]
+        self.assertEqual(self.report(rows, bulk_min_rows=3)["bulk-dated"], 3)
+        self.assertEqual(self.report(rows, bulk_min_rows=5)["bulk-dated"], 0)
+
+    def test_report_flag_prints_counts_and_does_not_edit_the_ledger(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            row = (
+                "| `06-genai-systems/a/PITFALLS.md` | `context-window` | s | std | https://example.com | "
+                "2026-11-20 | 2027-02-01 | watchlist | n |"
+            )
+            ledger = root / "resources" / "GENAI-CURRENTNESS-LEDGER.md"
+            write_file(ledger, ledger_doc(row))
+            write_file(root / "06-genai-systems" / "a" / "PITFALLS.md", "Context window notes.\n")
+            before = ledger.read_text(encoding="utf-8")
+            result = subprocess.run(
+                [sys.executable, str(SCRIPT), "--root", str(root), "--report", "--today", "2026-12-01"],
+                text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=False,
+            )
+            after = ledger.read_text(encoding="utf-8")
+        self.assertIn("ledger-report: rows=1 source-verified=0 unverified=1 stale=0", result.stdout)
+        self.assertEqual(before, after)
+
+    def test_bad_today_exits_2(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            result = subprocess.run(
+                [sys.executable, str(SCRIPT), "--root", tmp, "--report", "--today", "nope"],
+                text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=False,
+            )
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("--today must be an ISO date", result.stderr)
+
+
 if __name__ == "__main__":
     unittest.main()
