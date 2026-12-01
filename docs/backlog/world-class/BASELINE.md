@@ -7,9 +7,9 @@ Measured on main at `da9d0dd44b746e710ebdf2aeaf87ff97f2d40894` (after AT-275, #3
 | Gate | Result |
 |---|---|
 | `python3 scripts/check_repo_smoke.py` in CI on this commit | Repo Smoke green (Stable validation and Build static portal) |
-| Same command in the author's sandbox | Exit 1 from one error only: `test_curriculum_check_docs.test_mermaid_missing_cli`, because the sandbox has no `mmdc` binary. CI installs it. All other smoke entries print PASS |
+| Same command in the author's sandbox | Exit 1 from one error only: `test_curriculum_check_docs.test_mermaid_missing_cli`. That test points the Mermaid command at a fake path and expects FileNotFoundError; in the author's sandbox subprocess raises PermissionError (errno 13, a PATH quirk) for the missing command instead. Exits 0 in CI. All other smoke entries print PASS |
 | `python3 scripts/check_repo_smoke.py --profile fast` | Exit 0: 11 PASS, 9 REPORT (advisory entries print REPORT, not PASS) |
-| `python3 -m unittest discover scripts/tests` | 532 tests, 31 skipped, 2 expected failures (the two link-checker anchor cases noted below), 1 sandbox-only error (`mmdc`) |
+| `python3 -m unittest discover scripts/tests` | 532 tests, 31 skipped, 2 expected failures (the two link-checker anchor cases noted below), 1 sandbox-only error (the PermissionError case above) |
 
 ## Advisory checker counts
 
@@ -47,5 +47,5 @@ Measured on main at `da9d0dd44b746e710ebdf2aeaf87ff97f2d40894` (after AT-275, #3
 - The ratchet compares counts, so it cannot tell one fixed finding from one new finding in the same change.
 - `scripts/check_markdown_links.py` mishandles link text inside headings and combining marks in heading anchors. Two tests in `test_check_markdown_links.py` carry `expectedFailure` until that is fixed in a separate task.
 - `check_terminology.py` has a deliberate false positive: "REdis" in the RESP expansion in `04-hld-projects/distributed-cache/DESIGN.md`.
-- Optional review follow-ups not yet done: `content_stats.py` exit 2 on a missing `--root` and OSError on broken symlinks; `scaffold_unit.py` range-check for `--threshold` and a full-match name pattern; `check_terminology.py` catch for an undecodable allowlist and skipping non-file `.md` entries; `resources/templates/README.md` wording for pack templates.
+- Optional review follow-ups not yet done: `content_stats.py` exit 2 on a nonexistent `--root`, OSError on broken symlinks, `Test*.java` helper over-match and `.mmd` case-insensitivity (#306); anchoring the ratchet regexes to the summary prefix (#307); `scaffold_unit.py` range-check for `--threshold` and a full-match name pattern (#311); `check_terminology.py` catch for an undecodable allowlist and skipping non-file `.md` entries (#312); `resources/templates/README.md` wording, "learner-facing documents" in the no-inbound-links note (#310).
 - One CI test, `test_curriculum_check_python.test_04_wrong_version_collection`, failed once and passed on re-run. It is a candidate for a tooling fix.
