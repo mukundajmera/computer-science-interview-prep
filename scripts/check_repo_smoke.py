@@ -23,6 +23,19 @@ class Check:
     default: bool = True
     blocked_patterns: tuple[str, ...] = ()
     unsafe_driver_execution: bool = False
+    advisory: bool = False
+
+
+def advisory_report(name: str, script: str, description: str) -> "Check":
+    """A report-only checker: exits 0 on any content, so it prints REPORT, never PASS."""
+    return Check(
+        name,
+        ("python3", "-B", script),
+        description + " Advisory: reports findings but exits 0, so it is not enforcement.",
+        required_tool="python3",
+        default=False,
+        advisory=True,
+    )
 
 
 CHECKS = [
@@ -224,9 +237,50 @@ CHECKS = [
         required_tool="mmdc",
         default=False,
     ),
+    Check(
+        "check_mermaid_sources",
+        ("python3", "-B", "scripts/check_mermaid_sources.py"),
+        "Validate tracked Mermaid source files (no full render; use --render-all on the script for that).",
+        required_tool="python3",
+        default=False,
+    ),
+    advisory_report("check_doc_depth", "scripts/check_doc_depth.py", "Report thin documents against per-file depth exceptions."),
+    advisory_report("check_unit_structure", "scripts/check_unit_structure.py", "Report units missing required documents."),
+    advisory_report("check_doc_headings", "scripts/check_doc_headings.py", "Report units missing headings their peers share."),
+    advisory_report("check_version_tracks", "scripts/check_version_tracks.py", "Report units missing a v1/v2/v3 track or its tests."),
+    advisory_report("check_diagram_presence", "scripts/check_diagram_presence.py", "Report units with no Mermaid diagram."),
+    advisory_report("check_code_fences", "scripts/check_code_fences.py", "Report untagged or mismatched code fences."),
+    advisory_report("check_doc_duplication", "scripts/check_doc_duplication.py", "Report long paragraphs repeated across documents."),
+    advisory_report("check_quiz_flashcard_format", "scripts/check_quiz_flashcard_format.py", "Report quiz and flashcard format gaps."),
+    advisory_report("check_coding_problem_report", "scripts/check_coding_problem_report.py", "Report coding problem artifact completeness."),
 ]
 CHECK_BY_NAME = {check.name: check for check in CHECKS}
 BOUNDARY_PROFILE_CHECKS = ("check_checkpoint_boundary",)
+# The fast profile runs only cheap, read-only checkers. It never includes check_scripts
+# (unittest discovery, which exercises this runner) or any check whose command starts this
+# runner, so the profile cannot recurse into itself.
+FAST_PROFILE_CHECKS = (
+    "check_markdown_links",
+    "check_content_inventory",
+    "check_coding_problem_artifacts",
+    "check_readability_style",
+    "check_hld_concept_catalog",
+    "check_genai_currentness",
+    "check_pattern_completion",
+    "check_lld_project_coverage",
+    "check_executable_sample_inventory",
+    "check_secret_artifacts",
+    "check_mermaid_sources",
+    "check_doc_depth",
+    "check_unit_structure",
+    "check_doc_headings",
+    "check_version_tracks",
+    "check_diagram_presence",
+    "check_code_fences",
+    "check_doc_duplication",
+    "check_quiz_flashcard_format",
+    "check_coding_problem_report",
+)
 
 
 def parse_args(argv: Sequence[str]) -> argparse.Namespace:
@@ -235,9 +289,10 @@ def parse_args(argv: Sequence[str]) -> argparse.Namespace:
     parser.add_argument("--dry-run", action="store_true", help="Print commands without executing them.")
     parser.add_argument(
         "--profile",
-        choices=("default", "checkpoint", "release"),
+        choices=("default", "checkpoint", "release", "fast"),
         default="default",
-        help="Check profile to run when --only is not supplied. checkpoint/release add boundary checks.",
+        help="Check profile to run when --only is not supplied. checkpoint/release add boundary checks; "
+        "fast runs only the cheap read-only checkers (including the advisory reports).",
     )
     parser.add_argument(
         "--only",
@@ -254,6 +309,8 @@ def parse_args(argv: Sequence[str]) -> argparse.Namespace:
 
 def selected_checks(names: Sequence[str] | None, profile: str = "default") -> list[Check]:
     if not names:
+        if profile == "fast":
+            return [CHECK_BY_NAME[name] for name in FAST_PROFILE_CHECKS]
         checks = [check for check in CHECKS if check.default]
         if profile in {"checkpoint", "release"}:
             checks.extend(CHECK_BY_NAME[name] for name in BOUNDARY_PROFILE_CHECKS)
@@ -299,7 +356,10 @@ def run_check(check: Check, root: Path, dry_run: bool, allow_unsafe_driver_execu
     if result.stdout:
         print(result.stdout, end="" if result.stdout.endswith("\n") else "\n")
     if result.returncode == 0:
-        print(f"PASS {check.name}")
+        if check.advisory:
+            print(f"REPORT {check.name}: advisory, findings do not fail the run")
+        else:
+            print(f"PASS {check.name}")
         return 0
     if any(pattern in result.stdout for pattern in check.blocked_patterns):
         print(f"BLOCKED {check.name}: preflight blocker")
