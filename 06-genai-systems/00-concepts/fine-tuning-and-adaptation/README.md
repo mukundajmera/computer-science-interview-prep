@@ -13,6 +13,8 @@
 9. [Adapter Serving and Multi-Tenant LoRA](#adapter-serving-and-multi-tenant-lora)
 10. [Cost Examples and Trade-offs](#cost-examples-and-trade-offs)
 11. [Conclusion](#conclusion)
+12. [Architecture Diagrams](#architecture-diagrams)
+13. [Diagrams](#diagrams)
 
 ---
 
@@ -304,3 +306,38 @@ By fine-tuning a model on the *task* of processing retrieved documents, we can a
 2. **Model Adaptation:** Fine-tune a base model (e.g., Llama 3 8B) on this dataset using LoRA or QLoRA.
 3. **Deployment:** Deploy the fine-tuned model as the generation engine within the existing RAG architecture.
 This approach yields a system that is both factually grounded (via retrieval) and behaviorally robust (via fine-tuning), representing the state-of-the-art in applied Generative AI.
+
+## Architecture Diagrams
+
+The first diagram is the end-to-end adaptation loop: curated data goes in, an evaluated adapter or model comes out, and failures send you back to the data. The second shows the forward path of a LoRA layer, which is why the adapter is small and can be swapped.
+
+```mermaid
+flowchart LR
+    Raw["Raw examples and logs"] --> Curate["Curate: dedupe, filter, label, split"]
+    Curate --> Train["Train: SFT with LoRA or QLoRA"]
+    Train --> Eval["Evaluate on a held-out task set and a regression set"]
+    Eval -->|"Meets the bar"| Reg["Register the adapter or model with its data version"]
+    Eval -->|"Falls short or forgets general skills"| Curate
+    Reg --> Serve["Serve: base model plus adapter"]
+    Serve --> Mon["Monitor quality, cost and drift"]
+    Mon -->|"New failure cases"| Raw
+```
+*Adaptation loop. Evaluation gates the registry, and monitoring feeds the next data round.*
+
+```mermaid
+flowchart TD
+    X["Input activations x"] --> Frozen["Frozen base weights W0"]
+    X --> A["Trainable A: down-projection to rank r"]
+    A --> B["Trainable B: up-projection back to the layer width"]
+    Frozen --> Add["Add the two paths"]
+    B -->|"Scaled by alpha over r"| Add
+    Add --> Y["Output y = W0 x + (alpha / r) B A x"]
+```
+*LoRA layer. Only A and B are trained and stored per adapter, so the base weights stay shared.*
+
+## Diagrams
+
+Standalone diagram sources in the shared GenAI diagram folder:
+
+- [LoRA architecture](../../diagrams/lora_arch.mmd) - shows the input going through the frozen pre-trained weights and through the two low-rank matrices, then added into the output.
+- [Multi-tenant LoRA serving](../../diagrams/lora_serve.mmd) - shows requests for different adapters batched together, a host-memory adapter store, a GPU adapter cache, and a shared base model with a batched low-rank kernel.
