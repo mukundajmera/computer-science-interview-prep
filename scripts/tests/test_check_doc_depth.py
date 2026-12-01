@@ -83,6 +83,14 @@ class DocDepthTest(unittest.TestCase):
             result = self.run_script(root)
             self.assertIn("checked 0 documents", result.stdout)
 
+    def test_missing_allowlist_file_is_a_clean_error(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            result = self.run_script(root, "--allowlist", str(root / "nope.txt"))
+            self.assertEqual(2, result.returncode)
+            self.assertIn("cannot read allowlist", result.stderr)
+            self.assertNotIn("Traceback", result.stderr)
+
     def test_floor_override(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

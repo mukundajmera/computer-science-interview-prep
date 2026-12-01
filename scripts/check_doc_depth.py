@@ -58,9 +58,12 @@ def count_words(text: str) -> int:
 
 def load_allowlist(path: Path) -> Dict[str, str]:
     entries: Dict[str, str] = {}
-    if path is None:
-        return entries
-    for raw in path.read_text(encoding="utf-8").splitlines():
+    try:
+        text = path.read_text(encoding="utf-8")
+    except OSError as error:
+        print("doc-depth: cannot read allowlist %s: %s" % (path, error.strerror or error), file=sys.stderr)
+        raise SystemExit(2)
+    for raw in text.splitlines():
         line = raw.strip()
         if not line or line.startswith("#"):
             continue
