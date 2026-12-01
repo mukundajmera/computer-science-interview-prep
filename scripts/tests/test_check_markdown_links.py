@@ -259,6 +259,90 @@ class MarkdownLinkCheckerTest(unittest.TestCase):
 
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
+    def run_anchor_case(self, target_text, links):
+        """Run the checker on a source file that links to anchors in target.md."""
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            docs = root / "docs"
+            docs.mkdir()
+            source = docs / "guide.md"
+            source.write_text(
+                "\n".join(["# Guide", ""] + ["[x](./target.md#%s)" % link for link in links]),
+                encoding="utf-8",
+            )
+            (docs / "target.md").write_text(target_text, encoding="utf-8")
+            return subprocess.run(
+                [sys.executable, str(SCRIPT), str(source)],
+                cwd=root,
+                text=True,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+                check=False,
+            )
+
+    def test_unicode_letter_headings_match_lowercase_anchors(self):
+        result = self.run_anchor_case(
+            "# Target\n\n## Caf\u00e9 \u00dcn\u00efcode\n\n## \u041f\u0440\u0438\u0432\u0435\u0442 \u043c\u0438\u0440\n"
+            "\n## \u65e5\u672c\u8a9e \u306e \u898b\u51fa\u3057\n",
+            ["caf\u00e9-\u00fcn\u00efcode", "\u043f\u0440\u0438\u0432\u0435\u0442-\u043c\u0438\u0440",
+             "\u65e5\u672c\u8a9e-\u306e-\u898b\u51fa\u3057"],
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_percent_encoded_and_mixed_case_fragments_resolve(self):
+        result = self.run_anchor_case(
+            "# Target\n\n## Caf\u00e9 Menu\n\n## API Notes\n",
+            ["caf%C3%A9-menu", "CAF%C3%A9-MENU", "API-Notes", "api%2Dnotes"],
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_punctuation_is_dropped_and_spaces_become_hyphens(self):
+        result = self.run_anchor_case(
+            "# Target\n\n## C++ & Go: Basics!\n\n## Q&A (FAQ)\n\n## Hello, World?\n\n## a.b.c v1.2\n",
+            ["c--go-basics", "qa-faq", "hello-world", "abc-v12"],
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_three_duplicate_headings_get_numbered_suffixes(self):
+        result = self.run_anchor_case(
+            "# Target\n\n## API\n\n## API\n\n## API\n",
+            ["api", "api-1", "api-2"],
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        missing = self.run_anchor_case("# Target\n\n## API\n\n## API\n", ["api-2"])
+        self.assertEqual(missing.returncode, 1, missing.stdout + missing.stderr)
+        self.assertIn("missing-anchor", missing.stdout)
+
+    def test_headings_inside_code_fences_are_not_anchors(self):
+        fence = "`" * 3
+        result = self.run_anchor_case(
+            "# Target\n\n%s\n## Hidden Heading\n%s\n\n## Real\n" % (fence, fence),
+            ["hidden-heading"],
+        )
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn("missing-anchor", result.stdout)
+
+    @unittest.expectedFailure
+    def test_known_gap_link_text_in_heading_uses_visible_text_only(self):
+        # GitHub builds the anchor from the visible text ("link-text-heading").
+        # The checker currently keeps the URL text too. Documented, not fixed here:
+        # scripts/check_markdown_links.py is outside this task's allowed files.
+        result = self.run_anchor_case(
+            "# Target\n\n## [Link text](http://example.com/x) heading\n",
+            ["link-text-heading"],
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    @unittest.expectedFailure
+    def test_known_gap_combining_marks_are_kept_in_anchors(self):
+        # GitHub keeps combining marks (Devanagari vowel signs, decomposed accents).
+        # The checker currently drops them. Documented, not fixed here.
+        result = self.run_anchor_case(
+            "# Target\n\n## \u0928\u092e\u0938\u094d\u0924\u0947 \u0926\u0941\u0928\u093f\u092f\u093e\n",
+            ["\u0928\u092e\u0938\u094d\u0924\u0947-\u0926\u0941\u0928\u093f\u092f\u093e"],
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
     def test_root_scan_skips_and_explicit_input_rejects_temp_upload(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
