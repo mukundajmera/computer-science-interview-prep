@@ -82,11 +82,58 @@ If training later increases the beta-scaled margin to 1.3, the loss falls to `-l
 - **Consider neither** when the gap is knowledge or format, not preference: fix SFT data first. Alignment cannot teach facts the base model lacks.
 - **Variants:** IPO, KTO and others adjust the DPO loss shape or drop the need for pairs; treat them as incremental refinements and evaluate on your own data before adopting.
 
+## Trade-offs: DPO Versus PPO-Based RLHF
+
+| Dimension | DPO | PPO-based RLHF |
+|-----------|-----|----------------|
+| Models in memory during training | Policy and a frozen reference model | Policy, reference, reward model, and usually a value model |
+| Training loop | One supervised-style pass over stored preference pairs | Repeated rounds of sampling, scoring, and policy updates |
+| Data | Static, offline (prompt, chosen, rejected) triples | Fresh samples from the current policy, scored by the reward model |
+| Main tuning knob | `beta`, plus the learning rate | The KL coefficient, clipping range, reward scaling, and sampling settings |
+| Stability | Usually steady, close to ordinary fine-tuning | Sensitive to reward scaling and hyperparameters, and needs more babysitting |
+| Reward flexibility | Only what preference pairs express | Any scalar reward, including a programmatic verifier |
+| Exploration | None beyond the dataset | The policy can find answers the dataset never contained, good or bad |
+| Cost and effort | Lower: closer to an SFT job | Higher: more GPU memory, more code, more moving parts |
+
+The cost of DPO's simplicity is that it learns only from the answers in the dataset. If those answers came from a very different model, the training signal can be weak or misleading, so check the dataset's sampling policy as well as its size.
+
 ## 9. 60-90 Second Answer
 
 "Preference alignment is the stage after SFT that teaches a model which of two good answers humans prefer. The classical pipeline trains a reward model on preference pairs with a Bradley-Terry objective, then optimizes the policy against it with PPO, with a KL penalty to a frozen reference model to stop reward hacking. DPO gets the same effect without the reward model: it re-parameterizes the reward through the policy and reference log-probabilities, giving one supervised loss - minus log sigmoid of beta times the margin between how much the policy prefers the chosen versus the rejected answer, relative to the reference.
 
 "Concretely, if the policy moved +0.5 on the chosen answer and -0.8 on the rejected one, the margin is 1.3, and at beta 0.1 the loss is about 0.63. DPO is simpler and more stable, so it is the default offline choice; PPO-based RLHF still wins when you need online sampling or a non-preference reward. The big failure modes are reward hacking, over-optimization, and inheriting rater biases like preferring longer answers."
+
+## Architecture Diagrams
+
+The first diagram is the classical pipeline with a separate reward model. The second shows how DPO folds the reward model into the loss. Both start from the same SFT model and the same preference pairs.
+
+```mermaid
+flowchart LR
+    SFT["SFT model"] --> Ref["Frozen reference model"]
+    Pairs["Preference pairs: prompt, chosen, rejected"] --> RM["Train reward model with Bradley-Terry loss"]
+    RM --> Score["Reward model scores samples"]
+    SFT --> Policy["Policy model, starts as a copy of SFT"]
+    Policy --> Sample["Sample answers for prompts"]
+    Sample --> Score
+    Score --> PPO["PPO update: maximize reward minus KL penalty"]
+    Ref --> PPO
+    PPO --> Policy
+    Policy --> Aligned["Aligned model"]
+```
+*RLHF with PPO. The loop between policy, sampling, scoring and update repeats for many rounds.*
+
+```mermaid
+flowchart LR
+    SFT2["SFT model"] --> Ref2["Frozen reference model"]
+    SFT2 --> Policy2["Policy model, starts as a copy of SFT"]
+    Pairs2["Preference pairs: prompt, chosen, rejected"] --> Loss["DPO loss: beta times the margin of policy-versus-reference log-probability, chosen over rejected"]
+    Policy2 --> Loss
+    Ref2 --> Loss
+    Loss --> Update["Gradient update to the policy"]
+    Update --> Policy2
+    Policy2 --> Aligned2["Aligned model"]
+```
+*DPO. No reward model and no sampling loop: each step reads stored pairs and scores them under both models.*
 
 ## 10. Cross-links
 
