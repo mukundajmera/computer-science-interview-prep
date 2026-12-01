@@ -11,7 +11,7 @@ Thank you for your interest in contributing to the System Design Interview Prep 
 - [📖 Documentation Standards](#-documentation-standards)
 - [🔢 Versioning Approach](#-versioning-approach)
 - [🔄 Pull Request Process](#-pull-request-process)
-- [🛤️ Parallel Work Lanes](#-parallel-work-lanes)
+- [🧭 Parallel Work Lanes](#-parallel-work-lanes)
 - [📁 File Naming Conventions](#-file-naming-conventions)
 - [🧪 Testing Requirements](#-testing-requirements)
 - [📜 Code of Conduct](#-code-of-conduct)
@@ -450,7 +450,7 @@ fix: Correct time complexity in LRU Cache
 
 ---
 
-## 🛤️ Parallel Work Lanes
+## 🧭 Parallel Work Lanes
 
 Several people (or agents) can work at the same time without conflicts if each change stays in one lane. A lane is a set of files that only one open change should edit at once. There is no CODEOWNERS file; the lanes below are the rule instead.
 
