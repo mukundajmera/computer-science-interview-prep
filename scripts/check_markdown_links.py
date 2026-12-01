@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import re
 import sys
+import unicodedata
 import urllib.parse
 from dataclasses import dataclass
 from pathlib import Path
@@ -126,12 +127,25 @@ def is_external_or_special(target: str) -> bool:
     return parsed.scheme.lower() in EXTERNAL_SCHEMES or target.startswith("data:")
 
 
+HEADING_IMAGE_RE = re.compile(r"!\[[^\]]*\](?:\([^)]*\)|\[[^\]]*\])")
+HEADING_LINK_RE = re.compile(r"\[([^\]]*)\](?:\([^)]*\)|\[[^\]]*\])")
+
+
 def slugify_heading(text: str) -> str:
+    # GitHub builds the anchor from the visible text. Images vanish entirely, alt text
+    # included (so a badge link inside a heading leaves nothing behind), and a text link
+    # keeps its text but drops its target. Whitespace around the removed pieces is kept,
+    # so "Title [![badge](x.svg)](u)" gives "title-", as on GitHub.
+    text = text.strip()
+    text = HEADING_IMAGE_RE.sub("", text)
+    text = HEADING_LINK_RE.sub(r"\1", text)
     text = re.sub(r"<[^>]+>", "", text)
-    text = text.strip().lower()
+    text = text.lower()
     kept = []
     for char in text:
-        if char.isalnum() or char in {" ", "-", "_", "\ufe0f"}:
+        # Keep letters, numbers and combining marks (the variation selector U+FE0F is one),
+        # plus space, hyphen and underscore; everything else is dropped.
+        if unicodedata.category(char)[0] in {"L", "N", "M"} or char in {" ", "-", "_"}:
             kept.append(char)
     return "".join(kept).replace(" ", "-")
 

@@ -99,8 +99,9 @@ TAG_RE = re.compile(r"<[^>\n]*>")
 def load_allowlist(path: Path) -> Dict[str, str]:
     try:
         text = path.read_text(encoding="utf-8")
-    except OSError as error:
-        print("terminology: cannot read allowlist %s: %s" % (path, error.strerror or error), file=sys.stderr)
+    except (OSError, UnicodeDecodeError) as error:
+        reason = getattr(error, "strerror", None) or error
+        print("terminology: cannot read allowlist %s: %s" % (path, reason), file=sys.stderr)
         raise SystemExit(2)
     entries: Dict[str, str] = {}
     for raw in text.splitlines():
@@ -151,7 +152,8 @@ def markdown_files(root: Path) -> List[Path]:
             continue
         if rel.startswith(SKIP_PREFIXES):
             continue
-        files.append(path)
+        if path.is_file():
+            files.append(path)
     return files
 
 
