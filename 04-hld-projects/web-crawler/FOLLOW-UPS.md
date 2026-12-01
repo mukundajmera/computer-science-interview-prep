@@ -1,7 +1,55 @@
 # Web Crawler — Follow-Up Questions
 
-1. How do you add incremental recrawl with freshness scores instead of full recrawl?
-2. What design change is needed when JavaScript-rendered pages dominate the corpus?
-3. How do you prevent frontier explosion from spam or trap pages?
-4. How would you prioritize crawl depth vs breadth for a focused vertical crawler?
-5. What compliance controls are needed for regional data rules and takedown requests?
+## Mid-level questions
+
+### 1. How do you enforce politeness and per-host rate limits with a Mercator frontier?
+
+Separate priority from politeness by routing incoming URLs through priority-ordered front queues and then into per-host back queues where every back queue belongs to a single host. A min-heap indexes those back queues by each host's `earliest_allowed_fetch_at` timestamp, which is computed from cached `robots.txt` crawl-delay rules and the host's token bucket in Redis. When a fetcher pulls work, the frontier pops only the root host whose timestamp has elapsed, leases one URL from that host's back queue, and pushes the host back into the heap with an updated next-fetch time. If the `robots.txt` cache misses for a host, the fetcher fails closed for that host until the policy refreshes so concurrent workers never burst an unverified origin.
+
+### 2. How do you deduplicate URLs and near-duplicate content with fingerprints?
+
+Canonicalize every extracted URL first—lowercasing the scheme and host, sorting query parameters, stripping fragments and tracking tokens, and resolving relative paths—before hashing it into `url_hash`. Keep an in-memory Bloom filter in front of the `visited_url` Cassandra table so definitely-unseen URLs skip a database lookup while possible hits verify against the authoritative `url_hash` key. For content deduplication, compute a 64-bit SimHash fingerprint over parsed text shingles rather than a cryptographic hash so pages differing only by timestamps or ad slots still cluster within a small Hamming distance such as 3 bits. When a near-duplicate matches an existing fingerprint, store a metadata pointer without re-emitting redundant raw HTML payloads downstream.
+
+### 3. How do you add incremental recrawl with freshness scores instead of full recrawl?
+
+Track each URL's `last_fetch_at`, `content_fingerprint`, and rolling change frequency in the `visited_url` table so unchanged pages back off exponentially while frequently edited pages stay on short intervals. After each fetch, compare the new `content_fingerprint` against the prior one; if the content changed, shorten `next_fetch_at` toward the job's minimum recrawl SLA, and if it stayed identical, double the interval up to a configured ceiling. Feed due URLs back into the Mercator front queues with a priority score combining change rate, domain importance, and SLA urgency. This keeps high-churn pages fresh within their target window without burning fetch budget on static archives.
+
+### 4. How would you prioritize crawl depth vs breadth for a focused vertical crawler?
+
+Score candidate URLs in the parser using domain/path scope rules and lightweight topic signals before placing them into priority-tiered front queues. For a focused vertical crawl, bias the front-queue selector toward breadth within high-relevance hosts first so you discover top-level category and hub pages before descending into deep pagination or archive paths. Enforce per-job `max_depth` and per-host crawl budgets in `crawl_job.scope_rule` so deep low-value subtrees cannot starve fresh top-level pages on other in-scope domains. Re-score newly discovered links dynamically when a parent page yields high-relevance content so productive branches earn deeper traversal without opening the floodgates globally.
+
+## Senior-level questions
+
+### 5. How do you prevent frontier explosion from spam or trap pages?
+
+Crawler traps—such as infinite calendars, session-ID query permutations, and redirect cycles—can inflate the frontier exponentially unless bounded at both URL ingestion and host scheduling. Enforce per-job path-depth caps, repeating-segment detectors, query-parameter cardinality limits, and per-host crawl budgets so a single noisy host pauses once its quota is exhausted. As a concrete sizing assumption, if 100M fetched pages/day each yield 15 extracted links, raw discovery is `100M * 15 = 1.5B links/day`; at 500 bytes/link in the frontier queue, admitting even 20% trap links adds `300M * 500 B = 150 GB/day` of junk state and wastes fetcher capacity. Quarantine domains whose duplicate-fingerprint ratio or 4xx/redirect loop rate crosses a threshold, and surface them in `GET /api/v1/crawl-jobs/{id}/errors?host=...` for operator review.
+
+### 6. What design change is needed when JavaScript-rendered pages dominate the corpus?
+
+Split fetching into a fast static HTTP tier and an isolated headless-browser rendering pool connected by a separate render queue so expensive browser workers never block plain HTML fetches. Under an explicit assumption of 50,000 fetches/s peak where static fetchers handle 500 concurrent requests per 8-vCPU host (~100 hosts) while headless browser workers sustain ~20 rendered pages/s per 8-vCPU host, rendering 100% of peak traffic would require `50,000 / 20 = 2,500` render hosts—a 25x compute jump. Instead, detect SPA shells, empty DOM markers, or domain allow-lists in the parser and route only flagged URLs (say 5% of volume, or `2,500 pages/s`, needing `2,500 / 20 = 125` render hosts) to the browser tier. Enforce strict per-page CPU, memory, and network-idle timeouts, block third-party trackers during rendering, and cache rendered DOM snapshots in S3 alongside static HTML.
+
+### 7. How do you shard the Mercator frontier and Bloom filter when traffic grows 10x to 1B fetches/day?
+
+At 10x baseline scale (assumed 1B successful fetches/day, or `1B / 86,400 ≈ 11,574 avg fetches/s`, and 20B tracked URLs), a single frontier host and a single-node Bloom filter both exceed memory and network bounds. Shard the frontier horizontally by `hash(host)` so every host's back queue, min-heap entry, and `host_budget` remain co-located on one shard with zero cross-shard politeness coordination. For 20B URLs at ~10 bits per entry (around 1% false-positive rate), the Bloom filter needs `20B * 10 bits / 8 = 25 GB` of RAM, which you partition across the same host-hash shards (for example, 32 shards holding ~0.8 GB each) or back with a distributed key-value store for cold URLs. Handle skewed mega-domains by assigning dedicated high-capacity shards rather than splitting one host across shards, which would complicate per-host politeness enforcement.
+
+### 8. How do you size and reduce storage and compute costs by 30% without missing freshness SLAs?
+
+Start from the design's baseline assumption of 100M successful fetches/day at 100 KB raw HTML (`10 TB/day`, or `3.65 PB/year` raw) plus 120 GB/day of metadata. First, run stateless fetcher and parser pools on spot or preemptible instances—since frontier leases expire cleanly on crash and `url_hash` makes retries idempotent—cutting compute spend by roughly 50–60% on the largest fleet tier. Second, compress HTML with Zstandard tuned to corpus-measured ratios, tier raw HTML to cold object storage after downstream parsers finish, and drop duplicate payloads whose SimHash matches an existing canonical copy. Third, apply adaptive recrawl intervals so the assumed 5% daily recrawl budget (`100M / 2B`) concentrates on high-churn pages rather than re-fetching unchanged documents.
+
+## Staff-level questions
+
+### 9. What compliance controls are needed for regional data rules and takedown requests?
+
+Build a global policy plane that maps domains, URL prefixes, and geographic jurisdictions to allow/deny rules evaluated before fetch and before downstream publication. For regional data residency, route target hosts to regional fetcher pools and regional S3 buckets so pages subject to local residency rules are fetched, parsed, and stored inside the required geography. For legal takedowns and opt-out requests, add a high-priority tombstone workflow that inserts the URL or domain into the blocklist, purges cached copies and S3 pointers within the required SLA, and emits a deletion event on Kafka so downstream indexers remove derived state. Maintain an immutable audit log of policy versions, fetch timestamps, and deletion completions so legal and trust teams can verify compliance without querying raw crawl stores.
+
+### 10. How do you coordinate multi-region crawl deployment without violating global host politeness?
+
+Assign each target host a single home region based on geographic proximity and regulatory residency, using a consistent host-to-region routing table so only one region's frontier schedules fetches for that host. This avoids cross-region distributed locking on every `host_budget` token check, keeping politeness enforcement local and sub-millisecond in Redis while replicating `visited_url` metadata asynchronously for disaster recovery. During a regional outage, fail over affected host ranges to a standby region only after a lease-drain window expires so the failing region's in-flight fetchers cannot overlap with the standby region and double the target host's RPS. Expose per-region frontier lag and cross-region failover events in a shared control plane so operators can rebalance host ownership cleanly.
+
+### 11. When should an organization build a custom distributed crawler vs buy managed scraping or crawl infrastructure?
+
+Buy managed crawl or rendering infrastructure when the corpus is small-to-medium, target domains have aggressive anti-bot defenses, or crawl freshness is not a core competitive differentiator, because maintaining proxy rotation, browser farms, and parser resilience carries high ongoing engineering overhead. Build an in-house crawler once scale crosses tens of millions of pages per day, unit egress/compute economics matter, or product requirements depend on tight integration with internal freshness SLAs, custom politeness policies, and downstream indexing pipelines. A pragmatic hybrid is common: own the frontier, deduplication, compliance policy plane, and storage in-house while delegating a small slice of heavily protected or JS-heavy domains to a specialized vendor behind an internal fetcher adapter. Review the boundary annually as vendor per-page costs scale linearly while an internal spot-instance fleet amortizes fixed platform investment.
+
+### 12. How do you evolve the crawler's operating model and architecture as downstream teams add competing freshness and format requirements?
+
+Treat the crawler as a multi-tenant platform with explicit crawl-budget contracts per downstream consumer (search indexing, archival, price intelligence, ML corpora) rather than letting each team run ad-hoc scrapers against the same internet hosts. Separate the shared polite fetch layer from consumer-specific extraction pipelines by publishing immutable raw-fetch pointers to Kafka so new consumers can parse HTML, structured data, or media links independently without triggering duplicate fetches. Establish clear SLO ownership: the crawler platform owns politeness compliance, fetch availability, and tier freshness SLAs, while consumer teams own their parsers, schema evolution, and downstream backpressure handling. Gate new crawl scopes through automated dry-run budget estimators and gradual host-cohort rollouts so one consumer's misconfigured job cannot starve shared fetcher or DNS capacity.

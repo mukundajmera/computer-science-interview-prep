@@ -1,8 +1,55 @@
+# Live Comments System — Follow-Up Questions
 
-# Live Comments System - Follow-Up Questions
+## Mid-level questions
 
-1. What changes at 10x traffic?
-2. How do you run multi-region with bounded inconsistency?
-3. How do you recover from projection/index corruption?
-4. How do you reduce cost without missing SLOs?
-5. What additional guardrails are needed for abuse and noisy tenants?
+### 1. How do you fan out live comments to millions of concurrent viewers without exhausting server connections?
+
+Separate stateless write ingestion from a horizontally scaled WebSocket Edge tier using a pub/sub fan-out layer (Kafka/Pulsar plus Fanout Workers). Partition each marquee stream into `N` comment shards and track active edge servers per `(stream_id, edge_shard)` in a Redis connection registry with 60-second heartbeat TTLs rather than routing messages per individual user. Each Fanout Worker consumes comment batches from Kafka and pushes one multiplexed batch per subscribed WebSocket Edge server, where each edge node fans the batch out locally to its tens of thousands of open sockets in memory. When a marquee stream's write rate exceeds what a human or mobile client can render, switch that stream's `fanout_policy` from `all_comments` to `ranked_sample` so edge bandwidth stays bounded while every accepted comment is still durably logged.
+
+### 2. How do you guarantee comment ordering and gap-free replay when viewers reconnect?
+
+Avoid a global total order across all streams—which would create a single sequencer bottleneck—and instead assign monotonically increasing sequence numbers per `(stream_id, shard_id)` partition, encoding them into opaque cursors like `p07:000000918274`. Write every accepted comment to the durable log (Scylla/Cassandra) and append it to a hot Redis Streams replay buffer holding the last 10 minutes or 2,000 comments per active stream. When a viewer reconnects with `resumeCursor`, the WebSocket Edge replays missed entries from Redis Streams first; if the cursor is older than hot retention or an edge queue dropped messages under backpressure, the edge emits a `replay_gap` event instructing the client to call `GET /api/v1/live/{streamId}/replay`. Clients deduplicate by `commentId` and render comments in cursor order per shard, giving smooth continuity across brief mobile drops.
+
+### 3. How do you keep moderation latency low without broadcasting abusive comments to millions?
+
+Split moderation into a fast synchronous pre-check before durable append and an asynchronous deep-check pipeline for borderline content. The synchronous pre-check runs in milliseconds inside the Comment API using cached `stream_controls` (banned users, blocked terms, duplicate spam hashes, and per-user slow-mode token buckets), rejecting clear violations immediately with `403` or `429`. Ambiguous or low-trust-tier comments are persisted with `status = 'held'` and routed to async ML/human moderation without entering live fan-out until cleared. If a comment passes pre-check but is later flagged by a moderator or user reports, emit a high-priority `moderation_redact` event over the WebSocket stream so clients remove it in real time and replay queries filter it out for late joiners.
+
+### 4. How do you prevent duplicate comments when mobile clients retry timed-out POST requests?
+
+Require a client-generated `Idempotency-Key` header on every `POST /api/v1/live/{streamId}/comments` call and check `idem:{stream_id}:{user_id}:{key}` in Redis/DynamoDB (24-hour TTL) before appending to the durable comment log. If the key already exists with a matching `body_hash`, return the original `commentId`, `serverTsMs`, and `cursor` without writing a second log entry or emitting a duplicate Kafka fan-out event; if the body hash differs, return `409 Conflict`. This lets mobile SDKs safely retry on `503` or network timeouts during crowded stadium or broadcast events without spamming duplicate messages into the chat.
+
+## Senior-level questions
+
+### 5. What changes at 10x traffic?
+
+At 10x baseline load—rising from 5M to an assumed 50M peak concurrent viewers (10M on one marquee stream) and from 150K to 1.5M peak comment writes/s (200K/s on one stream)—single-tier fan-out and hot-stream write partitions saturate immediately. Assuming one WebSocket Edge node holds 100,000 concurrent connections, 50M viewers require at least `50,000,000 / 100,000 = 500` edge nodes (and ~700 with headroom), so you must introduce a hierarchical two-tier fan-out tree (Kafka -> Regional Aggregators -> Edge Servers) so Fanout Workers do not open thousands of redundant streams per shard. For a single marquee stream at 200K writes/s, increase shard count `N` (for example, 64 shards at ~3,125 writes/s each), default the stream to `ranked_sample` delivery capped at ~20 visible comments/sec per viewer (`10M viewers * 20 comments/s * 800 B = 160 GB/s` egress if uncompressed—requiring WebSocket per-message deflate and batching), and enforce automatic slow-mode escalation. Partition Scylla/Cassandra by `(stream_id, bucket_minute, shard_id)` so hot-minute writes spread evenly across nodes without creating oversized partitions.
+
+### 6. How do you recover from projection/index corruption?
+
+Treat the hot Redis Streams replay buffer, connection registry, and creator moderation views as rebuildable derived state while Scylla/Cassandra (`comments_by_stream_bucket`) and PostgreSQL (`moderation_events`) remain the durable sources of truth. If the Redis replay buffer corrupts or flushes during a cluster failure, route `GET /api/v1/live/{streamId}/replay` directly to Scylla/Cassandra by `(stream_id, bucket_minute, shard_id, seq)` filtered against recent `moderation_events` while a background warm-up job repopulates the last 10 minutes into a clean Redis cluster. Under an assumption of 1,000 active streams each holding 2,000 hot comments at 800 bytes (`1,000 * 2,000 * 800 B = 1.6 GB` total), rebuilding the entire hot replay tier at 200 MB/s takes `1,600 / 200 = 8 seconds`. For poison moderation or fan-out consumer bugs, route failing events to the DLQ with `commentId` and `policy_version`, deploy the fix, and replay the affected cursor range idempotently.
+
+### 7. How do you reduce cost without missing SLOs?
+
+Start from the design's baseline assumption of 5M peak concurrent viewers and 150K peak comment writes/s (~65 GB/day raw): the dominant cost is outbound WebSocket egress bandwidth and stateful edge memory, not storage. First, switch anonymous or passive viewers on high-velocity streams from persistent WebSockets to CDN-cached 1–2 second HTTP/SSE micro-batched polling (or sampled fan-out), which can cut stateful edge memory and egress costs by 50%+ while keeping perceived freshness well within live-video delay. Second, batch 5–10 comments into a single compressed WebSocket frame every 100 ms instead of sending one frame per comment, staying well under the 250 ms p99 fan-out budget while reducing TLS/TCP framing overhead and CPU. Third, cap hot Redis Streams retention tightly at 10 minutes / 2,000 comments and expire cold Scylla/Cassandra partitions to compressed object storage after 7 days for non-premium tiers.
+
+### 8. What additional guardrails are needed for abuse and noisy tenants?
+
+Live broadcasts are prime targets for coordinated chat raids, spam bots, and toxic floods that can both degrade platform infrastructure and ruin viewer safety. Enforce layered rate limits in Redis before durable append: per-user slow-mode intervals (`stream_controls.slow_mode_sec`), per-IP connection/join limits on WebSocket Edge servers, and per-stream burst caps that automatically tighten slow-mode or switch to followers-only/verified-only chat when abuse velocity spikes. Add duplicate-text fuzzy hashing per stream window so copy-paste spam raids are collapsed or shadow-dropped before consuming fan-out bandwidth. Isolate marquee broadcasts onto dedicated Kafka partitions and edge pools so a toxic raid on one stream cannot exhaust shared Fanout Worker queues or elevate p99 latency for unrelated creators.
+
+## Staff-level questions
+
+### 9. How do you run multi-region with bounded inconsistency?
+
+Keep WebSocket Edge servers, Redis replay buffers, and Fanout Workers regional so viewers connect with low latency and survive single-region outages, while replicating durable comment appends across regions asynchronously via multi-region Kafka mirroring or Scylla/Cassandra cross-DC replication. Accept regional ordering nuance explicitly: each region fans out locally written comments immediately within its 250 ms p99 budget and merges replicated remote-region comments in shard-cursor order as they arrive (typically within 150–400 ms cross-continent), using prefixed regional shard IDs (`us-p07`, `eu-p07`) so cursors never collide. Prioritize `moderation_redact` and `slow_mode` control events on a dedicated high-priority global topic so safety actions propagate worldwide within a second even during traffic spikes. During a regional outage, geo-DNS shifts viewers to the nearest healthy region where clients reconnect with their last cursor and recover missed history from the replicated durable log.
+
+### 10. How do you roll out new fan-out protocols, cursor formats, or ranking policies during live marquee events?
+
+Never cut over marquee broadcasts in a single global deploy because WebSocket reconnect storms from millions of dropped sockets can overwhelm TLS termination and authentication gateways. Prefix cursors with a format version (`v2:p07:000000918274`) so old and new fan-out workers coexist cleanly during rolling upgrades, and drain WebSocket Edge servers gradually with jittered reconnect backoff (for example, spreading reconnects across 60–120 seconds). Roll out new fan-out modes (`ranked_sample`) and moderation classifiers behind per-stream feature flags—starting with internal test streams, then 1% of small streams, then 10%, and finally marquee broadcasts with pre-warmed edge pools. Keep an instant kill switch that reverts a stream's fan-out flag or shifts viewers to degraded polling without interrupting durable comment writes.
+
+### 11. When should you build a custom WebSocket edge and fan-out tier vs buy a managed realtime messaging platform?
+
+Buy a managed realtime pub/sub platform when concurrent viewer counts are modest (tens of thousands) or live chat is a secondary feature, because running kernel-tuned Linux socket fleets, zero-downtime edge drains, and multi-region backpressure queues takes specialized infrastructure engineering. Build an in-house WebSocket Edge and Kafka-backed fan-out tier once marquee events regularly reach hundreds of thousands to millions of concurrent viewers, where per-message and per-connection SaaS pricing scales steeply and custom `ranked_sample` backpressure, tight moderation integration, and video-sync metadata become core product requirements. Keep the client WebSocket contract and cursor abstraction owned in-house from day one so migrating off a managed vendor onto your own edge fleet does not require breaking mobile app updates.
+
+### 12. How do you align operating models across Video Delivery, Live Comments, and Trust & Safety teams?
+
+Sync the live comment experience with video-delivery reality: video HLS/DASH latency varies from 2 to 20 seconds across devices, so the Comments and Video teams must share broadcast clock metadata (or media-timestamp offsets) if viewers expect comments to align with on-screen moments rather than spoil plays early. Establish clear SLO boundaries: Live Comments owns write durability, fan-out p99 < 250 ms, and graceful `ranked_sample` degradation; Trust & Safety owns classifier latency budgets, redaction SLAs, and creator moderation tools; and Edge Infrastructure owns socket capacity and DDoS mitigation. Run pre-event readiness reviews and synthetic load tests ahead of scheduled marquee broadcasts to pre-scale edge pools, confirm slow-mode defaults, and staff joint incident channels.
