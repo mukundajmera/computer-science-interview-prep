@@ -98,6 +98,9 @@ High-Level Design focuses on:
 | Concept | What It Solves | Related Concepts | Status |
 |---------|---------------|------------------|--------|
 | [Monitoring & Observability](./monitoring-observability/) | System visibility | Metrics, Logs, Traces | ✅ Complete |
+| [Observability](./observability/) | Finding where and why a request is slow or failing: SLOs, burn-rate alerts, tracing, sampling | Monitoring & Observability, Resilience Patterns | ✅ Complete |
+| [Resilience](./resilience/) | Containing slowdowns before they cascade: timeouts, load shedding, Little's Law sizing | Resilience Patterns, Observability | ✅ Complete |
+| [MLOps](./mlops/) | Shipping and monitoring models: feature consistency, staged rollout, drift, serving cost | Feature stores, Monitoring & Observability | ✅ Complete |
 | [Service Discovery](./service-discovery/) | Finding service instances | Load Balancing | ✅ Complete |
 | [Distributed Coordination](./distributed-coordination/) | Leader election, locks, and shared configuration | ZooKeeper, Service Discovery | ✅ Complete |
 | [ZooKeeper](./zookeeper/) | Distributed coordination | Leader Election, Config Management | ✅ Complete |
@@ -314,6 +317,9 @@ High-Level Design focuses on:
 | [Distributed Coordination](./distributed-coordination/) | Service discovery, leader election, distributed locks |
 | [Service Discovery](./service-discovery/) | Microservice fleets, dynamic routing, health-aware load balancing |
 | [Monitoring & Observability](./monitoring-observability/) | Realtime Metrics Platform, Content Moderation, Bot Detection, Video Recommendations |
+| [Observability](./observability/) | Realtime Metrics Platform, Distributed Tracing, API Gateway, Chat Service |
+| [Resilience](./resilience/) | Payment System, E-commerce Checkout, API Gateway, Ride Sharing |
+| [MLOps](./mlops/) | Recommendation Feature Store, LLM Inference Serving Platform, Fine-Tuning Pipeline |
 | [Distributed Consensus Raft](./distributed-consensus-raft/) | Distributed databases (CockroachDB, MySQL Raft), replicated logs, strict consistency under partition |
 | [ZooKeeper](./zookeeper/) | Leader election, distributed locks, service coordination metadata |
 
@@ -384,6 +390,9 @@ High-Level Design focuses on:
 - [x] Resilience Patterns
 - [x] Multi-Region Active-Active
 - [x] Monitoring & Observability
+- [x] Observability
+- [x] Resilience
+- [x] MLOps
 - [x] Service Discovery
 - [x] Distributed Coordination
 - [x] Distributed Consensus Raft

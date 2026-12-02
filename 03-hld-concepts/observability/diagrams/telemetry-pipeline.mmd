@@ -1,0 +1,16 @@
+flowchart LR
+    subgraph Services
+        A[Service A]
+        B[Service B]
+        C[Service C]
+    end
+    A & B & C -->|spans, metrics, logs| COL[Collector tier<br/>batching, tail sampling]
+    COL -->|sampled traces| TR[(Trace store)]
+    COL -->|aggregated series| ME[(Metrics store)]
+    COL -->|structured logs| LO[(Log store)]
+    ME --> AL[SLO burn-rate alerts]
+    AL --> ON[On-call]
+    TR --- LO
+    ON --> DASH[Dashboards and trace search]
+    ME --> DASH
+    TR --> DASH

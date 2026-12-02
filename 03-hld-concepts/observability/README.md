@@ -3,6 +3,7 @@
 Concept guides for observability in distributed systems.
 
 - [Distributed Tracing & OpenTelemetry](distributed-tracing-opentelemetry.md): W3C TraceContext, span propagation, sampling.
+- [Theory overview](THEORY.md): metrics, logs, and traces, SLO burn-rate alerting, and a telemetry volume estimate.
 - [Interview Q&A](INTERVIEW-QA.md)
 
 ## Demos

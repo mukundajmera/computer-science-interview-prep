@@ -1,0 +1,12 @@
+flowchart TD
+    REQ[Incoming request] --> LIM{Concurrency<br/>limit reached?}
+    LIM -->|yes| SHED[Shed: fast 503 with retry hint]
+    LIM -->|no| PQ[Priority queue<br/>checkout > search > analytics]
+    PQ -->|queue wait too long| SHED
+    PQ --> CB{Circuit breaker}
+    CB -->|open| FB[Fallback: cached or default answer]
+    CB -->|closed or half-open| BH[Bulkhead pool for this dependency]
+    BH --> TO[Call with timeout and bounded retry]
+    TO -->|success| OK[Response]
+    TO -->|timeout or error| FB
+    FB --> OK
