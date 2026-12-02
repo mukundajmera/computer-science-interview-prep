@@ -41,6 +41,34 @@
 
 ---
 
+## 🧮 Back-of-Envelope Estimation
+
+All figures are scenario assumptions for sizing, not measured telemetry.
+
+| Input | Value | Rationale |
+|---|---|---|
+| Edge nodes | `10,000` | From the purge target above |
+| Peak egress per node | `4 Gbps` | `10 Gbps` NIC running at `40%` of line rate at peak |
+| Average response size | `2 MB` | Video segments dominate bytes |
+| Edge hit ratio | `90%` | From the non-functional target |
+| Shield hit ratio | `90%` of edge misses | Assumption: a shared tier catches most repeats |
+
+### Derived Load
+- **Aggregate peak egress:** `10,000 x 4 Gbps = 40 Tbps`, which is `5 TB/s`.
+- **Peak requests:** `5 TB/s / 2 MB = 2,500,000` requests/s, or `250` requests/s per edge node.
+- **Edge to shield:** `10%` misses is `250,000` requests/s, or `25` fetches/s per node. That is `50 MB/s` (`400 Mbps`) of fill traffic per node, about a tenth of its egress.
+- **Shield to origin:** `10%` of `250,000` is `25,000` requests/s, which is `50 GB/s` (`400 Gbps`) at `2 MB`. Request coalescing matters here, since a viral object would otherwise multiply this.
+- **Origin offload:** `25,000 / 2,500,000 = 1%` of requests reach the origin.
+
+### Purge Fan-Out Budget
+- With `10,000` nodes in a three-level tree, a fan-out of `10 x 10 x 100` reaches every node in three hops.
+- The `150 ms` target leaves about `50 ms` per hop, so each relay must finish its local sends within that time.
+
+### Decision Notes
+- **What drives the design:** Origin load, not edge load. A drop from `90%` to `80%` edge hit ratio doubles shield traffic from `250,000` to `500,000` requests/s, so the hit ratio target is a capacity limit and not only a latency goal.
+
+---
+
 ## 2. 🔌 API / System Interface
 
 ### External Contract
