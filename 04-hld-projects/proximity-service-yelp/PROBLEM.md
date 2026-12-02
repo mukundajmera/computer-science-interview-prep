@@ -1,5 +1,9 @@
 # Proximity Service - Problem Statement
 
+## Problem Statement
+
+Users search for businesses within a radius of a point, such as `5 km`, and expect results sorted by distance. Owners add and update their own profiles. With `200M` businesses, `20,000` search QPS and only `200` writes per second, the work is a geospatial index that answers radius queries within `P99 < 100 ms` while profile updates stay eventually consistent.
+
 ## Core User Value
 Design a proximity service (similar to Yelp or Google Places) that allows users to discover nearby businesses based on their current location and provides business owners the ability to manage their profiles.
 
@@ -25,3 +29,12 @@ Design a proximity service (similar to Yelp or Google Places) that allows users 
 ## Constraints & Out of Scope
 - Navigation and routing (turn-by-turn directions) are out of scope.
 - We focus primarily on the geospatial indexing and retrieval mechanics.
+
+## Related Links
+
+- [Design](./DESIGN.md)
+- [Approach](./APPROACH.md)
+- [Comparison](./COMPARISON.md)
+- [Follow-ups](./FOLLOW-UPS.md)
+- [Caching](../../03-hld-concepts/caching/)
+- [Database Sharding](../../03-hld-concepts/database-sharding/)
