@@ -1,5 +1,7 @@
 # Problem Statement: Distributed Partitioned Commit Log Broker
 
+## Problem Statement
+
 Design a distributed, partitioned, replicated commit log service (similar to Apache Kafka or Apache Pulsar). The system will serve as the central nervous system for asynchronous event-driven architectures, decoupling data production from data consumption across many downstream applications.
 
 ## Core Requirements
