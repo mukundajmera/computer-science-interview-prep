@@ -26,3 +26,13 @@
 - `Epic`, `Story`, `Feature`, `Bug`, `Subtask`
 - `Sprint`
 - `TaskPlannerService`
+
+## Version Roadmap
+
+| Version | Scope |
+|---------|-------|
+| v1-basic | Basic tasks and statuses |
+| v2-extended | Sprint rollover and velocity (points sum) |
+| v3-optimized | Cyclical dependency detection via DFS and hierarchical state validation (Epic, Story, Subtask) |
+
+Scope per version follows the "Version Delta" note in [STRONG-ANSWER.md](./STRONG-ANSWER.md).

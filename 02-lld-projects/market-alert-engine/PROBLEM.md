@@ -26,3 +26,13 @@ A continuous stream of JSON-like data or object instances representing a market 
 
 ### Output
 Triggered alerts forwarded to designated sinks.
+
+## Version Roadmap
+
+| Version | Scope |
+|---------|-------|
+| v1-basic | Single condition type, direct dispatch, no throttling |
+| v2-extended | Composite AND/OR/NOT condition trees and multiple sinks per rule |
+| v3-optimized | Symbol-indexed rule store plus a stateful cooldown map, safe under concurrent ticks |
+
+Scope per version follows "Version Progression" in [CODE-WALKTHROUGH.md](./CODE-WALKTHROUGH.md).

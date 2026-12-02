@@ -30,3 +30,13 @@ Design and implement a Meeting Room Scheduler. The system should manage a set of
 - **MeetingRoom**: Represents a physical room.
 - **Meeting**: Represents a booked event.
 - **Interval**: Represents a time block [start, end).
+
+## Version Roadmap
+
+| Version | Scope |
+|---------|-------|
+| v1-basic | Array-based overlap checks, pluggable room allocation strategies, observer notifications for bookings |
+| v2-extended | Cancellation, rescheduling and finding common free slots among users |
+| v3-optimized | Interval tree for `O(log N)` overlap detection, and recurring meetings |
+
+Scope per version follows "Version-Specific Feature Deltas" in [STRONG-ANSWER.md](./STRONG-ANSWER.md).
