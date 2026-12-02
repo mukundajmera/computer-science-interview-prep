@@ -311,7 +311,29 @@ sequenceDiagram
 
 ---
 
-## 7. ⚖️ Trade-offs and Decisions
+## 7. 🔍 Deep Dives
+
+### Deep Dive A: Detecting Concurrent Writes
+- **Problem:** With leaderless replication, two clients can write the same key on different replicas at the same time, and wall clocks can skew.
+- **Options considered:** Last-Write-Wins with wall clocks, or vector clocks with client-side merge.
+- **Choice:** Vector clocks. On `GET` the coordinator compares them: if one version causally dominates, it wins and Read Repair fixes the stale replica; otherwise the sibling versions go back to the client.
+- **Trade-off accepted:** Clients must be able to merge siblings. If a workload cannot, LWW is the revisit trigger (section 8).
+
+### Deep Dive B: Converging Replicas After Failures
+- **Problem:** A replica can miss writes for a short outage, or for good after a disk loss, and cold keys are never touched by reads.
+- **Options considered:** Hinted handoff only, read repair only, or both plus background anti-entropy.
+- **Choice:** Layers. Hinted handoff covers the `3 hour` / `10 GB` hint window, Read Repair covers hot keys, and per-vnode Merkle trees find divergent cold keys by comparing root hashes. A node offline longer than `gc_grace_seconds` (`7 days`) is rebuilt from peers so purged tombstones cannot resurrect deleted keys.
+- **Trade-off accepted:** Repair is background work that competes for disk and network, and tombstones stay in SSTables for the full `7 days`.
+
+### Deep Dive C: Tunable Quorums Under Partition
+- **Problem:** An AZ partition forces a choice between consistency and availability.
+- **Options considered:** Strict quorum (`N=3, R=2, W=2`), or `W=1` / sloppy quorum.
+- **Choice:** Strict quorum is the default. The majority side keeps serving and the minority side returns `503 QUORUM_NOT_MET`. Callers that prefer availability opt into `ONE` or sloppy quorum per request.
+- **Trade-off accepted:** Opting into availability can create divergent vector clocks that are reconciled after the partition heals.
+
+---
+
+## 8. ⚖️ Trade-offs and Decisions
 
 | Decision | Option Chosen | Alternative | Why Chosen Now | Revisit Trigger |
 |---|---|---|---|---|
@@ -322,7 +344,7 @@ sequenceDiagram
 
 ---
 
-## 8. 🔗 Cross-Links
+## 9. 🔗 Cross-Links
 
 - [Problem Statement](./PROBLEM.md)
 - [Approach](./APPROACH.md)

@@ -16,7 +16,7 @@ Design a live comment stream for large broadcasts where viewers can post, receiv
 
 Out of scope: full video delivery, recommendation ranking, creator monetization, and long-term analytics dashboards.
 
-## 2. Capacity and Latency Assumptions
+## 2. Back-of-Envelope Estimation
 
 | Metric | Assumption | Design Impact |
 |---|---:|---|
@@ -25,6 +25,8 @@ Out of scope: full video delivery, recommendation ranking, creator monetization,
 | Fanout deliveries | 5M/sec peak for visible comments | Push only sampled/ranked comments for very hot streams |
 | Comment size | 300 B text + 500 B metadata | Hot retention fits in Redis/Scylla; cold archive in object storage |
 | Storage | ~65 GB/day raw at 150K/sec peak for 1 hour + normal traffic | TTL hot store, compacted audit/archive path |
+
+Worked ratio: 5M fanout deliveries/sec over 150K comment writes/sec is about 33 deliveries per comment at peak, which is why delivery, not the append log, is the scaling problem.
 
 The design optimizes for low-latency regional delivery while preserving a durable append before fanout.
 
