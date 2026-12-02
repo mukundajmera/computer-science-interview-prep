@@ -26,3 +26,12 @@ This rubric is designed for assessing a candidate's Low-Level Design (LLD) for a
 *   **Excellent**: Writes clean, readable, well-structured code (or pseudo-code). Draws clear Class Diagrams and State/Activity Diagrams that match the proposed code.
 *   **Good**: Code is mostly clear. Diagrams are present but might be missing some connections or cardinality.
 *   **Poor**: Code is messy, unstructured, or syntax-heavy without logic. Diagrams are missing or contradict the code.
+
+## Cross-links
+- [Problem](./PROBLEM.md)
+- [Approach](./APPROACH.md)
+- [Design](./DESIGN.md)
+- [Follow-ups](./FOLLOW-UPS.md)
+- [Pitfalls](./PITFALLS.md)
+- [Strong answer](./STRONG-ANSWER.md)
+- [Code walkthrough](./CODE-WALKTHROUGH.md)
