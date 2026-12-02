@@ -41,3 +41,12 @@ This rubric is designed to help interviewers evaluate a candidate's design and i
 | **Fail** | No tests provided, or tests only cover the trivial happy path (staying in Closed state). |
 | **Pass** | Basic unit tests cover the primary transitions (Closed -> Open -> Half-Open -> Closed). |
 | **Strong** | Comprehensive test suite including unit tests for individual states, integration tests for the full lifecycle, and specifically, concurrency tests demonstrating the thread safety of the implementation under load.
+
+## Cross-links
+- [Problem](./PROBLEM.md)
+- [Approach](./APPROACH.md)
+- [Design](./DESIGN.md)
+- [Follow-ups](./FOLLOW-UPS.md)
+- [Pitfalls](./PITFALLS.md)
+- [Strong answer](./STRONG-ANSWER.md)
+- [Code walkthrough](./CODE-WALKTHROUGH.md)

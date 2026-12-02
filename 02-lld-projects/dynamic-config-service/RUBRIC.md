@@ -24,3 +24,12 @@
 **Beginner**: Start at [CODE-WALKTHROUGH.md](CODE-WALKTHROUGH.md) (v1-basic/v2-extended).  
 **Senior**: See [STRONG-ANSWER.md](STRONG-ANSWER.md) for 45-minute pacing and scale.  
 **Staff**: Check [PITFALLS.md](PITFALLS.md) and [FOLLOW-UPS.md](FOLLOW-UPS.md) for failure traces and extensions.
+
+## Cross-links
+- [Problem](./PROBLEM.md)
+- [Approach](./APPROACH.md)
+- [Design](./DESIGN.md)
+- [Follow-ups](./FOLLOW-UPS.md)
+- [Pitfalls](./PITFALLS.md)
+- [Strong answer](./STRONG-ANSWER.md)
+- [Code walkthrough](./CODE-WALKTHROUGH.md)

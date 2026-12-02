@@ -49,3 +49,12 @@ A beginner ships deposit and pickup for the happy path. A Staff candidate ships 
 Use the probes to separate candidates who operated systems from those who read about them.
 Score the atomic moments, not the diagram of the flows.
 Band descriptors steer the conversation; they are not measurements of the code.
+
+## Cross-links
+- [Problem](./PROBLEM.md)
+- [Approach](./APPROACH.md)
+- [Design](./DESIGN.md)
+- [Follow-ups](./FOLLOW-UPS.md)
+- [Pitfalls](./PITFALLS.md)
+- [Strong answer](./STRONG-ANSWER.md)
+- [Code walkthrough](./CODE-WALKTHROUGH.md)

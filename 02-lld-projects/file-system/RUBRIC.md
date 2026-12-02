@@ -26,3 +26,12 @@
 - Enforces invariants around tree structure and root behavior.
 - Handles move/copy/search edge cases cleanly.
 - Explains clear extension path for permissions/search/indexing/concurrency.
+
+## Cross-links
+- [Problem](./PROBLEM.md)
+- [Approach](./APPROACH.md)
+- [Design](./DESIGN.md)
+- [Follow-ups](./FOLLOW-UPS.md)
+- [Pitfalls](./PITFALLS.md)
+- [Strong answer](./STRONG-ANSWER.md)
+- [Code walkthrough](./CODE-WALKTHROUGH.md)
