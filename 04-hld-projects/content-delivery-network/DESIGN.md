@@ -41,6 +41,33 @@
 
 ---
 
+## 🧮 Back-of-Envelope Estimation
+
+Base sizing lives in [CAPACITY.md](./CAPACITY.md): `500` PoPs x `20` edge nodes (`10,000` nodes), `1 MB` average asset, `100 Tbps` peak, about `10 Gbps` per edge node, and a `90%` edge hit ratio. This section does not restate its request rates, because the request-rate and bandwidth rows there are not reconciled with each other. The figures below use only fractions of the documented `100 Tbps`, plus labelled assumptions.
+
+### Tier Traffic as Fractions of Peak
+| Tier | Share of edge traffic | Peak bandwidth | Basis |
+|---|---|---|---|
+| Edge to users | `100%` | `100 Tbps` | Documented peak |
+| Edge fills from shield | `10%` (`1 - 0.90`) | `10 Tbps`, about `1 Gbps` per node | `100 Tbps x 10%`, spread over `10,000` nodes |
+| Shield fills from origin | `1%` | `1 Tbps` | Assumption: the shield tier hits `90%` of edge misses |
+
+- **Reading:** Each edge node pulls about a tenth of what it serves. The origin sees about one request in a hundred, which is why the shield needs its own cache and the coalescer.
+
+### Hit-Ratio Sensitivity
+- Shield load scales with the edge miss rate `1 - h`. Using the average rate of about `580,000` requests/s from CAPACITY.md as the base: `h = 90%` gives about `58,000` requests/s, `80%` gives about `116,000`, and `70%` gives about `174,000`.
+- Every ten points of edge hit ratio lost adds the same `58,000` requests/s, so the shield tier is sized for the worst hit ratio expected during a purge, not the steady state.
+
+### Purge Fan-Out Budget
+- Targets: `10,000` nodes in `150 ms` (see Requirements).
+- Assumed tree: `10` regional relays, `50` PoP relays per region, `20` edge daemons per PoP. That reaches `10 x 50 x 20 = 10,000` nodes, with a largest per-sender fan-out of `50`.
+- Three send stages after the purge master leave about `50 ms` for each stage. Each relay must finish its local sends inside that slice, so a PoP relay that cannot reach `20` daemons in `50 ms` is the first thing to alert on.
+
+### Decision Notes
+- **What the estimate drives:** The edge hit ratio sets shield and origin capacity, and the purge tree depth sets the purge latency. Neither depends on the request-rate figures that CAPACITY.md leaves unreconciled.
+
+---
+
 ## 2. 🔌 API / System Interface
 
 ### External Contract
