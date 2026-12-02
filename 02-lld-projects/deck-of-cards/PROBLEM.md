@@ -38,3 +38,12 @@
 * `BlackjackHand`: A specialized Hand with Blackjack scoring logic.
 * `Player`: Represents a participant in the game with a Hand and a balance.
 * `BlackjackGame`: Coordinates the flow of the game, managing players, the deck, and rules.
+
+## Version Roadmap
+
+| Version | Scope |
+|---------|-------|
+| v1-basic | Basic card simulator with a stateless `Deck` |
+| v2-extended | State-managed `BlackjackGame` with strict `GameState` enforcement, thread-safe `doubleDown`, dealer soft 17 logic and detailed settlement rules |
+
+Scope per version follows "Version-Specific Feature Deltas" in [STRONG-ANSWER.md](./STRONG-ANSWER.md), which compares v2 with v1 only. No v3 scope is stated there, so none is listed.
