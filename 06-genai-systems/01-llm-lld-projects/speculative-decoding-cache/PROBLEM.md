@@ -1,5 +1,9 @@
 # Speculative Decoding: The Problem Space
 
+## Problem Statement
+
+Generating one token at a time leaves expensive hardware idle between memory reads. Speculative decoding drafts several tokens with a cheap model, then checks them against the target model in one pass. Build the acceptance loop that decides how many drafted tokens to keep, keeps the per-sequence KV cache length consistent after each step, and reports the resulting speedup. The task is the verification logic only, not model inference.
+
 ## Assigned Requirements
 
 - Implement a basic Speculative Decoding verifier (`SpeculativeDecodingVerifier`) focusing purely on the token acceptance loop.
