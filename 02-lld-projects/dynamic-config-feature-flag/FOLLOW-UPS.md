@@ -27,3 +27,11 @@
 **Target Answer:**
 *   Use a session ID or device ID cookie generated on the client side for anonymous hashing.
 *   Upon login, the system needs a deterministic way to prioritize identifiers (e.g., if logged in, always use `userId`, else use `deviceId`).
+
+## Variants and Extensions
+
+The unit's [CODE-WALKTHROUGH](./CODE-WALKTHROUGH.md) section "Planned `v2-extended` and `v3-optimized` Additions" lists these:
+- Chain targeting rules in priority order: allowlist, then rule segments, then a percentage fallback for each flag.
+- Carry flag metadata (`owner`, `expirationAt`, an audit log of versions) and compare semantic versions in rules through a `SemVerCondition`.
+- Fall back from `userId` to `deviceId` so anonymous users stay sticky after they sign in.
+- Dispatch observers asynchronously so a slow listener cannot stall updates, count evaluations to find stale flags, support snapshot export and import for a local bootstrap, and cache or compile predicates for high-QPS rule trees.

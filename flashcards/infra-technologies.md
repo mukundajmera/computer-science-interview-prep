@@ -99,7 +99,7 @@ Front: What is a concise plan before deciding to shard PostgreSQL?
 
 Back: This technology is characterized by its specific trade-offs within the CAP theorem, typically optimizing for concise or consistency. It is designed to handle specific data models and access patterns at scale.
 
-Back: Selecting the right infrastructure technology requires evaluating trade-offs between consistency, availability, latency, and throughput based on the specific application requirements. Specifically, regarding 'postgresql', you must carefully evaluate the trade-offs and ensure your approach aligns with the overall goals.
+Back: Selecting the right infrastructure technology requires evaluating trade-offs between consistency, availability, latency, and throughput based on the specific application requirements. Specifically, regarding 'PostgreSQL', you must carefully evaluate the trade-offs and ensure your approach aligns with the overall goals.
 
 ### Card 14
 Front: How do you describe isolation-level choice by business risk?
@@ -226,7 +226,7 @@ Front: ZooKeeper vs etcd vs Consul: what’s a quick comparison?
 
 Back: Evaluating this infrastructure requires a deep understanding of its failure modes, scaling limits, and operational overhead. Always design for resilience by implementing circuit breakers and retry logic.
 
-Back: Selecting the right infrastructure technology requires evaluating trade-offs between consistency, availability, latency, and throughput based on the specific application requirements. Specifically, regarding 'zookeeper', you must carefully evaluate the trade-offs and ensure your approach aligns with the overall goals.
+Back: Selecting the right infrastructure technology requires evaluating trade-offs between consistency, availability, latency, and throughput based on the specific application requirements. Specifically, regarding 'ZooKeeper', you must carefully evaluate the trade-offs and ensure your approach aligns with the overall goals.
 
 ### Card 31
 Front: What ensemble size guidance should you state and why?

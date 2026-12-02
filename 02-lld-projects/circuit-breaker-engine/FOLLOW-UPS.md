@@ -48,6 +48,15 @@ Once a candidate has completed the core implementation, these follow-up question
 - **Senior** probes composition: breaker plus bulkhead, retry interaction, fallback injection.
 - **Staff** probes scope: what stays local in a fleet, what the consistency trade of shared state buys, and when a breaker is the wrong tool entirely.
 
+## Variants and Extensions
+
+The unit's [CODE-WALKTHROUGH](./CODE-WALKTHROUGH.md) section "Roadmap: What `v2-extended` and `v3-optimized` Add" lists these as the next steps:
+- Classify exceptions so client 4xx errors are ignored while 5xx errors and timeouts count.
+- Retry with exponential backoff and jitter, and require a configurable `successThreshold` of consecutive probe successes in `HalfOpenState` before closing.
+- Add listener hooks for state-change events.
+- Trip on a sliding-window failure rate as well as consecutive failures, keep a named registry of isolated breakers per dependency, and add timeout and bulkhead decorators.
+- Use lock-free striped counters for metrics on machines with many cores.
+
 ## Probes Worth Volunteering
 - Consecutive-failure counting blinds the breaker to high error rates interleaved with successes; the sliding window is the fix and the added complexity is in thread-safe bucket aggregation.
 - The half-open probe must be an atomic transition: one thread tests, the rest keep failing fast.

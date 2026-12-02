@@ -52,3 +52,12 @@ Rubric levels and thresholds are rubric artifacts that steer the evaluation conv
 
 ## Beginner vs Staff
 A beginner implements the happy path and calls it done. A Staff candidate writes the three invariants first, then shows every workflow step as enforcement of one of them, and saves the cleverness for the failure traces.
+
+## Cross-links
+- [Problem](./PROBLEM.md)
+- [Approach](./APPROACH.md)
+- [Design](./DESIGN.md)
+- [Follow-ups](./FOLLOW-UPS.md)
+- [Pitfalls](./PITFALLS.md)
+- [Strong answer](./STRONG-ANSWER.md)
+- [Code walkthrough](./CODE-WALKTHROUGH.md)

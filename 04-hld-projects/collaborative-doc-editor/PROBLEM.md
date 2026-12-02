@@ -27,7 +27,7 @@ Design a browser-based collaborative editor where multiple users can edit the sa
 
 ### Capacity Assumptions
 
-- Millions of concurrent websocket connections.
+- Millions of concurrent WebSocket connections.
 - Billions of documents total.
 - Highly skewed active-document distribution.
 
@@ -73,7 +73,7 @@ See [RUBRIC](./RUBRIC.md).
 ## Common Pitfalls
 
 - Assuming single-writer semantics.
-- Treating websocket delivery order as global consistency.
+- Treating WebSocket delivery order as global consistency.
 - Missing reconnect replay protocol.
 
 See [PITFALLS](./PITFALLS.md).

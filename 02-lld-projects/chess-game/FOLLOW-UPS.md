@@ -43,3 +43,12 @@ Use these variants to drive deeper interview discussion after the baseline desig
 1. Candidate explains trade-offs, not only feature lists.
 2. Candidate preserves API boundaries while extending behavior.
 3. Candidate understands the performance implications of OO design vs bitboards for AI.
+
+## Interviewer probes to prepare
+
+- **Probe:** "Your king is in check and the only piece that can block is pinned. Is the block legal?"
+  - *Direction:* no. Legality is "the move follows the piece's rules and leaves your own king unattacked afterwards", so validate by applying the move on a scratch copy of the board or by an undoable command, then test king safety.
+- **Probe:** "Can the king castle through an attacked square?"
+  - *Direction:* no. Castling is refused when the king is in check, passes through an attacked square, or lands on one, and it is only available while the king and that rook have not moved. Track the moved flags on the pieces.
+- **Probe:** "Undo a move that captured a piece, then one that promoted a pawn. What must each command remember?"
+  - *Direction:* the captured piece and its square for the first; the original pawn for the second, so `undo()` puts back the same pawn instead of rebuilding one. This is why the `execute()` and `undo()` pair belongs on the command object.

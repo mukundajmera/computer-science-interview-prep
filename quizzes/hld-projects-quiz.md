@@ -126,7 +126,7 @@ C) No persistence needed
 D) Strong local state transitions without durable event trail
 
 ### Question 15
-What is the core benefit of websocket quote delivery?
+What is the core benefit of WebSocket quote delivery?
 
 A) Assuming that lower fanout latency and lower polling overhead is the only solution
 B) Lower fanout latency and lower polling overhead
@@ -172,7 +172,7 @@ D) Strong serializability for every keystroke globally
 ### Question 20
 Why track `base_version` or operation IDs?
 
-A) To reduce websocket count
+A) To reduce WebSocket count
 B) To increase font rendering quality
 C) Assuming that to validate/rebase concurrent operations safely is the only solution
 D) To validate/rebase concurrent operations safely
@@ -205,9 +205,9 @@ D) Polling every 30 seconds
 What is a common anti-pattern in collaboration design?
 
 A) Separating metadata CRUD from realtime path
-B) Assuming that assuming websocket order equals global consistency is the only solution
+B) Assuming that assuming WebSocket order equals global consistency is the only solution
 C) Explicit operation schema
-D) Assuming websocket order equals global consistency
+D) Assuming WebSocket order equals global consistency
 
 ### Question 25
 If transform/rebase fails repeatedly, what is best behavior?

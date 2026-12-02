@@ -89,7 +89,7 @@ GET /api/v1/id
 
 ### Error Model
 - `503 Service Unavailable`: Thrown if the clock moves backward significantly and the node cannot generate a safe ID (`ClockMovedBackwardsException`).
-- `500 Internal Server Error`: Zookeeper connection failure during initialization.
+- `500 Internal Server Error`: ZooKeeper connection failure during initialization.
 
 ---
 

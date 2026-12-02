@@ -50,3 +50,12 @@ Rubric dimensions and signals are rubric artifacts that steer the evaluation con
 
 ## Beginner vs Staff
 A beginner counts clicks. A Staff candidate defends a billing invariant: exactly-once under duplicates, determinism under reordering, and recovery under crashes, with each defense pointing at a named module.
+
+## Cross-links
+- [Problem](./PROBLEM.md)
+- [Approach](./APPROACH.md)
+- [Design](./DESIGN.md)
+- [Follow-ups](./FOLLOW-UPS.md)
+- [Pitfalls](./PITFALLS.md)
+- [Strong answer](./STRONG-ANSWER.md)
+- [Code walkthrough](./CODE-WALKTHROUGH.md)

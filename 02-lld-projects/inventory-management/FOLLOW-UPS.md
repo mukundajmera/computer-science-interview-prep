@@ -52,6 +52,15 @@ Add threshold-crossing semantics and cooldown windows per product.
 - *Probe*: "Two regions both show one unit available. Two buyers reserve simultaneously. What did your design just do?"
   - *Response*: If the unit lives in one region, that region's single writer serializes the two reservations and one fails; cross-region double-availability is a read-replica artifact, not a second unit.
 
+## Variants and Extensions
+
+The three extensions the unit's own [APPROACH](./APPROACH.md) step "Close with extensions" suggests ending with:
+- Reservation holds with a time to live.
+- Event sourcing and an audit trail.
+- Distributed inventory ownership with conflict handling.
+
+The "Extension interactions" section below covers how these affect each other.
+
 ## Extension interactions
 
 - Idempotency keys and event sourcing reinforce each other: a retried mutation dedupes against the event log, and the log is also the audit trail.

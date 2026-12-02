@@ -26,3 +26,12 @@ Basic deduplication handles retries, but it does not stop coordinated botnets ge
 - **Action Item:** Implement an asynchronous machine learning pipeline. 
 - **Rationale:** Raw events should be teed off to a separate system that analyzes patterns in real-time, looking for anomalies like impossible click velocities from specific IP subnets, suspicious user agents, or click farms. This system can generate probabilistic fraud scores.
 - **Trade-off:** This adds significant complexity. We must decide whether to block suspicious clicks inline (increasing latency) or process them asynchronously and issue retro-active credits to the advertiser (increasing billing complexity). Asynchronous processing is generally preferred to maintain high throughput.
+
+## Interviewer probes to prepare
+
+- **Probe:** "Why not drop duplicates with a Bloom filter alone?"
+  - *Direction:* a Bloom filter can report a false positive, which here means a real click is discarded and the advertiser is under-billed. It can only speed up the check; an exact lookup on the event ID confirms before the counter moves (see the dedup note in [DESIGN.md](./DESIGN.md)).
+- **Probe:** "What closes a window, and who decides?"
+  - *Direction:* the watermark. `advanceWatermark` moves it forward from event time, and `evictClosedWindows` then removes windows behind it. Events that arrive after their window closed go to a reconciliation path, not into a committed aggregate.
+- **Probe:** "Product wants unique users per campaign next quarter. What changes?"
+  - *Direction:* exact `user_id` sets per campaign do not scale, so unique counts use an approximate structure and are labeled as estimates. Billing totals stay exact and keep the dedup boundary unchanged.

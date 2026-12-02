@@ -63,3 +63,12 @@ Use this rubric to score solution quality consistently across design depth, corr
 2. Fails to implement concurrency control (allows double booking).
 3. Highly inefficient availability search (e.g., loading all cars into memory).
 4. No clear state machine for the Vehicle lifecycle.
+
+## Cross-links
+- [Problem](./PROBLEM.md)
+- [Approach](./APPROACH.md)
+- [Design](./DESIGN.md)
+- [Follow-ups](./FOLLOW-UPS.md)
+- [Pitfalls](./PITFALLS.md)
+- [Strong answer](./STRONG-ANSWER.md)
+- [Code walkthrough](./CODE-WALKTHROUGH.md)

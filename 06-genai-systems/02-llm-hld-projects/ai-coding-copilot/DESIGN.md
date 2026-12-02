@@ -362,7 +362,7 @@ IDE Extension → POST /feedback (fire-and-forget)
 | Component | Technology | Purpose | Scaling |
 |-----------|-----------|---------|---------|
 | IDE Extension | TypeScript (VS Code), Kotlin (JetBrains) | Client-side UX | Per-user install |
-| API Gateway | CloudFlare / AWS ALB | Global routing, auth | Edge locations |
+| API Gateway | Cloudflare / AWS ALB | Global routing, auth | Edge locations |
 | Completion Service | Go (low latency) | Inline completion orchestration | Horizontal (50-200 pods) |
 | Chat Service | Python (FastAPI) | Chat orchestration | Horizontal (10-50 pods) |
 | Context Ranker | Go | Fast context ranking | Co-located with completion |

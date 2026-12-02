@@ -35,14 +35,14 @@ the specific operational realities of library-management?
 
 ## 2. API Design & System Interface (15%)
 
-Evaluates how well the candidate handles api design & system interface specifically for the library-management architecture.
+Evaluates how well the candidate handles API design & system interface specifically for the library-management architecture.
 
 - **Excellent (4/4)**: Flawless execution. Proactively fulfills these criteria:
   - Defines clean RESTful endpoints (e.g., `POST /loans`, `GET /books/{id}`).
   - Includes appropriate parameters for search (filters, pagination).
   - Separates member-facing APIs from administrative/librarian APIs.
   - Considers idempotency for actions like paying fines or renewing books.
-  - Demonstrates absolute mastery of advanced api design & system interface patterns. Requires zero interviewer hints to identify edge cases.
+  - Demonstrates absolute mastery of advanced API design & system interface patterns. Requires zero interviewer hints to identify edge cases.
 
 - **Good (3/4)**: Solid understanding with minor gaps. Covers the main
 requirements listed above but might miss nuances. Needs slight prompting to
@@ -53,7 +53,7 @@ heavily on interviewer hints. The approach is naive or tightly coupled,
 struggling with complex trade-offs.
 
 - **Poor (1/4)**: Significant flaws. Fails to complete core requirements.
-Fundamental misunderstanding of api design & system interface concepts. Design
+Fundamental misunderstanding of API design & system interface concepts. Design
 would fail catastrophically in production.
 
 **Interviewer Focus**: Pay close attention to how they justify their decisions
@@ -215,3 +215,12 @@ Red Flag Warning: Candidate fails to address Code Maintainability effectively.
 Red Flag Warning: Candidate fails to address Extensibility effectively.
 Red Flag Warning: Candidate fails to address Deployment Strategies effectively.
 Red Flag Warning: Candidate fails to address Observability Practices effectively.
+
+## Cross-links
+- [Problem](./PROBLEM.md)
+- [Approach](./APPROACH.md)
+- [Design](./DESIGN.md)
+- [Follow-ups](./FOLLOW-UPS.md)
+- [Pitfalls](./PITFALLS.md)
+- [Strong answer](./STRONG-ANSWER.md)
+- [Code walkthrough](./CODE-WALKTHROUGH.md)

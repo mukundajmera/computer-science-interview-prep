@@ -1,6 +1,6 @@
 # Multi-Region Active-Active Architecture — Problem Statement
 
-## 1. Context
+## 1. Problem Statement
 
 As a theoretical global user base expands, serving all traffic from a single geographic region introduces unacceptable latency for users in distant continents and creates a single point of failure. The goal is to design a multi-region active-active system where users are routed to their closest region (US, EU, APAC) for optimal latency, while data remains globally consistent and available.
 

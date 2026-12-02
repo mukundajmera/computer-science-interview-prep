@@ -1,6 +1,6 @@
 # Distributed Object Storage - Problem Statement
 
-## Problem Context
+## Problem Statement
 Design a distributed object storage system similar to Amazon S3 or Google Cloud Storage. The system should allow users to reliably store, retrieve, and manage massive amounts of unstructured data (objects) within isolated namespaces (buckets). The design must handle exabyte-scale growth while maintaining extremely high durability and availability.
 
 ## Core Requirements

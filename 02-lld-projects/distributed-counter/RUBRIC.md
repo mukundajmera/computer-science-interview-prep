@@ -51,3 +51,12 @@ The L5-to-L6/L7 jump is owning the read contract: candidates who volunteer "the 
 - The resize probe scores dimension 2.
 - The interleaved-read probe scores dimensions 1 and 3 together.
 - The cache-line probe scores dimension 1 at the L6/L7 band.
+
+## Cross-links
+- [Problem](./PROBLEM.md)
+- [Approach](./APPROACH.md)
+- [Design](./DESIGN.md)
+- [Follow-ups](./FOLLOW-UPS.md)
+- [Pitfalls](./PITFALLS.md)
+- [Strong answer](./STRONG-ANSWER.md)
+- [Code walkthrough](./CODE-WALKTHROUGH.md)

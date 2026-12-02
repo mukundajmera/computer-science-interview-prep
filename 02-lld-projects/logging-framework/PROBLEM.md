@@ -36,3 +36,13 @@ Design and implement an in-memory Logging Framework similar to standard architec
 - **Appender:** Destination for the log messages.
 - **Formatter / Layout:** Formats the LogEvent into a string.
 - **AsyncLogProcessor:** Manages asynchronous dispatch of log events to appenders.
+
+## Version Roadmap
+
+| Version | Scope |
+|---------|-------|
+| v1-basic | Core components: console and in-memory appenders, basic async processing |
+| v2-extended | `RollingFileAppender` (size-based file rotation) and `CompositeAppender` |
+| v3-optimized | Optimized async processor that batches queue drains to reduce contention and raise throughput |
+
+Scope per version follows "Feature Evolution and Version Deltas" in [STRONG-ANSWER.md](./STRONG-ANSWER.md).

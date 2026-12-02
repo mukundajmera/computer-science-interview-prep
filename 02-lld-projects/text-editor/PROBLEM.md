@@ -31,3 +31,13 @@ Design and implement an in-memory text editor that supports basic operations suc
 - Everything is in-memory.
 - Large files may result in OOM if history is unbounded or full copies are made on each keystroke, so the design should prefer structured line/piece storage or command-pattern reversing over full snapshots.
 - Thread safety is not strictly required for this basic local editor, but the design should allow it if needed.
+
+## Version Roadmap
+
+| Version | Scope |
+|---------|-------|
+| v1-basic | Insert, delete, copy, paste on a `LineBuffer` (list), with Command pattern deltas for history |
+| v2-extended | Macros, replace and history limits on a `MementoBuffer`, with Memento plus macro commands |
+| v3-optimized | Character and cursor edits on a `GapBuffer` (fixed size with resize); the focus is the buffer, not history |
+
+Scope per version follows "Version Deltas Summary" in [STRONG-ANSWER.md](./STRONG-ANSWER.md).

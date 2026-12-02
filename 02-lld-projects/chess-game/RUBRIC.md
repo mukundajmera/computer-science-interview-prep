@@ -63,3 +63,12 @@ Use this rubric to score solution quality consistently across design depth, corr
 2. Mixing UI/Console rendering logic inside core game engine classes.
 3. No valid mechanism proposed for detecting "Check" or "Checkmate".
 4. Hardcoding logic that permanently prevents implementing an Undo feature.
+
+## Cross-links
+- [Problem](./PROBLEM.md)
+- [Approach](./APPROACH.md)
+- [Design](./DESIGN.md)
+- [Follow-ups](./FOLLOW-UPS.md)
+- [Pitfalls](./PITFALLS.md)
+- [Strong answer](./STRONG-ANSWER.md)
+- [Code walkthrough](./CODE-WALKTHROUGH.md)

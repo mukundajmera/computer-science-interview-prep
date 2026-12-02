@@ -30,6 +30,19 @@ Use status fields (`ACTIVE`, `EXPIRED`, `DISABLED`) and enforce redirect decisio
 
 ---
 
+## Beginner vs Staff
+
+### Beginner
+- Answers uniqueness with "hash the URL and take 7 characters" and does not discuss collisions.
+- Handles a viral link by "adding more servers", without naming the hot key.
+
+### Staff
+- Separates uniqueness (range allocation plus base62) from vanity aliases (conditional write), and says which path can collide.
+- Protects the primary store from a hot key with replicated cache entries, a local cache and circuit breakers.
+- Keeps analytics off the redirect path with asynchronous click events, and checks link status before serving a cached redirect.
+
+---
+
 ## Pattern Integration Addendum
 
 ### 7. "How would you choose transport/channel strategy under changing realtime requirements?"

@@ -112,6 +112,15 @@ Tests whether your design can accommodate business logic that sits outside the c
 
 ---
 
+## Variants and Extensions
+
+These restate the "Extension Points" list in [DESIGN](./DESIGN.md), which is the unit's own source for them:
+- Payment integration through a `PaymentService`.
+- Route optimization by integrating a mapping API.
+- Ride sharing by pooling several riders (see question 3 above).
+- Scheduled rides through a booking queue.
+- Driver incentives through a bonus calculation strategy (see question 6 above).
+
 ## Quick Reference
 
 | # | Follow-Up | Core Challenge | Key Concept |

@@ -1,6 +1,6 @@
 # Distributed Workflow Orchestrator - Problem Statement
 
-## Problem Context
+## Problem Statement
 
 Modern microservice architectures often involve complex, long-running business processes that span multiple independent services. Examples include order fulfillment, user onboarding, or CI/CD pipelines. Managing these distributed transactions requires handling failures, retries, state persistence, and coordination across boundaries. A Distributed Workflow Orchestrator provides a reliable platform for defining, executing, and monitoring these stateful workflows.
 
@@ -41,3 +41,10 @@ Design a resilient Distributed Workflow Orchestrator (similar to Temporal, Caden
 ## Out of Scope
 - Workflow code compilation or container scheduling (focus is on orchestration, not compute provisioning).
 - Complex UI dashboards (focus on the backend APIs and state management).
+
+## Related Links
+
+- [Design](./DESIGN.md)
+- [Approach](./APPROACH.md)
+- [Comparison](./COMPARISON.md)
+- [Follow-ups](./FOLLOW-UPS.md)

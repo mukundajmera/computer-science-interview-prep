@@ -63,3 +63,12 @@ Use this rubric to score solution quality consistently across design depth, corr
 2. Fails to separate the concept of a `RoomType` (for booking) from a physical `Room`.
 3. Highly inefficient date-range searching algorithm.
 4. No viable answer for handling critical failure modes (e.g., payment gateway outages).
+
+## Cross-links
+- [Problem](./PROBLEM.md)
+- [Approach](./APPROACH.md)
+- [Design](./DESIGN.md)
+- [Follow-ups](./FOLLOW-UPS.md)
+- [Pitfalls](./PITFALLS.md)
+- [Strong answer](./STRONG-ANSWER.md)
+- [Code walkthrough](./CODE-WALKTHROUGH.md)

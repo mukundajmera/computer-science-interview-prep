@@ -32,3 +32,12 @@ Evaluate the candidate's design and implementation based on the following criter
 ## Red Flags
 *   **Framework Dependency**: Candidate attempts to pull in Spring Boot, Express.js, or similar frameworks to solve the problem, rather than designing the low-level components themselves.
 *   **Infinite Loops**: Poor implementation of the `FilterChain` iterator leads to infinite recursion or `StackOverflowError`.
+
+## Cross-links
+- [Problem](./PROBLEM.md)
+- [Approach](./APPROACH.md)
+- [Design](./DESIGN.md)
+- [Follow-ups](./FOLLOW-UPS.md)
+- [Pitfalls](./PITFALLS.md)
+- [Strong answer](./STRONG-ANSWER.md)
+- [Code walkthrough](./CODE-WALKTHROUGH.md)

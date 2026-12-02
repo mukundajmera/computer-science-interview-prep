@@ -83,6 +83,23 @@ Use these variants to probe concurrency, durability, and delivery-semantics dept
 
 ---
 
+## Interviewer probes to prepare
+
+- **Probe:** "Two workers commit offsets 7 and 5 for the same partition, in that order. Where does the offset end up?"
+  - *Direction:* at 7. The commit keeps the larger value, so a late, lower commit cannot roll the offset back and cause reprocessing. Deliberate replay goes through an explicit seek call that validates the target, not through a weaker commit.
+- **Probe:** "One subscriber uses the `BLOCK` policy and its queue is full. Who is affected?"
+  - *Direction:* the publisher thread blocks inside `push`, so every later subscriber on the topic waits too. A bounded `offer` with a timeout, an async fan-out, or a pull-based consumer with its own offset removes the coupling.
+- **Probe:** "Why keep retries in a separate queue instead of re-publishing the event?"
+  - *Direction:* re-publishing would assign a new offset and reorder the partition, and it would reach every subscriber. A retry queue keeps redelivery local to the consumer that failed.
+
+## Variants and Extensions
+
+These are the extensions the unit's own [PITFALLS](./PITFALLS.md) section "Variants and Extensions You Should Mention" lists, as follow-up directions:
+- Bound partition memory with a ring buffer that tracks `baseOffset`, so `Partition.events` stops growing without limit.
+- Make partition hashing safe for negative values with `Math.floorMod`, which avoids the `Integer.MIN_VALUE` overflow.
+- Assign partitions to consumer groups and rebalance them across several consumer instances.
+- Move toward a durable, distributed deployment with a segmented append-only disk log and leader-follower replication.
+
 ## Cross-Links
 
 - Approach flow: [APPROACH](./APPROACH.md)
