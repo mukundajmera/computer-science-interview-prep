@@ -99,5 +99,3 @@ Use these variants to probe concurrency, durability, and delivery-semantics dept
 - Related queue/retry set: [Notification Service Follow-Ups](../notification-service/FOLLOW-UPS.md)
 - Related async worker set: [Online Code Judge Follow-Ups](../online-code-judge/FOLLOW-UPS.md)
 - Pattern library: [01-design-patterns](../../01-design-patterns/README.md)
-
-

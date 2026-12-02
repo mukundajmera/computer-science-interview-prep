@@ -211,7 +211,7 @@ Deep Dive Scenario: Imagine Network Topologies fails in the linkedin-connection 
 ## Variants and extensions
 
 - **Follow instead of connect:** a one-way edge replaces the mutual one. The adjacency list keeps two sets per user (following and followers), and the accept step goes away.
-- **Connection degree limits:** cap the BFS at 2 or 3 hops for "2nd-degree" badges, and use bidirectional BFS for longer paths on large graphs, as the design notes.
+- **Connection degree limits:** cap the BFS at 2 or 3 hops for "2nd-degree" badges, and, as an extension beyond the base BFS, use bidirectional BFS for longer paths on large graphs (DESIGN.md "Decision 4" mentions it as an optimization).
 - **More recommendation strategies:** add mutual-connections, shared-skill and shared-employer strategies behind the same recommendation interface, and combine or A/B test them.
 - **Blocking and privacy:** a block removes the edge on both sides and filters the blocked user out of results and recommendations.
 
