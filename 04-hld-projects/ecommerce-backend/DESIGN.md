@@ -1,7 +1,7 @@
 # E-commerce Backend - Design
 
 
-## Requirements
+## Requirements and Constraints
 
 ### Functional Requirements
 - Core user flow for E-commerce Backend.
@@ -38,7 +38,7 @@ GET /api/v1/products/{id}
 - Partition Key: `user_id`
 
 
-## Overview
+## High-Level Architecture
 
 This document describes the high-level design for a scalable e-commerce platform capable of handling 50M DAU with 10M daily orders.
 
