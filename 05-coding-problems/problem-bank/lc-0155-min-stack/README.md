@@ -36,7 +36,7 @@ class MinStack:
 | --- | --- |
 | `MinStack(), push(5), push(2), push(7), getMin(), pop(), top(), getMin()` | `null, null, null, null, 2, null, 2, 2` |
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

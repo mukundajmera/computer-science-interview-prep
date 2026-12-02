@@ -27,7 +27,7 @@ class Solution:
 | `s="blueprint", words=["blue","print","blueprint"]` | `true` |
 | `s="codepath", words=["code","pat","paths"]` | `false` |
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

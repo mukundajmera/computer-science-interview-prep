@@ -27,7 +27,7 @@ class Solution:
 - `single pair`
 - `needs non-greedy choice`
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

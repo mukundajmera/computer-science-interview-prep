@@ -19,7 +19,7 @@ Determine whether two equal-length sentences are similar when each word pair is 
 - The two sentences must have the same number of words.
 - Pairs are treated as undirected.
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 ### Tier 1: Pair scan
 

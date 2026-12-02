@@ -21,7 +21,7 @@ Design a stack-like structure where pop removes the value with highest frequency
 - Recency only matters among values with the same current frequency.
 - A stack per frequency gives direct access to the newest value at the current maximum frequency.
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 ### Tier 1: Scan stack
 

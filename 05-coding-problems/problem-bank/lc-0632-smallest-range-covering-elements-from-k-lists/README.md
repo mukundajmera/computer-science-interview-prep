@@ -27,7 +27,7 @@ class Solution:
 - `negative values`
 - `all singleton lists`
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

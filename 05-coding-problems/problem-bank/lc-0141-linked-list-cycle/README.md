@@ -35,7 +35,7 @@ The repository driver represents a cyclic fixture as `{"values": [...], "cycleTo
 | `[5,5]` | `false` |
 | `null` | `false` |
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

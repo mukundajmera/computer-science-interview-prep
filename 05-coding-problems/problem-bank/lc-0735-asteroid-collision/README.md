@@ -29,7 +29,7 @@ class Solution:
 - `incoming negative survives all`
 - `late large negative clears stack`
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

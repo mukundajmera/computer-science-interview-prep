@@ -27,7 +27,7 @@ class Solution:
 - `duplicate values`
 - `pivot before descending suffix`
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

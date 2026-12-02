@@ -26,7 +26,7 @@ class Solution:
 | --- | --- |
 | `x = 2.5, n = 3` | `15.625` |
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

@@ -27,7 +27,7 @@ class Solution:
 - `blocked food`
 - `nearest of multiple food cells`
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

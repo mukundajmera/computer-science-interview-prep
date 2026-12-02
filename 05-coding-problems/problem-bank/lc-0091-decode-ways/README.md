@@ -29,7 +29,7 @@ class Solution:
 - `zero tied to previous digit`
 - `mixed zero and pairs`
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

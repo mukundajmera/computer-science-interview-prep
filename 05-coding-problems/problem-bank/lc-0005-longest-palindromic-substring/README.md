@@ -27,7 +27,7 @@ class Solution:
 | `"racecarxyz"` | `"racecar"` |
 | `"abbaxyzzyx"` | `"xyzzyx"` |
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

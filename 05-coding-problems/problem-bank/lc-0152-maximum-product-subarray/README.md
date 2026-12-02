@@ -27,7 +27,7 @@ class Solution:
 - `three negatives`
 - `single negative`
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

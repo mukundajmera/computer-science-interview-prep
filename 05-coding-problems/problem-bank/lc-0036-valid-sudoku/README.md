@@ -30,7 +30,7 @@ class Solution:
 | Sparse board with no repeated digit in any unit | `true` |
 | A row, column, or 3x3 box repeats a digit | `false` |
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

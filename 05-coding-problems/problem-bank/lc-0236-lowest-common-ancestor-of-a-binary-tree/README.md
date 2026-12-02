@@ -38,7 +38,7 @@ The repository driver represents `p`, `q`, and the expected answer as references
 | `[8,4,12,2,6,10,14,1,3]` | `L` | `LLR` | `L` |
 | `[5,2,9,2,4,7,9]` | `LL` | `RR` | root |
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

@@ -19,7 +19,7 @@ Fill every empty cell in a 9 by 9 Sudoku board so each row, column, and 3 by 3 b
 - A candidate digit must be valid across row, column, and box simultaneously.
 - Tracking candidate availability avoids rescanning the whole board for every trial.
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 ### Tier 1: Naive backtracking
 

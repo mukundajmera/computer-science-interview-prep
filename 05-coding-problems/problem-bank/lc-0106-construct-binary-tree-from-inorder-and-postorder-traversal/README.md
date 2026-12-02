@@ -26,7 +26,7 @@ class Solution:
 | --- | --- |
 | `inorder = [2, 4, 6, 8, 10, 12, 14], postorder = [2, 6, 4, 10, 14, 12, 8]` | `[8, 4, 12, 2, 6, 10, 14]` |
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

@@ -26,7 +26,7 @@ class Solution:
 | --- | --- |
 | `board = [[-1, -1, -1], [-1, -1, -1], [-1, 9, -1]]` | `1` |
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

@@ -26,7 +26,7 @@ class Solution:
 | --- | --- |
 | ratios `red/blue=2`, `blue/green=4`; queries `red/green`, `green/red`, `red/black` | `[8.0, 0.125, -1.0]` |
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

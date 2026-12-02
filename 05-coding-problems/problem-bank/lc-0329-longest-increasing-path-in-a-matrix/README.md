@@ -29,7 +29,7 @@ class Solution:
 - `single increasing row`
 - `single decreasing column can climb upward`
 - `snake uses all cells`
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

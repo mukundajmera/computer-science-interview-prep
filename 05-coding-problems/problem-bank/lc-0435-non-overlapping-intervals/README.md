@@ -28,7 +28,7 @@ class Solution:
 - `negative intervals`
 - `choose shorter interval for future`
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

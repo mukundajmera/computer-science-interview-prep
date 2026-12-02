@@ -19,7 +19,7 @@ Design an iterator over a run-length encoded string, returning the next characte
 - Counts may contain multiple digits.
 - The iterator must not expand huge runs unnecessarily in the optimized version.
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 ### Tier 1: Expanded string
 

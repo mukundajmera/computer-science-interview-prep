@@ -30,7 +30,7 @@ class MyQueue:
 - `basic fifo order`
 - `interleaved pushes and pops`
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

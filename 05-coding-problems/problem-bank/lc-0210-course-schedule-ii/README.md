@@ -26,7 +26,7 @@ class Solution:
 | --- | --- |
 | `numCourses = 4, prerequisites = [[1,0],[2,1],[3,2]]` | `[0,1,2,3]` |
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

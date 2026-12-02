@@ -19,7 +19,7 @@ Find the first version in a monotonic sequence where all versions at or after a 
 - Binary search must keep the first true position, not just any true version.
 - The driver parameter `firstBad` models the hidden API response deterministically.
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 ### Tier 1: Linear scan
 

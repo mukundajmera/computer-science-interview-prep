@@ -18,7 +18,7 @@ Replace each element with the greatest value strictly to its right; the final el
 - The current value must not influence its own replacement.
 - Scanning from the right maintains the best suffix maximum so far.
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 ### Tier 1: Nested scan
 

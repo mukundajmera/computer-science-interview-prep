@@ -27,7 +27,7 @@ class Solution:
 - `five values`
 - `power boundary`
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

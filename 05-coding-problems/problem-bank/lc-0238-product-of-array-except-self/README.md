@@ -30,7 +30,7 @@ class Solution:
 | `[2, 3, 5]` | `[15, 10, 6]` | Product of the other two values. |
 | `[4, 0, 2]` | `[0, 8, 0]` | The zero is excluded only at its own index. |
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

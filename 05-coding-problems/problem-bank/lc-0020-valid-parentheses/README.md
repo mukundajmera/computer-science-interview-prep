@@ -27,7 +27,7 @@ class Solution:
 | `"{[()]}"` | `true` | Properly nested. |
 | `"([)]"` | `false` | Closing order crosses bracket types. |
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

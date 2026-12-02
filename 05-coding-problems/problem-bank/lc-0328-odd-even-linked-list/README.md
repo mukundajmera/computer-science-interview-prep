@@ -29,7 +29,7 @@ class Solution:
 - `two nodes unchanged`
 - `three nodes move middle after tail`
 - `six nodes preserve group order`
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

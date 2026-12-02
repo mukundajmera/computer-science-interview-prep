@@ -30,7 +30,7 @@ class Solution:
 | `[4, 1, 2]` | `[2, 2, 1]` | `0` | Starting at zero never runs negative. |
 | `[2, 0, 0, 3]` | `[1, 1, 1, 1]` | `3` | Earlier starts fail before station `3`. |
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

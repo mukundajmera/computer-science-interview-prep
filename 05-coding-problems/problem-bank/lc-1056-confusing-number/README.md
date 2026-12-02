@@ -19,7 +19,7 @@ A number is confusing if every digit can rotate 180 degrees into another valid d
 - Digits 6 and 9 swap with each other.
 - A valid rotation that equals the original is not confusing.
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 ### Tier 1: String rotation
 

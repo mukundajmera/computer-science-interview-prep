@@ -28,7 +28,7 @@ class Solution:
 - `unsorted intervals`
 - `empty schedule`
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

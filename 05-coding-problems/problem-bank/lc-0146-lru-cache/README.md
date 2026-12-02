@@ -30,7 +30,7 @@ class LRUCache:
 | --- | --- |
 | `LRUCache(2), put(4,40), put(9,90), get(4), put(12,120), get(9)` | `null, null, null, 40, null, -1` |
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

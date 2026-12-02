@@ -30,7 +30,7 @@
         "explanation": "The cache stores at most capacity key-value pairs and one recency node per entry."
       },
       "javaPath": "java/solution-2-linked-hash-map/Solution.java",
-      "pythonPath": "python/solution-2-ordered-dict/solution.py"
+      "pythonPath": "python/solution-2-linked-hash-map/solution.py"
     }
   ]
 }

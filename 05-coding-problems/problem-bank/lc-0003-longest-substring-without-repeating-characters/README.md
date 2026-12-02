@@ -27,7 +27,7 @@ class Solution:
 | `"cadence"` | `5` | `"caden"` is the longest duplicate-free prefix. |
 | `"moon"` | `2` | Either `"mo"` or `"on"` works. |
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

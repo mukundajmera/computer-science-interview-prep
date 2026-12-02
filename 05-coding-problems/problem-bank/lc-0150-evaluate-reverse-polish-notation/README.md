@@ -29,7 +29,7 @@ class Solution:
 | --- | ---: |
 | `["6", "2", "/", "3", "+"]` | `6` |
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

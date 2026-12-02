@@ -28,7 +28,7 @@ class Solution:
 - `no balanced segment`
 - `whole array balanced`
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

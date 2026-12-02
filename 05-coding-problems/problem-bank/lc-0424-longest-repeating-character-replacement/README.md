@@ -28,7 +28,7 @@ class Solution:
 - `one replacement only`
 - `whole string after replacements`
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

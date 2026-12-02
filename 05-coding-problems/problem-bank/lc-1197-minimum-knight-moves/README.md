@@ -30,7 +30,7 @@ class Solution:
 - `negative target symmetry`
 - `balanced diagonal`
 - `larger target`
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

@@ -27,7 +27,7 @@ class Solution:
 | `alpha beta` | `4` |
 | `trail   ` | `5` |
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

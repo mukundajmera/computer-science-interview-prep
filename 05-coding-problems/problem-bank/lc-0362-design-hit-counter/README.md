@@ -27,7 +27,7 @@ class HitCounter:
 - `duplicate hits and boundary`
 - `interleaved hits expire`
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

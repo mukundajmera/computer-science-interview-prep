@@ -30,7 +30,7 @@ class Solution:
 | `7` | `[1, 5, 2, 2]` | `2` | Window `[5, 2]` is shortest. |
 | `10` | `[1, 2, 3]` | `0` | Total sum is too small. |
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

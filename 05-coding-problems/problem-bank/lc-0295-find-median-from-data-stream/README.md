@@ -30,7 +30,7 @@ class MedianFinder:
 | --- | --- |
 | `MedianFinder(), addNum(8), findMedian(), addNum(2), findMedian(), addNum(10), findMedian()` | `null, null, 8.0, null, 5.0, null, 8.0` |
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

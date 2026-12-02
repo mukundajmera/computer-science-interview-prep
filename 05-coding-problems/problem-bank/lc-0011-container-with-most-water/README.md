@@ -30,7 +30,7 @@ class Solution:
 | `[4, 3, 2, 1, 4]` | `16` | The two endpoints are best. |
 | `[2, 3, 10, 5, 7, 8, 9]` | `36` | The tall inner wall pairs with the far right wall. |
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

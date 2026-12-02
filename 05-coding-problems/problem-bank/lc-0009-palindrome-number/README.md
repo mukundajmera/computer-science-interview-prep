@@ -26,7 +26,7 @@ class Solution:
 | --- | --- |
 | `x = 1221` | `true` |
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

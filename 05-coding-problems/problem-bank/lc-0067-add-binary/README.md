@@ -27,7 +27,7 @@ class Solution:
 | `"1001"` | `"111"` | `"10000"` | Carry propagates into a new leading bit. |
 | `"10100"` | `"10"` | `"10110"` | No final carry. |
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

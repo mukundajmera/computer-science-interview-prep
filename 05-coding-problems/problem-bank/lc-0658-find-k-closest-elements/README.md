@@ -28,7 +28,7 @@ class Solution:
 - `duplicates at target`
 - `tie prefers smaller values`
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

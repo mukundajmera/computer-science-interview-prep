@@ -26,7 +26,7 @@ class Solution:
 - `single value`
 - `empty input`
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

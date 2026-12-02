@@ -27,7 +27,7 @@ class Solution:
 - `empty tree is balanced`
 - `imbalance appears below root`
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

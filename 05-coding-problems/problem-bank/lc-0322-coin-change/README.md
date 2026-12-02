@@ -26,7 +26,7 @@ class Solution:
 | --- | --- |
 | `coins = [2, 4, 7]`, `amount = 13` | `3` |
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

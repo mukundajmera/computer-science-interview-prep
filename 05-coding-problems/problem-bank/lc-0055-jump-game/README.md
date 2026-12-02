@@ -30,7 +30,7 @@ class Solution:
 | `[2, 0, 1, 0]` | `true` | Start can jump over the first zero. |
 | `[1, 0, 2]` | `false` | The reachable range stops at index `1`. |
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

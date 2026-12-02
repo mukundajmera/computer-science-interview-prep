@@ -30,7 +30,7 @@ class Solution:
 | Three separated four-direction land groups | `3` |
 | Diagonal-only land cells | each diagonal cell is separate |
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

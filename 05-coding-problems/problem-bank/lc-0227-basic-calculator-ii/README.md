@@ -28,7 +28,7 @@ class Solution:
 - `subtraction with product`
 - `multi digit chain`
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

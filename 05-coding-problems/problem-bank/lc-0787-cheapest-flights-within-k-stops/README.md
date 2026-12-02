@@ -32,7 +32,7 @@ class Solution:
 - `too many stops rejected`
 - `two stops unlock cheapest`
 - `cycle does not trap search`
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

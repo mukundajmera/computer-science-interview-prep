@@ -29,7 +29,7 @@ class Solution:
 | --- | --- |
 | `/alpha/./beta/../gamma/` | `/alpha/gamma` |
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

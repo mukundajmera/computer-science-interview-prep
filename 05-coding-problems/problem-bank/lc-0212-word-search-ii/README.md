@@ -26,7 +26,7 @@ class Solution:
 | --- | --- |
 | `board = [['a','b','c'], ['d','e','f'], ['g','h','i']], words = ['abe','cfi','zzz']` | `['abe', 'cfi']` |
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

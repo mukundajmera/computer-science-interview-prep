@@ -30,7 +30,7 @@ class Solution:
 | `[6, 1, 6, 6, 2]` | `6` | The value `6` appears in more than half the positions. |
 | `[4, 4, 7, 4, 8, 4, 4]` | `4` | The majority can be interrupted by other values. |
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

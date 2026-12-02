@@ -21,7 +21,7 @@ Design a reversible codec for a list of strings so arbitrary characters, empty s
 - Length prefixes make decoding unambiguous.
 - Empty strings must round-trip as real list elements.
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 ### Tier 1: Length prefix
 

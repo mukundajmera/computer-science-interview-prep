@@ -26,7 +26,7 @@ class Solution:
 - `keeps all tied boundary points included`
 - `single closest point`
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

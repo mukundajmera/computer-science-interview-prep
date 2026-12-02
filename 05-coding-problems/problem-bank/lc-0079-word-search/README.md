@@ -30,7 +30,7 @@ class Solution:
 | `[[C,O,D],[A,T,E],[R,S,N]]` | `COTS` | `true` |
 | `[[A,B],[C,D]]` | `ABA` | `false` |
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

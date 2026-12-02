@@ -33,7 +33,7 @@ Fixtures are normalized as `[value, randomIndex]` rows. `randomIndex` is `null` 
 | `[[4,1],[9,0]]` | `[[4,1],[9,0]]` |
 | `[]` | `[]` |
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

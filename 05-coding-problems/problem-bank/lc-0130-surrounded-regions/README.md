@@ -30,7 +30,7 @@ class Solution:
 | Interior basin of `O` cells | flipped to `X` |
 | Boundary-connected `O` chain | preserved |
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

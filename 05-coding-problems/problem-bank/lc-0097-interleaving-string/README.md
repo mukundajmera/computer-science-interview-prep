@@ -27,7 +27,7 @@ class Solution:
 | `s1="abc", s2="def", s3="adbcef"` | `true` |
 | `s1="abc", s2="def", s3="abdfec"` | `false` |
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

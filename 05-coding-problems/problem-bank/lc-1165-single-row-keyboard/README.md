@@ -18,7 +18,7 @@ Given a keyboard layout string and a word, compute the total finger travel dista
 - Each keyboard character has one position.
 - Travel cost is the absolute distance from the previous position.
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 ### Tier 1: Index search
 

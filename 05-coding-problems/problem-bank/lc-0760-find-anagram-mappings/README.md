@@ -18,7 +18,7 @@ For each value in the first array, return an index where that same value appears
 - Duplicate values may map to any still-valid matching index.
 - A value-to-list-of-indices map handles duplicates deterministically.
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 ### Tier 1: Nested search
 

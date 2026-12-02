@@ -26,7 +26,7 @@ class Solution:
 | --- | --- |
 | `root = [4, -2, 6, -1, 3, 5, 7]` | `18` |
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

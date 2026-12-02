@@ -26,7 +26,7 @@ class Solution:
 | --- | --- |
 | `p = [4, 2, 7]`, `q = [4, 2, 7]` | `true` |
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

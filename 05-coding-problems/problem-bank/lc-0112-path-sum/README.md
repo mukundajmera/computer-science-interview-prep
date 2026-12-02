@@ -26,7 +26,7 @@ class Solution:
 | --- | --- |
 | `root = [8, 4, 12, 2, 6, 10, 14]`, `targetSum = 30` | `true` |
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

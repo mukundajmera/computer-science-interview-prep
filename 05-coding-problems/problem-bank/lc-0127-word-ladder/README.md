@@ -27,7 +27,7 @@ class Solution:
 | `begin="cold", end="warm", words=["cord","card","ward","warm","worm","word"]` | `5` |
 | `begin="talk", end="tail", words=["tall","tail","bail"]` | `3` |
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

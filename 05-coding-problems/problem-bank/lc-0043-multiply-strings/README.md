@@ -18,7 +18,7 @@ Multiply two non-negative integer strings and return the product as a string wit
 - A zero operand should return exactly `0`.
 - Grade-school multiplication can be represented by shifted partial products or a shared digit array.
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 ### Tier 1: Partial product strings
 

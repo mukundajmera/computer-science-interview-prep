@@ -27,7 +27,7 @@ class Solution:
 - `skewed tree`
 - `diameter below root`
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

@@ -28,7 +28,7 @@ class Solution:
 - `multi digit repeat`
 - `literal prefix and suffix`
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

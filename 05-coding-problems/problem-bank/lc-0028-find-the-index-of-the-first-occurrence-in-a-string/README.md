@@ -27,7 +27,7 @@ class Solution:
 | `datastructure` | `struct` | `4` |
 | `levelheaded` | `head` | `5` |
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

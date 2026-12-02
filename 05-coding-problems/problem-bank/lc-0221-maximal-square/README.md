@@ -27,7 +27,7 @@ class Solution:
 | `[["1","1"],["1","1"]]` | `4` |
 | `[["1","1","1"],["1","1","1"],["1","1","1"]]` | `9` |
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

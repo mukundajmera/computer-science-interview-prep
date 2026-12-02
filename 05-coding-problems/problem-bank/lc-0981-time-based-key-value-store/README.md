@@ -21,7 +21,7 @@ Design a store that records string values by key and timestamp. A lookup asks fo
 - A query between two updates must return the earlier visible value.
 - Missing keys and timestamps before the first update return an empty string.
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 ### Tier 1: Linear history scan
 

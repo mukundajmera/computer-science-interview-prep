@@ -30,7 +30,7 @@ class Solution:
 | `[[2, 4, 8], [12, 16, 20], [25, 30, 40]]` | `16` | `true` |
 | `[[2, 4, 8], [12, 16, 20], [25, 30, 40]]` | `15` | `false` |
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

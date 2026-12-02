@@ -30,7 +30,7 @@ class Solution:
 | `[1, 4, 6, 9, 13]` | `15` | `[3, 4]` |
 | `[2, 5, 8, 11]` | `13` | `[1, 4]` |
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

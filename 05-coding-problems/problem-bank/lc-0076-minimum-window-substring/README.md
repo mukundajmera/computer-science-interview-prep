@@ -30,7 +30,7 @@ class Solution:
 | `figehaeci` | `aei` | `aeci` |
 | `aabbcc` | `abc` | `abbc` |
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

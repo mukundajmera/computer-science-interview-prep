@@ -27,7 +27,7 @@ class Solution:
 - `single matching root`
 - `negative values`
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

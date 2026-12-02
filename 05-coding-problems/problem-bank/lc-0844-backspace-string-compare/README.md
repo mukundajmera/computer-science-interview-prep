@@ -28,7 +28,7 @@ class Solution:
 - `leading backspaces ignored`
 - `consecutive erases expose mismatch`
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

@@ -30,7 +30,7 @@ class Solution:
 | `["Fit", "words", "well"]` | `10` | `["Fit  words", "well      "]` |
 | `["Short", "line"]` | `8` | `["Short   ", "line    "]` |
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

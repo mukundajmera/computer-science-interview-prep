@@ -26,7 +26,7 @@ class Solution:
 | --- | --- |
 | `root = [8, 4, 12, 2, 6, 10, 14]`, `k = 3` | `6` |
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

@@ -18,7 +18,7 @@ Return how many trailing characters must be appended to the source string so the
 - Only unmatched suffix characters of the target need appending.
 - A two-pointer scan finds the longest target prefix already matched.
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 ### Tier 1: Repeated find
 

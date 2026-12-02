@@ -18,7 +18,7 @@ Given the head of a sorted linked list, collapse each run of equal values to a s
 - Sorted order means duplicates are adjacent.
 - An empty list and a single-node list are already deduplicated.
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 ### Tier 1: Build a new unique list
 

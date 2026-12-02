@@ -18,7 +18,7 @@ Populate each node's `next` pointer to its neighbor on the same level in a perfe
 - The final node on each level points to null.
 - The perfect-tree constraint enables a constant-space level-linking solution.
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 ### Tier 1: Level-order queue
 

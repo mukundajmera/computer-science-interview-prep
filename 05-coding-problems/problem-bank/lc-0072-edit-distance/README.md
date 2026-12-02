@@ -26,7 +26,7 @@ class Solution:
 | --- | --- |
 | `word1 = "maps", word2 = "maple"` | `2` |
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

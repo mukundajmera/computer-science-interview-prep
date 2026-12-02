@@ -28,7 +28,7 @@ class Solution:
 | `head = [-1,5,3,4,0]` | `[-1,0,3,4,5]` |
 | `head = []` | `[]` |
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

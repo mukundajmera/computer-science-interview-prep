@@ -18,7 +18,7 @@ Group strings that share the same cyclic character-shift pattern.
 - Normalizing each string relative to its first character makes shifted variants equal.
 - Singleton strings all share the empty pattern.
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 ### Tier 1: Pairwise assign
 

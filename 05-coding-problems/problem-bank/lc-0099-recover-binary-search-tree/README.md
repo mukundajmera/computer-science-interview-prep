@@ -18,7 +18,7 @@ Recover a binary search tree where exactly two node values were swapped, without
 - An inorder traversal of a valid BST is sorted.
 - One or two inversions reveal the misplaced nodes.
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 ### Tier 1: Sort inorder values
 

@@ -18,7 +18,7 @@ Return every unique quadruplet of values whose sum equals the target.
 - Quadruplets are value combinations; duplicate input values must not create duplicate rows.
 - Use wide integer arithmetic in Java because four values can overflow an `int` sum.
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 ### Tier 1: Four loops with dedupe set
 

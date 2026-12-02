@@ -26,7 +26,7 @@ class Solution:
 | --- | --- |
 | `[[0, 0, 0, 0], [0, 1, 0, 0], [0, 0, 0, 0]]` | `4` |
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

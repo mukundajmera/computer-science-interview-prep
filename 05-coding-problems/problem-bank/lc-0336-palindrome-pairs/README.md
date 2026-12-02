@@ -19,7 +19,7 @@ Return every ordered pair of distinct word indices whose concatenation forms a p
 - An empty string pairs with every non-empty palindrome word in both directions.
 - Splitting each word lets one side be a palindrome while the other side is matched by a reversed word.
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 ### Tier 1: Brute force pairs
 

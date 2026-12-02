@@ -26,7 +26,7 @@ class Solution:
 | --- | --- |
 | `startGene = "AAAAAAAA", endGene = "CCCCAAAA"` | `4` |
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

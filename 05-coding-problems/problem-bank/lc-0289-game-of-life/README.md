@@ -30,7 +30,7 @@ class Solution:
 | vertical three-cell line | horizontal three-cell line |
 | 2x2 live block | unchanged |
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

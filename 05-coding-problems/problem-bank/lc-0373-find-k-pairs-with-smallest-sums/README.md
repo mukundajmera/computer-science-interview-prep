@@ -26,7 +26,7 @@ class Solution:
 | --- | --- |
 | `nums1 = [1, 4], nums2 = [2, 6], k = 3` | `[[1, 2], [4, 2], [1, 6]]` |
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

@@ -18,7 +18,7 @@ Count how many distinct subsequences of a source string equal a target string.
 - Skipping a source character and using a matching source character are separate choices.
 - An empty target has exactly one subsequence: choose nothing.
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 ### Tier 1: Recursive memoization
 

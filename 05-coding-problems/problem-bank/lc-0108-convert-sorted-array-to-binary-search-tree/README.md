@@ -26,7 +26,7 @@ class Solution:
 | --- | --- |
 | `[2, 5, 9]` | A height-balanced BST whose inorder values are `[2, 5, 9]` |
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

@@ -26,7 +26,7 @@ class Solution:
 | --- | --- |
 | `nums = [2, 5, 9, 14]`, `target = 7` | `2` |
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

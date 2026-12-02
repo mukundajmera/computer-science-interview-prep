@@ -27,7 +27,7 @@ class Solution:
 | `k=2, prices=[1, 5, 2, 8, 4, 9]` | `12` |
 | `k=1, prices=[1, 5, 2, 8]` | `7` |
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

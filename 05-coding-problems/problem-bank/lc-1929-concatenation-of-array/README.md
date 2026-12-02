@@ -18,7 +18,7 @@ Return a new array containing the input array followed by the same values again.
 - The output length is exactly twice the input length.
 - Relative order is preserved in both halves.
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 ### Tier 1: Two-pass copy
 

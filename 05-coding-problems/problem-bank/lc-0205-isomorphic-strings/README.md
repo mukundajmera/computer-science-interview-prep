@@ -30,7 +30,7 @@ class Solution:
 | `abca` | `zbxz` | `true` |
 | `ab` | `aa` | `false` |
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

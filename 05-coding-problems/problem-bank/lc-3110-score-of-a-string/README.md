@@ -18,7 +18,7 @@ Compute the sum of absolute character-code differences between every adjacent pa
 - Only adjacent pairs contribute.
 - A one-character string has no adjacent pair and scores zero.
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 ### Tier 1: Build differences
 

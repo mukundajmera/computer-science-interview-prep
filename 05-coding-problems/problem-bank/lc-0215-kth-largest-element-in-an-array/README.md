@@ -26,7 +26,7 @@ class Solution:
 | --- | --- |
 | `nums = [12, 4, 7, 7, 19], k = 2` | `12` |
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

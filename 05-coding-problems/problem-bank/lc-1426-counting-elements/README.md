@@ -18,7 +18,7 @@ Count elements x in an array for which x + 1 also appears in the array.
 - Duplicates count individually.
 - Presence of x + 1 is all that matters, not how many times it appears.
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 ### Tier 1: Nested search
 
