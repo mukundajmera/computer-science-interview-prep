@@ -25,6 +25,48 @@
 - **`FifoStrategy`:** Similar to LRU, but `onAccess` is a no-op. Only `onInsert` adds to the front.
 - **`LfuStrategy`:** Uses `FreqNode` components. A map of integers to `FreqNode` ensures O(1) jump to the next frequency. Eviction drops the tail item from the lowest `FreqNode` linked list.
 
+## Class Diagram
+
+This diagram restates the classes in "Architecture & Components" above. Relationships are inferred from the component descriptions.
+
+```mermaid
+classDiagram
+    class MultiPolicyCache {
+        capacity
+        currentPolicy
+        map
+        lock
+    }
+    class CacheEntry {
+        key
+        value
+        expireAt
+        frequency
+        createdAt
+        lastAccessedAt
+        prev
+        next
+        freqNode
+    }
+    class EvictionStrategy {
+        <<interface>>
+        +onAccess(entry)
+        +onInsert(entry)
+        +onRemove(entry)
+        +evict() CacheEntry
+        +clear()
+    }
+    class LruStrategy
+    class FifoStrategy
+    class LfuStrategy
+
+    MultiPolicyCache o--> CacheEntry : map holds
+    MultiPolicyCache --> EvictionStrategy : active strategy
+    EvictionStrategy <|.. LruStrategy
+    EvictionStrategy <|.. FifoStrategy
+    EvictionStrategy <|.. LfuStrategy
+```
+
 ## Thread Safety Model
 - `ReentrantReadWriteLock` ensures that `get` operations that do not mutate cache structure can proceed concurrently (if lock upgrade is not needed, but typically cache accesses update metadata and require a write lock).
 - To preserve strict LRU/LFU order safely, `get` requests mutate metadata and therefore acquire the write lock. (Alternatively, access queues can be batched).

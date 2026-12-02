@@ -20,6 +20,32 @@ The system relies on an in-memory orchestration model where the `MatchingEngine`
 - **Concurrent Hash Maps**: Used to hold mappings of driver IDs to Driver objects and trip IDs to Trip objects. In Java, `ConcurrentHashMap` is used; in Python, dictionaries protected by `RLock`.
 - **List Sorting**: A simple sorting of IDLE drivers based on a Euclidean distance calculation provides the nearest drivers.
 
+## Class Diagram
+
+This diagram restates "Component Details" and "Data Structures" above. Relationships are inferred from the component descriptions; the section does not list fields for `Driver`, `Trip` or `Rider`.
+
+```mermaid
+classDiagram
+    class MatchingEngine {
+        +requestRide(rider, destination)
+        +registerDriver(driver)
+        +updateDriverState(driverId, state)
+    }
+    class PricingEngine {
+        surge multiplier 1.0 1.5 2.0
+    }
+    class Driver {
+        state IDLE or ASSIGNED
+    }
+    class Trip
+    class Rider
+
+    MatchingEngine --> PricingEngine : fare estimate
+    MatchingEngine --> Driver : holds by driver ID
+    MatchingEngine --> Trip : holds by trip ID
+    MatchingEngine ..> Rider : request
+```
+
 ## Reference Contracts
 - **Normal Use-Case:** A rider requests a ride, the engine finds the nearest IDLE driver using a spatial index (or brute-force in v1), calculates a price based on supply/demand, and atomically assigns the driver to the trip.
 - **Empty/Invalid Input:** Requesting a ride with no available drivers correctly updates demand and gracefully returns without assignment, keeping the trip in a cancelled or unassigned state.
