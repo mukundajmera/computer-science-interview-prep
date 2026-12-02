@@ -63,3 +63,12 @@ Use this rubric to score solution quality consistently across design depth, corr
 2. Missing or flawed state machine implementation.
 3. Completely ignores transactional safety for cash dispensing.
 4. Fails to handle basic security (e.g., plaintext PINs).
+
+## Cross-links
+- [Problem](./PROBLEM.md)
+- [Approach](./APPROACH.md)
+- [Design](./DESIGN.md)
+- [Follow-ups](./FOLLOW-UPS.md)
+- [Pitfalls](./PITFALLS.md)
+- [Strong answer](./STRONG-ANSWER.md)
+- [Code walkthrough](./CODE-WALKTHROUGH.md)
