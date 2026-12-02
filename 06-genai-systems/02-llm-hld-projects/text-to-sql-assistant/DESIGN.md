@@ -57,3 +57,9 @@ flowchart TD
 ## 8. Cost Analysis
 - Caching hits will reduce LLM token costs by ~40%.
 
+
+## 📊 Diagrams
+
+- The inline flowchart in section 3 shows the request path from the API gateway through cache, schema retrieval, the model, the SQL validator and the sandbox executor to the warehouse.
+- [Sandboxed SQL validation and execution](../../../diagrams/exec.mmd) - shows the AST check that allows a single SELECT, rejection of writes and stacked queries, parameterized row-level security injection, and read-only execution.
+- [Bounded self-correction loop](../../../diagrams/corr.mmd) - shows a failed execution feeding the error and schema back to the model for a repair, re-validated, with a retry limit.
