@@ -8,12 +8,21 @@ This document weaves together the security, safety, and evaluation dimensions of
 
 ## 📑 Table of Contents
 
+- [Why Do We Need It](#why-do-we-need-it)
 - [1. Attack Surfaces](#1-attack-surfaces)
 - [2. Safety Taxonomies & Risk Categories](#2-safety-taxonomies--risk-categories)
 - [3. Evaluation Metrics & Benchmarks](#3-evaluation-metrics--benchmarks)
 - [4. Quality vs Safety Axes](#4-quality-vs-safety-axes)
 - [5. Putting It All Together](#5-putting-it-all-together)
+- [When to Use](#when-to-use)
+- [Key Takeaways](#key-takeaways)
 - [See Also](#see-also)
+
+---
+
+## Why Do We Need It
+
+A safety filter that was never attacked proves nothing, and an evaluation score that ignores safety can rise while the system gets more dangerous. This reference ties the two together: it names the ways an LLM system can be attacked, sorts the failures into categories with a severity, and gives metrics to track them over time. Without that shared language, teams argue about single incidents instead of measuring rates and deciding what to fix first.
 
 ---
 
@@ -362,6 +371,27 @@ A production LLM Safety & Evaluation platform combines all three pillars — att
 ```
 
 > For the full HLD of this platform, see [LLM Safety & Eval Platform](../../02-llm-hld-projects/llm-safety-eval-platform/).
+
+---
+
+## When to Use
+
+- **Before launching** an LLM feature that takes untrusted input, calls tools, or returns content to many users.
+- **Designing a safety and eval platform** in an interview: use the continuous loop in section 5 as the skeleton.
+- **After an incident**, to classify the failure, rate its severity and decide which metric would have caught it.
+- **When tuning filters**, to check the quality vs safety quadrants before making refusals stricter.
+
+For deep policy work or measurement design, go to [Safety & Governance](../safety-governance/) or [LLM Evaluation](../llm-evaluation/) instead.
+
+---
+
+## Key Takeaways
+
+- Attack surfaces (prompt injection, jailbreaks, data exfiltration) need separate defenses, so evaluate each one.
+- A taxonomy plus a severity matrix turns a list of failures into a fix order.
+- Track rates, such as attack success rate and false refusal rate, not single examples.
+- Quality and safety are two axes. Pushing one up at the cost of the other is a failure, so layer techniques that help both.
+- Safety evaluation is a loop: red-team, evaluate, classify, prioritize, fix, gate the deploy, repeat.
 
 ---
 
