@@ -53,3 +53,12 @@ Rubric weights and descriptors are rubric artifacts that steer the evaluation co
 
 ## Beginner vs Staff
 A beginner ships a board that detects wins. A Staff candidate ships a game whose invariants are untestable-violable, then shows undo, bots, and sessions arriving through seams the first design already had.
+
+## Cross-links
+- [Problem](./PROBLEM.md)
+- [Approach](./APPROACH.md)
+- [Design](./DESIGN.md)
+- [Follow-ups](./FOLLOW-UPS.md)
+- [Pitfalls](./PITFALLS.md)
+- [Strong answer](./STRONG-ANSWER.md)
+- [Code walkthrough](./CODE-WALKTHROUGH.md)
