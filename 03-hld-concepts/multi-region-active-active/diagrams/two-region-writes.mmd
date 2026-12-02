@@ -1,0 +1,11 @@
+flowchart LR
+    U1[Users in region 1] --> GR[Global routing]
+    U2[Users in region 2] --> GR
+    GR --> R1[Region 1 service and database]
+    GR --> R2[Region 2 service and database]
+    R1 <-->|asynchronous replication| R2
+    R1 --> CF{Same item written in both regions?}
+    R2 --> CF
+    CF -->|yes| RES[Resolve: last write wins, version vectors, or CRDT merge]
+    CF -->|no| OK[Apply both changes]
+    GR -.->|region failure| FO[Route everyone to the surviving region]

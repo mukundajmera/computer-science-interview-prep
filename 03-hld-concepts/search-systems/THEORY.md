@@ -528,3 +528,7 @@ Books: avg_price $15 (2000 items)
 ## Source 15 Integration: Social Post Search
 
 For social post search, keep source-of-truth writes in OLTP, project to search index asynchronously, and define bounded freshness instead of pretending fully synchronous search visibility.
+
+## 📊 Diagrams
+
+- [Index and query path](./diagrams/index-and-query-path.mmd) - shows documents analyzed into an inverted index spread over shards, and a query scattered to every shard, scored locally, then merged and ranked.

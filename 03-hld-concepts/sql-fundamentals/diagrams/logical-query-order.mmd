@@ -1,0 +1,8 @@
+flowchart LR
+    F[FROM and JOIN] --> W[WHERE: filter rows]
+    W --> G[GROUP BY: form groups]
+    G --> H[HAVING: filter groups]
+    H --> S[SELECT: compute columns and aliases]
+    S --> D[DISTINCT]
+    D --> O[ORDER BY]
+    O --> L[LIMIT and OFFSET]

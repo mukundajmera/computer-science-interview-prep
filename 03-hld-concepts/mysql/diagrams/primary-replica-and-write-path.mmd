@@ -1,0 +1,10 @@
+flowchart LR
+    APP[Application] -->|writes| P[(Primary)]
+    P --> BP[Buffer pool change]
+    P --> RL[Redo log: crash recovery]
+    P --> BL[Binary log]
+    BL -->|replicate| R1[(Replica 1)]
+    BL -->|replicate| R2[(Replica 2)]
+    APP -->|reads| R1
+    APP -->|reads| R2
+    R1 -.->|replication lag: reads may be stale| APP

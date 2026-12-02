@@ -1,0 +1,11 @@
+flowchart TD
+    S[Replicated data store] --> Q{Network partition?}
+    Q -->|no| N[Normal operation]
+    N --> L{Tradeoff without a partition}
+    L -->|lower latency| EL[Serve from nearest replica, may be stale]
+    L -->|stronger consistency| EC[Wait for quorum or leader, higher latency]
+    Q -->|yes| P{Choose per operation}
+    P -->|consistency| CP[CP: minority side rejects or blocks writes]
+    P -->|availability| AP[AP: both sides keep serving, divergence possible]
+    AP --> R[After healing: reconcile with versions, last write wins or CRDT merge]
+    CP --> H[After healing: minority catches up from the majority]

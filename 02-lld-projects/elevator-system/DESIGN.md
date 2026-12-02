@@ -131,3 +131,7 @@ Invalid transitions (must be blocked):
 - Extensions: [FOLLOW-UPS](./FOLLOW-UPS.md)
 - Patterns reference: [01-design-patterns](../../01-design-patterns/README.md)
 - Theory reference: [00-theory](../../00-theory/README.md)
+
+## 📊 Diagrams
+
+- [Dispatch and car state](./diagrams/dispatch-and-car-state.mmd) - shows a request going through the dispatcher and its swappable strategy to a chosen elevator, and the state machine one elevator follows while moving and opening doors.

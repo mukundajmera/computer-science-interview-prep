@@ -79,3 +79,7 @@ classDiagram
 - [Pitfalls](PITFALLS.md)
 - [Interview Scoring Rubric](RUBRIC.md)
 - [Follow-up Questions](FOLLOW-UPS.md)
+
+## 📊 Diagrams
+
+- [Cache and eviction strategies](./diagrams/cache-and-eviction-strategies.mmd) - shows MultiPolicyCache routing every access, insert, and removal to the active EvictionStrategy, with LRU, FIFO, and LFU as interchangeable implementations and a TTL cleanup thread sharing the lock.

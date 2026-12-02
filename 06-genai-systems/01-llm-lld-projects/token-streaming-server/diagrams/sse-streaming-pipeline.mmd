@@ -1,0 +1,18 @@
+sequenceDiagram
+    participant C as Client
+    participant S as Streaming server
+    participant P as LLM provider
+    C->>S: request with tenant id
+    S->>P: async_generate
+    loop until stream ends
+        alt token arrives
+            P-->>S: token
+            S->>S: append to buffer
+            S-->>C: flush buffer as SSE data event at a boundary
+        else no token within 15 seconds
+            S-->>C: event ping heartbeat
+        end
+    end
+    S-->>C: flush remainder then DONE event
+    Note over C,S: client disconnect cancels the loop and calls abort on the provider
+    Note over S,P: provider error becomes an SSE error event

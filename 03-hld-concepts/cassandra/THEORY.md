@@ -73,3 +73,7 @@ Suppose a telemetry workload writes 50,000 events/second at ~1 KB each (estimate
 
 ## Code and Tests
 This directory (`cassandra/`) is the canonical location for implementation examples and tests.
+
+## 📊 Diagrams
+
+- [Write path and compaction](./diagrams/write-path-compaction.mmd) - commit log, memtable, SSTable flush and background compaction.

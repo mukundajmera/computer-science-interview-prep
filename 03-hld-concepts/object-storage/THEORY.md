@@ -278,3 +278,6 @@ At the lowest level, object storage providers continuously optimize hardware to 
 - **SMR Drives (Shingled Magnetic Recording):** Traditional HDDs leave gaps between magnetic tracks. SMR overlaps tracks like roof shingles, increasing capacity by ~25%. The tradeoff is that random writes require reading and rewriting large zones of data. Because object storage is largely sequential writes and immutable objects, SMR drives are a perfect fit.
 - **Cold Storage Tape:** For Archive/Glacier tiers, robotic tape libraries are still used. They offer extreme density and zero power consumption when idle, but retrieval requires physical robots to fetch the tape, mount it, and spool it to the correct offset (hence the hours-long retrieval times).
 
+## 📊 Diagrams
+
+The diagrams in this document are inline Mermaid blocks: the upload path and the storage layout.

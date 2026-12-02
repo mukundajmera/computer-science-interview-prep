@@ -1,0 +1,9 @@
+flowchart LR
+    K[Key] --> H[Hash to a point on the ring]
+    H --> W[Walk clockwise to the next virtual node]
+    W --> VN[Virtual node]
+    VN --> PN[Physical node that owns it]
+    subgraph Ring
+        A1((A vnode 1)) --> B1((B vnode 1)) --> C1((C vnode 1)) --> A2((A vnode 2)) --> B2((B vnode 2)) --> C2((C vnode 2)) --> A1
+    end
+    ADD[Add node D: it takes over only the arcs just before its vnodes] -.-> Ring

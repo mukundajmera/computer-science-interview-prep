@@ -1,0 +1,14 @@
+flowchart TD
+    REQ[Request: hall or cabin] --> SYS[ElevatorSystem]
+    SYS --> DSP[Dispatcher]
+    DSP --> STR{{DispatchStrategy<br/>SCAN or LOOK}}
+    STR -->|best candidate score| EL[Elevator]
+    EL --> DEST[Add destination]
+    DEST --> STEP[moveOneStep on each tick]
+    STEP --> ARR{Arrived at<br/>a destination?}
+    ARR -->|no| STEP
+    ARR -->|yes| OPEN[Open door]
+    OPEN --> CLOSE[Close door]
+    CLOSE --> MORE{More destinations?}
+    MORE -->|yes| STEP
+    MORE -->|no| IDLE[Idle]

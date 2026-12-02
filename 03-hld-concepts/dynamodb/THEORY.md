@@ -66,3 +66,7 @@ Suppose a session store holds 100 million sessions of ~2 KB each (estimate): ~20
 
 ## Code and Tests
 This directory (`dynamodb/`) is the canonical location for implementation examples and tests.
+
+## 📊 Diagrams
+
+- [Key routing and replication](./diagrams/key-routing-and-replication.mmd) - shows a request routed by hashing the partition key to a partition, a write acknowledged by a quorum of the partition's three replicas across availability zones, and a global secondary index updated asynchronously.

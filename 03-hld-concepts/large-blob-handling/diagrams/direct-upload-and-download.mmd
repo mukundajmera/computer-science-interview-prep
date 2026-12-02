@@ -1,0 +1,16 @@
+sequenceDiagram
+    participant C as Client
+    participant A as API service
+    participant O as Object storage
+    participant D as Metadata DB
+    participant N as CDN
+    C->>A: request upload
+    A->>D: create record as PENDING
+    A-->>C: presigned URLs for multipart parts
+    C->>O: upload parts directly, in parallel and resumable
+    C->>A: complete upload
+    A->>O: verify and complete multipart
+    A->>D: mark record READY
+    C->>N: download by URL
+    N->>O: fetch on cache miss
+    N-->>C: bytes

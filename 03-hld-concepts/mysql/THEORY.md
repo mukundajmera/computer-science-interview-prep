@@ -209,3 +209,7 @@ For scale, I would first inspect query plans with `EXPLAIN`, tune indexes, and a
 - [MySQL 8.4 transaction isolation](https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html): InnoDB supports the SQL standard isolation levels and defaults to `REPEATABLE READ`.
 - [MySQL 8.4 replication](https://dev.mysql.com/doc/refman/8.4/en/replication.html): Replication is asynchronous by default; replicas support scale-out reads, backups, analytics, and remote copies, with semisynchronous and delayed options available.
 - [MySQL 8.4 EXPLAIN](https://dev.mysql.com/doc/refman/8.4/en/explain.html): `EXPLAIN` shows optimizer execution-plan information for explainable statements.
+
+## 📊 Diagrams
+
+- [Primary replica and write path](./diagrams/primary-replica-and-write-path.mmd) - shows an InnoDB write recorded in the redo log and binary log, the primary shipping the binary log to replicas, and read traffic split across them with replication lag.

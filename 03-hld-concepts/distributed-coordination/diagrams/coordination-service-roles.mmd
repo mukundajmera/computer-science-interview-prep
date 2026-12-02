@@ -1,0 +1,18 @@
+flowchart TD
+    subgraph Services
+        A[Instance A]
+        B[Instance B]
+        C[Instance C]
+    end
+    CS[(Coordination service: replicated, quorum-based)]
+    A -->|register ephemeral node| CS
+    B -->|register ephemeral node| CS
+    C -->|register ephemeral node| CS
+    CS -->|lowest sequence wins| L[Leader: A]
+    B -->|watch leader node| CS
+    C -->|watch leader node| CS
+    L -.->|session expires| CS
+    CS -->|watch fires| E[Next election, B becomes leader]
+    CFG[Config change] --> CS
+    CS -->|watch notifications| A
+    CS -->|watch notifications| B

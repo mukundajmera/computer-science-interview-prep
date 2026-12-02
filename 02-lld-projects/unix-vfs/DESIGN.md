@@ -94,3 +94,7 @@ The text says an `Inode` does not know its own name, only its ID. It lists `dire
 - [Follow-Ups](./FOLLOW-UPS.md)
 - [Pitfalls](./PITFALLS.md)
 - [Interview Scoring Rubric](./RUBRIC.md)
+
+## 📊 Diagrams
+
+- [Inode and path resolution](./diagrams/inode-and-path-resolution.mmd) - shows how a path resolves component by component through directory inodes, how hard and symbolic links differ, and how an open call produces a file descriptor with its own cursor.

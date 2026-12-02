@@ -211,3 +211,7 @@ Consistent hashing is useful in LLM systems where request routing and state loca
 - [CAP Theorem](../cap-theorem/) - Availability and consistency trade-offs under partition
 - [Redis](../redis/) - Redis Cluster uses hash slots (consistent hashing variant)
 - [Big Data Structures](../../00-theory/data-structures/big-data-structures.md) - Consistent hashing implementation details
+
+## 📊 Diagrams
+
+- [Ring and key lookup](./diagrams/ring-and-key-lookup.mmd) - shows nodes and virtual nodes placed on a hash ring, a key assigned to the first node found clockwise, and how adding a node moves only the keys in one arc instead of reshuffling everything.

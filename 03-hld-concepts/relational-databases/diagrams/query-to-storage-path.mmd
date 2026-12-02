@@ -1,0 +1,11 @@
+flowchart TD
+    SQL[SQL statement] --> PA[Parser: syntax and names]
+    PA --> OP[Optimizer: choose plan from statistics and indexes]
+    OP --> EX[Executor]
+    EX --> SE[Storage engine]
+    SE --> IX[B-tree index lookup]
+    SE --> BP[Buffer pool: cached pages]
+    SE --> WAL[Write-ahead log before data pages]
+    BP --> DISK[(Data files)]
+    WAL --> DISK
+    EX --> RES[Result rows]

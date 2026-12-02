@@ -513,3 +513,6 @@ Some systems require near-real-time aggregation, enrichment, and anomaly detecti
 3. Stateful streaming requires explicit recovery and backpressure plans.
 4. Not every stream-like problem needs a stream processor.
 
+## 📊 Diagrams
+
+- [Event time pipeline](./diagrams/event-time-pipeline.mmd) - shows producers writing to a durable log, a processor keeping keyed state and windows driven by watermarks, late events handled by allowed lateness, and results written to sinks.

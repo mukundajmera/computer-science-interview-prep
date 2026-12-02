@@ -344,3 +344,7 @@ public class SemanticCache<T> {
     }
 }
 ```
+
+## 📊 Diagrams
+
+- [Exact then semantic lookup](./diagrams/exact-then-semantic-lookup.mmd) - shows a query checked first by exact hash in the tenant's cache, then by cosine similarity against that tenant's entries, falling back to the LLM and storing the result with LRU eviction.

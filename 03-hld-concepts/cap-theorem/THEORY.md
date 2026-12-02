@@ -151,3 +151,7 @@ There is no magical "CA" third option where the system accepts the write and ins
 When discussing CAP in a formal context, it's important to recognize that formal verification often involves proving properties about algorithms under specific adversarial conditions (like asynchronous networks with unbounded delays). In these models, the impossibility of achieving both linearizability and availability in the presence of partitions is an absolute mathematical boundary, not just an engineering rule of thumb.
 
 However, in practice, engineers work with probabilistic models and bounds. We might use terms like "highly available" or "strongly consistent under typical conditions," but we must always remember that the theoretical boundary established by Gilbert and Lynch remains. We design systems to mitigate the impact of partitions, but we can never build a networked system that guarantees both properties perfectly when the network fails.
+
+## 📊 Diagrams
+
+- [Partition decision](./diagrams/partition-decision.mmd) - shows what a system does when a network partition splits it: choose consistency by rejecting or blocking requests on the minority side, or choose availability by serving possibly stale data and reconciling later, and what is traded off when there is no partition.

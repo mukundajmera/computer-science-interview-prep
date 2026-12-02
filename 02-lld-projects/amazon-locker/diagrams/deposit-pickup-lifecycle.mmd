@@ -1,0 +1,8 @@
+stateDiagram-v2
+    [*] --> Available
+    Available --> Occupied: depositPackage issues AccessToken
+    Occupied --> Available: pickupPackage with valid token
+    Occupied --> Available: clearExpiredDeposits removes expired token
+    Available --> OutOfService: markOutOfService
+    OutOfService --> Available: markInService
+    Occupied --> Occupied: pickup with expired or unknown token rejected

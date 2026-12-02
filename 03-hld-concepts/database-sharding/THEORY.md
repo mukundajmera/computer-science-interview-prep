@@ -171,3 +171,7 @@ Vector and retrieval systems also face sharding choices:
 - [CAP Theorem](../cap-theorem/)
 - [Pattern Selection](../pattern-selection/)
 - [Sharding Theory (Foundations)](../../00-theory/database-concepts/sharding.md)
+
+## 📊 Diagrams
+
+- [Shard routing](./diagrams/shard-routing.mmd) - shows a request routed to a shard by a hash, range, or directory strategy, with each shard replicated, and the cross-shard path that needs scatter-gather.

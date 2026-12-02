@@ -1,0 +1,12 @@
+flowchart LR
+    P[Producer] -->|publish| B[Broker / Event Bus]
+    B --> PS{{Partitioning strategy<br/>round robin or hash key}}
+    PS --> P0[(Partition 0)]
+    PS --> P1[(Partition 1)]
+    P0 --> G1[Consumer Group A]
+    P1 --> G1
+    P0 --> G2[Consumer Group B]
+    P1 --> G2
+    G1 --> C1[Consumer A1]
+    G1 --> C2[Consumer A2]
+    G2 --> C3[Consumer B1]

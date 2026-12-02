@@ -1,0 +1,14 @@
+flowchart TD
+    AL[Alert on a user-facing symptom] --> M[Metrics: is it wrong and how badly, since when]
+    M --> T[Traces: which service or hop is slow or failing]
+    T --> LG[Logs: what exactly happened in that request]
+    LG --> FIX[Fix or roll back]
+    FIX --> V[Metrics: confirm recovery]
+    subgraph Signals
+        MS[(Metrics: numeric time series)]
+        TS[(Traces: spans per request)]
+        LS[(Logs: event records)]
+    end
+    M --- MS
+    T --- TS
+    LG --- LS

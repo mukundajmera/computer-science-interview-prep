@@ -333,3 +333,7 @@ Use this 60-second structure:
 - [E-commerce Backend HLD](../../04-hld-projects/ecommerce-backend/)
 - [Ticketing Platform HLD](../../04-hld-projects/ticketing-platform/)
 - [Amazon Orders Case Study](../../case-studies/amazon-orders/)
+
+## 📊 Diagrams
+
+- [Saga with compensation](./diagrams/saga-with-compensation.mmd) - shows a saga across order, payment, and inventory services: each step is a local transaction, and a failure runs compensating actions for the steps already completed.

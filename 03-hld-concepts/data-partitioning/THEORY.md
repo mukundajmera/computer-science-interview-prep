@@ -126,3 +126,7 @@ Technology examples include PostgreSQL declarative hash/range table partitioning
 - [URL Shortener](../../04-hld-projects/url-shortener/)
 - [Chat Service](../../04-hld-projects/chat-service/)
 - [News Feed](../../04-hld-projects/news-feed/)
+
+## 📊 Diagrams
+
+- [Partitioning and resharding](./diagrams/partitioning-resharding.mmd) - how keys map to partitions and how data moves when partitions are added.

@@ -75,3 +75,7 @@ classDiagram
 - Allocation scan: O(n compartments)
 - Pickup by token: O(1) map lookup + O(1) state updates
 - Expiry cleanup: O(active tokens)
+
+## 📊 Diagrams
+
+- [Deposit pickup lifecycle](./diagrams/deposit-pickup-lifecycle.mmd) - shows a compartment moving from available to occupied on deposit, to out of service when taken offline, and back to available on pickup or expiry cleanup, with the access token created and invalidated along the way.

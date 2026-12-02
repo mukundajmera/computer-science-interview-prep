@@ -231,3 +231,7 @@ Guard against abuse:
 - [Ad Click Aggregator HLD](../../04-hld-projects/ad-click-aggregator/)
 - [Job Scheduler HLD](../../04-hld-projects/job-scheduler/)
 - [Prompting, Tools & Agents](../../06-genai-systems/00-concepts/prompting-tools-agents/)
+
+## 📊 Diagrams
+
+- [Idempotency key flow](./diagrams/idempotency-key-flow.mmd) - shows a client retrying a request with the same idempotency key, with the service processing the first attempt once, storing the result, and returning the stored result for every replay.

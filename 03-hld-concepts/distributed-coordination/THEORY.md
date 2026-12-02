@@ -525,3 +525,6 @@ This makes ordinary ZooKeeper reads unsuitable as the sole synchronization mecha
 3. Recipes are simple to describe but require disciplined client logic.
 4. In modern stacks, tool choice often depends on ecosystem fit.
 
+## 📊 Diagrams
+
+- [Coordination service roles](./diagrams/coordination-service-roles.mmd) - shows services registering with a coordination service, one instance winning leader election, others watching for changes, and a lock or configuration update fanning out through watches.
