@@ -81,6 +81,10 @@ classDiagram
 7. **Post-Filters:** The response passes back through the filter chain in reverse order (e.g., `LoggingFilter` calculates duration and logs).
 8. **Client Response:** The final `Response` object is returned to the client.
 
+### Worked example
+
+A request for a protected route with a missing token meets the `AuthFilter` first and gets a `401` back immediately, so routing, the circuit breaker and the backend never run. A request that passes every filter but targets a backend whose breaker is `OPEN` gets a `503` without calling the backend. After a backend failure the gateway records it on that backend's breaker, and the post-filters still run in reverse order, so `LoggingFilter` logs the duration of the failed call too.
+
 ## State Management
 
 - **Rate Limiting:** Managed per client ID using a sliding window algorithm, tracking request timestamps. Thread safety is achieved using locks.

@@ -23,6 +23,10 @@ Design an Automated Teller Machine (ATM) system that allows customers to perform
 4. **Concurrency**: Multiple ATMs should be able to process transactions simultaneously
 5. **Audit Trail**: All transactions must be logged
 
+### Scope and Users
+
+The users are bank customers at a machine who want a balance, cash, a deposit, a transfer or a PIN change, and the bank that needs every operation logged. The core logic is kept apart from hardware such as the card reader, screen and cash dispenser, so it can be tested without a machine.
+
 ## Constraints & Assumptions
 
 1. Each ATM has a finite amount of cash (denominations: $100, $50, $20, $10)
@@ -45,6 +49,12 @@ Design an Automated Teller Machine (ATM) system that allows customers to perform
 
 4. **Q: What about account types?**
    A: Support both checking and savings accounts.
+
+### Example Scenarios
+
+- **Withdrawal split into bills:** a $270 withdrawal with the preferred larger-first policy is dispensed as 2 x $100, 1 x $50 and 1 x $20, which is 4 bills.
+- **Daily limit:** a customer who has already withdrawn $2,900 today asks for $200. The single-transaction limit of $1,000 is fine, but $2,900 + $200 = $3,100 is over the $3,000 daily limit, so the request is refused.
+- **Card lock:** three wrong PINs in a row lock the card, and a fourth attempt is not tried.
 
 ## Sample Interactions
 
