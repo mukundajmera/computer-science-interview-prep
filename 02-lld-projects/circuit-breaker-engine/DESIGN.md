@@ -61,7 +61,7 @@ This design ensures minimal overhead during normal operation (Closed state) whil
 
 ## Class Diagram
 
-This diagram restates the classes named in "Architectural Patterns" and "Core Components and Responsibilities" above. Method names are the ones those sections give; nothing is added.
+This diagram restates the classes named in "Architectural Patterns" and "Core Components and Responsibilities" above. Method names are the ones those sections give; the relationships between classes are inferred from the component descriptions.
 
 ```mermaid
 classDiagram

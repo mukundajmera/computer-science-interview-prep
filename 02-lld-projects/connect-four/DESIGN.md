@@ -48,7 +48,7 @@ classDiagram
         +makeMove(player, column) bool
         +getCurrentPlayer() Player
         +getGameState() GameState
-        +getWinner() Player
+        +getWinner() Player  nullable
         +undoLastMove() bool  v2+
         +suggestBotMove() int  v3+
     }
@@ -76,4 +76,4 @@ classDiagram
     Game --> BotMoveStrategy : bot column choice
 ```
 
-The diagram shows ownership only as far as the "Core entities" table implies. The design text does not say whether `Game` creates or receives its `Board`.
+`getWinner()` returns `Player?` in "Key APIs", so the result can be empty. The diagram shows ownership only as far as the "Core entities" table implies. The design text does not say whether `Game` creates or receives its `Board`.
