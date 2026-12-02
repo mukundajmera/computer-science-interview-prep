@@ -58,3 +58,51 @@ Extends the design to simulate elements required in a distributed system, even w
 - **Bounded Task Queue:** Employs structures like `BoundedTaskQueue` (or dummy implementations representing PriorityBlockingQueue behavior) to implement strict capacity boundaries, rejecting admissions when saturated rather than degrading performance.
 - **Lease & Recovery Managers:** Mock abstractions (`LeaseManager`, `RecoveryManager`) representing ownership claims over job execution (preventing concurrent distributed runners from acquiring the same job) and handling dead-node recovery protocols.
 - **Idempotency & Sharding:** Dummy implementations (`IdempotencyStore`, `ShardManager`) representing deterministic hashing for execution traces and partitioning across multiple virtual shards.
+
+## 8. Class Diagram
+
+This diagram restates the "Key Components" listed in section 1 and the v2 and v3 abstractions named in section 7. It adds no new classes.
+
+```mermaid
+classDiagram
+    class JobScheduler {
+        validates cycles and missing dependencies
+        cascades DAG completion
+    }
+    class JobStore {
+        <<interface>>
+    }
+    class InMemoryJobStore
+    class JobExecutor {
+        bounded thread pool
+        priority queue
+    }
+    class Clock {
+        <<interface>>
+    }
+    class RetryPolicy {
+        max_retries
+        initial_backoff_ms
+        multiplier
+    }
+    class SchedulerMetrics {
+        v2
+    }
+    class LeaseManager {
+        v3
+    }
+    class RecoveryManager {
+        v3
+    }
+
+    JobScheduler --> JobStore
+    JobStore <|.. InMemoryJobStore
+    JobScheduler --> JobExecutor
+    JobExecutor --> Clock
+    JobExecutor --> RetryPolicy : backoff on failure
+    JobExecutor --> SchedulerMetrics : v2
+    JobExecutor --> LeaseManager : v3
+    JobExecutor --> RecoveryManager : v3
+```
+
+Section 1 names `JobScheduler`, `JobStore`, `JobExecutor` and `Clock` as components but does not spell out which calls which. The arrows above between `JobScheduler`, `JobExecutor` and `Clock` follow the section 1 and section 3 prose (the scheduler admits jobs, the executor polls and holds the queue); the v2 and v3 arrows are indicative only.
