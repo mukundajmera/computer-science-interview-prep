@@ -80,3 +80,12 @@ A structured rubric for evaluating Ride Sharing System low-level design intervie
 ---
 
 *Use this rubric alongside [PITFALLS](./PITFALLS.md) to identify common failure modes and [FOLLOW-UPS](./FOLLOW-UPS.md) for extension questions that probe deeper.*
+
+## Cross-links
+- [Problem](./PROBLEM.md)
+- [Approach](./APPROACH.md)
+- [Design](./DESIGN.md)
+- [Follow-ups](./FOLLOW-UPS.md)
+- [Pitfalls](./PITFALLS.md)
+- [Strong answer](./STRONG-ANSWER.md)
+- [Code walkthrough](./CODE-WALKTHROUGH.md)
