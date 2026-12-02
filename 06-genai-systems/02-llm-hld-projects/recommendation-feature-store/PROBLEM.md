@@ -15,6 +15,14 @@ Design a recommendation system powered by an online/offline feature store. The s
 5. Handle cold start for new users and items effectively.
 
 
+## Out of Scope
+
+- Training the LLM used for reranking. The design calls an existing model.
+- Research on model architectures for the two-tower retriever and the ranker. The design covers how they are served and fed with features.
+- Advertising auctions, sponsored placement and manual merchandising rules.
+- Client and UI design beyond the recommendation API.
+- Consent management and legal review of user data use.
+
 ## Extended Technical Analysis
 
 Each functional requirement hides the actual difficulty of the problem:

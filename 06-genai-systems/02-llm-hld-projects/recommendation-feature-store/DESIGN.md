@@ -53,3 +53,9 @@ Several design details deserve more depth than the data-flow list gives them:
 - **Embedding refresh**: item embeddings go stale as catalog and taste shift, so the two-tower tower outputs are regenerated on a schedule and versioned alongside the index they serve.
 - **Index sizing**: the vector database holds one embedding per item, so catalog growth is what forces sharding and quantization decisions, not request volume.
 - **Join point**: the ranker reads online features for the user and each candidate at request time, which makes the online store's read latency part of the p99 budget.
+
+## 📊 Diagrams
+
+- [Architecture](./diagrams/architecture.mmd) - shows the recommendation service calling two-tower retrieval backed by a vector database, the deep ranking model and the LLM reranker.
+- [Data flow](./diagrams/data_flow.mmd) - shows user events entering the event stream, with Flink updating the online feature store and the data lake feeding Spark batch jobs.
+- [Request sequence](./diagrams/sequence.mmd) - shows a recommendation request moving through the API gateway, recommendation service, retrieval, ranking, the online feature store and the LLM reranker.
