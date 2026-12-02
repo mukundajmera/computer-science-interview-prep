@@ -4,6 +4,28 @@ Complete high-level design for a URL shortening service.
 
 ---
 
+## Requirements and Constraints
+
+The full requirements are in [PROBLEM.md](./PROBLEM.md). The targets that shape this design:
+
+| Requirement | Design target |
+|---|---|
+| Redirect latency | `< 100 ms` P99 |
+| Create latency | `< 200 ms` P99 |
+| Availability | `99.99%` |
+| Durability | No link lost after it is acknowledged |
+| Read/write ratio | About `100:1` |
+| Scale | `10 billion` redirects and `100 million` new links per month |
+
+### Derived Rates
+- Average redirects: `10B / (30 x 86,400 s) ~ 3,860/s`. With a `3x` peak factor that is about `11,600/s`, which the Capacity Planning table rounds to `12,000/s`.
+- Average creations: `100M / 2.592M s ~ 39/s`, about `116/s` at `3x`, rounded to `120/s`.
+- Retention: `5` years of links is `100M x 12 x 5 = 6 billion` URLs, about `1 TB` raw at `160 B` each before indexes and replication.
+
+Out of scope: the abuse detection pipeline, billing, and campaign attribution.
+
+---
+
 ## Overview
 
 This document describes the architecture for a highly available, low-latency URL shortening service capable of handling 10 billion redirects per month.
