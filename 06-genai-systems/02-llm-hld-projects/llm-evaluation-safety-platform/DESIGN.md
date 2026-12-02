@@ -65,3 +65,7 @@ Use it to explain why offline evaluation platforms exist as a distinct concern (
 - LLM-as-a-Judge evaluation with position-bias mitigation, self-consistency voting, and RAG triad evaluators
 - Automated ELO rating tournament benchmarking and CI/CD quality gates (cost limits, uncertainty/abstention, human escalation)
 - Asynchronous online traffic sampling for safety monitoring and red-teaming adversarial workloads
+
+## 📊 Diagrams
+
+This retired design has no diagrams of its own and none were drawn for it, since its architecture now lives in the successor. See the successor's [evaluation platform architecture](../llm-eval-benchmark-platform/diagrams/eval-architecture.mmd).
