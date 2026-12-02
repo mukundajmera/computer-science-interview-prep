@@ -357,6 +357,14 @@ erDiagram
 | Date-based availability | Accurate | Complex overlap checks |
 | Lock per vehicle | Fine-grained | Memory overhead |
 
+### Worked pricing example (v3)
+
+The `v3-optimized` `Reservation` prices each day separately: it takes `max(1, end_date - start_date)` days, multiplies the vehicle's `price_per_day` by 1.5 for June to August days or 1.2 for Saturday and Sunday (1.0 otherwise), and adds the daily price of any equipment. With an illustrative $50 rate, a Sunday to Friday booking is 60 + 4 x 50 = $260. The `max(1, ...)` means a same-day rental is charged as one day, not zero.
+
+### Failure handling
+
+`make_reservation` in the `v3-optimized` code checks `vehicle.is_available()` first and raises `ValueError` when it is false, so a second booking on a taken vehicle fails instead of overwriting the first. The late-return penalty is a separate strategy object, so it can change without touching the booking flow.
+
 ## Complexity Analysis
 
 - **Search available**: O(V) where V = vehicles
