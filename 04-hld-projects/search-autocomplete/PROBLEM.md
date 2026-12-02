@@ -1,5 +1,9 @@
 # Search Autocomplete - Problem Statement
 
+## Problem Statement
+
+People expect suggestions within `50 ms` of each keystroke. Design a service that returns the top five completions for a typed prefix, ranked by historical query popularity, at about `60,000` queries per second on average and `120,000` at peak. Inappropriate suggestions must be filtered out. Availability matters more than freshness, so slightly stale suggestions are better than none.
+
 ## 1. Core User Value
 Provide a system that suggests search queries as the user types, returning the top-k most relevant and popular suggestions in real-time to reduce typing effort and improve search discovery.
 

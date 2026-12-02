@@ -25,3 +25,12 @@ Design a distributed, partitioned, replicated commit log service (similar to Apa
 - Petabytes of retained historical data.
 - 5M messages per second peak ingress rate.
 - Read heavy: Each message might be read by 5-10 different consumer groups.
+
+## Related Links
+
+- [Design](./DESIGN.md)
+- [Approach](./APPROACH.md)
+- [Comparison](./COMPARISON.md)
+- [Follow-ups](./FOLLOW-UPS.md)
+- [Kafka Theory](../../03-hld-concepts/kafka/THEORY.md)
+- [Message Queues Theory](../../03-hld-concepts/message-queues/THEORY.md)
