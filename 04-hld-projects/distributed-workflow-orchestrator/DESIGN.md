@@ -1,5 +1,45 @@
 # Distributed Workflow Orchestrator - System Design
 
+## Requirements and Constraints
+
+The full requirements are in [PROBLEM.md](./PROBLEM.md). The targets that shape this design:
+
+| Requirement | Design target |
+|---|---|
+| Durability | `99.9999%` for workflow history, so every state transition is committed before it is acknowledged |
+| Availability | `99.99%` for the control plane and task dispatch |
+| Consistency | Strong, so a task is dispatched to one worker and a transition is applied once |
+| Scale | `10,000` workflow starts/s and `100,000` activity dispatches/s |
+| History bound | Event histories are capped (for example `50,000` events) and paginated to bound replay cost |
+
+Out of scope: compiling workflow code, scheduling containers for workers, and dashboards.
+
+---
+
+## Back-of-Envelope Estimation
+
+All figures come from the scale in [PROBLEM.md](./PROBLEM.md). The event counts are scenario assumptions.
+
+| Quantity | Value | Derivation |
+|---|---|---|
+| Workflows per day | `864 million` | `10,000/s x 86,400 s` |
+| Activities per workflow | `10` | `100,000 / 10,000` dispatches per start |
+| History per workflow | `7.5 KB` | PROBLEM.md |
+| History per day | `6.48 TB` | `864M x 7.5 KB` |
+| History write rate | about `75 MB/s` | `6.48 TB / 86,400 s` |
+| Replicated write rate | about `225 MB/s` | `75 MB/s x 3` replicas |
+
+### Event Rate (Assumption)
+- Assume each activity writes `2` history events (scheduled, completed) and each workflow writes `2` (started, completed). That is `10 x 2 + 2 = 22` events per workflow.
+- Event rate: `22 x 10,000 = 220,000` events/s, about `19 billion` per day.
+- Average event size: `7.5 KB / 22 ~ 340 B`, which fits a small structured event with an ID, type and payload reference.
+
+### Decision Notes
+- **What forces the design:** `220,000` durable writes/s that must also be strongly consistent. This is why state is partitioned by workflow ID into many shards, and why each shard commits its history append and its task-queue entry in one transaction.
+- **Dispatch load:** `100,000` activity dispatches/s means long polling must be cheap. Workers hold an open poll, and a ready task is matched to a waiting poller in memory rather than by repeated database scans.
+
+---
+
 ## 1. API Contract
 
 The control plane exposes APIs for clients to start/manage workflows and for workers to fetch tasks and report results.
