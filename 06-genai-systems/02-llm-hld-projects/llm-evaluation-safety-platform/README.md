@@ -4,6 +4,15 @@ This legacy project has been consolidated into the definitive, industry-grade [L
 
 Please refer to the new directory for the unified architecture covering offline regression, online safety, RAG triad, and ELO benchmarking.
 
+## Status
+
+| Item | State |
+|------|-------|
+| Project | Deprecated, consolidated into [LLM Evaluation & Benchmark Platform](../llm-eval-benchmark-platform/) |
+| Development | None. New work goes to the successor |
+| Code track | None in this directory |
+| Kept for | Historical context and the concern-to-successor mapping in [DESIGN](./DESIGN.md) |
+
 ## What this project was
 
 An offline evaluation and benchmarking platform: it ran evaluation suites against candidate models outside the request path and kept historical results for comparison. Its distinguishing focus versus its sibling (llm-safety-eval-platform) was depth of offline analytics rather than real-time intervention.
