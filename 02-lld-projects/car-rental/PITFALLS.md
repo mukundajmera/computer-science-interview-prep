@@ -45,3 +45,9 @@ Common failure patterns and what to do instead.
 - **Pitfall**: Overwriting vehicle status without keeping a history of rentals and maintenance.
 - **Why it hurts**: Cannot track vehicle wear-and-tear or audit past rentals for fines.
 - **Better**: Maintain an immutable `RentalRecord` or log for every vehicle transaction.
+
+## 9. Charging Zero Days for a Same-Day Rental
+- **Pitfall**: Pricing a rental as `end_date - start_date` days, so a pickup and return on the same date costs nothing.
+- **Why it hurts**: The customer drives a vehicle for free and the booking total is 0.
+- **How to notice**: Test a reservation whose start and end date are equal and check that the total is above 0.
+- **Better**: Bill at least one day, as the `v3-optimized` `Reservation` does with `max(1, end_date - start_date)`.

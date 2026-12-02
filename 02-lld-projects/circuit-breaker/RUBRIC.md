@@ -6,6 +6,13 @@
 - **L5 (Mid - Trade-offs):** Implements the core states correctly and discusses trade-offs between locking and atomic variables. Might have minor race conditions.
 - **L4 (Beginner - Intuitive Minimum):** Basic state machine working but uses coarse-grained locks (e.g., `synchronized` on `execute`).
 
+### Probe questions for this criterion
+- Eight threads reach `HALF_OPEN` at the same moment. How many calls may pass? A strong answer says no more than the configured probe bound (`DESIGN.md`, Contract and Acceptance Constraints, item 2).
+- A slow call that started before the breaker opened finishes after it reopened. Should its result count? A strong answer says a stale callback from an earlier generation must not overwrite the later state (same section, item 3).
+- Does the answer use an injected monotonic clock so the closed, open, half-open trace is exact in a test?
+
+Together this criterion and Metric Aggregation carry 60% of the score.
+
 ## 2. Metric Aggregation (30%)
 - **L7 (Staff):** Implements zero-allocation, lock-free time-based windows or explicitly analyzes garbage collection pauses caused by bucket allocation.
 - **L6 (Senior):** Efficient implementation of time-based sliding windows. Correctly calculates failure and slow call rates. Handles window sliding or eviction seamlessly using atomic updates (`AtomicInteger`/`LongAdder`).

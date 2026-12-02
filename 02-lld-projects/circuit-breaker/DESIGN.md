@@ -13,6 +13,10 @@ When a client makes a call, the `CircuitBreaker` checks the `StateMachine`. If `
 
 After the call completes, the result (success, failure, duration) is reported back to the `CircuitBreaker`, which updates the `MetricsAggregator` and triggers the `StateMachine` to evaluate thresholds.
 
+### Worked example
+
+The numbers here are illustrative. Take a time-based window of 10 buckets of 1 second each and a failure rate threshold of 50%. If the last 10 seconds hold 40 calls and 24 of them failed, the failure rate is 24 / 40 = 60%. That is above 50%, so once the window has enough calls the `StateMachine` moves to `OPEN`. New calls then fast-fail with `CircuitBreakerOpenException` and are not written to the `MetricsAggregator`. After the wait duration one caller wins the transition to `HALF_OPEN` and acts as the probe: success closes the circuit with fresh buckets, and failure reopens it.
+
 ## Mermaid Diagram
 
 ```mermaid
