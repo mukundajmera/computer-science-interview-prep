@@ -45,3 +45,9 @@ Common failure patterns and what to do instead.
 - **Pitfall**: Allowing the same withdrawal request to be processed multiple times.
 - **Why it hurts**: Customer gets charged twice for one physical cash dispense.
 - **Better**: Ensure all mutating operations require a unique transaction ID and handle retries idempotently.
+
+## 9. Forgetting the Daily Limit Across Transactions
+- **Pitfall**: Checking only the per-transaction limit ($1,000) and not the running daily total ($3,000).
+- **Why it hurts**: Three separate $1,000 withdrawals pass and a fourth one still looks valid, so the account is over its daily limit.
+- **How to notice**: Test a sequence, not a single call: $1,000 three times, then $1.
+- **Better**: Track `dailyWithdrawn` on the account and check `dailyWithdrawn + amount` before dispensing. Decide when it resets, because midnight depends on the time zone.

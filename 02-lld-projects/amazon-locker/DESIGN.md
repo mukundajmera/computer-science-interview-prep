@@ -10,6 +10,20 @@
 | `AllocationPolicy` (v2+) | Exact-size or fallback-size selection |
 | `Reservation` (v3+) | Reserve-confirm lifecycle |
 
+### Data flow
+
+1. `depositPackage(size)` asks the allocation policy for an available compartment of a compatible size, marks it occupied, creates an `AccessToken` with an expiry, and records the token in the `Locker` token map.
+2. `pickupPackage(tokenCode)` looks the token up in that map. If it exists and has not expired, the compartment is marked available and the token is removed. Otherwise it returns `false` and nothing changes.
+3. `clearExpiredDeposits()` walks the active tokens, removes the expired ones, frees their compartments and returns how many it cleared.
+
+In `v3` the flow starts one step earlier: `reserveCompartment(size)` holds a compartment, and `confirmDeposit(reservationId)` turns that reservation into a normal deposit with a token.
+
+### Worked numbers
+With the `v3-optimized` defaults, a token lives for 7 days and a reservation for 3 minutes. For example, a locker with 30 compartments checks at most 30 of them per deposit, and a pickup touches one map entry plus one compartment. A sweep over 10 active tokens does 10 expiry checks.
+
+### Failure handling and trade-offs
+The allocation scan is simple but linear. The fallback policy raises the chance that a deposit succeeds by using a larger compartment, at the price that a large compartment used for a small package is not free for a large one. Keeping the clock injectable makes expiry testable without waiting.
+
 ## Key APIs
 
 ### `Locker`
