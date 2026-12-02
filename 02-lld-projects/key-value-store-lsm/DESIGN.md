@@ -38,6 +38,34 @@ graph TD
 - **Flush Mechanism:** Triggered when MemTable size >= threshold. Writes all entries to a new `.sst` file.
 - **Compaction Mechanism:** Triggered when the number of SSTables exceeds a limit. Merges all SSTables into one, dropping overridden values and tombstones.
 
+## Class Diagram
+
+This diagram restates "Data Model" and "Components Breakdown" above. Relationships are inferred from those descriptions.
+
+```mermaid
+classDiagram
+    class LSMStore {
+        +put(key, value)
+        +get(key)
+        +delete(key)
+    }
+    class MemTable {
+        sorted by key
+    }
+    class WAL {
+        append-only wal.log
+    }
+    class SSTable {
+        immutable sorted file
+    }
+
+    LSMStore --> MemTable : writes and reads
+    LSMStore --> WAL : appends
+    LSMStore --> SSTable : flush and compaction
+```
+
+Flush and compaction are mechanisms of the store, not classes, in "Components Breakdown", so they appear only as the label on the `SSTable` link.
+
 ## Version-Specific APIs & Contracts
 
 *   **v1-basic API:** `put(String key, String value)`, `get(String key)`. Expects deterministic test fixtures for exact inputs/outputs.

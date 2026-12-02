@@ -42,3 +42,52 @@
 * **Responsibility:** Allows clients or background processes to react to configuration changes.
 * **Design Pattern:** **Observer**.
 * **Flow:** When `updateFlag` is called and the new configuration differs from the old one, the `FeatureFlagManager` iterates through the list of observers registered for that `flagKey` and triggers their `onUpdate` method.
+
+## Class Diagram
+
+This diagram restates the six components under "Core Components & Architecture". Relationships are inferred from the component descriptions.
+
+```mermaid
+classDiagram
+    class FeatureFlagManager {
+        +evaluate(flagKey, context, defaultValue)
+        +updateFlag(flagKey, configuration)
+        +subscribe(flagKey, observer)
+    }
+    class EvaluationContext {
+        context attributes
+    }
+    class EvaluationStrategy {
+        <<interface>>
+    }
+    class BooleanStrategy
+    class PercentageRolloutStrategy
+    class AllowlistStrategy
+    class RuleBasedStrategy
+    class RuleEngine
+    class Condition {
+        <<interface>>
+        +isMet(context)
+    }
+    class NumericCondition
+    class StringCondition
+    class LogicalCondition
+    class ConfigurationStore
+    class FlagObserver {
+        +onUpdate()
+    }
+
+    FeatureFlagManager --> ConfigurationStore : holds flags
+    FeatureFlagManager --> EvaluationStrategy : selects
+    FeatureFlagManager --> EvaluationContext : evaluate input
+    FeatureFlagManager --> FlagObserver : notifies on change
+    EvaluationStrategy <|.. BooleanStrategy
+    EvaluationStrategy <|.. PercentageRolloutStrategy
+    EvaluationStrategy <|.. AllowlistStrategy
+    EvaluationStrategy <|.. RuleBasedStrategy
+    RuleBasedStrategy --> RuleEngine : defers
+    RuleEngine --> Condition
+    Condition <|.. NumericCondition
+    Condition <|.. StringCondition
+    Condition <|.. LogicalCondition
+```
