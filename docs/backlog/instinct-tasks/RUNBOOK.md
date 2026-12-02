@@ -25,7 +25,7 @@ The order below is fixed for these reasons:
 
 ## Instruction to give Instinct for each step
 
-> Open `docs/backlog/instinct-tasks/RUNBOOK.md` and the task file for step N. Check out current `main`. Do exactly what the task file says, only in its allowed files. Run every check in it and paste the real output in the PR body. Open one PR and stop. Do not start another step.
+> First update the checkout so local `main` is the merged main (human: `git fetch origin && git checkout main && git pull --ff-only`; there may be no network for the agent). Then: open `docs/backlog/instinct-tasks/RUNBOOK.md` and the task file for step N. Branch from local `main`. Do exactly what the task file says, only in its allowed files. Run every check in it and paste the real output in the PR body. Open one PR and stop. Do not start another step.
 
 Common rules for every task are in [README.md](./README.md) ("Definition of done", "Quality bar"). Every task file repeats the commands it needs.
 

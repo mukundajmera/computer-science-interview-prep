@@ -16,7 +16,7 @@
 - `06-genai-systems/02-llm-hld-projects/ai-search-engine/PROBLEM.md`
 
 ## Goal
-The three docs of `ai-search-engine` share 160 identical paragraphs of 40 or more words (machine-made padding such as 'When architecting the web retrieval module, engineers must consider multiple factors...'). Make each paragraph appear in at most two of these docs. In practice remove the filler and keep only real, specific content.
+The three docs of `ai-search-engine` share 160 identical paragraphs of 40 or more words (machine-made padding such as 'When architecting the web retrieval module, engineers must consider multiple factors...'). Make each paragraph appear in at most two of these docs (the T1 check must print nothing). In practice remove the filler and keep only real, specific content.
 
 ## Input (everything you need is in this repository)
 Live list: run this from the repo root, then read `/tmp/ase_dups.txt` (the full text of each repeated paragraph, with the docs it is in):
@@ -43,15 +43,15 @@ Files to edit: `06-genai-systems/02-llm-hld-projects/ai-search-engine/APPROACH.m
 
 ## Steps
 1. Generate the list and look at how the paragraphs repeat across the three docs, often in blocks.
-2. Delete every repeated filler paragraph. Keep none of the repeated paragraphs in all three docs: delete them, or keep one only if it carries real content, and then in a single doc.
+2. Delete every repeated filler paragraph. No paragraph may remain in more than two docs: delete the repeats, or keep one only if it carries real content, and then in a single doc.
 3. Where a section becomes empty or thin, write original content for it from the unit's code and README: what the web retrieval, indexing, ranking and answer-generation components do, how they fail and how to scale them. No invented benchmark numbers and no fake sources.
 4. Each of the three docs must end at 400 words or more (fenced code excluded) of original text and keep its existing headings.
-5. After your edit no 40-word paragraph may be shared by all three docs.
+5. After your edit no 40-word paragraph appears in more than two of the three docs.
 
 **Rules that apply to every task (read before you start).**
 - Work only in the allowed files. Do not edit `.github/workflows/` (only task IT-900 may), `scripts/`, `resources/templates/`, `04-hld-projects/DESIGN-TEMPLATE.md`, any `AGENTS.md`, or any file not listed. Task IT-900 lowers the CI baselines after everything else is merged.
 - Content must be original prose or code you write. No text copied from paid courses, books, blogs or other sites. No invented benchmark numbers, no fake sources or URLs. Worked numbers must be simple arithmetic you show.
-- Java is 11+ with no external libraries. Python is 3.8+ with the standard library only (no `list[int]`, no `X | Y` types, no `match`, no walrus-heavy code). Tests are plain `main`-method tests in Java and `unittest`/`pytest` style in Python, like the tests already in the same unit.
+- Java is 11+ with no external libraries. Python is 3.8+ with the standard library only (no `list[int]`, no `X | Y` types, no `match`, no walrus-heavy code). Tests copy the style of the tests already in the same unit: Java tests copy the framework of an existing test file in the same `tests/` folder (JUnit 5 in most units, plain `main` tests in design-pattern units). If `junit-platform-console-standalone.jar` is not on the machine, write JUnit tests so they compile against that API and say in the PR body that they were compiled but not run. Load each version under a unique module name (`<module>_v2`, `<module>_v3`) with `importlib`, as the existing v1 test does; never reuse the v1 name or a plain import, which silently tests v1.
 - Keep Java and Python behaviour the same wherever a unit has both.
 - Follow the heading and emoji style of the neighbouring docs. Keep every existing link working. Do not rename or delete folders.
 - Before editing a unit, read its `README.md`, `DESIGN.md` (or `THEORY.md`) and the code in its `java/` and `python/` folders so what you write is accurate for this unit.
@@ -68,11 +68,11 @@ T2. `python3 -B scripts/check_doc_depth.py | grep -F ai-search-engine` -> no out
 Common checks (run these as well as the task checks above):
 
 C1. `python3 -B scripts/check_markdown_links.py` -> ends without an error.
-C2. `git diff --name-only origin/main...HEAD -- '*.md' | xargs -r python3 -B scripts/check_readability_style.py` -> `readability-style: ok`.
+C2. `git diff --name-only main...HEAD -- '*.md' | xargs -r python3 -B scripts/check_readability_style.py` -> `readability-style: ok`.
 C3. `python3 -B scripts/check_content_inventory.py` -> `content-inventory: ok`.
 C4. `python3 -B scripts/check_genai_currentness.py` -> `genai-currentness: ok` (avoid the words price, pricing, cost per and credits in GenAI docs).
 C5. `python3 -B scripts/check_repo_smoke.py` -> every line is PASS.
-C6. `git diff --stat origin/main...HEAD` -> only the allowed files.
+C6. `git diff --stat main...HEAD` -> only the allowed files.
 
 ## Done when
 No repeated paragraph is left in the ai-search-engine pack and the three docs are real, accurate and above the word floor.

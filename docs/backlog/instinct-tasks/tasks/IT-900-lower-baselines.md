@@ -17,7 +17,7 @@
 Each content checker has a ceiling in the `BASELINE` list of `repo-smoke.yml`. When the live count is lower than the ceiling, CI prints 'lower the baseline'. After the other tasks merged, set every ceiling to its live count so the gains cannot be lost. This is the only task allowed to edit the workflow, and only that list.
 
 ## Input (everything you need is in this repository)
-Precondition: run the eight commands below on current `origin/main`. Three of them must already read 0: code fences (`check_code_fences.py`), quiz format (`check_quiz_flashcard_format.py`) and coding problems (`check_coding_problem_report.py`). If one does not, PR 366 or 367 has not merged yet: stop and report that, change nothing.
+Precondition: run the eight commands below on current `main`. Three of them must already read 0: code fences (`check_code_fences.py`), quiz format (`check_quiz_flashcard_format.py`) and coding problems (`check_coding_problem_report.py`). If one does not, PR 366 or 367 has not merged yet: stop and report that, change nothing.
 
 - `python3 -B scripts/check_unit_structure.py | tail -1` (number before 'missing'; expected 0)
 - `python3 -B scripts/check_doc_headings.py | tail -1` ('with gaps'; expected 0)
@@ -31,14 +31,14 @@ Precondition: run the eight commands below on current `origin/main`. Three of th
 File to edit: `.github/workflows/repo-smoke.yml`, the `BASELINE = [` list (each row is `("script", r"regex", number)`). The thin-doc count (`check_doc_depth.py`) has no ceiling in this list; do not add one.
 
 ## Steps
-1. Run the eight commands on current `origin/main`.
+1. Run the eight commands on current `main`.
 2. Replace each `number` in the list with the live count. Never raise a number. If a live count is higher than the 'expected' value above, stop and report which checker and which finding line; do not set the ceiling to a higher number than it has now.
 3. Change nothing else in the workflow.
 
 **Rules that apply to every task (read before you start).**
 - Work only in the allowed files. Do not edit `.github/workflows/` (only task IT-900 may), `scripts/`, `resources/templates/`, `04-hld-projects/DESIGN-TEMPLATE.md`, any `AGENTS.md`, or any file not listed. Task IT-900 lowers the CI baselines after everything else is merged.
 - Content must be original prose or code you write. No text copied from paid courses, books, blogs or other sites. No invented benchmark numbers, no fake sources or URLs. Worked numbers must be simple arithmetic you show.
-- Java is 11+ with no external libraries. Python is 3.8+ with the standard library only (no `list[int]`, no `X | Y` types, no `match`, no walrus-heavy code). Tests are plain `main`-method tests in Java and `unittest`/`pytest` style in Python, like the tests already in the same unit.
+- Java is 11+ with no external libraries. Python is 3.8+ with the standard library only (no `list[int]`, no `X | Y` types, no `match`, no walrus-heavy code). Tests copy the style of the tests already in the same unit: Java tests copy the framework of an existing test file in the same `tests/` folder (JUnit 5 in most units, plain `main` tests in design-pattern units). If `junit-platform-console-standalone.jar` is not on the machine, write JUnit tests so they compile against that API and say in the PR body that they were compiled but not run. Load each version under a unique module name (`<module>_v2`, `<module>_v3`) with `importlib`, as the existing v1 test does; never reuse the v1 name or a plain import, which silently tests v1.
 - Keep Java and Python behaviour the same wherever a unit has both.
 - Follow the heading and emoji style of the neighbouring docs. Keep every existing link working. Do not rename or delete folders.
 - Before editing a unit, read its `README.md`, `DESIGN.md` (or `THEORY.md`) and the code in its `java/` and `python/` folders so what you write is accurate for this unit.
@@ -55,11 +55,11 @@ T2. For every row, the live count equals the number in the file.
 Common checks (run these as well as the task checks above):
 
 C1. `python3 -B scripts/check_markdown_links.py` -> ends without an error.
-C2. `git diff --name-only origin/main...HEAD -- '*.md' | xargs -r python3 -B scripts/check_readability_style.py` -> `readability-style: ok`.
+C2. `git diff --name-only main...HEAD -- '*.md' | xargs -r python3 -B scripts/check_readability_style.py` -> `readability-style: ok`.
 C3. `python3 -B scripts/check_content_inventory.py` -> `content-inventory: ok`.
 C4. `python3 -B scripts/check_genai_currentness.py` -> `genai-currentness: ok` (avoid the words price, pricing, cost per and credits in GenAI docs).
 C5. `python3 -B scripts/check_repo_smoke.py` -> every line is PASS.
-C6. `git diff --stat origin/main...HEAD` -> only the allowed files.
+C6. `git diff --stat main...HEAD` -> only the allowed files.
 
 ## Done when
 Every baseline equals its live count and the workflow is otherwise unchanged.

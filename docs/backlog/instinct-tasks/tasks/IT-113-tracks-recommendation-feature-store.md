@@ -33,7 +33,7 @@ Layout and naming to copy: `06-genai-systems/01-llm-lld-projects/semantic-embedd
 
 ## Steps
 1. Read the docs above and v1. Pick the one capability v2 adds and the one v3 adds, from trade-offs the docs name (examples: v2 adds thread safety or a second strategy; v3 adds batching, sharding, a cache layer or failure recovery). Write both, per language, at the top of the PR body.
-2. Create the v2 and v3 folders next to v1 with the separator v1 uses (Python: hyphen, e.g. v2-extended). Labels: `extended` for v2 and `optimized` for v3 unless the sibling unit names them otherwise. Neither may be a copy of the previous version: `scripts/check_duplicate_version_tracks.py` must stay silent for this unit.
+2. Create the v2 and v3 folders next to v1 with the separator v1 uses (Python: hyphen, e.g. v2-extended). Labels: always `extended` for v2 and `optimized` for v3. Neither may be a copy of the previous version: `scripts/check_duplicate_version_tracks.py` must stay silent for this unit.
 3. Each version folder is runnable and self-contained: it compiles and runs alone (no import from another version folder; copy shared classes). Add a demo entry point if v1 has one.
 4. Add tests for v2 and v3 in the unit's existing `tests/` folders, named with the track number (`test_<thing>_v2.py`; Java `<Thing>V2Test.java`), at least 4 cases per version including one failure case. Use the test framework the unit's existing tests use (pytest functions in Python; JUnit 5 or plain `main` tests in Java, as the existing Java tests in that folder do). Do not switch frameworks or add a dependency.
 5. `06-genai-systems/02-llm-hld-projects/recommendation-feature-store/README.md`: if it exists, add or update a versions table (v1, v2, v3 with one line each). If it does not exist, create it: a title, a two-sentence summary taken from the docs above, and the versions table. Do not edit any other README.
@@ -42,7 +42,7 @@ Layout and naming to copy: `06-genai-systems/01-llm-lld-projects/semantic-embedd
 **Rules that apply to every task (read before you start).**
 - Work only in the allowed files. Do not edit `.github/workflows/` (only task IT-900 may), `scripts/`, `resources/templates/`, `04-hld-projects/DESIGN-TEMPLATE.md`, any `AGENTS.md`, or any file not listed. Task IT-900 lowers the CI baselines after everything else is merged.
 - Content must be original prose or code you write. No text copied from paid courses, books, blogs or other sites. No invented benchmark numbers, no fake sources or URLs. Worked numbers must be simple arithmetic you show.
-- Java is 11+ with no external libraries. Python is 3.8+ with the standard library only (no `list[int]`, no `X | Y` types, no `match`, no walrus-heavy code). Tests are plain `main`-method tests in Java and `unittest`/`pytest` style in Python, like the tests already in the same unit.
+- Java is 11+ with no external libraries. Python is 3.8+ with the standard library only (no `list[int]`, no `X | Y` types, no `match`, no walrus-heavy code). Tests copy the style of the tests already in the same unit: Java tests copy the framework of an existing test file in the same `tests/` folder (JUnit 5 in most units, plain `main` tests in design-pattern units). If `junit-platform-console-standalone.jar` is not on the machine, write JUnit tests so they compile against that API and say in the PR body that they were compiled but not run. Load each version under a unique module name (`<module>_v2`, `<module>_v3`) with `importlib`, as the existing v1 test does; never reuse the v1 name or a plain import, which silently tests v1.
 - Keep Java and Python behaviour the same wherever a unit has both.
 - Follow the heading and emoji style of the neighbouring docs. Keep every existing link working. Do not rename or delete folders.
 - Before editing a unit, read its `README.md`, `DESIGN.md` (or `THEORY.md`) and the code in its `java/` and `python/` folders so what you write is accurate for this unit.
@@ -61,11 +61,11 @@ T6. `python3 -B scripts/check_python38_syntax.py` -> pass.
 Common checks (run these as well as the task checks above):
 
 C1. `python3 -B scripts/check_markdown_links.py` -> ends without an error.
-C2. `git diff --name-only origin/main...HEAD -- '*.md' | xargs -r python3 -B scripts/check_readability_style.py` -> `readability-style: ok`.
+C2. `git diff --name-only main...HEAD -- '*.md' | xargs -r python3 -B scripts/check_readability_style.py` -> `readability-style: ok`.
 C3. `python3 -B scripts/check_content_inventory.py` -> `content-inventory: ok`.
 C4. `python3 -B scripts/check_genai_currentness.py` -> `genai-currentness: ok` (avoid the words price, pricing, cost per and credits in GenAI docs).
 C5. `python3 -B scripts/check_repo_smoke.py` -> every line is PASS.
-C6. `git diff --stat origin/main...HEAD` -> only the allowed files.
+C6. `git diff --stat main...HEAD` -> only the allowed files.
 
 ## Done when
 v2 and v3 exist for each required language, each adds the one capability named in the PR body, differs from the previous version, runs on its own, has tests, and the unit README lists them.

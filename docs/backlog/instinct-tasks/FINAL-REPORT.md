@@ -10,7 +10,7 @@ PRs 319 (terminology and headings), 320 (Java compile fixes), 354 (15 unit-struc
 | 367 | Add complexity to 274 coding-problem README headings, align 2 solution folders | coding problems 276 to 0 |
 | the Instinct task PR | 116 self-contained tasks in this folder | none closed yet; they close the rest |
 
-Merge 366 and 367 in any order. Both lower a different CI ceiling in `repo-smoke.yml`; if GitHub reports a conflict on that file, take both changes.
+Merge 366, 367 and then this PR, before step 1 of `RUNBOOK.md`. Neither 366 nor 367 edits `repo-smoke.yml` any more: only IT-900 lowers the ceilings, so there is no conflict.
 
 ## Counts on `main` today, and after every PR and task lands
 | Gap | Now on `main` | After 366, 367 | After all Instinct tasks |
@@ -28,7 +28,7 @@ Merge 366 and 367 in any order. Both lower a different CI ceiling in `repo-smoke
 Held for an owner decision, not tasks: `api-gateway-middleware` and `circuit-breaker-engine` (they overlap finished siblings). The `restaurant-management` duplicate-track warnings are out of scope.
 
 ## The task set
-116 tasks in `tasks/`, indexed in `INDEX.md`, run order in `README.md`: 6 heading tasks, 39 thin-doc tasks, 2 dedupe tasks plus 1 for the ai-search-engine padding, 31 test tasks, 35 version-track tasks plus 1 layout move, and IT-900 to lower the CI ceilings last. Every task names its exact input (live checker output, with paths that exist), the allowed files, the steps, the commands that prove it, and the repo rules. Nothing depends on chat.
+116 tasks in `tasks/`, indexed in `INDEX.md`, run order in `RUNBOOK.md`: 6 heading tasks, 39 thin-doc tasks, 2 dedupe tasks plus 1 for the ai-search-engine padding, 31 test tasks, 35 version-track tasks plus 1 layout move, and IT-900 to lower the CI ceilings last. Every task names its exact input (live checker output, with paths that exist), the allowed files, the steps, the commands that prove it, and the repo rules. Nothing depends on chat.
 
 ## Review log
 - Round 1 (Sonnet): 6.5 of 10. 15 defects, including nonexistent README files, unlisted-file conflicts, oversized tracks tasks, IT-900 contradictions, vague dependencies. All fixed.
