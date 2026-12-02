@@ -29,3 +29,14 @@ If building a code-based orchestrator, how do you save the state of a workflow t
 ## Cross-Links
 - [Approach](APPROACH.md)
 - [Design Document](DESIGN.md)
+
+## Beginner vs Staff
+
+### Beginner
+- Chooses choreography or a cron-plus-queue design because it is familiar, and treats "retry on failure" as the whole durability story.
+- Says the orchestrator should "save the state" without saying how: heap snapshot or event history.
+
+### Staff
+- Frames the choice as who owns the control flow: implicit in events (choreography), declared in a definition language (state machine), or written as code the orchestrator replays.
+- Picks event sourcing over process checkpointing for portability and upgrade reasons, and names the cost: replay CPU time and the determinism contract that workflow code must obey.
+- Names the versioning problem up front: changing workflow logic can break replay of histories already in flight.
