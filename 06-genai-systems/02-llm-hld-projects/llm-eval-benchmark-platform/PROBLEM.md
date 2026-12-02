@@ -12,29 +12,29 @@ The goal is to design an industry-grade **LLM Evaluation & Benchmark Platform**.
 3. **Red-Teaming Adversarial Workloads:** Continuously probe models using synthetic adversarial workloads to identify security vulnerabilities, jailbreaks, prompt injections, and safety boundary bypasses.
 4. **Automated Model Benchmarking:** Pit models against each other in automated head-to-head battles (e.g., ELO Tournament) to maintain a continuous leaderboard of model capabilities and relative performance.
 
-## 2. Requirements
+## 2. Functional Requirements
 
-### 2.1 Functional Requirements
+The numbered items are the platform capabilities; the bullets under each one give the detail.
 
-* **Test Set Management (Dataset Ops):**
+1. **Test Set Management (Dataset Ops):**
     * Create, version, and manage Golden Test Sets (Q&A pairs, context, expected behavior). This requires strict provenance tracking, enforcing golden-set splits (e.g., train/val/test equivalents for robust evaluation), implementing leakage controls to prevent contamination, and properly accounting for evaluation uncertainty.
     * Strictly enforce tenant privacy constraints to isolate datasets, particularly when ingesting and sampling data from live production environments.
     * Synthetic Test Generation: Automatically expand test coverage using Evol-Instruct methods to mutate simple queries into complex ones.
-* **Evaluation Engine (LLM-as-a-Judge):**
+2. **Evaluation Engine (LLM-as-a-Judge):**
     * Execute evaluations using stronger foundation models (e.g., GPT-4) as judges. It must be explicitly understood that the LLM judge is fallible and serves as a probabilistic signal; position swaps and voting mitigate specific biases but do not prove correctness.
     * Implement pair-order/random-seed controls and track judge/human disagreement (with explicit score examples in design) to ensure reliable judging. Quality gates must also state costs, uncertainty, abstention, and human escalation paths.
     * Support RAG Triad evaluators: Faithfulness (hallucination detection), Answer Relevance, and Context Precision.
-* **Continuous Integration (CI/CD) Gates:**
+3. **Continuous Integration (CI/CD) Gates:**
     * Expose APIs/webhooks for CI pipelines to trigger evaluation runs.
     * Block deployments if quality metrics (e.g., win rate, safety score) fall below configured thresholds.
-* **Online Traffic Sampling:**
+4. **Online Traffic Sampling:**
     * Ingest a configurable percentage of live production logs (requests + responses).
     * Run lightweight asynchronous evaluations to monitor live performance and safety.
-* **Benchmarking Tournament Engine:**
+5. **Benchmarking Tournament Engine:**
     * Orchestrate continuous automated A/B tests between deployed models.
     * Compute and update ELO ratings based on win/loss/tie outcomes.
 
-### 2.2 Non-Functional Requirements
+## 3. Non-Functional Requirements
 
 * **Scalability:** Must support high-throughput asynchronous evaluation workloads without impacting production inference latency.
 * **Cost Efficiency:** Optimize the use of expensive judge models through caching, sampling strategies, and routing simpler evaluations to smaller models.
@@ -42,13 +42,13 @@ The goal is to design an industry-grade **LLM Evaluation & Benchmark Platform**.
 * **Data Privacy:** Ensure sensitive PII in production traffic is scrubbed or handled securely before sending data to third-party judge models.
 * **Extensibility:** Easily integrate new custom evaluators, metrics, and target models.
 
-## 3. Scale & Traffic Estimates
+## 4. Scale & Traffic Estimates
 
 * **Offline Evaluations:** 10,000+ tests per CI/CD run, across 50+ daily deployments.
 * **Online Sampling:** 5% of 1,000 QPS production traffic = 50 TPS continuous evaluation.
 * **Synthetic Generation:** 100,000+ synthetic test cases generated monthly.
 * **Judge Token Usage:** Heavy reliance on judge models; requires strict budget controls and token tracking (estimated 5B+ tokens/month).
 
-## 4. Out of Scope
+## 5. Out of Scope
 * Building custom foundation models.
 * Synchronous inline safety filtering (e.g., blocking toxic requests in real-time before they reach the user). This platform focuses on asynchronous evaluation, benchmarking, and offline gates.
