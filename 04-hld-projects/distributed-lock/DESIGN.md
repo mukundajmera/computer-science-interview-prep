@@ -316,6 +316,27 @@ sequenceDiagram
 
 ---
 
+## 🔍 Deep Dives
+
+### Deep Dive A: Why the Lease Alone Is Not Safe
+- **Bottleneck:** The holder renews every `10 s` (`TTL / 3`), so it survives two missed heartbeats before the `30 s` lease lapses. A `45 s` pause (see the Failure Trace above) outlasts that, and the client cannot know it paused.
+- **Chosen pattern:** Two checks. The SDK stops work at its local monotonic deadline (`acquired_at + 30 s - 5 s` safety margin, a scenario assumption). The downstream store rejects any token lower than `last_fencing_token`.
+- **Why both:** The local deadline covers the common case cheaply. The fencing check covers the case the client cannot detect, such as a pause between the deadline check and the write.
+- **Trade-off accepted:** Every protected store must persist and compare a token. A store that cannot be changed needs a proxy in front, and that proxy becomes part of the safety argument.
+
+### Deep Dive B: Fencing Tokens Are Shard-Scoped
+- **Bottleneck:** Each of the `8` Raft shards owns its own counter, so a token from shard 3 says nothing about a token from shard 5.
+- **Why this is safe:** `hash(lock_key) % 8` always sends one key to one shard, so all tokens that compete for the same protected resource come from one counter. A resource guarded by two different lock keys can see tokens from two shards and must not compare them.
+- **Failure to avoid:** Changing the shard count remaps keys. A new shard must start its counter above the highest token the old shard ever issued for the moved keys, or a stale holder could outrank a new one. Treat resharding as a migration with a counter handoff, not a config change.
+
+### Deep Dive C: Expiry Sweep Cost
+- **Bottleneck:** Each leader must expire leases on time without scanning the whole table.
+- **Sizing:** `100,000` active locks over `8` shards is about `12,500` leases per shard. A min-heap keyed by `expires_at_monotonic_ms` costs about `log2(12,500) ~ 14` comparisons per insert or pop.
+- **Pattern:** The leader pops only entries whose deadline has passed, then commits an `ExpireLease` entry through Raft. Renewals push a new deadline and leave the old heap entry stale. The sweep drops a stale entry when it sees the lease deadline has moved.
+- **Trade-off accepted:** A timing wheel makes insert `O(1)` but needs a tick size. With `30 s` leases and a sweep tick of `100 ms`, expiry can run late by up to one tick, which is small next to the `300-500 ms` election timeout.
+
+---
+
 ## 7. ⚖️ Trade-offs and Decisions
 
 | Decision | Option Chosen | Alternative | Why Chosen Now | Revisit Trigger |
