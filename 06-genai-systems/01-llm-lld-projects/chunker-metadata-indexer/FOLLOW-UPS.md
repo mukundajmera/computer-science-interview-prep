@@ -24,3 +24,16 @@
 - [Problem statement](./PROBLEM.md)
 - [Design details](./DESIGN.md)
 - [Approach & Patterns](./APPROACH.md)
+
+## Level expectations
+
+- **Mid-level**: a clean `ChunkingStrategy` interface, chunks that carry source and position metadata, and an honest account of the O(n) brute-force search in `InMemoryIndex`.
+- **Senior**: boundary-aware chunking so context is not split mid-sentence, batch indexing that survives partial failure, and filtered search that combines metadata with similarity.
+- **Staff**: a plan for corpora that do not fit in memory, an external index adapter with a migration path, and a view on how chunk size and overlap change retrieval quality and cost.
+
+## Questions to ask back
+
+- "What document types and sizes do we expect, and does any of it mix text with tables or images?"
+- "Is the index rebuilt in batches or updated as documents change?"
+- "Do queries need metadata filters, and how selective are they?"
+- "What recall and latency targets should the search meet at the expected corpus size?"
