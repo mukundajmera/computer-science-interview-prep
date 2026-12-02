@@ -413,3 +413,28 @@ While related, they are not identical.
 - **TTFB:** The time it takes for that token to travel through the serving engine, API gateway, load balancers, and internet routing to reach the end-user's browser.
 A highly optimized engine (low TTFT) can still feel slow if the network routing is poor (high TTFB).
 
+
+## When to Use Self-Hosted Serving
+
+Run your own serving stack when at least one of these holds:
+
+- **Sustained, predictable volume.** Steady traffic keeps GPUs busy, so the cost per million tokens drops below a hosted API's price (see section 16).
+- **Data or latency control.** Prompts cannot leave your network, or you need a TTFT or TPOT target a shared API does not promise.
+- **Custom models.** You serve your own fine-tunes or many LoRA adapters on one base model (see section 12).
+
+Prefer a hosted API when traffic is low or spiky, when the team has no one to run GPUs on call, or when the product is still finding its shape. An idle GPU costs the same as a busy one, so low utilization is the usual reason self-hosting loses.
+
+## Diagrams
+
+- [KV-cache flow](../../diagrams/kv_cache_flow.mmd) - shows the path from prompt to prefill, KV-cache creation, decode and token streaming.
+- [Paged KV-cache](../../diagrams/kv_cache_paged.mmd) - shows how logical KV blocks map to physical GPU blocks through page tables with copy-on-write sharing.
+- [Time to first token](../../diagrams/token_ttft.mmd) - breaks TTFT into network, queue, tokenization, cache lookup and prefill.
+- [Time per output token](../../diagrams/token_tpot.mmd) - shows the per-token decode loop that sets TPOT.
+
+## See Also
+
+- [Interview Q&A for this concept](INTERVIEW-QA.md) - practice questions on batching, KV-cache memory and parallelism.
+- [Streaming and KV-Cache](../streaming-kv-cache/README.md) - how tokens stream while the cache grows.
+- [Token Cost and Latency](../token-cost-latency/README.md) - turning TTFT, TPOT and utilization into cost.
+- [Model Adaptation and LoRA](../model-adaptation-lora/README.md) - the adapters behind multi-LoRA serving.
+- [LLMOps and Observability](../llmops-observability/README.md) - tracing and SLOs for a serving fleet.
