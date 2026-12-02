@@ -7,6 +7,9 @@ universal). A unit missing a required file prints one MISSING line; a
 missing recommended file prints one ADVISE line. Known gaps can be listed
 in an allowlist so the report stays quiet about them until they are fixed.
 
+A unit whose README.md opens with a "# ... Deprecated" heading is a kept-for-history
+stub: it is skipped (one SKIP-DEPRECATED line) instead of reported as missing documents.
+
 Advisory by default (exit 0); --strict exits 1 on any non-allowlisted
 MISSING. Read-only, standard library only.
 
@@ -86,6 +89,18 @@ def units_in(base: Path) -> List[Path]:
     )
 
 
+def is_deprecated(unit: Path) -> bool:
+    """A unit whose README opens with a '# ... Deprecated' heading is a kept-for-history stub."""
+    readme = unit / "README.md"
+    try:
+        for line in readme.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                return line.startswith("# ") and "deprecated" in line.lower()
+    except OSError:
+        return False
+    return False
+
+
 def find_gaps(root: Path) -> Tuple[List[Tuple[str, str, str]], List[Tuple[str, str, str]], int]:
     """(required gaps, recommended gaps, unit count); a gap is (path, doc, label)."""
     required_gaps: List[Tuple[str, str, str]] = []
@@ -94,6 +109,8 @@ def find_gaps(root: Path) -> Tuple[List[Tuple[str, str, str]], List[Tuple[str, s
     for section, (label, required, recommended) in SECTIONS.items():
         for unit in units_in(root / section):
             unit_count += 1
+            if is_deprecated(unit):
+                continue
             rel = unit.relative_to(root).as_posix()
             for doc in required:
                 if not (unit / doc).is_file():
@@ -120,6 +137,11 @@ def main(argv: Sequence[str] | None = None) -> int:
             print("%s | grandfathered %s gap" % (path, label))
         return 0
 
+    for section in SECTIONS:
+        for unit in units_in(root / section):
+            if is_deprecated(unit):
+                print("SKIP-DEPRECATED %s: README opens with a Deprecated heading, required docs not expected"
+                      % unit.relative_to(root).as_posix())
     allow = load_allowlist(args.allowlist) if args.allowlist else {}
     missing = 0
     excused = 0

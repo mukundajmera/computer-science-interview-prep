@@ -3,6 +3,7 @@
 Concept guides for building resilient distributed systems.
 
 - [Cascading Failure Defense](cascading-failure-defense.md): timeouts, bulkheads, load shedding, priority queues, CoDel.
+- [Theory overview](THEORY.md): layered defenses, Little's Law sizing, retry arithmetic, and load shedding.
 - [Interview Q&A](INTERVIEW-QA.md)
 
 ## Demos

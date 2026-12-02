@@ -1,0 +1,13 @@
+flowchart LR
+    D[Raw data] --> V[Validate schema and distribution]
+    V --> F[Shared feature definitions]
+    F --> T[Train and evaluate]
+    T --> R[(Model registry<br/>staging / production / archived)]
+    R --> S[Shadow]
+    S --> C[Canary 1% to 100%]
+    C --> P[Production serving]
+    P --> M[Monitor quality and drift]
+    M -->|drift or quality drop| T
+    M -->|bad canary| RB[Rollback to previous version]
+    RB --> R
+    F -. same code .-> P
