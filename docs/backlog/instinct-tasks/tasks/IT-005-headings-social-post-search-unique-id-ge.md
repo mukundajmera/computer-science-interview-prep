@@ -6,8 +6,9 @@
 - branch: `agent-task/it-005-headings-social-post-search-unique-id-ge`
 - commit message: `docs: add the missing standard headings to social-post-search, unique-id-generator, url-shortener, video-streaming`
 - PR title: `docs: add the missing standard headings to social-post-search, unique-id-generator, url-shortener, video-streaming`
-- depends_on: none
-- merge rule: open the PR and stop. A human merges.
+- step: 5 of 116 in RUNBOOK.md
+- depends_on: step 4 of RUNBOOK.md: IT-004 merged
+- merge rule: open the PR and stop. A human merges it before the next step starts. Branch from current `main` after that merge.
 
 ## Allowed files
 - `04-hld-projects/social-post-search/DESIGN.md`

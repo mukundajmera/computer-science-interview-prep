@@ -6,8 +6,9 @@
 - branch: `agent-task/it-063-tests-meeting-room-scheduler-message-que`
 - commit message: `test: add tests for the v2 and v3 tracks of meeting-room-scheduler, message-queue, movie-ticket-booking, notification-service`
 - PR title: `test: add tests for the v2 and v3 tracks of meeting-room-scheduler, message-queue, movie-ticket-booking, notification-service`
-- depends_on: none
-- merge rule: open the PR and stop. A human merges.
+- step: 63 of 116 in RUNBOOK.md
+- depends_on: step 62 of RUNBOOK.md: IT-062 merged
+- merge rule: open the PR and stop. A human merges it before the next step starts. Branch from current `main` after that merge.
 
 ## Allowed files
 - `02-lld-projects/meeting-room-scheduler/java/tests/**`

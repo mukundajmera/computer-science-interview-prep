@@ -6,8 +6,9 @@
 - branch: `agent-task/it-066-tests-ride-sharing-system-snake-and-ladd`
 - commit message: `test: add tests for the v2 and v3 tracks of ride-sharing-system, snake-and-ladder, splitwise`
 - PR title: `test: add tests for the v2 and v3 tracks of ride-sharing-system, snake-and-ladder, splitwise`
-- depends_on: none
-- merge rule: open the PR and stop. A human merges.
+- step: 66 of 116 in RUNBOOK.md
+- depends_on: step 65 of RUNBOOK.md: IT-065 merged
+- merge rule: open the PR and stop. A human merges it before the next step starts. Branch from current `main` after that merge.
 
 ## Allowed files
 - `02-lld-projects/ride-sharing-system/java/tests/**`

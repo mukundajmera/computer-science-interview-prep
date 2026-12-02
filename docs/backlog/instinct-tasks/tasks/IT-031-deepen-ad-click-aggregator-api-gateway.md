@@ -6,8 +6,9 @@
 - branch: `agent-task/it-031-deepen-ad-click-aggregator-api-gateway`
 - commit message: `docs: deepen 7 thin docs in ad-click-aggregator, api-gateway, bot-detection-platform, bot-detection, brokerage-platform`
 - PR title: `docs: deepen 7 thin docs in ad-click-aggregator, api-gateway, bot-detection-platform, bot-detection, brokerage-platform`
-- depends_on: none
-- merge rule: open the PR and stop. A human merges.
+- step: 31 of 116 in RUNBOOK.md
+- depends_on: step 30 of RUNBOOK.md: IT-030 merged
+- merge rule: open the PR and stop. A human merges it before the next step starts. Branch from current `main` after that merge.
 
 ## Allowed files
 - `04-hld-projects/ad-click-aggregator/PROBLEM.md`

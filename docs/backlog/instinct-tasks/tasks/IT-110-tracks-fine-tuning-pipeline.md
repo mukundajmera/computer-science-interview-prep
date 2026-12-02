@@ -6,8 +6,9 @@
 - branch: `agent-task/it-110-tracks-fine-tuning-pipeline`
 - commit message: `feat: add the missing v2 and v3 code tracks to fine-tuning-pipeline`
 - PR title: `feat: add the missing v2 and v3 code tracks to fine-tuning-pipeline`
-- depends_on: none (if a `tests` task for the same unit is open, merge it first)
-- merge rule: open the PR and stop. A human merges.
+- step: 110 of 116 in RUNBOOK.md
+- depends_on: step 109 of RUNBOOK.md: IT-109 merged
+- merge rule: open the PR and stop. A human merges it before the next step starts. Branch from current `main` after that merge.
 
 ## Allowed files
 - `06-genai-systems/02-llm-hld-projects/fine-tuning-pipeline/python/**`

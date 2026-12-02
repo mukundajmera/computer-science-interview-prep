@@ -6,8 +6,9 @@
 - branch: `agent-task/it-077-tests-quick-commerce-delivery-realtime-m`
 - commit message: `test: add tests for the v2 and v3 tracks of quick-commerce-delivery, realtime-metrics-platform, ride-sharing`
 - PR title: `test: add tests for the v2 and v3 tracks of quick-commerce-delivery, realtime-metrics-platform, ride-sharing`
-- depends_on: none
-- merge rule: open the PR and stop. A human merges.
+- step: 77 of 116 in RUNBOOK.md
+- depends_on: step 76 of RUNBOOK.md: IT-076 merged
+- merge rule: open the PR and stop. A human merges it before the next step starts. Branch from current `main` after that merge.
 
 ## Allowed files
 - `04-hld-projects/quick-commerce-delivery/java/tests/**`

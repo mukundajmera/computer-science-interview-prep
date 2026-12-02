@@ -6,8 +6,9 @@
 - branch: `agent-task/it-061-tests-in-memory-event-bus-inventory-mana`
 - commit message: `test: add tests for the v2 and v3 tracks of in-memory-event-bus, inventory-management, key-value-store-lsm`
 - PR title: `test: add tests for the v2 and v3 tracks of in-memory-event-bus, inventory-management, key-value-store-lsm`
-- depends_on: none
-- merge rule: open the PR and stop. A human merges.
+- step: 61 of 116 in RUNBOOK.md
+- depends_on: step 60 of RUNBOOK.md: IT-060 merged
+- merge rule: open the PR and stop. A human merges it before the next step starts. Branch from current `main` after that merge.
 
 ## Allowed files
 - `02-lld-projects/in-memory-event-bus/java/tests/**`

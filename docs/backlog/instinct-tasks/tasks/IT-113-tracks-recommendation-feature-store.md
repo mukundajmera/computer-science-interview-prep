@@ -6,8 +6,9 @@
 - branch: `agent-task/it-113-tracks-recommendation-feature-store`
 - commit message: `feat: add the missing v2 and v3 code tracks to recommendation-feature-store`
 - PR title: `feat: add the missing v2 and v3 code tracks to recommendation-feature-store`
-- depends_on: none (if a `tests` task for the same unit is open, merge it first)
-- merge rule: open the PR and stop. A human merges.
+- step: 113 of 116 in RUNBOOK.md
+- depends_on: step 112 of RUNBOOK.md: IT-112 merged
+- merge rule: open the PR and stop. A human merges it before the next step starts. Branch from current `main` after that merge.
 
 ## Allowed files
 - `06-genai-systems/02-llm-hld-projects/recommendation-feature-store/python/**`

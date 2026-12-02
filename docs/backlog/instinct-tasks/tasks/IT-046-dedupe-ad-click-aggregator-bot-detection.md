@@ -6,8 +6,9 @@
 - branch: `agent-task/it-046-dedupe-ad-click-aggregator-bot-detection`
 - commit message: `docs: replace 8 repeated paragraphs in ad-click-aggregator, bot-detection, brokerage-platform, collaborative-doc-editor...`
 - PR title: `docs: replace 8 repeated paragraphs in ad-click-aggregator, bot-detection, brokerage-platform, collaborative-doc-editor...`
-- depends_on: none
-- merge rule: open the PR and stop. A human merges.
+- step: 46 of 116 in RUNBOOK.md
+- depends_on: step 45 of RUNBOOK.md: IT-045 merged
+- merge rule: open the PR and stop. A human merges it before the next step starts. Branch from current `main` after that merge.
 
 ## Allowed files
 - `02-lld-projects/instagram-core/README.md`

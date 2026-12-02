@@ -6,8 +6,9 @@
 - branch: `agent-task/it-024-deepen-snake-and-ladder-social-post-sear`
 - commit message: `docs: deepen 8 thin docs in snake-and-ladder, social-post-search`
 - PR title: `docs: deepen 8 thin docs in snake-and-ladder, social-post-search`
-- depends_on: none
-- merge rule: open the PR and stop. A human merges.
+- step: 24 of 116 in RUNBOOK.md
+- depends_on: step 23 of RUNBOOK.md: IT-023 merged
+- merge rule: open the PR and stop. A human merges it before the next step starts. Branch from current `main` after that merge.
 
 ## Allowed files
 - `02-lld-projects/snake-and-ladder/FOLLOW-UPS.md`

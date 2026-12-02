@@ -6,8 +6,9 @@
 - branch: `agent-task/it-064-tests-online-code-judge-online-shopping-`
 - commit message: `test: add tests for the v2 and v3 tracks of online-code-judge, online-shopping-cart, parking-lot`
 - PR title: `test: add tests for the v2 and v3 tracks of online-code-judge, online-shopping-cart, parking-lot`
-- depends_on: none
-- merge rule: open the PR and stop. A human merges.
+- step: 64 of 116 in RUNBOOK.md
+- depends_on: step 63 of RUNBOOK.md: IT-063 merged
+- merge rule: open the PR and stop. A human merges it before the next step starts. Branch from current `main` after that merge.
 
 ## Allowed files
 - `02-lld-projects/online-code-judge/java/tests/**`

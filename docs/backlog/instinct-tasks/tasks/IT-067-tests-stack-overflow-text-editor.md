@@ -6,8 +6,9 @@
 - branch: `agent-task/it-067-tests-stack-overflow-text-editor`
 - commit message: `test: add tests for the v2 and v3 tracks of stack-overflow, text-editor, tic-tac-toe, unix-vfs`
 - PR title: `test: add tests for the v2 and v3 tracks of stack-overflow, text-editor, tic-tac-toe, unix-vfs`
-- depends_on: none
-- merge rule: open the PR and stop. A human merges.
+- step: 67 of 116 in RUNBOOK.md
+- depends_on: step 66 of RUNBOOK.md: IT-066 merged
+- merge rule: open the PR and stop. A human merges it before the next step starts. Branch from current `main` after that merge.
 
 ## Allowed files
 - `02-lld-projects/stack-overflow/java/tests/**`

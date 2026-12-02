@@ -6,8 +6,9 @@
 - branch: `agent-task/it-006-headings-inference-serving-platform-llm-`
 - commit message: `docs: add the missing standard headings to inference-serving-platform, llm-eval-benchmark-platform`
 - PR title: `docs: add the missing standard headings to inference-serving-platform, llm-eval-benchmark-platform`
-- depends_on: none
-- merge rule: open the PR and stop. A human merges.
+- step: 6 of 116 in RUNBOOK.md
+- depends_on: step 5 of RUNBOOK.md: IT-005 merged
+- merge rule: open the PR and stop. A human merges it before the next step starts. Branch from current `main` after that merge.
 
 ## Allowed files
 - `06-genai-systems/02-llm-hld-projects/inference-serving-platform/PROBLEM.md`

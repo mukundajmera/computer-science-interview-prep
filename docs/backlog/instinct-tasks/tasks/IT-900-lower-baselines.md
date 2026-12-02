@@ -6,8 +6,9 @@
 - branch: `agent-task/it-900-lower-baselines`
 - commit message: `chore: lower the CI ratchet baselines to the live counts`
 - PR title: `chore: lower the CI ratchet baselines to the live counts`
-- depends_on: every other IT task merged, and PRs 366 and 367 merged
-- merge rule: open the PR and stop. A human merges.
+- step: 116 of 116 in RUNBOOK.md
+- depends_on: every other task merged (all 115 steps of RUNBOOK.md) and PRs 366, 367, 368 merged
+- merge rule: open the PR and stop. A human merges it before the next step starts. Branch from current `main` after that merge.
 
 ## Allowed files
 - `.github/workflows/repo-smoke.yml`

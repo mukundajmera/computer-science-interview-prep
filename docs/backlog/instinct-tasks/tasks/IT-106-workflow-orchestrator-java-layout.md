@@ -6,8 +6,9 @@
 - branch: `agent-task/it-106-workflow-orchestrator-java-layout`
 - commit message: `refactor: move the workflow-orchestrator Java versions out of java/src so the track checker sees them`
 - PR title: `refactor: move the workflow-orchestrator Java versions out of java/src so the track checker sees them`
-- depends_on: none
-- merge rule: open the PR and stop. A human merges.
+- step: 106 of 116 in RUNBOOK.md
+- depends_on: step 105 of RUNBOOK.md: IT-105 merged
+- merge rule: open the PR and stop. A human merges it before the next step starts. Branch from current `main` after that merge.
 
 ## Allowed files
 - `04-hld-projects/distributed-workflow-orchestrator/java/**`

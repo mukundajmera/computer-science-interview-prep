@@ -6,8 +6,9 @@
 - branch: `agent-task/it-076-tests-news-feed-notification-service`
 - commit message: `test: add tests for the v2 and v3 tracks of news-feed, notification-service, online-auction`
 - PR title: `test: add tests for the v2 and v3 tracks of news-feed, notification-service, online-auction`
-- depends_on: none
-- merge rule: open the PR and stop. A human merges.
+- step: 76 of 116 in RUNBOOK.md
+- depends_on: step 75 of RUNBOOK.md: IT-075 merged
+- merge rule: open the PR and stop. A human merges it before the next step starts. Branch from current `main` after that merge.
 
 ## Allowed files
 - `04-hld-projects/news-feed/java/tests/**`

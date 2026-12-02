@@ -6,8 +6,9 @@
 - branch: `agent-task/it-030-deepen-large-blob-handling-long-running-`
 - commit message: `docs: deepen 8 thin docs in large-blob-handling, long-running-tasks, nosql-databases, relational-databases, service-discovery, sql-vs-nosql, workflow-orchestration, zookeeper`
 - PR title: `docs: deepen 8 thin docs in large-blob-handling, long-running-tasks, nosql-databases, relational-databases, service-discovery, sql-vs-nosql, workflow-orchestration, zookeeper`
-- depends_on: none
-- merge rule: open the PR and stop. A human merges.
+- step: 30 of 116 in RUNBOOK.md
+- depends_on: step 29 of RUNBOOK.md: IT-029 merged
+- merge rule: open the PR and stop. A human merges it before the next step starts. Branch from current `main` after that merge.
 
 ## Allowed files
 - `03-hld-concepts/large-blob-handling/INTERVIEW-QA.md`

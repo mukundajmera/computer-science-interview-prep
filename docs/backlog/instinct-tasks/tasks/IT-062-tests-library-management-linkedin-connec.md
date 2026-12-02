@@ -6,8 +6,9 @@
 - branch: `agent-task/it-062-tests-library-management-linkedin-connec`
 - commit message: `test: add tests for the v2 and v3 tracks of library-management, linkedin-connection, lru-cache`
 - PR title: `test: add tests for the v2 and v3 tracks of library-management, linkedin-connection, lru-cache`
-- depends_on: none
-- merge rule: open the PR and stop. A human merges.
+- step: 62 of 116 in RUNBOOK.md
+- depends_on: step 61 of RUNBOOK.md: IT-061 merged
+- merge rule: open the PR and stop. A human merges it before the next step starts. Branch from current `main` after that merge.
 
 ## Allowed files
 - `02-lld-projects/library-management/java/tests/**`

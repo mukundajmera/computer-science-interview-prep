@@ -6,8 +6,9 @@
 - branch: `agent-task/it-042-deepen-retriever-ranker-semantic-embeddi`
 - commit message: `docs: deepen 8 thin docs in retriever-ranker, semantic-embedding-cache, streaming-token-aggregator, tool-router, vector-store-inverted-index`
 - PR title: `docs: deepen 8 thin docs in retriever-ranker, semantic-embedding-cache, streaming-token-aggregator, tool-router, vector-store-inverted-index`
-- depends_on: none
-- merge rule: open the PR and stop. A human merges.
+- step: 42 of 116 in RUNBOOK.md
+- depends_on: step 41 of RUNBOOK.md: IT-041 merged
+- merge rule: open the PR and stop. A human merges it before the next step starts. Branch from current `main` after that merge.
 
 ## Allowed files
 - `06-genai-systems/01-llm-lld-projects/retriever-ranker/PITFALLS.md`

@@ -6,8 +6,9 @@
 - branch: `agent-task/it-043-deepen-agentic-workflow-orchestrator-ai-`
 - commit message: `docs: deepen 7 thin docs in agentic-workflow-orchestrator, ai-coding-copilot, document-qa-rag, fine-tuning-pipeline, llm-inference-serving-engine`
 - PR title: `docs: deepen 7 thin docs in agentic-workflow-orchestrator, ai-coding-copilot, document-qa-rag, fine-tuning-pipeline, llm-inference-serving-engine`
-- depends_on: none
-- merge rule: open the PR and stop. A human merges.
+- step: 43 of 116 in RUNBOOK.md
+- depends_on: step 42 of RUNBOOK.md: IT-042 merged
+- merge rule: open the PR and stop. A human merges it before the next step starts. Branch from current `main` after that merge.
 
 ## Allowed files
 - `06-genai-systems/02-llm-hld-projects/agentic-workflow-orchestrator/RUBRIC.md`

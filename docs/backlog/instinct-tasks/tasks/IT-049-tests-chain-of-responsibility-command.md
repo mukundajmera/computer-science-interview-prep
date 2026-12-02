@@ -6,8 +6,9 @@
 - branch: `agent-task/it-049-tests-chain-of-responsibility-command`
 - commit message: `test: add tests for the v2 and v3 tracks of chain-of-responsibility, command, interpreter`
 - PR title: `test: add tests for the v2 and v3 tracks of chain-of-responsibility, command, interpreter`
-- depends_on: none
-- merge rule: open the PR and stop. A human merges.
+- step: 49 of 116 in RUNBOOK.md
+- depends_on: step 48 of RUNBOOK.md: IT-048 merged
+- merge rule: open the PR and stop. A human merges it before the next step starts. Branch from current `main` after that merge.
 
 ## Allowed files
 - `01-design-patterns/behavioral/chain-of-responsibility/java/tests/**`

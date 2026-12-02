@@ -6,8 +6,9 @@
 - branch: `agent-task/it-075-tests-distributed-cache-ecommerce-backen`
 - commit message: `test: add tests for the v2 and v3 tracks of distributed-cache, ecommerce-backend, file-storage, live-comments`
 - PR title: `test: add tests for the v2 and v3 tracks of distributed-cache, ecommerce-backend, file-storage, live-comments`
-- depends_on: none
-- merge rule: open the PR and stop. A human merges.
+- step: 75 of 116 in RUNBOOK.md
+- depends_on: step 74 of RUNBOOK.md: IT-074 merged
+- merge rule: open the PR and stop. A human merges it before the next step starts. Branch from current `main` after that merge.
 
 ## Allowed files
 - `04-hld-projects/distributed-cache/java/tests/**`

@@ -6,8 +6,9 @@
 - branch: `agent-task/it-015-deepen-live-comments-logging-framework`
 - commit message: `docs: deepen 6 thin docs in live-comments, logging-framework, lru-cache`
 - PR title: `docs: deepen 6 thin docs in live-comments, logging-framework, lru-cache`
-- depends_on: none
-- merge rule: open the PR and stop. A human merges.
+- step: 15 of 116 in RUNBOOK.md
+- depends_on: step 14 of RUNBOOK.md: IT-014 merged
+- merge rule: open the PR and stop. A human merges it before the next step starts. Branch from current `main` after that merge.
 
 ## Allowed files
 - `02-lld-projects/live-comments/FOLLOW-UPS.md`

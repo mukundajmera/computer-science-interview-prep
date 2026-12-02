@@ -6,8 +6,9 @@
 - branch: `agent-task/it-029-deepen-webhook-dispatcher-youtube-top-k`
 - commit message: `docs: deepen 8 thin docs in webhook-dispatcher, youtube-top-k, cassandra, contention-control, flink`
 - PR title: `docs: deepen 8 thin docs in webhook-dispatcher, youtube-top-k, cassandra, contention-control, flink`
-- depends_on: none
-- merge rule: open the PR and stop. A human merges.
+- step: 29 of 116 in RUNBOOK.md
+- depends_on: step 28 of RUNBOOK.md: IT-028 merged
+- merge rule: open the PR and stop. A human merges it before the next step starts. Branch from current `main` after that merge.
 
 ## Allowed files
 - `02-lld-projects/webhook-dispatcher/DESIGN.md`

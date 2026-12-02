@@ -6,13 +6,17 @@
 - branch: `agent-task/it-100-tracks-sql-fundamentals`
 - commit message: `feat: add the missing v2 and v3 code tracks to sql-fundamentals`
 - PR title: `feat: add the missing v2 and v3 code tracks to sql-fundamentals`
-- depends_on: none (if a `tests` task for the same unit is open, merge it first)
-- merge rule: open the PR and stop. A human merges.
+- step: 100 of 116 in RUNBOOK.md
+- depends_on: step 99 of RUNBOOK.md: IT-099 merged
+- merge rule: open the PR and stop. A human merges it before the next step starts. Branch from current `main` after that merge.
 
 ## Allowed files
 - `03-hld-concepts/sql-fundamentals/python/**`
 - `03-hld-concepts/sql-fundamentals/README.md`
 - `03-hld-concepts/sql-fundamentals/java/**`
+- `resources/executable-sample-inventory.md` (only its rows for files you add or whose test status changes)
+
+**Inventory rule.** `scripts/check_executable_sample_inventory.py` compares `resources/executable-sample-inventory.md` with the code under `00-theory`, `03-hld-concepts` and `06-genai-systems/00-concepts`. Every `.py` or `.java` file outside `tests/` needs one row; a concept and language folder with a test file marks all its rows `tested`, otherwise `illustrative-only`. So if you add a source file there, add its row; if you add the first test file to a `tests/` folder, change that folder's rows from `illustrative-only` to `tested`; if you rename or delete a file, fix its row. Copy the format of the neighbouring rows. Run `python3 -B scripts/check_executable_sample_inventory.py` -> `executable-sample-inventory: ok`.
 
 ## Goal
 A learner should be able to read v1, then v2, then v3 and see the design improve. This unit stops at v1. Add v2 (extended) and v3 (optimized or production-shaped) in both Java and Python, with the same behaviour, each a real step forward and each with tests.

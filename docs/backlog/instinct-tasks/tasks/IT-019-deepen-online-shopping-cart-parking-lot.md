@@ -6,8 +6,9 @@
 - branch: `agent-task/it-019-deepen-online-shopping-cart-parking-lot`
 - commit message: `docs: deepen 8 thin docs in online-shopping-cart, parking-lot, payment-gateway-router`
 - PR title: `docs: deepen 8 thin docs in online-shopping-cart, parking-lot, payment-gateway-router`
-- depends_on: none
-- merge rule: open the PR and stop. A human merges.
+- step: 19 of 116 in RUNBOOK.md
+- depends_on: step 18 of RUNBOOK.md: IT-018 merged
+- merge rule: open the PR and stop. A human merges it before the next step starts. Branch from current `main` after that merge.
 
 ## Allowed files
 - `02-lld-projects/online-shopping-cart/FOLLOW-UPS.md`

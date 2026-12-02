@@ -6,8 +6,9 @@
 - branch: `agent-task/it-014-deepen-job-scheduler-key-value-store-lsm`
 - commit message: `docs: deepen 8 thin docs in job-scheduler, key-value-store-lsm, library-management, linkedin-connection`
 - PR title: `docs: deepen 8 thin docs in job-scheduler, key-value-store-lsm, library-management, linkedin-connection`
-- depends_on: none
-- merge rule: open the PR and stop. A human merges.
+- step: 14 of 116 in RUNBOOK.md
+- depends_on: step 13 of RUNBOOK.md: IT-013 merged
+- merge rule: open the PR and stop. A human merges it before the next step starts. Branch from current `main` after that merge.
 
 ## Allowed files
 - `02-lld-projects/job-scheduler/FOLLOW-UPS.md`

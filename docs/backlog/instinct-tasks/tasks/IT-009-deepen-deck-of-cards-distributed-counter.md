@@ -6,8 +6,9 @@
 - branch: `agent-task/it-009-deepen-deck-of-cards-distributed-counter`
 - commit message: `docs: deepen 6 thin docs in deck-of-cards, distributed-counter, dynamic-config-feature-flag`
 - PR title: `docs: deepen 6 thin docs in deck-of-cards, distributed-counter, dynamic-config-feature-flag`
-- depends_on: none
-- merge rule: open the PR and stop. A human merges.
+- step: 9 of 116 in RUNBOOK.md
+- depends_on: step 8 of RUNBOOK.md: IT-008 merged
+- merge rule: open the PR and stop. A human merges it before the next step starts. Branch from current `main` after that merge.
 
 ## Allowed files
 - `02-lld-projects/deck-of-cards/DESIGN.md`

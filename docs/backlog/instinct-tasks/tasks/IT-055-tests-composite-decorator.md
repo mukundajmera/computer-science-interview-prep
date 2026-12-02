@@ -6,8 +6,9 @@
 - branch: `agent-task/it-055-tests-composite-decorator`
 - commit message: `test: add tests for the v2 and v3 tracks of composite, decorator, facade`
 - PR title: `test: add tests for the v2 and v3 tracks of composite, decorator, facade`
-- depends_on: none
-- merge rule: open the PR and stop. A human merges.
+- step: 55 of 116 in RUNBOOK.md
+- depends_on: step 54 of RUNBOOK.md: IT-054 merged
+- merge rule: open the PR and stop. A human merges it before the next step starts. Branch from current `main` after that merge.
 
 ## Allowed files
 - `01-design-patterns/structural/composite/java/tests/**`

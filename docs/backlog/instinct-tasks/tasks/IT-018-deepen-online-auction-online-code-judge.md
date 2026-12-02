@@ -6,8 +6,9 @@
 - branch: `agent-task/it-018-deepen-online-auction-online-code-judge`
 - commit message: `docs: deepen 6 thin docs in online-auction, online-code-judge`
 - PR title: `docs: deepen 6 thin docs in online-auction, online-code-judge`
-- depends_on: none
-- merge rule: open the PR and stop. A human merges.
+- step: 18 of 116 in RUNBOOK.md
+- depends_on: step 17 of RUNBOOK.md: IT-017 merged
+- merge rule: open the PR and stop. A human merges it before the next step starts. Branch from current `main` after that merge.
 
 ## Allowed files
 - `02-lld-projects/online-auction/FOLLOW-UPS.md`

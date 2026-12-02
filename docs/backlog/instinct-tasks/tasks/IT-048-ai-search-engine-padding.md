@@ -6,8 +6,9 @@
 - branch: `agent-task/it-048-ai-search-engine-padding`
 - commit message: `docs: remove 160 repeated filler paragraphs from the ai-search-engine pack`
 - PR title: `docs: remove 160 repeated filler paragraphs from the ai-search-engine pack`
-- depends_on: none
-- merge rule: open the PR and stop. A human merges.
+- step: 48 of 116 in RUNBOOK.md
+- depends_on: step 47 of RUNBOOK.md: IT-047 merged
+- merge rule: open the PR and stop. A human merges it before the next step starts. Branch from current `main` after that merge.
 
 ## Allowed files
 - `06-genai-systems/02-llm-hld-projects/ai-search-engine/APPROACH.md`

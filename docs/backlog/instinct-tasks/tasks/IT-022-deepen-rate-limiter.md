@@ -6,8 +6,9 @@
 - branch: `agent-task/it-022-deepen-rate-limiter`
 - commit message: `docs: deepen 4 thin docs in rate-limiter`
 - PR title: `docs: deepen 4 thin docs in rate-limiter`
-- depends_on: none
-- merge rule: open the PR and stop. A human merges.
+- step: 22 of 116 in RUNBOOK.md
+- depends_on: step 21 of RUNBOOK.md: IT-021 merged
+- merge rule: open the PR and stop. A human merges it before the next step starts. Branch from current `main` after that merge.
 
 ## Allowed files
 - `02-lld-projects/rate-limiter/FOLLOW-UPS.md`

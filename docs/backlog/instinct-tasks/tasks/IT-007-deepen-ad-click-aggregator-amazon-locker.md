@@ -6,8 +6,9 @@
 - branch: `agent-task/it-007-deepen-ad-click-aggregator-amazon-locker`
 - commit message: `docs: deepen 6 thin docs in ad-click-aggregator, amazon-locker, api-gateway, atm-system`
 - PR title: `docs: deepen 6 thin docs in ad-click-aggregator, amazon-locker, api-gateway, atm-system`
-- depends_on: none
-- merge rule: open the PR and stop. A human merges.
+- step: 7 of 116 in RUNBOOK.md
+- depends_on: step 6 of RUNBOOK.md: IT-006 merged
+- merge rule: open the PR and stop. A human merges it before the next step starts. Branch from current `main` after that merge.
 
 ## Allowed files
 - `02-lld-projects/ad-click-aggregator/PROBLEM.md`

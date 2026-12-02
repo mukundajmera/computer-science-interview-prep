@@ -6,8 +6,9 @@
 - branch: `agent-task/it-060-tests-food-delivery-platform-hotel-manag`
 - commit message: `test: add tests for the v2 and v3 tracks of food-delivery-platform, hotel-management-system, hotel-reservation`
 - PR title: `test: add tests for the v2 and v3 tracks of food-delivery-platform, hotel-management-system, hotel-reservation`
-- depends_on: none
-- merge rule: open the PR and stop. A human merges.
+- step: 60 of 116 in RUNBOOK.md
+- depends_on: step 59 of RUNBOOK.md: IT-059 merged
+- merge rule: open the PR and stop. A human merges it before the next step starts. Branch from current `main` after that merge.
 
 ## Allowed files
 - `02-lld-projects/food-delivery-platform/java/tests/**`

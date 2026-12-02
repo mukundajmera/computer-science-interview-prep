@@ -6,8 +6,9 @@
 - branch: `agent-task/it-039-deepen-ride-sharing-search-autocomplete`
 - commit message: `docs: deepen 8 thin docs in ride-sharing, search-autocomplete, social-post-search, stock-exchange-matching-engine, ticketing-platform`
 - PR title: `docs: deepen 8 thin docs in ride-sharing, search-autocomplete, social-post-search, stock-exchange-matching-engine, ticketing-platform`
-- depends_on: none
-- merge rule: open the PR and stop. A human merges.
+- step: 39 of 116 in RUNBOOK.md
+- depends_on: step 38 of RUNBOOK.md: IT-038 merged
+- merge rule: open the PR and stop. A human merges it before the next step starts. Branch from current `main` after that merge.
 
 ## Allowed files
 - `04-hld-projects/ride-sharing/PITFALLS.md`

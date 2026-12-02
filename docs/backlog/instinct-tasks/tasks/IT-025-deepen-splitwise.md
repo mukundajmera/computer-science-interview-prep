@@ -6,8 +6,9 @@
 - branch: `agent-task/it-025-deepen-splitwise`
 - commit message: `docs: deepen 5 thin docs in splitwise`
 - PR title: `docs: deepen 5 thin docs in splitwise`
-- depends_on: none
-- merge rule: open the PR and stop. A human merges.
+- step: 25 of 116 in RUNBOOK.md
+- depends_on: step 24 of RUNBOOK.md: IT-024 merged
+- merge rule: open the PR and stop. A human merges it before the next step starts. Branch from current `main` after that merge.
 
 ## Allowed files
 - `02-lld-projects/splitwise/DESIGN.md`

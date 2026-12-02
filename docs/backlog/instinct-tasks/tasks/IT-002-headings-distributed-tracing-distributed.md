@@ -6,8 +6,9 @@
 - branch: `agent-task/it-002-headings-distributed-tracing-distributed`
 - commit message: `docs: add the missing standard headings to distributed-tracing, distributed-tracing-system, ecommerce-backend, file-storage`
 - PR title: `docs: add the missing standard headings to distributed-tracing, distributed-tracing-system, ecommerce-backend, file-storage`
-- depends_on: none
-- merge rule: open the PR and stop. A human merges.
+- step: 2 of 116 in RUNBOOK.md
+- depends_on: step 1 of RUNBOOK.md: IT-001 merged
+- merge rule: open the PR and stop. A human merges it before the next step starts. Branch from current `main` after that merge.
 
 ## Allowed files
 - `04-hld-projects/distributed-tracing/DESIGN.md`

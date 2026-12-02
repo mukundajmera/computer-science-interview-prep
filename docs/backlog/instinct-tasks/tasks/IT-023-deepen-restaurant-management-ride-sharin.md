@@ -6,8 +6,9 @@
 - branch: `agent-task/it-023-deepen-restaurant-management-ride-sharin`
 - commit message: `docs: deepen 6 thin docs in restaurant-management, ride-sharing-system`
 - PR title: `docs: deepen 6 thin docs in restaurant-management, ride-sharing-system`
-- depends_on: none
-- merge rule: open the PR and stop. A human merges.
+- step: 23 of 116 in RUNBOOK.md
+- depends_on: step 22 of RUNBOOK.md: IT-022 merged
+- merge rule: open the PR and stop. A human merges it before the next step starts. Branch from current `main` after that merge.
 
 ## Allowed files
 - `02-lld-projects/restaurant-management/DESIGN.md`

@@ -6,8 +6,9 @@
 - branch: `agent-task/it-020-deepen-payment-system`
 - commit message: `docs: deepen 4 thin docs in payment-system`
 - PR title: `docs: deepen 4 thin docs in payment-system`
-- depends_on: none
-- merge rule: open the PR and stop. A human merges.
+- step: 20 of 116 in RUNBOOK.md
+- depends_on: step 19 of RUNBOOK.md: IT-019 merged
+- merge rule: open the PR and stop. A human merges it before the next step starts. Branch from current `main` after that merge.
 
 ## Allowed files
 - `02-lld-projects/payment-system/FOLLOW-UPS.md`

@@ -6,8 +6,9 @@
 - branch: `agent-task/it-033-deepen-content-moderation-digital-wallet`
 - commit message: `docs: deepen 8 thin docs in content-moderation, digital-wallet, distributed-cache, distributed-cloud-storage-s3, distributed-object-storage`
 - PR title: `docs: deepen 8 thin docs in content-moderation, digital-wallet, distributed-cache, distributed-cloud-storage-s3, distributed-object-storage`
-- depends_on: none
-- merge rule: open the PR and stop. A human merges.
+- step: 33 of 116 in RUNBOOK.md
+- depends_on: step 32 of RUNBOOK.md: IT-032 merged
+- merge rule: open the PR and stop. A human merges it before the next step starts. Branch from current `main` after that merge.
 
 ## Allowed files
 - `04-hld-projects/content-moderation/PROBLEM.md`

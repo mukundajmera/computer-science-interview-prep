@@ -6,8 +6,9 @@
 - branch: `agent-task/it-065-tests-price-tracking-service-rate-limite`
 - commit message: `test: add tests for the v2 and v3 tracks of price-tracking-service, rate-limiter, restaurant-management`
 - PR title: `test: add tests for the v2 and v3 tracks of price-tracking-service, rate-limiter, restaurant-management`
-- depends_on: none
-- merge rule: open the PR and stop. A human merges.
+- step: 65 of 116 in RUNBOOK.md
+- depends_on: step 64 of RUNBOOK.md: IT-064 merged
+- merge rule: open the PR and stop. A human merges it before the next step starts. Branch from current `main` after that merge.
 
 ## Allowed files
 - `02-lld-projects/price-tracking-service/java/tests/**`

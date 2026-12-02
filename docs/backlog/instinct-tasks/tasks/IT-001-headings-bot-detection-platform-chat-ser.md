@@ -6,8 +6,9 @@
 - branch: `agent-task/it-001-headings-bot-detection-platform-chat-ser`
 - commit message: `docs: add the missing standard headings to bot-detection-platform, chat-service, content-moderation-platform, distributed-lock`
 - PR title: `docs: add the missing standard headings to bot-detection-platform, chat-service, content-moderation-platform, distributed-lock`
-- depends_on: none
-- merge rule: open the PR and stop. A human merges.
+- step: 1 of 116 in RUNBOOK.md
+- depends_on: PRs 366, 367 and 368 merged (RUNBOOK.md step 0)
+- merge rule: open the PR and stop. A human merges it before the next step starts. Branch from current `main` after that merge.
 
 ## Allowed files
 - `04-hld-projects/bot-detection-platform/DESIGN.md`

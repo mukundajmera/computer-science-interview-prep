@@ -6,8 +6,9 @@
 - branch: `agent-task/it-059-tests-elevator-system-file-system`
 - commit message: `test: add tests for the v2 and v3 tracks of elevator-system, file-system, finite-state-machine`
 - PR title: `test: add tests for the v2 and v3 tracks of elevator-system, file-system, finite-state-machine`
-- depends_on: none
-- merge rule: open the PR and stop. A human merges.
+- step: 59 of 116 in RUNBOOK.md
+- depends_on: step 58 of RUNBOOK.md: IT-058 merged
+- merge rule: open the PR and stop. A human merges it before the next step starts. Branch from current `main` after that merge.
 
 ## Allowed files
 - `02-lld-projects/elevator-system/java/tests/**`

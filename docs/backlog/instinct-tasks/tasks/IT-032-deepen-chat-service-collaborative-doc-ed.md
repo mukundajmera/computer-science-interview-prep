@@ -6,8 +6,9 @@
 - branch: `agent-task/it-032-deepen-chat-service-collaborative-doc-ed`
 - commit message: `docs: deepen 7 thin docs in chat-service, collaborative-doc-editor, content-delivery-network, content-moderation-platform`
 - PR title: `docs: deepen 7 thin docs in chat-service, collaborative-doc-editor, content-delivery-network, content-moderation-platform`
-- depends_on: none
-- merge rule: open the PR and stop. A human merges.
+- step: 32 of 116 in RUNBOOK.md
+- depends_on: step 31 of RUNBOOK.md: IT-031 merged
+- merge rule: open the PR and stop. A human merges it before the next step starts. Branch from current `main` after that merge.
 
 ## Allowed files
 - `04-hld-projects/chat-service/FOLLOW-UPS.md`

@@ -6,8 +6,9 @@
 - branch: `agent-task/it-040-deepen-url-shortener-video-recommendatio`
 - commit message: `docs: deepen 7 thin docs in url-shortener, video-recommendations, video-streaming, web-crawler, chunker-metadata-indexer`
 - PR title: `docs: deepen 7 thin docs in url-shortener, video-recommendations, video-streaming, web-crawler, chunker-metadata-indexer`
-- depends_on: none
-- merge rule: open the PR and stop. A human merges.
+- step: 40 of 116 in RUNBOOK.md
+- depends_on: step 39 of RUNBOOK.md: IT-039 merged
+- merge rule: open the PR and stop. A human merges it before the next step starts. Branch from current `main` after that merge.
 
 ## Allowed files
 - `04-hld-projects/url-shortener/PROBLEM.md`

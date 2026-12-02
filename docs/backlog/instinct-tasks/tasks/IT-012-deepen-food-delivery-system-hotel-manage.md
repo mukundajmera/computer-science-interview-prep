@@ -6,8 +6,9 @@
 - branch: `agent-task/it-012-deepen-food-delivery-system-hotel-manage`
 - commit message: `docs: deepen 7 thin docs in food-delivery-system, hotel-management-system, hotel-reservation, in-memory-event-bus`
 - PR title: `docs: deepen 7 thin docs in food-delivery-system, hotel-management-system, hotel-reservation, in-memory-event-bus`
-- depends_on: none
-- merge rule: open the PR and stop. A human merges.
+- step: 12 of 116 in RUNBOOK.md
+- depends_on: step 11 of RUNBOOK.md: IT-011 merged
+- merge rule: open the PR and stop. A human merges it before the next step starts. Branch from current `main` after that merge.
 
 ## Allowed files
 - `02-lld-projects/food-delivery-system/DESIGN.md`

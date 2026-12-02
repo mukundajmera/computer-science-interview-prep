@@ -6,8 +6,9 @@
 - branch: `agent-task/it-051-tests-observer-state`
 - commit message: `test: add tests for the v2 and v3 tracks of observer, state, strategy`
 - PR title: `test: add tests for the v2 and v3 tracks of observer, state, strategy`
-- depends_on: none
-- merge rule: open the PR and stop. A human merges.
+- step: 51 of 116 in RUNBOOK.md
+- depends_on: step 50 of RUNBOOK.md: IT-050 merged
+- merge rule: open the PR and stop. A human merges it before the next step starts. Branch from current `main` after that merge.
 
 ## Allowed files
 - `01-design-patterns/behavioral/observer/java/tests/**`

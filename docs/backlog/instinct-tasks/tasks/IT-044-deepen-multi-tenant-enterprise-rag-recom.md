@@ -6,8 +6,9 @@
 - branch: `agent-task/it-044-deepen-multi-tenant-enterprise-rag-recom`
 - commit message: `docs: deepen 7 thin docs in multi-tenant-enterprise-rag, recommendation-feature-store, semantic-retrieval-platform`
 - PR title: `docs: deepen 7 thin docs in multi-tenant-enterprise-rag, recommendation-feature-store, semantic-retrieval-platform`
-- depends_on: none
-- merge rule: open the PR and stop. A human merges.
+- step: 44 of 116 in RUNBOOK.md
+- depends_on: step 43 of RUNBOOK.md: IT-043 merged
+- merge rule: open the PR and stop. A human merges it before the next step starts. Branch from current `main` after that merge.
 
 ## Allowed files
 - `06-genai-systems/02-llm-hld-projects/multi-tenant-enterprise-rag/PITFALLS.md`

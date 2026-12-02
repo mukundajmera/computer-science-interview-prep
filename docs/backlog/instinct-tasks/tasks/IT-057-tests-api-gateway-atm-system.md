@@ -6,8 +6,9 @@
 - branch: `agent-task/it-057-tests-api-gateway-atm-system`
 - commit message: `test: add tests for the v2 and v3 tracks of api-gateway, atm-system, car-rental, chess-game`
 - PR title: `test: add tests for the v2 and v3 tracks of api-gateway, atm-system, car-rental, chess-game`
-- depends_on: none
-- merge rule: open the PR and stop. A human merges.
+- step: 57 of 116 in RUNBOOK.md
+- depends_on: step 56 of RUNBOOK.md: IT-056 merged
+- merge rule: open the PR and stop. A human merges it before the next step starts. Branch from current `main` after that merge.
 
 ## Allowed files
 - `02-lld-projects/api-gateway/java/tests/**`

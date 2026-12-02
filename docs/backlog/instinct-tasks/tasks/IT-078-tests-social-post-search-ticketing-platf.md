@@ -6,8 +6,9 @@
 - branch: `agent-task/it-078-tests-social-post-search-ticketing-platf`
 - commit message: `test: add tests for the v2 and v3 tracks of social-post-search, ticketing-platform, url-shortener`
 - PR title: `test: add tests for the v2 and v3 tracks of social-post-search, ticketing-platform, url-shortener`
-- depends_on: none
-- merge rule: open the PR and stop. A human merges.
+- step: 78 of 116 in RUNBOOK.md
+- depends_on: step 77 of RUNBOOK.md: IT-077 merged
+- merge rule: open the PR and stop. A human merges it before the next step starts. Branch from current `main` after that merge.
 
 ## Allowed files
 - `04-hld-projects/social-post-search/java/tests/**`

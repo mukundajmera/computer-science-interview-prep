@@ -6,8 +6,9 @@
 - branch: `agent-task/it-036-deepen-key-value-store-live-comments`
 - commit message: `docs: deepen 8 thin docs in key-value-store, live-comments, live-video-streaming-pipeline, metrics-monitoring, multi-region-active-active, nearby-friends`
 - PR title: `docs: deepen 8 thin docs in key-value-store, live-comments, live-video-streaming-pipeline, metrics-monitoring, multi-region-active-active, nearby-friends`
-- depends_on: none
-- merge rule: open the PR and stop. A human merges.
+- step: 36 of 116 in RUNBOOK.md
+- depends_on: step 35 of RUNBOOK.md: IT-035 merged
+- merge rule: open the PR and stop. A human merges it before the next step starts. Branch from current `main` after that merge.
 
 ## Allowed files
 - `04-hld-projects/key-value-store/PROBLEM.md`

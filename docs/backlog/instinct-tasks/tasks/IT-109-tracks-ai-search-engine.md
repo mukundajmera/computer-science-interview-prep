@@ -6,8 +6,9 @@
 - branch: `agent-task/it-109-tracks-ai-search-engine`
 - commit message: `feat: add the missing v2 and v3 code tracks to ai-search-engine`
 - PR title: `feat: add the missing v2 and v3 code tracks to ai-search-engine`
-- depends_on: IT-048 (it rewrites the docs this task reads)
-- merge rule: open the PR and stop. A human merges.
+- step: 109 of 116 in RUNBOOK.md
+- depends_on: step 108 of RUNBOOK.md: IT-108 merged
+- merge rule: open the PR and stop. A human merges it before the next step starts. Branch from current `main` after that merge.
 
 ## Allowed files
 - `06-genai-systems/02-llm-hld-projects/ai-search-engine/python/**`

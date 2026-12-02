@@ -6,8 +6,9 @@
 - branch: `agent-task/it-004-headings-notification-service-online-auc`
 - commit message: `docs: add the missing standard headings to notification-service, online-auction, realtime-metrics-platform, social-graph-engine-tao`
 - PR title: `docs: add the missing standard headings to notification-service, online-auction, realtime-metrics-platform, social-graph-engine-tao`
-- depends_on: none
-- merge rule: open the PR and stop. A human merges.
+- step: 4 of 116 in RUNBOOK.md
+- depends_on: step 3 of RUNBOOK.md: IT-003 merged
+- merge rule: open the PR and stop. A human merges it before the next step starts. Branch from current `main` after that merge.
 
 ## Allowed files
 - `04-hld-projects/notification-service/DESIGN.md`

@@ -6,8 +6,9 @@
 - branch: `agent-task/it-074-tests-service-discovery-time-series-data`
 - commit message: `test: add tests for the v2 and v3 tracks of service-discovery, time-series-databases, workflow-orchestration`
 - PR title: `test: add tests for the v2 and v3 tracks of service-discovery, time-series-databases, workflow-orchestration`
-- depends_on: none
-- merge rule: open the PR and stop. A human merges.
+- step: 74 of 116 in RUNBOOK.md
+- depends_on: step 73 of RUNBOOK.md: IT-073 merged
+- merge rule: open the PR and stop. A human merges it before the next step starts. Branch from current `main` after that merge.
 
 ## Allowed files
 - `03-hld-concepts/service-discovery/java/tests/**`
@@ -16,6 +17,9 @@
 - `03-hld-concepts/time-series-databases/python/tests/**`
 - `03-hld-concepts/workflow-orchestration/java/tests/**`
 - `03-hld-concepts/workflow-orchestration/python/tests/**`
+- `resources/executable-sample-inventory.md` (only its rows for files you add or whose test status changes)
+
+**Inventory rule.** `scripts/check_executable_sample_inventory.py` compares `resources/executable-sample-inventory.md` with the code under `00-theory`, `03-hld-concepts` and `06-genai-systems/00-concepts`. Every `.py` or `.java` file outside `tests/` needs one row; a concept and language folder with a test file marks all its rows `tested`, otherwise `illustrative-only`. So if you add a source file there, add its row; if you add the first test file to a `tests/` folder, change that folder's rows from `illustrative-only` to `tested`; if you rename or delete a file, fix its row. Copy the format of the neighbouring rows. Run `python3 -B scripts/check_executable_sample_inventory.py` -> `executable-sample-inventory: ok`.
 
 ## Goal
 The version-tracks checker counts a track as tested when the language's `tests/` folder has a file or folder whose name carries the track number (for example `test_x_v2.py`, `TestV2Foo.java` or a `v2/` folder), or a non-empty folder named like the track. Tests without a version marker count for v1 only. The tracks below have no such tests. Write real tests for the behaviour that v2 and v3 add.

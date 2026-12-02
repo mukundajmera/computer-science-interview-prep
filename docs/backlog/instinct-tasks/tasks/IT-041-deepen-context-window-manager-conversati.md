@@ -6,8 +6,9 @@
 - branch: `agent-task/it-041-deepen-context-window-manager-conversati`
 - commit message: `docs: deepen 7 thin docs in context-window-manager, conversation-memory-store, embedding-service, evaluation-harness, prompt-builder`
 - PR title: `docs: deepen 7 thin docs in context-window-manager, conversation-memory-store, embedding-service, evaluation-harness, prompt-builder`
-- depends_on: none
-- merge rule: open the PR and stop. A human merges.
+- step: 41 of 116 in RUNBOOK.md
+- depends_on: step 40 of RUNBOOK.md: IT-040 merged
+- merge rule: open the PR and stop. A human merges it before the next step starts. Branch from current `main` after that merge.
 
 ## Allowed files
 - `06-genai-systems/01-llm-lld-projects/context-window-manager/DESIGN.md`

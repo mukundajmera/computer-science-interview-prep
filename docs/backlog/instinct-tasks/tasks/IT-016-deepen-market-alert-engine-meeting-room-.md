@@ -6,8 +6,9 @@
 - branch: `agent-task/it-016-deepen-market-alert-engine-meeting-room-`
 - commit message: `docs: deepen 7 thin docs in market-alert-engine, meeting-room-scheduler, message-queue`
 - PR title: `docs: deepen 7 thin docs in market-alert-engine, meeting-room-scheduler, message-queue`
-- depends_on: none
-- merge rule: open the PR and stop. A human merges.
+- step: 16 of 116 in RUNBOOK.md
+- depends_on: step 15 of RUNBOOK.md: IT-015 merged
+- merge rule: open the PR and stop. A human merges it before the next step starts. Branch from current `main` after that merge.
 
 ## Allowed files
 - `02-lld-projects/market-alert-engine/DESIGN.md`

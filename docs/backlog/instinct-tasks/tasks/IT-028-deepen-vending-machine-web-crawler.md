@@ -6,8 +6,9 @@
 - branch: `agent-task/it-028-deepen-vending-machine-web-crawler`
 - commit message: `docs: deepen 8 thin docs in vending-machine, web-crawler`
 - PR title: `docs: deepen 8 thin docs in vending-machine, web-crawler`
-- depends_on: none
-- merge rule: open the PR and stop. A human merges.
+- step: 28 of 116 in RUNBOOK.md
+- depends_on: step 27 of RUNBOOK.md: IT-027 merged
+- merge rule: open the PR and stop. A human merges it before the next step starts. Branch from current `main` after that merge.
 
 ## Allowed files
 - `02-lld-projects/vending-machine/FOLLOW-UPS.md`

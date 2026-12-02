@@ -6,8 +6,9 @@
 - branch: `agent-task/it-047-dedupe-01-llm-lld-projects-ecommerce-bac`
 - commit message: `docs: replace 6 repeated paragraphs in 01-llm-lld-projects, ecommerce-backend, file-storage, lld-amazon-locker.md...`
 - PR title: `docs: replace 6 repeated paragraphs in 01-llm-lld-projects, ecommerce-backend, file-storage, lld-amazon-locker.md...`
-- depends_on: none
-- merge rule: open the PR and stop. A human merges.
+- step: 47 of 116 in RUNBOOK.md
+- depends_on: step 46 of RUNBOOK.md: IT-046 merged
+- merge rule: open the PR and stop. A human merges it before the next step starts. Branch from current `main` after that merge.
 
 ## Allowed files
 - `04-hld-projects/ecommerce-backend/FOLLOW-UPS.md`

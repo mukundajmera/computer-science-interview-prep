@@ -6,8 +6,9 @@
 - branch: `agent-task/it-011-deepen-file-system-finite-state-machine`
 - commit message: `docs: deepen 5 thin docs in file-system, finite-state-machine, food-delivery-platform`
 - PR title: `docs: deepen 5 thin docs in file-system, finite-state-machine, food-delivery-platform`
-- depends_on: none
-- merge rule: open the PR and stop. A human merges.
+- step: 11 of 116 in RUNBOOK.md
+- depends_on: step 10 of RUNBOOK.md: IT-010 merged
+- merge rule: open the PR and stop. A human merges it before the next step starts. Branch from current `main` after that merge.
 
 ## Allowed files
 - `02-lld-projects/file-system/RUBRIC.md`

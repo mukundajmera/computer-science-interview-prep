@@ -6,8 +6,9 @@
 - branch: `agent-task/it-013-deepen-instagram-core-inventory-manageme`
 - commit message: `docs: deepen 7 thin docs in instagram-core, inventory-management`
 - PR title: `docs: deepen 7 thin docs in instagram-core, inventory-management`
-- depends_on: none
-- merge rule: open the PR and stop. A human merges.
+- step: 13 of 116 in RUNBOOK.md
+- depends_on: step 12 of RUNBOOK.md: IT-012 merged
+- merge rule: open the PR and stop. A human merges it before the next step starts. Branch from current `main` after that merge.
 
 ## Allowed files
 - `02-lld-projects/instagram-core/FOLLOW-UPS.md`

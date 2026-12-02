@@ -6,8 +6,9 @@
 - branch: `agent-task/it-017-deepen-movie-ticket-booking-multi-policy`
 - commit message: `docs: deepen 7 thin docs in movie-ticket-booking, multi-policy-cache, notification-service`
 - PR title: `docs: deepen 7 thin docs in movie-ticket-booking, multi-policy-cache, notification-service`
-- depends_on: none
-- merge rule: open the PR and stop. A human merges.
+- step: 17 of 116 in RUNBOOK.md
+- depends_on: step 16 of RUNBOOK.md: IT-016 merged
+- merge rule: open the PR and stop. A human merges it before the next step starts. Branch from current `main` after that merge.
 
 ## Allowed files
 - `02-lld-projects/movie-ticket-booking/DESIGN.md`

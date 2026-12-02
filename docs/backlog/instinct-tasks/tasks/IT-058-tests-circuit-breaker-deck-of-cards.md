@@ -6,8 +6,9 @@
 - branch: `agent-task/it-058-tests-circuit-breaker-deck-of-cards`
 - commit message: `test: add tests for the v2 and v3 tracks of circuit-breaker, deck-of-cards, distributed-counter`
 - PR title: `test: add tests for the v2 and v3 tracks of circuit-breaker, deck-of-cards, distributed-counter`
-- depends_on: none
-- merge rule: open the PR and stop. A human merges.
+- step: 58 of 116 in RUNBOOK.md
+- depends_on: step 57 of RUNBOOK.md: IT-057 merged
+- merge rule: open the PR and stop. A human merges it before the next step starts. Branch from current `main` after that merge.
 
 ## Allowed files
 - `02-lld-projects/circuit-breaker/java/tests/**`

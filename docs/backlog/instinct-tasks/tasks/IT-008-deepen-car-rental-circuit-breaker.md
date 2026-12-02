@@ -6,8 +6,9 @@
 - branch: `agent-task/it-008-deepen-car-rental-circuit-breaker`
 - commit message: `docs: deepen 7 thin docs in car-rental, circuit-breaker, connect-four`
 - PR title: `docs: deepen 7 thin docs in car-rental, circuit-breaker, connect-four`
-- depends_on: none
-- merge rule: open the PR and stop. A human merges.
+- step: 8 of 116 in RUNBOOK.md
+- depends_on: step 7 of RUNBOOK.md: IT-007 merged
+- merge rule: open the PR and stop. A human merges it before the next step starts. Branch from current `main` after that merge.
 
 ## Allowed files
 - `02-lld-projects/car-rental/DESIGN.md`

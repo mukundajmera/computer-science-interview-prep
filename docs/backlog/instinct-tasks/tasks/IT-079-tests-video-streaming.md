@@ -6,8 +6,9 @@
 - branch: `agent-task/it-079-tests-video-streaming`
 - commit message: `test: add tests for the v2 and v3 tracks of video-streaming`
 - PR title: `test: add tests for the v2 and v3 tracks of video-streaming`
-- depends_on: none
-- merge rule: open the PR and stop. A human merges.
+- step: 79 of 116 in RUNBOOK.md
+- depends_on: step 78 of RUNBOOK.md: IT-078 merged
+- merge rule: open the PR and stop. A human merges it before the next step starts. Branch from current `main` after that merge.
 
 ## Allowed files
 - `04-hld-projects/video-streaming/java/tests/**`

@@ -6,8 +6,9 @@
 - branch: `agent-task/it-045-deepen-text-to-sql-assistant`
 - commit message: `docs: deepen 5 thin docs in text-to-sql-assistant`
 - PR title: `docs: deepen 5 thin docs in text-to-sql-assistant`
-- depends_on: none
-- merge rule: open the PR and stop. A human merges.
+- step: 45 of 116 in RUNBOOK.md
+- depends_on: step 44 of RUNBOOK.md: IT-044 merged
+- merge rule: open the PR and stop. A human merges it before the next step starts. Branch from current `main` after that merge.
 
 ## Allowed files
 - `06-genai-systems/02-llm-hld-projects/text-to-sql-assistant/DESIGN.md`

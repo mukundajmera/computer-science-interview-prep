@@ -6,8 +6,9 @@
 - branch: `agent-task/it-026-deepen-stack-overflow-task-planner`
 - commit message: `docs: deepen 7 thin docs in stack-overflow, task-planner`
 - PR title: `docs: deepen 7 thin docs in stack-overflow, task-planner`
-- depends_on: none
-- merge rule: open the PR and stop. A human merges.
+- step: 26 of 116 in RUNBOOK.md
+- depends_on: step 25 of RUNBOOK.md: IT-025 merged
+- merge rule: open the PR and stop. A human merges it before the next step starts. Branch from current `main` after that merge.
 
 ## Allowed files
 - `02-lld-projects/stack-overflow/DESIGN.md`

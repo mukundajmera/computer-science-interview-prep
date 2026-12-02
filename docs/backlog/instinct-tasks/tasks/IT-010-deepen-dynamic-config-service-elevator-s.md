@@ -6,8 +6,9 @@
 - branch: `agent-task/it-010-deepen-dynamic-config-service-elevator-s`
 - commit message: `docs: deepen 8 thin docs in dynamic-config-service, elevator-system, event-bus-pubsub-broker`
 - PR title: `docs: deepen 8 thin docs in dynamic-config-service, elevator-system, event-bus-pubsub-broker`
-- depends_on: none
-- merge rule: open the PR and stop. A human merges.
+- step: 10 of 116 in RUNBOOK.md
+- depends_on: step 9 of RUNBOOK.md: IT-009 merged
+- merge rule: open the PR and stop. A human merges it before the next step starts. Branch from current `main` after that merge.
 
 ## Allowed files
 - `02-lld-projects/dynamic-config-service/DESIGN.md`

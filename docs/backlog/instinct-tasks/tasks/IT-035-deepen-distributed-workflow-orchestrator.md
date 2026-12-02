@@ -6,8 +6,9 @@
 - branch: `agent-task/it-035-deepen-distributed-workflow-orchestrator`
 - commit message: `docs: deepen 8 thin docs in distributed-workflow-orchestrator, ecommerce-backend, google-maps, job-scheduler, kafka-distributed-broker`
 - PR title: `docs: deepen 8 thin docs in distributed-workflow-orchestrator, ecommerce-backend, google-maps, job-scheduler, kafka-distributed-broker`
-- depends_on: none
-- merge rule: open the PR and stop. A human merges.
+- step: 35 of 116 in RUNBOOK.md
+- depends_on: step 34 of RUNBOOK.md: IT-034 merged
+- merge rule: open the PR and stop. A human merges it before the next step starts. Branch from current `main` after that merge.
 
 ## Allowed files
 - `04-hld-projects/distributed-workflow-orchestrator/PITFALLS.md`

@@ -6,8 +6,9 @@
 - branch: `agent-task/it-021-deepen-price-tracking-service`
 - commit message: `docs: deepen 5 thin docs in price-tracking-service`
 - PR title: `docs: deepen 5 thin docs in price-tracking-service`
-- depends_on: none
-- merge rule: open the PR and stop. A human merges.
+- step: 21 of 116 in RUNBOOK.md
+- depends_on: step 20 of RUNBOOK.md: IT-020 merged
+- merge rule: open the PR and stop. A human merges it before the next step starts. Branch from current `main` after that merge.
 
 ## Allowed files
 - `02-lld-projects/price-tracking-service/DESIGN.md`
