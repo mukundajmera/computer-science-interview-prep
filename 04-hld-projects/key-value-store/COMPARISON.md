@@ -66,6 +66,17 @@ Choose a **Dynamo-style leaderless quorum store backed by an LSM-tree engine** (
 | **Consistent Hashing + `256` Vnodes (Chosen)** | Uniform across `7,680` tokens (`30` nodes) | Adding/removing a node moves only `~1/N` of keys across all peers in parallel | Loses when the workload requires efficient lexicographical range scans (`SCAN k1..k2`), because adjacent keys scatter across random nodes |
 | **Fixed Range Sharding** | Contiguous key ranges per shard | Requires splitting hot ranges and migrating full shards | Loses on sequential keys (timestamps, auto-increment IDs) where all writes hammer the single rightmost range |
 
+## Beginner vs Staff
+
+### Beginner
+- Reaches for one familiar store, or for `N = 3, R = 2, W = 2` as a rule, without tying the choice to a failure the product must survive.
+- Treats last-write-wins as a harmless default for conflicts.
+
+### Staff
+- Starts from the availability and consistency the product needs under a partition, then picks leaderless quorum or per-shard consensus to match.
+- Explains what `R + W > N` does and does not buy, including sloppy quorum, and which reads need a stronger tool.
+- Names the operational cost of the choice: compaction pressure, tombstone retention, repair cadence and vector clock growth.
+
 ---
 
 *See [DESIGN.md](./DESIGN.md) for the full architecture and [Storage Engine Internals](../../03-hld-concepts/storage-engine-internals/THEORY.md) for deeper LSM vs B-Tree analysis.*
