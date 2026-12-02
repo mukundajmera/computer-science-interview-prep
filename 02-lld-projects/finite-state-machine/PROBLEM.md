@@ -1,5 +1,9 @@
 # Finite State Machine - Problem Statement
 
+## Problem Statement
+
+Design a finite state machine that starts from one designated state and can end in any of several configured terminal states. States and transitions can be registered dynamically, transitions can be guarded by predicates, and entry, exit and transition actions can run as it moves. Callers drive it by firing an event with a domain context. The sections below list the exact requirements.
+
 ## Functional Requirements
 - **Single start state**: The FSM must initiate from a designated start state.
 - **Multiple terminal states**: The FSM should support ending execution upon reaching one of the configured terminal states.
