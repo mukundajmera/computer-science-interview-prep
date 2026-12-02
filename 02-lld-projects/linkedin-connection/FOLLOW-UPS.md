@@ -207,3 +207,19 @@ Deep Dive Scenario: Imagine Hardware Acceleration fails in the linkedin-connecti
 Deep Dive Scenario: Imagine Kernel Tuning fails in the linkedin-connection system.
 Deep Dive Scenario: Imagine Memory Fragmentation fails in the linkedin-connection system.
 Deep Dive Scenario: Imagine Network Topologies fails in the linkedin-connection system.
+
+## Variants and extensions
+
+- **Follow instead of connect:** a one-way edge replaces the mutual one. The adjacency list keeps two sets per user (following and followers), and the accept step goes away.
+- **Connection degree limits:** cap the BFS at 2 or 3 hops for "2nd-degree" badges, and use bidirectional BFS for longer paths on large graphs, as the design notes.
+- **More recommendation strategies:** add mutual-connections, shared-skill and shared-employer strategies behind the same recommendation interface, and combine or A/B test them.
+- **Blocking and privacy:** a block removes the edge on both sides and filters the blocked user out of results and recommendations.
+
+## Interviewer probes to prepare
+
+- **Probe:** "A accepts B's request. Which sets change, and what if the process dies after the first update?"
+  - *Direction:* the design adds each user to the other's connection set, so both updates must succeed together or the graph becomes one-directional. Make the accept one atomic step, or make it idempotent so a retry repairs it.
+- **Probe:** "A sends B a request, B sends A one before answering. What happens?"
+  - *Direction:* treat the crossing request as an acceptance, or reject the second one by a uniqueness rule on the user pair. Either way there is one outcome, never two pending requests.
+- **Probe:** "Why BFS for connection degree and not DFS?"
+  - *Direction:* BFS reaches a node by the fewest hops first, so the first time it is seen gives the degree. DFS can find a long path first and report a wrong degree.
