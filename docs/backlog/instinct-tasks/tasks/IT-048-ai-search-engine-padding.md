@@ -1,0 +1,76 @@
+# IT-048: Remove 160 repeated filler paragraphs from the ai-search-engine pack
+
+- id: IT-048
+- type: docs
+- size: L
+- branch: `agent-task/it-048-ai-search-engine-padding`
+- commit message: `docs: remove 160 repeated filler paragraphs from the ai-search-engine pack`
+- PR title: `docs: remove 160 repeated filler paragraphs from the ai-search-engine pack`
+- depends_on: none
+- merge rule: open the PR and stop. A human merges.
+
+## Allowed files
+- `06-genai-systems/02-llm-hld-projects/ai-search-engine/APPROACH.md`
+- `06-genai-systems/02-llm-hld-projects/ai-search-engine/DESIGN.md`
+- `06-genai-systems/02-llm-hld-projects/ai-search-engine/PROBLEM.md`
+
+## Goal
+The three docs of `ai-search-engine` share 160 identical paragraphs of 40 or more words (machine-made padding such as 'When architecting the web retrieval module, engineers must consider multiple factors...'). Make each paragraph appear in at most two of these docs. In practice remove the filler and keep only real, specific content.
+
+## Input (everything you need is in this repository)
+Live list: run this from the repo root, then read `/tmp/ase_dups.txt` (the full text of each repeated paragraph, with the docs it is in):
+
+```bash
+python3 -B - <<'PY' > /tmp/ase_dups.txt
+import sys
+sys.dont_write_bytecode = True
+sys.path.insert(0, 'scripts')
+from pathlib import Path
+import check_doc_duplication as d
+root = Path('.').resolve(); seen = {}
+for p in d.markdown_files(root):
+    rel = p.relative_to(root).as_posix()
+    if 'ai-search-engine' not in rel: continue
+    for para in d.paragraphs(p.read_text(encoding='utf-8')):
+        if len(para.split()) >= 40: seen.setdefault(para, set()).add(rel)
+for para, docs in seen.items():
+    if len(docs) > 2: print(sorted(docs)); print(para); print()
+PY
+```
+
+Files to edit: `06-genai-systems/02-llm-hld-projects/ai-search-engine/APPROACH.md`, `DESIGN.md` and `PROBLEM.md`. Read also `README.md`, `RUBRIC.md`, `PITFALLS.md`, `INTERVIEW-QA.md` and `python/v1-basic` in the same folder: they hold the true facts about this unit. Style reference: `06-genai-systems/02-llm-hld-projects/llm-eval-benchmark-platform/DESIGN.md`.
+
+## Steps
+1. Generate the list and look at how the paragraphs repeat across the three docs, often in blocks.
+2. Delete every repeated filler paragraph. Keep a paragraph only if it carries real content, and then in one doc only.
+3. Where a section becomes empty or thin, write original content for it from the unit's code and README: what the web retrieval, indexing, ranking and answer-generation components do, how they fail and how to scale them. No invented benchmark numbers and no fake sources.
+4. Each of the three docs must end at 400 words or more (fenced code excluded) of original text and keep its existing headings.
+5. After your edit no 40-word paragraph may be shared by all three docs.
+
+**Rules that apply to every task (read before you start).**
+- Work only in the allowed files. Do not edit `.github/workflows/`, `scripts/`, `resources/templates/`, `04-hld-projects/DESIGN-TEMPLATE.md`, any `AGENTS.md`, or any file not listed. A separate final task lowers the CI baselines.
+- Content must be original prose or code you write. No text copied from paid courses, books, blogs or other sites. No invented benchmark numbers, no fake sources or URLs. Worked numbers must be simple arithmetic you show.
+- Java is 11+ with no external libraries. Python is 3.8+ with the standard library only (no `list[int]`, no `X | Y` types, no `match`, no walrus-heavy code). Tests are plain `main`-method tests in Java and `unittest`/`pytest` style in Python, like the tests already in the same unit.
+- Keep Java and Python behaviour the same wherever a unit has both.
+- Follow the heading and emoji style of the neighbouring docs. Keep every existing link working. Do not rename or delete folders.
+- Before editing a unit, read its `README.md`, `DESIGN.md` (or `THEORY.md`) and the code in its `java/` and `python/` folders so what you write is accurate for this unit.
+- Never leave `__pycache__`, `.class` or `.pytest_cache` files in the tree (a CI check fails on them). Run Python with `python3 -B` and compile Java with `javac -d /tmp/out`.
+- Do not run `git add -A` blindly; check `git status --short` and stage only allowed files.
+
+## Acceptance checks (run from the repo root, paste real output into the PR body)
+1. `python3 -B scripts/check_doc_duplication.py | grep -F ai-search-engine` -> no output.
+2. `python3 -B scripts/check_doc_depth.py | grep -F ai-search-engine` -> no output.
+3. `python3 -B scripts/check_doc_duplication.py | tail -1` -> the repeated-paragraph count dropped by 160.
+1. `python3 -B scripts/check_markdown_links.py` -> ends without an error.
+2. `git diff --name-only main...HEAD -- '*.md' | xargs -r python3 -B scripts/check_readability_style.py` -> `readability-style: ok`.
+3. `python3 -B scripts/check_content_inventory.py` -> `content-inventory: ok`.
+4. `python3 -B scripts/check_genai_currentness.py` -> `genai-currentness: ok` (avoid the words price, pricing, cost per and credits in GenAI docs).
+5. `python3 -B scripts/check_repo_smoke.py` -> every line is PASS.
+6. `git diff --stat main...HEAD` -> only the allowed files.
+
+## Done when
+No repeated paragraph is left in the ai-search-engine pack and the three docs are real, accurate and above the word floor.
+
+
+## If you cannot finish
+Open no half-done PR. Report which input rows you finished, which you did not, and why, under `Not done / follow-ups` in the PR body. A task is split in two rather than rushed: if your change would pass about 1,500 changed lines, stop and report which part to split.
