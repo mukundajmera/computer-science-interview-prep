@@ -682,6 +682,31 @@ With GenAI Extension:
 - [GenAI LLD: Conversation Memory Store](../../06-genai-systems/01-llm-lld-projects/conversation-memory-store/) — Multi-turn conversation memory
 
 
+## Deep Dives
+
+The traffic figures come from the estimation above (`231K` average and `693K` peak messages/s). Connection counts, heartbeat interval and group mix are scenario assumptions.
+
+### Deep Dive A: Connection and Presence Load
+- **Bottleneck:** Persistent connections and presence, not message storage, set the size of the real-time tier.
+- **Sizing:** If `20%` of `500M` DAU is connected at peak, that is `100M` WebSocket connections. At an assumed `100,000` connections per server, the tier needs about `1,000` servers.
+- **Presence cost:** The presence entry has a `5` minute TTL refreshed by heartbeat. A `60 s` heartbeat from `100M` clients is about `1.7M` writes/s, more than twice the peak message rate (`693K/s`).
+- **Pattern:** Piggyback presence on existing traffic, send heartbeats only when idle, and refresh the TTL in batches per connection server.
+- **Trade-off accepted:** A longer heartbeat cuts load but shows stale presence. Presence can be a minute behind; message delivery cannot.
+
+### Deep Dive B: Group Fan-Out Multiplies Delivery
+- **Bottleneck:** One send becomes many deliveries in a group.
+- **Sizing:** Assume `10%` of sends go to groups averaging `50` members. Deliveries per second are `0.9 x 231K + 0.1 x 231K x 49 ~ 1.34M` on average, and about `4.0M` at peak. That is about `5.8` times the send rate.
+- **Pattern:** Store the message once under the conversation and fan out only delivery pointers through the fan-out workers. Storage stays at the `2 TB/day` in the estimate, because it is per message, not per recipient.
+- **Trade-off accepted:** Large groups can use fan-out on read for offline members, which lowers write load and makes catching up slower on reconnect.
+
+### Deep Dive C: Ordering and Partition Growth
+- **Bottleneck:** Messages are partitioned by `conversation_id`, so one busy conversation grows one partition without limit.
+- **Sizing:** At an assumed `10,000` messages/day and `100 B` each, a group adds about `1 MB/day`, or about `365 MB` in a year. That is past a comfortable partition size.
+- **Pattern:** Add a time bucket (for example one per month, about `30 MB`) to the partition key. Time-ordered message IDs keep ordering inside a bucket, and history reads walk buckets newest first.
+- **Trade-off accepted:** A history read that crosses a bucket boundary issues a second query.
+
+---
+
 ## Bottlenecks and Failure Modes
 
 | Component | Failure Mode | Mitigation | Impact | Detection | Recovery |

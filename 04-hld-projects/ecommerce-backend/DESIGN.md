@@ -1019,6 +1019,24 @@ With GenAI Extension:
 
 
 
+## Deep Dives
+
+Rates come from the estimation above (`50M` DAU, `10M` orders/day, which is about `116` orders/s on average and about `350` at the `3x` peak). Flash-sale figures are scenario assumptions.
+
+### Deep Dive A: One Hot Row in a Flash Sale
+- **Bottleneck:** All buyers of one item contend for one inventory row.
+- **Sizing:** Assume `500,000` buyers hit one item with `10,000` units within a minute, about `8,300` attempts/s. A `SELECT FOR UPDATE` row lock held for about `1 ms` caps one row near `1,000` updates/s, so the database path alone is about `8` times short.
+- **Pattern:** Take the atomic decrement in the Redis hot cache first, as the reservation flow shows, and persist asynchronously. For the hottest items split stock into buckets (for example `10` buckets of `1,000` units) so decrements spread across keys.
+- **Trade-off accepted:** Redis is not the system of record. The reservation row in the database is, and a reconciliation job compares both so a cache loss cannot silently oversell.
+
+### Deep Dive B: Reservation Window and Payment Retries
+- **Bottleneck:** Stock is held for `10` minutes, and held stock that never converts is unavailable to other buyers.
+- **Sizing:** If every attempt in Deep Dive A reserved a unit, the first `10,000` buyers would hold the whole stock for `10` minutes while payments run. The unsold share returns only when reservations expire.
+- **Pattern:** Use an idempotency key per order for payment calls, and keep the payment retry budget well inside the window (for example under `3` minutes) so an expired reservation never races a late payment success.
+- **Trade-off accepted:** A shorter window frees stock sooner and fails more slow payers. A longer one protects slow payers and lowers sell-through during a sale.
+
+---
+
 ## Bottlenecks and Failure Modes
 
 | Component | Failure Mode | Mitigation | Impact | Detection | Recovery |
