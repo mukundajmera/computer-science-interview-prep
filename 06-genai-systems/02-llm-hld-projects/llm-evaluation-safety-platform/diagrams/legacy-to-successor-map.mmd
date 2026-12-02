@@ -1,0 +1,14 @@
+flowchart LR
+    subgraph Legacy[Deprecated: llm-evaluation-safety-platform]
+        L1[Offline evaluation runs]
+        L2[Historical comparisons]
+        L3[Judge configuration]
+    end
+    subgraph Successor[llm-eval-benchmark-platform]
+        S1[Regression and gating workflow]
+        S2[Result storage and comparison views]
+        S3[Unified judge integration with versioned prompts]
+    end
+    L1 --> S1
+    L2 --> S2
+    L3 --> S3

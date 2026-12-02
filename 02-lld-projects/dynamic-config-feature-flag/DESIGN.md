@@ -42,3 +42,7 @@
 * **Responsibility:** Allows clients or background processes to react to configuration changes.
 * **Design Pattern:** **Observer**.
 * **Flow:** When `updateFlag` is called and the new configuration differs from the old one, the `FeatureFlagManager` iterates through the list of observers registered for that `flagKey` and triggers their `onUpdate` method.
+
+## 📊 Diagrams
+
+- [Flag evaluation structure](./diagrams/flag-evaluation-structure.mmd) - shows the FeatureFlagManager facade evaluating a flag through a pluggable strategy, with the rule engine as a composite of conditions, and observers notified on update.

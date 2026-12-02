@@ -1,0 +1,14 @@
+flowchart LR
+    DOC[Documents] --> AN[Analyzer: tokenize, lowercase, stem]
+    AN --> IDX[(Inverted index: term to posting list, per shard)]
+    Q[Query] --> CO[Coordinating node]
+    CO --> S1[Shard 1: look up terms and score]
+    CO --> S2[Shard 2: look up terms and score]
+    CO --> S3[Shard 3: look up terms and score]
+    IDX -.-> S1
+    IDX -.-> S2
+    IDX -.-> S3
+    S1 --> MG[Merge top results and rank]
+    S2 --> MG
+    S3 --> MG
+    MG --> OUT[Response]

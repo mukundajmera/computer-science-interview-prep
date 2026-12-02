@@ -31,3 +31,7 @@ The system relies on an in-memory orchestration model where the `MatchingEngine`
 - **v1-basic:** Simple brute force spatial search and coarse-grained driver lists. Public APIs include `registerDriver(driver)`, `requestRide(rider, destination)`, and `updateDriverState(driverId, newState)`.
 - **v2-extended:** Introduces `PricingEngine` for surge multiplier based on supply/demand using global counters. Public API expands to include `PricingEngine.updateSupplyDemand` and `PricingEngine.estimatePrice`.
 - **v3-optimized:** Implements `SpatialIndex` with Geohashing and fine-grained `ReentrantLock`/`RLock` for atomic state transitions, reducing spatial search to O(1) grid buckets.
+
+## 📊 Diagrams
+
+- [Ride request sequence](./diagrams/ride-request-sequence.mmd) - shows a ride request pricing the trip, finding the nearest idle driver, assigning atomically, and rolling the driver back to idle if assignment fails.

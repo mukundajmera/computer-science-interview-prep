@@ -1,0 +1,11 @@
+flowchart TD
+    PATH["path /a/b/file"] --> RES[Resolve each component, bounded symlink depth 40]
+    RES --> ROOT[Root directory inode]
+    ROOT -->|name to inode id| DIR[Directory inode a, then b]
+    DIR -->|name to inode id| INO[File inode: permissions, linkCount, data]
+    SYM[Symlink inode: target path] -.->|restart resolution on target| RES
+    HARD[link adds a name to the same inode, linkCount increases] --> INO
+    INO --> OPEN[open checks permission bits]
+    OPEN --> FD[FileDescriptor with independent cursor]
+    FD --> IO[read, write, lseek move the cursor]
+    UNL[unlink removes a name, inode freed when linkCount reaches 0] --> INO

@@ -1,0 +1,16 @@
+flowchart TD
+    S[Start from access patterns and invariants] --> Q1{Need joins, multi-row transactions, ad hoc queries?}
+    Q1 -->|yes| REL[Relational database]
+    Q1 -->|no| Q2{Access by key only, huge scale, low latency?}
+    Q2 -->|yes| KV[Key-value or wide-column store]
+    Q2 -->|no| Q3{Nested self-contained records?}
+    Q3 -->|yes| DOC[Document store]
+    Q3 -->|no| Q4{Relationships are the query?}
+    Q4 -->|yes| GR[Graph database]
+    Q4 -->|no| Q5{Full-text or faceted search?}
+    Q5 -->|yes| SE[Search engine]
+    Q5 -->|no| REL
+    REL --> POLY[Often combine stores: polyglot persistence]
+    KV --> POLY
+    DOC --> POLY
+    SE --> POLY

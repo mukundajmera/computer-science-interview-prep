@@ -1,0 +1,18 @@
+sequenceDiagram
+    participant C as Client
+    participant S as Service
+    participant K as Idempotency store
+    C->>S: request with Idempotency-Key
+    S->>K: try to insert key as IN_PROGRESS
+    alt first time
+        K-->>S: inserted
+        S->>S: perform the side effect once
+        S->>K: save response and mark COMPLETED
+        S-->>C: response
+    else already COMPLETED
+        K-->>S: stored response
+        S-->>C: same response, no new side effect
+    else still IN_PROGRESS
+        K-->>S: in progress
+        S-->>C: conflict or retry later
+    end

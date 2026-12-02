@@ -1,0 +1,10 @@
+flowchart LR
+    SRC[Source with offsets] --> KB[keyBy]
+    KB --> WIN[Window operator with keyed state]
+    WIN --> SNK[Sink]
+    CC[Checkpoint coordinator] -.->|inject barrier| SRC
+    SRC -.->|barrier flows with records| WIN
+    WIN -.->|barrier flows with records| SNK
+    WIN -->|snapshot state| SS[(Durable state storage)]
+    SRC -->|snapshot offsets| SS
+    SS -.->|restore on failure, replay from offsets| SRC

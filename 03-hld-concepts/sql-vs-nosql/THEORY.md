@@ -204,3 +204,7 @@ Historically, many NoSQL systems prioritized speed and ease of use over security
 - [Chat Service](../../04-hld-projects/chat-service/)
 - [News Feed](../../04-hld-projects/news-feed/)
 - [Ecommerce Backend](../../04-hld-projects/ecommerce-backend/)
+
+## 📊 Diagrams
+
+- [Storage choice decision tree](./diagrams/storage-choice-decision-tree.mmd) - shows a decision path from access pattern, consistency need, and scale to a relational, key-value, document, wide-column, graph, or search store, with polyglot persistence as the common outcome.

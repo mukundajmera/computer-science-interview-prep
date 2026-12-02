@@ -1,0 +1,36 @@
+classDiagram
+    class ParkingLot {
+        +parkVehicle(vehicle) Ticket
+        +unparkVehicle(ticketId) fee
+        +availability()
+    }
+    class Floor {
+        spot pools by type
+        +allocate(vehicleType) ParkingSpot
+        +release(spot)
+    }
+    class ParkingSpot {
+        spotType
+        occupied
+        +isCompatible(vehicleType) bool
+    }
+    class Ticket {
+        id
+        vehicle
+        spot
+        entryTime
+        exitTime
+    }
+    class PricingStrategy {
+        <<interface>>
+        +fee(ticket) amount
+    }
+    class HourlyPricing
+    class FlatPricing
+    ParkingLot "1" o-- "many" Floor
+    Floor "1" o-- "many" ParkingSpot
+    ParkingLot --> Ticket : active tickets by id
+    Ticket --> ParkingSpot
+    ParkingLot --> PricingStrategy
+    PricingStrategy <|-- HourlyPricing
+    PricingStrategy <|-- FlatPricing

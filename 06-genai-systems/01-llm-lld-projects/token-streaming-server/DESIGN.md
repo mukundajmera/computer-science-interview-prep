@@ -65,3 +65,7 @@ public interface LLMProvider {
     void abort();
 }
 ```
+
+## 📊 Diagrams
+
+- [Sse streaming pipeline](./diagrams/sse-streaming-pipeline.mmd) - shows tokens pulled from the provider, buffered until a boundary, flushed as server-sent events, with heartbeats on idle timeouts, an error event on provider failure, and abort on client disconnect.

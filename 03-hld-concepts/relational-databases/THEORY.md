@@ -787,3 +787,7 @@ SELECT pg_create_physical_replication_slot('standby_slot');
 
 ## Additional Information
 Understanding database normalization and transaction isolation is crucial for designing robust, scalable systems that can handle large volumes of data and concurrent access.
+
+## 📊 Diagrams
+
+- [Query to storage path](./diagrams/query-to-storage-path.mmd) - shows a SQL statement passing through the parser, optimizer, and executor to the storage engine, where a B-tree index, the buffer pool, and the write-ahead log do their work.

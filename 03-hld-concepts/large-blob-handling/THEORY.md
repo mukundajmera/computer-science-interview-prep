@@ -73,3 +73,7 @@ The system issues short-lived, scoped upload/download credentials so clients tal
 - [File Storage](../../04-hld-projects/file-storage/)
 - [Video Streaming](../../04-hld-projects/video-streaming/)
 - [News Feed](../../04-hld-projects/news-feed/)
+
+## 📊 Diagrams
+
+- [Direct upload and download](./diagrams/direct-upload-and-download.mmd) - shows clients uploading large files straight to object storage with a presigned URL and multipart parts, recording only metadata in the database, and downloading through a CDN.

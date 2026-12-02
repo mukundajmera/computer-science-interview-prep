@@ -1,0 +1,15 @@
+sequenceDiagram
+    participant C as Client
+    participant F as Follower
+    participant L as Leader
+    participant Q as Other followers
+    C->>F: write znode
+    F->>L: forward write
+    L->>Q: propose
+    Q-->>L: acknowledge, quorum reached
+    L->>F: commit
+    F-->>C: write acknowledged
+    C->>F: read znode with watch
+    F-->>C: local value, watch registered
+    Note over L,Q: Another client changes the znode
+    F-->>C: watch event, one-time trigger

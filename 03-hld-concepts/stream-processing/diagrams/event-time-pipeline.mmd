@@ -1,0 +1,10 @@
+flowchart LR
+    PR[Producers] --> LG[(Durable log with partitions)]
+    LG --> PROC[Stream processor]
+    PROC --> ST[(Keyed state)]
+    PROC --> WM[Watermark: event time progress]
+    WM --> WIN[Window fires when watermark passes its end]
+    LATE[Late event] -->|within allowed lateness| WIN
+    LATE -->|too late| SIDE[Side output or drop]
+    WIN --> SNK[Sinks: database, topic, dashboard]
+    ST -.->|checkpoint| CK[(Durable checkpoint)]

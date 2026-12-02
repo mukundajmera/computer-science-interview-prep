@@ -42,3 +42,7 @@ The system utilizes the **Chain of Responsibility** (or **Interceptor**) pattern
 1.  **Chain of Responsibility / Interceptor**: Core to the `FilterChain` and `Filter` execution model. Each filter decides whether to process the request, pass it along, or short-circuit.
 2.  **Proxy / Decorator**: The gateway acts as a proxy for backend services. Filters decorate the core request/response handling with additional behaviors (logging, auth).
 3.  **Command (loose variant)**: The `BackendHandler` encapsulates the executable action for a specific route.
+
+## 📊 Diagrams
+
+- [Filter chain request flow](./diagrams/filter-chain-request-flow.mmd) - shows a request entering the gateway, passing the ordered filters with the option to short-circuit on failure, reaching the backend handler, and unwinding through post-processing.

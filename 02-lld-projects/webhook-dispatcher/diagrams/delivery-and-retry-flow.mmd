@@ -1,0 +1,14 @@
+flowchart TD
+    EV[Event published] --> ENG[DispatcherEngine]
+    ENG --> SUB[SubscriptionManager: match topic or regex]
+    SUB --> T[WebhookTask per subscriber]
+    T --> Q[(Internal queue)]
+    Q --> W[Worker]
+    W --> SIG[Sign payload with HMAC-SHA256]
+    SIG --> SEM{Permit from destination semaphore}
+    SEM --> CALL[HTTP call]
+    CALL -->|200 OK| DONE[Task complete]
+    CALL -->|failure| ATT{attempt less than or equal to max retries?}
+    ATT -->|yes| BACK[Schedule delayed task: exponential backoff with full jitter]
+    BACK --> Q
+    ATT -->|no| DLQ[(Dead-letter queue)]

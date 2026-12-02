@@ -1,0 +1,18 @@
+sequenceDiagram
+    participant R as Rider
+    participant M as MatchingEngine
+    participant P as PricingEngine
+    participant S as SpatialIndex or driver list
+    participant D as Driver
+    R->>M: requestRide(rider, destination)
+    M->>P: updateSupplyDemand and estimate fare
+    P-->>M: fare with surge multiplier 1.0, 1.5 or 2.0
+    M->>S: find nearest IDLE drivers
+    S-->>M: candidates sorted by distance
+    M->>D: lock and mark ASSIGNED
+    alt assignment succeeds
+        M-->>R: trip with driver and fare
+    else assignment fails
+        M->>D: roll back to IDLE
+        M-->>R: no driver available
+    end

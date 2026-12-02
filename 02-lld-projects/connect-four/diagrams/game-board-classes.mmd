@@ -1,0 +1,33 @@
+classDiagram
+    class Game {
+        +makeMove(player, column) bool
+        +getCurrentPlayer() Player
+        +getGameState() GameState
+        +getWinner() Player
+        +undoLastMove() bool
+        +suggestBotMove() int
+    }
+    class Board {
+        +canPlace(column) bool
+        +placeDisc(column, color) int
+        +checkWin(row, column, color) bool
+        +isFull() bool
+        +clearCell(row, column)
+    }
+    class Player {
+        +name
+        +color
+    }
+    class Move {
+        +player
+        +row
+        +column
+    }
+    class BotMoveStrategy {
+        <<interface>>
+        +chooseColumn(board) int
+    }
+    Game --> Board
+    Game --> Player : two players
+    Game --> Move : history for undo (v2+)
+    Game --> BotMoveStrategy : v3+

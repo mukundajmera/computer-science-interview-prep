@@ -61,3 +61,7 @@ Suppose a clickstream of 100,000 events/second at ~500 bytes each (estimate): ~5
 
 ## Code and Tests
 This directory (`flink/`) is the canonical location for implementation examples and tests.
+
+## 📊 Diagrams
+
+- [Stateful stream with checkpoints](./diagrams/stateful-stream-with-checkpoints.mmd) - shows a source feeding a keyed window operator with local state and a sink, with checkpoint barriers flowing through the stream so state and source offsets are snapshotted together.

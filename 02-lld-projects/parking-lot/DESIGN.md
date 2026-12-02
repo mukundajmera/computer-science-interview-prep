@@ -127,3 +127,7 @@ Release flow:
 - Patterns reference: [01-design-patterns](../../01-design-patterns/README.md)
 - Related project: [Elevator System](../elevator-system/DESIGN.md)
 - Related project: [Amazon Locker](../amazon-locker/DESIGN.md)
+
+## 📊 Diagrams
+
+- [Parking lot classes](./diagrams/parking-lot-classes.mmd) - shows ParkingLot as the facade over floors, spots, tickets, and a pricing strategy, with the lookups used for park and unpark.

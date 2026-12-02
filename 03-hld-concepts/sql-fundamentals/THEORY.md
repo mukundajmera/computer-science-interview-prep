@@ -231,3 +231,7 @@ The main risks are over-indexing, unbounded joins, replica staleness, and weak t
 
 - This page is clean-room curriculum content based on standard SQL interview knowledge and repo-native HLD patterns.
 - It intentionally avoids version-specific SQL dialect behavior. Use the MySQL and PostgreSQL concept pages when an interview asks for engine-specific locking, indexing, or replication semantics.
+
+## 📊 Diagrams
+
+- [Logical query order](./diagrams/logical-query-order.mmd) - shows the logical order in which a SELECT statement is evaluated, which explains why aliases and aggregates are visible in some clauses and not others.

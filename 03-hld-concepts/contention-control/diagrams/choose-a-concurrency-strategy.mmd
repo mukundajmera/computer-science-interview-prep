@@ -1,0 +1,8 @@
+flowchart TD
+    W[Many writers update one item] --> Q1{Can the update be one atomic operation, such as increment or compare-and-set?}
+    Q1 -->|yes| AT[Use the atomic operation]
+    Q1 -->|no| Q2{Is contention rare?}
+    Q2 -->|yes| OPT[Optimistic: read version, write if unchanged, retry on conflict]
+    Q2 -->|no| Q3{Must every update apply in order?}
+    Q3 -->|yes| QS[Serialize through a per-key queue or single writer]
+    Q3 -->|no| PES[Pessimistic: take a lock with a timeout, update, release]

@@ -385,3 +385,7 @@ A safety dashboard extends the standard four-golden-signals dashboard with LLM-s
 | Cost anomaly | `daily_cost > 2 × 7-day average` | Medium |
 
 > **Deep dive →** [LLM Evaluation](../../06-genai-systems/00-concepts/llm-evaluation/) · [Safety & Governance](../../06-genai-systems/00-concepts/safety-governance/) · [Safety, Evaluation & Governance](../../06-genai-systems/00-concepts/safety-eval/) · [LLM Safety & Eval Platform (HLD)](../../06-genai-systems/02-llm-hld-projects/llm-safety-eval-platform/)
+
+## 📊 Diagrams
+
+- [Three pillars and questions](./diagrams/three-pillars-and-questions.mmd) - shows how metrics, logs, and traces each answer a different question during an incident and how an alert leads an engineer from a symptom to a cause.

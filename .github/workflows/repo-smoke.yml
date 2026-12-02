@@ -85,7 +85,7 @@ jobs:
               ("check_unit_structure.py", r"(\d+) missing", 15),
               ("check_doc_headings.py", r"(\d+) with gaps", 46),
               ("check_version_tracks.py", r"(\d+) findings", 469),
-              ("check_diagram_presence.py", r"(\d+) without a diagram", 38),
+              ("check_diagram_presence.py", r"(\d+) without a diagram", 3),
               ("check_code_fences.py", r"(\d+) findings", 1019),
               ("check_doc_duplication.py", r"(\d+) repeated paragraphs", 174),
               ("check_quiz_flashcard_format.py", r"(\d+) findings", 1),

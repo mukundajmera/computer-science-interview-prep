@@ -1,0 +1,34 @@
+classDiagram
+    class MultiPolicyCache {
+        capacity
+        currentPolicy
+        read-write lock
+        +get(key)
+        +put(key, value, ttl)
+        +delete(key)
+    }
+    class CacheEntry {
+        key
+        value
+        expireAt
+        frequency
+        lastAccessedAt
+    }
+    class EvictionStrategy {
+        <<interface>>
+        +onAccess(entry)
+        +onInsert(entry)
+        +onRemove(entry)
+        +evict() CacheEntry
+        +clear()
+    }
+    class LruStrategy
+    class FifoStrategy
+    class LfuStrategy
+    class TtlCleanupThread
+    MultiPolicyCache o-- CacheEntry : map of key to entry
+    MultiPolicyCache --> EvictionStrategy : active policy
+    EvictionStrategy <|-- LruStrategy
+    EvictionStrategy <|-- FifoStrategy
+    EvictionStrategy <|-- LfuStrategy
+    MultiPolicyCache --> TtlCleanupThread : spawns

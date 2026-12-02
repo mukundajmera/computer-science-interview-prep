@@ -25,3 +25,7 @@
 - [Rubric](RUBRIC.md)
 - [Pitfalls](PITFALLS.md)
 - [Follow-Ups](FOLLOW-UPS.md)
+
+## 📊 Diagrams
+
+- [Delivery and retry flow](./diagrams/delivery-and-retry-flow.mmd) - shows an event fanned out to matching subscribers, queued as delivery tasks, signed and sent by workers under a per-destination limit, retried with exponential backoff and jitter, and dead-lettered when attempts run out.

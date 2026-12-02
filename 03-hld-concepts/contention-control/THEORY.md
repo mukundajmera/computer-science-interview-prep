@@ -147,3 +147,7 @@ If `version` was incremented by another process while the client paused, no rows
 ## Source 13 Integration: Auction Contention Scenario
 
 Use auction bidding as the canonical high-conflict example: monotonic bid updates require strict correctness per auction key, bounded retries, and explicit escalation from optimistic checks to key-level serialization when contention spikes.
+
+## 📊 Diagrams
+
+- [Choose a concurrency strategy](./diagrams/choose-a-concurrency-strategy.mmd) - shows how to choose between pessimistic locking, optimistic version checks with retry, atomic operations, and queue-based serialization when many writers touch the same item.

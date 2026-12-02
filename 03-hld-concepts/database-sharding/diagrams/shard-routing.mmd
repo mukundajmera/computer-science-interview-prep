@@ -1,0 +1,15 @@
+flowchart LR
+    APP[Application] --> RT[Shard router]
+    RT --> ST{Strategy}
+    ST -->|hash of shard key| S1
+    ST -->|key range| S2
+    ST -->|lookup directory| S3
+    subgraph Shards
+        S1[(Shard 1 primary)] --- R1[(Replica)]
+        S2[(Shard 2 primary)] --- R2[(Replica)]
+        S3[(Shard 3 primary)] --- R3[(Replica)]
+    end
+    APP -.->|query without shard key| SG[Scatter to all shards, merge results]
+    SG -.-> S1
+    SG -.-> S2
+    SG -.-> S3

@@ -1,0 +1,40 @@
+classDiagram
+    class FeatureFlagManager {
+        +evaluate(flagKey, context, defaultValue)
+        +updateFlag(flagKey, configuration)
+        +subscribe(flagKey, observer)
+    }
+    class ConfigurationStore {
+        flags in a thread-safe map
+    }
+    class EvaluationContext {
+        attributes such as userId, country, tenantId
+    }
+    class EvaluationStrategy {
+        <<interface>>
+        +evaluate(context) value
+    }
+    class BooleanStrategy
+    class PercentageRolloutStrategy
+    class AllowlistStrategy
+    class RuleBasedStrategy
+    class Condition {
+        <<interface>>
+        +isMet(context) bool
+    }
+    class LogicalCondition
+    class FlagObserver {
+        <<interface>>
+        +onChange(flagKey, configuration)
+    }
+    FeatureFlagManager --> ConfigurationStore
+    FeatureFlagManager --> EvaluationContext
+    FeatureFlagManager --> EvaluationStrategy
+    FeatureFlagManager --> FlagObserver : notifies
+    EvaluationStrategy <|-- BooleanStrategy
+    EvaluationStrategy <|-- PercentageRolloutStrategy
+    EvaluationStrategy <|-- AllowlistStrategy
+    EvaluationStrategy <|-- RuleBasedStrategy
+    RuleBasedStrategy --> Condition
+    Condition <|-- LogicalCondition
+    LogicalCondition --> Condition : AND or OR of

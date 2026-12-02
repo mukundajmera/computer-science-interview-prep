@@ -67,3 +67,7 @@ Suppose a 500-node cluster tracks membership: 500 ephemeral znodes of ~100 bytes
 
 ## Code and Tests
 This directory (`zookeeper/`) is the canonical location for implementation examples and tests.
+
+## 📊 Diagrams
+
+- [Ensemble write and watch](./diagrams/ensemble-write-and-watch.mmd) - shows a client write forwarded to the ensemble leader, committed by a quorum of followers, reads served locally, and a watch notifying a client when a znode changes.

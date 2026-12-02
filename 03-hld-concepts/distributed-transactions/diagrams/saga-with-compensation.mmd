@@ -1,0 +1,17 @@
+sequenceDiagram
+    participant O as Order service
+    participant P as Payment service
+    participant I as Inventory service
+    O->>O: create order as PENDING
+    O->>P: charge payment
+    P-->>O: payment succeeded
+    O->>I: reserve stock
+    alt stock reserved
+        I-->>O: reserved
+        O->>O: mark order CONFIRMED
+    else out of stock
+        I-->>O: reservation failed
+        O->>P: compensate: refund payment
+        P-->>O: refunded
+        O->>O: mark order CANCELLED
+    end

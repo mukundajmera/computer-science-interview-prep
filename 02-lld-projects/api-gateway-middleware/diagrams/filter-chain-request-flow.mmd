@@ -1,0 +1,26 @@
+sequenceDiagram
+    participant C as Client
+    participant G as ApiGateway
+    participant A as AuthenticationFilter
+    participant R as RateLimitingFilter
+    participant L as LoggingFilter
+    participant B as BackendHandler
+    C->>G: raw request
+    G->>G: match Route and build HttpContext
+    G->>A: doFilter
+    alt token invalid
+        A-->>G: 401 response, chain halted
+    else token valid
+        A->>R: doFilter
+        alt limit exceeded
+            R-->>G: 429 response, chain halted
+        else within limit
+            R->>L: doFilter
+            L->>B: execute
+            B-->>L: ResponseContext
+            L-->>R: log response and latency
+            R-->>A: unwind
+            A-->>G: unwind
+        end
+    end
+    G-->>C: final response

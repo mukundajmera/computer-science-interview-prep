@@ -37,3 +37,7 @@
 - `placeDisc`: O(rows)
 - `checkWin`: O(1) for fixed 4 directions from last move
 - `undoLastMove`: O(1)
+
+## 📊 Diagrams
+
+- [Game board classes](./diagrams/game-board-classes.mmd) - shows how Game enforces turns and terminal states while Board owns disc placement and win detection, with the move record and bot strategy added in later versions.

@@ -1,0 +1,13 @@
+flowchart TD
+    Q[Query and tenant id] --> TC[Tenant cache: isolated per tenant]
+    TC --> EX{Exact SHA-256 match and not expired?}
+    EX -->|yes| HIT1[Return cached response]
+    EX -->|no| SEM[Cosine similarity against non-expired entries]
+    SEM --> TH{Best score at or above threshold tau?}
+    TH -->|yes| HIT2[Return cached response]
+    TH -->|no| LLM[Call the LLM]
+    LLM --> PUT[Store entry with TTL]
+    PUT --> EV{Over capacity?}
+    EV -->|yes| LRU[Evict least recently used]
+    EV -->|no| DONE[Return response]
+    LRU --> DONE

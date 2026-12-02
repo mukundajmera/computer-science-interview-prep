@@ -1,0 +1,10 @@
+flowchart LR
+    C[Client] --> RT[Request router]
+    RT -->|hash of partition key| PT[Partition]
+    PT --> LD[(Leader replica)]
+    LD -->|replicate| F1[(Follower, zone 2)]
+    LD -->|replicate| F2[(Follower, zone 3)]
+    LD -->|ack after quorum of 2 of 3| C
+    LD -.->|asynchronous| GSI[(Global secondary index)]
+    C -.->|eventually consistent read| F1
+    C -->|strongly consistent read| LD

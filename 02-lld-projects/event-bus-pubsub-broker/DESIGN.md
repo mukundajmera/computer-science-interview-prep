@@ -45,3 +45,7 @@ Since this is an in-memory broker, it must handle concurrent access:
 - **Publishing**: Multiple producers might publish to the same topic simultaneously. The partitions (queues) must be thread-safe (e.g., using `ConcurrentLinkedQueue` or `BlockingQueue` in Java, or `queue.Queue` in Python).
 - **Consuming**: Dispatching messages must not block producers. A thread pool or executor service can be used for asynchronous message dispatching.
 - **State Management**: Modifying topics and subscriptions requires thread-safe collections (e.g., `ConcurrentHashMap`).
+
+## 📊 Diagrams
+
+- [Publish and delivery flow](./diagrams/publish-and-delivery-flow.mmd) - shows a producer publishing to a topic, the partitioning strategy choosing a partition, and the broker delivering each message to exactly one consumer in every subscribed group.

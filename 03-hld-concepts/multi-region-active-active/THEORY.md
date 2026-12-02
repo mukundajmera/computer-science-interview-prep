@@ -135,3 +135,7 @@ Multi-region active-active serves reads and writes from multiple regions simulta
 - **Related projects:** [Multi-Region Active-Active Architecture](../../04-hld-projects/multi-region-active-active/)
 - **Case studies:** [Google Spanner and TrueTime](../../case-studies/google-spanner-truetime/)
 - **Interview practice:** [Multi-Region Active-Active Interview Q&A](./INTERVIEW-QA.md), [Distributed Storage & Consensus Flashcards](../../flashcards/distributed-storage-consensus.md)
+
+## 📊 Diagrams
+
+- [Two region writes](./diagrams/two-region-writes.mmd) - shows users routed to their nearest region, both regions accepting writes, asynchronous bidirectional replication, and conflict resolution when the same item changes in both regions.
