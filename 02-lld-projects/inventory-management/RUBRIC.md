@@ -24,3 +24,12 @@
 - Explicit invariants and failure contracts.
 - Atomic transfer flow with deadlock-safe locking strategy.
 - Alerting extension discussed without coupling core domain to transport.
+
+## Cross-links
+- [Problem](./PROBLEM.md)
+- [Approach](./APPROACH.md)
+- [Design](./DESIGN.md)
+- [Follow-ups](./FOLLOW-UPS.md)
+- [Pitfalls](./PITFALLS.md)
+- [Strong answer](./STRONG-ANSWER.md)
+- [Code walkthrough](./CODE-WALKTHROUGH.md)
