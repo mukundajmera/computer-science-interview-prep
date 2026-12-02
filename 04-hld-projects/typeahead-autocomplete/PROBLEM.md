@@ -2,6 +2,8 @@
 
 > **See also:** [Search Autocomplete](../search-autocomplete/PROBLEM.md) - both tackle prefix suggestions as the user types; this project emphasizes scalability of the typeahead pipeline, while the sibling frames requirements around top-k real-time retrieval.
 
+## Problem Statement
+
 Design a low-latency, horizontally scalable typeahead autocomplete system that serves ranked top-5 prefix suggestions on every keystroke within a strict `< 50 ms` read budget.
 
 > **Related docs:** [DESIGN](./DESIGN.md) · [APPROACH](./APPROACH.md) · [RUBRIC](./RUBRIC.md) · [STRONG-ANSWER](./STRONG-ANSWER.md) · [PITFALLS](./PITFALLS.md) · [FOLLOW-UPS](./FOLLOW-UPS.md) · [COMPARISON](./COMPARISON.md)
