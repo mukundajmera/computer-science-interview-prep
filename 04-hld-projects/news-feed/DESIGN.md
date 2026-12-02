@@ -444,6 +444,30 @@ With GenAI Extension:
 - [GenAI Concepts: Safety & Governance](../../06-genai-systems/00-concepts/safety-governance/) — Safety strategies for user-generated content
 
 
+## Deep Dives
+
+Rates come from the estimation above (`300M` DAU, `2` posts per user per day, `20` feed reads per user per day, `69K` average and `207K` peak read QPS). Follower and celebrity counts are scenario assumptions.
+
+### Deep Dive A: The Cost of Fan-Out on Write
+- **Bottleneck:** Every post is copied into each follower's cached feed.
+- **Sizing:** `300M x 2 = 600M` posts/day is about `6,900` posts/s. At an assumed average of `200` followers, that is about `1.4M` cache writes/s on average and about `4.2M` at peak.
+- **Why the threshold matters:** The design pushes only for accounts under `10,000` followers, so one post costs at most `10,000` writes. Without the threshold, one post from an account with `10M` followers is `10M` writes at once.
+- **Trade-off accepted:** Accounts just under the threshold still cause bursts. Priority queues for active users keep a burst from delaying their feeds.
+
+### Deep Dive B: Feed Cache Memory
+- **Bottleneck:** Cached feeds are the largest hot data set.
+- **Sizing:** Assume each feed keeps the latest `500` post IDs at `8 B` each, about `4 KB`. For `300M` active users that is about `1.2 TB` of cache, before replication and overhead.
+- **Pattern:** Cache IDs only and load post bodies separately from a post cache, so a post is stored once and not once per follower. Keep feeds only for recently active users and rebuild the rest on demand.
+- **Trade-off accepted:** A rebuilt feed is slower on a returning user's first read.
+
+### Deep Dive C: Read-Time Merge of Celebrity Posts
+- **Bottleneck:** Celebrity posts are pulled at read time, which adds work to every feed read.
+- **Sizing:** If a user follows `20` celebrities, each feed read does `20` list lookups. At `207K` peak reads/s that is about `4.1M` cache operations/s.
+- **Pattern:** Pipeline the lookups in one round trip, and keep each celebrity's recent list as a hot key held in a short in-process cache (a few seconds) on feed servers.
+- **Trade-off accepted:** A few seconds of staleness on celebrity posts in exchange for far fewer cache operations.
+
+---
+
 ## Bottlenecks and Failure Modes
 
 | Component | Failure Mode | Mitigation | Impact | Detection | Recovery |
