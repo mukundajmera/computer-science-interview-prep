@@ -8,7 +8,7 @@
 - Cost-aware origin and ranking compute usage.
 - Safe recommendation behavior under cold-start and feedback-loop risk.
 
-## 2) Back-of-Envelope Estimates
+## 2) Back-of-Envelope Estimation
 
 - **Uploads:** 1M/day -> ~11.6 uploads/s average, burst much higher.
 - **Watches:** 100M/day -> ~1.1K watch starts/s average.
@@ -38,7 +38,7 @@ GET  /api/v1/recommendations?userId={userId}&contextVideoId={videoId}&limit={k}
 - `CandidateSet(user_id, context_video_id, candidate_ids, generated_at)`
 - `RankedRecommendation(user_id, request_id, video_ids, scores, policy_version)`
 
-## 5) Architecture
+## 5) High-Level Architecture
 
 ```mermaid
 flowchart LR

@@ -84,7 +84,7 @@ Admin-only response: `202 Accepted { "jobId": "r42" }`.
 
 Deletes and visibility changes publish high-priority index events. Tombstones prevent stale reappearance during replay or reindex.
 
-## 4. Architecture
+## 4. High-Level Architecture
 
 [Architecture Diagram](./diagrams/architecture.mmd)
 
