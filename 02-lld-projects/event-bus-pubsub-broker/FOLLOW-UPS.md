@@ -36,3 +36,12 @@ Once the core implementation is complete, interviewers often ask follow-up quest
 - **Discussion Points**:
   - Global ordering is too expensive. Ordering is guaranteed only *within a partition*.
   - Explain how a `HashPartitionStrategy` based on a message key (e.g., `UserId`) ensures all events for that user go to the same partition, and therefore the same consumer, maintaining order.
+
+## Variants and Extensions
+
+The unit's [CODE-WALKTHROUGH](./CODE-WALKTHROUGH.md) section "What `v2-extended` and `v3-optimized` Would Add" lists these:
+- Dispatch on a background executor with per-partition or per-group queues so slow consumers never block producers.
+- Bound partition capacity with a drop-oldest, reject or block policy, which answers the unbounded memory growth noted in [PITFALLS](./PITFALLS.md).
+- Put a `DeliveryStrategy` behind at-most-once and at-least-once delivery, with retries, acknowledgments and dead-letter routing.
+- Give each partition to one active consumer per group and rebalance on join or leave, keeping per-partition order.
+- Add consumer lag metrics, throughput counters, shutdown and drain hooks, and a `StorageStrategy` for disk-backed or compacted logs.
