@@ -27,6 +27,11 @@
 - **[ ] Readability**: Is the code clean, well-named, and easy to follow?
 - **[ ] Testing**: Are there comprehensive tests demonstrating pub-sub, consumer groups, and thread safety? (Tests must pass).
 
+## Scoring Tips
+- Check the arithmetic of delivery: with two groups of two consumers and 10 messages, the total deliveries are 20 (10 per group), not 40 and not 10.
+- A faulty consumer that throws during `consume()` should cost only its own delivery. Treat a crash of the broker as a failure of section 4.
+- The sections weigh 30%, 25%, 25%, 10% and 10%, so concurrency counts as much as object design.
+
 ## Cross-links
 - [Problem](./PROBLEM.md)
 - [Approach](./APPROACH.md)

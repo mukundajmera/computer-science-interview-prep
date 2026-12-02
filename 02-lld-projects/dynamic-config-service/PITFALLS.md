@@ -36,3 +36,13 @@
   2. The `UserContext` does not have a `country` key.
   3. Code hits `NullPointerException` (Java) or unhandled `KeyError` (Python).
   4. Evaluation fails completely rather than returning the `defaultVariant`.
+
+## 5. Assuming Every Version Rejects Stale Updates
+- **Failure Trace**: Two writers publish version 5 and version 4 of a flag in the wrong order, and the older one lands last.
+- **Why a candidate makes it**: The docs describe version checks, so the code is assumed to do it everywhere. In the repo, the Java `DynamicConfigService` rejects a version that is not greater than the current one, while the Python `ConfigEngine.update_flag` does not compare versions.
+- **How to notice it**: A test that updates with an older version and expects the old value to stay.
+- **Fix**: Compare versions in the single place that swaps the snapshot, and say which layer owns it.
+
+## 6. Notifying Listeners Inside the Update Path
+- **Failure Trace**: In the v3 Python `update_flag`, listeners are called after the swap on the same thread, so one slow listener delays the next update.
+- **Fix**: Hand notifications to a worker, as `APPROACH.md` advises.

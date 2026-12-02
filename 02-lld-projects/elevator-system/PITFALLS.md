@@ -50,6 +50,12 @@ Common failure patterns and what to do instead.
 
 ---
 
+## 8. Penalising Direction Too Weakly in Scoring
+- **Pitfall**: Adding a small penalty for an opposite-direction car, so it still wins on distance.
+- **Why a candidate does it**: Distance is easy to compute and the penalty looks like a detail.
+- **How to notice**: With 20 floors, a car at floor 3 moving up that is called to floor 1 going down scores 2 + 20 = 22 in the v3 Python `get_best_elevator`, which loses to an idle car at floor 10 (distance 9). A penalty of 1 would pick the wrong car.
+- **Better**: Make the penalty large enough to reflect a full trip, as the v3 code does with the floor count.
+
 ## Quick Self-Check Before You Present
 
 1. Can you swap dispatch logic without changing `Elevator`?

@@ -20,6 +20,17 @@
 - **[L4] Intuitive Minimum Example**: Lock-free evaluation via replacing the entire `FeatureFlag` instance during updates instead of in-place mutation.
 - **[L5] Trade-offs**: Highlights read/write separation via `ConcurrentHashMap` or explicit read/write locks, preventing contention during frequent access.
 
+## Beyond L5: What a Strong Answer Adds
+- **Percentage Rollouts**: states the bucket rule exactly (MD5 over the UTF-8 bytes of `userId:flagKey`, non-negative, modulo 100) and shows that bucket 17 falls inside a 20% range, so the answer is reproducible in any language.
+- **Change Listeners**: says who owns the stale-update check. The Java `DynamicConfigService` compares versions; the Python `ConfigEngine` does not, and a strong answer notices the difference instead of assuming parity.
+- **Correctness Invariants**: names the three evaluation invariants in `APPROACH.md` (override first, stable bucket, failure ends at the default) and has a test for each.
+- **Weak signal**: the answer calls a random draw per request a "rollout".
+
+## Quick Probes for the Interviewer
+1. A user has no `country` attribute and a rule checks `country == "US"`. A good answer returns the default variant and does not throw (see `PITFALLS.md`, pitfall 4).
+2. Two updates arrive out of order. Ask which layer rejects the older one, and how the candidate would test it.
+3. A listener blocks for 5 seconds. Ask what that does to the next update (see `PITFALLS.md`, pitfall 2), and where notification should run instead.
+
 ## Reading Path
 **Beginner**: Start at [CODE-WALKTHROUGH.md](CODE-WALKTHROUGH.md) (v1-basic/v2-extended).  
 **Senior**: See [STRONG-ANSWER.md](STRONG-ANSWER.md) for 45-minute pacing and scale.  

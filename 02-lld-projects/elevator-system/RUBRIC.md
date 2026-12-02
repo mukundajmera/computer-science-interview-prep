@@ -47,6 +47,8 @@ Use this rubric to score solution quality consistently across design depth, corr
 
 ---
 
+Quick check on a 20-floor building: an elevator at floor 3 moving up and a call to floor 1 going down should score worse than an idle car at floor 10. A candidate who gets this right is using direction, not only distance.
+
 ## Hard Gates (Failing Any Gate Caps Score)
 
 1. No clear separation between dispatch and elevator movement logic.
