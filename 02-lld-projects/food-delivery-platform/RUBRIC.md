@@ -50,3 +50,12 @@ Rubric band thresholds are rubric artifacts that steer scoring conversations, no
 A beginner models the happy path and calls the edge cases "error handling". A Staff candidate designs from the invariants: linear states, atomic assignment, at-most-once release, exact totals, and then the happy path is just the trace where nothing goes wrong.
 Use the probes to separate pattern-naming from invariant-keeping; the first is rehearsed, the second is not.
 Weight dimension 3 highest in practice; it is where the races live.
+
+## Cross-links
+- [Problem](./PROBLEM.md)
+- [Approach](./APPROACH.md)
+- [Design](./DESIGN.md)
+- [Follow-ups](./FOLLOW-UPS.md)
+- [Pitfalls](./PITFALLS.md)
+- [Strong answer](./STRONG-ANSWER.md)
+- [Code walkthrough](./CODE-WALKTHROUGH.md)
