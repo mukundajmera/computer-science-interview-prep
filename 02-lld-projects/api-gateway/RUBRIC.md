@@ -51,3 +51,12 @@ Rubric scores and band thresholds are rubric artifacts that steer the evaluation
 
 ## Beginner vs Staff
 A beginner chains if-statements around a proxy call. A Staff candidate designs the attribution rules first: which outcomes count against the backend, which against the client, which against the gateway, and then the breaker, the limiter, and the filters are just the enforcement of those rules.
+
+## Cross-links
+- [Problem](./PROBLEM.md)
+- [Approach](./APPROACH.md)
+- [Design](./DESIGN.md)
+- [Follow-ups](./FOLLOW-UPS.md)
+- [Pitfalls](./PITFALLS.md)
+- [Strong answer](./STRONG-ANSWER.md)
+- [Code walkthrough](./CODE-WALKTHROUGH.md)

@@ -50,3 +50,12 @@ Boundary honesty is binary: a candidate either knows stdlib timeouts are not iso
 
 ## Beginner vs Staff
 A beginner builds a compiler wrapper. A Staff candidate builds a state machine with a queue in front of it, and says the word "simulated" precisely where the security boundary begins.
+
+## Cross-links
+- [Problem](./PROBLEM.md)
+- [Approach](./APPROACH.md)
+- [Design](./DESIGN.md)
+- [Follow-ups](./FOLLOW-UPS.md)
+- [Pitfalls](./PITFALLS.md)
+- [Strong answer](./STRONG-ANSWER.md)
+- [Code walkthrough](./CODE-WALKTHROUGH.md)
