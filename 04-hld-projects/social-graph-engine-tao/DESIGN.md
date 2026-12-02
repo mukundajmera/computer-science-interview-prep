@@ -1,5 +1,21 @@
 # Distributed Social Graph Engine - High-Level Design
 
+## Requirements and Constraints
+
+The full requirements are in [PROBLEM.md](./PROBLEM.md). The targets that shape this design:
+
+| Requirement | Design target |
+|---|---|
+| Read path | `10M` read QPS with `P99 < 5 ms`, served mostly from Follower caches |
+| Write path | `500,000` write QPS with `P99 < 50 ms` |
+| Availability | `99.999%` for reads, including during a regional failover |
+| Consistency | Eventual across replicas, read-your-writes for the user who wrote |
+| Traversal | Point lookups and local `2`-hop traversals, not global graph analytics |
+
+Out of scope: authentication, offline graph analytics such as PageRank, and media storage.
+
+---
+
 ## 1. System Architecture
 
 The system is built on a Two-Tier Cache architecture backed by a horizontally sharded relational database, deeply integrated with an asynchronous replication and invalidation bus.
@@ -163,6 +179,29 @@ For global availability:
 3. **Writes in Replica Regions:** Followers in Region B forward writes to the Leader in Region B. The Leader in Region B *forwards the write cross-region* to the DB Master in Region A.
 4. **Replication:** DB Master (Region A) asynchronously replicates to DB Replicas (Region B).
 5. **Invalidation:** The Invalidation Bus (Wormhole) handles propagating cache updates from the local DB replicas to the local Follower caches.
+
+## Deep Dives
+
+### Deep Dive A: Where the Database Load Really Comes From
+- **Bottleneck:** `10M` read QPS looks like a database problem, but caches absorb most of it.
+- **Sizing:** If Followers serve `99%` of reads, `100,000` reads/s reach the Leaders. Assume the Leaders hit `90%` of those, which sends about `10,000` reads/s to the database. Request collapsing lowers that further for hot keys.
+- **Reading:** Writes dominate the database: all `500,000` write QPS reach it, against about `10,000` reads/s. Shard count and replication are sized for writes, and the cache tiers exist to protect the write path from read storms.
+- **Trade-off accepted:** The Follower hit ratio is the lever. Dropping from `99%` to `98%` doubles the Leader load, so a cold Follower fleet after a deploy is the main risk.
+
+### Deep Dive B: Supernode Bucket Sizing
+- **Bottleneck:** One account with `100 million` followers has an edge list of about `4 GB` (`100M x 40 B`), too large for a single shard to serve and cache.
+- **Chosen pattern:** Split the list over `M` buckets by `hash(id1, id2) % M`. With `M = 64`, each bucket holds about `1.6 million` edges, roughly `62 MB`.
+- **Tail effect:** A scatter-gather over all `64` buckets is slow more often than one query. If each shard is slow `1%` of the time, at least one of `64` is slow in `1 - 0.99^64`, about `47%` of requests.
+- **Optimization (not in the baseline):** "Get `50` random followers" does not need every bucket. Sampling `8` buckets cuts that chance to about `8%` (`1 - 0.99^8`) and still returns `50` edges.
+- **Trade-off accepted:** Point lookups stay `O(1)`. Counting all followers needs a maintained counter, not a scatter-gather.
+
+### Deep Dive C: Cross-Region Writes and the Write Target
+- **Bottleneck:** In a replica region, a write is forwarded to the primary region's database master before it returns.
+- **Effect:** The `P99 < 50 ms` write target holds in the primary region. In a replica region it grows by the cross-region round trip, which is a scenario assumption of `40-150 ms`, so the target is out of reach there unless the round trip is under about `40 ms`.
+- **Chosen pattern:** The local Follower updates its cache on commit, which keeps read-your-writes for the writer. Other users see the edge after replication and invalidation.
+- **Trade-off accepted:** Replica-region writers wait longer than the target in exchange for a single write master and no cross-region conflict resolution.
+
+---
 
 ## 9. Cross-Links
 - [PROBLEM.md](./PROBLEM.md)
