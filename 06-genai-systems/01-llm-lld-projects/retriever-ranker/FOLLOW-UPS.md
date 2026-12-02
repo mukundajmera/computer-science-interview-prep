@@ -26,3 +26,16 @@
 - [Problem statement](./PROBLEM.md)
 - [Design details](./DESIGN.md)
 - [Approach & Patterns](./APPROACH.md)
+
+## Level expectations
+
+- **Mid-level**: separate retriever and ranker interfaces, a working alpha-weighted hybrid, and clear tie handling.
+- **Senior**: score normalization before weighting (or a switch to Reciprocal Rank Fusion), concurrent dense and sparse retrieval, and a way to explain why a result ranked first.
+- **Staff**: an approximate nearest neighbor path for corpora that do not fit in memory, a query-dependent alpha, and a cross-encoder re-ranking stage with a latency and cost budget.
+
+## Questions to ask back
+
+- "How large is the corpus, and does it fit in memory?"
+- "Do dense and sparse scores come from sources we can calibrate, or should we rank by position instead?"
+- "Is a fixed alpha enough, or do query types differ enough to need a dynamic one?"
+- "Must results be explainable to end users, or only to engineers?"
