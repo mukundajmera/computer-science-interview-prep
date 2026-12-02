@@ -311,6 +311,29 @@ sequenceDiagram
 
 ---
 
+## 🔍 Deep Dives
+
+### Deep Dive A: Quorum Math and Availability
+- **Bottleneck:** `N = 3` replicas give three consistency levels, and each has a different failure cost.
+- **Scenario assumption:** Each replica is up `99.9%` of the time and failures are independent. AZ placement makes this plausible but correlated outages are ignored.
+- **Result:** `ONE` fails only if all three are down: `1 - 0.001^3 ~ 99.9999999%`. `QUORUM` needs two of three: `3p^2(1-p) + p^3 ~ 99.9997%`. `ALL` needs every replica: `p^3 ~ 99.70%`.
+- **Reading:** Moving from `QUORUM` to `ALL` turns about `3` failed requests per million into about `3,000`. That is why `ALL` is reserved for rare, freshness-critical reads.
+- **Sloppy quorum caveat:** A hinted write on `Node 4` counts toward availability but not toward overlap. `R + W > N` only guarantees freshness when both quorums are made of primary replicas.
+
+### Deep Dive B: Vector Clock Pruning
+- **Bottleneck:** Each coordinator that touches a key adds an entry, so clocks grow without a cap.
+- **Chosen pattern:** Cap at `10` entries and drop the oldest by timestamp.
+- **What pruning can cost:** A dropped entry can make a newer version look concurrent with an older one. The result is an extra sibling the client must merge. It does not discard a write.
+- **Trade-off accepted:** Slightly more client merges in exchange for bounded metadata. If sibling rates climb, route writes for a key through its first replica so fewer nodes touch the clock.
+
+### Deep Dive C: Read Amplification and Bloom Filters
+- **Bottleneck:** An LSM read may check the MemTable and several SSTables, and each file check can cost an NVMe seek.
+- **Sizing:** `10^10` keys times `3` replicas over `30` nodes is `10^9` keys per node. A Bloom filter at a `1%` false-positive rate needs `-ln(0.01) / (ln 2)^2 ~ 9.6` bits per key, so about `1.2 GB` per node. That fits in the `64 GB` of RAM per node.
+- **Effect:** For a key absent from a file, the filter avoids the seek `99%` of the time. A read that must look at five overlapping files does about `0.05` wasted seeks instead of `5`.
+- **Trade-off accepted:** Leveled compaction keeps overlapping files low but writes the same data more times. Size-tiered compaction writes less but leaves more files per read. Pick leveled for this `80%` read mix.
+
+---
+
 ## 7. ⚖️ Trade-offs and Decisions
 
 | Decision | Option Chosen | Alternative | Why Chosen Now | Revisit Trigger |
