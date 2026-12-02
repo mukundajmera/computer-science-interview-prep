@@ -215,7 +215,7 @@ Small sorted sets use the same listpack optimization. However, large sorted sets
 ## 14. Advanced Clustering and Sharding Strategies
 
 ### The Gossip Protocol Lifecycle
-Redis Cluster does not rely on a central coordinator like Zookeeper or etcd. Instead, it uses a decentralized Gossip protocol over a dedicated cluster bus (typically client port + 10000).
+Redis Cluster does not rely on a central coordinator like ZooKeeper or etcd. Instead, it uses a decentralized Gossip protocol over a dedicated cluster bus (typically client port + 10000).
 - **Meet**: Nodes are introduced using `CLUSTER MEET`.
 - **Ping/Pong**: Nodes constantly exchange Ping packets containing information about themselves and a few randomly selected known nodes.
 - **State Propagation**: This propagates the slot map, node states (master/replica), and failure information.

@@ -617,7 +617,7 @@ erDiagram
 
 | Component | Technology | Notes |
 |-----------|------------|-------|
-| WebSocket Server | **FastAPI** + **websockets** or **Starlette** | Native async WebSocket support |
+| WebSocket Server | **FastAPI** + **WebSockets** or **Starlette** | Native async WebSocket support |
 | Message Broker | **aiokafka** or **aio-pika** (RabbitMQ) | Async producers/consumers for message fan-out |
 | Presence Store | **redis-py** (async) | Pub/Sub for real-time presence updates |
 | Metadata DB | **asyncpg** (PostgreSQL) | User profiles, contacts, group metadata |

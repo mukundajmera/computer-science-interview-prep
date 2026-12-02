@@ -1,6 +1,6 @@
 # Real-Time Voice Assistant: Problem Statement
 
-## Problem Overview
+## Problem Statement
 
 Design a high-level architecture for a real-time conversational voice assistant that supports natural, low-latency spoken dialogue, mid-sentence user interruptions (barge-in), and high concurrent call volume over unpredictable consumer networks.
 

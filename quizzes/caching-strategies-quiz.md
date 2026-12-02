@@ -39,7 +39,7 @@ In Redis, which feature helps to prevent historically popular keys from dominati
 How does Redis Cluster map keys to specific nodes?
 - A) By using a consistent hashing ring directly
 - B) By using exactly 16,384 hash slots based on `CRC16(key) mod 16384`
-- C) By relying on an external Zookeeper or etcd coordinator
+- C) By relying on an external ZooKeeper or etcd coordinator
 - D) By assigning keys to nodes alphabetically
 
 ### Question 7

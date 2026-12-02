@@ -369,7 +369,7 @@ Front: Which health signals indicate the reconciliation loop is falling behind i
 Front: What does a safe degraded mode look like when an exchange adapter is unavailable?
 
 ### Card 103
-Front: For collaborative editors, why doesn’t websocket delivery order alone guarantee correctness?
+Front: For collaborative editors, why doesn’t WebSocket delivery order alone guarantee correctness?
 
 ### Card 104
 Front: How do base-version and operation IDs enable safe transform/rebase behavior?

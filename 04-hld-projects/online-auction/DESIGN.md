@@ -99,7 +99,7 @@ Primary bid correctness lives in `auction_head` plus append-only `bid_event`. Se
 2. Bid coordinator validates auction status, close time, amount, reserve/min increment, bidder eligibility, and payload hash.
 3. Insert/fetch `bid_idempotency`; replay prior response for exact duplicate.
 4. Execute one per-auction conditional transaction: update `auction_head` from version N to N+1 and append `bid_event(auction_id, bid_seq=N+1)`.
-5. Publish outbox/event-log message for projections, websocket updates, notifications, and fraud/risk analytics.
+5. Publish outbox/event-log message for projections, WebSocket updates, notifications, and fraud/risk analytics.
 
 ### Close/finalization path
 1. Close scanner reads `auction(status=live, close_at <= now)` by index.
@@ -138,7 +138,7 @@ Primary bid correctness lives in `auction_head` plus append-only `bid_event`. Se
 ## 8. Observability, rollout, and rollback
 
 ### Observability
-- Metrics: bid accept/reject rate, p50/p95/p99 bid latency, conditional-write conflict rate, hot-auction queue depth, close-finalization lag, projection lag, websocket fanout lag, DLQ count.
+- Metrics: bid accept/reject rate, p50/p95/p99 bid latency, conditional-write conflict rate, hot-auction queue depth, close-finalization lag, projection lag, WebSocket fanout lag, DLQ count.
 - Logs/traces: propagate `request_id`, `auction_id`, `bid_id`, `bid_seq`, `idempotency_key_hash`, and `auction_version`.
 - Alerts: accepted-bid event missing, duplicate bid sequence, close lag over SLA, projection lag over freshness target, write quorum unavailable, or high `bid_too_low` spikes suggesting stale clients.
 

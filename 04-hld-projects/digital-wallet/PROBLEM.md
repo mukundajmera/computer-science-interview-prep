@@ -1,6 +1,6 @@
 # Digital Wallet & Transactional Ledger - Problem Statement
 
-## Problem Context
+## Problem Statement
 Design a digital wallet system and transactional ledger that allows users to securely store funds and transfer balances between accounts. This system forms the financial core of payment gateways, banking apps, and e-commerce platforms. 
 
 The system must handle an exceptionally high volume of transactions while maintaining absolute correctness. Because it deals with money, data loss, double-spending, and inconsistent states are strictly unacceptable.

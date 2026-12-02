@@ -144,7 +144,7 @@ Agents/SDK -> Ingestion Gateway -> Kafka (Buffer) -> TSDB Writer -> Hot Store (L
 - **Guarantee retained:** At-least-once processing for ingestion. Due to timestamp-based idempotent chunk insertion, duplicate samples are discarded, providing exactly-once semantics for stored data.
 
 #### Failure Trace 2: Alert Evaluator Outage
-- **Who owns state:** The stream evaluation worker pool checkpoints rule evaluation state (e.g., `(rule_id, window_start)`) to a coordination store (like Redis or Zookeeper).
+- **Who owns state:** The stream evaluation worker pool checkpoints rule evaluation state (e.g., `(rule_id, window_start)`) to a coordination store (like Redis or ZooKeeper).
 - **Timeout/Replay:** If an evaluator worker fails, a new worker is assigned the rule partition. It reads the last evaluated window and queries the TSDB for the missed windows.
 - **Guarantee retained:** Alert rule state is preserved and missed windows are evaluated upon recovery. Deduplication via alert fingerprints suppresses duplicate notifications to the router.
 

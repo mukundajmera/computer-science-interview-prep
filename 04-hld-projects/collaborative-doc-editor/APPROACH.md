@@ -8,14 +8,14 @@
 
 ## 2. Estimate Scale
 
-- Active sessions and websocket counts.
+- Active sessions and WebSocket counts.
 - Per-document operation rate at peak collaboration.
 - Snapshot frequency and storage growth assumptions.
 
 ## 3. Define Entities and Protocol
 
 - Entities: `Document`, `Operation`, `SessionMember`, `Snapshot`.
-- Protocol: websocket operation frames with monotonic operation IDs.
+- Protocol: WebSocket operation frames with monotonic operation IDs.
 
 ## 4. Architecture
 

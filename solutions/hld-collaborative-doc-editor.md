@@ -28,7 +28,7 @@
 
 ## Phase 2 — Capacity (5 min)
 
-- Millions of websocket connections.
+- Millions of WebSocket connections.
 - Billions of stored documents.
 - High skew by active document.
 
