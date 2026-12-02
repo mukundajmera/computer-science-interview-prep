@@ -25,22 +25,22 @@ These docs are under the word floor the repository sets for their type (400 word
 Docs below the floor (live output of `python3 -B scripts/check_doc_depth.py` for these files):
 
 ### `02-lld-projects/movie-ticket-booking`
-- `02-lld-projects/movie-ticket-booking/DESIGN.md`: 327 words now, floor 400, so add at least 73 words (aim for 133 more). Cover: components and responsibilities, data flow, data model, scaling and failure handling, trade-offs, small worked numbers.
-- `02-lld-projects/movie-ticket-booking/FOLLOW-UPS.md`: 143 words now, floor 400, so add at least 257 words (aim for 317 more). Cover: follow-up questions an interviewer asks next, each with a short strong-answer outline and the trade-off to name.
-- `02-lld-projects/movie-ticket-booking/PITFALLS.md`: 125 words now, floor 400, so add at least 275 words (aim for 335 more). Cover: 6 to 10 concrete mistakes: what goes wrong, why a candidate makes the mistake, how to notice it, the fix.
-- `02-lld-projects/movie-ticket-booking/RUBRIC.md`: 143 words now, floor 400, so add at least 257 words (aim for 317 more). Cover: scoring criteria with what a weak, solid and strong answer looks like for each criterion.
+- `02-lld-projects/movie-ticket-booking/DESIGN.md`: 327 words now, floor 400, so add at least 73 words (aim for 133 more). Cover: components and responsibilities, data flow, data model, scaling and failure handling, trade-offs, small worked numbers. Style reference (same doc type, not thin): the unit's other docs.
+- `02-lld-projects/movie-ticket-booking/FOLLOW-UPS.md`: 143 words now, floor 400, so add at least 257 words (aim for 317 more). Cover: follow-up questions an interviewer asks next, each with a short strong-answer outline and the trade-off to name. Style reference (same doc type, not thin): the unit's other docs.
+- `02-lld-projects/movie-ticket-booking/PITFALLS.md`: 125 words now, floor 400, so add at least 275 words (aim for 335 more). Cover: 6 to 10 concrete mistakes: what goes wrong, why a candidate makes the mistake, how to notice it, the fix. Style reference (same doc type, not thin): the unit's other docs.
+- `02-lld-projects/movie-ticket-booking/RUBRIC.md`: 143 words now, floor 400, so add at least 257 words (aim for 317 more). Cover: scoring criteria with what a weak, solid and strong answer looks like for each criterion. Style reference (same doc type, not thin): the unit's other docs.
 - Read first (these exist): `02-lld-projects/movie-ticket-booking/PROBLEM.md`, `02-lld-projects/movie-ticket-booking/APPROACH.md`, `02-lld-projects/movie-ticket-booking/DESIGN.md`, `02-lld-projects/movie-ticket-booking/CODE-WALKTHROUGH.md`, `02-lld-projects/movie-ticket-booking/STRONG-ANSWER.md`, `02-lld-projects/movie-ticket-booking/java`, `02-lld-projects/movie-ticket-booking/python`.
 
 ### `02-lld-projects/multi-policy-cache`
-- `02-lld-projects/multi-policy-cache/DESIGN.md`: 336 words now, floor 400, so add at least 64 words (aim for 124 more). Cover: components and responsibilities, data flow, data model, scaling and failure handling, trade-offs, small worked numbers.
-- `02-lld-projects/multi-policy-cache/PROBLEM.md`: 303 words now, floor 400, so add at least 97 words (aim for 157 more). Cover: scope, users, numbered functional requirements, non-functional targets, constraints, what is out of scope, two or three concrete example scenarios.
+- `02-lld-projects/multi-policy-cache/DESIGN.md`: 336 words now, floor 400, so add at least 64 words (aim for 124 more). Cover: components and responsibilities, data flow, data model, scaling and failure handling, trade-offs, small worked numbers. Style reference (same doc type, not thin): the unit's other docs.
+- `02-lld-projects/multi-policy-cache/PROBLEM.md`: 303 words now, floor 400, so add at least 97 words (aim for 157 more). Cover: scope, users, numbered functional requirements, non-functional targets, constraints, what is out of scope, two or three concrete example scenarios. Style reference (same doc type, not thin): the unit's other docs.
 - Read first (these exist): `02-lld-projects/multi-policy-cache/PROBLEM.md`, `02-lld-projects/multi-policy-cache/APPROACH.md`, `02-lld-projects/multi-policy-cache/DESIGN.md`, `02-lld-projects/multi-policy-cache/CODE-WALKTHROUGH.md`, `02-lld-projects/multi-policy-cache/STRONG-ANSWER.md`, `02-lld-projects/multi-policy-cache/java`, `02-lld-projects/multi-policy-cache/python`.
 
 ### `02-lld-projects/notification-service`
-- `02-lld-projects/notification-service/DESIGN.md`: 165 words now, floor 400, so add at least 235 words (aim for 295 more). Cover: components and responsibilities, data flow, data model, scaling and failure handling, trade-offs, small worked numbers.
+- `02-lld-projects/notification-service/DESIGN.md`: 165 words now, floor 400, so add at least 235 words (aim for 295 more). Cover: components and responsibilities, data flow, data model, scaling and failure handling, trade-offs, small worked numbers. Style reference (same doc type, not thin): the unit's other docs.
 - Read first (these exist): `02-lld-projects/notification-service/PROBLEM.md`, `02-lld-projects/notification-service/APPROACH.md`, `02-lld-projects/notification-service/DESIGN.md`, `02-lld-projects/notification-service/CODE-WALKTHROUGH.md`, `02-lld-projects/notification-service/STRONG-ANSWER.md`, `02-lld-projects/notification-service/java`, `02-lld-projects/notification-service/python`.
 
-Checker source: `scripts/check_doc_depth.py`. Style reference: any doc of the same type in a unit that is not listed as thin, for example the same file name in `02-lld-projects/ad-click-aggregator` or a sibling unit you find with `ls`.
+Checker source: `scripts/check_doc_depth.py`.
 
 ## Steps
 1. Read the unit first. Write only what is true for this unit's design and code.
@@ -64,7 +64,25 @@ Checker source: `scripts/check_doc_depth.py`. Style reference: any doc of the sa
 Task checks:
 
 T1. `python3 -B scripts/check_doc_depth.py | grep -E '02\-lld\-projects/movie\-ticket\-booking/DESIGN\.md|02\-lld\-projects/movie\-ticket\-booking/FOLLOW\-UPS\.md|02\-lld\-projects/movie\-ticket\-booking/PITFALLS\.md|02\-lld\-projects/movie\-ticket\-booking/RUBRIC\.md|02\-lld\-projects/multi\-policy\-cache/DESIGN\.md|02\-lld\-projects/multi\-policy\-cache/PROBLEM\.md|02\-lld\-projects/notification\-service/DESIGN\.md'` -> no output.
-T2. `python3 -B scripts/check_doc_duplication.py | grep -E '02\-lld\-projects/movie\-ticket\-booking/DESIGN\.md|02\-lld\-projects/movie\-ticket\-booking/FOLLOW\-UPS\.md|02\-lld\-projects/movie\-ticket\-booking/PITFALLS\.md|02\-lld\-projects/movie\-ticket\-booking/RUBRIC\.md|02\-lld\-projects/multi\-policy\-cache/DESIGN\.md|02\-lld\-projects/multi\-policy\-cache/PROBLEM\.md|02\-lld\-projects/notification\-service/DESIGN\.md'` -> no output (do not create a new repeated paragraph in these files).
+T2. Run this and expect no output (it lists any repeated paragraph that touches your files):
+
+```bash
+python3 -B - <<'PY'
+import re, sys
+sys.dont_write_bytecode = True
+sys.path.insert(0, 'scripts')
+from pathlib import Path
+import check_doc_duplication as d
+root = Path('.').resolve(); seen = {}
+for p in d.markdown_files(root):
+    rel = p.relative_to(root).as_posix()
+    for para in d.paragraphs(p.read_text(encoding='utf-8')):
+        if len(para.split()) >= 40: seen.setdefault(para, set()).add(rel)
+pat = re.compile(r'02\-lld\-projects/movie\-ticket\-booking/DESIGN\.md|02\-lld\-projects/movie\-ticket\-booking/FOLLOW\-UPS\.md|02\-lld\-projects/movie\-ticket\-booking/PITFALLS\.md|02\-lld\-projects/movie\-ticket\-booking/RUBRIC\.md|02\-lld\-projects/multi\-policy\-cache/DESIGN\.md|02\-lld\-projects/multi\-policy\-cache/PROBLEM\.md|02\-lld\-projects/notification\-service/DESIGN\.md')
+for para, docs in seen.items():
+    if len(docs) > 2 and any(pat.search(x) for x in docs): print(sorted(docs)[:6], para[:80])
+PY
+```
 
 Common checks (run these as well as the task checks above):
 
@@ -80,4 +98,4 @@ Every listed doc is at or above its floor and passes the checks, with original c
 
 
 ## If you cannot finish
-Open no half-done PR. Report which input rows you finished, which you did not, and why, under `Not done / follow-ups` in the PR body. A task is split in two rather than rushed: if your change would pass about 1,500 changed lines, stop and report which part to split.
+Open no half-done PR. Report which input rows you finished, which you did not, and why, under `Not done / follow-ups` in the PR body. A task is split in two rather than rushed: if your change would pass about 1,500 added or modified lines (pure deletions do not count), stop and report which part to split.

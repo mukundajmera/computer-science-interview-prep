@@ -25,19 +25,19 @@ These docs are under the word floor the repository sets for their type (400 word
 Docs below the floor (live output of `python3 -B scripts/check_doc_depth.py` for these files):
 
 ### `02-lld-projects/stack-overflow`
-- `02-lld-projects/stack-overflow/DESIGN.md`: 164 words now, floor 400, so add at least 236 words (aim for 296 more). Cover: components and responsibilities, data flow, data model, scaling and failure handling, trade-offs, small worked numbers.
-- `02-lld-projects/stack-overflow/FOLLOW-UPS.md`: 151 words now, floor 400, so add at least 249 words (aim for 309 more). Cover: follow-up questions an interviewer asks next, each with a short strong-answer outline and the trade-off to name.
-- `02-lld-projects/stack-overflow/PITFALLS.md`: 181 words now, floor 400, so add at least 219 words (aim for 279 more). Cover: 6 to 10 concrete mistakes: what goes wrong, why a candidate makes the mistake, how to notice it, the fix.
-- `02-lld-projects/stack-overflow/PROBLEM.md`: 297 words now, floor 400, so add at least 103 words (aim for 163 more). Cover: scope, users, numbered functional requirements, non-functional targets, constraints, what is out of scope, two or three concrete example scenarios.
-- `02-lld-projects/stack-overflow/RUBRIC.md`: 203 words now, floor 400, so add at least 197 words (aim for 257 more). Cover: scoring criteria with what a weak, solid and strong answer looks like for each criterion.
+- `02-lld-projects/stack-overflow/DESIGN.md`: 164 words now, floor 400, so add at least 236 words (aim for 296 more). Cover: components and responsibilities, data flow, data model, scaling and failure handling, trade-offs, small worked numbers. Style reference (same doc type, not thin): the unit's other docs.
+- `02-lld-projects/stack-overflow/FOLLOW-UPS.md`: 151 words now, floor 400, so add at least 249 words (aim for 309 more). Cover: follow-up questions an interviewer asks next, each with a short strong-answer outline and the trade-off to name. Style reference (same doc type, not thin): the unit's other docs.
+- `02-lld-projects/stack-overflow/PITFALLS.md`: 181 words now, floor 400, so add at least 219 words (aim for 279 more). Cover: 6 to 10 concrete mistakes: what goes wrong, why a candidate makes the mistake, how to notice it, the fix. Style reference (same doc type, not thin): the unit's other docs.
+- `02-lld-projects/stack-overflow/PROBLEM.md`: 297 words now, floor 400, so add at least 103 words (aim for 163 more). Cover: scope, users, numbered functional requirements, non-functional targets, constraints, what is out of scope, two or three concrete example scenarios. Style reference (same doc type, not thin): the unit's other docs.
+- `02-lld-projects/stack-overflow/RUBRIC.md`: 203 words now, floor 400, so add at least 197 words (aim for 257 more). Cover: scoring criteria with what a weak, solid and strong answer looks like for each criterion. Style reference (same doc type, not thin): the unit's other docs.
 - Read first (these exist): `02-lld-projects/stack-overflow/PROBLEM.md`, `02-lld-projects/stack-overflow/APPROACH.md`, `02-lld-projects/stack-overflow/DESIGN.md`, `02-lld-projects/stack-overflow/CODE-WALKTHROUGH.md`, `02-lld-projects/stack-overflow/STRONG-ANSWER.md`, `02-lld-projects/stack-overflow/java`, `02-lld-projects/stack-overflow/python`.
 
 ### `02-lld-projects/task-planner`
-- `02-lld-projects/task-planner/DESIGN.md`: 59 words now, floor 400, so add at least 341 words (aim for 401 more). Cover: components and responsibilities, data flow, data model, scaling and failure handling, trade-offs, small worked numbers.
-- `02-lld-projects/task-planner/PROBLEM.md`: 331 words now, floor 400, so add at least 69 words (aim for 129 more). Cover: scope, users, numbered functional requirements, non-functional targets, constraints, what is out of scope, two or three concrete example scenarios.
+- `02-lld-projects/task-planner/DESIGN.md`: 59 words now, floor 400, so add at least 341 words (aim for 401 more). Cover: components and responsibilities, data flow, data model, scaling and failure handling, trade-offs, small worked numbers. Style reference (same doc type, not thin): the unit's other docs.
+- `02-lld-projects/task-planner/PROBLEM.md`: 331 words now, floor 400, so add at least 69 words (aim for 129 more). Cover: scope, users, numbered functional requirements, non-functional targets, constraints, what is out of scope, two or three concrete example scenarios. Style reference (same doc type, not thin): the unit's other docs.
 - Read first (these exist): `02-lld-projects/task-planner/PROBLEM.md`, `02-lld-projects/task-planner/APPROACH.md`, `02-lld-projects/task-planner/DESIGN.md`, `02-lld-projects/task-planner/CODE-WALKTHROUGH.md`, `02-lld-projects/task-planner/STRONG-ANSWER.md`, `02-lld-projects/task-planner/java`, `02-lld-projects/task-planner/python`.
 
-Checker source: `scripts/check_doc_depth.py`. Style reference: any doc of the same type in a unit that is not listed as thin, for example the same file name in `02-lld-projects/ad-click-aggregator` or a sibling unit you find with `ls`.
+Checker source: `scripts/check_doc_depth.py`.
 
 ## Steps
 1. Read the unit first. Write only what is true for this unit's design and code.
@@ -61,7 +61,25 @@ Checker source: `scripts/check_doc_depth.py`. Style reference: any doc of the sa
 Task checks:
 
 T1. `python3 -B scripts/check_doc_depth.py | grep -E '02\-lld\-projects/stack\-overflow/DESIGN\.md|02\-lld\-projects/stack\-overflow/FOLLOW\-UPS\.md|02\-lld\-projects/stack\-overflow/PITFALLS\.md|02\-lld\-projects/stack\-overflow/PROBLEM\.md|02\-lld\-projects/stack\-overflow/RUBRIC\.md|02\-lld\-projects/task\-planner/DESIGN\.md|02\-lld\-projects/task\-planner/PROBLEM\.md'` -> no output.
-T2. `python3 -B scripts/check_doc_duplication.py | grep -E '02\-lld\-projects/stack\-overflow/DESIGN\.md|02\-lld\-projects/stack\-overflow/FOLLOW\-UPS\.md|02\-lld\-projects/stack\-overflow/PITFALLS\.md|02\-lld\-projects/stack\-overflow/PROBLEM\.md|02\-lld\-projects/stack\-overflow/RUBRIC\.md|02\-lld\-projects/task\-planner/DESIGN\.md|02\-lld\-projects/task\-planner/PROBLEM\.md'` -> no output (do not create a new repeated paragraph in these files).
+T2. Run this and expect no output (it lists any repeated paragraph that touches your files):
+
+```bash
+python3 -B - <<'PY'
+import re, sys
+sys.dont_write_bytecode = True
+sys.path.insert(0, 'scripts')
+from pathlib import Path
+import check_doc_duplication as d
+root = Path('.').resolve(); seen = {}
+for p in d.markdown_files(root):
+    rel = p.relative_to(root).as_posix()
+    for para in d.paragraphs(p.read_text(encoding='utf-8')):
+        if len(para.split()) >= 40: seen.setdefault(para, set()).add(rel)
+pat = re.compile(r'02\-lld\-projects/stack\-overflow/DESIGN\.md|02\-lld\-projects/stack\-overflow/FOLLOW\-UPS\.md|02\-lld\-projects/stack\-overflow/PITFALLS\.md|02\-lld\-projects/stack\-overflow/PROBLEM\.md|02\-lld\-projects/stack\-overflow/RUBRIC\.md|02\-lld\-projects/task\-planner/DESIGN\.md|02\-lld\-projects/task\-planner/PROBLEM\.md')
+for para, docs in seen.items():
+    if len(docs) > 2 and any(pat.search(x) for x in docs): print(sorted(docs)[:6], para[:80])
+PY
+```
 
 Common checks (run these as well as the task checks above):
 
@@ -77,4 +95,4 @@ Every listed doc is at or above its floor and passes the checks, with original c
 
 
 ## If you cannot finish
-Open no half-done PR. Report which input rows you finished, which you did not, and why, under `Not done / follow-ups` in the PR body. A task is split in two rather than rushed: if your change would pass about 1,500 changed lines, stop and report which part to split.
+Open no half-done PR. Report which input rows you finished, which you did not, and why, under `Not done / follow-ups` in the PR body. A task is split in two rather than rushed: if your change would pass about 1,500 added or modified lines (pure deletions do not count), stop and report which part to split.

@@ -25,28 +25,28 @@ These docs are under the word floor the repository sets for their type (400 word
 Docs below the floor (live output of `python3 -B scripts/check_doc_depth.py` for these files):
 
 ### `06-genai-systems/01-llm-lld-projects/context-window-manager`
-- `06-genai-systems/01-llm-lld-projects/context-window-manager/DESIGN.md`: 339 words now, floor 400, so add at least 61 words (aim for 121 more). Cover: components and responsibilities, data flow, data model, scaling and failure handling, trade-offs, small worked numbers.
-- `06-genai-systems/01-llm-lld-projects/context-window-manager/PITFALLS.md`: 296 words now, floor 400, so add at least 104 words (aim for 164 more). Cover: 6 to 10 concrete mistakes: what goes wrong, why a candidate makes the mistake, how to notice it, the fix.
-- `06-genai-systems/01-llm-lld-projects/context-window-manager/RUBRIC.md`: 314 words now, floor 400, so add at least 86 words (aim for 146 more). Cover: scoring criteria with what a weak, solid and strong answer looks like for each criterion.
+- `06-genai-systems/01-llm-lld-projects/context-window-manager/DESIGN.md`: 339 words now, floor 400, so add at least 61 words (aim for 121 more). Cover: components and responsibilities, data flow, data model, scaling and failure handling, trade-offs, small worked numbers. Style reference (same doc type, not thin): the unit's other docs.
+- `06-genai-systems/01-llm-lld-projects/context-window-manager/PITFALLS.md`: 296 words now, floor 400, so add at least 104 words (aim for 164 more). Cover: 6 to 10 concrete mistakes: what goes wrong, why a candidate makes the mistake, how to notice it, the fix. Style reference (same doc type, not thin): the unit's other docs.
+- `06-genai-systems/01-llm-lld-projects/context-window-manager/RUBRIC.md`: 314 words now, floor 400, so add at least 86 words (aim for 146 more). Cover: scoring criteria with what a weak, solid and strong answer looks like for each criterion. Style reference (same doc type, not thin): the unit's other docs.
 - Read first (these exist): `06-genai-systems/01-llm-lld-projects/context-window-manager/README.md`, `06-genai-systems/01-llm-lld-projects/context-window-manager/PROBLEM.md`, `06-genai-systems/01-llm-lld-projects/context-window-manager/APPROACH.md`, `06-genai-systems/01-llm-lld-projects/context-window-manager/DESIGN.md`, `06-genai-systems/01-llm-lld-projects/context-window-manager/python`.
 
 ### `06-genai-systems/01-llm-lld-projects/conversation-memory-store`
-- `06-genai-systems/01-llm-lld-projects/conversation-memory-store/PITFALLS.md`: 146 words now, floor 400, so add at least 254 words (aim for 314 more). Cover: 6 to 10 concrete mistakes: what goes wrong, why a candidate makes the mistake, how to notice it, the fix.
+- `06-genai-systems/01-llm-lld-projects/conversation-memory-store/PITFALLS.md`: 146 words now, floor 400, so add at least 254 words (aim for 314 more). Cover: 6 to 10 concrete mistakes: what goes wrong, why a candidate makes the mistake, how to notice it, the fix. Style reference (same doc type, not thin): the unit's other docs.
 - Read first (these exist): `06-genai-systems/01-llm-lld-projects/conversation-memory-store/README.md`, `06-genai-systems/01-llm-lld-projects/conversation-memory-store/PROBLEM.md`, `06-genai-systems/01-llm-lld-projects/conversation-memory-store/APPROACH.md`, `06-genai-systems/01-llm-lld-projects/conversation-memory-store/DESIGN.md`, `06-genai-systems/01-llm-lld-projects/conversation-memory-store/python`.
 
 ### `06-genai-systems/01-llm-lld-projects/embedding-service`
-- `06-genai-systems/01-llm-lld-projects/embedding-service/RUBRIC.md`: 200 words now, floor 400, so add at least 200 words (aim for 260 more). Cover: scoring criteria with what a weak, solid and strong answer looks like for each criterion.
+- `06-genai-systems/01-llm-lld-projects/embedding-service/RUBRIC.md`: 200 words now, floor 400, so add at least 200 words (aim for 260 more). Cover: scoring criteria with what a weak, solid and strong answer looks like for each criterion. Style reference (same doc type, not thin): the unit's other docs.
 - Read first (these exist): `06-genai-systems/01-llm-lld-projects/embedding-service/PROBLEM.md`, `06-genai-systems/01-llm-lld-projects/embedding-service/APPROACH.md`, `06-genai-systems/01-llm-lld-projects/embedding-service/DESIGN.md`, `06-genai-systems/01-llm-lld-projects/embedding-service/python`.
 
 ### `06-genai-systems/01-llm-lld-projects/evaluation-harness`
-- `06-genai-systems/01-llm-lld-projects/evaluation-harness/RUBRIC.md`: 201 words now, floor 400, so add at least 199 words (aim for 259 more). Cover: scoring criteria with what a weak, solid and strong answer looks like for each criterion.
+- `06-genai-systems/01-llm-lld-projects/evaluation-harness/RUBRIC.md`: 201 words now, floor 400, so add at least 199 words (aim for 259 more). Cover: scoring criteria with what a weak, solid and strong answer looks like for each criterion. Style reference (same doc type, not thin): the unit's other docs.
 - Read first (these exist): `06-genai-systems/01-llm-lld-projects/evaluation-harness/PROBLEM.md`, `06-genai-systems/01-llm-lld-projects/evaluation-harness/APPROACH.md`, `06-genai-systems/01-llm-lld-projects/evaluation-harness/DESIGN.md`, `06-genai-systems/01-llm-lld-projects/evaluation-harness/python`.
 
 ### `06-genai-systems/01-llm-lld-projects/prompt-builder`
-- `06-genai-systems/01-llm-lld-projects/prompt-builder/RUBRIC.md`: 186 words now, floor 400, so add at least 214 words (aim for 274 more). Cover: scoring criteria with what a weak, solid and strong answer looks like for each criterion.
+- `06-genai-systems/01-llm-lld-projects/prompt-builder/RUBRIC.md`: 186 words now, floor 400, so add at least 214 words (aim for 274 more). Cover: scoring criteria with what a weak, solid and strong answer looks like for each criterion. Style reference (same doc type, not thin): the unit's other docs.
 - Read first (these exist): `06-genai-systems/01-llm-lld-projects/prompt-builder/PROBLEM.md`, `06-genai-systems/01-llm-lld-projects/prompt-builder/APPROACH.md`, `06-genai-systems/01-llm-lld-projects/prompt-builder/DESIGN.md`, `06-genai-systems/01-llm-lld-projects/prompt-builder/python`.
 
-Checker source: `scripts/check_doc_depth.py`. Style reference: any doc of the same type in a unit that is not listed as thin, for example the same file name in `06-genai-systems/ad-click-aggregator` or a sibling unit you find with `ls`.
+Checker source: `scripts/check_doc_depth.py`.
 
 ## Steps
 1. Read the unit first. Write only what is true for this unit's design and code.
@@ -70,7 +70,25 @@ Checker source: `scripts/check_doc_depth.py`. Style reference: any doc of the sa
 Task checks:
 
 T1. `python3 -B scripts/check_doc_depth.py | grep -E '06\-genai\-systems/01\-llm\-lld\-projects/context\-window\-manager/DESIGN\.md|06\-genai\-systems/01\-llm\-lld\-projects/context\-window\-manager/PITFALLS\.md|06\-genai\-systems/01\-llm\-lld\-projects/context\-window\-manager/RUBRIC\.md|06\-genai\-systems/01\-llm\-lld\-projects/conversation\-memory\-store/PITFALLS\.md|06\-genai\-systems/01\-llm\-lld\-projects/embedding\-service/RUBRIC\.md|06\-genai\-systems/01\-llm\-lld\-projects/evaluation\-harness/RUBRIC\.md|06\-genai\-systems/01\-llm\-lld\-projects/prompt\-builder/RUBRIC\.md'` -> no output.
-T2. `python3 -B scripts/check_doc_duplication.py | grep -E '06\-genai\-systems/01\-llm\-lld\-projects/context\-window\-manager/DESIGN\.md|06\-genai\-systems/01\-llm\-lld\-projects/context\-window\-manager/PITFALLS\.md|06\-genai\-systems/01\-llm\-lld\-projects/context\-window\-manager/RUBRIC\.md|06\-genai\-systems/01\-llm\-lld\-projects/conversation\-memory\-store/PITFALLS\.md|06\-genai\-systems/01\-llm\-lld\-projects/embedding\-service/RUBRIC\.md|06\-genai\-systems/01\-llm\-lld\-projects/evaluation\-harness/RUBRIC\.md|06\-genai\-systems/01\-llm\-lld\-projects/prompt\-builder/RUBRIC\.md'` -> no output (do not create a new repeated paragraph in these files).
+T2. Run this and expect no output (it lists any repeated paragraph that touches your files):
+
+```bash
+python3 -B - <<'PY'
+import re, sys
+sys.dont_write_bytecode = True
+sys.path.insert(0, 'scripts')
+from pathlib import Path
+import check_doc_duplication as d
+root = Path('.').resolve(); seen = {}
+for p in d.markdown_files(root):
+    rel = p.relative_to(root).as_posix()
+    for para in d.paragraphs(p.read_text(encoding='utf-8')):
+        if len(para.split()) >= 40: seen.setdefault(para, set()).add(rel)
+pat = re.compile(r'06\-genai\-systems/01\-llm\-lld\-projects/context\-window\-manager/DESIGN\.md|06\-genai\-systems/01\-llm\-lld\-projects/context\-window\-manager/PITFALLS\.md|06\-genai\-systems/01\-llm\-lld\-projects/context\-window\-manager/RUBRIC\.md|06\-genai\-systems/01\-llm\-lld\-projects/conversation\-memory\-store/PITFALLS\.md|06\-genai\-systems/01\-llm\-lld\-projects/embedding\-service/RUBRIC\.md|06\-genai\-systems/01\-llm\-lld\-projects/evaluation\-harness/RUBRIC\.md|06\-genai\-systems/01\-llm\-lld\-projects/prompt\-builder/RUBRIC\.md')
+for para, docs in seen.items():
+    if len(docs) > 2 and any(pat.search(x) for x in docs): print(sorted(docs)[:6], para[:80])
+PY
+```
 
 Common checks (run these as well as the task checks above):
 
@@ -86,4 +104,4 @@ Every listed doc is at or above its floor and passes the checks, with original c
 
 
 ## If you cannot finish
-Open no half-done PR. Report which input rows you finished, which you did not, and why, under `Not done / follow-ups` in the PR body. A task is split in two rather than rushed: if your change would pass about 1,500 changed lines, stop and report which part to split.
+Open no half-done PR. Report which input rows you finished, which you did not, and why, under `Not done / follow-ups` in the PR body. A task is split in two rather than rushed: if your change would pass about 1,500 added or modified lines (pure deletions do not count), stop and report which part to split.

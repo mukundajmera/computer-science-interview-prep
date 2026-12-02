@@ -25,22 +25,22 @@ These docs are under the word floor the repository sets for their type (400 word
 Docs below the floor (live output of `python3 -B scripts/check_doc_depth.py` for these files):
 
 ### `06-genai-systems/02-llm-hld-projects/multi-tenant-enterprise-rag`
-- `06-genai-systems/02-llm-hld-projects/multi-tenant-enterprise-rag/PITFALLS.md`: 225 words now, floor 400, so add at least 175 words (aim for 235 more). Cover: 6 to 10 concrete mistakes: what goes wrong, why a candidate makes the mistake, how to notice it, the fix.
-- `06-genai-systems/02-llm-hld-projects/multi-tenant-enterprise-rag/RUBRIC.md`: 160 words now, floor 400, so add at least 240 words (aim for 300 more). Cover: scoring criteria with what a weak, solid and strong answer looks like for each criterion.
+- `06-genai-systems/02-llm-hld-projects/multi-tenant-enterprise-rag/PITFALLS.md`: 225 words now, floor 400, so add at least 175 words (aim for 235 more). Cover: 6 to 10 concrete mistakes: what goes wrong, why a candidate makes the mistake, how to notice it, the fix. Style reference (same doc type, not thin): the unit's other docs.
+- `06-genai-systems/02-llm-hld-projects/multi-tenant-enterprise-rag/RUBRIC.md`: 160 words now, floor 400, so add at least 240 words (aim for 300 more). Cover: scoring criteria with what a weak, solid and strong answer looks like for each criterion. Style reference (same doc type, not thin): the unit's other docs.
 - Read first (these exist): `06-genai-systems/02-llm-hld-projects/multi-tenant-enterprise-rag/PROBLEM.md`, `06-genai-systems/02-llm-hld-projects/multi-tenant-enterprise-rag/APPROACH.md`, `06-genai-systems/02-llm-hld-projects/multi-tenant-enterprise-rag/DESIGN.md`, `06-genai-systems/02-llm-hld-projects/multi-tenant-enterprise-rag/STRONG-ANSWER.md`, `06-genai-systems/02-llm-hld-projects/multi-tenant-enterprise-rag/python`.
 
 ### `06-genai-systems/02-llm-hld-projects/recommendation-feature-store`
-- `06-genai-systems/02-llm-hld-projects/recommendation-feature-store/FOLLOW-UPS.md`: 294 words now, floor 400, so add at least 106 words (aim for 166 more). Cover: follow-up questions an interviewer asks next, each with a short strong-answer outline and the trade-off to name.
-- `06-genai-systems/02-llm-hld-projects/recommendation-feature-store/PITFALLS.md`: 316 words now, floor 400, so add at least 84 words (aim for 144 more). Cover: 6 to 10 concrete mistakes: what goes wrong, why a candidate makes the mistake, how to notice it, the fix.
-- `06-genai-systems/02-llm-hld-projects/recommendation-feature-store/PROBLEM.md`: 286 words now, floor 400, so add at least 114 words (aim for 174 more). Cover: scope, users, numbered functional requirements, non-functional targets, constraints, what is out of scope, two or three concrete example scenarios.
-- `06-genai-systems/02-llm-hld-projects/recommendation-feature-store/RUBRIC.md`: 258 words now, floor 400, so add at least 142 words (aim for 202 more). Cover: scoring criteria with what a weak, solid and strong answer looks like for each criterion.
+- `06-genai-systems/02-llm-hld-projects/recommendation-feature-store/FOLLOW-UPS.md`: 294 words now, floor 400, so add at least 106 words (aim for 166 more). Cover: follow-up questions an interviewer asks next, each with a short strong-answer outline and the trade-off to name. Style reference (same doc type, not thin): the unit's other docs.
+- `06-genai-systems/02-llm-hld-projects/recommendation-feature-store/PITFALLS.md`: 316 words now, floor 400, so add at least 84 words (aim for 144 more). Cover: 6 to 10 concrete mistakes: what goes wrong, why a candidate makes the mistake, how to notice it, the fix. Style reference (same doc type, not thin): the unit's other docs.
+- `06-genai-systems/02-llm-hld-projects/recommendation-feature-store/PROBLEM.md`: 286 words now, floor 400, so add at least 114 words (aim for 174 more). Cover: scope, users, numbered functional requirements, non-functional targets, constraints, what is out of scope, two or three concrete example scenarios. Style reference (same doc type, not thin): the unit's other docs.
+- `06-genai-systems/02-llm-hld-projects/recommendation-feature-store/RUBRIC.md`: 258 words now, floor 400, so add at least 142 words (aim for 202 more). Cover: scoring criteria with what a weak, solid and strong answer looks like for each criterion. Style reference (same doc type, not thin): the unit's other docs.
 - Read first (these exist): `06-genai-systems/02-llm-hld-projects/recommendation-feature-store/README.md`, `06-genai-systems/02-llm-hld-projects/recommendation-feature-store/PROBLEM.md`, `06-genai-systems/02-llm-hld-projects/recommendation-feature-store/APPROACH.md`, `06-genai-systems/02-llm-hld-projects/recommendation-feature-store/DESIGN.md`, `06-genai-systems/02-llm-hld-projects/recommendation-feature-store/STRONG-ANSWER.md`, `06-genai-systems/02-llm-hld-projects/recommendation-feature-store/python`.
 
 ### `06-genai-systems/02-llm-hld-projects/semantic-retrieval-platform`
-- `06-genai-systems/02-llm-hld-projects/semantic-retrieval-platform/RUBRIC.md`: 397 words now, floor 400, so add at least 3 words (aim for 63 more). Cover: scoring criteria with what a weak, solid and strong answer looks like for each criterion.
+- `06-genai-systems/02-llm-hld-projects/semantic-retrieval-platform/RUBRIC.md`: 397 words now, floor 400, so add at least 3 words (aim for 63 more). Cover: scoring criteria with what a weak, solid and strong answer looks like for each criterion. Style reference (same doc type, not thin): the unit's other docs.
 - Read first (these exist): `06-genai-systems/02-llm-hld-projects/semantic-retrieval-platform/PROBLEM.md`, `06-genai-systems/02-llm-hld-projects/semantic-retrieval-platform/APPROACH.md`, `06-genai-systems/02-llm-hld-projects/semantic-retrieval-platform/DESIGN.md`, `06-genai-systems/02-llm-hld-projects/semantic-retrieval-platform/python`.
 
-Checker source: `scripts/check_doc_depth.py`. Style reference: any doc of the same type in a unit that is not listed as thin, for example the same file name in `06-genai-systems/ad-click-aggregator` or a sibling unit you find with `ls`.
+Checker source: `scripts/check_doc_depth.py`.
 
 ## Steps
 1. Read the unit first. Write only what is true for this unit's design and code.
@@ -64,7 +64,25 @@ Checker source: `scripts/check_doc_depth.py`. Style reference: any doc of the sa
 Task checks:
 
 T1. `python3 -B scripts/check_doc_depth.py | grep -E '06\-genai\-systems/02\-llm\-hld\-projects/multi\-tenant\-enterprise\-rag/PITFALLS\.md|06\-genai\-systems/02\-llm\-hld\-projects/multi\-tenant\-enterprise\-rag/RUBRIC\.md|06\-genai\-systems/02\-llm\-hld\-projects/recommendation\-feature\-store/FOLLOW\-UPS\.md|06\-genai\-systems/02\-llm\-hld\-projects/recommendation\-feature\-store/PITFALLS\.md|06\-genai\-systems/02\-llm\-hld\-projects/recommendation\-feature\-store/PROBLEM\.md|06\-genai\-systems/02\-llm\-hld\-projects/recommendation\-feature\-store/RUBRIC\.md|06\-genai\-systems/02\-llm\-hld\-projects/semantic\-retrieval\-platform/RUBRIC\.md'` -> no output.
-T2. `python3 -B scripts/check_doc_duplication.py | grep -E '06\-genai\-systems/02\-llm\-hld\-projects/multi\-tenant\-enterprise\-rag/PITFALLS\.md|06\-genai\-systems/02\-llm\-hld\-projects/multi\-tenant\-enterprise\-rag/RUBRIC\.md|06\-genai\-systems/02\-llm\-hld\-projects/recommendation\-feature\-store/FOLLOW\-UPS\.md|06\-genai\-systems/02\-llm\-hld\-projects/recommendation\-feature\-store/PITFALLS\.md|06\-genai\-systems/02\-llm\-hld\-projects/recommendation\-feature\-store/PROBLEM\.md|06\-genai\-systems/02\-llm\-hld\-projects/recommendation\-feature\-store/RUBRIC\.md|06\-genai\-systems/02\-llm\-hld\-projects/semantic\-retrieval\-platform/RUBRIC\.md'` -> no output (do not create a new repeated paragraph in these files).
+T2. Run this and expect no output (it lists any repeated paragraph that touches your files):
+
+```bash
+python3 -B - <<'PY'
+import re, sys
+sys.dont_write_bytecode = True
+sys.path.insert(0, 'scripts')
+from pathlib import Path
+import check_doc_duplication as d
+root = Path('.').resolve(); seen = {}
+for p in d.markdown_files(root):
+    rel = p.relative_to(root).as_posix()
+    for para in d.paragraphs(p.read_text(encoding='utf-8')):
+        if len(para.split()) >= 40: seen.setdefault(para, set()).add(rel)
+pat = re.compile(r'06\-genai\-systems/02\-llm\-hld\-projects/multi\-tenant\-enterprise\-rag/PITFALLS\.md|06\-genai\-systems/02\-llm\-hld\-projects/multi\-tenant\-enterprise\-rag/RUBRIC\.md|06\-genai\-systems/02\-llm\-hld\-projects/recommendation\-feature\-store/FOLLOW\-UPS\.md|06\-genai\-systems/02\-llm\-hld\-projects/recommendation\-feature\-store/PITFALLS\.md|06\-genai\-systems/02\-llm\-hld\-projects/recommendation\-feature\-store/PROBLEM\.md|06\-genai\-systems/02\-llm\-hld\-projects/recommendation\-feature\-store/RUBRIC\.md|06\-genai\-systems/02\-llm\-hld\-projects/semantic\-retrieval\-platform/RUBRIC\.md')
+for para, docs in seen.items():
+    if len(docs) > 2 and any(pat.search(x) for x in docs): print(sorted(docs)[:6], para[:80])
+PY
+```
 
 Common checks (run these as well as the task checks above):
 
@@ -80,4 +98,4 @@ Every listed doc is at or above its floor and passes the checks, with original c
 
 
 ## If you cannot finish
-Open no half-done PR. Report which input rows you finished, which you did not, and why, under `Not done / follow-ups` in the PR body. A task is split in two rather than rushed: if your change would pass about 1,500 changed lines, stop and report which part to split.
+Open no half-done PR. Report which input rows you finished, which you did not, and why, under `Not done / follow-ups` in the PR body. A task is split in two rather than rushed: if your change would pass about 1,500 added or modified lines (pure deletions do not count), stop and report which part to split.

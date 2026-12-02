@@ -26,29 +26,29 @@ These docs are under the word floor the repository sets for their type (400 word
 Docs below the floor (live output of `python3 -B scripts/check_doc_depth.py` for these files):
 
 ### `04-hld-projects/content-moderation`
-- `04-hld-projects/content-moderation/PROBLEM.md`: 276 words now, floor 400, so add at least 124 words (aim for 184 more). Cover: scope, users, numbered functional requirements, non-functional targets, constraints, what is out of scope, two or three concrete example scenarios.
-- `04-hld-projects/content-moderation/RUBRIC.md`: 291 words now, floor 400, so add at least 109 words (aim for 169 more). Cover: scoring criteria with what a weak, solid and strong answer looks like for each criterion.
+- `04-hld-projects/content-moderation/PROBLEM.md`: 276 words now, floor 400, so add at least 124 words (aim for 184 more). Cover: scope, users, numbered functional requirements, non-functional targets, constraints, what is out of scope, two or three concrete example scenarios. Style reference (same doc type, not thin): the unit's other docs.
+- `04-hld-projects/content-moderation/RUBRIC.md`: 291 words now, floor 400, so add at least 109 words (aim for 169 more). Cover: scoring criteria with what a weak, solid and strong answer looks like for each criterion. Style reference (same doc type, not thin): the unit's other docs.
 - Read first (these exist): `04-hld-projects/content-moderation/PROBLEM.md`, `04-hld-projects/content-moderation/APPROACH.md`, `04-hld-projects/content-moderation/DESIGN.md`, `04-hld-projects/content-moderation/STRONG-ANSWER.md`, `04-hld-projects/content-moderation/java`, `04-hld-projects/content-moderation/python`.
 
 ### `04-hld-projects/digital-wallet`
-- `04-hld-projects/digital-wallet/PROBLEM.md`: 348 words now, floor 400, so add at least 52 words (aim for 112 more). Cover: scope, users, numbered functional requirements, non-functional targets, constraints, what is out of scope, two or three concrete example scenarios.
+- `04-hld-projects/digital-wallet/PROBLEM.md`: 348 words now, floor 400, so add at least 52 words (aim for 112 more). Cover: scope, users, numbered functional requirements, non-functional targets, constraints, what is out of scope, two or three concrete example scenarios. Style reference (same doc type, not thin): the unit's other docs.
 - Read first (these exist): `04-hld-projects/digital-wallet/PROBLEM.md`, `04-hld-projects/digital-wallet/APPROACH.md`, `04-hld-projects/digital-wallet/DESIGN.md`, `04-hld-projects/digital-wallet/STRONG-ANSWER.md`, `04-hld-projects/digital-wallet/java`, `04-hld-projects/digital-wallet/python`.
 
 ### `04-hld-projects/distributed-cache`
-- `04-hld-projects/distributed-cache/PROBLEM.md`: 323 words now, floor 400, so add at least 77 words (aim for 137 more). Cover: scope, users, numbered functional requirements, non-functional targets, constraints, what is out of scope, two or three concrete example scenarios.
-- `04-hld-projects/distributed-cache/RUBRIC.md`: 293 words now, floor 400, so add at least 107 words (aim for 167 more). Cover: scoring criteria with what a weak, solid and strong answer looks like for each criterion.
+- `04-hld-projects/distributed-cache/PROBLEM.md`: 323 words now, floor 400, so add at least 77 words (aim for 137 more). Cover: scope, users, numbered functional requirements, non-functional targets, constraints, what is out of scope, two or three concrete example scenarios. Style reference (same doc type, not thin): the unit's other docs.
+- `04-hld-projects/distributed-cache/RUBRIC.md`: 293 words now, floor 400, so add at least 107 words (aim for 167 more). Cover: scoring criteria with what a weak, solid and strong answer looks like for each criterion. Style reference (same doc type, not thin): the unit's other docs.
 - Read first (these exist): `04-hld-projects/distributed-cache/PROBLEM.md`, `04-hld-projects/distributed-cache/APPROACH.md`, `04-hld-projects/distributed-cache/DESIGN.md`, `04-hld-projects/distributed-cache/STRONG-ANSWER.md`, `04-hld-projects/distributed-cache/java`, `04-hld-projects/distributed-cache/python`.
 
 ### `04-hld-projects/distributed-cloud-storage-s3`
-- `04-hld-projects/distributed-cloud-storage-s3/PROBLEM.md`: 154 words now, floor 400, so add at least 246 words (aim for 306 more). Cover: scope, users, numbered functional requirements, non-functional targets, constraints, what is out of scope, two or three concrete example scenarios.
+- `04-hld-projects/distributed-cloud-storage-s3/PROBLEM.md`: 154 words now, floor 400, so add at least 246 words (aim for 306 more). Cover: scope, users, numbered functional requirements, non-functional targets, constraints, what is out of scope, two or three concrete example scenarios. Style reference (same doc type, not thin): the unit's other docs.
 - Read first (these exist): `04-hld-projects/distributed-cloud-storage-s3/PROBLEM.md`, `04-hld-projects/distributed-cloud-storage-s3/APPROACH.md`, `04-hld-projects/distributed-cloud-storage-s3/DESIGN.md`, `04-hld-projects/distributed-cloud-storage-s3/CODE-WALKTHROUGH.md`, `04-hld-projects/distributed-cloud-storage-s3/STRONG-ANSWER.md`, `04-hld-projects/distributed-cloud-storage-s3/java`, `04-hld-projects/distributed-cloud-storage-s3/python`.
 
 ### `04-hld-projects/distributed-object-storage`
-- `04-hld-projects/distributed-object-storage/PITFALLS.md`: 381 words now, floor 400, so add at least 19 words (aim for 79 more). Cover: 6 to 10 concrete mistakes: what goes wrong, why a candidate makes the mistake, how to notice it, the fix.
-- `04-hld-projects/distributed-object-storage/PROBLEM.md`: 273 words now, floor 400, so add at least 127 words (aim for 187 more). Cover: scope, users, numbered functional requirements, non-functional targets, constraints, what is out of scope, two or three concrete example scenarios.
+- `04-hld-projects/distributed-object-storage/PITFALLS.md`: 381 words now, floor 400, so add at least 19 words (aim for 79 more). Cover: 6 to 10 concrete mistakes: what goes wrong, why a candidate makes the mistake, how to notice it, the fix. Style reference (same doc type, not thin): the unit's other docs.
+- `04-hld-projects/distributed-object-storage/PROBLEM.md`: 273 words now, floor 400, so add at least 127 words (aim for 187 more). Cover: scope, users, numbered functional requirements, non-functional targets, constraints, what is out of scope, two or three concrete example scenarios. Style reference (same doc type, not thin): the unit's other docs.
 - Read first (these exist): `04-hld-projects/distributed-object-storage/PROBLEM.md`, `04-hld-projects/distributed-object-storage/APPROACH.md`, `04-hld-projects/distributed-object-storage/DESIGN.md`, `04-hld-projects/distributed-object-storage/STRONG-ANSWER.md`, `04-hld-projects/distributed-object-storage/java`, `04-hld-projects/distributed-object-storage/python`.
 
-Checker source: `scripts/check_doc_depth.py`. Style reference: any doc of the same type in a unit that is not listed as thin, for example the same file name in `04-hld-projects/ad-click-aggregator` or a sibling unit you find with `ls`.
+Checker source: `scripts/check_doc_depth.py`.
 
 ## Steps
 1. Read the unit first. Write only what is true for this unit's design and code.
@@ -72,7 +72,25 @@ Checker source: `scripts/check_doc_depth.py`. Style reference: any doc of the sa
 Task checks:
 
 T1. `python3 -B scripts/check_doc_depth.py | grep -E '04\-hld\-projects/content\-moderation/PROBLEM\.md|04\-hld\-projects/content\-moderation/RUBRIC\.md|04\-hld\-projects/digital\-wallet/PROBLEM\.md|04\-hld\-projects/distributed\-cache/PROBLEM\.md|04\-hld\-projects/distributed\-cache/RUBRIC\.md|04\-hld\-projects/distributed\-cloud\-storage\-s3/PROBLEM\.md|04\-hld\-projects/distributed\-object\-storage/PITFALLS\.md|04\-hld\-projects/distributed\-object\-storage/PROBLEM\.md'` -> no output.
-T2. `python3 -B scripts/check_doc_duplication.py | grep -E '04\-hld\-projects/content\-moderation/PROBLEM\.md|04\-hld\-projects/content\-moderation/RUBRIC\.md|04\-hld\-projects/digital\-wallet/PROBLEM\.md|04\-hld\-projects/distributed\-cache/PROBLEM\.md|04\-hld\-projects/distributed\-cache/RUBRIC\.md|04\-hld\-projects/distributed\-cloud\-storage\-s3/PROBLEM\.md|04\-hld\-projects/distributed\-object\-storage/PITFALLS\.md|04\-hld\-projects/distributed\-object\-storage/PROBLEM\.md'` -> no output (do not create a new repeated paragraph in these files).
+T2. Run this and expect no output (it lists any repeated paragraph that touches your files):
+
+```bash
+python3 -B - <<'PY'
+import re, sys
+sys.dont_write_bytecode = True
+sys.path.insert(0, 'scripts')
+from pathlib import Path
+import check_doc_duplication as d
+root = Path('.').resolve(); seen = {}
+for p in d.markdown_files(root):
+    rel = p.relative_to(root).as_posix()
+    for para in d.paragraphs(p.read_text(encoding='utf-8')):
+        if len(para.split()) >= 40: seen.setdefault(para, set()).add(rel)
+pat = re.compile(r'04\-hld\-projects/content\-moderation/PROBLEM\.md|04\-hld\-projects/content\-moderation/RUBRIC\.md|04\-hld\-projects/digital\-wallet/PROBLEM\.md|04\-hld\-projects/distributed\-cache/PROBLEM\.md|04\-hld\-projects/distributed\-cache/RUBRIC\.md|04\-hld\-projects/distributed\-cloud\-storage\-s3/PROBLEM\.md|04\-hld\-projects/distributed\-object\-storage/PITFALLS\.md|04\-hld\-projects/distributed\-object\-storage/PROBLEM\.md')
+for para, docs in seen.items():
+    if len(docs) > 2 and any(pat.search(x) for x in docs): print(sorted(docs)[:6], para[:80])
+PY
+```
 
 Common checks (run these as well as the task checks above):
 
@@ -88,4 +106,4 @@ Every listed doc is at or above its floor and passes the checks, with original c
 
 
 ## If you cannot finish
-Open no half-done PR. Report which input rows you finished, which you did not, and why, under `Not done / follow-ups` in the PR body. A task is split in two rather than rushed: if your change would pass about 1,500 changed lines, stop and report which part to split.
+Open no half-done PR. Report which input rows you finished, which you did not, and why, under `Not done / follow-ups` in the PR body. A task is split in two rather than rushed: if your change would pass about 1,500 added or modified lines (pure deletions do not count), stop and report which part to split.

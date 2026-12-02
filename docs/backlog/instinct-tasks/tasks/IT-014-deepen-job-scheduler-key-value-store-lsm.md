@@ -26,26 +26,26 @@ These docs are under the word floor the repository sets for their type (400 word
 Docs below the floor (live output of `python3 -B scripts/check_doc_depth.py` for these files):
 
 ### `02-lld-projects/job-scheduler`
-- `02-lld-projects/job-scheduler/FOLLOW-UPS.md`: 138 words now, floor 400, so add at least 262 words (aim for 322 more). Cover: follow-up questions an interviewer asks next, each with a short strong-answer outline and the trade-off to name.
-- `02-lld-projects/job-scheduler/PITFALLS.md`: 155 words now, floor 400, so add at least 245 words (aim for 305 more). Cover: 6 to 10 concrete mistakes: what goes wrong, why a candidate makes the mistake, how to notice it, the fix.
-- `02-lld-projects/job-scheduler/PROBLEM.md`: 341 words now, floor 400, so add at least 59 words (aim for 119 more). Cover: scope, users, numbered functional requirements, non-functional targets, constraints, what is out of scope, two or three concrete example scenarios.
-- `02-lld-projects/job-scheduler/RUBRIC.md`: 165 words now, floor 400, so add at least 235 words (aim for 295 more). Cover: scoring criteria with what a weak, solid and strong answer looks like for each criterion.
+- `02-lld-projects/job-scheduler/FOLLOW-UPS.md`: 138 words now, floor 400, so add at least 262 words (aim for 322 more). Cover: follow-up questions an interviewer asks next, each with a short strong-answer outline and the trade-off to name. Style reference (same doc type, not thin): the unit's other docs.
+- `02-lld-projects/job-scheduler/PITFALLS.md`: 155 words now, floor 400, so add at least 245 words (aim for 305 more). Cover: 6 to 10 concrete mistakes: what goes wrong, why a candidate makes the mistake, how to notice it, the fix. Style reference (same doc type, not thin): the unit's other docs.
+- `02-lld-projects/job-scheduler/PROBLEM.md`: 341 words now, floor 400, so add at least 59 words (aim for 119 more). Cover: scope, users, numbered functional requirements, non-functional targets, constraints, what is out of scope, two or three concrete example scenarios. Style reference (same doc type, not thin): the unit's other docs.
+- `02-lld-projects/job-scheduler/RUBRIC.md`: 165 words now, floor 400, so add at least 235 words (aim for 295 more). Cover: scoring criteria with what a weak, solid and strong answer looks like for each criterion. Style reference (same doc type, not thin): the unit's other docs.
 - Read first (these exist): `02-lld-projects/job-scheduler/PROBLEM.md`, `02-lld-projects/job-scheduler/APPROACH.md`, `02-lld-projects/job-scheduler/DESIGN.md`, `02-lld-projects/job-scheduler/CODE-WALKTHROUGH.md`, `02-lld-projects/job-scheduler/STRONG-ANSWER.md`, `02-lld-projects/job-scheduler/java`, `02-lld-projects/job-scheduler/python`.
 
 ### `02-lld-projects/key-value-store-lsm`
-- `02-lld-projects/key-value-store-lsm/DESIGN.md`: 231 words now, floor 400, so add at least 169 words (aim for 229 more). Cover: components and responsibilities, data flow, data model, scaling and failure handling, trade-offs, small worked numbers.
-- `02-lld-projects/key-value-store-lsm/PROBLEM.md`: 293 words now, floor 400, so add at least 107 words (aim for 167 more). Cover: scope, users, numbered functional requirements, non-functional targets, constraints, what is out of scope, two or three concrete example scenarios.
+- `02-lld-projects/key-value-store-lsm/DESIGN.md`: 231 words now, floor 400, so add at least 169 words (aim for 229 more). Cover: components and responsibilities, data flow, data model, scaling and failure handling, trade-offs, small worked numbers. Style reference (same doc type, not thin): the unit's other docs.
+- `02-lld-projects/key-value-store-lsm/PROBLEM.md`: 293 words now, floor 400, so add at least 107 words (aim for 167 more). Cover: scope, users, numbered functional requirements, non-functional targets, constraints, what is out of scope, two or three concrete example scenarios. Style reference (same doc type, not thin): the unit's other docs.
 - Read first (these exist): `02-lld-projects/key-value-store-lsm/PROBLEM.md`, `02-lld-projects/key-value-store-lsm/APPROACH.md`, `02-lld-projects/key-value-store-lsm/DESIGN.md`, `02-lld-projects/key-value-store-lsm/CODE-WALKTHROUGH.md`, `02-lld-projects/key-value-store-lsm/STRONG-ANSWER.md`, `02-lld-projects/key-value-store-lsm/java`, `02-lld-projects/key-value-store-lsm/python`.
 
 ### `02-lld-projects/library-management`
-- `02-lld-projects/library-management/PROBLEM.md`: 391 words now, floor 400, so add at least 9 words (aim for 69 more). Cover: scope, users, numbered functional requirements, non-functional targets, constraints, what is out of scope, two or three concrete example scenarios.
+- `02-lld-projects/library-management/PROBLEM.md`: 391 words now, floor 400, so add at least 9 words (aim for 69 more). Cover: scope, users, numbered functional requirements, non-functional targets, constraints, what is out of scope, two or three concrete example scenarios. Style reference (same doc type, not thin): the unit's other docs.
 - Read first (these exist): `02-lld-projects/library-management/PROBLEM.md`, `02-lld-projects/library-management/APPROACH.md`, `02-lld-projects/library-management/DESIGN.md`, `02-lld-projects/library-management/CODE-WALKTHROUGH.md`, `02-lld-projects/library-management/STRONG-ANSWER.md`, `02-lld-projects/library-management/java`, `02-lld-projects/library-management/python`.
 
 ### `02-lld-projects/linkedin-connection`
-- `02-lld-projects/linkedin-connection/PROBLEM.md`: 374 words now, floor 400, so add at least 26 words (aim for 86 more). Cover: scope, users, numbered functional requirements, non-functional targets, constraints, what is out of scope, two or three concrete example scenarios.
+- `02-lld-projects/linkedin-connection/PROBLEM.md`: 374 words now, floor 400, so add at least 26 words (aim for 86 more). Cover: scope, users, numbered functional requirements, non-functional targets, constraints, what is out of scope, two or three concrete example scenarios. Style reference (same doc type, not thin): the unit's other docs.
 - Read first (these exist): `02-lld-projects/linkedin-connection/PROBLEM.md`, `02-lld-projects/linkedin-connection/APPROACH.md`, `02-lld-projects/linkedin-connection/DESIGN.md`, `02-lld-projects/linkedin-connection/CODE-WALKTHROUGH.md`, `02-lld-projects/linkedin-connection/STRONG-ANSWER.md`, `02-lld-projects/linkedin-connection/java`, `02-lld-projects/linkedin-connection/python`.
 
-Checker source: `scripts/check_doc_depth.py`. Style reference: any doc of the same type in a unit that is not listed as thin, for example the same file name in `02-lld-projects/ad-click-aggregator` or a sibling unit you find with `ls`.
+Checker source: `scripts/check_doc_depth.py`.
 
 ## Steps
 1. Read the unit first. Write only what is true for this unit's design and code.
@@ -69,7 +69,25 @@ Checker source: `scripts/check_doc_depth.py`. Style reference: any doc of the sa
 Task checks:
 
 T1. `python3 -B scripts/check_doc_depth.py | grep -E '02\-lld\-projects/job\-scheduler/FOLLOW\-UPS\.md|02\-lld\-projects/job\-scheduler/PITFALLS\.md|02\-lld\-projects/job\-scheduler/PROBLEM\.md|02\-lld\-projects/job\-scheduler/RUBRIC\.md|02\-lld\-projects/key\-value\-store\-lsm/DESIGN\.md|02\-lld\-projects/key\-value\-store\-lsm/PROBLEM\.md|02\-lld\-projects/library\-management/PROBLEM\.md|02\-lld\-projects/linkedin\-connection/PROBLEM\.md'` -> no output.
-T2. `python3 -B scripts/check_doc_duplication.py | grep -E '02\-lld\-projects/job\-scheduler/FOLLOW\-UPS\.md|02\-lld\-projects/job\-scheduler/PITFALLS\.md|02\-lld\-projects/job\-scheduler/PROBLEM\.md|02\-lld\-projects/job\-scheduler/RUBRIC\.md|02\-lld\-projects/key\-value\-store\-lsm/DESIGN\.md|02\-lld\-projects/key\-value\-store\-lsm/PROBLEM\.md|02\-lld\-projects/library\-management/PROBLEM\.md|02\-lld\-projects/linkedin\-connection/PROBLEM\.md'` -> no output (do not create a new repeated paragraph in these files).
+T2. Run this and expect no output (it lists any repeated paragraph that touches your files):
+
+```bash
+python3 -B - <<'PY'
+import re, sys
+sys.dont_write_bytecode = True
+sys.path.insert(0, 'scripts')
+from pathlib import Path
+import check_doc_duplication as d
+root = Path('.').resolve(); seen = {}
+for p in d.markdown_files(root):
+    rel = p.relative_to(root).as_posix()
+    for para in d.paragraphs(p.read_text(encoding='utf-8')):
+        if len(para.split()) >= 40: seen.setdefault(para, set()).add(rel)
+pat = re.compile(r'02\-lld\-projects/job\-scheduler/FOLLOW\-UPS\.md|02\-lld\-projects/job\-scheduler/PITFALLS\.md|02\-lld\-projects/job\-scheduler/PROBLEM\.md|02\-lld\-projects/job\-scheduler/RUBRIC\.md|02\-lld\-projects/key\-value\-store\-lsm/DESIGN\.md|02\-lld\-projects/key\-value\-store\-lsm/PROBLEM\.md|02\-lld\-projects/library\-management/PROBLEM\.md|02\-lld\-projects/linkedin\-connection/PROBLEM\.md')
+for para, docs in seen.items():
+    if len(docs) > 2 and any(pat.search(x) for x in docs): print(sorted(docs)[:6], para[:80])
+PY
+```
 
 Common checks (run these as well as the task checks above):
 
@@ -85,4 +103,4 @@ Every listed doc is at or above its floor and passes the checks, with original c
 
 
 ## If you cannot finish
-Open no half-done PR. Report which input rows you finished, which you did not, and why, under `Not done / follow-ups` in the PR body. A task is split in two rather than rushed: if your change would pass about 1,500 changed lines, stop and report which part to split.
+Open no half-done PR. Report which input rows you finished, which you did not, and why, under `Not done / follow-ups` in the PR body. A task is split in two rather than rushed: if your change would pass about 1,500 added or modified lines (pure deletions do not count), stop and report which part to split.

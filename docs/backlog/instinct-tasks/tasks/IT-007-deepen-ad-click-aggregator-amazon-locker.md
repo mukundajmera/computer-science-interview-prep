@@ -24,24 +24,24 @@ These docs are under the word floor the repository sets for their type (400 word
 Docs below the floor (live output of `python3 -B scripts/check_doc_depth.py` for these files):
 
 ### `02-lld-projects/ad-click-aggregator`
-- `02-lld-projects/ad-click-aggregator/PROBLEM.md`: 129 words now, floor 400, so add at least 271 words (aim for 331 more). Cover: scope, users, numbered functional requirements, non-functional targets, constraints, what is out of scope, two or three concrete example scenarios.
+- `02-lld-projects/ad-click-aggregator/PROBLEM.md`: 129 words now, floor 400, so add at least 271 words (aim for 331 more). Cover: scope, users, numbered functional requirements, non-functional targets, constraints, what is out of scope, two or three concrete example scenarios. Style reference (same doc type, not thin): the unit's other docs.
 - Read first (these exist): `02-lld-projects/ad-click-aggregator/PROBLEM.md`, `02-lld-projects/ad-click-aggregator/APPROACH.md`, `02-lld-projects/ad-click-aggregator/DESIGN.md`, `02-lld-projects/ad-click-aggregator/CODE-WALKTHROUGH.md`, `02-lld-projects/ad-click-aggregator/STRONG-ANSWER.md`, `02-lld-projects/ad-click-aggregator/java`, `02-lld-projects/ad-click-aggregator/python`.
 
 ### `02-lld-projects/amazon-locker`
-- `02-lld-projects/amazon-locker/DESIGN.md`: 234 words now, floor 400, so add at least 166 words (aim for 226 more). Cover: components and responsibilities, data flow, data model, scaling and failure handling, trade-offs, small worked numbers.
-- `02-lld-projects/amazon-locker/PROBLEM.md`: 157 words now, floor 400, so add at least 243 words (aim for 303 more). Cover: scope, users, numbered functional requirements, non-functional targets, constraints, what is out of scope, two or three concrete example scenarios.
+- `02-lld-projects/amazon-locker/DESIGN.md`: 234 words now, floor 400, so add at least 166 words (aim for 226 more). Cover: components and responsibilities, data flow, data model, scaling and failure handling, trade-offs, small worked numbers. Style reference (same doc type, not thin): the unit's other docs.
+- `02-lld-projects/amazon-locker/PROBLEM.md`: 157 words now, floor 400, so add at least 243 words (aim for 303 more). Cover: scope, users, numbered functional requirements, non-functional targets, constraints, what is out of scope, two or three concrete example scenarios. Style reference (same doc type, not thin): the unit's other docs.
 - Read first (these exist): `02-lld-projects/amazon-locker/PROBLEM.md`, `02-lld-projects/amazon-locker/APPROACH.md`, `02-lld-projects/amazon-locker/DESIGN.md`, `02-lld-projects/amazon-locker/CODE-WALKTHROUGH.md`, `02-lld-projects/amazon-locker/STRONG-ANSWER.md`, `02-lld-projects/amazon-locker/java`, `02-lld-projects/amazon-locker/python`.
 
 ### `02-lld-projects/api-gateway`
-- `02-lld-projects/api-gateway/DESIGN.md`: 331 words now, floor 400, so add at least 69 words (aim for 129 more). Cover: components and responsibilities, data flow, data model, scaling and failure handling, trade-offs, small worked numbers.
+- `02-lld-projects/api-gateway/DESIGN.md`: 331 words now, floor 400, so add at least 69 words (aim for 129 more). Cover: components and responsibilities, data flow, data model, scaling and failure handling, trade-offs, small worked numbers. Style reference (same doc type, not thin): the unit's other docs.
 - Read first (these exist): `02-lld-projects/api-gateway/PROBLEM.md`, `02-lld-projects/api-gateway/APPROACH.md`, `02-lld-projects/api-gateway/DESIGN.md`, `02-lld-projects/api-gateway/CODE-WALKTHROUGH.md`, `02-lld-projects/api-gateway/STRONG-ANSWER.md`, `02-lld-projects/api-gateway/java`, `02-lld-projects/api-gateway/python`.
 
 ### `02-lld-projects/atm-system`
-- `02-lld-projects/atm-system/PITFALLS.md`: 388 words now, floor 400, so add at least 12 words (aim for 72 more). Cover: 6 to 10 concrete mistakes: what goes wrong, why a candidate makes the mistake, how to notice it, the fix.
-- `02-lld-projects/atm-system/PROBLEM.md`: 279 words now, floor 400, so add at least 121 words (aim for 181 more). Cover: scope, users, numbered functional requirements, non-functional targets, constraints, what is out of scope, two or three concrete example scenarios.
+- `02-lld-projects/atm-system/PITFALLS.md`: 388 words now, floor 400, so add at least 12 words (aim for 72 more). Cover: 6 to 10 concrete mistakes: what goes wrong, why a candidate makes the mistake, how to notice it, the fix. Style reference (same doc type, not thin): the unit's other docs.
+- `02-lld-projects/atm-system/PROBLEM.md`: 279 words now, floor 400, so add at least 121 words (aim for 181 more). Cover: scope, users, numbered functional requirements, non-functional targets, constraints, what is out of scope, two or three concrete example scenarios. Style reference (same doc type, not thin): the unit's other docs.
 - Read first (these exist): `02-lld-projects/atm-system/PROBLEM.md`, `02-lld-projects/atm-system/APPROACH.md`, `02-lld-projects/atm-system/DESIGN.md`, `02-lld-projects/atm-system/CODE-WALKTHROUGH.md`, `02-lld-projects/atm-system/STRONG-ANSWER.md`, `02-lld-projects/atm-system/java`, `02-lld-projects/atm-system/python`.
 
-Checker source: `scripts/check_doc_depth.py`. Style reference: any doc of the same type in a unit that is not listed as thin, for example the same file name in `02-lld-projects/ad-click-aggregator` or a sibling unit you find with `ls`.
+Checker source: `scripts/check_doc_depth.py`.
 
 ## Steps
 1. Read the unit first. Write only what is true for this unit's design and code.
@@ -65,7 +65,25 @@ Checker source: `scripts/check_doc_depth.py`. Style reference: any doc of the sa
 Task checks:
 
 T1. `python3 -B scripts/check_doc_depth.py | grep -E '02\-lld\-projects/ad\-click\-aggregator/PROBLEM\.md|02\-lld\-projects/amazon\-locker/DESIGN\.md|02\-lld\-projects/amazon\-locker/PROBLEM\.md|02\-lld\-projects/api\-gateway/DESIGN\.md|02\-lld\-projects/atm\-system/PITFALLS\.md|02\-lld\-projects/atm\-system/PROBLEM\.md'` -> no output.
-T2. `python3 -B scripts/check_doc_duplication.py | grep -E '02\-lld\-projects/ad\-click\-aggregator/PROBLEM\.md|02\-lld\-projects/amazon\-locker/DESIGN\.md|02\-lld\-projects/amazon\-locker/PROBLEM\.md|02\-lld\-projects/api\-gateway/DESIGN\.md|02\-lld\-projects/atm\-system/PITFALLS\.md|02\-lld\-projects/atm\-system/PROBLEM\.md'` -> no output (do not create a new repeated paragraph in these files).
+T2. Run this and expect no output (it lists any repeated paragraph that touches your files):
+
+```bash
+python3 -B - <<'PY'
+import re, sys
+sys.dont_write_bytecode = True
+sys.path.insert(0, 'scripts')
+from pathlib import Path
+import check_doc_duplication as d
+root = Path('.').resolve(); seen = {}
+for p in d.markdown_files(root):
+    rel = p.relative_to(root).as_posix()
+    for para in d.paragraphs(p.read_text(encoding='utf-8')):
+        if len(para.split()) >= 40: seen.setdefault(para, set()).add(rel)
+pat = re.compile(r'02\-lld\-projects/ad\-click\-aggregator/PROBLEM\.md|02\-lld\-projects/amazon\-locker/DESIGN\.md|02\-lld\-projects/amazon\-locker/PROBLEM\.md|02\-lld\-projects/api\-gateway/DESIGN\.md|02\-lld\-projects/atm\-system/PITFALLS\.md|02\-lld\-projects/atm\-system/PROBLEM\.md')
+for para, docs in seen.items():
+    if len(docs) > 2 and any(pat.search(x) for x in docs): print(sorted(docs)[:6], para[:80])
+PY
+```
 
 Common checks (run these as well as the task checks above):
 
@@ -81,4 +99,4 @@ Every listed doc is at or above its floor and passes the checks, with original c
 
 
 ## If you cannot finish
-Open no half-done PR. Report which input rows you finished, which you did not, and why, under `Not done / follow-ups` in the PR body. A task is split in two rather than rushed: if your change would pass about 1,500 changed lines, stop and report which part to split.
+Open no half-done PR. Report which input rows you finished, which you did not, and why, under `Not done / follow-ups` in the PR body. A task is split in two rather than rushed: if your change would pass about 1,500 added or modified lines (pure deletions do not count), stop and report which part to split.

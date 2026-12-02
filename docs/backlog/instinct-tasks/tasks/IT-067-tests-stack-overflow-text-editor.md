@@ -38,7 +38,7 @@ Current tests to copy the style from: the `tests/` folder next to each track fol
 1. For each listed track, open the track's source and the v1 tests. List what the track adds or changes compared with the previous version.
 2. Write tests that exercise exactly that behaviour: at least 3 test cases per track, each with a meaningful assertion (state, return value or raised error), including one edge or failure case.
 3. Name each test file or folder so the checker sees the track number: Python `test_<thing>_v2.py`, Java `<Thing>V2Test.java`, or a `v2/` folder under `tests/`.
-4. Java tests are plain `main` tests in the same style as the existing ones (no JUnit, no external jars). Python tests use `unittest` and the same `sys.path` setup as the existing tests.
+4. Match the framework the unit's existing tests already use: open one existing test file in the same `tests/` folder and copy its style. Most units use JUnit 5 (`org.junit.jupiter`) in Java and pytest functions in Python; design-pattern units use plain `main` tests in Java. Never switch frameworks and never add a dependency. Java classes in design-pattern units declare packages such as `package chainofresponsibility.v2;`: put the test in the matching package or import from it, and run with the fully qualified class name.
 5. If a track has no behaviour change versus the previous one (an exact copy), do not invent tests: report it under follow-ups with the folder names.
 6. Do not change production code. If a test finds a real bug, report it under follow-ups and write the test so it passes on current behaviour.
 
@@ -57,9 +57,9 @@ Current tests to copy the style from: the `tests/` folder next to each track fol
 Task checks:
 
 T1. `python3 -B scripts/check_version_tracks.py | grep -E '02\-lld\-projects/stack\-overflow|02\-lld\-projects/text\-editor|02\-lld\-projects/tic\-tac\-toe|02\-lld\-projects/unix\-vfs'` -> no `TESTS` line for the listed units (except any you reported as exact copies).
-T2. Python: `python3 -B -m unittest discover -s <unit>/python/tests` for each unit -> all pass. (Set `PYTHONDONTWRITEBYTECODE=1`.)
-T3. Java, one version folder at a time (version folders can reuse class names, so never compile v1, v2 and v3 together): find the test class with `grep -l 'static void main' <unit>/java/tests/*.java`, then for each new test: `javac -d /tmp/out_<ver> <unit>/java/<version folder>/*.java <unit>/java/tests/<File>.java && java -cp /tmp/out_<ver> <ClassName>` -> the test's success line (usually `All tests passed.`), no exception.
-T4. `python3 -B scripts/run_python_tests.py` -> no failed folder. `python3 -B scripts/check_java_all_compile.py` -> exit 0.
+T2. Python (pytest 8 or newer is available; if a unit's tests use `unittest` use `python3 -B -m unittest discover -s <dir>` instead): `python3 -B -m pytest -p no:cacheprovider <unit>/python/tests -q` for each unit -> all pass. If an existing test in that folder already fails at import (for example a `ModuleNotFoundError` for a `v2-extended` folder because of a bad `sys.path` line), fixing that path setup is allowed and must be reported.
+T3. Java, one version folder at a time (version folders reuse class names, so never compile v1, v2 and v3 together). For JUnit 5 tests you need `junit-platform-console-standalone.jar`: look for it with `find / -name 'junit-platform-console-standalone*.jar' 2>/dev/null`. If it exists, compile the version folder plus the test with `-cp <jar>` and run it with `java -jar <jar> --class-path /tmp/out_<ver> --scan-class-path`. If the jar does not exist, do not download it: compile only the production folder with `javac -d /tmp/out_<ver> <unit>/java/<version folder>/*.java`, and write in the PR body that the Java tests could not be run. For plain `main` tests: `javac -d /tmp/out_<ver> <folder>/*.java <test file> && java -cp /tmp/out_<ver> <fully qualified class>`.
+T4. `git add` your new test files first (the runner only sees tracked files), then `python3 -B scripts/run_python_tests.py` (it takes a few minutes; allow 10) -> no failed folder, and `python3 -B scripts/check_java_all_compile.py` -> exit 0.
 
 Common checks (run these as well as the task checks above):
 
@@ -75,4 +75,4 @@ Every listed track has tests that fail if the track's behaviour breaks, and all 
 
 
 ## If you cannot finish
-Open no half-done PR. Report which input rows you finished, which you did not, and why, under `Not done / follow-ups` in the PR body. A task is split in two rather than rushed: if your change would pass about 1,500 changed lines, stop and report which part to split.
+Open no half-done PR. Report which input rows you finished, which you did not, and why, under `Not done / follow-ups` in the PR body. A task is split in two rather than rushed: if your change would pass about 1,500 added or modified lines (pure deletions do not count), stop and report which part to split.

@@ -109,10 +109,10 @@ Generated from the live checker output on `main` after PRs 319, 320, 354 and 356
 | IT-103 | feat | L | none (if a `tests` task for the same unit is open, merge it first) | Add the missing v2 and v3 code tracks to websockets | [file](tasks/IT-103-tracks-websockets.md) |
 | IT-104 | feat | L | none (if a `tests` task for the same unit is open, merge it first) | Add the missing v2 and v3 code tracks to write-scaling | [file](tasks/IT-104-tracks-write-scaling.md) |
 | IT-105 | feat | L | none (if a `tests` task for the same unit is open, merge it first) | Add the missing v2 and v3 code tracks to zookeeper | [file](tasks/IT-105-tracks-zookeeper.md) |
-| IT-106 | feat | L | none (if a `tests` task for the same unit is open, merge it first) | Add the missing v2 and v3 code tracks to distributed-workflow-orchestrator | [file](tasks/IT-106-tracks-distributed-workflow-orchestrator.md) |
+| IT-106 | refactor | S | none | Move the workflow-orchestrator Java versions out of java/src so the track checker sees them | [file](tasks/IT-106-workflow-orchestrator-java-layout.md) |
 | IT-107 | feat | L | none (if a `tests` task for the same unit is open, merge it first) | Add the missing v2 and v3 code tracks to vector-databases | [file](tasks/IT-107-tracks-vector-databases.md) |
 | IT-108 | feat | L | none (if a `tests` task for the same unit is open, merge it first) | Add the missing v2 and v3 code tracks to examples | [file](tasks/IT-108-tracks-examples.md) |
-| IT-109 | feat | L | none (if a `tests` task for the same unit is open, merge it first) | Add the missing v2 and v3 code tracks to ai-search-engine | [file](tasks/IT-109-tracks-ai-search-engine.md) |
+| IT-109 | feat | L | IT-048 (it rewrites the docs this task reads) | Add the missing v2 and v3 code tracks to ai-search-engine | [file](tasks/IT-109-tracks-ai-search-engine.md) |
 | IT-110 | feat | L | none (if a `tests` task for the same unit is open, merge it first) | Add the missing v2 and v3 code tracks to fine-tuning-pipeline | [file](tasks/IT-110-tracks-fine-tuning-pipeline.md) |
 | IT-111 | feat | L | none (if a `tests` task for the same unit is open, merge it first) | Add the missing v2 and v3 code tracks to inference-serving-platform | [file](tasks/IT-111-tracks-inference-serving-platform.md) |
 | IT-112 | feat | L | none (if a `tests` task for the same unit is open, merge it first) | Add the missing v2 and v3 code tracks to llm-eval-benchmark-platform | [file](tasks/IT-112-tracks-llm-eval-benchmark-platform.md) |

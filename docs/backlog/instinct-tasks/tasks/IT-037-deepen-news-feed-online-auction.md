@@ -25,28 +25,28 @@ These docs are under the word floor the repository sets for their type (400 word
 Docs below the floor (live output of `python3 -B scripts/check_doc_depth.py` for these files):
 
 ### `04-hld-projects/news-feed`
-- `04-hld-projects/news-feed/RUBRIC.md`: 359 words now, floor 400, so add at least 41 words (aim for 101 more). Cover: scoring criteria with what a weak, solid and strong answer looks like for each criterion.
+- `04-hld-projects/news-feed/RUBRIC.md`: 359 words now, floor 400, so add at least 41 words (aim for 101 more). Cover: scoring criteria with what a weak, solid and strong answer looks like for each criterion. Style reference (same doc type, not thin): the unit's other docs.
 - Read first (these exist): `04-hld-projects/news-feed/PROBLEM.md`, `04-hld-projects/news-feed/APPROACH.md`, `04-hld-projects/news-feed/DESIGN.md`, `04-hld-projects/news-feed/STRONG-ANSWER.md`, `04-hld-projects/news-feed/java`, `04-hld-projects/news-feed/python`.
 
 ### `04-hld-projects/online-auction`
-- `04-hld-projects/online-auction/PROBLEM.md`: 233 words now, floor 400, so add at least 167 words (aim for 227 more). Cover: scope, users, numbered functional requirements, non-functional targets, constraints, what is out of scope, two or three concrete example scenarios.
+- `04-hld-projects/online-auction/PROBLEM.md`: 233 words now, floor 400, so add at least 167 words (aim for 227 more). Cover: scope, users, numbered functional requirements, non-functional targets, constraints, what is out of scope, two or three concrete example scenarios. Style reference (same doc type, not thin): the unit's other docs.
 - Read first (these exist): `04-hld-projects/online-auction/PROBLEM.md`, `04-hld-projects/online-auction/APPROACH.md`, `04-hld-projects/online-auction/DESIGN.md`, `04-hld-projects/online-auction/STRONG-ANSWER.md`, `04-hld-projects/online-auction/java`, `04-hld-projects/online-auction/python`.
 
 ### `04-hld-projects/payment-system`
-- `04-hld-projects/payment-system/PROBLEM.md`: 308 words now, floor 400, so add at least 92 words (aim for 152 more). Cover: scope, users, numbered functional requirements, non-functional targets, constraints, what is out of scope, two or three concrete example scenarios.
+- `04-hld-projects/payment-system/PROBLEM.md`: 308 words now, floor 400, so add at least 92 words (aim for 152 more). Cover: scope, users, numbered functional requirements, non-functional targets, constraints, what is out of scope, two or three concrete example scenarios. Style reference (same doc type, not thin): the unit's other docs.
 - Read first (these exist): `04-hld-projects/payment-system/PROBLEM.md`, `04-hld-projects/payment-system/APPROACH.md`, `04-hld-projects/payment-system/DESIGN.md`, `04-hld-projects/payment-system/STRONG-ANSWER.md`, `04-hld-projects/payment-system/java`, `04-hld-projects/payment-system/python`.
 
 ### `04-hld-projects/price-tracking-service`
-- `04-hld-projects/price-tracking-service/PROBLEM.md`: 223 words now, floor 400, so add at least 177 words (aim for 237 more). Cover: scope, users, numbered functional requirements, non-functional targets, constraints, what is out of scope, two or three concrete example scenarios.
+- `04-hld-projects/price-tracking-service/PROBLEM.md`: 223 words now, floor 400, so add at least 177 words (aim for 237 more). Cover: scope, users, numbered functional requirements, non-functional targets, constraints, what is out of scope, two or three concrete example scenarios. Style reference (same doc type, not thin): the unit's other docs.
 - Read first (these exist): `04-hld-projects/price-tracking-service/PROBLEM.md`, `04-hld-projects/price-tracking-service/APPROACH.md`, `04-hld-projects/price-tracking-service/DESIGN.md`, `04-hld-projects/price-tracking-service/STRONG-ANSWER.md`, `04-hld-projects/price-tracking-service/java`, `04-hld-projects/price-tracking-service/python`.
 
 ### `04-hld-projects/proximity-service-yelp`
-- `04-hld-projects/proximity-service-yelp/FOLLOW-UPS.md`: 374 words now, floor 400, so add at least 26 words (aim for 86 more). Cover: follow-up questions an interviewer asks next, each with a short strong-answer outline and the trade-off to name.
-- `04-hld-projects/proximity-service-yelp/PITFALLS.md`: 322 words now, floor 400, so add at least 78 words (aim for 138 more). Cover: 6 to 10 concrete mistakes: what goes wrong, why a candidate makes the mistake, how to notice it, the fix.
-- `04-hld-projects/proximity-service-yelp/PROBLEM.md`: 275 words now, floor 400, so add at least 125 words (aim for 185 more). Cover: scope, users, numbered functional requirements, non-functional targets, constraints, what is out of scope, two or three concrete example scenarios.
+- `04-hld-projects/proximity-service-yelp/FOLLOW-UPS.md`: 374 words now, floor 400, so add at least 26 words (aim for 86 more). Cover: follow-up questions an interviewer asks next, each with a short strong-answer outline and the trade-off to name. Style reference (same doc type, not thin): the unit's other docs.
+- `04-hld-projects/proximity-service-yelp/PITFALLS.md`: 322 words now, floor 400, so add at least 78 words (aim for 138 more). Cover: 6 to 10 concrete mistakes: what goes wrong, why a candidate makes the mistake, how to notice it, the fix. Style reference (same doc type, not thin): the unit's other docs.
+- `04-hld-projects/proximity-service-yelp/PROBLEM.md`: 275 words now, floor 400, so add at least 125 words (aim for 185 more). Cover: scope, users, numbered functional requirements, non-functional targets, constraints, what is out of scope, two or three concrete example scenarios. Style reference (same doc type, not thin): the unit's other docs.
 - Read first (these exist): `04-hld-projects/proximity-service-yelp/PROBLEM.md`, `04-hld-projects/proximity-service-yelp/APPROACH.md`, `04-hld-projects/proximity-service-yelp/DESIGN.md`, `04-hld-projects/proximity-service-yelp/STRONG-ANSWER.md`, `04-hld-projects/proximity-service-yelp/java`, `04-hld-projects/proximity-service-yelp/python`.
 
-Checker source: `scripts/check_doc_depth.py`. Style reference: any doc of the same type in a unit that is not listed as thin, for example the same file name in `04-hld-projects/ad-click-aggregator` or a sibling unit you find with `ls`.
+Checker source: `scripts/check_doc_depth.py`.
 
 ## Steps
 1. Read the unit first. Write only what is true for this unit's design and code.
@@ -70,7 +70,25 @@ Checker source: `scripts/check_doc_depth.py`. Style reference: any doc of the sa
 Task checks:
 
 T1. `python3 -B scripts/check_doc_depth.py | grep -E '04\-hld\-projects/news\-feed/RUBRIC\.md|04\-hld\-projects/online\-auction/PROBLEM\.md|04\-hld\-projects/payment\-system/PROBLEM\.md|04\-hld\-projects/price\-tracking\-service/PROBLEM\.md|04\-hld\-projects/proximity\-service\-yelp/FOLLOW\-UPS\.md|04\-hld\-projects/proximity\-service\-yelp/PITFALLS\.md|04\-hld\-projects/proximity\-service\-yelp/PROBLEM\.md'` -> no output.
-T2. `python3 -B scripts/check_doc_duplication.py | grep -E '04\-hld\-projects/news\-feed/RUBRIC\.md|04\-hld\-projects/online\-auction/PROBLEM\.md|04\-hld\-projects/payment\-system/PROBLEM\.md|04\-hld\-projects/price\-tracking\-service/PROBLEM\.md|04\-hld\-projects/proximity\-service\-yelp/FOLLOW\-UPS\.md|04\-hld\-projects/proximity\-service\-yelp/PITFALLS\.md|04\-hld\-projects/proximity\-service\-yelp/PROBLEM\.md'` -> no output (do not create a new repeated paragraph in these files).
+T2. Run this and expect no output (it lists any repeated paragraph that touches your files):
+
+```bash
+python3 -B - <<'PY'
+import re, sys
+sys.dont_write_bytecode = True
+sys.path.insert(0, 'scripts')
+from pathlib import Path
+import check_doc_duplication as d
+root = Path('.').resolve(); seen = {}
+for p in d.markdown_files(root):
+    rel = p.relative_to(root).as_posix()
+    for para in d.paragraphs(p.read_text(encoding='utf-8')):
+        if len(para.split()) >= 40: seen.setdefault(para, set()).add(rel)
+pat = re.compile(r'04\-hld\-projects/news\-feed/RUBRIC\.md|04\-hld\-projects/online\-auction/PROBLEM\.md|04\-hld\-projects/payment\-system/PROBLEM\.md|04\-hld\-projects/price\-tracking\-service/PROBLEM\.md|04\-hld\-projects/proximity\-service\-yelp/FOLLOW\-UPS\.md|04\-hld\-projects/proximity\-service\-yelp/PITFALLS\.md|04\-hld\-projects/proximity\-service\-yelp/PROBLEM\.md')
+for para, docs in seen.items():
+    if len(docs) > 2 and any(pat.search(x) for x in docs): print(sorted(docs)[:6], para[:80])
+PY
+```
 
 Common checks (run these as well as the task checks above):
 
@@ -86,4 +104,4 @@ Every listed doc is at or above its floor and passes the checks, with original c
 
 
 ## If you cannot finish
-Open no half-done PR. Report which input rows you finished, which you did not, and why, under `Not done / follow-ups` in the PR body. A task is split in two rather than rushed: if your change would pass about 1,500 changed lines, stop and report which part to split.
+Open no half-done PR. Report which input rows you finished, which you did not, and why, under `Not done / follow-ups` in the PR body. A task is split in two rather than rushed: if your change would pass about 1,500 added or modified lines (pure deletions do not count), stop and report which part to split.

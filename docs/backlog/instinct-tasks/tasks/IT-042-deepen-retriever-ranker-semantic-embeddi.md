@@ -26,29 +26,29 @@ These docs are under the word floor the repository sets for their type (400 word
 Docs below the floor (live output of `python3 -B scripts/check_doc_depth.py` for these files):
 
 ### `06-genai-systems/01-llm-lld-projects/retriever-ranker`
-- `06-genai-systems/01-llm-lld-projects/retriever-ranker/PITFALLS.md`: 391 words now, floor 400, so add at least 9 words (aim for 69 more). Cover: 6 to 10 concrete mistakes: what goes wrong, why a candidate makes the mistake, how to notice it, the fix.
-- `06-genai-systems/01-llm-lld-projects/retriever-ranker/RUBRIC.md`: 189 words now, floor 400, so add at least 211 words (aim for 271 more). Cover: scoring criteria with what a weak, solid and strong answer looks like for each criterion.
+- `06-genai-systems/01-llm-lld-projects/retriever-ranker/PITFALLS.md`: 391 words now, floor 400, so add at least 9 words (aim for 69 more). Cover: 6 to 10 concrete mistakes: what goes wrong, why a candidate makes the mistake, how to notice it, the fix. Style reference (same doc type, not thin): the unit's other docs.
+- `06-genai-systems/01-llm-lld-projects/retriever-ranker/RUBRIC.md`: 189 words now, floor 400, so add at least 211 words (aim for 271 more). Cover: scoring criteria with what a weak, solid and strong answer looks like for each criterion. Style reference (same doc type, not thin): the unit's other docs.
 - Read first (these exist): `06-genai-systems/01-llm-lld-projects/retriever-ranker/PROBLEM.md`, `06-genai-systems/01-llm-lld-projects/retriever-ranker/APPROACH.md`, `06-genai-systems/01-llm-lld-projects/retriever-ranker/DESIGN.md`, `06-genai-systems/01-llm-lld-projects/retriever-ranker/python`.
 
 ### `06-genai-systems/01-llm-lld-projects/semantic-embedding-cache`
-- `06-genai-systems/01-llm-lld-projects/semantic-embedding-cache/PITFALLS.md`: 226 words now, floor 400, so add at least 174 words (aim for 234 more). Cover: 6 to 10 concrete mistakes: what goes wrong, why a candidate makes the mistake, how to notice it, the fix.
-- `06-genai-systems/01-llm-lld-projects/semantic-embedding-cache/PROBLEM.md`: 305 words now, floor 400, so add at least 95 words (aim for 155 more). Cover: scope, users, numbered functional requirements, non-functional targets, constraints, what is out of scope, two or three concrete example scenarios.
-- `06-genai-systems/01-llm-lld-projects/semantic-embedding-cache/RUBRIC.md`: 329 words now, floor 400, so add at least 71 words (aim for 131 more). Cover: scoring criteria with what a weak, solid and strong answer looks like for each criterion.
+- `06-genai-systems/01-llm-lld-projects/semantic-embedding-cache/PITFALLS.md`: 226 words now, floor 400, so add at least 174 words (aim for 234 more). Cover: 6 to 10 concrete mistakes: what goes wrong, why a candidate makes the mistake, how to notice it, the fix. Style reference (same doc type, not thin): the unit's other docs.
+- `06-genai-systems/01-llm-lld-projects/semantic-embedding-cache/PROBLEM.md`: 305 words now, floor 400, so add at least 95 words (aim for 155 more). Cover: scope, users, numbered functional requirements, non-functional targets, constraints, what is out of scope, two or three concrete example scenarios. Style reference (same doc type, not thin): the unit's other docs.
+- `06-genai-systems/01-llm-lld-projects/semantic-embedding-cache/RUBRIC.md`: 329 words now, floor 400, so add at least 71 words (aim for 131 more). Cover: scoring criteria with what a weak, solid and strong answer looks like for each criterion. Style reference (same doc type, not thin): the unit's other docs.
 - Read first (these exist): `06-genai-systems/01-llm-lld-projects/semantic-embedding-cache/README.md`, `06-genai-systems/01-llm-lld-projects/semantic-embedding-cache/PROBLEM.md`, `06-genai-systems/01-llm-lld-projects/semantic-embedding-cache/APPROACH.md`, `06-genai-systems/01-llm-lld-projects/semantic-embedding-cache/DESIGN.md`, `06-genai-systems/01-llm-lld-projects/semantic-embedding-cache/CODE-WALKTHROUGH.md`, `06-genai-systems/01-llm-lld-projects/semantic-embedding-cache/python`.
 
 ### `06-genai-systems/01-llm-lld-projects/streaming-token-aggregator`
-- `06-genai-systems/01-llm-lld-projects/streaming-token-aggregator/PITFALLS.md`: 374 words now, floor 400, so add at least 26 words (aim for 86 more). Cover: 6 to 10 concrete mistakes: what goes wrong, why a candidate makes the mistake, how to notice it, the fix.
+- `06-genai-systems/01-llm-lld-projects/streaming-token-aggregator/PITFALLS.md`: 374 words now, floor 400, so add at least 26 words (aim for 86 more). Cover: 6 to 10 concrete mistakes: what goes wrong, why a candidate makes the mistake, how to notice it, the fix. Style reference (same doc type, not thin): the unit's other docs.
 - Read first (these exist): `06-genai-systems/01-llm-lld-projects/streaming-token-aggregator/README.md`, `06-genai-systems/01-llm-lld-projects/streaming-token-aggregator/PROBLEM.md`, `06-genai-systems/01-llm-lld-projects/streaming-token-aggregator/APPROACH.md`, `06-genai-systems/01-llm-lld-projects/streaming-token-aggregator/DESIGN.md`, `06-genai-systems/01-llm-lld-projects/streaming-token-aggregator/CODE-WALKTHROUGH.md`, `06-genai-systems/01-llm-lld-projects/streaming-token-aggregator/python`.
 
 ### `06-genai-systems/01-llm-lld-projects/tool-router`
-- `06-genai-systems/01-llm-lld-projects/tool-router/RUBRIC.md`: 217 words now, floor 400, so add at least 183 words (aim for 243 more). Cover: scoring criteria with what a weak, solid and strong answer looks like for each criterion.
+- `06-genai-systems/01-llm-lld-projects/tool-router/RUBRIC.md`: 217 words now, floor 400, so add at least 183 words (aim for 243 more). Cover: scoring criteria with what a weak, solid and strong answer looks like for each criterion. Style reference (same doc type, not thin): the unit's other docs.
 - Read first (these exist): `06-genai-systems/01-llm-lld-projects/tool-router/PROBLEM.md`, `06-genai-systems/01-llm-lld-projects/tool-router/APPROACH.md`, `06-genai-systems/01-llm-lld-projects/tool-router/DESIGN.md`, `06-genai-systems/01-llm-lld-projects/tool-router/python`.
 
 ### `06-genai-systems/01-llm-lld-projects/vector-store-inverted-index`
-- `06-genai-systems/01-llm-lld-projects/vector-store-inverted-index/PITFALLS.md`: 382 words now, floor 400, so add at least 18 words (aim for 78 more). Cover: 6 to 10 concrete mistakes: what goes wrong, why a candidate makes the mistake, how to notice it, the fix.
+- `06-genai-systems/01-llm-lld-projects/vector-store-inverted-index/PITFALLS.md`: 382 words now, floor 400, so add at least 18 words (aim for 78 more). Cover: 6 to 10 concrete mistakes: what goes wrong, why a candidate makes the mistake, how to notice it, the fix. Style reference (same doc type, not thin): the unit's other docs.
 - Read first (these exist): `06-genai-systems/01-llm-lld-projects/vector-store-inverted-index/README.md`, `06-genai-systems/01-llm-lld-projects/vector-store-inverted-index/PROBLEM.md`, `06-genai-systems/01-llm-lld-projects/vector-store-inverted-index/APPROACH.md`, `06-genai-systems/01-llm-lld-projects/vector-store-inverted-index/DESIGN.md`, `06-genai-systems/01-llm-lld-projects/vector-store-inverted-index/python`.
 
-Checker source: `scripts/check_doc_depth.py`. Style reference: any doc of the same type in a unit that is not listed as thin, for example the same file name in `06-genai-systems/ad-click-aggregator` or a sibling unit you find with `ls`.
+Checker source: `scripts/check_doc_depth.py`.
 
 ## Steps
 1. Read the unit first. Write only what is true for this unit's design and code.
@@ -72,7 +72,25 @@ Checker source: `scripts/check_doc_depth.py`. Style reference: any doc of the sa
 Task checks:
 
 T1. `python3 -B scripts/check_doc_depth.py | grep -E '06\-genai\-systems/01\-llm\-lld\-projects/retriever\-ranker/PITFALLS\.md|06\-genai\-systems/01\-llm\-lld\-projects/retriever\-ranker/RUBRIC\.md|06\-genai\-systems/01\-llm\-lld\-projects/semantic\-embedding\-cache/PITFALLS\.md|06\-genai\-systems/01\-llm\-lld\-projects/semantic\-embedding\-cache/PROBLEM\.md|06\-genai\-systems/01\-llm\-lld\-projects/semantic\-embedding\-cache/RUBRIC\.md|06\-genai\-systems/01\-llm\-lld\-projects/streaming\-token\-aggregator/PITFALLS\.md|06\-genai\-systems/01\-llm\-lld\-projects/tool\-router/RUBRIC\.md|06\-genai\-systems/01\-llm\-lld\-projects/vector\-store\-inverted\-index/PITFALLS\.md'` -> no output.
-T2. `python3 -B scripts/check_doc_duplication.py | grep -E '06\-genai\-systems/01\-llm\-lld\-projects/retriever\-ranker/PITFALLS\.md|06\-genai\-systems/01\-llm\-lld\-projects/retriever\-ranker/RUBRIC\.md|06\-genai\-systems/01\-llm\-lld\-projects/semantic\-embedding\-cache/PITFALLS\.md|06\-genai\-systems/01\-llm\-lld\-projects/semantic\-embedding\-cache/PROBLEM\.md|06\-genai\-systems/01\-llm\-lld\-projects/semantic\-embedding\-cache/RUBRIC\.md|06\-genai\-systems/01\-llm\-lld\-projects/streaming\-token\-aggregator/PITFALLS\.md|06\-genai\-systems/01\-llm\-lld\-projects/tool\-router/RUBRIC\.md|06\-genai\-systems/01\-llm\-lld\-projects/vector\-store\-inverted\-index/PITFALLS\.md'` -> no output (do not create a new repeated paragraph in these files).
+T2. Run this and expect no output (it lists any repeated paragraph that touches your files):
+
+```bash
+python3 -B - <<'PY'
+import re, sys
+sys.dont_write_bytecode = True
+sys.path.insert(0, 'scripts')
+from pathlib import Path
+import check_doc_duplication as d
+root = Path('.').resolve(); seen = {}
+for p in d.markdown_files(root):
+    rel = p.relative_to(root).as_posix()
+    for para in d.paragraphs(p.read_text(encoding='utf-8')):
+        if len(para.split()) >= 40: seen.setdefault(para, set()).add(rel)
+pat = re.compile(r'06\-genai\-systems/01\-llm\-lld\-projects/retriever\-ranker/PITFALLS\.md|06\-genai\-systems/01\-llm\-lld\-projects/retriever\-ranker/RUBRIC\.md|06\-genai\-systems/01\-llm\-lld\-projects/semantic\-embedding\-cache/PITFALLS\.md|06\-genai\-systems/01\-llm\-lld\-projects/semantic\-embedding\-cache/PROBLEM\.md|06\-genai\-systems/01\-llm\-lld\-projects/semantic\-embedding\-cache/RUBRIC\.md|06\-genai\-systems/01\-llm\-lld\-projects/streaming\-token\-aggregator/PITFALLS\.md|06\-genai\-systems/01\-llm\-lld\-projects/tool\-router/RUBRIC\.md|06\-genai\-systems/01\-llm\-lld\-projects/vector\-store\-inverted\-index/PITFALLS\.md')
+for para, docs in seen.items():
+    if len(docs) > 2 and any(pat.search(x) for x in docs): print(sorted(docs)[:6], para[:80])
+PY
+```
 
 Common checks (run these as well as the task checks above):
 
@@ -88,4 +106,4 @@ Every listed doc is at or above its floor and passes the checks, with original c
 
 
 ## If you cannot finish
-Open no half-done PR. Report which input rows you finished, which you did not, and why, under `Not done / follow-ups` in the PR body. A task is split in two rather than rushed: if your change would pass about 1,500 changed lines, stop and report which part to split.
+Open no half-done PR. Report which input rows you finished, which you did not, and why, under `Not done / follow-ups` in the PR body. A task is split in two rather than rushed: if your change would pass about 1,500 added or modified lines (pure deletions do not count), stop and report which part to split.

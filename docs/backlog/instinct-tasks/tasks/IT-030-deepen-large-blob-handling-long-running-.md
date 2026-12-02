@@ -26,38 +26,38 @@ These docs are under the word floor the repository sets for their type (400 word
 Docs below the floor (live output of `python3 -B scripts/check_doc_depth.py` for these files):
 
 ### `03-hld-concepts/large-blob-handling`
-- `03-hld-concepts/large-blob-handling/INTERVIEW-QA.md`: 276 words now, floor 400, so add at least 124 words (aim for 184 more). Cover: question and answer pairs, each answer 4 to 8 sentences, covering definitions, trade-offs and failure cases.
+- `03-hld-concepts/large-blob-handling/INTERVIEW-QA.md`: 276 words now, floor 400, so add at least 124 words (aim for 184 more). Cover: question and answer pairs, each answer 4 to 8 sentences, covering definitions, trade-offs and failure cases. Style reference (same doc type, not thin): the unit's other docs.
 - Read first (these exist): `03-hld-concepts/large-blob-handling/THEORY.md`, `03-hld-concepts/large-blob-handling/java`, `03-hld-concepts/large-blob-handling/python`.
 
 ### `03-hld-concepts/long-running-tasks`
-- `03-hld-concepts/long-running-tasks/INTERVIEW-QA.md`: 258 words now, floor 400, so add at least 142 words (aim for 202 more). Cover: question and answer pairs, each answer 4 to 8 sentences, covering definitions, trade-offs and failure cases.
+- `03-hld-concepts/long-running-tasks/INTERVIEW-QA.md`: 258 words now, floor 400, so add at least 142 words (aim for 202 more). Cover: question and answer pairs, each answer 4 to 8 sentences, covering definitions, trade-offs and failure cases. Style reference (same doc type, not thin): the unit's other docs.
 - Read first (these exist): `03-hld-concepts/long-running-tasks/THEORY.md`, `03-hld-concepts/long-running-tasks/java`, `03-hld-concepts/long-running-tasks/python`.
 
 ### `03-hld-concepts/nosql-databases`
-- `03-hld-concepts/nosql-databases/INTERVIEW-QA.md`: 158 words now, floor 400, so add at least 242 words (aim for 302 more). Cover: question and answer pairs, each answer 4 to 8 sentences, covering definitions, trade-offs and failure cases.
+- `03-hld-concepts/nosql-databases/INTERVIEW-QA.md`: 158 words now, floor 400, so add at least 242 words (aim for 302 more). Cover: question and answer pairs, each answer 4 to 8 sentences, covering definitions, trade-offs and failure cases. Style reference (same doc type, not thin): the unit's other docs.
 - Read first (these exist): `03-hld-concepts/nosql-databases/README.md`, `03-hld-concepts/nosql-databases/THEORY.md`, `03-hld-concepts/nosql-databases/java`, `03-hld-concepts/nosql-databases/python`.
 
 ### `03-hld-concepts/relational-databases`
-- `03-hld-concepts/relational-databases/INTERVIEW-QA.md`: 338 words now, floor 400, so add at least 62 words (aim for 122 more). Cover: question and answer pairs, each answer 4 to 8 sentences, covering definitions, trade-offs and failure cases.
+- `03-hld-concepts/relational-databases/INTERVIEW-QA.md`: 338 words now, floor 400, so add at least 62 words (aim for 122 more). Cover: question and answer pairs, each answer 4 to 8 sentences, covering definitions, trade-offs and failure cases. Style reference (same doc type, not thin): the unit's other docs.
 - Read first (these exist): `03-hld-concepts/relational-databases/README.md`, `03-hld-concepts/relational-databases/THEORY.md`, `03-hld-concepts/relational-databases/java`, `03-hld-concepts/relational-databases/python`.
 
 ### `03-hld-concepts/service-discovery`
-- `03-hld-concepts/service-discovery/INTERVIEW-QA.md`: 385 words now, floor 400, so add at least 15 words (aim for 75 more). Cover: question and answer pairs, each answer 4 to 8 sentences, covering definitions, trade-offs and failure cases.
+- `03-hld-concepts/service-discovery/INTERVIEW-QA.md`: 385 words now, floor 400, so add at least 15 words (aim for 75 more). Cover: question and answer pairs, each answer 4 to 8 sentences, covering definitions, trade-offs and failure cases. Style reference (same doc type, not thin): the unit's other docs.
 - Read first (these exist): `03-hld-concepts/service-discovery/THEORY.md`, `03-hld-concepts/service-discovery/java`, `03-hld-concepts/service-discovery/python`.
 
 ### `03-hld-concepts/sql-vs-nosql`
-- `03-hld-concepts/sql-vs-nosql/INTERVIEW-QA.md`: 179 words now, floor 400, so add at least 221 words (aim for 281 more). Cover: question and answer pairs, each answer 4 to 8 sentences, covering definitions, trade-offs and failure cases.
+- `03-hld-concepts/sql-vs-nosql/INTERVIEW-QA.md`: 179 words now, floor 400, so add at least 221 words (aim for 281 more). Cover: question and answer pairs, each answer 4 to 8 sentences, covering definitions, trade-offs and failure cases. Style reference (same doc type, not thin): the unit's other docs.
 - Read first (these exist): `03-hld-concepts/sql-vs-nosql/THEORY.md`, `03-hld-concepts/sql-vs-nosql/java`, `03-hld-concepts/sql-vs-nosql/python`.
 
 ### `03-hld-concepts/workflow-orchestration`
-- `03-hld-concepts/workflow-orchestration/INTERVIEW-QA.md`: 296 words now, floor 400, so add at least 104 words (aim for 164 more). Cover: question and answer pairs, each answer 4 to 8 sentences, covering definitions, trade-offs and failure cases.
+- `03-hld-concepts/workflow-orchestration/INTERVIEW-QA.md`: 296 words now, floor 400, so add at least 104 words (aim for 164 more). Cover: question and answer pairs, each answer 4 to 8 sentences, covering definitions, trade-offs and failure cases. Style reference (same doc type, not thin): the unit's other docs.
 - Read first (these exist): `03-hld-concepts/workflow-orchestration/THEORY.md`, `03-hld-concepts/workflow-orchestration/java`, `03-hld-concepts/workflow-orchestration/python`.
 
 ### `03-hld-concepts/zookeeper`
-- `03-hld-concepts/zookeeper/INTERVIEW-QA.md`: 318 words now, floor 400, so add at least 82 words (aim for 142 more). Cover: question and answer pairs, each answer 4 to 8 sentences, covering definitions, trade-offs and failure cases.
+- `03-hld-concepts/zookeeper/INTERVIEW-QA.md`: 318 words now, floor 400, so add at least 82 words (aim for 142 more). Cover: question and answer pairs, each answer 4 to 8 sentences, covering definitions, trade-offs and failure cases. Style reference (same doc type, not thin): the unit's other docs.
 - Read first (these exist): `03-hld-concepts/zookeeper/THEORY.md`, `03-hld-concepts/zookeeper/java`, `03-hld-concepts/zookeeper/python`.
 
-Checker source: `scripts/check_doc_depth.py`. Style reference: any doc of the same type in a unit that is not listed as thin, for example the same file name in `03-hld-concepts/ad-click-aggregator` or a sibling unit you find with `ls`.
+Checker source: `scripts/check_doc_depth.py`.
 
 ## Steps
 1. Read the unit first. Write only what is true for this unit's design and code.
@@ -81,7 +81,25 @@ Checker source: `scripts/check_doc_depth.py`. Style reference: any doc of the sa
 Task checks:
 
 T1. `python3 -B scripts/check_doc_depth.py | grep -E '03\-hld\-concepts/large\-blob\-handling/INTERVIEW\-QA\.md|03\-hld\-concepts/long\-running\-tasks/INTERVIEW\-QA\.md|03\-hld\-concepts/nosql\-databases/INTERVIEW\-QA\.md|03\-hld\-concepts/relational\-databases/INTERVIEW\-QA\.md|03\-hld\-concepts/service\-discovery/INTERVIEW\-QA\.md|03\-hld\-concepts/sql\-vs\-nosql/INTERVIEW\-QA\.md|03\-hld\-concepts/workflow\-orchestration/INTERVIEW\-QA\.md|03\-hld\-concepts/zookeeper/INTERVIEW\-QA\.md'` -> no output.
-T2. `python3 -B scripts/check_doc_duplication.py | grep -E '03\-hld\-concepts/large\-blob\-handling/INTERVIEW\-QA\.md|03\-hld\-concepts/long\-running\-tasks/INTERVIEW\-QA\.md|03\-hld\-concepts/nosql\-databases/INTERVIEW\-QA\.md|03\-hld\-concepts/relational\-databases/INTERVIEW\-QA\.md|03\-hld\-concepts/service\-discovery/INTERVIEW\-QA\.md|03\-hld\-concepts/sql\-vs\-nosql/INTERVIEW\-QA\.md|03\-hld\-concepts/workflow\-orchestration/INTERVIEW\-QA\.md|03\-hld\-concepts/zookeeper/INTERVIEW\-QA\.md'` -> no output (do not create a new repeated paragraph in these files).
+T2. Run this and expect no output (it lists any repeated paragraph that touches your files):
+
+```bash
+python3 -B - <<'PY'
+import re, sys
+sys.dont_write_bytecode = True
+sys.path.insert(0, 'scripts')
+from pathlib import Path
+import check_doc_duplication as d
+root = Path('.').resolve(); seen = {}
+for p in d.markdown_files(root):
+    rel = p.relative_to(root).as_posix()
+    for para in d.paragraphs(p.read_text(encoding='utf-8')):
+        if len(para.split()) >= 40: seen.setdefault(para, set()).add(rel)
+pat = re.compile(r'03\-hld\-concepts/large\-blob\-handling/INTERVIEW\-QA\.md|03\-hld\-concepts/long\-running\-tasks/INTERVIEW\-QA\.md|03\-hld\-concepts/nosql\-databases/INTERVIEW\-QA\.md|03\-hld\-concepts/relational\-databases/INTERVIEW\-QA\.md|03\-hld\-concepts/service\-discovery/INTERVIEW\-QA\.md|03\-hld\-concepts/sql\-vs\-nosql/INTERVIEW\-QA\.md|03\-hld\-concepts/workflow\-orchestration/INTERVIEW\-QA\.md|03\-hld\-concepts/zookeeper/INTERVIEW\-QA\.md')
+for para, docs in seen.items():
+    if len(docs) > 2 and any(pat.search(x) for x in docs): print(sorted(docs)[:6], para[:80])
+PY
+```
 
 Common checks (run these as well as the task checks above):
 
@@ -97,4 +115,4 @@ Every listed doc is at or above its floor and passes the checks, with original c
 
 
 ## If you cannot finish
-Open no half-done PR. Report which input rows you finished, which you did not, and why, under `Not done / follow-ups` in the PR body. A task is split in two rather than rushed: if your change would pass about 1,500 changed lines, stop and report which part to split.
+Open no half-done PR. Report which input rows you finished, which you did not, and why, under `Not done / follow-ups` in the PR body. A task is split in two rather than rushed: if your change would pass about 1,500 added or modified lines (pure deletions do not count), stop and report which part to split.

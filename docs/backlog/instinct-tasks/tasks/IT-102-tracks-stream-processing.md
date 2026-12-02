@@ -35,9 +35,9 @@ Layout and naming to copy: `03-hld-concepts/caching (python: v1-simple, v2-reali
 
 ## Steps
 1. Read the docs above and v1. Pick the one capability v2 adds and the one v3 adds, from trade-offs the docs name (examples: v2 adds thread safety or a second strategy; v3 adds batching, sharding, a cache layer or failure recovery). Write both, per language, at the top of the PR body.
-2. Create the `v2-*` and `v3-*` folders next to v1, named like the sibling unit. Neither may be a copy of the previous version: `scripts/check_duplicate_version_tracks.py` must stay silent for this unit.
+2. Create the v2 and v3 folders next to v1 with the separator v1 uses (Python: hyphen, e.g. v2-extended; Java: hyphen, e.g. v2-extended). Labels: `extended` for v2 and `optimized` for v3 unless the sibling unit names them otherwise. Neither may be a copy of the previous version: `scripts/check_duplicate_version_tracks.py` must stay silent for this unit.
 3. Each version folder is runnable and self-contained: it compiles and runs alone (no import from another version folder; copy shared classes). Add a demo entry point if v1 has one.
-4. Add tests for v2 and v3 in the unit's existing `tests/` folders, named with the track number (`test_<thing>_v2.py`; Java `<Thing>V2Test.java`), at least 4 cases per version including one failure case. Java tests are plain `main` tests in the style of the existing ones.
+4. Add tests for v2 and v3 in the unit's existing `tests/` folders, named with the track number (`test_<thing>_v2.py`; Java `<Thing>V2Test.java`), at least 4 cases per version including one failure case. Use the test framework the unit's existing tests use (pytest functions in Python; JUnit 5 or plain `main` tests in Java, as the existing Java tests in that folder do). Do not switch frameworks or add a dependency.
 5. `03-hld-concepts/stream-processing/README.md`: if it exists, add or update a versions table (v1, v2, v3 with one line each). If it does not exist, create it: a title, a two-sentence summary taken from the docs above, and the versions table. Do not edit any other README.
 6. Standard library only. Java 11, Python 3.8.
 
@@ -56,10 +56,9 @@ Layout and naming to copy: `03-hld-concepts/caching (python: v1-simple, v2-reali
 Task checks:
 
 T1. `python3 -B scripts/check_version_tracks.py | grep -F '03-hld-concepts/stream-processing'` -> no output.
-T2. `python3 -B scripts/check_duplicate_version_tracks.py | grep -F 'stream-processing'` -> no WARN line.
-T3. `PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover -s 03-hld-concepts/stream-processing/python/tests` -> all pass.
-T4. Java, per version folder (each folder must compile alone): `for v in 03-hld-concepts/stream-processing/java/v2* 03-hld-concepts/stream-processing/java/v3*; do javac -d /tmp/out_$(basename $v) $v/*.java || echo FAIL $v; done` -> no FAIL. Then compile each new test with its version folder and run it: find the test class with `grep -l 'static void main' 03-hld-concepts/stream-processing/java/tests/*.java`, then `javac -d /tmp/out_t <version folder>/*.java 03-hld-concepts/stream-processing/java/tests/<File>.java && java -cp /tmp/out_t <ClassName>` -> the test's success line, no exception.
-T5. `python3 -B scripts/run_python_tests.py` -> no failed folder.
+T3. `python3 -B -m pytest -p no:cacheprovider 03-hld-concepts/stream-processing/python/tests -q` -> all pass (if the unit's tests use unittest, run `python3 -B -m unittest discover -s 03-hld-concepts/stream-processing/python/tests`).
+T4. Java, one version folder at a time (never compile v1, v2 and v3 together, they reuse class names): `for v in 03-hld-concepts/stream-processing/java/v2* 03-hld-concepts/stream-processing/java/v3*; do javac -d /tmp/out_$(basename $v) $v/*.java || echo FAIL $v; done` -> no FAIL. Then run the new Java tests the way the unit's existing tests run: JUnit 5 tests need `junit-platform-console-standalone.jar` (find it with `find / -name 'junit-platform-console-standalone*.jar' 2>/dev/null`; if it is not on the machine do not download it, say in the PR body that the Java tests could not be run); plain `main` tests run with `java -cp /tmp/out_<ver> <fully qualified class>`. Then `python3 -B scripts/check_java_all_compile.py` -> exit 0.
+T5. `git add` the new files first, then `python3 -B scripts/run_python_tests.py` (takes a few minutes, allow 10) -> no failed folder.
 T6. `python3 -B scripts/check_python38_syntax.py` -> pass.
 
 Common checks (run these as well as the task checks above):
@@ -76,4 +75,4 @@ v2 and v3 exist for each required language, each adds the one capability named i
 
 
 ## If you cannot finish
-Open no half-done PR. Report which input rows you finished, which you did not, and why, under `Not done / follow-ups` in the PR body. A task is split in two rather than rushed: if your change would pass about 1,500 changed lines, stop and report which part to split.
+Open no half-done PR. Report which input rows you finished, which you did not, and why, under `Not done / follow-ups` in the PR body. A task is split in two rather than rushed: if your change would pass about 1,500 added or modified lines (pure deletions do not count), stop and report which part to split.

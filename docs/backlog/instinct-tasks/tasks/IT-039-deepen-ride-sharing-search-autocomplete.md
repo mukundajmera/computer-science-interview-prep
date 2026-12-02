@@ -26,29 +26,29 @@ These docs are under the word floor the repository sets for their type (400 word
 Docs below the floor (live output of `python3 -B scripts/check_doc_depth.py` for these files):
 
 ### `04-hld-projects/ride-sharing`
-- `04-hld-projects/ride-sharing/PITFALLS.md`: 135 words now, floor 400, so add at least 265 words (aim for 325 more). Cover: 6 to 10 concrete mistakes: what goes wrong, why a candidate makes the mistake, how to notice it, the fix.
-- `04-hld-projects/ride-sharing/PROBLEM.md`: 309 words now, floor 400, so add at least 91 words (aim for 151 more). Cover: scope, users, numbered functional requirements, non-functional targets, constraints, what is out of scope, two or three concrete example scenarios.
-- `04-hld-projects/ride-sharing/RUBRIC.md`: 279 words now, floor 400, so add at least 121 words (aim for 181 more). Cover: scoring criteria with what a weak, solid and strong answer looks like for each criterion.
+- `04-hld-projects/ride-sharing/PITFALLS.md`: 135 words now, floor 400, so add at least 265 words (aim for 325 more). Cover: 6 to 10 concrete mistakes: what goes wrong, why a candidate makes the mistake, how to notice it, the fix. Style reference (same doc type, not thin): the unit's other docs.
+- `04-hld-projects/ride-sharing/PROBLEM.md`: 309 words now, floor 400, so add at least 91 words (aim for 151 more). Cover: scope, users, numbered functional requirements, non-functional targets, constraints, what is out of scope, two or three concrete example scenarios. Style reference (same doc type, not thin): the unit's other docs.
+- `04-hld-projects/ride-sharing/RUBRIC.md`: 279 words now, floor 400, so add at least 121 words (aim for 181 more). Cover: scoring criteria with what a weak, solid and strong answer looks like for each criterion. Style reference (same doc type, not thin): the unit's other docs.
 - Read first (these exist): `04-hld-projects/ride-sharing/PROBLEM.md`, `04-hld-projects/ride-sharing/APPROACH.md`, `04-hld-projects/ride-sharing/DESIGN.md`, `04-hld-projects/ride-sharing/STRONG-ANSWER.md`, `04-hld-projects/ride-sharing/java`, `04-hld-projects/ride-sharing/python`.
 
 ### `04-hld-projects/search-autocomplete`
-- `04-hld-projects/search-autocomplete/PITFALLS.md`: 258 words now, floor 400, so add at least 142 words (aim for 202 more). Cover: 6 to 10 concrete mistakes: what goes wrong, why a candidate makes the mistake, how to notice it, the fix.
+- `04-hld-projects/search-autocomplete/PITFALLS.md`: 258 words now, floor 400, so add at least 142 words (aim for 202 more). Cover: 6 to 10 concrete mistakes: what goes wrong, why a candidate makes the mistake, how to notice it, the fix. Style reference (same doc type, not thin): the unit's other docs.
 - Read first (these exist): `04-hld-projects/search-autocomplete/PROBLEM.md`, `04-hld-projects/search-autocomplete/APPROACH.md`, `04-hld-projects/search-autocomplete/DESIGN.md`, `04-hld-projects/search-autocomplete/STRONG-ANSWER.md`, `04-hld-projects/search-autocomplete/java`, `04-hld-projects/search-autocomplete/python`.
 
 ### `04-hld-projects/social-post-search`
-- `04-hld-projects/social-post-search/PROBLEM.md`: 226 words now, floor 400, so add at least 174 words (aim for 234 more). Cover: scope, users, numbered functional requirements, non-functional targets, constraints, what is out of scope, two or three concrete example scenarios.
+- `04-hld-projects/social-post-search/PROBLEM.md`: 226 words now, floor 400, so add at least 174 words (aim for 234 more). Cover: scope, users, numbered functional requirements, non-functional targets, constraints, what is out of scope, two or three concrete example scenarios. Style reference (same doc type, not thin): the unit's other docs.
 - Read first (these exist): `04-hld-projects/social-post-search/PROBLEM.md`, `04-hld-projects/social-post-search/APPROACH.md`, `04-hld-projects/social-post-search/DESIGN.md`, `04-hld-projects/social-post-search/STRONG-ANSWER.md`, `04-hld-projects/social-post-search/java`, `04-hld-projects/social-post-search/python`.
 
 ### `04-hld-projects/stock-exchange-matching-engine`
-- `04-hld-projects/stock-exchange-matching-engine/PROBLEM.md`: 270 words now, floor 400, so add at least 130 words (aim for 190 more). Cover: scope, users, numbered functional requirements, non-functional targets, constraints, what is out of scope, two or three concrete example scenarios.
+- `04-hld-projects/stock-exchange-matching-engine/PROBLEM.md`: 270 words now, floor 400, so add at least 130 words (aim for 190 more). Cover: scope, users, numbered functional requirements, non-functional targets, constraints, what is out of scope, two or three concrete example scenarios. Style reference (same doc type, not thin): the unit's other docs.
 - Read first (these exist): `04-hld-projects/stock-exchange-matching-engine/PROBLEM.md`, `04-hld-projects/stock-exchange-matching-engine/APPROACH.md`, `04-hld-projects/stock-exchange-matching-engine/DESIGN.md`, `04-hld-projects/stock-exchange-matching-engine/STRONG-ANSWER.md`, `04-hld-projects/stock-exchange-matching-engine/java`, `04-hld-projects/stock-exchange-matching-engine/python`.
 
 ### `04-hld-projects/ticketing-platform`
-- `04-hld-projects/ticketing-platform/PITFALLS.md`: 164 words now, floor 400, so add at least 236 words (aim for 296 more). Cover: 6 to 10 concrete mistakes: what goes wrong, why a candidate makes the mistake, how to notice it, the fix.
-- `04-hld-projects/ticketing-platform/RUBRIC.md`: 325 words now, floor 400, so add at least 75 words (aim for 135 more). Cover: scoring criteria with what a weak, solid and strong answer looks like for each criterion.
+- `04-hld-projects/ticketing-platform/PITFALLS.md`: 164 words now, floor 400, so add at least 236 words (aim for 296 more). Cover: 6 to 10 concrete mistakes: what goes wrong, why a candidate makes the mistake, how to notice it, the fix. Style reference (same doc type, not thin): the unit's other docs.
+- `04-hld-projects/ticketing-platform/RUBRIC.md`: 325 words now, floor 400, so add at least 75 words (aim for 135 more). Cover: scoring criteria with what a weak, solid and strong answer looks like for each criterion. Style reference (same doc type, not thin): the unit's other docs.
 - Read first (these exist): `04-hld-projects/ticketing-platform/PROBLEM.md`, `04-hld-projects/ticketing-platform/APPROACH.md`, `04-hld-projects/ticketing-platform/DESIGN.md`, `04-hld-projects/ticketing-platform/STRONG-ANSWER.md`, `04-hld-projects/ticketing-platform/java`, `04-hld-projects/ticketing-platform/python`.
 
-Checker source: `scripts/check_doc_depth.py`. Style reference: any doc of the same type in a unit that is not listed as thin, for example the same file name in `04-hld-projects/ad-click-aggregator` or a sibling unit you find with `ls`.
+Checker source: `scripts/check_doc_depth.py`.
 
 ## Steps
 1. Read the unit first. Write only what is true for this unit's design and code.
@@ -72,7 +72,25 @@ Checker source: `scripts/check_doc_depth.py`. Style reference: any doc of the sa
 Task checks:
 
 T1. `python3 -B scripts/check_doc_depth.py | grep -E '04\-hld\-projects/ride\-sharing/PITFALLS\.md|04\-hld\-projects/ride\-sharing/PROBLEM\.md|04\-hld\-projects/ride\-sharing/RUBRIC\.md|04\-hld\-projects/search\-autocomplete/PITFALLS\.md|04\-hld\-projects/social\-post\-search/PROBLEM\.md|04\-hld\-projects/stock\-exchange\-matching\-engine/PROBLEM\.md|04\-hld\-projects/ticketing\-platform/PITFALLS\.md|04\-hld\-projects/ticketing\-platform/RUBRIC\.md'` -> no output.
-T2. `python3 -B scripts/check_doc_duplication.py | grep -E '04\-hld\-projects/ride\-sharing/PITFALLS\.md|04\-hld\-projects/ride\-sharing/PROBLEM\.md|04\-hld\-projects/ride\-sharing/RUBRIC\.md|04\-hld\-projects/search\-autocomplete/PITFALLS\.md|04\-hld\-projects/social\-post\-search/PROBLEM\.md|04\-hld\-projects/stock\-exchange\-matching\-engine/PROBLEM\.md|04\-hld\-projects/ticketing\-platform/PITFALLS\.md|04\-hld\-projects/ticketing\-platform/RUBRIC\.md'` -> no output (do not create a new repeated paragraph in these files).
+T2. Run this and expect no output (it lists any repeated paragraph that touches your files):
+
+```bash
+python3 -B - <<'PY'
+import re, sys
+sys.dont_write_bytecode = True
+sys.path.insert(0, 'scripts')
+from pathlib import Path
+import check_doc_duplication as d
+root = Path('.').resolve(); seen = {}
+for p in d.markdown_files(root):
+    rel = p.relative_to(root).as_posix()
+    for para in d.paragraphs(p.read_text(encoding='utf-8')):
+        if len(para.split()) >= 40: seen.setdefault(para, set()).add(rel)
+pat = re.compile(r'04\-hld\-projects/ride\-sharing/PITFALLS\.md|04\-hld\-projects/ride\-sharing/PROBLEM\.md|04\-hld\-projects/ride\-sharing/RUBRIC\.md|04\-hld\-projects/search\-autocomplete/PITFALLS\.md|04\-hld\-projects/social\-post\-search/PROBLEM\.md|04\-hld\-projects/stock\-exchange\-matching\-engine/PROBLEM\.md|04\-hld\-projects/ticketing\-platform/PITFALLS\.md|04\-hld\-projects/ticketing\-platform/RUBRIC\.md')
+for para, docs in seen.items():
+    if len(docs) > 2 and any(pat.search(x) for x in docs): print(sorted(docs)[:6], para[:80])
+PY
+```
 
 Common checks (run these as well as the task checks above):
 
@@ -88,4 +106,4 @@ Every listed doc is at or above its floor and passes the checks, with original c
 
 
 ## If you cannot finish
-Open no half-done PR. Report which input rows you finished, which you did not, and why, under `Not done / follow-ups` in the PR body. A task is split in two rather than rushed: if your change would pass about 1,500 changed lines, stop and report which part to split.
+Open no half-done PR. Report which input rows you finished, which you did not, and why, under `Not done / follow-ups` in the PR body. A task is split in two rather than rushed: if your change would pass about 1,500 added or modified lines (pure deletions do not count), stop and report which part to split.

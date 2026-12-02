@@ -25,22 +25,22 @@ These docs are under the word floor the repository sets for their type (400 word
 Docs below the floor (live output of `python3 -B scripts/check_doc_depth.py` for these files):
 
 ### `02-lld-projects/market-alert-engine`
-- `02-lld-projects/market-alert-engine/DESIGN.md`: 67 words now, floor 400, so add at least 333 words (aim for 393 more). Cover: components and responsibilities, data flow, data model, scaling and failure handling, trade-offs, small worked numbers.
-- `02-lld-projects/market-alert-engine/PITFALLS.md`: 275 words now, floor 400, so add at least 125 words (aim for 185 more). Cover: 6 to 10 concrete mistakes: what goes wrong, why a candidate makes the mistake, how to notice it, the fix.
-- `02-lld-projects/market-alert-engine/PROBLEM.md`: 234 words now, floor 400, so add at least 166 words (aim for 226 more). Cover: scope, users, numbered functional requirements, non-functional targets, constraints, what is out of scope, two or three concrete example scenarios.
+- `02-lld-projects/market-alert-engine/DESIGN.md`: 67 words now, floor 400, so add at least 333 words (aim for 393 more). Cover: components and responsibilities, data flow, data model, scaling and failure handling, trade-offs, small worked numbers. Style reference (same doc type, not thin): the unit's other docs.
+- `02-lld-projects/market-alert-engine/PITFALLS.md`: 275 words now, floor 400, so add at least 125 words (aim for 185 more). Cover: 6 to 10 concrete mistakes: what goes wrong, why a candidate makes the mistake, how to notice it, the fix. Style reference (same doc type, not thin): the unit's other docs.
+- `02-lld-projects/market-alert-engine/PROBLEM.md`: 234 words now, floor 400, so add at least 166 words (aim for 226 more). Cover: scope, users, numbered functional requirements, non-functional targets, constraints, what is out of scope, two or three concrete example scenarios. Style reference (same doc type, not thin): the unit's other docs.
 - Read first (these exist): `02-lld-projects/market-alert-engine/PROBLEM.md`, `02-lld-projects/market-alert-engine/APPROACH.md`, `02-lld-projects/market-alert-engine/DESIGN.md`, `02-lld-projects/market-alert-engine/CODE-WALKTHROUGH.md`, `02-lld-projects/market-alert-engine/STRONG-ANSWER.md`, `02-lld-projects/market-alert-engine/java`, `02-lld-projects/market-alert-engine/python`.
 
 ### `02-lld-projects/meeting-room-scheduler`
-- `02-lld-projects/meeting-room-scheduler/DESIGN.md`: 41 words now, floor 400, so add at least 359 words (aim for 419 more). Cover: components and responsibilities, data flow, data model, scaling and failure handling, trade-offs, small worked numbers.
-- `02-lld-projects/meeting-room-scheduler/PROBLEM.md`: 350 words now, floor 400, so add at least 50 words (aim for 110 more). Cover: scope, users, numbered functional requirements, non-functional targets, constraints, what is out of scope, two or three concrete example scenarios.
+- `02-lld-projects/meeting-room-scheduler/DESIGN.md`: 41 words now, floor 400, so add at least 359 words (aim for 419 more). Cover: components and responsibilities, data flow, data model, scaling and failure handling, trade-offs, small worked numbers. Style reference (same doc type, not thin): the unit's other docs.
+- `02-lld-projects/meeting-room-scheduler/PROBLEM.md`: 350 words now, floor 400, so add at least 50 words (aim for 110 more). Cover: scope, users, numbered functional requirements, non-functional targets, constraints, what is out of scope, two or three concrete example scenarios. Style reference (same doc type, not thin): the unit's other docs.
 - Read first (these exist): `02-lld-projects/meeting-room-scheduler/PROBLEM.md`, `02-lld-projects/meeting-room-scheduler/APPROACH.md`, `02-lld-projects/meeting-room-scheduler/DESIGN.md`, `02-lld-projects/meeting-room-scheduler/CODE-WALKTHROUGH.md`, `02-lld-projects/meeting-room-scheduler/STRONG-ANSWER.md`, `02-lld-projects/meeting-room-scheduler/java`, `02-lld-projects/meeting-room-scheduler/python`.
 
 ### `02-lld-projects/message-queue`
-- `02-lld-projects/message-queue/DESIGN.md`: 88 words now, floor 400, so add at least 312 words (aim for 372 more). Cover: components and responsibilities, data flow, data model, scaling and failure handling, trade-offs, small worked numbers.
-- `02-lld-projects/message-queue/PROBLEM.md`: 321 words now, floor 400, so add at least 79 words (aim for 139 more). Cover: scope, users, numbered functional requirements, non-functional targets, constraints, what is out of scope, two or three concrete example scenarios.
+- `02-lld-projects/message-queue/DESIGN.md`: 88 words now, floor 400, so add at least 312 words (aim for 372 more). Cover: components and responsibilities, data flow, data model, scaling and failure handling, trade-offs, small worked numbers. Style reference (same doc type, not thin): the unit's other docs.
+- `02-lld-projects/message-queue/PROBLEM.md`: 321 words now, floor 400, so add at least 79 words (aim for 139 more). Cover: scope, users, numbered functional requirements, non-functional targets, constraints, what is out of scope, two or three concrete example scenarios. Style reference (same doc type, not thin): the unit's other docs.
 - Read first (these exist): `02-lld-projects/message-queue/PROBLEM.md`, `02-lld-projects/message-queue/APPROACH.md`, `02-lld-projects/message-queue/DESIGN.md`, `02-lld-projects/message-queue/CODE-WALKTHROUGH.md`, `02-lld-projects/message-queue/STRONG-ANSWER.md`, `02-lld-projects/message-queue/java`, `02-lld-projects/message-queue/python`.
 
-Checker source: `scripts/check_doc_depth.py`. Style reference: any doc of the same type in a unit that is not listed as thin, for example the same file name in `02-lld-projects/ad-click-aggregator` or a sibling unit you find with `ls`.
+Checker source: `scripts/check_doc_depth.py`.
 
 ## Steps
 1. Read the unit first. Write only what is true for this unit's design and code.
@@ -64,7 +64,25 @@ Checker source: `scripts/check_doc_depth.py`. Style reference: any doc of the sa
 Task checks:
 
 T1. `python3 -B scripts/check_doc_depth.py | grep -E '02\-lld\-projects/market\-alert\-engine/DESIGN\.md|02\-lld\-projects/market\-alert\-engine/PITFALLS\.md|02\-lld\-projects/market\-alert\-engine/PROBLEM\.md|02\-lld\-projects/meeting\-room\-scheduler/DESIGN\.md|02\-lld\-projects/meeting\-room\-scheduler/PROBLEM\.md|02\-lld\-projects/message\-queue/DESIGN\.md|02\-lld\-projects/message\-queue/PROBLEM\.md'` -> no output.
-T2. `python3 -B scripts/check_doc_duplication.py | grep -E '02\-lld\-projects/market\-alert\-engine/DESIGN\.md|02\-lld\-projects/market\-alert\-engine/PITFALLS\.md|02\-lld\-projects/market\-alert\-engine/PROBLEM\.md|02\-lld\-projects/meeting\-room\-scheduler/DESIGN\.md|02\-lld\-projects/meeting\-room\-scheduler/PROBLEM\.md|02\-lld\-projects/message\-queue/DESIGN\.md|02\-lld\-projects/message\-queue/PROBLEM\.md'` -> no output (do not create a new repeated paragraph in these files).
+T2. Run this and expect no output (it lists any repeated paragraph that touches your files):
+
+```bash
+python3 -B - <<'PY'
+import re, sys
+sys.dont_write_bytecode = True
+sys.path.insert(0, 'scripts')
+from pathlib import Path
+import check_doc_duplication as d
+root = Path('.').resolve(); seen = {}
+for p in d.markdown_files(root):
+    rel = p.relative_to(root).as_posix()
+    for para in d.paragraphs(p.read_text(encoding='utf-8')):
+        if len(para.split()) >= 40: seen.setdefault(para, set()).add(rel)
+pat = re.compile(r'02\-lld\-projects/market\-alert\-engine/DESIGN\.md|02\-lld\-projects/market\-alert\-engine/PITFALLS\.md|02\-lld\-projects/market\-alert\-engine/PROBLEM\.md|02\-lld\-projects/meeting\-room\-scheduler/DESIGN\.md|02\-lld\-projects/meeting\-room\-scheduler/PROBLEM\.md|02\-lld\-projects/message\-queue/DESIGN\.md|02\-lld\-projects/message\-queue/PROBLEM\.md')
+for para, docs in seen.items():
+    if len(docs) > 2 and any(pat.search(x) for x in docs): print(sorted(docs)[:6], para[:80])
+PY
+```
 
 Common checks (run these as well as the task checks above):
 
@@ -80,4 +98,4 @@ Every listed doc is at or above its floor and passes the checks, with original c
 
 
 ## If you cannot finish
-Open no half-done PR. Report which input rows you finished, which you did not, and why, under `Not done / follow-ups` in the PR body. A task is split in two rather than rushed: if your change would pass about 1,500 changed lines, stop and report which part to split.
+Open no half-done PR. Report which input rows you finished, which you did not, and why, under `Not done / follow-ups` in the PR body. A task is split in two rather than rushed: if your change would pass about 1,500 added or modified lines (pure deletions do not count), stop and report which part to split.

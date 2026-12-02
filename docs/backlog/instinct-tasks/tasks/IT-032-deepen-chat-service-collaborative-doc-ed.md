@@ -25,25 +25,25 @@ These docs are under the word floor the repository sets for their type (400 word
 Docs below the floor (live output of `python3 -B scripts/check_doc_depth.py` for these files):
 
 ### `04-hld-projects/chat-service`
-- `04-hld-projects/chat-service/FOLLOW-UPS.md`: 392 words now, floor 400, so add at least 8 words (aim for 68 more). Cover: follow-up questions an interviewer asks next, each with a short strong-answer outline and the trade-off to name.
-- `04-hld-projects/chat-service/PITFALLS.md`: 282 words now, floor 400, so add at least 118 words (aim for 178 more). Cover: 6 to 10 concrete mistakes: what goes wrong, why a candidate makes the mistake, how to notice it, the fix.
-- `04-hld-projects/chat-service/PROBLEM.md`: 361 words now, floor 400, so add at least 39 words (aim for 99 more). Cover: scope, users, numbered functional requirements, non-functional targets, constraints, what is out of scope, two or three concrete example scenarios.
+- `04-hld-projects/chat-service/FOLLOW-UPS.md`: 392 words now, floor 400, so add at least 8 words (aim for 68 more). Cover: follow-up questions an interviewer asks next, each with a short strong-answer outline and the trade-off to name. Style reference (same doc type, not thin): the unit's other docs.
+- `04-hld-projects/chat-service/PITFALLS.md`: 282 words now, floor 400, so add at least 118 words (aim for 178 more). Cover: 6 to 10 concrete mistakes: what goes wrong, why a candidate makes the mistake, how to notice it, the fix. Style reference (same doc type, not thin): the unit's other docs.
+- `04-hld-projects/chat-service/PROBLEM.md`: 361 words now, floor 400, so add at least 39 words (aim for 99 more). Cover: scope, users, numbered functional requirements, non-functional targets, constraints, what is out of scope, two or three concrete example scenarios. Style reference (same doc type, not thin): the unit's other docs.
 - Read first (these exist): `04-hld-projects/chat-service/PROBLEM.md`, `04-hld-projects/chat-service/APPROACH.md`, `04-hld-projects/chat-service/DESIGN.md`, `04-hld-projects/chat-service/STRONG-ANSWER.md`, `04-hld-projects/chat-service/java`, `04-hld-projects/chat-service/python`.
 
 ### `04-hld-projects/collaborative-doc-editor`
-- `04-hld-projects/collaborative-doc-editor/PROBLEM.md`: 329 words now, floor 400, so add at least 71 words (aim for 131 more). Cover: scope, users, numbered functional requirements, non-functional targets, constraints, what is out of scope, two or three concrete example scenarios.
-- `04-hld-projects/collaborative-doc-editor/RUBRIC.md`: 292 words now, floor 400, so add at least 108 words (aim for 168 more). Cover: scoring criteria with what a weak, solid and strong answer looks like for each criterion.
+- `04-hld-projects/collaborative-doc-editor/PROBLEM.md`: 329 words now, floor 400, so add at least 71 words (aim for 131 more). Cover: scope, users, numbered functional requirements, non-functional targets, constraints, what is out of scope, two or three concrete example scenarios. Style reference (same doc type, not thin): the unit's other docs.
+- `04-hld-projects/collaborative-doc-editor/RUBRIC.md`: 292 words now, floor 400, so add at least 108 words (aim for 168 more). Cover: scoring criteria with what a weak, solid and strong answer looks like for each criterion. Style reference (same doc type, not thin): the unit's other docs.
 - Read first (these exist): `04-hld-projects/collaborative-doc-editor/PROBLEM.md`, `04-hld-projects/collaborative-doc-editor/APPROACH.md`, `04-hld-projects/collaborative-doc-editor/DESIGN.md`, `04-hld-projects/collaborative-doc-editor/STRONG-ANSWER.md`, `04-hld-projects/collaborative-doc-editor/java`, `04-hld-projects/collaborative-doc-editor/python`.
 
 ### `04-hld-projects/content-delivery-network`
-- `04-hld-projects/content-delivery-network/PROBLEM.md`: 304 words now, floor 400, so add at least 96 words (aim for 156 more). Cover: scope, users, numbered functional requirements, non-functional targets, constraints, what is out of scope, two or three concrete example scenarios.
+- `04-hld-projects/content-delivery-network/PROBLEM.md`: 304 words now, floor 400, so add at least 96 words (aim for 156 more). Cover: scope, users, numbered functional requirements, non-functional targets, constraints, what is out of scope, two or three concrete example scenarios. Style reference (same doc type, not thin): the unit's other docs.
 - Read first (these exist): `04-hld-projects/content-delivery-network/PROBLEM.md`, `04-hld-projects/content-delivery-network/APPROACH.md`, `04-hld-projects/content-delivery-network/DESIGN.md`, `04-hld-projects/content-delivery-network/CODE-WALKTHROUGH.md`, `04-hld-projects/content-delivery-network/STRONG-ANSWER.md`, `04-hld-projects/content-delivery-network/java`, `04-hld-projects/content-delivery-network/python`.
 
 ### `04-hld-projects/content-moderation-platform`
-- `04-hld-projects/content-moderation-platform/PROBLEM.md`: 203 words now, floor 400, so add at least 197 words (aim for 257 more). Cover: scope, users, numbered functional requirements, non-functional targets, constraints, what is out of scope, two or three concrete example scenarios.
+- `04-hld-projects/content-moderation-platform/PROBLEM.md`: 203 words now, floor 400, so add at least 197 words (aim for 257 more). Cover: scope, users, numbered functional requirements, non-functional targets, constraints, what is out of scope, two or three concrete example scenarios. Style reference (same doc type, not thin): the unit's other docs.
 - Read first (these exist): `04-hld-projects/content-moderation-platform/PROBLEM.md`, `04-hld-projects/content-moderation-platform/APPROACH.md`, `04-hld-projects/content-moderation-platform/DESIGN.md`, `04-hld-projects/content-moderation-platform/STRONG-ANSWER.md`, `04-hld-projects/content-moderation-platform/java`, `04-hld-projects/content-moderation-platform/python`.
 
-Checker source: `scripts/check_doc_depth.py`. Style reference: any doc of the same type in a unit that is not listed as thin, for example the same file name in `04-hld-projects/ad-click-aggregator` or a sibling unit you find with `ls`.
+Checker source: `scripts/check_doc_depth.py`.
 
 ## Steps
 1. Read the unit first. Write only what is true for this unit's design and code.
@@ -67,7 +67,25 @@ Checker source: `scripts/check_doc_depth.py`. Style reference: any doc of the sa
 Task checks:
 
 T1. `python3 -B scripts/check_doc_depth.py | grep -E '04\-hld\-projects/chat\-service/FOLLOW\-UPS\.md|04\-hld\-projects/chat\-service/PITFALLS\.md|04\-hld\-projects/chat\-service/PROBLEM\.md|04\-hld\-projects/collaborative\-doc\-editor/PROBLEM\.md|04\-hld\-projects/collaborative\-doc\-editor/RUBRIC\.md|04\-hld\-projects/content\-delivery\-network/PROBLEM\.md|04\-hld\-projects/content\-moderation\-platform/PROBLEM\.md'` -> no output.
-T2. `python3 -B scripts/check_doc_duplication.py | grep -E '04\-hld\-projects/chat\-service/FOLLOW\-UPS\.md|04\-hld\-projects/chat\-service/PITFALLS\.md|04\-hld\-projects/chat\-service/PROBLEM\.md|04\-hld\-projects/collaborative\-doc\-editor/PROBLEM\.md|04\-hld\-projects/collaborative\-doc\-editor/RUBRIC\.md|04\-hld\-projects/content\-delivery\-network/PROBLEM\.md|04\-hld\-projects/content\-moderation\-platform/PROBLEM\.md'` -> no output (do not create a new repeated paragraph in these files).
+T2. Run this and expect no output (it lists any repeated paragraph that touches your files):
+
+```bash
+python3 -B - <<'PY'
+import re, sys
+sys.dont_write_bytecode = True
+sys.path.insert(0, 'scripts')
+from pathlib import Path
+import check_doc_duplication as d
+root = Path('.').resolve(); seen = {}
+for p in d.markdown_files(root):
+    rel = p.relative_to(root).as_posix()
+    for para in d.paragraphs(p.read_text(encoding='utf-8')):
+        if len(para.split()) >= 40: seen.setdefault(para, set()).add(rel)
+pat = re.compile(r'04\-hld\-projects/chat\-service/FOLLOW\-UPS\.md|04\-hld\-projects/chat\-service/PITFALLS\.md|04\-hld\-projects/chat\-service/PROBLEM\.md|04\-hld\-projects/collaborative\-doc\-editor/PROBLEM\.md|04\-hld\-projects/collaborative\-doc\-editor/RUBRIC\.md|04\-hld\-projects/content\-delivery\-network/PROBLEM\.md|04\-hld\-projects/content\-moderation\-platform/PROBLEM\.md')
+for para, docs in seen.items():
+    if len(docs) > 2 and any(pat.search(x) for x in docs): print(sorted(docs)[:6], para[:80])
+PY
+```
 
 Common checks (run these as well as the task checks above):
 
@@ -83,4 +101,4 @@ Every listed doc is at or above its floor and passes the checks, with original c
 
 
 ## If you cannot finish
-Open no half-done PR. Report which input rows you finished, which you did not, and why, under `Not done / follow-ups` in the PR body. A task is split in two rather than rushed: if your change would pass about 1,500 changed lines, stop and report which part to split.
+Open no half-done PR. Report which input rows you finished, which you did not, and why, under `Not done / follow-ups` in the PR body. A task is split in two rather than rushed: if your change would pass about 1,500 added or modified lines (pure deletions do not count), stop and report which part to split.

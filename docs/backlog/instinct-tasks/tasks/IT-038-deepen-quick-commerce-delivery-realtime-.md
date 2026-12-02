@@ -26,23 +26,23 @@ These docs are under the word floor the repository sets for their type (400 word
 Docs below the floor (live output of `python3 -B scripts/check_doc_depth.py` for these files):
 
 ### `04-hld-projects/quick-commerce-delivery`
-- `04-hld-projects/quick-commerce-delivery/PITFALLS.md`: 163 words now, floor 400, so add at least 237 words (aim for 297 more). Cover: 6 to 10 concrete mistakes: what goes wrong, why a candidate makes the mistake, how to notice it, the fix.
-- `04-hld-projects/quick-commerce-delivery/PROBLEM.md`: 382 words now, floor 400, so add at least 18 words (aim for 78 more). Cover: scope, users, numbered functional requirements, non-functional targets, constraints, what is out of scope, two or three concrete example scenarios.
-- `04-hld-projects/quick-commerce-delivery/RUBRIC.md`: 304 words now, floor 400, so add at least 96 words (aim for 156 more). Cover: scoring criteria with what a weak, solid and strong answer looks like for each criterion.
+- `04-hld-projects/quick-commerce-delivery/PITFALLS.md`: 163 words now, floor 400, so add at least 237 words (aim for 297 more). Cover: 6 to 10 concrete mistakes: what goes wrong, why a candidate makes the mistake, how to notice it, the fix. Style reference (same doc type, not thin): the unit's other docs.
+- `04-hld-projects/quick-commerce-delivery/PROBLEM.md`: 382 words now, floor 400, so add at least 18 words (aim for 78 more). Cover: scope, users, numbered functional requirements, non-functional targets, constraints, what is out of scope, two or three concrete example scenarios. Style reference (same doc type, not thin): the unit's other docs.
+- `04-hld-projects/quick-commerce-delivery/RUBRIC.md`: 304 words now, floor 400, so add at least 96 words (aim for 156 more). Cover: scoring criteria with what a weak, solid and strong answer looks like for each criterion. Style reference (same doc type, not thin): the unit's other docs.
 - Read first (these exist): `04-hld-projects/quick-commerce-delivery/PROBLEM.md`, `04-hld-projects/quick-commerce-delivery/APPROACH.md`, `04-hld-projects/quick-commerce-delivery/DESIGN.md`, `04-hld-projects/quick-commerce-delivery/STRONG-ANSWER.md`, `04-hld-projects/quick-commerce-delivery/java`, `04-hld-projects/quick-commerce-delivery/python`.
 
 ### `04-hld-projects/realtime-gaming-leaderboard`
-- `04-hld-projects/realtime-gaming-leaderboard/PROBLEM.md`: 299 words now, floor 400, so add at least 101 words (aim for 161 more). Cover: scope, users, numbered functional requirements, non-functional targets, constraints, what is out of scope, two or three concrete example scenarios.
-- `04-hld-projects/realtime-gaming-leaderboard/RUBRIC.md`: 371 words now, floor 400, so add at least 29 words (aim for 89 more). Cover: scoring criteria with what a weak, solid and strong answer looks like for each criterion.
+- `04-hld-projects/realtime-gaming-leaderboard/PROBLEM.md`: 299 words now, floor 400, so add at least 101 words (aim for 161 more). Cover: scope, users, numbered functional requirements, non-functional targets, constraints, what is out of scope, two or three concrete example scenarios. Style reference (same doc type, not thin): the unit's other docs.
+- `04-hld-projects/realtime-gaming-leaderboard/RUBRIC.md`: 371 words now, floor 400, so add at least 29 words (aim for 89 more). Cover: scoring criteria with what a weak, solid and strong answer looks like for each criterion. Style reference (same doc type, not thin): the unit's other docs.
 - Read first (these exist): `04-hld-projects/realtime-gaming-leaderboard/PROBLEM.md`, `04-hld-projects/realtime-gaming-leaderboard/APPROACH.md`, `04-hld-projects/realtime-gaming-leaderboard/DESIGN.md`, `04-hld-projects/realtime-gaming-leaderboard/STRONG-ANSWER.md`, `04-hld-projects/realtime-gaming-leaderboard/java`, `04-hld-projects/realtime-gaming-leaderboard/python`.
 
 ### `04-hld-projects/realtime-metrics-platform`
-- `04-hld-projects/realtime-metrics-platform/PITFALLS.md`: 141 words now, floor 400, so add at least 259 words (aim for 319 more). Cover: 6 to 10 concrete mistakes: what goes wrong, why a candidate makes the mistake, how to notice it, the fix.
-- `04-hld-projects/realtime-metrics-platform/PROBLEM.md`: 244 words now, floor 400, so add at least 156 words (aim for 216 more). Cover: scope, users, numbered functional requirements, non-functional targets, constraints, what is out of scope, two or three concrete example scenarios.
-- `04-hld-projects/realtime-metrics-platform/RUBRIC.md`: 190 words now, floor 400, so add at least 210 words (aim for 270 more). Cover: scoring criteria with what a weak, solid and strong answer looks like for each criterion.
+- `04-hld-projects/realtime-metrics-platform/PITFALLS.md`: 141 words now, floor 400, so add at least 259 words (aim for 319 more). Cover: 6 to 10 concrete mistakes: what goes wrong, why a candidate makes the mistake, how to notice it, the fix. Style reference (same doc type, not thin): the unit's other docs.
+- `04-hld-projects/realtime-metrics-platform/PROBLEM.md`: 244 words now, floor 400, so add at least 156 words (aim for 216 more). Cover: scope, users, numbered functional requirements, non-functional targets, constraints, what is out of scope, two or three concrete example scenarios. Style reference (same doc type, not thin): the unit's other docs.
+- `04-hld-projects/realtime-metrics-platform/RUBRIC.md`: 190 words now, floor 400, so add at least 210 words (aim for 270 more). Cover: scoring criteria with what a weak, solid and strong answer looks like for each criterion. Style reference (same doc type, not thin): the unit's other docs.
 - Read first (these exist): `04-hld-projects/realtime-metrics-platform/PROBLEM.md`, `04-hld-projects/realtime-metrics-platform/APPROACH.md`, `04-hld-projects/realtime-metrics-platform/DESIGN.md`, `04-hld-projects/realtime-metrics-platform/STRONG-ANSWER.md`, `04-hld-projects/realtime-metrics-platform/java`, `04-hld-projects/realtime-metrics-platform/python`.
 
-Checker source: `scripts/check_doc_depth.py`. Style reference: any doc of the same type in a unit that is not listed as thin, for example the same file name in `04-hld-projects/ad-click-aggregator` or a sibling unit you find with `ls`.
+Checker source: `scripts/check_doc_depth.py`.
 
 ## Steps
 1. Read the unit first. Write only what is true for this unit's design and code.
@@ -66,7 +66,25 @@ Checker source: `scripts/check_doc_depth.py`. Style reference: any doc of the sa
 Task checks:
 
 T1. `python3 -B scripts/check_doc_depth.py | grep -E '04\-hld\-projects/quick\-commerce\-delivery/PITFALLS\.md|04\-hld\-projects/quick\-commerce\-delivery/PROBLEM\.md|04\-hld\-projects/quick\-commerce\-delivery/RUBRIC\.md|04\-hld\-projects/realtime\-gaming\-leaderboard/PROBLEM\.md|04\-hld\-projects/realtime\-gaming\-leaderboard/RUBRIC\.md|04\-hld\-projects/realtime\-metrics\-platform/PITFALLS\.md|04\-hld\-projects/realtime\-metrics\-platform/PROBLEM\.md|04\-hld\-projects/realtime\-metrics\-platform/RUBRIC\.md'` -> no output.
-T2. `python3 -B scripts/check_doc_duplication.py | grep -E '04\-hld\-projects/quick\-commerce\-delivery/PITFALLS\.md|04\-hld\-projects/quick\-commerce\-delivery/PROBLEM\.md|04\-hld\-projects/quick\-commerce\-delivery/RUBRIC\.md|04\-hld\-projects/realtime\-gaming\-leaderboard/PROBLEM\.md|04\-hld\-projects/realtime\-gaming\-leaderboard/RUBRIC\.md|04\-hld\-projects/realtime\-metrics\-platform/PITFALLS\.md|04\-hld\-projects/realtime\-metrics\-platform/PROBLEM\.md|04\-hld\-projects/realtime\-metrics\-platform/RUBRIC\.md'` -> no output (do not create a new repeated paragraph in these files).
+T2. Run this and expect no output (it lists any repeated paragraph that touches your files):
+
+```bash
+python3 -B - <<'PY'
+import re, sys
+sys.dont_write_bytecode = True
+sys.path.insert(0, 'scripts')
+from pathlib import Path
+import check_doc_duplication as d
+root = Path('.').resolve(); seen = {}
+for p in d.markdown_files(root):
+    rel = p.relative_to(root).as_posix()
+    for para in d.paragraphs(p.read_text(encoding='utf-8')):
+        if len(para.split()) >= 40: seen.setdefault(para, set()).add(rel)
+pat = re.compile(r'04\-hld\-projects/quick\-commerce\-delivery/PITFALLS\.md|04\-hld\-projects/quick\-commerce\-delivery/PROBLEM\.md|04\-hld\-projects/quick\-commerce\-delivery/RUBRIC\.md|04\-hld\-projects/realtime\-gaming\-leaderboard/PROBLEM\.md|04\-hld\-projects/realtime\-gaming\-leaderboard/RUBRIC\.md|04\-hld\-projects/realtime\-metrics\-platform/PITFALLS\.md|04\-hld\-projects/realtime\-metrics\-platform/PROBLEM\.md|04\-hld\-projects/realtime\-metrics\-platform/RUBRIC\.md')
+for para, docs in seen.items():
+    if len(docs) > 2 and any(pat.search(x) for x in docs): print(sorted(docs)[:6], para[:80])
+PY
+```
 
 Common checks (run these as well as the task checks above):
 
@@ -82,4 +100,4 @@ Every listed doc is at or above its floor and passes the checks, with original c
 
 
 ## If you cannot finish
-Open no half-done PR. Report which input rows you finished, which you did not, and why, under `Not done / follow-ups` in the PR body. A task is split in two rather than rushed: if your change would pass about 1,500 changed lines, stop and report which part to split.
+Open no half-done PR. Report which input rows you finished, which you did not, and why, under `Not done / follow-ups` in the PR body. A task is split in two rather than rushed: if your change would pass about 1,500 added or modified lines (pure deletions do not count), stop and report which part to split.

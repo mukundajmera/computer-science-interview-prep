@@ -67,7 +67,7 @@ Docs: `solutions/lld-amazon-locker.md`, `solutions/lld-connect-four.md`, `soluti
 Checker source: `scripts/check_doc_duplication.py`.
 
 ## Steps
-1. For each paragraph, decide which one or two docs it really belongs in (where it is on topic). Keep it there unchanged. To make this deterministic: the keepers are the first two docs in each paragraph's `Docs:` list, except that `04-hld-projects/DESIGN-TEMPLATE.md` is never edited: if it is in a list it is one keeper and is left alone, and only the first other doc in the list is the second keeper. Template checklists (for example the 'Requirements and constraints captured' checklist) come from `04-hld-projects/DESIGN-TEMPLATE.md`: keep them in the keepers, and in every other doc rewrite the checklist so each line names this unit's own requirement, estimate or decision instead of the generic label.
+1. For each paragraph, decide which one or two docs it really belongs in (where it is on topic). Keep it there unchanged, unless it is filler (generic sentences that would fit any system, for example 'Follow-up context regarding ... Prepare to discuss this in depth' or 'Scoring note ... Red Flag Warning ...' lists): filler is deleted from every doc, keepers included, and each doc is backfilled to its word floor with original content. To make this deterministic for real content: the keepers are the first two docs in each paragraph's `Docs:` list, except that `04-hld-projects/DESIGN-TEMPLATE.md` is never edited: if it is in a list it is one keeper and is left alone, and only the first other doc in the list is the second keeper. Template checklists (for example the 'Requirements and constraints captured' checklist) come from `04-hld-projects/DESIGN-TEMPLATE.md`: keep them in the keepers, and in every other doc rewrite the checklist so each line names this unit's own requirement, estimate or decision instead of the generic label.
 2. In every other doc, either delete the paragraph (if it is boilerplate, a template checklist or generic filler and the doc still reads well) or rewrite it into text that is specific to that doc's unit: its own components, numbers, trade-offs and failure cases. A light rewording of the same sentences does not count; the checker compares the whole paragraph, but a reviewer will also reject reworded filler.
 3. After the edit, a doc must still meet its word floor (400 words for PROBLEM, PITFALLS, FOLLOW-UPS, RUBRIC, DESIGN and INTERVIEW-QA). If you removed text and the doc is now short, write original content to replace it.
 4. Do not edit a doc that is not in the list above. Template files are not in the list on purpose.
@@ -88,6 +88,25 @@ Task checks:
 
 T1. `python3 -B scripts/check_doc_duplication.py | grep -E 'a019563db6|b96c93076d|25a930497d|011c9cca3a|e91742523e|41aa17d8c4'` -> no output for any paragraph id listed above (one grep with all ids joined by `|` is enough).
 T2. `python3 -B scripts/check_doc_depth.py | grep -E '04\-hld\-projects/ecommerce\-backend/FOLLOW\-UPS\.md|04\-hld\-projects/file\-storage/FOLLOW\-UPS\.md|04\-hld\-projects/notification\-service/FOLLOW\-UPS\.md|04\-hld\-projects/url\-shortener/FOLLOW\-UPS\.md|06\-genai\-systems/01\-llm\-lld\-projects/speculative\-decoding\-cache/APPROACH\.md|06\-genai\-systems/01\-llm\-lld\-projects/speculative\-decoding\-cache/DESIGN\.md|06\-genai\-systems/01\-llm\-lld\-projects/speculative\-decoding\-cache/PROBLEM\.md|solutions/lld\-amazon\-locker\.md|solutions/lld\-connect\-four\.md|solutions/lld\-logging\-framework\.md|solutions/lld\-meeting\-room\-scheduler\.md|solutions/lld\-multi\-policy\-cache\.md|solutions/lld\-online\-auction\.md|solutions/lld\-social\-post\-search\.md|solutions/lld\-stack\-overflow\.md|solutions/lld\-text\-editor\.md|solutions/lld\-unix\-vfs\.md'` -> no output.
+T3. Robust check (the checker prints only three docs per paragraph): run this and expect no output.
+
+```bash
+python3 -B - <<'PY'
+import re, sys
+sys.dont_write_bytecode = True
+sys.path.insert(0, 'scripts')
+from pathlib import Path
+import check_doc_duplication as d
+root = Path('.').resolve(); seen = {}
+for p in d.markdown_files(root):
+    rel = p.relative_to(root).as_posix()
+    for para in d.paragraphs(p.read_text(encoding='utf-8')):
+        if len(para.split()) >= 40: seen.setdefault(para, set()).add(rel)
+pat = re.compile(r'04\-hld\-projects/ecommerce\-backend/FOLLOW\-UPS\.md|04\-hld\-projects/file\-storage/FOLLOW\-UPS\.md|04\-hld\-projects/notification\-service/FOLLOW\-UPS\.md|04\-hld\-projects/url\-shortener/FOLLOW\-UPS\.md|06\-genai\-systems/01\-llm\-lld\-projects/speculative\-decoding\-cache/APPROACH\.md|06\-genai\-systems/01\-llm\-lld\-projects/speculative\-decoding\-cache/DESIGN\.md|06\-genai\-systems/01\-llm\-lld\-projects/speculative\-decoding\-cache/PROBLEM\.md|solutions/lld\-amazon\-locker\.md|solutions/lld\-connect\-four\.md|solutions/lld\-logging\-framework\.md|solutions/lld\-meeting\-room\-scheduler\.md|solutions/lld\-multi\-policy\-cache\.md|solutions/lld\-online\-auction\.md|solutions/lld\-social\-post\-search\.md|solutions/lld\-stack\-overflow\.md|solutions/lld\-text\-editor\.md|solutions/lld\-unix\-vfs\.md')
+for para, docs in seen.items():
+    if len(docs) > 2 and any(pat.search(x) for x in docs): print(sorted(docs)[:6], para[:80])
+PY
+```
 
 Common checks (run these as well as the task checks above):
 
@@ -103,4 +122,4 @@ None of the listed paragraphs is in more than two docs, and no listed doc fell u
 
 
 ## If you cannot finish
-Open no half-done PR. Report which input rows you finished, which you did not, and why, under `Not done / follow-ups` in the PR body. A task is split in two rather than rushed: if your change would pass about 1,500 changed lines, stop and report which part to split.
+Open no half-done PR. Report which input rows you finished, which you did not, and why, under `Not done / follow-ups` in the PR body. A task is split in two rather than rushed: if your change would pass about 1,500 added or modified lines (pure deletions do not count), stop and report which part to split.
