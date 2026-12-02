@@ -85,6 +85,14 @@ Use these variants to probe architectural depth after the baseline notification 
 
 ---
 
+## Variants and Extensions
+
+These follow the unit's own [PITFALLS](./PITFALLS.md) section "Variants and Extensions You Should Mention":
+- Rate-limit each channel with a token bucket or sliding window, using a refill rate per channel.
+- Add a dead letter queue with redrive once `maxRetries` is exhausted.
+- Stop `LOW` priority starvation with priority aging or weighted fair queuing.
+- Protect against a degraded external provider with a circuit breaker and bulkhead per channel.
+
 ## Cross-Links
 
 - Approach flow: [APPROACH](./APPROACH.md)
