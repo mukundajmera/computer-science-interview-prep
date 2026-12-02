@@ -30,17 +30,21 @@ LLM agents might iteratively query the model to plan, execute tools, and reflect
 This requires maintaining context over multiple chained calls.
 Prompt lengths can grow rapidly, necessitating efficient KV cache management like PagedAttention to prevent Out-Of-Memory (OOM) errors.
 
-## 3. Requirements
+## 3. Functional Requirements
 
-### 3.1 Functional Requirements
-- **Prefix-Aware Routing**: The system must route requests with shared prefixes to the same worker node to leverage cached Key-Value (KV) tensors.
-- **Continuous Batching**: The scheduler must batch requests at the iteration (token) level rather than the sequence level to maximize GPU utilization.
-- **Autoscaling & Cold Starts**: The platform must dynamically provision or deprovision GPU nodes based on queue depth and utilization metrics. It should mitigate the latency of loading model weights during cold starts.
-- **Tenant Quotas**: The system must enforce rate limits and quotas per tenant to ensure fair usage of the shared GPU pool.
-- **Failure Modes**: The system must gracefully handle worker failures by requeuing requests and maintaining high availability.
-- **Model Canary Deployments**: The platform must support rolling out new model versions or weights to a small percentage of traffic for validation before a full release.
+Each item below says what the platform must do, so a test can check it.
 
-### 3.2 Non-Functional Requirements
+1. **Prefix-Aware Routing**: The system must route requests with shared prefixes to the same worker node to leverage cached Key-Value (KV) tensors.
+2. **Continuous Batching**: The scheduler must batch requests at the iteration (token) level rather than the sequence level to maximize GPU utilization.
+3. **Autoscaling & Cold Starts**: The platform must dynamically provision or deprovision GPU nodes based on queue depth and utilization metrics. It should mitigate the latency of loading model weights during cold starts.
+4. **Tenant Quotas**: The system must enforce rate limits and quotas per tenant to ensure fair usage of the shared GPU pool.
+5. **Failure Modes**: The system must gracefully handle worker failures by requeuing requests and maintaining high availability.
+6. **Model Canary Deployments**: The platform must support rolling out new model versions or weights to a small percentage of traffic for validation before a full release.
+
+## 4. Non-Functional Requirements
+
+These are the targets the platform is measured against.
+
 - **Low Latency**: P99 TTFT should be under 500ms for interactive workloads. P99 inter-token latency should be under 50ms.
 - **High Throughput**: The system should maximize the number of tokens generated per second per GPU to minimize costs.
 - **High Availability**: The platform should achieve 99.99% uptime.
@@ -54,9 +58,9 @@ Prompt lengths can grow rapidly, necessitating efficient KV cache management lik
 - Prompt design, retrieval and application logic that sit above the API.
 - Invoicing and payment. The platform enforces quotas and logs usage, and billing consumes that data.
 
-## 4. Capacity Estimation
+## 5. Capacity Estimation
 
-### 4.1 GPU Capacity and Cost-per-1M-token Math
+### 5.1 GPU Capacity and Cost-per-1M-token Math
 
 To accurately provision the platform, we must estimate the GPU memory and compute requirements.
 
@@ -71,7 +75,7 @@ To accurately provision the platform, we must estimate the GPU memory and comput
 | Cost per GPU/hr | ~$3.00 | Cloud provider pricing |
 | Cost per 1M tokens | ~$0.10 - $0.20 | Depends on utilization |
 
-### 4.2 Memory Breakdown
+### 5.2 Memory Breakdown
 For a 70B model with a 8192 context window:
 - **Weights**: 70 GB (FP8)
 - **KV Cache per token**: 
@@ -82,19 +86,19 @@ For a 70B model with a 8192 context window:
   - A sequence of 8192 tokens takes ~21 GB of KV cache.
   - This severely limits the batch size if not managed efficiently.
 
-### 4.3 Throughput and Latency Targets
+### 5.3 Throughput and Latency Targets
 - To achieve 50ms inter-token latency, the forward pass must complete in < 50ms.
 - With Tensor Parallelism (TP=2) across NVLink, communication overhead is minimized.
 - Total concurrent users: 10,000 at peak.
 - Expected RPS: 1,000 queries per second.
 - We will need a fleet of hundreds of GPUs, necessitating a robust autoscaler.
 
-## 5. System Constraints and Bottlenecks
+## 6. System Constraints and Bottlenecks
 - **Memory Bandwidth**: LLM inference is largely memory bandwidth bound during the decoding phase. The arithmetic intensity (FLOPs / byte read) is very low for batch size 1. This makes continuous batching crucial to increase arithmetic intensity.
 - **Compute Bound**: During the prefill phase, the matrix multiplications are large, making it compute-bound. Decoupling prefill and decode workers can optimize this.
 - **Network IO**: Tensor Parallelism requires high-bandwidth, low-latency interconnects (e.g., NVLink or Infiniband).
 
-## 6. Security and Compliance
+## 7. Security and Compliance
 - **Data Privacy**: The system must not leak prompt data between tenants. Tenant isolation at the routing layer is critical.
 - **Auditing**: All requests and generated tokens must be logged (anonymized if needed) for compliance and abuse detection.
 
