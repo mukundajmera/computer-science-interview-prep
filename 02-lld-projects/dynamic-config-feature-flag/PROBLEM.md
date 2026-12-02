@@ -23,6 +23,11 @@ The service will be accessed by multiple threads simultaneously. Flag evaluation
 ### 4. Default Values
 If a flag is not found, or if an evaluation fails due to missing context attributes, the service must return a predefined default value or fallback value provided by the caller.
 
+### Example scenarios
+- **Kill switch:** a flag is switched off at runtime; the next evaluation on any thread returns the new value (requirement 2).
+- **Stable rollout:** a flag at 20% returns the same answer every time for the same `userId` (requirement 1).
+- **Fallback:** a flag that does not exist returns the caller's default value (requirement 4).
+
 ## Expected Patterns
 * **Singleton:** The Configuration Manager should be a single instance across the application.
 * **Strategy:** Different flag evaluation logic (Boolean, Percentage, Rule-based) should be implemented using the Strategy pattern.

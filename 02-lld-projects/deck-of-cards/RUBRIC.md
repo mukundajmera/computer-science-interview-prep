@@ -10,6 +10,15 @@
 | **Extensibility** | 10% | Code structure allows easy addition of multiple decks (shoe) or other card games. |
 | **Robustness** | 10% | Deck handles running out of cards. Protects against duplicate dealing. Validates state transitions. |
 
+## What Each Level Looks Like
+| Dimension | Weak | Solid | Strong |
+| :--- | :--- | :--- | :--- |
+| Object Modeling | Rank values and dealer rules live inside `Card` or `Deck` | `BlackjackHand` extends `Hand`; deck stays generic | Also explains why composition beats a `Game` hierarchy and keeps `Hand` free of "what 21 means" |
+| Algorithm (Scoring) | Fixed Ace value, or a hand of A, A, 9 busts | Counts Aces as 11 and subtracts 10 while over 21 | Also exposes soft versus hard and tests A, A, A, A, 7 (best score 21) |
+| Game Flow Control | Methods callable in any order | Explicit states and a dealer loop | Also rejects double down after a third card and settles each bet exactly once |
+| Extensibility | Hard-coded 52 cards | Notes a shoe as N x 52 | Names the deck-exhaustion contract (reshuffle or fail) before coding |
+| Robustness | Dealing past the end gives a silent wrong card | Raises an error when no cards remain | Tests that 52 deals give 52 unique cards and the 53rd fails |
+
 ## Hard Failure Gates
 * Incorrect Ace calculation (e.g., busting on multi-Ace hands).
 * Dealing duplicate cards (e.g., by not removing dealt cards from the deck).

@@ -24,6 +24,9 @@
 *   **Excellent:** Strictly uses Java 11+ / Python 3.8+ standard libraries. No external dependencies (e.g., no Guava, no third-party rule engines).
 *   **Needs Improvement:** Injects external libraries for core functionality (hashing, collections, rules).
 
+## How to Use This Rubric
+Score each section from its Excellent, Good and Needs Improvement lines. The weights add up to 100%, and the first two sections carry 55% of the score, so spend most of the discussion on evaluation and on concurrent updates.
+
 ## Cross-links
 - [Problem](./PROBLEM.md)
 - [Approach](./APPROACH.md)
