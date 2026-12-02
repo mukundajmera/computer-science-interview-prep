@@ -43,3 +43,12 @@ Use these variants to drive deeper interview discussion after the baseline desig
 1. Candidate explains trade-offs, not only feature lists.
 2. Candidate preserves API boundaries while extending behavior.
 3. Candidate keeps concurrency and safety constraints explicit.
+
+## Interviewer probes to prepare
+
+- **Probe:** "Two customers book the same car for overlapping dates at the same instant."
+  - *Direction:* availability is date-based, so the overlap check and the status change must happen under one lock on that vehicle (the design's trade-offs table lists "Lock per vehicle", with its memory overhead). The second request gets a clean "unavailable" result, never a double booking.
+- **Probe:** "A car is reported damaged while it has a confirmed reservation next week. What moves?"
+  - *Direction:* a damage report moves the vehicle to `MAINTENANCE`, and the future reservation needs a replacement car of the same type or a cancellation. Say which reservation states (`PENDING`, `CONFIRMED`) are still changeable and which (`ACTIVE`) are not.
+- **Probe:** "Add weekend surge pricing. Which class changes?"
+  - *Direction:* only a new `PricingStrategy` implementation, next to `HourlyPricing`, `DailyPricing` and `WeeklyPricing`. `Reservation.calculateCost()` and the booking flow stay as they are.
