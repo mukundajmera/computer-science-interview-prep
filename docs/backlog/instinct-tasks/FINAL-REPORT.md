@@ -18,7 +18,7 @@ Merge 366, 367 and then this PR, before step 1 of `RUNBOOK.md`. Neither 366 nor 
 | Unit structure | 0 | 0 | 0 |
 | Diagrams missing | 0 | 0 | 0 |
 | Code fences | 1,019 | 0 | 0 |
-| Quiz format | 1 | 1 to 0 (in 366) | 0 |
+| Quiz format | 1 | 0 | 0 |
 | Coding problems | 276 | 0 | 0 |
 | Doc headings | 22 | 22 | 0 |
 | Thin docs | 266 | 266 | 0 (held units excluded) |
@@ -39,5 +39,5 @@ Held for an owner decision, not tasks: `api-gateway-middleware` and `circuit-bre
 Not 9.5 because:
 1. No agent has run these tasks yet. Both reviewers were Claude models reading the text, so wrong guesses about a real agent are still possible.
 2. Java tests cannot be run where the JUnit jar is missing and downloading is not allowed. The tracks and tests tasks say what to do then, but Java test results stay unverified for those tasks.
-3. The 36 version-track tasks are the riskiest: each asks for new working code in up to two languages, and the scope caps are untested against real unit sizes.
+3. The 36 version-track tasks (35 unit tracks plus the IT-106 move) are the riskiest: each asks for new working code in up to two languages, and the scope caps are untested against real unit sizes.
 4. Thin-doc and dedupe tasks need real writing. The checkers can pass on weak text, so a human review of the first merged PRs is the real quality gate.

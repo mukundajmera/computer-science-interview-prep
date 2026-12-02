@@ -38,8 +38,8 @@ See [RUNBOOK.md](./RUNBOOK.md). Strictly sequential: one open PR at a time, each
 ## Definition of done for every task
 
 - The task's own acceptance checks pass.
-- `python3 -B scripts/check_repo_smoke.py` prints PASS for every line.
-- No file outside the allowed list changed (`git diff --stat origin/main...HEAD`).
+- `python3 -B scripts/check_repo_smoke.py` exits 0 with no `FAIL` or `BLOCKED` line.
+- No file outside the allowed list changed (`git diff --stat main...HEAD`).
 - No generated files left behind (`__pycache__`, `.class`, `.pytest_cache`). The tracked-artifact check fails on them.
 - All new text and code is original, accurate for the unit, and free of invented numbers or sources.
 

@@ -17,7 +17,13 @@ The order below is fixed for these reasons:
 ## Step 0: human actions before the first task
 
 1. Merge PR 366 (code fences, quiz format), PR 367 (coding-problem headings) and PR 368 (this folder), in that order. Their workflow edits to the ceilings are removed so they do not conflict with each other or with IT-900.
-2. Confirm `main` CI is green. Run `python3 -B scripts/check_repo_smoke.py` locally: every line PASS.
+2. Confirm `main` CI is green. Run `python3 -B scripts/check_repo_smoke.py` locally: exit code 0 and no FAIL line.
+
+## Offline limits and how a step ends
+
+- The agent may have no network. Then it commits on the task branch and writes the PR body to `/tmp/pr-body.md`; the human pushes the branch and opens the PR. Python needs `pytest` installed. The JUnit jar is usually absent, so the human runs the touched Java tests before merging every test and track step.
+- If a step ends without a merged PR (the agent stopped, or the task was split), the human splits it or records an exception before the next step. Do not run IT-900 until every step is merged or an exception is written in the IT-900 PR.
+- Every step runs a regression guard (check C8): the three closed checkers must read 0 and no other count may rise. That is how a mistake in one step is caught before the next.
 
 ## Held units (decision made)
 
@@ -180,4 +186,4 @@ Common rules for every task are in [README.md](./README.md) ("Definition of done
 
 ## After the last step
 
-All checkers must read 0 except version tracks (8, the two held units). `python3 -B scripts/check_repo_smoke.py` prints PASS on every line, and `main` CI is green.
+All checkers must read 0 except version tracks (8, the two held units) and thin docs (1, `02-lld-projects/api-gateway-middleware/PITFALLS.md`, held). `python3 -B scripts/check_repo_smoke.py` prints PASS on every line, and `main` CI is green.
