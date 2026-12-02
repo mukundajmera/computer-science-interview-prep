@@ -5,7 +5,7 @@ Complete high-level design for a scalable multi-channel notification service.
 ---
 
 
-## Requirements
+## Requirements and Constraints
 
 ### Functional Requirements
 - Core user flow for Notification Service.
@@ -42,7 +42,7 @@ GET /api/v1/notifications/preferences
 - Partition Key: `user_id`
 
 
-## Overview
+## High-Level Architecture
 
 This document describes the architecture for a notification service capable of sending 100+ million notifications daily across email, SMS, and push channels with high reliability.
 

@@ -32,7 +32,7 @@ This is the advanced version of [Metrics Monitoring](../metrics-monitoring/): th
 - Exact global analytics over unbounded labels.
 - Notification provider internals beyond alert dispatch handoff.
 
-## 2. Capacity and Latency Assumptions
+## 2. Back-of-Envelope Estimation
 
 ### Traffic and storage
 
@@ -56,6 +56,8 @@ This is the advanced version of [Metrics Monitoring](../metrics-monitoring/): th
 | Hot TSDB write visibility | p95 < 10s after processing |
 | Query service execution | p95 < 250ms service time for hot windows |
 | Alert notification handoff | p95 < 60s after event-time window closes |
+
+Worked check: 3M points/sec x 180 bytes = 540 MB/sec, and 540 MB/sec x 86,400 sec is about 46.7 TB per day, so 7 days is about 326 TB.
 
 Key design choice: acknowledge ingestion after durable queue append, not after TSDB materialization. Dashboards may show a small freshness lag, while durability is protected by queue replay.
 

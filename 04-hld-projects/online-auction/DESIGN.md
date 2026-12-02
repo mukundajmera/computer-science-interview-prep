@@ -106,7 +106,9 @@ Primary bid correctness lives in `auction_head` plus append-only `bid_event`. Se
 2. Finalizer conditionally transitions auction to `closing`, verifies latest `auction_head`, applies anti-sniping extension if needed, then sets `closed`.
 3. Winner and seller notifications are emitted from the same finalization event; payment/escrow is a downstream integration, not part of bid correctness.
 
-## 6. Online-auction deep dives
+## 6. Deep Dives
+
+Three parts of this design are the hardest: bid correctness on a hot auction, races between bids and close time, and rebuilding projections after corruption.
 
 ### Deep dive A: hot-auction bid correctness
 - Route all bids for a hot `auction_id` to one coordinator lane using consistent hashing so the mutable winner decision is serialized.

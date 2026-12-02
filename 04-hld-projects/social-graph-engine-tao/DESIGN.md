@@ -16,7 +16,7 @@ Out of scope: authentication, offline graph analytics such as PageRank, and medi
 
 ---
 
-## 1. System Architecture
+## 1. High-Level Architecture
 
 The system is built on a Two-Tier Cache architecture backed by a horizontally sharded relational database, deeply integrated with an asynchronous replication and invalidation bus.
 
@@ -130,7 +130,7 @@ Instead of sharding purely by `id1`, we partition the association list itself fo
 - **Reads (Point Lookup):** "Does UserX follow Celebrity?" -> Hash `(CelebrityID, UserX)` -> Query specific shard. $O(1)$.
 - **Reads (Scatter-Gather):** "Get 50 random followers of Celebrity" -> The Leader sends parallel queries to all $M$ shards, merges the results, and returns them.
 
-## 6. Back-of-the-Envelope Calculations
+## 6. Back-of-Envelope Estimation
 
 ### Throughput
 - Read QPS: 10,000,000
