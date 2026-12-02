@@ -167,3 +167,8 @@ class RAGEngine {
     }
 }
 ```
+
+## 📊 Diagrams
+
+- [System architecture](./diagrams/architecture.mmd) - shows CDC ingestion with ACL tagging into the vector database, the tenant-isolated query cache, and retrieval through the single-stage ACL filter, hybrid search and Reciprocal Rank Fusion, with the trust boundary at each step.
+- [ACL filtering and retrieval trust boundaries](./diagrams/acl-filtering.mmd) - shows a user's ACLs being retrieved, a hybrid query built, and a single-stage in-engine filter that searches the user's tenant and drops other tenants' data.

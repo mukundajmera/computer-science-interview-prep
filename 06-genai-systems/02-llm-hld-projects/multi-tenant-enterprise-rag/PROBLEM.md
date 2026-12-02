@@ -17,6 +17,15 @@ Design a multi-tenant enterprise Retrieval-Augmented Generation (RAG) system. Th
 *   **Filtering:** Single-stage in-engine ACL filtering to avoid post-filter recall cliffs.
 *   **Reranking:** Cross-encoder reranking.
 
+## Functional Requirements
+
+1. **Ingest** documents from Confluence, Google Drive, Jira and S3 through change-data-capture connectors, so edits and deletions reach the index.
+2. **Chunk with ACLs**: each chunk inherits the access-control metadata of its source document.
+3. **Hybrid retrieval**: run dense and BM25 searches for a query and merge the two ranked lists with Reciprocal Rank Fusion.
+4. **Enforce access at query time**: apply the tenant and user-level permissions inside the search engine in one stage, so a user never sees another tenant's or an unauthorized chunk.
+5. **Rerank** the filtered candidates with a cross-encoder before they go to generation.
+6. **State revocation behavior** for each stage (ingestion, processing, retrieval, filtering): how fast a removed permission stops affecting results.
+
 ## Why this is hard
 
 The difficulty is not retrieval quality; it is retrieval quality under a security constraint. ACL filtering, if applied naively after retrieval, destroys recall: the top-k fills with documents the user cannot see, leaving the generator starved. Moving the filter into the engine solves recall but forces every chunk to carry ACL state, and that makes ingestion, revocation, caching, and citation all security-sensitive. Every stage has to state its trust boundary.
