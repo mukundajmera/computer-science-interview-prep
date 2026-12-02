@@ -31,3 +31,23 @@ To solve this:
 1. The aggregator must tag events with an ID (e.g., token index).
 2. A higher-level state store (like Redis or an in-memory session cache) must temporarily store the complete generated text for the active session.
 3. Upon reconnection, the new request handler queries the cache for tokens > `Last-Event-ID` and streams those first, before attaching to the *live* ring buffer for new tokens.
+
+## Interviewer probes to prepare
+
+- "The ring buffer drops the oldest tokens when it is full. What does the user see, and when is dropping the wrong choice?"
+- "How does the consumer wait for new tokens without busy looping, and what ends the wait if the model hangs?"
+- "Why does SSE need `id:` fields to support `Last-Event-ID`, and what must the server keep to replay?"
+- "Which parts of the aggregator need a lock, and which can use the queue's own guarantees?"
+
+## Level expectations
+
+- **Mid-level**: a bounded thread-safe buffer, correct SSE envelopes, and a clean close when the final token arrives.
+- **Senior**: a backpressure policy with a stated trade-off, timeouts on the consumer, and cancellation passed back to the producer.
+- **Staff**: resumable streams using event IDs and a session cache, a comparison of SSE, WebSockets and gRPC streams, and a plan for per-tenant isolation.
+
+## Questions to ask back
+
+- "Do clients need to resume a dropped stream, or is a restart acceptable?"
+- "Is losing old tokens acceptable under backpressure, or must every token arrive?"
+- "Is the transport fixed to SSE, or can it be WebSockets or gRPC?"
+- "How many concurrent streams per process do we expect?"
