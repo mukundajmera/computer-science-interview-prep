@@ -5,7 +5,7 @@ Complete high-level design for a scalable social media news feed system.
 ---
 
 
-## Requirements
+## Requirements and Constraints
 
 ### Functional Requirements
 - Core user flow for News Feed System.
@@ -42,7 +42,7 @@ GET /api/v1/feed
 - Partition Key: `user_id`
 
 
-## System Architecture
+## High-Level Architecture
 
 ```mermaid
 flowchart TB
