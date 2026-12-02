@@ -65,6 +65,17 @@ In a coupled log broker, each broker owns both serving traffic and the local dis
 - **When traditional message queues lose:** Multi-consumer event fan-out (5–10 groups reading the same 5M msg/sec stream), event replay after consumer bugs, or multi-terabyte retention where per-message broker tracking exhausts memory and random I/O.
 - **When in-memory streams lose:** Petabyte-scale retention (7 days at 432 TB/day = ~3 PB raw is economically prohibitive in RAM) or strict zero-data-loss durability across broker crashes.
 
+## Beginner vs Staff
+
+### Beginner
+- Describes a broker as a queue that hands each message to one consumer, and picks a technology by name.
+- Treats replication as "keep copies" without saying when a write counts as committed.
+
+### Staff
+- Frames the log as a retained, replayable sequence that many consumer groups read at their own pace, and sizes it for the `5M` events/s ingress and `5-10` consumer groups per stream.
+- Chooses coupled or decoupled storage, and ISR or Raft-style replication, by the recovery time and retention cost the product can accept.
+- States what each choice costs: rebalancing time, partition limits, tail latency on slow replicas, and the price of long retention.
+
 ---
 
 *For deeper background on these building blocks, see [Kafka Theory](../../03-hld-concepts/kafka/THEORY.md) and [Message Queues Theory](../../03-hld-concepts/message-queues/THEORY.md).*
