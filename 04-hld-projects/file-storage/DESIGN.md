@@ -5,7 +5,7 @@ Complete high-level design for a cloud file storage and sync service (like Dropb
 ---
 
 
-## Requirements
+## Requirements and Constraints
 
 ### Functional Requirements
 - Core user flow for File Storage Service.
@@ -42,7 +42,7 @@ GET /api/v1/files/download
 - Partition Key: `user_id`
 
 
-## System Architecture
+## High-Level Architecture
 
 ```mermaid
 flowchart TB

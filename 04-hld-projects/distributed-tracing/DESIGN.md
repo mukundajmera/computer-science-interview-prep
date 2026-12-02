@@ -82,7 +82,7 @@ Instrumented microservices propagate W3C `traceparent` context via the App SDK (
 4. **Ingestion Workers:** Applies Tail-based sampling. Assembles the DAG to ensure parent/child linkages are valid before writing to storage.
 5. **Storage:** ClickHouse for fast, compressed columnar querying.
 
-## 5. Capacity and Estimates
+## 5. Back-of-Envelope Estimation
 
 - **Traffic:** 1,000,000 spans/sec.
 - **Span Size:** 600 bytes on average.

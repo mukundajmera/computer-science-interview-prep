@@ -40,7 +40,7 @@ Out of scope: log search, continuous profiling, and full APM dashboards beyond R
 
 ---
 
-## Architecture Overview
+## High-Level Architecture
 
 A distributed tracing system typically follows a pipeline architecture designed to ingest, process, store, and serve telemetry data with high throughput and low latency. See [CAPACITY.md](./CAPACITY.md) for the 5M spans/sec sizing and 75 GB tail-sampling buffer math, and [COMPARISON.md](./COMPARISON.md) for how this pack differs from [Distributed Tracing](../distributed-tracing/DESIGN.md).
 
