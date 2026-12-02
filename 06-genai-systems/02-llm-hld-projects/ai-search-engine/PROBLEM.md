@@ -2,6 +2,29 @@
 
 This document provides substantive, problem-specific design guidance for building a multi-tenant AI search engine.
 
+## Problem Statement
+
+Design a multi-tenant AI search engine in the style of Perplexity. A user types a question in natural language and gets back a short answer, written by an LLM from retrieved web sources, with each claim tied to a numbered citation. The answer streams so the first words appear quickly. Many organizations (tenants) share the platform, so cost, quotas and cache entries must be tracked per tenant.
+
+## Functional Requirements
+
+1. **Query understanding**: Split a compound question into sub-queries, fix typos, resolve time words such as "last year", and skip decomposition for simple lookups.
+2. **Hybrid retrieval**: Fetch candidates for each sub-query from a vector index and a keyword (BM25) index, running the searches in parallel.
+3. **Reranking**: Cut the candidate pool to a small, relevant set with a cross-encoder before generation.
+4. **Grounded answers with citations**: Generate an answer only from the retrieved passages and attach a citation to each claim. Say so when the sources do not support an answer.
+5. **Streaming**: Send tokens to the client as they are generated.
+6. **Caching**: Reuse results for repeated queries and common decompositions.
+7. **Freshness**: Pick up new pages from feeds and news sources so time-sensitive questions use recent content.
+8. **Per-tenant accounting**: Record cost per query and aggregate it by user and tenant for quotas and billing inputs.
+
+## Out of Scope
+
+- Training or pre-training the base language model, the embedding model or the reranker.
+- Image, video and voice search.
+- The billing system itself. This design only produces the per-tenant cost data it consumes.
+- Ads, sponsored results and personalized ranking from long-term user profiles.
+- Browser or mobile client design beyond the streaming contract.
+
 ### Deep Dive: Query Decomposition
 
 When architecting the query decomposition module, engineers must consider multiple factors. User queries in AI search are often complex and multi-faceted. The query decomposition module breaks these down into simpler, atomic sub-queries that can be executed independently against the search index. This is not a trivial task. In a high-throughput environment, Decomposition must handle temporal constraints. 'Who won the World Series last year?' needs entity resolution for 'last year' based on the current timestamp. Failure to optimize this leads to unacceptable TTFT.
