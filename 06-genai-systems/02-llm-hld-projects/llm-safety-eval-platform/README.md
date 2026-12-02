@@ -4,6 +4,15 @@ This legacy project has been consolidated into the definitive, industry-grade [L
 
 Please refer to the new directory for the unified architecture covering offline regression, online safety, RAG triad, and ELO benchmarking.
 
+## Status
+
+| Item | State |
+|------|-------|
+| Project | Deprecated, consolidated into [LLM Evaluation & Benchmark Platform](../llm-eval-benchmark-platform/) |
+| Development | None. New work goes to the successor |
+| Code track | None in this directory |
+| Kept for | Historical context, the real-time flow diagrams and the concern-to-successor mapping in [DESIGN](./DESIGN.md) |
+
 ## What this project was
 
 A real-time safety evaluation platform: it screened prompts and model outputs during inference to block harmful content, sitting in the live request path. Its distinguishing focus versus its sibling (llm-evaluation-safety-platform) was online intervention rather than offline benchmarking and historical analytics.
