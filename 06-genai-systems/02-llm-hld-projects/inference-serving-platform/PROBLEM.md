@@ -47,6 +47,13 @@ Prompt lengths can grow rapidly, necessitating efficient KV cache management lik
 - **Scalability**: The architecture must scale horizontally to handle thousands of concurrent requests.
 - **Cost Efficiency**: Optimize GPU SM occupancy and memory utilization to lower the cost per generated token.
 
+## Out of Scope
+
+- Training, fine-tuning or evaluating models. The platform serves weights it is given.
+- Writing GPU kernels or a new inference engine. Workers run an existing engine such as vLLM or TensorRT-LLM.
+- Prompt design, retrieval and application logic that sit above the API.
+- Invoicing and payment. The platform enforces quotas and logs usage, and billing consumes that data.
+
 ## 4. Capacity Estimation
 
 ### 4.1 GPU Capacity and Cost-per-1M-token Math
