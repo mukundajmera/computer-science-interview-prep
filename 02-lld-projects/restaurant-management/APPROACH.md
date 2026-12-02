@@ -13,7 +13,7 @@
 
 ## Step 2: Define Relationships
 
-```
+```text
 Table 1----* Order
 Reservation 1----1 Table
 Order 1----* OrderItem

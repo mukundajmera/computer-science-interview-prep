@@ -16,7 +16,7 @@ From the problem statement, we identify these main entities:
 
 ## Step 2: Define Relationships
 
-```
+```text
 Hotel "1" *-- "*" Room : contains
 Room "1" -- "1" RoomType : has_type
 Guest "1" -- "*" Reservation : makes

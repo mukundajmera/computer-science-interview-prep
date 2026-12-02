@@ -173,7 +173,7 @@ erDiagram
 
 ## Class Diagram
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────────────┐
 │                           RateLimiter                               │
 ├─────────────────────────────────────────────────────────────────────┤
@@ -254,7 +254,7 @@ erDiagram
 
 ### Token Bucket Algorithm
 
-```
+```text
 State: tokens (current tokens), lastRefillTime
 
 On Request:
@@ -275,7 +275,7 @@ Properties:
 
 ### Sliding Window Log Algorithm
 
-```
+```text
 State: queue of request timestamps
 
 On Request:
@@ -295,7 +295,7 @@ Properties:
 
 ### Sliding Window Counter Algorithm
 
-```
+```text
 State: previousCount, currentCount, windowStart
 
 On Request:
@@ -510,7 +510,7 @@ For production distributed rate limiting:
 3. **Local + Global**: Local limiter for burst, Redis for total
 4. **Sticky Sessions**: Route same client to same server
 
-```
+```text
 Client Request → Local Rate Limiter → Global (Redis) Rate Limiter → Service
                     ↓                           ↓
                Fast reject              Accurate but slower

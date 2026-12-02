@@ -560,7 +560,7 @@ In a Notification system supporting Email, SMS, Push, what pattern maintains Ope
 
 Mark your answers:
 
-```
+```text
 Section 1: Design Decisions
 1.  [  ]    6.  [  ]    11. [  ]
 2.  [  ]    7.  [  ]    12. [  ]

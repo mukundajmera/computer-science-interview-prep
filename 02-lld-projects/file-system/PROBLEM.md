@@ -43,7 +43,7 @@ Design an in-memory file system that supports creating files and directories, na
 
 ## Sample Interactions
 
-```
+```text
 1. Create directory: mkdir /home/user/documents
 2. Create file: touch /home/user/documents/notes.txt
 3. Write to file: write /home/user/documents/notes.txt "Hello World"

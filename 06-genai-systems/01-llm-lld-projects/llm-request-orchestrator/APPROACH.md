@@ -28,7 +28,7 @@ Extract nouns from the problem statement:
 
 ## Step 2: Define Relationships
 
-```
+```text
 LLMOrchestrator (1) ──wraps──> (1) LLMProvider
 LLMOrchestrator (1) ──uses──> (1) RetryPolicy
 LLMOrchestrator (1) ──uses──> (1) CircuitBreaker
@@ -248,7 +248,7 @@ MetricsCollector ──implements──> ObservabilityHook
 
 ## Code Organization
 
-```
+```text
 llm-request-orchestrator/
 ├── PROBLEM.md                     # Problem statement
 ├── APPROACH.md                    # This design walkthrough

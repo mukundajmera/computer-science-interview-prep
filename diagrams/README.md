@@ -6,7 +6,7 @@
 
 ## 📁 Structure
 
-```
+```text
 diagrams/
 ├── README.md              # This file
 ├── components/            # Reusable HLD component diagrams

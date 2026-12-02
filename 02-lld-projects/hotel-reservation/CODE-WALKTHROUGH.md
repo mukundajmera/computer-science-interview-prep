@@ -32,7 +32,7 @@ List<Room> searchRooms(LocalDate checkIn, LocalDate checkOut, RoomType type) {
 
 ### Booking Flow
 
-```
+```text
 1. Search available rooms
 2. Select room
 3. Create reservation (PENDING)

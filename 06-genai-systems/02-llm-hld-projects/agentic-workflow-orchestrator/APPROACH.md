@@ -43,7 +43,7 @@ A step-by-step thought process for designing an LLM-powered task execution agent
 
 ### Traffic
 
-```
+```text
 DAU: 10,000 users
 Tasks per user: 5/day → 50,000 tasks/day
 QPS: 50,000 / 86,400 ≈ 0.6 QPS average
@@ -53,7 +53,7 @@ Concurrent tasks: ~2,000 at peak (some waiting for approval)
 
 ### LLM Calls
 
-```
+```text
 Per task (average 4 steps):
 - Planning: 1 call (800 input + 200 output tokens)
 - Per step: 1 call (500 input + 150 output)
@@ -68,7 +68,7 @@ Daily:
 
 ### Tool Calls
 
-```
+```text
 Per task: 4 steps × 1 tool call avg = 4 tool calls
 Daily: 50,000 × 4 = 200,000 tool calls/day
 QPS (tool calls): 200,000 / 86,400 ≈ 2.3 QPS
@@ -77,7 +77,7 @@ Peak: ~10 QPS
 
 ### Cost
 
-```
+```text
 LLM (GPT-4o for planning):
   Input: 150M × $2.50/1M = $375/day
   Output: 75M × $10.00/1M = $750/day
@@ -99,7 +99,7 @@ Storage: 50K tasks × 10 KB audit = 500 MB/day → 15 GB/month
 
 ### Endpoint 1: Submit Task
 
-```
+```text
 POST /api/v1/tasks
 
 Request:
@@ -123,7 +123,7 @@ Response (202 Accepted):
 
 ### Endpoint 2: Task Status (with streaming updates)
 
-```
+```text
 GET /api/v1/tasks/{taskId}/status
 
 Response:
@@ -152,7 +152,7 @@ data: {"step": 2, "status": "running", "action": "Checking your calendar..."}
 
 ### Endpoint 3: Approve/Reject Step
 
-```
+```text
 POST /api/v1/tasks/{taskId}/steps/{stepIndex}/approve
 
 Request:
@@ -172,7 +172,7 @@ Response:
 
 ### Endpoint 4: Audit Log
 
-```
+```text
 GET /api/v1/tasks/{taskId}/audit
 
 Response:
@@ -193,7 +193,7 @@ Response:
 
 ### Endpoint 5: Register Tool
 
-```
+```text
 POST /api/v1/tools
 
 Request:
@@ -232,7 +232,7 @@ Request:
 
 ### Task State Machine
 
-```
+```text
                                     ┌─────────┐
                                     │ CREATED │
                                     └────┬────┘
@@ -267,7 +267,7 @@ Request:
 ### Schema
 
 **tasks**
-```
+```text
 {
     id:                 uuid (PK)
     user_id:            uuid (FK)
@@ -286,7 +286,7 @@ Indexes: user_id, status, created_at
 ```
 
 **task_steps**
-```
+```text
 {
     id:                 uuid (PK)
     task_id:            uuid (FK → tasks)
@@ -305,7 +305,7 @@ Indexes: (task_id, step_index)
 ```
 
 **audit_log**
-```
+```text
 {
     id:                 uuid (PK)
     task_id:            uuid (FK → tasks)
@@ -321,7 +321,7 @@ IMMUTABLE (append-only, no updates or deletes)
 ```
 
 **tool_registry**
-```
+```text
 {
     id:                 uuid (PK)
     name:               string (unique) -- "calendar.createEvent"
@@ -518,7 +518,7 @@ sequenceDiagram
 
 ### 6.2 Agent Architecture: ReAct Pattern
 
-```
+```text
 ReAct = Reasoning + Acting
 
 Loop:
@@ -556,7 +556,7 @@ Loop:
 | Audit logging | Every action immutably logged | Compliance and debugging |
 
 **Preventing Hallucinated Parameters:**
-```
+```text
 1. LLM generates tool call with parameters
 2. Validate against tool's JSON Schema
 3. Type check: dates are valid, emails are well-formed
@@ -567,7 +567,7 @@ Loop:
 
 ### 6.4 Error Recovery
 
-```
+```text
 Error Classification:
 ┌──────────────────┬─────────────────────┬──────────────────────┐
 │ Error Type       │ Example             │ Recovery Strategy    │
@@ -613,7 +613,7 @@ Recovery Flow:
 
 **Solution**: Checkpoint after every step (like Temporal/Step Functions).
 
-```
+```text
 Execution model:
 1. Load task state from PostgreSQL
 2. Resume from last completed step
@@ -629,7 +629,7 @@ Crash recovery:
 
 ### 7.2 Exactly-Once Tool Execution
 
-```
+```text
 Problem: Retry might cause duplicate email sends.
 
 Solution: Idempotency keys
@@ -647,7 +647,7 @@ For external APIs that don't support idempotency:
 
 ### 7.3 Scaling
 
-```
+```text
 Task API: Stateless, horizontal auto-scale
 Executor workers: Scale on queue depth (target: < 10 tasks/worker)
 LLM calls: Rate-limited by provider, pool connections

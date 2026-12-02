@@ -42,7 +42,7 @@ Design a Q&A platform similar to Stack Overflow where users can ask questions, p
 
 ## Sample Interactions
 
-```
+```text
 1. Alice asks question about "Java memory management"
 2. Bob answers the question with detailed explanation
 3. Charlie upvotes Bob's answer (+10 rep for Bob)

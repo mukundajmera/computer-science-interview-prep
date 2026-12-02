@@ -56,7 +56,7 @@ A strong-answer outline for a 40-minute E-commerce Backend system design intervi
 
 ### Traffic
 
-```
+```text
 Orders:     10M/day ÷ 86,400 ≈ 115 orders/sec avg (50K/sec peak during flash sales)
 Search:     50M DAU × 20 searches/day = 1B/day ÷ 86,400 ≈ 12K searches/sec (peak ~50K/sec)
 Product views: 50M DAU × 30 views/day = 1.5B/day ≈ 17K views/sec (peak ~70K/sec)
@@ -66,7 +66,7 @@ Read:Write ratio: ~500:1 for catalog, ~10:1 for orders
 
 ### Storage (1-year horizon)
 
-```
+```text
 Product catalog:  100M products × 5 KB avg = 500 GB
 Product images:   100M × 5 images × 500 KB = 250 TB (object storage)
 Orders:           10M/day × 2 KB × 365 = 7.3 TB/year
@@ -76,7 +76,7 @@ Search index:     100M products × 2 KB indexed fields = 200 GB (Elasticsearch)
 
 ### Cache
 
-```
+```text
 Active carts:     50M DAU × 30% have active carts = 15M carts × 2 KB = 30 GB (Redis)
 Hot products:     Top 1M products × 5 KB = 5 GB (Redis)
 User sessions:    50M × 500 B = 25 GB (Redis)
@@ -85,7 +85,7 @@ Total Redis:      ~60 GB across a cluster (easily handled by 3–5 nodes)
 
 ### Payment Throughput
 
-```
+```text
 Transactions:     10M/day ≈ 115 TPS avg (peak 50K TPS during flash sales)
 Payment gateway:  Must support 50K authorize calls/sec during peak
 ```
@@ -113,7 +113,7 @@ Payment gateway:  Must support 50K authorize calls/sec during peak
 
 ### Data Model
 
-```
+```text
 Table: products                          Table: inventory
 ─────────────────────────────            ─────────────────────────────────
 product_id    UUID  (PK)                 product_id    UUID  (PK, FK)
@@ -157,7 +157,7 @@ created_at      TIMESTAMP
 
 ### High-Level Architecture
 
-```
+```text
                               ┌─────────────┐
                               │     CDN      │ (product images, static pages)
                               └──────┬───────┘
@@ -211,7 +211,7 @@ created_at      TIMESTAMP
 
 **Two-phase inventory model:**
 
-```
+```text
 Available → Reserved (at checkout)  → Committed (after payment)
                 ↓ (timeout/cancel)
              Released (back to available)
@@ -243,7 +243,7 @@ WHERE product_id = :pid
 
 **The checkout is a distributed transaction** spanning multiple services. We use the **saga pattern** with an orchestrator:
 
-```
+```text
 Step 1: Validate cart (prices, availability)
    ↓ OK
 Step 2: Reserve inventory (Inventory Service)
@@ -271,7 +271,7 @@ Step 5: Publish OrderCreated event to Kafka
 
 **Architecture for flash sales:**
 
-```
+```text
 User → CDN (static flash sale page, pre-rendered)
      → API Gateway (rate limiting: 100K req/sec)
      → Queue Service (virtual waiting room)
@@ -305,7 +305,7 @@ User → CDN (static flash sale page, pre-rendered)
 
 **Two-phase payment flow:**
 
-```
+```yaml
 Checkout:    Authorize (hold $X on card) → response: auth_code
 Fulfillment: Capture (charge $X using auth_code) → response: capture_id
 Cancellation: Void (release hold before capture)
@@ -316,7 +316,7 @@ Return:      Refund (reverse captured amount)
 
 **Idempotency implementation:**
 
-```
+```text
 Table: payment_idempotency
 ─────────────────────────────
 idempotency_key  STRING  (PK)

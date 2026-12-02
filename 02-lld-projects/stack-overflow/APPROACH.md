@@ -15,7 +15,7 @@
 
 ## Step 2: Define Relationships
 
-```
+```text
 User (1) ──asks──> (n) Question
 User (1) ──answers──> (n) Answer
 Question (1) ──has──> (n) Answer

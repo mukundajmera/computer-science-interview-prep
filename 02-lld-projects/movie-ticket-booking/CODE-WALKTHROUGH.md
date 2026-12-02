@@ -8,7 +8,7 @@ Booking system with seat selection - common e-commerce pattern.
 
 ## File Structure
 
-```
+```bash
 java/v1-basic/
 ├── Movie.java       # Movie entity
 ├── Theater.java     # Theater with screens

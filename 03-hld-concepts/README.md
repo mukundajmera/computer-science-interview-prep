@@ -110,7 +110,7 @@ High-Level Design focuses on:
 
 ## 🗺️ Concept Dependency Map
 
-```
+```text
                     ┌─────────────────┐
                     │   Load Balancer │
                     └────────┬────────┘
@@ -183,7 +183,7 @@ High-Level Design focuses on:
 ## 🛤️ Recommended Learning Order
 
 ### Foundation (Week 1)
-```
+```text
 1. CAP Theorem → Understand trade-offs
    ↓
 2. Relational vs NoSQL Databases → Choose right storage
@@ -192,7 +192,7 @@ High-Level Design focuses on:
 ```
 
 ### Scaling (Week 2)
-```
+```text
 4. Load Balancing → Distribute traffic
    ↓
 5. Database Replication → Read scaling
@@ -201,7 +201,7 @@ High-Level Design focuses on:
 ```
 
 ### Advanced (Week 3)
-```
+```text
 7. Message Queues → Async processing
    ↓
 8. Consistent Hashing → Data distribution

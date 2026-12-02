@@ -51,7 +51,7 @@
 **Q**: Explain primary-replica architecture.
 
 **A**:
-```
+```text
 Writes ───▶ Primary ───▶ Replicas ◀─── Reads
 ```
 - **Primary**: Handles all writes
@@ -68,7 +68,7 @@ Writes ───▶ Primary ───▶ Replicas ◀─── Reads
 
 **A**: Read replicas handle read traffic that would otherwise hit the primary:
 
-```
+```text
 Before:     Primary handles 100% reads + writes
 After:      Primary: writes + 10% reads
             3 Replicas: 30% reads each
@@ -131,7 +131,7 @@ def get_user(user_id, last_write_time):
 
 **A**: **Split-brain**: Network partition causes two primaries to operate independently, leading to divergent data.
 
-```
+```text
         Network Partition
              │
 Primary A ◀──┼──▶ Primary B
@@ -164,7 +164,7 @@ Both accepting writes!
 - Eventual consistency
 
 **Conflict resolution**:
-```
+```yaml
 DC-East: UPDATE balance = 100 WHERE id=1  (T=1)
 DC-West: UPDATE balance = 200 WHERE id=1  (T=2)
 
@@ -199,7 +199,7 @@ Last-Write-Wins: balance = 200
 **Q**: Design replication for an e-commerce site with users in US, Europe, and Asia.
 
 **A**: 
-```
+```text
                     ┌─────────────────┐
                     │  Global Primary │
                     │    (US-East)    │

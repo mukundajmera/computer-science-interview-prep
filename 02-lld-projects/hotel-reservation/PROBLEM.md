@@ -47,7 +47,7 @@ Design a Hotel Reservation System that allows guests to search for available roo
 
 ## Sample Interactions
 
-```
+```text
 === Welcome to Grand Hotel ===
 
 Guest: Search for available rooms

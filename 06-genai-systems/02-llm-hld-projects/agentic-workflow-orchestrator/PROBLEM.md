@@ -68,7 +68,7 @@ Design an AI agent platform that can execute multi-step tasks by decomposing nat
 
 ## Sample Interactions
 
-```
+```text
 1. Simple Task:
    User: "Schedule a 30-minute meeting with john@company.com next Tuesday at 2pm"
 

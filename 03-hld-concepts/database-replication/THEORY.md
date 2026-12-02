@@ -15,7 +15,7 @@ Database replication is the process of copying data from one database server (pr
 ## Types/Approaches
 
 ### 1. Primary-Replica (Master-Slave)
-```
+```text
              ┌──────────┐
   Writes ───▶│  Primary │
              └────┬─────┘
@@ -35,7 +35,7 @@ Database replication is the process of copying data from one database server (pr
 - **Cons**: Single write point, replication lag
 
 ### 2. Multi-Primary (Master-Master)
-```
+```text
    Writes ◀──▶ ┌──────────┐ ◀──▶ Writes
                │ Primary 1 │
                └─────┬─────┘
@@ -62,7 +62,7 @@ Database replication is the process of copying data from one database server (pr
 
 ### Replication Process
 
-```
+```text
 Primary                                     Replica
    │                                           │
    │  1. Client Write                          │
@@ -91,7 +91,7 @@ Primary                                     Replica
 
 ### Replication Lag
 
-```
+```text
 Timeline:
 Primary:   [Write X] ─────────────────▶ [Write Y]
 Replica:           [Apply X] ─ LAG ─▶ [Apply Y]
@@ -141,7 +141,7 @@ Reads during lag may return stale data:
 3. **Merge**: Combine conflicting values
 4. **Custom resolution**: Application-specific logic
 
-```
+```text
 Primary 1: UPDATE users SET name='Alice' WHERE id=1  (T=100)
 Primary 2: UPDATE users SET name='Bob' WHERE id=1    (T=101)
 
@@ -151,7 +151,7 @@ LWW Result: name = 'Bob' (T=101 > T=100)
 ## Failover Strategies
 
 ### Automatic Failover
-```
+```text
               ┌──────────┐
               │ Primary  │ ✗ FAILURE
               └──────────┘

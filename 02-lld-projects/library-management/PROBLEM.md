@@ -42,7 +42,7 @@ Design a library management system that handles book inventory, member managemen
 
 ## Sample Interactions
 
-```
+```text
 1. Librarian adds new book to catalog
 2. Member searches for a book
 3. If available:

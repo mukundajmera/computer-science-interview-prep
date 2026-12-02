@@ -8,7 +8,7 @@ Order management with kitchen and billing.
 
 ## Core Flow
 
-```
+```text
 Table → Menu Browse → Order → Kitchen → Serve → Bill → Payment
 ```
 

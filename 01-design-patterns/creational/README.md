@@ -31,7 +31,7 @@ Creational patterns abstract the instantiation process. They help make a system 
 
 ## 🔗 Pattern Relationships
 
-```
+```text
 Singleton → often used with other creational patterns
 
 Abstract Factory → uses Factory Method internally
@@ -48,7 +48,7 @@ Prototype → alternative to Factory Method subclassing
 
 ## 📊 Selection Guide
 
-```
+```text
 Need exactly one instance?
 └── Use SINGLETON
 

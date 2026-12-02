@@ -36,7 +36,7 @@ DatabaseConnection conn2 = DatabaseConnection.getInstance();
 ## 🏗️ Implementation Variants
 
 ### 1. Eager Initialization
-```
+```text
 ┌────────────────────────────────────────┐
 │  Instance created at class loading     │
 │  + Simple, thread-safe                 │
@@ -45,7 +45,7 @@ DatabaseConnection conn2 = DatabaseConnection.getInstance();
 ```
 
 ### 2. Lazy Initialization (Thread-Unsafe)
-```
+```text
 ┌────────────────────────────────────────┐
 │  Instance created on first access      │
 │  + No wasted resources                 │
@@ -54,7 +54,7 @@ DatabaseConnection conn2 = DatabaseConnection.getInstance();
 ```
 
 ### 3. Double-Checked Locking
-```
+```text
 ┌────────────────────────────────────────┐
 │  Lazy + synchronized with volatile     │
 │  + Thread-safe                         │
@@ -64,7 +64,7 @@ DatabaseConnection conn2 = DatabaseConnection.getInstance();
 ```
 
 ### 4. Bill Pugh / Holder Pattern (Recommended for Java)
-```
+```text
 ┌────────────────────────────────────────┐
 │  Uses static inner class               │
 │  + Thread-safe via class loading       │
@@ -74,7 +74,7 @@ DatabaseConnection conn2 = DatabaseConnection.getInstance();
 ```
 
 ### 5. Enum Singleton (Best for Java)
-```
+```text
 ┌────────────────────────────────────────┐
 │  Uses Java enum                        │
 │  + Thread-safe by JVM                  │

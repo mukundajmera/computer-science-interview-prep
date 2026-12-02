@@ -61,7 +61,7 @@
 
 ## Quick Decision Tree
 
-```
+```text
 Need single instance?
   └─ YES → Singleton
   

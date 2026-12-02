@@ -67,7 +67,7 @@ Design and implement a Tic-Tac-Toe game that supports two players taking turns t
 
 ## Sample Interactions
 
-```
+```text
 Game Started! X moves first.
 
   1 | 2 | 3

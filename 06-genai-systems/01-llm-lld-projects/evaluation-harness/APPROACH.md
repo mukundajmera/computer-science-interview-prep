@@ -27,7 +27,7 @@ Extract nouns from the problem statement:
 
 ## Step 2: Define Relationships
 
-```
+```text
 TestSuite (1) ──contains──> (n) TestCase
 EvaluationRunner (1) ──uses──> (1) ModelAdapter
 EvaluationRunner (1) ──applies──> (n) Metric
@@ -216,7 +216,7 @@ EvaluationResult (1) ──derived from──> (1) TestCase
 
 ## Code Organisation
 
-```
+```text
 evaluation-harness/
 ├── PROBLEM.md                  # Requirements and constraints
 ├── APPROACH.md                 # This design walkthrough

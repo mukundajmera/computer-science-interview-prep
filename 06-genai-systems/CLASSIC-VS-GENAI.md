@@ -62,7 +62,7 @@ These are the dimensions that don't exist (or are radically different) in classi
 
 In classical SD, the "compute" step is usually a stateless service calling a database. In GenAI SD, the LLM pipeline is a complex, multi-stage component:
 
-```
+```text
 Query → Retrieval → Reranking → Prompt Assembly → LLM Inference → Output Parsing → Safety Check
 ```
 
@@ -147,7 +147,7 @@ Once the classical skeleton is in place, extend it:
 
 Every GenAI design involves balancing three competing concerns:
 
-```
+```text
         Cost
        /    \
       /      \

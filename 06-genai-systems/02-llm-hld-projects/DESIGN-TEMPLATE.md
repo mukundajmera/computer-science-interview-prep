@@ -95,7 +95,7 @@ Use this template as a framework for designing LLM-powered systems in interviews
 
 ### Endpoint 1: ___
 
-```
+```json
 [METHOD] /api/v1/resource
 
 Headers:
@@ -134,7 +134,7 @@ Errors:
 ### Schema Design
 
 **Table 1: ___**
-```
+```text
 {
     id:           uuid (PK)
     field1:       type
@@ -148,7 +148,7 @@ Indexes:
 ```
 
 **Vector Store Collection: ___**
-```
+```text
 {
     id:           string
     embedding:    float[DIMS]
@@ -163,7 +163,7 @@ Indexes:
 
 ### Component Diagram
 
-```
+```text
 ┌──────────────────────────────────────────────────────────┐
 │                        Clients                           │
 │              (Web, Mobile, IDE, API)                     │

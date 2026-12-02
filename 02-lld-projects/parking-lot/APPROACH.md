@@ -24,7 +24,7 @@ Extract nouns from the problem statement:
 
 ## Step 2: Define Relationships
 
-```
+```text
 ParkingLot (1) ──contains──> (n) Floor
 Floor (1) ──contains──> (n) ParkingSpot  
 ParkingSpot (1) ──holds──> (0..1) Vehicle
@@ -197,7 +197,7 @@ Ticket (1) ──references──> (1) Vehicle
 
 ## Code Organization
 
-```
+```text
 parking-lot/
 ├── java/
 │   ├── v1-basic/

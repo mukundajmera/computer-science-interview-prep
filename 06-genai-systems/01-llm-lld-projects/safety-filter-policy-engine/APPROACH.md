@@ -31,7 +31,7 @@ Extract nouns from the problem statement:
 
 ## Step 2: Define Relationships
 
-```
+```text
 PolicyEngine (1) ──registers──> (n) ContentFilter
 PolicyEngine (1) ──produces──> (n) ModerationResult
 PolicyEngine (1) ──uses──> (1) AuditLogger
@@ -213,7 +213,7 @@ AuditLogger (1) ──records──> (n) ModerationResult
 
 ## Code Organization
 
-```
+```text
 safety-filter-policy-engine/
 ├── PROBLEM.md
 ├── APPROACH.md

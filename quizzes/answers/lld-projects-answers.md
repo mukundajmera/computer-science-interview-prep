@@ -206,7 +206,7 @@ Geospatial indexing enables:
 **Answer: B) HashMap mapping start position to end position**
 
 Simple and efficient:
-```
+```text
 {2: 38, 5: 14, ...}  // ladders
 {16: 6, 47: 26, ...}  // snakes
 ```

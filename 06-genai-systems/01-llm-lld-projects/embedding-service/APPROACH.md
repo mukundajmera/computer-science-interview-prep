@@ -27,7 +27,7 @@ Extract nouns from the problem statement:
 
 ## Step 2: Define Relationships
 
-```
+```text
 EmbeddingModel (1) ──used by──> (1) EmbeddingService
 EmbeddingCache (1) ──used by──> (1) EmbeddingService
 EmbeddingService (1) ──produces──> (n) EmbeddingResult
@@ -211,7 +211,7 @@ EmbeddingCache (1) ──stores──> (n) cached embeddings
 
 ## Code Organization
 
-```
+```text
 embedding-service/
 ├── PROBLEM.md                  # Requirements and constraints
 ├── APPROACH.md                 # This design walkthrough

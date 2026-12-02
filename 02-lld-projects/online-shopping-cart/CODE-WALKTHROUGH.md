@@ -8,7 +8,7 @@ E-commerce cart with inventory management and checkout.
 
 ## Core Flow
 
-```
+```text
 Browse → Add to Cart → Update Qty → Checkout → Payment → Order
 ```
 

@@ -63,7 +63,7 @@
 
 ### Top-Level Routes
 
-```
+```text
 /                                           → Landing / Dashboard
 ├── /theory/                                → 00-theory section index
 │   ├── /theory/[topic-area]/               → Topic area (e.g., oop-principles)
@@ -384,7 +384,7 @@ are never modified for portal purposes.
 
 ### 4a. Global Layout
 
-```
+```text
 ┌─────────────────────────────────────────────────────┐
 │  🎯 System Design Prep          [Progress: 42%] 🔍  │  ← Top nav
 ├──────────┬──────────────────────────────────────────┤
@@ -421,7 +421,7 @@ are never modified for portal purposes.
 
 #### Pattern: Project Page (LLD / HLD / GenAI)
 
-```
+```text
 ┌─ Title ─────────────────────────────────────────────┐
 │  🏗️ Parking Lot System           ⭐ Beginner          │
 │  Tags: [OOP] [Strategy] [Factory]   [Mark Complete ✓]│
@@ -469,7 +469,7 @@ are never modified for portal purposes.
 
 #### Pattern: Concept Page (Theory / HLD Concept / GenAI Concept)
 
-```
+```text
 ┌─ Title ─────────────────────────────────────────────┐
 │  ⚙️ Caching                      ⭐⭐ Intermediate    │
 ├─────────────────────────────────────────────────────┤
@@ -496,7 +496,7 @@ are never modified for portal purposes.
 
 #### Pattern: Case Study Page
 
-```
+```text
 ┌─ Title ─────────────────────────────────────────────┐
 │  📊 Twitter Timeline Architecture                    │
 ├─────────────────────────────────────────────────────┤
@@ -515,7 +515,7 @@ are never modified for portal purposes.
 
 #### Pattern: Flashcard Deck / Quiz
 
-```
+```text
 ┌─ Flashcards: Design Patterns ───────────────────────┐
 │                                                      │
 │  Card 12 of 100              [Flip]                  │
@@ -569,7 +569,7 @@ schema with an explicit version bump and migration test.
 
 **Computation:**
 
-```
+```text
 Global % = (completed items in main track) / (total items in main track) × 100
 
 Main track = theory articles + patterns + LLD projects + HLD concepts
@@ -592,7 +592,7 @@ navigates to `/progress` which shows per-section breakdown.
 
 ### Build-Time Content Pipeline
 
-```
+```text
                   ┌─────────────────────┐
                   │   Repository Root    │
                   │  (markdown + code)   │
@@ -631,7 +631,7 @@ navigates to `/progress` which shows per-section breakdown.
 
 ### Markdown Rendering Pipeline
 
-```
+```text
 .md file → gray-matter (extract front matter)
          → remark-gfm (GitHub Flavored Markdown)
          → remark-math (optional, for formulas)
@@ -668,7 +668,7 @@ interface CodeTab {
 
 ### Minimal File Plan
 
-```
+```text
 apps/portal/
 ├── package.json                    # Dependencies + scripts
 ├── tsconfig.json                   # TypeScript config

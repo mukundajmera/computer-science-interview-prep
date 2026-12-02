@@ -48,7 +48,7 @@ Design an Automated Teller Machine (ATM) system that allows customers to perform
 
 ## Sample Interactions
 
-```
+```text
 === Welcome to ATM ===
 Please insert your card...
 Card inserted: XXXX-XXXX-XXXX-1234

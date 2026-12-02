@@ -192,7 +192,7 @@ erDiagram
 
 ## Class Diagram
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────────────┐
 │                              Game                                   │
 ├─────────────────────────────────────────────────────────────────────┤
@@ -263,7 +263,7 @@ erDiagram
 ## Piece Movement Rules
 
 ### King
-```
+```text
 Movement: 1 square in any direction (8 possible moves)
 Special: Castling (with rook, neither has moved, path clear, not through check)
 
@@ -274,7 +274,7 @@ Valid moves pattern:
 ```
 
 ### Queen
-```
+```text
 Movement: Any number of squares in any direction (horizontal, vertical, diagonal)
 Special: None
 
@@ -287,7 +287,7 @@ Valid moves pattern:
 ```
 
 ### Rook
-```
+```text
 Movement: Any number of squares horizontally or vertically
 Special: Part of castling
 
@@ -300,7 +300,7 @@ Valid moves pattern:
 ```
 
 ### Bishop
-```
+```text
 Movement: Any number of squares diagonally
 Special: None
 
@@ -313,7 +313,7 @@ Valid moves pattern:
 ```
 
 ### Knight
-```
+```text
 Movement: L-shape (2 squares in one direction, 1 perpendicular)
 Special: Can jump over other pieces
 
@@ -326,7 +326,7 @@ Valid moves pattern:
 ```
 
 ### Pawn
-```
+```yaml
 Movement: 1 forward (2 from starting position)
 Capture: Diagonally forward
 Special: En passant, promotion to any piece at last rank

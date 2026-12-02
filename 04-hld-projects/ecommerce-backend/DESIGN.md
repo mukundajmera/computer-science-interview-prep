@@ -216,7 +216,7 @@ cache_config:
 - Cross-device sync
 
 **Redis Data Structure**:
-```
+```text
 Key: cart:{user_id}
 Type: Hash
 Fields:
@@ -229,7 +229,7 @@ Value: {"version": 5, "last_modified": "2024-01-01T10:00:00Z"}
 ```
 
 **Operations**:
-```
+```text
 Add Item:
   HSET cart:{user_id} {product_id} {item_json}
   INCR cart_version:{user_id}
@@ -970,7 +970,7 @@ erDiagram
 
 ### Integration Points
 
-```
+```text
 Existing E-commerce Pipeline:
   Browse/Search → Product Page → Cart → Checkout → Order → Delivery
 

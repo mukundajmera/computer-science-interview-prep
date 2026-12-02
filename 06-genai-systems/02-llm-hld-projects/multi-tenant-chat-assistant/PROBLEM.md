@@ -69,7 +69,7 @@ Design a multi-tenant AI chat platform that serves multiple enterprise customers
 
 ## Sample Interactions
 
-```
+```text
 1. Chat Message:
    POST /api/v1/chat/completions
    Headers: X-Tenant-ID: tenant_acme, Authorization: Bearer <user_token>

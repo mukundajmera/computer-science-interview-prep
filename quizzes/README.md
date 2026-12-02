@@ -18,7 +18,7 @@
 | [Two Pointers Quiz](./two-pointers-quiz.md) | 32 | ⭐⭐⭐ | 40 min | Invariants, elimination logic, complexity, and SD-adjacent coding reasoning |
 | [Sliding Window Quiz](./sliding-window-quiz.md) | 32 | ⭐⭐⭐ | 40 min | Window invariants, validity predicates, rolling state, and SD-adjacent windows |
 | [Binary Search Quiz](./binary-search-quiz.md) | 32 | ⭐⭐⭐ | 40 min | Ordered search spaces, interval invariants, boundary mechanics, and answer-space search |
-| [Networking Fundamentals Quiz](./networking-fundamentals-quiz.md) | 25 | ⭐⭐⭐ | 35 min | TCP vs UDP, TCP 3-way handshake, congestion control (CUBIC/BBR), TLS 1.3, HTTP/2 multiplexing, HTTP/3 QUIC, DNS resolution tree, OSI model |
+| [Networking Fundamentals Quiz](./networking-fundamentals-quiz.md) | 28 | ⭐⭐⭐ | 35 min | TCP vs UDP, TCP 3-way handshake, congestion control (CUBIC/BBR), TLS 1.3, HTTP/2 multiplexing, HTTP/3 QUIC, DNS resolution tree, OSI model |
 | [Database Internals Quiz](./database-internals-quiz.md) | 25 | ⭐⭐⭐ | 35 min | B+ Tree vs LSM-Tree, WAL, ACID vs BASE, Isolation Levels, MVCC, Row vs Columnar storage |
 | [OS & Concurrency Quiz](./os-concurrency-quiz.md) | 25 | ⭐⭐⭐ | 35 min | Process vs Thread context switching, Virtual memory & paging, Locks/Mutexes/Semaphores, Memory barriers/volatile, atomic CAS, epoll/event loops |
 | [Security & Auth Quiz](./security-auth-quiz.md) | 25 | ⭐⭐⭐ | 35 min | OAuth 2.0 grant types, OIDC, JWT structure & verification, Symmetric vs Asymmetric encryption, mTLS, CSRF vs XSS defenses |

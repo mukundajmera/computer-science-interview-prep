@@ -24,7 +24,7 @@ Extract nouns from the problem statement:
 
 ## Step 2: Define Relationships
 
-```
+```text
 Game (1) ──manages──> (1) Board
 Game (1) ──has──> (2) Player
 Board (1) ──contains──> (n) Piece
@@ -204,7 +204,7 @@ Move (1) ──references──> (2) Position (from, to)
 
 ## Code Organization
 
-```
+```text
 chess-game/
 ├── java/
 │   ├── v1-basic/

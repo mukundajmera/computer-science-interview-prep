@@ -8,7 +8,7 @@ Quick reference for Retrieval-Augmented Generation patterns, flows, and design d
 
 **Retrieval-Augmented Generation (RAG)** combines information retrieval with LLM generation to produce grounded, up-to-date answers using external knowledge.
 
-```
+```text
 User Query → Retrieve Relevant Context → Augment Prompt → Generate Answer
 ```
 
@@ -26,7 +26,7 @@ User Query → Retrieve Relevant Context → Augment Prompt → Generate Answer
 
 ### Ingestion Pipeline (Offline)
 
-```
+```text
 Source Documents
     │
     ▼
@@ -53,7 +53,7 @@ Source Documents
 
 ### Query Pipeline (Online)
 
-```
+```text
 User Query
     │
     ▼
@@ -85,7 +85,7 @@ User Query
 
 ### 1. Sparse Retrieval (BM25 / TF-IDF)
 
-```
+```text
 Query: "rate limiting algorithms"
     │
     ▼
@@ -107,7 +107,7 @@ Query: "rate limiting algorithms"
 
 ### 2. Dense Retrieval (Vector Search)
 
-```
+```text
 Query: "how to prevent API abuse" → embed → [0.12, -0.34, 0.56, ...]
     │
     ▼
@@ -129,14 +129,14 @@ Query: "how to prevent API abuse" → embed → [0.12, -0.34, 0.56, ...]
 
 ### 3. Hybrid Retrieval (Sparse + Dense)
 
-```
+```text
 Query → ┌─ BM25 (sparse) ─→ Results A ─┐
         │                                ├→ Reciprocal Rank Fusion → Merged Results
         └─ Vector (dense) ─→ Results B ─┘
 ```
 
 **Reciprocal Rank Fusion (RRF):**
-```
+```text
 score(doc) = Σ 1 / (k + rank_in_list)    where k = 60 (constant)
 ```
 
@@ -152,7 +152,7 @@ score(doc) = Σ 1 / (k + rank_in_list)    where k = 60 (constant)
 
 ### 4. Cascading Retrieval
 
-```
+```text
 Query → Sparse (BM25)    → Top 100
          └→ Dense (Vector) → Top 20
               └→ Cross-Encoder Reranker → Top 5
@@ -173,7 +173,7 @@ Query → Sparse (BM25)    → Top 100
 
 ### Pattern 1: Centralized RAG
 
-```
+```text
 All documents → Single Vector DB → Single Retriever → LLM
 ```
 
@@ -187,7 +187,7 @@ All documents → Single Vector DB → Single Retriever → LLM
 
 ### Pattern 2: Federated RAG
 
-```
+```text
                     ┌→ Vector DB (Docs)      → Results ─┐
 Query → Router ────→├→ Vector DB (Code)      → Results ─├→ Merge → LLM
                     ├→ SQL DB (Structured)   → Results ─┤
@@ -204,7 +204,7 @@ Query → Router ────→├→ Vector DB (Code)      → Results ─├�
 
 ### Pattern 3: Cascading RAG (Multi-Stage)
 
-```
+```text
 Query → Cache Check → [hit] → Return cached answer
            │
         [miss]
@@ -228,7 +228,7 @@ Query → Cache Check → [hit] → Return cached answer
 
 ### Pattern 4: Streaming RAG
 
-```
+```text
 Query → Retrieve → Build Prompt → LLM (stream) ──→ Token-by-token → Client
                                        │
                                   [SSE/WebSocket]
@@ -241,7 +241,7 @@ Query → Retrieve → Build Prompt → LLM (stream) ──→ Token-by-token �
 | Long-form responses | Safety filtering on partial output is harder |
 
 **Streaming + Safety Pattern:**
-```
+```text
 LLM stream → Buffer (sentence-level) → Safety check → Release to client
 ```
 
@@ -282,7 +282,7 @@ LLM stream → Buffer (sentence-level) → Safety check → Release to client
 
 ### Choosing a Vector DB
 
-```
+```text
 Already using PostgreSQL? ──→ pgvector (simplest migration)
      │
      No

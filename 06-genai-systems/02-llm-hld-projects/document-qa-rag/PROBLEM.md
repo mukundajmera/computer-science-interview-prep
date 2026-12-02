@@ -69,7 +69,7 @@ Design an LLM-powered document question-answering system that allows users to up
 
 ## Sample Interactions
 
-```
+```text
 1. Ingest Document:
    POST /api/v1/documents
    Request: { "url": "s3://bucket/report.pdf", "metadata": {"team": "engineering"} }

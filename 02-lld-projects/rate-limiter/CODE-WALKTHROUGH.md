@@ -8,7 +8,7 @@ Essential for API design interviews. Controls request throughput.
 
 ## File Structure
 
-```
+```bash
 java/v1-basic/
 ├── RateLimiter.java       # Abstract + Token Bucket
 ├── SlidingWindowLog.java  # Sliding window implementation
@@ -31,7 +31,7 @@ java/v1-basic/
 
 ## Token Bucket Algorithm
 
-```
+```text
 Initialization:
 - bucket = maxTokens
 - lastRefillTime = now
@@ -46,7 +46,7 @@ allow(request):
 ```
 
 ### Key Formula
-```
+```text
 tokensToAdd = elapsedTime × refillRate
 bucket = min(bucket + tokensToAdd, maxTokens)
 ```

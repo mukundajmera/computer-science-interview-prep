@@ -55,7 +55,7 @@ Design a scalable notification service that can send notifications across multip
 
 ## Sample Interactions
 
-```
+```text
 1. Send Single Notification:
    POST /api/v1/notifications
    Request: {

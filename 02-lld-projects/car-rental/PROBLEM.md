@@ -42,7 +42,7 @@ Design a car rental system that manages vehicle inventory, handles reservations,
 
 ## Reservation States
 
-```
+```text
 Pending → Confirmed → Active → Completed
     ↓
 Cancelled
@@ -52,7 +52,7 @@ Cancelled
 
 ## Sample Interactions
 
-```
+```text
 1. Customer searches for SUV available Dec 20-25
 2. System shows available SUVs with pricing
 3. Customer selects vehicle and books with insurance

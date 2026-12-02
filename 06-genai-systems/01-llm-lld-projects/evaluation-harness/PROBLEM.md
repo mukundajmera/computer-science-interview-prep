@@ -43,7 +43,7 @@ Design an evaluation harness that runs LLM outputs against a suite of test cases
 
 ## Sample Interactions
 
-```
+```text
 1. Caller creates TestCase(input_text="Summarise X", expected_output="X is …", tags=["summarisation"])
 2. Caller builds a TestSuite(name="summarisation-v1") and adds cases
 3. Caller instantiates a ModelAdapter (e.g. EchoAdapter for testing)

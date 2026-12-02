@@ -78,7 +78,7 @@ Use this template to practice High-Level Design problems.
 ## 3. 🔌 API Design
 
 ### API 1: ___
-```
+```text
 POST /api/v1/___
 
 Request:
@@ -93,7 +93,7 @@ Response: 200 OK
 ```
 
 ### API 2: ___
-```
+```text
 GET /api/v1/___/{id}
 
 Response: 200 OK
@@ -103,7 +103,7 @@ Response: 200 OK
 ```
 
 ### API 3: ___
-```
+```text
 DELETE /api/v1/___/{id}
 
 Response: 204 No Content
@@ -121,7 +121,7 @@ Response: 204 No Content
 ### Schema
 
 **Table 1: ___**
-```
+```text
 {
     id:         string (PK)
     field1:     type
@@ -134,7 +134,7 @@ Indexes: id, field1
 ```
 
 **Table 2: ___**
-```
+```text
 {
     id:         string (PK)
     foreign_id: string (FK)
@@ -150,7 +150,7 @@ Indexes: id, foreign_id
 
 ### Diagram
 
-```
+```text
 ┌─────────────────────────────────────────┐
 │               Clients                   │
 └───────────────────┬─────────────────────┘
@@ -218,7 +218,7 @@ Indexes: id, foreign_id
 
 ### 6.3 Key Algorithm/Component
 
-```
+```text
 How it works:
 1. ___
 2. ___

@@ -90,7 +90,7 @@ flowchart TB
 
 The IDE extension is the critical first layer — it manages debouncing, context collection, and rendering.
 
-```
+```text
 Request lifecycle:
 1. User types character
 2. Debouncer: Wait 30-50ms (reset on each keystroke)
@@ -144,7 +144,7 @@ sequenceDiagram
 ```
 
 **Latency budget (300ms total):**
-```
+```text
 Network (client → server):     50ms
 Auth + routing:                 5ms
 Context ranking:               20ms
@@ -192,7 +192,7 @@ sequenceDiagram
 
 #### Fill-in-the-Middle (FIM) Format
 
-```
+```python
 Standard prompt format for inline completions:
 
 <|fim_prefix|>
@@ -216,7 +216,7 @@ def plot_histogram(data: list[float], bins: int = 10):
 
 #### Context Ranking for Inline
 
-```
+```text
 Input: cursor position in file X
 
 Step 1: Extract prefix/suffix from current file (50% budget)
@@ -252,14 +252,14 @@ Pricing note (audited 2026-06-14): model names and dollar values here are exampl
 | FIM support | Yes | N/A (not needed) |
 
 **Fallback chain:**
-```
+```yaml
 Fast: Codestral → GPT-4o-mini → timeout (show nothing)
 Rich: GPT-4o → Claude 3.5 → GPT-4o-mini (degraded quality warning)
 ```
 
 ### 5. Safety & License Compliance
 
-```
+```text
 ┌────────────────────────────────────────────────┐
 │              Safety Pipeline                    │
 │                                                │
@@ -300,7 +300,7 @@ Rich: GPT-4o → Claude 3.5 → GPT-4o-mini (degraded quality warning)
 
 #### Telemetry Pipeline
 
-```
+```text
 IDE Extension → POST /feedback (fire-and-forget)
                      │
                      ▼

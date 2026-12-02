@@ -8,7 +8,7 @@ Understanding scaling strategies is critical for HLD interviews. This is often t
 
 > **Add more power to an existing machine.**
 
-```
+```text
 BEFORE                AFTER
 ┌──────────┐         ┌──────────────────┐
 │ 4 CPU    │  ──▶    │ 32 CPU           │
@@ -243,7 +243,7 @@ This is why cloud-native apps prefer horizontal scaling."
 
 Most real systems use **both**:
 
-```
+```text
 ┌─────────────────────────────────────────────────────┐
 │                   LOAD BALANCER                     │
 └─────────────────────┬───────────────────────────────┘

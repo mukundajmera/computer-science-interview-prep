@@ -55,7 +55,7 @@ A strong-answer outline for a 40-minute URL Shortener system design interview. E
 
 ### Traffic
 
-```
+```yaml
 Writes:  100M URLs/month ÷ (30 × 86,400) ≈ 40 URLs/sec (peak ~120/sec)
 Reads:   10B redirects/month ÷ (30 × 86,400) ≈ 4,000 req/sec (peak ~12,000/sec)
 Ratio:   100:1 read-heavy
@@ -63,7 +63,7 @@ Ratio:   100:1 read-heavy
 
 ### Storage (5-year horizon)
 
-```
+```text
 Total URLs:    100M/month × 60 months = 6 billion
 Per record:    ~160 bytes (short_code 7B + long_url 100B + metadata 53B)
 Raw storage:   6B × 160B ≈ 960 GB ≈ 1 TB
@@ -72,7 +72,7 @@ With indexes:  ~3–5 TB
 
 ### Cache
 
-```
+```text
 Hot set:       10 million URLs (covers top-accessed entries)
 Memory:        10M × 160B ≈ 1.6 GB (easily fits in Redis)
 Target hit rate: 80%+ to keep DB load manageable
@@ -80,7 +80,7 @@ Target hit rate: 80%+ to keep DB load manageable
 
 ### Key Space
 
-```
+```text
 Base62 with 7 characters: 62⁷ = 3.5 trillion unique codes
 Need only 6 billion over 5 years — enormous headroom
 ```
@@ -102,7 +102,7 @@ Need only 6 billion over 5 years — enormous headroom
 
 ### Data Model
 
-```
+```text
 Table: urls
 ─────────────────────────────────────────
 short_code   STRING   (Partition Key)
@@ -120,7 +120,7 @@ is_custom    BOOLEAN
 
 ### High-Level Architecture
 
-```
+```text
 Clients → CDN (edge-cached redirects)
        → Load Balancer (L7, rate limiting)
        → Stateless API Servers (N instances)
@@ -158,7 +158,7 @@ Present three options and recommend one:
 
 **Pattern:** Cache-aside (lazy loading).
 
-```
+```text
 Read:
   1. GET short_code from Redis
   2. Cache MISS → query DB → SET into Redis with 24h TTL
@@ -184,7 +184,7 @@ Write:
 - Eventually consistent reads are acceptable for this use case.
 
 **Sharding:**
-```
+```text
 shard_id = hash(short_code) % num_shards
 ```
 - Random short codes distribute evenly — no hot partitions.

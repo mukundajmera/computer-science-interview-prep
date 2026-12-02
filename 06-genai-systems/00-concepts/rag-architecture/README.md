@@ -26,7 +26,7 @@ RAG is an evidence pipeline, not just "vector DB plus LLM." The index decides wh
 
 ### 1. Retriever / Generator Split
 
-```
+```text
                     ┌──────────────┐
                     │   User Query │
                     └──────┬───────┘
@@ -58,7 +58,7 @@ RAG is an evidence pipeline, not just "vector DB plus LLM." The index decides wh
 
 Before any query is served, documents must be ingested, chunked, embedded, and stored. This offline pipeline is the backbone of RAG quality.
 
-```
+```text
  ┌───────────┐    ┌───────────┐    ┌───────────┐    ┌───────────┐    ┌───────────┐
  │  Ingest   │───►│  Parse &  │───►│   Chunk   │───►│  Embed    │───►│  Store in │
  │  Sources  │    │  Clean    │    │ Documents │    │  Chunks   │    │ Vector DB │
@@ -91,7 +91,7 @@ Chunk size and overlap directly affect retrieval precision. Too large → noisy 
 
 A vector database stores high-dimensional embeddings and supports approximate nearest-neighbor (ANN) search.
 
-```
+```text
  Query: "How does rate limiting work?"
                 │
         ┌───────▼────────┐
@@ -121,7 +121,7 @@ A vector database stores high-dimensional embeddings and supports approximate ne
 
 Not every question needs the same retrieval path. A **query router** classifies the intent and dispatches accordingly.
 
-```
+```text
                    ┌──────────────┐
                    │  User Query  │
                    └──────┬───────┘
@@ -146,7 +146,7 @@ Not every question needs the same retrieval path. A **query router** classifies 
 
 Initial retrieval (bi-encoder) optimizes for **recall**. A second-stage **reranker** (cross-encoder) optimizes for **precision**.
 
-```
+```text
   top-100 from retriever
          │
   ┌──────▼──────┐
@@ -175,7 +175,7 @@ Once top-k chunks are selected, they must be **fused into a coherent prompt** fo
 - **Lost-in-the-middle mitigation**: Place highest-relevance chunks at the **start and end** of context (LLMs attend less to the middle)
 
 **Prompt template sketch**:
-```
+```text
 System: You are a helpful assistant. Use ONLY the provided context.
 ---
 Context:
@@ -190,7 +190,7 @@ Answer (cite sources):
 
 End-to-end flow for a single RAG query:
 
-```
+```text
  ┌─────────┐  1. query   ┌────────────┐  2. embed   ┌───────────┐
  │  User   │ ──────────► │ Orchestrator│ ──────────► │ Embedding │
  └─────────┘             └─────┬──────┘             │  Model    │

@@ -49,7 +49,7 @@ NoSQL (Not Only SQL) databases are non-relational data stores designed for speci
 
 ## CAP Theorem Positioning
 
-```
+```text
         Consistency (C)
               △
              ╱ ╲
@@ -107,19 +107,19 @@ Tolerance (P)
 ## Consistency Models
 
 ### Strong Consistency
-```
+```text
 Write(x=1) → All reads return 1 immediately
 ```
 **Databases**: MongoDB (with WriteConcern=majority), DynamoDB (strongly consistent reads)
 
 ### Eventual Consistency
-```
+```text
 Write(x=1) → Some reads return 0, eventually all return 1
 ```
 **Databases**: Cassandra (default), DynamoDB (eventually consistent reads), Riak
 
 ### Causal Consistency
-```
+```text
 If operation A causes B, all processes see A before B
 ```
 **Databases**: Cassandra (with SERIAL consistency), CosmosDB
@@ -158,7 +158,7 @@ orders: {
 ### 2. Partition Key Design
 Critical for performance in distributed NoSQL databases:
 
-```
+```yaml
 Good: user_id as partition key (evenly distributed)
 Bad: country as partition key (hot partitions for popular countries)
 ```

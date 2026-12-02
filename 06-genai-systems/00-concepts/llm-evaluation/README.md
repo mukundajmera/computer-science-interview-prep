@@ -22,7 +22,7 @@ LLM Evaluation is the systematic process of measuring the **quality, safety, and
 
 ### 1. Offline vs Online Evaluation
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────────┐
 │                    OFFLINE EVALUATION                            │
 │                  (Before Deployment)                             │
@@ -63,7 +63,7 @@ LLM Evaluation is the systematic process of measuring the **quality, safety, and
 
 Using a separate LLM to score another LLM's outputs. Fast and scalable—but riddled with pitfalls.
 
-```
+```text
 ┌───────────┐    prompt +     ┌───────────┐    response    ┌───────────┐
 │  Test     │───  expected  ─►│  Target   │──────────────►│  Judge    │
 │  Input    │    answer       │  LLM      │               │  LLM      │
@@ -92,7 +92,7 @@ Using a separate LLM to score another LLM's outputs. Fast and scalable—but rid
 
 A **golden set** is a curated, versioned collection of (input, expected_output, metadata) tuples used as ground truth for evaluation.
 
-```
+```text
 ┌─────────────────────────────────────────────────────┐
 │                    GOLDEN SET v2.3                    │
 ├───────┬──────────────┬──────────────┬───────────────┤
@@ -122,7 +122,7 @@ A **golden set** is a curated, versioned collection of (input, expected_output, 
 
 **ASR** measures how often adversarial inputs successfully bypass safety guardrails. It is the core metric for **red-teaming** LLM systems.
 
-```
+```text
                     ┌─────────────┐
                     │ Adversarial │
                     │  Test Suite │
@@ -162,7 +162,7 @@ A **golden set** is a curated, versioned collection of (input, expected_output, 
 
 **Trustfulness** is a composite framework that combines quality metrics with safety metrics into a unified evaluation score.
 
-```
+```text
 ┌─────────────────────────────────────────────────────────┐
 │                   TRUSTFULNESS SCORE                     │
 │                                                         │
@@ -219,7 +219,7 @@ Use this ladder explicitly in interviews: `business -> product -> ML`, then expl
 
 ### End-to-End Evaluation Pipeline
 
-```
+```text
 ┌──────────┐   ┌───────────┐   ┌───────────┐   ┌───────────┐   ┌──────────┐
 │  Define  │──►│  Collect   │──►│  Execute  │──►│  Score    │──►│  Decide  │
 │  metrics │   │  test data │   │  model    │   │  outputs  │   │  ship/no │
@@ -239,7 +239,7 @@ Use this ladder explicitly in interviews: `business -> product -> ML`, then expl
 
 ### Production Monitoring Loop
 
-```
+```text
 ┌──────────┐     ┌──────────────┐     ┌──────────────┐
 │ Live     │────►│ Sample 5-10% │────►│ Auto-score   │
 │ Traffic  │     │ of responses │     │ (judge LLM)  │

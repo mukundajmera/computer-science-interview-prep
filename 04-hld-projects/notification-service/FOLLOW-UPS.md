@@ -20,7 +20,7 @@ Tests whether your architecture can absorb a massive fan-out without starving re
 - **Progress tracking:** The Campaign Service updates a progress counter in Redis (`campaign:{job_id}:sent`). The caller polls a `GET /api/v1/campaigns/{job_id}/status` endpoint for completion percentage and failure count.
 - **Isolation:** Because campaigns use the low-priority queue, transactional notifications (OTP, order confirmations) on higher-priority queues are unaffected.
 
-```
+```text
 Campaign API → Campaign Service (batch reader)
     → User Segment DB (paginated reads, 10K/page)
     → Preference check → Template render
@@ -87,7 +87,7 @@ Tests whether you can extend the system beyond push-based external channels to s
 - **Unread count:** Maintain a counter (`unread_count`) per user in Redis. Increment on new notification, reset on "mark all read." The app polls or receives this via the WebSocket.
 - **Read receipts:** `PUT /api/v1/notifications/{id}/read` marks a notification as read and decrements the counter.
 
-```
+```text
 Notification Worker (in_app channel)
     → Write to Notification Inbox DB
     → Publish to Redis Pub/Sub (user_id channel)
@@ -134,7 +134,7 @@ Tests whether you can implement a multi-step delivery strategy where channels ar
 - **Stop on success:** If any channel confirms delivery (e.g., push delivered ACK from APNS), cancel the remaining escalation chain. The Orchestrator marks the notification as `DELIVERED` and removes pending timers.
 - **Fallback limit:** Cap the cascade at 2–3 channels to avoid spamming the user across every possible medium.
 
-```
+```text
 Orchestrator → Push channel → wait 5 min
     → Push delivered? → DONE
     → Not delivered → Email channel → wait 1 hour

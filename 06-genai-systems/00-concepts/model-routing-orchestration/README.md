@@ -23,7 +23,7 @@ Together, routing and orchestration solve a fundamental production problem: no s
 
 ### 1. Routing Strategies
 
-```
+```text
                   ┌──────────────┐
                   │  User Query  │
                   └──────┬───────┘
@@ -53,7 +53,7 @@ Together, routing and orchestration solve a fundamental production problem: no s
 
 The cascading pattern is the most interview-relevant routing strategy. It optimizes cost while maintaining a quality floor.
 
-```
+```text
   ┌──────────────┐
   │  User Query  │
   └──────┬───────┘
@@ -96,7 +96,7 @@ Orchestration defines **how multiple models and tools are composed** into an end
 | **Tool-Augmented** | LLM → calls tools → LLM reflects | Agents, [function calling](../prompting-tools-agents/) |
 | **Recursive / Iterative** | Loop: plan → act → observe → repeat | Agentic workflows, research tasks |
 
-```
+```text
   Sequential Orchestration:
 
   ┌─────────┐    ┌──────────┐    ┌──────────┐    ┌──────────┐

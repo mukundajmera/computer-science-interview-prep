@@ -161,7 +161,7 @@ In a distributed system with network partitions, you can only guarantee **Consis
 
 ### Migration Path
 
-```
+```text
 Start with Monolith → Identify boundaries → Extract services gradually
 ```
 

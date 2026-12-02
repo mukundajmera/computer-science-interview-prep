@@ -28,7 +28,7 @@ Apache ZooKeeper is a centralized service for maintaining configuration informat
 
 ### 1. ZNode Hierarchy
 
-```
+```text
 ZooKeeper Namespace (like a file system):
 
 /
@@ -59,7 +59,7 @@ Each node stores data (max 1MB)
 
 Clients can set watches on ZNodes to get notified of changes:
 
-```
+```text
 Client 1: getChildren("/services/api", watch=True)
          → Returns: [server1, server2]
          → Watch set
@@ -97,7 +97,7 @@ Watches in ZooKeeper are one-time triggers. Once a watch fires, the client must 
 
 ZooKeeper Atomic Broadcast (ZAB) ensures sequential consistency for writes, but follower reads may be stale:
 
-```
+```text
 ZooKeeper Ensemble (cluster):
 
 Leader (1)
@@ -124,7 +124,7 @@ Client → Any server (leader or follower)
 
 ### 1. Leader Election
 
-```
+```java
 Election Algorithm:
 1. Each candidate creates ephemeral sequential ZNode:
    /election/candidate-0000000001
@@ -177,7 +177,7 @@ public class LeaderElection {
 
 ### 2. Distributed Locks
 
-```
+```java
 Lock Acquisition:
 1. Create ephemeral sequential ZNode: /locks/lock-0000000001
 2. Get children of /locks
@@ -228,7 +228,7 @@ public class DistributedLock {
 
 ### 3. Service Discovery
 
-```
+```java
 Service Registration:
 public class ServiceRegistry {
     private ZooKeeper zk;
@@ -275,7 +275,7 @@ public class ServiceDiscovery {
 
 ### 4. Configuration Management
 
-```
+```java
 Dynamic Configuration:
 public class ConfigManager {
     private ZooKeeper zk;

@@ -113,7 +113,7 @@ Modeling order status as a free-form string field that can be set to any value. 
 
 - Define a **finite state machine** for orders with explicit transitions:
 
-```
+```text
 CREATED → PAYMENT_PENDING → PAID → PROCESSING → SHIPPED → DELIVERED
                 ↓                      ↓
             PAYMENT_FAILED         CANCELLED

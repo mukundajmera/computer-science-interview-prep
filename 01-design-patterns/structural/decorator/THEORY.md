@@ -9,7 +9,7 @@ You need to add features to objects, but:
 
 ### Example: Coffee Shop
 
-```
+```text
 Plain Coffee
 Coffee + Milk
 Coffee + Milk + Sugar

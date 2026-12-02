@@ -65,7 +65,7 @@ classDiagram
 
 ### Object Adapter (Composition - Preferred)
 
-```
+```text
 ┌─────────────┐       ┌─────────────┐
 │   Client    │──────▶│   Target    │
 └─────────────┘       │  Interface  │
@@ -81,7 +81,7 @@ classDiagram
 
 ### Class Adapter (Inheritance)
 
-```
+```text
 ┌─────────────┐       ┌─────────────┐
 │   Client    │──────▶│   Target    │
 └─────────────┘       │  Interface  │

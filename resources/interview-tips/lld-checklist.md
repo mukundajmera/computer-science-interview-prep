@@ -134,7 +134,7 @@ Read the problem statement and underline nouns:
 
 ### Draw the Hierarchy
 
-```
+```text
 ParkingLot (Singleton)
 ├── Floor (1..n) [Composition]
 │   └── ParkingSpot (1..n) [Composition]

@@ -42,7 +42,7 @@ Design an embedding service that accepts text strings and returns dense vector e
 
 ## Sample Interactions
 
-```
+```text
 1. Caller creates an EmbeddingModel (e.g., HashEmbeddingModel(dimensions=128))
 2. Caller creates an EmbeddingCache (e.g., EmbeddingCache(max_size=1000, ttl_seconds=300))
 3. Caller creates an EmbeddingService(model=model, cache=cache)

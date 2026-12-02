@@ -126,7 +126,7 @@ flowchart TB
 - GeoDNS for multi-region routing
 
 **Caching Strategy at Edge:**
-```
+```text
 Cache-Control: public, max-age=86400
 Vary: Accept-Encoding
 
@@ -158,7 +158,7 @@ No cache: 302 redirects, errors
 - Coordinate with cache and database
 
 **Key Generation Service (KGS):**
-```
+```text
 Responsibilities:
 - Pre-generate unique 7-character codes
 - Maintain pool of unused codes
@@ -174,7 +174,7 @@ Implementation:
 ### 5. Caching Layer
 
 **Redis Cluster Configuration:**
-```
+```text
 Topology:
 - 3 master nodes + 3 replica nodes
 - Hash slot distribution: 0-5460, 5461-10922, 10923-16383
@@ -199,7 +199,7 @@ SET abc1234 "..." EX 86400
 **Database Choice: DynamoDB/Cassandra**
 
 **Table Schema:**
-```
+```text
 Table: urls
 ├── short_code      (Partition Key)  String
 ├── long_url                         String
@@ -279,7 +279,7 @@ erDiagram
   - `KEY_POOL(is_used)` for key allocation
 
 **Sharding Strategy:**
-```
+```text
 Partition Key: short_code
 Number of Shards: 10 (scales with traffic)
 Shard Selection: hash(short_code) % num_shards
@@ -291,7 +291,7 @@ Benefits:
 ```
 
 **Replication:**
-```
+```text
 Replication Factor: 3
 Consistency Level: 
   - Writes: Quorum (2/3)
@@ -301,7 +301,7 @@ Consistency Level:
 ### 7. Analytics Pipeline
 
 **Click Tracking Flow:**
-```
+```text
 1. Redirect request arrives
 2. API server sends event to Kafka
 3. Spark streaming aggregates clicks
@@ -325,7 +325,7 @@ Consistency Level:
 ### 8. Observability
 
 **Metrics (Prometheus/CloudWatch):**
-```
+```text
 - url_creations_total (counter)
 - redirects_total (counter)
 - redirect_latency_ms (histogram)
@@ -335,14 +335,14 @@ Consistency Level:
 ```
 
 **Logging (ELK/CloudWatch Logs):**
-```
+```text
 - Request/response logs (sampled 10%)
 - Error logs (100%)
 - Audit logs for URL creation
 ```
 
 **Tracing (Jaeger/X-Ray):**
-```
+```text
 - Trace ID propagation
 - Span for: API → Cache → Database
 - Latency breakdown analysis
@@ -594,7 +594,7 @@ sequenceDiagram
 
 ### Integration Points
 
-```
+```text
 Existing URL Shortener Pipeline:
   Create URL → KGS → Store → Cache → Redirect
 

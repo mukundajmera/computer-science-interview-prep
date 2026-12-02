@@ -168,7 +168,7 @@ erDiagram
 
 ## Class Diagram
 
-```
+```text
 ┌────────────────────────────────────────────────────────────────────────┐
 │                              Game                                       │
 ├────────────────────────────────────────────────────────────────────────┤
@@ -231,7 +231,7 @@ erDiagram
 ## Enumerations
 
 ### GameStatus
-```
+```text
 GameStatus {
     NOT_STARTED,
     IN_PROGRESS,

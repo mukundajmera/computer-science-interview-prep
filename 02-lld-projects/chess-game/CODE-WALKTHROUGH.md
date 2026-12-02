@@ -8,7 +8,7 @@ Complex OOP design with inheritance hierarchy. Tests polymorphism understanding.
 
 ## File Structure
 
-```
+```bash
 java/v1-basic/
 ├── Piece.java      # Abstract + all piece types (King, Queen, etc.)
 ├── Board.java      # 8x8 grid with piece placement
@@ -17,7 +17,7 @@ java/v1-basic/
 └── ChessDemo.java  # Demo entry point
 ```
 
-```
+```bash
 python/v1-basic/
 ├── piece.py        # Piece hierarchy
 ├── board.py        # Board management
@@ -30,7 +30,7 @@ python/v1-basic/
 
 ## Class Hierarchy
 
-```
+```text
             Piece (abstract)
                │
     ┌──────────┼──────────┐

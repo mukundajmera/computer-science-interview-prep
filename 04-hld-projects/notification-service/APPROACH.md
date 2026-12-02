@@ -38,7 +38,7 @@ A step-by-step thought process for designing a scalable notification system.
 
 ### Traffic Calculations
 
-```
+```text
 Daily Volume:
 - 100M notifications/day
 - = 100M / (24 * 3600) = ~1,150 notifications/second (average)
@@ -52,7 +52,7 @@ By Channel (at peak):
 
 ### Storage Calculations
 
-```
+```text
 Per Notification Record:
 - Notification ID: 16 bytes
 - User ID: 16 bytes
@@ -73,7 +73,7 @@ Retention: 90 days = ~2.4 TB active storage
 
 ### Queue Depth
 
-```
+```text
 At peak (2,800/sec):
 - If processing takes 100ms average
 - Queue depth = 2,800 * 0.1 = 280 messages in flight
@@ -89,7 +89,7 @@ Memory for queue: 8,400 * 1KB = ~8.4 MB (trivial)
 
 ### Endpoint 1: Send Single Notification
 
-```
+```text
 POST /api/v1/notifications
 
 Request:
@@ -122,7 +122,7 @@ Errors:
 
 ### Endpoint 2: Send Bulk Notification
 
-```
+```text
 POST /api/v1/notifications/bulk
 
 Request:
@@ -153,7 +153,7 @@ Response (202 Accepted):
 
 ### Endpoint 3: Get Notification Status
 
-```
+```text
 GET /api/v1/notifications/{notificationId}/status
 
 Response:
@@ -172,7 +172,7 @@ Status values: queued, processing, sent, delivered, failed, bounced
 
 ### Endpoint 4: Manage Templates
 
-```
+```text
 POST /api/v1/templates
 
 Request:
@@ -213,7 +213,7 @@ Response:
 
 ### Notifications Table (Cassandra)
 
-```
+```text
 Table: notifications
 Partition Key: (user_id, year_month)
 Clustering Key: (created_at DESC, notification_id)
@@ -275,7 +275,7 @@ CREATE TABLE user_notification_preferences (
 
 ### Logical Components
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────────┐
 │                        API Gateway                               │
 │              (Rate Limiting, Authentication)                     │
@@ -340,7 +340,7 @@ CREATE TABLE user_notification_preferences (
 
 ### Write Path (Send Notification)
 
-```
+```text
 1. Client sends POST /notifications
 2. API validates request, checks user preferences
 3. Fetch and render template with variables
@@ -355,7 +355,7 @@ CREATE TABLE user_notification_preferences (
 
 ### Read Path (Check Status)
 
-```
+```text
 1. Client sends GET /notifications/{id}/status
 2. Query Cassandra by notification_id
 3. Return current status and delivery info
@@ -369,7 +369,7 @@ CREATE TABLE user_notification_preferences (
 ### 6.1 Message Queue Design for Retries
 
 **Priority Queue Setup:**
-```
+```text
 Queues (separate topics/queues):
 1. critical-notifications (processed first)
 2. high-notifications
@@ -384,7 +384,7 @@ Worker allocation:
 ```
 
 **Retry with Exponential Backoff:**
-```
+```text
 Retry Schedule:
 - Attempt 1: Immediate
 - Attempt 2: 1 minute
@@ -398,7 +398,7 @@ After max attempts: Move to DLQ
 ```
 
 **Dead Letter Queue (DLQ):**
-```
+```text
 DLQ Purpose:
 - Store permanently failed notifications
 - Allow manual investigation
@@ -413,7 +413,7 @@ DLQ Actions:
 ### 6.2 Rate Limiting and Deduplication
 
 **Provider Rate Limits:**
-```
+```text
 SendGrid: 1000 emails/second
 Twilio SMS: 100 messages/second/number
 Firebase: 500 messages/second
@@ -425,7 +425,7 @@ Implementation:
 ```
 
 **Deduplication Strategy:**
-```
+```text
 1. Idempotency Key stored in Redis
    - Key: idempotency:{key}
    - Value: notification_id
@@ -440,7 +440,7 @@ Implementation:
 ```
 
 **Content-Based Dedup:**
-```
+```text
 Hash: SHA256(user_id + template_id + channel + variables_json)
 Window: 1 hour
 
@@ -450,7 +450,7 @@ Prevents duplicate sends even without idempotency key
 ### 6.3 Template Management
 
 **Template Rendering:**
-```
+```yaml
 Template: "Hello {{name}}, your order {{orderId}} is confirmed."
 Variables: {"name": "John", "orderId": "ORD-001"}
 Output: "Hello John, your order ORD-001 is confirmed."
@@ -462,7 +462,7 @@ Performance:
 ```
 
 **Template Versioning:**
-```
+```text
 - Each update creates new version
 - Notifications reference specific version
 - Rollback by activating previous version
@@ -485,7 +485,7 @@ Performance:
 
 ### Scaling Strategy
 
-```
+```text
 Level 1 (1M/day):
 - Single queue per priority
 - One provider per channel
@@ -511,7 +511,7 @@ Level 3 (1B/day):
 ### v1 → v2 → v3 Narrative
 
 **v1-basic: MVP (Week 1-2)**
-```
+```yaml
 - Single channel (email only)
 - Simple in-memory queue
 - Basic template substitution
@@ -522,7 +522,7 @@ Handles: ~10,000 notifications/hour
 ```
 
 **v2-scaled: Production Ready (Month 1-2)**
-```
+```yaml
 - All three channels (email, SMS, push)
 - Kafka for message queuing
 - Priority queues (4 levels)
@@ -536,7 +536,7 @@ Handles: ~1 million notifications/hour
 ```
 
 **v3-distributed: Planet Scale (Month 3-6)**
-```
+```yaml
 - Multi-region deployment
 - Provider failover with circuit breakers
 - Advanced routing (A/B testing)

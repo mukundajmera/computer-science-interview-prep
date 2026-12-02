@@ -34,7 +34,7 @@ Component-level low-level design exercises for Generative AI systems. Each proje
 
 Each project follows this layout:
 
-```
+```text
 <project-name>/
 ├── PROBLEM.md            # Requirements and constraints
 ├── python/

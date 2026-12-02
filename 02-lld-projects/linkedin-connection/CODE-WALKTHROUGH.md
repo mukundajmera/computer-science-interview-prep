@@ -18,7 +18,7 @@ Social network with connection degrees and recommendations.
 
 ## Connection Degrees
 
-```
+```text
 You ──1st──> Direct connections
      ──2nd──> Friends of friends  
      ──3rd──> Friends of friends of friends

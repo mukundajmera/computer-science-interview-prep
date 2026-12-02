@@ -8,7 +8,7 @@ Simple game for basic OOP. Good for demonstrating MVC pattern.
 
 ## File Structure
 
-```
+```bash
 java/v1-basic/
 ├── Board.java      # 3x3 grid with win detection
 ├── Player.java     # Player entity (human/AI)

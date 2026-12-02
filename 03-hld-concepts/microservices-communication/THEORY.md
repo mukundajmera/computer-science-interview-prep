@@ -24,7 +24,7 @@ Microservices communication refers to patterns and protocols for services to exc
 
 ## How it works
 
-```
+```text
 Synchronous (Request-Response):
 ┌─────────┐    HTTP/gRPC    ┌─────────┐
 │Service A│ ───────────────▶│Service B│
@@ -47,7 +47,7 @@ Asynchronous (Event-Driven):
 ### Circuit Breaker
 Prevents cascading failures by stopping calls to failing services.
 
-```
+```yaml
 States: CLOSED → OPEN → HALF_OPEN → CLOSED
 
 CLOSED:   Normal operation, track failures
@@ -56,7 +56,7 @@ HALF_OPEN: Allow test request to check recovery
 ```
 
 ### Retry with Exponential Backoff
-```
+```text
 Attempt 1: Wait 0ms
 Attempt 2: Wait 100ms
 Attempt 3: Wait 200ms  

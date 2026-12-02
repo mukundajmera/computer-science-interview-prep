@@ -12,7 +12,7 @@ Think of it as a hierarchical checksum:
 
 If two replicas have the same root hash, they probably have the same data. If roots differ, compare child hashes to narrow the mismatch to a small subset of chunks.
 
-```
+```text
                          root = H(A12 + B12)
                               /          \
                     A12 = H(A1 + A2)   B12 = H(B1 + B2)
@@ -207,7 +207,7 @@ Suppose you are designing repair for a replicated key-value store.
 
 Partition the keyspace by shard or token range:
 
-```
+```text
 Range R1: keys 0000-2499
 Range R2: keys 2500-4999
 Range R3: keys 5000-7499
@@ -216,7 +216,7 @@ Range R4: keys 7500-9999
 
 For each range, build leaves over smaller subranges:
 
-```
+```text
 R1
 +-- 0000-0624
 +-- 0625-1249
@@ -226,7 +226,7 @@ R1
 
 Each leaf hash summarizes all key-version hashes in that subrange, such as:
 
-```
+```text
 leaf_hash = H(H(key1 + version1 + value_hash1) + H(key2 + version2 + value_hash2) + ...)
 ```
 

@@ -104,7 +104,7 @@ graph TD
 ### 7.1 🎯 Token & Context Budget Planning
 
 **VRAM Allocation (80GB A100):**
-```
+```text
 ┌─────────────────────────────────────────────┐
 │           VRAM Allocation (80GB)             │
 ├─────────────┬──────────┬─────────┬──────────┤

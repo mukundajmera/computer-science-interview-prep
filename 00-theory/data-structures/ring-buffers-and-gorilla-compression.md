@@ -60,7 +60,7 @@ If the `head` pointer (updated by the consumer) and the `tail` pointer (updated 
 * When the consumer on CPU core 2 reads `head`, it suffers an $L3$ or main memory cache miss, stalling execution.
 * This phenomenon is known as **False Sharing**.
 
-```
+```text
 Without Padding (False Sharing Ping-Pong):
 ┌────────────────────────────────────────────────────────┐
 │             Cache Line (64 bytes total)                │

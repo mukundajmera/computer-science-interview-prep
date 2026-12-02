@@ -28,7 +28,7 @@ Rate limiting is a technique used to control the number of requests a client can
 
 #### 1. Token Bucket
 
-```
+```text
          ┌─────────────────────┐
          │    Token Bucket     │
          │                     │
@@ -56,7 +56,7 @@ Rate limiting is a technique used to control the number of requests a client can
 
 #### 2. Leaky Bucket
 
-```
+```text
     Requests
         │ │ │ │
         ▼ ▼ ▼ ▼
@@ -82,7 +82,7 @@ Rate limiting is a technique used to control the number of requests a client can
 
 #### 3. Fixed Window Counter
 
-```
+```text
     Window 1        Window 2        Window 3
     [0-60s]         [60-120s]       [120-180s]
     ┌─────────┐     ┌─────────┐     ┌─────────┐
@@ -103,7 +103,7 @@ Rate limiting is a technique used to control the number of requests a client can
 
 #### 4. Sliding Window Log
 
-```
+```text
     Requests logged with timestamps:
     [t1, t2, t3, t4, t5, t6, t7, t8]
               │                 │
@@ -123,7 +123,7 @@ Rate limiting is a technique used to control the number of requests a client can
 
 #### 5. Sliding Window Counter
 
-```
+```text
     Previous Window     Current Window
     ┌─────────────┐    ┌─────────────┐
     │  Count: 4   │    │  Count: 3   │
@@ -155,7 +155,7 @@ Rate limiting is a technique used to control the number of requests a client can
 
 ### Basic Architecture
 
-```
+```text
                     ┌───────────────────────────────┐
                     │           Client              │
                     └───────────────┬───────────────┘
@@ -182,7 +182,7 @@ Rate limiting is a technique used to control the number of requests a client can
 
 ### Distributed Rate Limiting
 
-```
+```text
 ┌────────────┐   ┌────────────┐   ┌────────────┐
 │  Server 1  │   │  Server 2  │   │  Server 3  │
 └─────┬──────┘   └─────┬──────┘   └─────┬──────┘
@@ -263,7 +263,7 @@ Rate limiting is a technique used to control the number of requests a client can
 
 ## HTTP Response Headers
 
-```
+```text
 HTTP/1.1 429 Too Many Requests
 Content-Type: application/json
 Retry-After: 60

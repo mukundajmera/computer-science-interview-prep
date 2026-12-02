@@ -37,7 +37,7 @@ Checkbox checkbox = factory.createCheckbox(); // Consistent family
 
 ## 🏗️ UML Diagram
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────────┐
 │                                                                 │
 │  ┌─────────────────┐                  ┌─────────────────────┐  │

@@ -36,7 +36,7 @@
 **A**: **DynamoDB uses a key-value model with two types of primary keys:**
 
 **1. Simple Primary Key** (partition key only):
-```
+```text
 Table: Users
 ┌────────────────┬──────────────────────┐
 │ user_id (PK)   │ Attributes           │
@@ -49,7 +49,7 @@ Query: Get item by user_id only
 ```
 
 **2. Composite Primary Key** (partition key + sort key):
-```
+```text
 Table: UserOrders
 ┌──────────────┬─────────────────┬─────────────────┐
 │ user_id (PK) │ order_date (SK) │ Attributes      │
@@ -139,7 +139,7 @@ response = table.scan(
 - **Use case**: Analytics, migrations, backups (not real-time queries)
 
 **Performance comparison:**
-```
+```text
 Table: 1 million items
 
 Query with partition key:
@@ -216,7 +216,7 @@ table = dynamodb.create_table(
 - Production applications with known load
 
 **Capacity units explained:**
-```
+```text
 RCU (Read Capacity Unit):
 - 1 RCU = 1 strongly consistent read/sec (4KB)
          OR 2 eventually consistent reads/sec (4KB)
@@ -272,7 +272,7 @@ response = table.query(
 **GSI characteristics:**
 
 **1. Separate partition key**:
-```
+```text
 Base Table: PK=user_id
 GSI:        PK=email (different attribute)
 ```
@@ -519,7 +519,7 @@ def get_orders():
 **A**: **DynamoDB Streams capture ordered sequence of item-level changes:**
 
 **Architecture**:
-```
+```text
 DynamoDB Table
     ↓ (writes trigger stream records)
 DynamoDB Stream

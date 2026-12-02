@@ -234,7 +234,7 @@ erDiagram
 
 ## Class Diagram
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────────────────┐
 │                      StackOverflowService                                │
 │                         <<Singleton>>                                    │

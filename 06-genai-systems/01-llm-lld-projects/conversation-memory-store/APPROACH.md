@@ -25,7 +25,7 @@ Extract nouns from the problem statement:
 
 ## Step 2: Define Relationships
 
-```
+```text
 MemoryStore (1) ──manages──> (n) Conversation
 Conversation (1) ──contains──> (n) Message
 Message (1) ──has──> (1) Role
@@ -174,7 +174,7 @@ SummaryMemory (1) ──uses──> (1) Summarizer
 
 ## Code Organization
 
-```
+```text
 conversation-memory-store/
 ├── PROBLEM.md
 ├── APPROACH.md

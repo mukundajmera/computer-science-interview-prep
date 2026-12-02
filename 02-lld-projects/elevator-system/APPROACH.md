@@ -25,7 +25,7 @@ A step-by-step thought process for designing the elevator system.
 
 Use the relationships to keep assignment decisions out of the moving car object.
 
-```
+```text
 ElevatorSystem (1) ──manages──> (n) Elevator
 ElevatorSystem (1) ──has──> (n) Floor  
 Elevator (1) ──processes──> (n) Request
@@ -147,7 +147,7 @@ Interview stance: avoid leading with Singleton as the design pattern. If the sam
 
 State transitions should make illegal door and movement combinations impossible.
 
-```
+```text
          ┌─────────────┐
          │    IDLE     │
          └──────┬──────┘

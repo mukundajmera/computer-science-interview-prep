@@ -44,7 +44,7 @@ Design a wrapper around an LLM provider that handles retries, exponential backof
 
 ## Sample Interactions
 
-```
+```text
 1. Caller creates an LLMOrchestrator with a MockProvider and a RetryPolicy(max_retries=3)
 2. Caller calls orchestrator.execute(request) with a prompt
 3. Provider raises RateLimitError on attempt 1

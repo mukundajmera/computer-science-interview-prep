@@ -31,7 +31,7 @@ Mistakes to avoid in system design interviews and how to prevent them.
 - Hard to refactor mid-interview
 
 **How to Avoid:**
-```
+```text
 ✅ Spend first 15-20 minutes on:
    1. Requirements clarification
    2. Entity identification
@@ -211,7 +211,7 @@ class NotificationService { void notify() { } }
 - Show poor requirement gathering skills
 
 **How to Avoid:**
-```
+```text
 Always ask about:
 1. Core features (what to include/exclude)
 2. Scale (users, QPS, data size)
@@ -239,7 +239,7 @@ Always ask about:
 - Miss key interview criteria
 
 **How to Avoid:**
-```
+```text
 Always calculate:
 - Read QPS = DAU × reads per user / 86,400
 - Write QPS = DAU × writes per user / 86,400

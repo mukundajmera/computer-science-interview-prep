@@ -30,7 +30,7 @@ keep AI systems trustworthy in production.
 Hallucinations occur when a model generates plausible-sounding but **factually
 incorrect** content. Three complementary strategies reduce the risk:
 
-```
+```text
  ┌──────────────────────────────────────────────────────┐
  │                    User Query                        │
  └──────────────┬───────────────────────────────────────┘
@@ -66,7 +66,7 @@ incorrect** content. Three complementary strategies reduce the risk:
 **Toxicity** — hate speech, threats, sexually explicit content.
 **Bias** — systematic skew against demographic groups.
 
-```
+```text
  Detection Pipeline
  ──────────────────
   Input ──► Toxicity       ──► Bias         ──► LLM ──► Output
@@ -97,7 +97,7 @@ incorrect** content. Three complementary strategies reduce the risk:
 
 A **layered filter** architecture ensures defence in depth:
 
-```
+```text
  ┌─────────────────────────────────────────────────────────────┐
  │                     Request Flow                            │
  │                                                             │
@@ -134,7 +134,7 @@ A **layered filter** architecture ensures defence in depth:
 Personally Identifiable Information (PII) — names, emails, SSNs, health data —
 must never leak into model context without explicit consent.
 
-```
+```text
  ┌───────────┐      ┌────────────┐      ┌───────────┐
  │  Raw      │      │  Redacted  │      │  LLM      │
  │  Input    │─────►│  Input     │─────►│  Response  │
@@ -166,7 +166,7 @@ must never leak into model context without explicit consent.
 Technical filters alone are insufficient. Organizational processes complete the
 picture:
 
-```
+```text
  ┌──────────────────────────────────────────────────┐
  │              Operational Safety Loop              │
  │                                                   │
@@ -189,7 +189,7 @@ picture:
 
 ## How It Works — End-to-End
 
-```
+```text
  User
   │
   ▼

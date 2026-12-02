@@ -11,7 +11,7 @@ Applies to the Next.js learning portal under `apps/portal/`.
 
 ## Directory Layout
 
-```
+```text
 apps/portal/
 ├── src/
 │   ├── app/              # Next.js App Router routes (one folder per section)

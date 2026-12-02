@@ -29,7 +29,7 @@ Without KV-Cache:
 
 SSE is the standard transport for streaming LLM responses. It uses a long-lived HTTP connection where the server pushes events as tokens are generated.
 
-```
+```text
   Client                          Server (LLM API)
     │                                   │
     │  POST /chat/completions           │
@@ -76,7 +76,7 @@ SSE is the standard transport for streaming LLM responses. It uses a long-lived 
 
 In transformer inference, each attention layer computes **Key (K)** and **Value (V)** projections for every token. During autoregressive generation, previously computed K and V values don't change — so caching them avoids redundant computation.
 
-```
+```text
   Without KV-Cache (generating token 4):
 
   ┌─────┬─────┬─────┬─────┐
@@ -97,7 +97,7 @@ In transformer inference, each attention layer computes **Key (K)** and **Value 
 ```
 
 **Memory cost of KV-Cache**:
-```
+```text
   KV_Cache_Bytes = 2 * n_layers * n_kv_heads * d_head * seq_len * batch_size * dtype_bytes
 ```
 
@@ -122,7 +122,7 @@ This massive memory footprint is why KV-Cache **memory management** is one of th
 
 When multiple requests share the same system prompt or prefix, the KV-Cache for that prefix can be computed once and reused.
 
-```
+```text
   Request 1: [System prompt] + "What is caching?"
   Request 2: [System prompt] + "Explain load balancing"
   Request 3: [System prompt] + "Define sharding"
@@ -149,7 +149,7 @@ When multiple requests share the same system prompt or prefix, the KV-Cache for 
 
 Beyond prefix caching, **semantic caching** stores full responses for queries that are semantically similar to previous ones.
 
-```
+```text
   ┌──────────────┐
   │  User Query  │
   └──────┬───────┘
@@ -200,7 +200,7 @@ Serving thousands of concurrent requests requires sophisticated memory managemen
 - **Pool Sizing**: `Number of blocks in pool = Available_VRAM / Block_Memory`
 - **Internal Fragmentation**: Occurs only in the last block. Bounded to `(B - 1) / L` where $L$ is the sequence length.
 
-```
+```text
   PagedAttention (vLLM):
 
   GPU Memory

@@ -54,7 +54,7 @@ Re-baselining is always deliberate, never automatic. After a change that intenti
 
 Measured from a real build on this machine:
 
-```
+```text
 GITHUB_PAGES=true npm --prefix apps/portal run build
 find apps/portal/out -name index.html | wc -l
 du -sb apps/portal/out

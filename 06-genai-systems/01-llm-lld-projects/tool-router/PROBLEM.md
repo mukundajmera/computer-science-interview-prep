@@ -42,7 +42,7 @@ Design a tool router that manages a registry of callable tools and routes incomi
 
 ## Sample Interactions
 
-```
+```text
 1. Define a ParameterSchema with required and optional parameters
 2. Create ToolDefinition(name="calculator", description="...", schema=schema, handler=calc_fn)
 3. Register the tool in a ToolRegistry

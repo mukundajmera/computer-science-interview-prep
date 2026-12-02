@@ -95,7 +95,7 @@ flowchart TB
 
 The platform enforces isolation at every layer:
 
-```
+```text
 ┌─────────────────────────────────────────────────────┐
 │                 Isolation Layers                     │
 │                                                     │
@@ -179,7 +179,7 @@ sequenceDiagram
 
 #### Configuration Hierarchy
 
-```
+```text
 Platform Defaults (immutable baseline)
     └── Plan Tier Defaults (Basic / Pro / Enterprise)
         └── Tenant Overrides (admin-configured)
@@ -188,7 +188,7 @@ Platform Defaults (immutable baseline)
 
 #### Config Caching
 
-```
+```text
 Write path:
   Admin API → PostgreSQL → Publish invalidation event → Redis
 
@@ -202,7 +202,7 @@ Invalidation:
 
 #### Prompt Versioning
 
-```
+```text
 tenant_prompt_versions:
 {
     id:           uuid (PK)
@@ -238,7 +238,7 @@ tenant_prompt_versions:
 
 #### Policy Evaluation Flow
 
-```
+```text
 Input Message
     │
     ▼
@@ -276,7 +276,7 @@ Input Message
 
 #### Real-Time Token Counting
 
-```
+```text
 Per-message flow:
 1. Before inference: estimate input tokens (for budget check)
 2. During inference: count output tokens
@@ -293,7 +293,7 @@ Budget enforcement:
 
 #### Billing Aggregation
 
-```
+```text
 ClickHouse (batch analytics):
   - Hourly rollup from usage_records
   - Per-tenant, per-model, per-day aggregation
@@ -303,7 +303,7 @@ ClickHouse (batch analytics):
 
 ### 6. Model Routing
 
-```
+```text
 ┌────────────────────────────────────────┐
 │           Model Router                  │
 │                                        │

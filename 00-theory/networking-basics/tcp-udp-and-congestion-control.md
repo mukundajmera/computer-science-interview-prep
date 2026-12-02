@@ -25,7 +25,7 @@ A transport protocol is a contract. Before picking one, be precise about what th
 
 Before any application data moves, TCP synchronizes sequence numbers with three messages:
 
-```
+```text
 Client                                        Server
    │──────────── SYN (seq = x) ───────────────▶│
    │◀────── SYN + ACK (seq = y, ack = x+1) ────│

@@ -24,7 +24,7 @@ Message queues solve this by decoupling producers from consumers.
 ### 1. Point-to-Point (Queue)
 Each message is routed to one consumer for processing (though retries may cause multiple delivery attempts).
 
-```
+```text
 Producer → [Queue] → Consumer 1
                    → Consumer 2 (competing consumers)
                    → Consumer 3
@@ -38,7 +38,7 @@ Message B goes to Consumer 2 only
 ### 2. Publish-Subscribe (Topic)
 Each message is delivered to all subscribers.
 
-```
+```text
 Publisher → [Topic] → Subscriber 1 (gets all)
                     → Subscriber 2 (gets all)
                     → Subscriber 3 (gets all)
@@ -49,7 +49,7 @@ Publisher → [Topic] → Subscriber 1 (gets all)
 ### 3. Consumer Groups
 Combines queue and pub-sub: each group gets all messages, but within a group, each message goes to one consumer.
 
-```
+```text
                     ┌─ Consumer A1 ─┐
 Publisher → Topic → │  (Group A)    │ gets msg1
                     └─ Consumer A2 ─┘ gets msg2
@@ -63,7 +63,7 @@ Publisher → Topic → │  (Group A)    │ gets msg1
 ## Key Concepts
 
 ### Message Acknowledgment
-```
+```text
 ┌──────────┐  1. Send    ┌───────┐  2. Deliver  ┌──────────┐
 │ Producer │───────────→│ Queue │────────────→│ Consumer │
 └──────────┘             └───────┘←────────────└──────────┘
@@ -114,7 +114,7 @@ Instead of trying to prevent duplicates at the broker network level, the consume
 ### Dead Letter Queue (DLQ)
 Messages that fail repeatedly go to DLQ for manual review.
 
-```
+```text
 Main Queue → Consumer (fails 3x) → Dead Letter Queue
 ```
 
@@ -129,7 +129,7 @@ When redriving (replaying) messages from a DLQ back to the main queue or consume
 ## How it works
 
 ### Basic Flow
-```
+```text
 ┌──────────────────────────────────────────────────────┐
 │                    Message Broker                     │
 │  ┌─────────┐  ┌─────────┐  ┌─────────┐              │
@@ -147,7 +147,7 @@ When redriving (replaying) messages from a DLQ back to the main queue or consume
 ```
 
 ### Partitioning for Scalability
-```
+```text
 Topic: orders
 ├── Partition 0: [order1, order4, order7]  → Consumer 1
 ├── Partition 1: [order2, order5, order8]  → Consumer 2
@@ -236,7 +236,7 @@ Unlike traditional message queues that delete messages after consumption, Kafka 
 
 ### Log-Based Architecture
 
-```
+```text
 Traditional Queue (RabbitMQ):
 Producer → [msg1, msg2, msg3] → Consumer (messages deleted)
 
@@ -256,7 +256,7 @@ Consumer maintains offset pointer → Can replay from any position
 
 ### Topics and Partitions
 
-```
+```text
 Topic: "user-events" (logical grouping)
 ├── Partition 0: [event1, event4, event7, ...]  → Consumer A
 ├── Partition 1: [event2, event5, event8, ...]  → Consumer B
@@ -269,7 +269,7 @@ Partitioning enables:
 ```
 
 **Partition key**: Messages with same key go to same partition, maintaining order for related events
-```
+```text
 key = user_id → Ensures all events for user_123 go to same partition
 ```
 
@@ -277,7 +277,7 @@ key = user_id → Ensures all events for user_123 go to same partition
 
 Kafka's consumer groups combine pub-sub and queue patterns:
 
-```
+```text
 Topic: "orders" (3 partitions)
 
 Consumer Group "payment-service":
@@ -295,7 +295,7 @@ Consumer Group "analytics-service":
 
 ### Durability and Replication
 
-```
+```text
 Topic: "transactions" (replication factor = 3)
 
 Partition 0:
@@ -313,13 +313,13 @@ If Leader fails → Follower elected as new Leader
 Kafka supports exactly-once processing through:
 
 1. **Idempotent Producer**: Duplicate messages detected and dropped
-```
+```text
 Producer config:
 enable.idempotence = true
 ```
 
 2. **Transactional Writes**: Atomic writes across multiple partitions
-```
+```text
 producer.beginTransaction()
 producer.send(topic1, msg1)
 producer.send(topic2, msg2)
@@ -327,7 +327,7 @@ producer.commitTransaction()
 ```
 
 3. **Read Committed**: Consumers only see committed messages
-```
+```text
 consumer.setIsolationLevel(READ_COMMITTED)
 ```
 
@@ -374,7 +374,7 @@ consumer.setIsolationLevel(READ_COMMITTED)
 
 ### Kafka Performance Characteristics
 
-```
+```text
 Typical performance (properly tuned):
 ├── Throughput: 100K-1M messages/sec per broker
 ├── Latency: 10-50ms end-to-end

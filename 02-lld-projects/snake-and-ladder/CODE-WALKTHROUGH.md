@@ -8,7 +8,7 @@ Classic board game - tests random events and state machine concepts.
 
 ## File Structure
 
-```
+```bash
 java/v1-basic/
 ├── Board.java       # Game board with snakes/ladders
 ├── Player.java      # Player entity
@@ -42,7 +42,7 @@ class Board {
 
 ### Game Loop
 
-```
+```text
 1. Roll dice
 2. Calculate new position
 3. Check snake/ladder at new position

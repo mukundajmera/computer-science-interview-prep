@@ -282,7 +282,7 @@ classDiagram
 
 ### Decision 3: Strictest Action Wins
 **Approach**:
-```
+```text
 If any filter returns BLOCK → overall = BLOCK
 Else if any filter returns FLAG → overall = FLAG
 Else → overall = ALLOW

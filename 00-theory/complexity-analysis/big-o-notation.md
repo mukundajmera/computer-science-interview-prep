@@ -21,7 +21,7 @@ Understanding time and space complexity is fundamental for coding interviews, al
 - **Java 11+ SE**: Relies on `java.util` collections and native arrays.
 - **Python 3.8+**: Relies on built-ins and the `typing` module for static analysis.
 
-```
+```text
 O(n) means: As input grows, execution time/space grows proportionally.
 
 For input size n:

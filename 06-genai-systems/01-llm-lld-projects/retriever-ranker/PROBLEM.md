@@ -43,7 +43,7 @@ Design a retrieval-and-ranking pipeline that supports dense vector retrieval, sp
 
 ## Sample Interactions
 
-```
+```text
 1. Caller indexes documents with embeddings and text content
 2. Caller creates a DenseRetriever over the in-memory vector store
 3. Caller queries: retriever.retrieve(query_embedding, top_k=5) → List[RetrievalResult]

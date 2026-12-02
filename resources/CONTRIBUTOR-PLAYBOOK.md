@@ -37,7 +37,7 @@ Before creating any new content, you must read the [Curriculum Evidence Contract
 
 ### 1. Scaffold the project folder
 
-```
+```text
 02-lld-projects/<project-name>/
 ├── PROBLEM.md
 ├── APPROACH.md
@@ -107,7 +107,7 @@ python -m pytest 02-lld-projects/<project>/python/tests -v
 
 ### 1. Scaffold the project folder
 
-```
+```text
 04-hld-projects/<project-name>/
 ├── PROBLEM.md
 ├── DESIGN.md
@@ -197,7 +197,7 @@ See [Recipe 5](#recipe-5--update-the-portal-when-content-changes) for portal upd
 
 ### 1. Scaffold the pattern folder
 
-```
+```text
 01-design-patterns/<category>/<pattern-name>/
 ├── README.md              # Theory, structure, when to use, trade-offs, Q&A
 ├── THEORY.md              # Deep-dive theory (if needed)

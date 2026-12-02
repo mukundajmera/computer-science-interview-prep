@@ -200,7 +200,7 @@ SELECT name, created_at FROM users WHERE email = 'alice@example.com';
 - Standby replays WAL records from primary
 - Exact byte-for-byte copy of primary
 
-```
+```text
 Primary → WAL Stream → Standby (read-only replica)
 ```
 
@@ -278,7 +278,7 @@ CREATE SUBSCRIPTION my_sub CONNECTION 'host=primary...' PUBLICATION my_pub;
    - Rewrite inefficient queries (avoid N+1, use JOINs)
 
 **Phase 2: Horizontal Scaling - Read Replicas (10x improvement)**
-```
+```text
 Application
     ├─→ Primary (writes)
     ├─→ Replica 1 (reads)
@@ -294,7 +294,7 @@ Application
 - Consider read replica lag (eventual consistency)
 
 **Phase 3: Caching Layer (10x+ improvement)**
-```
+```text
 Application → Redis Cache → PostgreSQL Primary/Replicas
                 ↓
             Cache hit (fast)
@@ -320,7 +320,7 @@ CREATE TABLE orders_2024_01 PARTITION OF orders
 - Drop old partitions instead of DELETE
 
 **Phase 5: Connection Pooling**
-```
+```text
 10,000 app connections → PgBouncer → 100 DB connections
 ```
 
@@ -330,7 +330,7 @@ CREATE TABLE orders_2024_01 PARTITION OF orders
 - Supports more concurrent clients
 
 **Summary**:
-```
+```text
 Baseline:        1,000 QPS
 + Optimization: 10,000 QPS (indexes, config)
 + Read replicas: 50,000 QPS (5 replicas)
@@ -473,7 +473,7 @@ Three common approaches, each with trade-offs:
 
 ### Approach 1: Separate Database Per Tenant
 
-```
+```text
 tenant1_db → PostgreSQL Instance
 tenant2_db → PostgreSQL Instance
 tenant3_db → PostgreSQL Instance
@@ -605,7 +605,7 @@ SELECT * FROM orders WHERE user_id = 123;  -- Automatically filtered to tenant 5
 ### Synchronous Replication
 
 **How it works**:
-```
+```text
 1. Client sends write to primary
 2. Primary writes to WAL
 3. Primary waits for standby acknowledgment
@@ -639,7 +639,7 @@ synchronous_standby_names = 'standby1, standby2'
 ### Asynchronous Replication
 
 **How it works**:
-```
+```text
 1. Client sends write to primary
 2. Primary writes to WAL
 3. Primary commits transaction

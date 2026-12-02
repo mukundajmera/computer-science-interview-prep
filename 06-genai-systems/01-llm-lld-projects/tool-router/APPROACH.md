@@ -29,7 +29,7 @@ Extract nouns from the problem statement:
 
 ## Step 2: Define Relationships
 
-```
+```text
 ToolDefinition (1) ──has──> (1) ParameterSchema
 ToolRegistry (1) ──stores──> (n) ToolDefinition
 ToolRouter (1) ──uses──> (1) ToolRegistry
@@ -217,7 +217,7 @@ ToolRouter (1) ──produces──> (n) ToolResult
 
 ## Code Organization
 
-```
+```text
 tool-router/
 ├── PROBLEM.md                  # Requirements and constraints
 ├── APPROACH.md                 # This design walkthrough

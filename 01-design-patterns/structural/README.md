@@ -20,7 +20,7 @@ Structural patterns explain how to assemble objects and classes into larger stru
 
 ## 🎯 Pattern Selection Guide
 
-```
+```text
 Need to work with incompatible interfaces?
 └── Use ADAPTER
 

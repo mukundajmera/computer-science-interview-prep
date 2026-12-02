@@ -100,7 +100,7 @@ A step-by-step framework for acing System Design interviews.
 
 ### Key Formulas
 
-```
+```text
 Daily requests = DAU × actions per user per day
 QPS = Daily requests / 86,400 (seconds in a day)
 Peak QPS = QPS × 2 or 3 (for spikes)
@@ -111,7 +111,7 @@ Bandwidth = QPS × Average request/response size
 ### Example: Twitter Estimation
 
 **Traffic:**
-```
+```text
 - 200M DAU
 - Average user views 100 tweets/day, posts 0.5 tweets/day
 - Read QPS = 200M × 100 / 86,400 ≈ 230K QPS
@@ -120,7 +120,7 @@ Bandwidth = QPS × Average request/response size
 ```
 
 **Storage:**
-```
+```text
 - Tweet size: 140 chars + metadata ≈ 300 bytes
 - 200M × 0.5 tweets/day = 100M tweets/day
 - Daily storage = 100M × 300 bytes = 30 GB/day
@@ -128,7 +128,7 @@ Bandwidth = QPS × Average request/response size
 ```
 
 **Bandwidth:**
-```
+```text
 - Read: 230K QPS × 10 tweets × 300 bytes = 690 MB/s
 - Write: 1.2K QPS × 300 bytes = 360 KB/s
 ```
@@ -164,7 +164,7 @@ Bandwidth = QPS × Average request/response size
 
 ### API Template
 
-```
+```json
 [METHOD] /api/v1/resource
 
 Request:
@@ -185,7 +185,7 @@ Errors: 400, 401, 404, 500
 ### Example: Twitter APIs
 
 **Post Tweet:**
-```
+```text
 POST /api/v1/tweets
 Authorization: Bearer <token>
 
@@ -203,7 +203,7 @@ Response: 201 Created
 ```
 
 **Get Home Timeline:**
-```
+```text
 GET /api/v1/timeline?cursor=<cursor>&limit=20
 Authorization: Bearer <token>
 
@@ -223,7 +223,7 @@ Response: 200 OK
 ```
 
 **Follow User:**
-```
+```text
 POST /api/v1/users/{user_id}/follow
 Authorization: Bearer <token>
 
@@ -284,7 +284,7 @@ CREATE TABLE users (
 ```
 
 **Tweets (NoSQL - Cassandra for write scaling):**
-```
+```text
 Table: tweets
 {
     tweet_id:    UUID (partition key)
@@ -308,7 +308,7 @@ CREATE TABLE follows (
 ```
 
 **Timeline (Redis for caching):**
-```
+```yaml
 Key: timeline:{user_id}
 Value: List of tweet_ids (sorted by time)
 TTL: 24 hours
@@ -350,7 +350,7 @@ TTL: 24 hours
 
 ### Example: Twitter Architecture
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────┐
 │                         Clients                              │
 │                  (Web, Mobile, API)                          │
@@ -458,7 +458,7 @@ TTL: 24 hours
 **Problem:** When a user tweets, how do we update followers' timelines?
 
 **Fan-out on Write (Push):**
-```
+```text
 When user tweets:
 1. Store tweet in Tweets DB
 2. Get all followers from Follows DB
@@ -469,7 +469,7 @@ Cons: Slow writes for users with millions of followers
 ```
 
 **Fan-out on Read (Pull):**
-```
+```text
 When user requests timeline:
 1. Get all users they follow
 2. Fetch recent tweets from each
@@ -480,7 +480,7 @@ Cons: Slow reads, more DB queries
 ```
 
 **Hybrid Approach:**
-```
+```text
 - Normal users (< 10K followers): Fan-out on Write
 - Celebrities (> 10K followers): Fan-out on Read
 - Merge at read time
@@ -490,7 +490,7 @@ Cons: Slow reads, more DB queries
 
 #### Caching Strategy
 
-```
+```text
 What to cache:
 - User timelines (Redis sorted set)
 - User profile data

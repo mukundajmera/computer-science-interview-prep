@@ -16,7 +16,7 @@ From the problem statement, extract the nouns:
 
 ## Step 2: Define Relationships
 
-```
+```text
 Customer 1 ----* Reservation
 Reservation *----1 Vehicle
 Vehicle 1----* DamageReport

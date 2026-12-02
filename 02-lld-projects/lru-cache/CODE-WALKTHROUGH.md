@@ -8,7 +8,7 @@ Classic data structure interview question. Implements O(1) get/put with capacity
 
 ## File Structure
 
-```
+```bash
 java/v1-basic/
 ├── LRUCache.java     # Main cache with Doubly Linked List + HashMap
 ├── Node.java         # DLL node for ordering
@@ -35,7 +35,7 @@ The combination achieves O(1) for all operations!
 
 ### get(key)
 
-```
+```text
 1. If key not in map → return -1
 2. Get node from map
 3. Move node to front (most recent)
@@ -44,7 +44,7 @@ The combination achieves O(1) for all operations!
 
 ### put(key, value)
 
-```
+```text
 1. If key exists → update value, move to front
 2. Else:
    a. If at capacity → remove LRU (tail)
@@ -58,7 +58,7 @@ The combination achieves O(1) for all operations!
 ## Design Pattern: Proxy/Decorator
 
 LRU Cache wraps underlying data access with caching logic:
-```
+```text
 Client → LRUCache → Actual Data Store (if cache miss)
 ```
 

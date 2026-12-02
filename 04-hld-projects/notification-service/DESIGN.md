@@ -196,7 +196,7 @@ flowchart TB
 ### 3. Message Routing Layer
 
 **Priority Router:**
-```
+```text
 Priority levels and SLAs:
 - Critical: < 1 second (OTP, security alerts)
 - High: < 30 seconds (order confirmations)
@@ -210,7 +210,7 @@ Routing logic:
 ```
 
 **Channel Router:**
-```
+```text
 Channel selection:
 1. Check user's channel preferences
 2. Verify channel is enabled for template
@@ -221,7 +221,7 @@ Channel selection:
 ### 4. Queue Infrastructure (Kafka)
 
 **Topic Configuration:**
-```
+```text
 Topics:
 - notifications.critical (partitions: 16, replication: 3)
 - notifications.high (partitions: 32, replication: 3)
@@ -236,7 +236,7 @@ Consumer Groups:
 ```
 
 **Dead Letter Queue:**
-```
+```text
 DLQ triggers:
 - Max retry attempts exceeded (6)
 - Permanent failures (invalid email, blocked number)
@@ -251,7 +251,7 @@ DLQ handling:
 ### 5. Channel Workers
 
 **Email Worker Pool:**
-```
+```text
 Providers:
 - Primary: SendGrid (1000/sec limit)
 - Secondary: AWS SES (500/sec limit)
@@ -265,7 +265,7 @@ Features:
 ```
 
 **SMS Worker Pool:**
-```
+```text
 Providers:
 - Primary: Twilio
 - Secondary: Vonage (Nexmo)
@@ -278,7 +278,7 @@ Features:
 ```
 
 **Push Worker Pool:**
-```
+```text
 Providers:
 - Android: Firebase Cloud Messaging (FCM)
 - iOS: Apple Push Notification Service (APNs)
@@ -293,7 +293,7 @@ Features:
 ### 6. Storage Layer
 
 **Cassandra (Notifications):**
-```
+```text
 Keyspace: notifications
 Replication: NetworkTopologyStrategy, RF=3
 
@@ -304,7 +304,7 @@ Primary table for notification records
 ```
 
 **PostgreSQL (Templates & Config):**
-```
+```yaml
 Database: notification_config
 
 Tables:
@@ -315,7 +315,7 @@ Tables:
 ```
 
 **Redis (Cache):**
-```
+```text
 Cache layers:
 - User preferences: TTL 1 hour
 - Templates: TTL 5 minutes
@@ -437,7 +437,7 @@ erDiagram
 ### 7. Observability
 
 **Metrics (Prometheus):**
-```
+```text
 Key metrics:
 - notifications_sent_total{channel, status}
 - notification_latency_seconds{priority}
@@ -447,7 +447,7 @@ Key metrics:
 ```
 
 **Logging (ELK):**
-```
+```text
 Log levels:
 - INFO: Notification created, sent, delivered
 - WARN: Retry triggered, provider slow
@@ -455,7 +455,7 @@ Log levels:
 ```
 
 **Alerting:**
-```
+```text
 Alerts:
 - Delivery rate < 95% over 5 minutes
 - DLQ size > 10,000
@@ -663,7 +663,7 @@ sequenceDiagram
 
 ### Integration Points
 
-```
+```text
 Existing Notification Pipeline:
   Event → Priority Queue → Template → Channel Router → Delivery (Push/Email/SMS)
 
