@@ -687,6 +687,24 @@ With GenAI Extension:
 - [GenAI Concepts: LLM-Oriented System Design](../../06-genai-systems/00-concepts/llm-system-design/) — Cost and latency trade-offs
 
 
+## Deep Dives
+
+Rates come from the estimation above (`100M` DAU, `10` notifications each, `11.5K` average and `34.5K` peak QPS). The blast size and key size are scenario assumptions.
+
+### Deep Dive A: Bulk Sends Must Not Starve Critical Traffic
+- **Bottleneck:** A campaign can be far larger than normal traffic.
+- **Sizing:** A `50M`-user blast through a pipeline that handles `34.5K` notifications/s takes `50M / 34.5K ~ 1,450 s`, about `24` minutes, and uses all the capacity while it runs.
+- **Pattern:** Separate Kafka topics per priority, with consumers reserved for the critical topic, as the priority-queue design states. Throttle bulk sends to a share of capacity. At `20%` (about `6,900`/s), the blast takes about `2` hours.
+- **Trade-off accepted:** Campaigns finish later. Critical messages such as security codes keep their latency target.
+
+### Deep Dive B: Duplicate Suppression Under At-Least-Once
+- **Bottleneck:** At-least-once delivery sends duplicates after a retry or a consumer restart.
+- **Sizing:** `100M x 10 = 1B` notifications/day. Keeping an idempotency key for `24` hours at an assumed `50 B` per key is about `50 GB`, which fits a small Redis cluster.
+- **Pattern:** Workers check and set the key atomically before sending, and delete it if the provider call fails before it is accepted.
+- **Trade-off accepted:** A crash between the provider accepting the message and the key being written can still send a duplicate. The design accepts that, because a missed notification is worse than a repeated one.
+
+---
+
 ## Bottlenecks and Failure Modes
 
 | Component | Failure Mode | Mitigation | Impact | Detection | Recovery |
