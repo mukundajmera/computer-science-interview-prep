@@ -18,7 +18,7 @@ The full requirements are in [PROBLEM.md](./PROBLEM.md). The targets that shape 
 | Scale | `10 billion` redirects and `100 million` new links per month |
 
 ### Derived Rates
-- Average redirects: `10B / (30 x 86,400 s) ~ 3,860/s`. With a `3x` peak factor that is about `11,600/s`, which the Capacity Planning table rounds to `12,000/s`.
+- Average redirects: `10B / (30 x 86,400 s) ~ 3,860/s`. With a `3x` peak factor that is about `11,600/s`, which the Back-of-Envelope Estimation table rounds to `12,000/s`.
 - Average creations: `100M / 2.592M s ~ 39/s`, about `116/s` at `3x`, rounded to `120/s`.
 - Retention: `5` years of links is `100M x 12 x 5 = 6 billion` URLs, about `1 TB` raw at `160 B` each before indexes and replication.
 
@@ -26,7 +26,7 @@ Out of scope: the abuse detection pipeline, billing, and campaign attribution.
 
 ---
 
-## Overview
+## High-Level Architecture
 
 This document describes the architecture for a highly available, low-latency URL shortening service capable of handling 10 billion redirects per month.
 
@@ -480,6 +480,28 @@ sequenceDiagram
 
 ---
 
+## Deep Dives
+
+### Deep Dive A: Where Short Codes Come From
+- **Problem:** Two API servers must never hand out the same 7-character code, and creation must stay fast at about `120/s` peak.
+- **Options considered:** generate on demand and handle collisions, a counter (simpler but a single point of failure), or pre-generated keys from a Key Generation Service (KGS).
+- **Choice:** KGS. API servers request batches of `1000` keys, the KGS marks them in-use atomically and refills its pool in the background.
+- **Trade-off accepted:** a key pool to manage and a service to run. If the KGS is down, API servers keep creating URLs from the batches they already hold, and multiple KGS instances are the mitigation (Failure Scenarios).
+
+### Deep Dive B: Keeping Redirects Fast
+- **Problem:** Redirects are about `100:1` over creations and peak near `12,000/s`, so the database must not serve most of them.
+- **Options considered:** go to the database every time, or add a CDN edge and a Redis cache in front of it.
+- **Choice:** CDN plus a Redis cluster keyed by `short_code` with a 24 hour TTL and LRU eviction, so the cached `10M` URLs (top `0.2%`) absorb the hot set. The scaling trigger is a cache hit rate below `80%`.
+- **Trade-off accepted:** extra infrastructure cost, and a newly created URL may not be visible everywhere at once (Consistency vs Availability).
+
+### Deep Dive C: 301 or 302
+- **Problem:** The redirect status code decides whether browsers cache the redirect.
+- **Options considered:** `301` (permanent) or `302`.
+- **Choice:** `301` by default for SEO and browser caching, configurable per URL.
+- **Trade-off accepted:** repeat visits served from the browser cache are missed by analytics, so campaigns that need accurate counts should use `302`.
+
+---
+
 ## Component Summary
 
 | Component | Technology | Purpose | Scaling |
@@ -494,7 +516,7 @@ sequenceDiagram
 
 ---
 
-## Capacity Planning
+## Back-of-Envelope Estimation
 
 ### Current Design Handles
 

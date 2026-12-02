@@ -179,7 +179,9 @@ flowchart LR
 
 ---
 
-## 6. 🔍 Deep Dives: Failure Paths & Recovery
+## 6. 🔍 Deep Dives
+
+The hardest parts of this design are its failure paths and how each one recovers.
 
 ### Deep Dive A: Clock Rollback Handling (NTP Backward Steps)
 Wall clocks drift and NTP daemons can step system time backward, risking duplicate `(timestamp, node_id, sequence)` tuples ([`PITFALLS.md`](./PITFALLS.md)).
