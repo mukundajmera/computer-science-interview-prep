@@ -7,7 +7,7 @@
 - Human-in-the-loop for uncertainty and policy-sensitive cases.
 - Full auditability and rollback controls.
 
-## 2) Back-of-Envelope Estimates
+## 2) Back-of-Envelope Estimation
 
 - 1B items/day -> ~11.6K eval/s average.
 - 3x peak -> ~35K eval/s.
@@ -45,7 +45,7 @@ Response:
 - `ReviewTask(task_id, content_id, priority, status, assigned_to)`
 - `AuditRecord(content_id, timeline, final_action)`
 
-## 5) Architecture
+## 5) High-Level Architecture
 
 [Architecture Diagram](diagrams/architecture.mmd)
 

@@ -1,7 +1,7 @@
 # Chat/Messaging Service - Design
 
 
-## Requirements
+## Requirements and Constraints
 
 ### Functional Requirements
 - Core user flow for Chat/Messaging Service.
@@ -38,7 +38,7 @@ GET /api/v1/messages?cursor=...
 - Partition Key: `conversation_id`
 
 
-## Overview
+## High-Level Architecture
 
 This document describes the high-level design for a WhatsApp-style messaging service capable of handling 500M daily active users with real-time message delivery.
 

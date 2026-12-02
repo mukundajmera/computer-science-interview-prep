@@ -316,7 +316,29 @@ sequenceDiagram
 
 ---
 
-## 7. ⚖️ Trade-offs and Decisions
+## 7. 🔍 Deep Dives
+
+### Deep Dive A: Why a Lease Alone Is Not Safe
+- **Problem:** A client can pause after acquiring the lock (GC, CPU starvation, network stall), wake after its lease expired, and write while the new holder is also writing.
+- **Options considered:** a lease TTL alone, a longer TTL, or a fencing token checked by the downstream resource.
+- **Choice:** server-issued monotonic fencing tokens that the storage layer validates, plus an SDK-side local deadline that aborts early when renewal fails (section 6, failure mode 1).
+- **Trade-off accepted:** the downstream resource must be changed to check tokens. If it cannot be, a proxy or wrapper has to do it (section 8, "Safety mechanism").
+
+### Deep Dive B: Where the Lease Clock Lives
+- **Problem:** Wall clocks can jump during NTP steps, which would expire a healthy lease early or let two leases overlap.
+- **Options considered:** trust client wall timestamps, trust the leader's wall clock, or let only the shard leader's monotonic timer decide.
+- **Choice:** expiry is a committed `ExpireLease` Raft entry driven by the leader's `CLOCK_MONOTONIC` timer. A new leader restarts timers from each lease's remaining `ttl_ms`, so the dead leader's clock never matters.
+- **Trade-off accepted:** `expires_at_ms` in responses is only informational. Clients cannot read the authoritative deadline from the response.
+
+### Deep Dive C: One Consensus Group per Shard
+- **Problem:** A single Raft leader caps writes at roughly 10 to 15k QPS, while the peak is 80k+.
+- **Options considered:** one global Raft cluster, or 8 static hash-partitioned Raft shards.
+- **Choice:** 8 static shards with a per-shard monotonic `uint64` fencing counter.
+- **Trade-off accepted:** tokens are ordered per shard, not dense per key, and moving past 100k write QPS needs dynamic range splitting.
+
+---
+
+## 8. ⚖️ Trade-offs and Decisions
 
 | Decision | Option Chosen | Alternative | Why Chosen Now | Revisit Trigger |
 |---|---|---|---|---|
@@ -327,7 +349,7 @@ sequenceDiagram
 
 ---
 
-## 8. 🔗 Cross-Links
+## 9. 🔗 Cross-Links
 
 - [Problem Statement](./PROBLEM.md)
 - [Approach](./APPROACH.md)
