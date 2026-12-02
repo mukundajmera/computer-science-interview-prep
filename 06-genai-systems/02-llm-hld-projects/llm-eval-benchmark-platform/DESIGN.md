@@ -300,3 +300,7 @@ if __name__ == "__main__":
     
     evaluate_quality_gate(0.50, 0.65, False) # Fails due to uncertainty
 ```
+
+## 📊 Diagrams
+
+- [Evaluation platform architecture](diagrams/eval-architecture.mmd) - shows clients (CI/CD, production app, admin UI), the API gateway and message queue, the core services (golden test set registry, evaluation orchestrator, ELO tournament engine, synthetic test generator), the judge, RAG triad and red-team workers, and the storage layer.
