@@ -4,7 +4,7 @@
 Design a locker system where carriers deposit packages into compartments and customers retrieve them using access tokens.
 
 ### Scope and users
-Three kinds of people touch the locker. A **carrier** deposits a package of a given size. A **customer** later picks it up with the access token for that deposit. **Staff** clear deposits whose tokens have expired so the compartments can be reused. The design question is how the `Locker` orchestrator, the token lifecycle and the compartment state stay separate while still giving one consistent answer for each deposit and pickup.
+Three kinds of people touch the locker. A **carrier** deposits a package of a given size. A **customer** later picks it up with the access token for that deposit. **Staff**, named in functional requirement 5, clean up deposits whose tokens have expired so the compartments can be reused. The design question is how the `Locker` orchestrator, the token lifecycle and the compartment state stay separate while still giving one consistent answer for each deposit and pickup.
 
 ### Example scenarios
 - **Normal deposit and pickup:** a carrier deposits a `MEDIUM` package and gets token `T-1`. The customer presents `T-1`, the mapped compartment opens, and the token stops working.
@@ -30,7 +30,7 @@ Three kinds of people touch the locker. A **carrier** deposits a package of a gi
 - A duplicate pickup with the same token must return `False`, because the first successful pickup invalidates the token.
 - An empty or unknown token returns `False` and changes nothing.
 - Expired tokens and reservations are released only by the sweep calls (`clearExpiredDeposits`, `expireReservations`), so a forgotten deposit never leaks a compartment for good.
-- Allocation scans the compartments, so it is linear in their number, while pickup is a map lookup.
+- Allocation scans the compartments, so it is linear in their number. Pickup finds the token with a map lookup and then finds that token's compartment by scanning the compartment list in the `v3-optimized` Python (`_find_compartment` in `locker.py`) and Java (`findById`) code, so pickup is also linear in the number of compartments.
 
 ## Out of scope
 - delivery routing
