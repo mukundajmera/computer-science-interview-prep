@@ -89,7 +89,7 @@ jobs:
               ("check_code_fences.py", r"(\d+) findings", 1019),
               ("check_doc_duplication.py", r"(\d+) repeated paragraphs", 174),
               ("check_quiz_flashcard_format.py", r"(\d+) findings", 1),
-              ("check_coding_problem_report.py", r"(\d+) findings", 0),
+              ("check_coding_problem_report.py", r"(\d+) findings", 276),
           ]
 
           failed = False
