@@ -65,3 +65,7 @@ Use it to explain the real-time safety posture (latency budget, fail-open versus
 - Red-teaming adversarial workloads, ELO model benchmarking, and CI/CD quality gates with human escalation
 
 Note: synchronous inline request/output blocking is explicitly out of scope in the consolidated platform; see [Safety & Governance](../../00-concepts/safety-governance/) for inline guardrail patterns.
+
+## 📊 Diagrams
+
+This retired design has no separate diagram files. Its two Mermaid diagrams are inline under [Architecture Diagrams](#architecture-diagrams): the real-time request and response safety flow, and the policy evaluation and audit flow. For a current diagram, see the successor's [evaluation platform architecture](../llm-eval-benchmark-platform/diagrams/eval-architecture.mmd).
