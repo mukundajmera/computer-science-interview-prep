@@ -23,3 +23,12 @@
 ## 5. Standard Library Compliance (10%)
 *   **Excellent:** Strictly uses Java 11+ / Python 3.8+ standard libraries. No external dependencies (e.g., no Guava, no third-party rule engines).
 *   **Needs Improvement:** Injects external libraries for core functionality (hashing, collections, rules).
+
+## Cross-links
+- [Problem](./PROBLEM.md)
+- [Approach](./APPROACH.md)
+- [Design](./DESIGN.md)
+- [Follow-ups](./FOLLOW-UPS.md)
+- [Pitfalls](./PITFALLS.md)
+- [Strong answer](./STRONG-ANSWER.md)
+- [Code walkthrough](./CODE-WALKTHROUGH.md)
