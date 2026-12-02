@@ -99,3 +99,16 @@ DNS maps domain names to IP addresses; URL Shortener maps short codes to long UR
 ---
 
 *See [DESIGN](./DESIGN.md) for the full URL Shortener architecture and [FOLLOW-UPS](./FOLLOW-UPS.md) for interview extensions that push toward these related systems.*
+
+---
+
+## Beginner vs Staff
+
+### Beginner
+- Treats the shortener as a database table with a hash function, and compares it to Pastebin or file sharing only by feature.
+- Does not separate the redirect path (tiny, cacheable, read-heavy at about `100:1`) from the create path.
+
+### Staff
+- Uses the comparisons to decide the storage tier: a roughly 160 byte mapping per link fits a key-value store, where Pastebin and file sharing need blob storage and a metadata database.
+- Explains why the redirect response is cacheable at the edge and what that costs when a link is disabled or expires.
+- Reuses the unique-ID pattern from sibling packs (range allocation, Key Generation Service) and says what differs here: codes appear in every shared URL, so length and URL safety matter.

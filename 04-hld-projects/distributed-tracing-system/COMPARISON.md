@@ -67,6 +67,19 @@ Distributed tracing requires generating a globally unique `trace_id` at every in
 
 ---
 
+## Beginner vs Staff
+
+### Beginner
+- Picks tail-based sampling because it "keeps the errors" without asking where 100% of spans are buffered, or what a 10 to 30 second window costs in RAM.
+- Names one storage engine and stops, without separating `trace_id` lookup from tag search.
+
+### Staff
+- Ties the sampling choice to the ingestion bill and the buffer: tail sampling means ingesting every span (2.5 GB/s at 5M spans/sec) and holding it in a partitioned buffer, so the choice is a cost call, not a feature call.
+- Explains why the CQRS split buys rich tag search at the price of two datastores and aligned TTLs, and when a single columnar engine is the better trade.
+- Notes that random 128-bit `trace_id` values need no coordinator, which is why a Snowflake-style service is the wrong tool on the instrumentation path.
+
+---
+
 ## Related Packs
 - [Distributed Tracing](../distributed-tracing/DESIGN.md) — Baseline tracing pack with ClickHouse and runnable simulators.
 - [Distributed Unique ID Generator (Snowflake)](../distributed-unique-id-snowflake/DESIGN.md) — 64-bit coordinated time-ordered ID generation.

@@ -42,3 +42,14 @@ Clock skew is a major problem in distributed tracing.
 Redaction must happen as early as possible.
 1. **SDK Level:** Configure the tracing client to drop specific headers (e.g., `Authorization`) or sanitize specific payload fields before leaving the application boundary.
 2. **Collector Level:** Implement middleware in the Collector to regex-match and mask common patterns (like SSNs or 16-digit CC numbers) across all incoming spans before they are written to the message queue.
+
+## Beginner vs Staff
+
+### Beginner
+- Answers each follow-up with one tool name (Kafka, Cassandra, Elasticsearch) and no failure mode.
+- Treats sampling as a percentage knob and does not say which traces must never be dropped.
+
+### Staff
+- For missing spans, states the buffering window, what happens to a trace that never completes, and how late spans are merged or discarded.
+- For dynamic sampling, says what signal moves the rate (error rate, per-service budget) and how rule changes reach SDKs and stream processors.
+- For PII, puts redaction at the SDK and the collector, so a missed field in one layer does not reach storage.

@@ -38,6 +38,17 @@ It might seem counterintuitive not to use a Graph Database for a Social Graph. H
 
 A Generic Graph DB pays a heavy performance penalty to support deep traversals and ACID guarantees—features a real-time social feed does not need. The TAO architecture trades away these complex features to guarantee sub-5ms P99 latencies for shallow lookups at petabyte scale.
 
+## Beginner vs Staff
+
+### Beginner
+- Reaches for a graph database because the data is a graph, without asking how deep the queries go.
+- Treats a look-aside cache as enough and does not mention the thundering herd on a popular key.
+
+### Staff
+- Starts from the query mix: shallow (1-2 hop) lookups at very high read QPS point to a purpose-built object and association cache over a sharded relational store, and deep traversals point to a graph database.
+- Explains what the leader cache adds over look-aside: it collapses concurrent misses and owns invalidation, so followers do not each hit the database.
+- States the consistency trade out loud: eventual globally, read-your-writes per session, and what the client does when a follower is behind.
+
 ## Cross-links
 - [PROBLEM.md](./PROBLEM.md)
 - [APPROACH.md](./APPROACH.md)

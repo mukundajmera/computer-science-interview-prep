@@ -31,6 +31,17 @@
 - **Probe:** "Why not just use Cassandra? It handles writes well and is distributed."
   - *Response:* Cassandra is excellent for writes, but its read latency for range queries (like time-ordered edge lists) across different partitions can be unpredictable. The TAO architecture heavily favors extreme read performance (P99 < 5ms) via an intelligent, graph-aware caching layer on top of a mature storage engine (MySQL), rather than relying purely on the DB's internal caching.
 
+## Beginner vs Staff
+
+### Beginner
+- Answers invalidation and failover questions with "the cache will refresh" or "promote a replica", without saying what users see during the gap.
+- Paginates with offsets and does not notice that deep pages of a supernode always miss the cache.
+
+### Staff
+- Describes the user-visible behavior during bus lag or master failover (stale reads, failed writes) and the mitigation: versioned reads that bypass a stale follower after a write.
+- Uses cursor-based pagination on `(id1, atype, time DESC)` and says why that protects the database for supernodes.
+- Treats the inverse edge as a deliberate double write and names its cost: duplicated data and two writes to keep consistent.
+
 ## Cross-links
 - [PROBLEM.md](./PROBLEM.md)
 - [DESIGN.md](./DESIGN.md)
