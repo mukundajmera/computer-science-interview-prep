@@ -15,6 +15,29 @@ Search public and permissioned social posts by keyword with bounded freshness, p
 
 Out of scope: private DM search, ads auction, full recommendation feed, and legal discovery workflows.
 
+## Back-of-Envelope Estimation
+
+Inputs come from the table above. Document size, shard size and per-copy throughput are scenario assumptions.
+
+| Quantity | Value | Derivation |
+|---|---|---|
+| New posts per day (average) | about `259 million` | `3,000/s x 86,400 s` |
+| Peak indexing rate | `25,000` docs/s | Given |
+| Active index size | about `500 GB` | `500M x 1 KB` indexed bytes per post (assumption: text, fields and postings) |
+| Archived index size | about `5 TB` | `5B x 1 KB`, kept on a cheaper tier |
+| Indexing bandwidth at peak | about `25 MB/s` | `25,000 x 1 KB` |
+
+### Shards and Query Fan-Out
+- At an assumed `25 GB` per shard, the active corpus needs `500 GB / 25 GB = 20` primary shards, or `60` shard copies with `2` replicas.
+- A keyword query goes to every shard that can hold a match. At the `150,000` queries/s peak, that is `150,000 x 20 = 3 million` shard requests/s.
+- If one shard copy serves `3,000` requests/s (assumption), each shard needs `150,000 / 3,000 = 50` copies, so `20 x 50 = 1,000` copies at peak.
+
+### Decision Notes
+- **What forces the design:** Read fan-out, not storage. Data fits on `60` copies, but peak query load needs about `1,000`. The levers are a result cache for repeated queries, the small recent-posts index for fresh content, and time-bounded queries that skip old buckets.
+- **Freshness is cheap:** `25 MB/s` of indexing is small, so the `30 s` p95 freshness target is limited by refresh intervals and consumer lag, not by bandwidth.
+
+---
+
 ## 2. API Contracts
 
 ```http
