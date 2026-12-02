@@ -207,3 +207,19 @@ Deep Dive Scenario: Imagine Hardware Acceleration fails in the library-managemen
 Deep Dive Scenario: Imagine Kernel Tuning fails in the library-management system.
 Deep Dive Scenario: Imagine Memory Fragmentation fails in the library-management system.
 Deep Dive Scenario: Imagine Network Topologies fails in the library-management system.
+
+## Variants and extensions
+
+- **Digital books:** add a book type so e-books have unlimited copies and no due date, while the checkout path stays the same. The design lists this as a factory extension point.
+- **Different fine policies:** swap the fine strategy (flat rate, tiered, capped at book price) without changing the borrowing flow.
+- **Due-date notifications:** publish overdue and reservation events and let a notification service subscribe, instead of calling it from the checkout code.
+- **Multiple libraries:** the singleton `Library` assumes one catalog. Removing it and creating one library per branch is the first change, and it is why transfers between branches come up (Question 3).
+
+## Interviewer probes to prepare
+
+- **Probe:** "Two members scan the last copy of the same title at the same moment."
+  - *Direction:* copy allocation needs a per-book lock, as the thread-safety section describes. Exactly one checkout gets the copy; the other gets a clear "no copy available" result or joins the reservation list.
+- **Probe:** "Why is there a `BookCopy` class at all? Why not a count on `Book`?"
+  - *Direction:* each physical copy has its own status (available, borrowed, lost) and condition, and a borrowing record points at one copy. A counter cannot say which copy is overdue.
+- **Probe:** "A fine rule changes next month. What happens to fines already computed?"
+  - *Direction:* the strategy picks the rule at calculation time, so say whether a fine is stored when issued or recomputed on demand. Stored amounts keep history stable; recomputing changes old totals.
