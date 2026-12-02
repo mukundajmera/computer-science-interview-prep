@@ -1,5 +1,9 @@
 # Deck of Cards and Blackjack Game - Problem Description
 
+## Problem Statement
+
+Design a deck of cards and a Blackjack game built on it. The deck holds 52 cards by suit and rank, can be shuffled and can deal single cards. The game scores hands with flexible Aces, detects a natural blackjack, and moves through betting, dealing, player turns, dealer turn and settlement. The sections below list the exact requirements.
+
 ## Functional Requirements
 * **Standard Deck**: A deck consists of 52 cards, each having a Suit (Clubs, Diamonds, Hearts, Spades) and a Rank (Two through Ace).
 * **Shuffling**: Support shuffling the deck using a random algorithm (e.g., Fisher-Yates).

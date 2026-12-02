@@ -1,5 +1,9 @@
 # In-Memory Message Queue - Problem Statement
 
+## Problem Statement
+
+Design an in-memory message queue in which producers publish to topics split into partitions, and consumers read through consumer groups that track an offset per partition. The requirements add regex topic subscriptions, delivery ordering by a subscriber dependency DAG, and retry policies with dead letter queues. The sections below list the exact requirements.
+
 ## Functional Requirements
 - **Topics**: Support publishing messages to specific topics.
 - **Partitions**: Each topic can have multiple partitions for parallel processing.
