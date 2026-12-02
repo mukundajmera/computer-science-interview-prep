@@ -23,3 +23,16 @@
 - [Problem statement](./PROBLEM.md)
 - [Approach details](./APPROACH.md)
 - [Design details](./DESIGN.md)
+
+## Level expectations
+
+- **Mid-level**: the filter interface, ordered evaluation with BLOCK > FLAG > ALLOW precedence, and an audit record for every decision.
+- **Senior**: short-circuiting so expensive filters run only when needed, rule precedence across merged `PolicySet` instances, and hot-reloading policies without dropping requests.
+- **Staff**: stateful and context-aware filtering, human review for low-confidence cases, and an evaluation plan for false positives and false negatives.
+
+## Questions to ask back
+
+- "Is the engine on the request path, and what latency does it get?"
+- "Which content types must it cover: text only, or also images and audio?"
+- "Who owns the policies, and how often do they change?"
+- "What happens to FLAG decisions: logged, queued for review, or shown to the user?"

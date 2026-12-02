@@ -37,3 +37,16 @@
 - [Problem Statement](PROBLEM.md)
 - [Architecture & Approach](APPROACH.md)
 - [Design Details](DESIGN.md)
+
+## Level expectations
+
+- **Mid-level**: a registry, schema validation before dispatch, and structured errors for unknown tools, bad arguments and handler exceptions.
+- **Senior**: timeouts for hanging tools, middleware for auth, rate limits and argument coercion, and per-tool metrics.
+- **Staff**: process-level isolation for untrusted tools, a retrieval layer that selects a few relevant tools when there are hundreds, and generating JSON Schema for LLM function calling from `ParameterSchema`.
+
+## Questions to ask back
+
+- "Are tools trusted code, or can third parties register them?"
+- "How many tools will be registered, and are they loaded at startup or discovered at runtime?"
+- "Should failed or slow tools be retried, and who decides?"
+- "What auth model applies: per caller, per tool, or both?"

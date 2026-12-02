@@ -23,3 +23,16 @@
 - [Problem statement](./PROBLEM.md)
 - [Approach details](./APPROACH.md)
 - [Design details](./DESIGN.md)
+
+## Level expectations
+
+- **Mid-level**: a pipeline with pre-execution and post-execution hooks, an `Allow`, `Redact` or `Block` action per guardrail, and PII redaction before the model is called.
+- **Senior**: running non-mutating post-execution checks in parallel, handling encoded or translated prompt injection, and noticing when redaction breaks the prompt's meaning.
+- **Staff**: guardrails on a streaming response, per-tenant policies, and a way to track rejection rates per guardrail so false positives are found and fixed.
+
+## Questions to ask back
+
+- "Which risks matter most here: leaked personal data, prompt injection, toxic output or ungrounded answers?"
+- "Is the response streamed, and can we hold it back for a check?"
+- "Do tenants need different guardrail settings or their own redaction patterns?"
+- "What is the latency budget for the added checks, and is a blocked request better than a slow one?"
