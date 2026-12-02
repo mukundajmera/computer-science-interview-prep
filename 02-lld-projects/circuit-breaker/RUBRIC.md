@@ -23,3 +23,12 @@
 - **L6 (Senior):** Supports slow call thresholds, fallback decorators, and custom configurations. Clean API design. Explicitly avoids recording its own fast-fail rejections as backend errors.
 - **L5 (Mid):** Supports basic features. Mentions fallbacks but might tightly couple them to the core logic.
 - **L4 (Beginner):** Hardcoded configurations, missing key features like fallbacks.
+
+## Cross-links
+- [Problem](./PROBLEM.md)
+- [Approach](./APPROACH.md)
+- [Design](./DESIGN.md)
+- [Follow-ups](./FOLLOW-UPS.md)
+- [Pitfalls](./PITFALLS.md)
+- [Strong answer](./STRONG-ANSWER.md)
+- [Code walkthrough](./CODE-WALKTHROUGH.md)
