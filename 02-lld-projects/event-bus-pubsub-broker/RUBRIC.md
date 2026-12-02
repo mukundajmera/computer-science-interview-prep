@@ -26,3 +26,12 @@
 ## 5. Code Quality and Testing (10%)
 - **[ ] Readability**: Is the code clean, well-named, and easy to follow?
 - **[ ] Testing**: Are there comprehensive tests demonstrating pub-sub, consumer groups, and thread safety? (Tests must pass).
+
+## Cross-links
+- [Problem](./PROBLEM.md)
+- [Approach](./APPROACH.md)
+- [Design](./DESIGN.md)
+- [Follow-ups](./FOLLOW-UPS.md)
+- [Pitfalls](./PITFALLS.md)
+- [Strong answer](./STRONG-ANSWER.md)
+- [Code walkthrough](./CODE-WALKTHROUGH.md)
