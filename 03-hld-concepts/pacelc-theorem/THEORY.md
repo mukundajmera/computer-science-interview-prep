@@ -152,3 +152,7 @@ For PA/EL systems, monitoring must include tracking replication lag. Measuring t
 ### Evolving Architectures
 
 As systems scale and business requirements evolve, an organization might migrate from one PACELC quadrant to another. A startup might initially choose a PA/EL system for its speed of development and high availability, only to later migrate critical financial components to a PC/EC system as the complexity and criticality of transactions increase. This evolution highlights that PACELC choices are not static, but rather strategic decisions that must be re-evaluated as the application and its user base grow.
+
+## 📊 Diagrams
+
+- [PACELC quadrant](./diagrams/pacelc-quadrant.mmd) - systems placed by their partition choice (A or C) and their latency-or-consistency choice otherwise.

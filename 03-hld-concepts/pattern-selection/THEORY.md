@@ -132,3 +132,7 @@ flowchart TD
     Q5 -- Yes --> Queue[Use Message Queue + Workers]
     Q5 -- No --> Shard[Use Database Sharding]
 ```
+
+## 📊 Diagrams
+
+The decision flow in this document is an inline Mermaid block.

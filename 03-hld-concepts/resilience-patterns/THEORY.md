@@ -63,3 +63,8 @@ For massive scale, traditional bulkheads are extended into bounded cell architec
 3. Why is Full Jitter often preferred over Decorrelated Jitter in highly concurrent systems?
 4. How do you implement distributed circuit breakers across multiple instances of a microservice?
 5. Describe the interaction between a Circuit Breaker and a Load Balancer.
+
+## 📊 Diagrams
+
+- [Circuit breaker](./diagrams/circuit-breaker.mmd) - closed, open and half-open states.
+- [Bulkhead](./diagrams/bulkhead.mmd) - separate resource pools so one failing dependency cannot starve the rest.

@@ -78,3 +78,8 @@ If Redis goes down or a network partition occurs, the Gateways can gracefully de
 - **Local Rate Limiting Only**: Gateways can fall back to strictly enforcing a lower, local rate limit based on their fair share of the global limit (e.g., if Global Limit is 10k and there are 100 Gateways, enforce a local limit of 100).
 
 This hybrid architecture (Local Memory + Global Redis) balances strict correctness with ultra-low latency and high availability.
+
+## 📊 Diagrams
+
+- [Sliding-window counter](./sliding-window-counter.mmd) - how a window is approximated from two counters.
+- [Local memory batching](./local-memory-batching.mmd) - nodes count locally and sync to the shared store in batches.

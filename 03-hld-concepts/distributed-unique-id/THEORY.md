@@ -113,3 +113,7 @@ Hardcoding `workerId` in config files is an operational nightmare. Instead, we u
 ## Cross-links
 - [INTERVIEW-QA.md](./INTERVIEW-QA.md)
 - [Snowflake Bit Layout Diagram](./diagrams/snowflake-bit-layout.mmd)
+
+## 📊 Diagrams
+
+- [Snowflake bit layout](./diagrams/snowflake-bit-layout.mmd) - timestamp, machine and sequence fields of a 64-bit ID.

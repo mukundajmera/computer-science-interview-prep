@@ -937,3 +937,6 @@ table.update(
 
 ---
 
+## 📊 Diagrams
+
+- [Write path and compaction](./diagrams/write-path-compaction.mmd) - how an LSM-style store absorbs writes and compacts them later.
