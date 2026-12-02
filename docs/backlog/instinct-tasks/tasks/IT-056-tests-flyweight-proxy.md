@@ -36,7 +36,7 @@ Current tests to copy the style from: the `tests/` folder next to each track fol
 6. Do not change production code. If a test finds a real bug, report it under follow-ups and write the test so it passes on current behaviour.
 
 **Rules that apply to every task (read before you start).**
-- Work only in the allowed files. Do not edit `.github/workflows/`, `scripts/`, `resources/templates/`, `04-hld-projects/DESIGN-TEMPLATE.md`, any `AGENTS.md`, or any file not listed. A separate final task lowers the CI baselines.
+- Work only in the allowed files. Do not edit `.github/workflows/` (only task IT-900 may), `scripts/`, `resources/templates/`, `04-hld-projects/DESIGN-TEMPLATE.md`, any `AGENTS.md`, or any file not listed. Task IT-900 lowers the CI baselines after everything else is merged.
 - Content must be original prose or code you write. No text copied from paid courses, books, blogs or other sites. No invented benchmark numbers, no fake sources or URLs. Worked numbers must be simple arithmetic you show.
 - Java is 11+ with no external libraries. Python is 3.8+ with the standard library only (no `list[int]`, no `X | Y` types, no `match`, no walrus-heavy code). Tests are plain `main`-method tests in Java and `unittest`/`pytest` style in Python, like the tests already in the same unit.
 - Keep Java and Python behaviour the same wherever a unit has both.
@@ -46,16 +46,22 @@ Current tests to copy the style from: the `tests/` folder next to each track fol
 - Do not run `git add -A` blindly; check `git status --short` and stage only allowed files.
 
 ## Acceptance checks (run from the repo root, paste real output into the PR body)
-1. `python3 -B scripts/check_version_tracks.py | grep -E '01\-design\-patterns/structural/flyweight|01\-design\-patterns/structural/proxy'` -> no `TESTS` line for the listed units (except any you reported as exact copies).
-2. Python: `python3 -B -m unittest discover -s <unit>/python/tests` for each unit -> all pass. (Set `PYTHONDONTWRITEBYTECODE=1`.)
-3. Java: `javac -d /tmp/out <unit>/java/v*/*.java <unit>/java/tests/*.java && java -cp /tmp/out <TestClass>` for each new test class -> `All tests passed.` or the unit's own success line.
-4. `python3 -B scripts/run_python_tests.py` -> no failed folder. `python3 -B scripts/check_java_all_compile.py` -> exit 0.
-1. `python3 -B scripts/check_markdown_links.py` -> ends without an error.
-2. `git diff --name-only main...HEAD -- '*.md' | xargs -r python3 -B scripts/check_readability_style.py` -> `readability-style: ok`.
-3. `python3 -B scripts/check_content_inventory.py` -> `content-inventory: ok`.
-4. `python3 -B scripts/check_genai_currentness.py` -> `genai-currentness: ok` (avoid the words price, pricing, cost per and credits in GenAI docs).
-5. `python3 -B scripts/check_repo_smoke.py` -> every line is PASS.
-6. `git diff --stat main...HEAD` -> only the allowed files.
+
+Task checks:
+
+T1. `python3 -B scripts/check_version_tracks.py | grep -E '01\-design\-patterns/structural/flyweight|01\-design\-patterns/structural/proxy'` -> no `TESTS` line for the listed units (except any you reported as exact copies).
+T2. Python: `python3 -B -m unittest discover -s <unit>/python/tests` for each unit -> all pass. (Set `PYTHONDONTWRITEBYTECODE=1`.)
+T3. Java, one version folder at a time (version folders can reuse class names, so never compile v1, v2 and v3 together): find the test class with `grep -l 'static void main' <unit>/java/tests/*.java`, then for each new test: `javac -d /tmp/out_<ver> <unit>/java/<version folder>/*.java <unit>/java/tests/<File>.java && java -cp /tmp/out_<ver> <ClassName>` -> the test's success line (usually `All tests passed.`), no exception.
+T4. `python3 -B scripts/run_python_tests.py` -> no failed folder. `python3 -B scripts/check_java_all_compile.py` -> exit 0.
+
+Common checks (run these as well as the task checks above):
+
+C1. `python3 -B scripts/check_markdown_links.py` -> ends without an error.
+C2. `git diff --name-only origin/main...HEAD -- '*.md' | xargs -r python3 -B scripts/check_readability_style.py` -> `readability-style: ok`.
+C3. `python3 -B scripts/check_content_inventory.py` -> `content-inventory: ok`.
+C4. `python3 -B scripts/check_genai_currentness.py` -> `genai-currentness: ok` (avoid the words price, pricing, cost per and credits in GenAI docs).
+C5. `python3 -B scripts/check_repo_smoke.py` -> every line is PASS.
+C6. `git diff --stat origin/main...HEAD` -> only the allowed files.
 
 ## Done when
 Every listed track has tests that fail if the track's behaviour breaks, and all tests pass.

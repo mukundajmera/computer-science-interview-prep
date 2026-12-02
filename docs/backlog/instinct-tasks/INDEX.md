@@ -10,7 +10,7 @@ Generated from the live checker output on `main` after PRs 319, 320, 354 and 356
 | IT-004 | docs | M | none | Add the missing standard headings to notification-service, online-auction, realtime-metrics-platform, social-graph-engine-tao | [file](tasks/IT-004-headings-notification-service-online-auc.md) |
 | IT-005 | docs | M | none | Add the missing standard headings to social-post-search, unique-id-generator, url-shortener, video-streaming | [file](tasks/IT-005-headings-social-post-search-unique-id-ge.md) |
 | IT-006 | docs | M | none | Add the missing standard headings to inference-serving-platform, llm-eval-benchmark-platform | [file](tasks/IT-006-headings-inference-serving-platform-llm-.md) |
-| IT-007 | docs | M | none | Deepen 7 thin docs in ad-click-aggregator, amazon-locker, api-gateway-middleware, api-gateway, atm-system | [file](tasks/IT-007-deepen-ad-click-aggregator-amazon-locker.md) |
+| IT-007 | docs | M | none | Deepen 6 thin docs in ad-click-aggregator, amazon-locker, api-gateway, atm-system | [file](tasks/IT-007-deepen-ad-click-aggregator-amazon-locker.md) |
 | IT-008 | docs | M | none | Deepen 7 thin docs in car-rental, circuit-breaker, connect-four | [file](tasks/IT-008-deepen-car-rental-circuit-breaker.md) |
 | IT-009 | docs | M | none | Deepen 6 thin docs in deck-of-cards, distributed-counter, dynamic-config-feature-flag | [file](tasks/IT-009-deepen-deck-of-cards-distributed-counter.md) |
 | IT-010 | docs | M | none | Deepen 8 thin docs in dynamic-config-service, elevator-system, event-bus-pubsub-broker | [file](tasks/IT-010-deepen-dynamic-config-service-elevator-s.md) |
@@ -49,8 +49,8 @@ Generated from the live checker output on `main` after PRs 319, 320, 354 and 356
 | IT-043 | docs | M | none | Deepen 7 thin docs in agentic-workflow-orchestrator, ai-coding-copilot, document-qa-rag, fine-tuning-pipeline, llm-inference-serving-engine | [file](tasks/IT-043-deepen-agentic-workflow-orchestrator-ai-.md) |
 | IT-044 | docs | M | none | Deepen 7 thin docs in multi-tenant-enterprise-rag, recommendation-feature-store, semantic-retrieval-platform | [file](tasks/IT-044-deepen-multi-tenant-enterprise-rag-recom.md) |
 | IT-045 | docs | M | none | Deepen 5 thin docs in text-to-sql-assistant | [file](tasks/IT-045-deepen-text-to-sql-assistant.md) |
-| IT-046 | docs | M | the thin-doc tasks (IT) for the same folders, if still open | Replace 8 repeated paragraphs in ad-click-aggregator, bot-detection, brokerage-platform, collaborative-doc-editor... | [file](tasks/IT-046-dedupe-ad-click-aggregator-bot-detection.md) |
-| IT-047 | docs | M | the thin-doc tasks (IT) for the same folders, if still open | Replace 6 repeated paragraphs in 01-llm-lld-projects, ecommerce-backend, file-storage, lld-amazon-locker.md... | [file](tasks/IT-047-dedupe-01-llm-lld-projects-ecommerce-bac.md) |
+| IT-046 | docs | M | none | Replace 8 repeated paragraphs in ad-click-aggregator, bot-detection, brokerage-platform, collaborative-doc-editor... | [file](tasks/IT-046-dedupe-ad-click-aggregator-bot-detection.md) |
+| IT-047 | docs | M | none | Replace 6 repeated paragraphs in 01-llm-lld-projects, ecommerce-backend, file-storage, lld-amazon-locker.md... | [file](tasks/IT-047-dedupe-01-llm-lld-projects-ecommerce-bac.md) |
 | IT-048 | docs | L | none | Remove 160 repeated filler paragraphs from the ai-search-engine pack | [file](tasks/IT-048-ai-search-engine-padding.md) |
 | IT-049 | test | M | none | Add tests for the v2 and v3 tracks of chain-of-responsibility, command, interpreter | [file](tasks/IT-049-tests-chain-of-responsibility-command.md) |
 | IT-050 | test | M | none | Add tests for the v2 and v3 tracks of iterator, mediator, memento | [file](tasks/IT-050-tests-iterator-mediator.md) |
@@ -83,42 +83,42 @@ Generated from the live checker output on `main` after PRs 319, 320, 354 and 356
 | IT-077 | test | M | none | Add tests for the v2 and v3 tracks of quick-commerce-delivery, realtime-metrics-platform, ride-sharing | [file](tasks/IT-077-tests-quick-commerce-delivery-realtime-m.md) |
 | IT-078 | test | M | none | Add tests for the v2 and v3 tracks of social-post-search, ticketing-platform, url-shortener | [file](tasks/IT-078-tests-social-post-search-ticketing-platf.md) |
 | IT-079 | test | M | none | Add tests for the v2 and v3 tracks of video-streaming | [file](tasks/IT-079-tests-video-streaming.md) |
-| IT-080 | feat | L | none | Add the missing v2 and v3 code tracks to api-design | [file](tasks/IT-080-tracks-api-design.md) |
-| IT-081 | feat | L | none | Add the missing v2 and v3 code tracks to cap-theorem | [file](tasks/IT-081-tracks-cap-theorem.md) |
-| IT-082 | feat | L | none | Add the missing v2 and v3 code tracks to cassandra | [file](tasks/IT-082-tracks-cassandra.md) |
-| IT-083 | feat | L | none | Add the missing v2 and v3 code tracks to data-partitioning | [file](tasks/IT-083-tracks-data-partitioning.md) |
-| IT-084 | feat | L | none | Add the missing v2 and v3 code tracks to distributed-coordination | [file](tasks/IT-084-tracks-distributed-coordination.md) |
-| IT-085 | feat | L | none | Add the missing v2 and v3 code tracks to distributed-transactions | [file](tasks/IT-085-tracks-distributed-transactions.md) |
-| IT-086 | feat | L | none | Add the missing v2 and v3 code tracks to dns | [file](tasks/IT-086-tracks-dns.md) |
-| IT-087 | feat | L | none | Add the missing v2 and v3 code tracks to dynamodb | [file](tasks/IT-087-tracks-dynamodb.md) |
-| IT-088 | feat | L | none | Add the missing v2 and v3 code tracks to elasticsearch | [file](tasks/IT-088-tracks-elasticsearch.md) |
-| IT-089 | feat | L | none | Add the missing v2 and v3 code tracks to flink | [file](tasks/IT-089-tracks-flink.md) |
-| IT-090 | feat | L | none | Add the missing v2 and v3 code tracks to idempotency | [file](tasks/IT-090-tracks-idempotency.md) |
-| IT-091 | feat | L | none | Add the missing v2 and v3 code tracks to large-blob-handling | [file](tasks/IT-091-tracks-large-blob-handling.md) |
-| IT-092 | feat | L | none | Add the missing v2 and v3 code tracks to long-running-tasks | [file](tasks/IT-092-tracks-long-running-tasks.md) |
-| IT-093 | feat | L | none | Add the missing v2 and v3 code tracks to message-queue-evolution | [file](tasks/IT-093-tracks-message-queue-evolution.md) |
-| IT-094 | feat | L | none | Add the missing v2 and v3 code tracks to mongodb | [file](tasks/IT-094-tracks-mongodb.md) |
-| IT-095 | feat | L | none | Add the missing v2 and v3 code tracks to mysql | [file](tasks/IT-095-tracks-mysql.md) |
-| IT-096 | feat | L | none | Add the missing v2 and v3 code tracks to nosql-databases | [file](tasks/IT-096-tracks-nosql-databases.md) |
-| IT-097 | feat | L | none | Add the missing v2 and v3 code tracks to read-scaling | [file](tasks/IT-097-tracks-read-scaling.md) |
-| IT-098 | feat | L | none | Add the missing v2 and v3 code tracks to relational-databases | [file](tasks/IT-098-tracks-relational-databases.md) |
-| IT-099 | feat | L | none | Add the missing v2 and v3 code tracks to search-systems | [file](tasks/IT-099-tracks-search-systems.md) |
-| IT-100 | feat | L | none | Add the missing v2 and v3 code tracks to sql-fundamentals | [file](tasks/IT-100-tracks-sql-fundamentals.md) |
-| IT-101 | feat | L | none | Add the missing v2 and v3 code tracks to sql-vs-nosql | [file](tasks/IT-101-tracks-sql-vs-nosql.md) |
-| IT-102 | feat | L | none | Add the missing v2 and v3 code tracks to stream-processing | [file](tasks/IT-102-tracks-stream-processing.md) |
-| IT-103 | feat | L | none | Add the missing v2 and v3 code tracks to websockets | [file](tasks/IT-103-tracks-websockets.md) |
-| IT-104 | feat | L | none | Add the missing v2 and v3 code tracks to write-scaling | [file](tasks/IT-104-tracks-write-scaling.md) |
-| IT-105 | feat | L | none | Add the missing v2 and v3 code tracks to zookeeper | [file](tasks/IT-105-tracks-zookeeper.md) |
-| IT-106 | feat | L | none | Add the missing v2 and v3 code tracks to distributed-workflow-orchestrator | [file](tasks/IT-106-tracks-distributed-workflow-orchestrator.md) |
-| IT-107 | feat | L | none | Add the missing v2 and v3 code tracks to vector-databases | [file](tasks/IT-107-tracks-vector-databases.md) |
-| IT-108 | feat | L | none | Add the missing v2 and v3 code tracks to examples | [file](tasks/IT-108-tracks-examples.md) |
-| IT-109 | feat | L | none | Add the missing v2 and v3 code tracks to ai-search-engine | [file](tasks/IT-109-tracks-ai-search-engine.md) |
-| IT-110 | feat | L | none | Add the missing v2 and v3 code tracks to fine-tuning-pipeline | [file](tasks/IT-110-tracks-fine-tuning-pipeline.md) |
-| IT-111 | feat | L | none | Add the missing v2 and v3 code tracks to inference-serving-platform | [file](tasks/IT-111-tracks-inference-serving-platform.md) |
-| IT-112 | feat | L | none | Add the missing v2 and v3 code tracks to llm-eval-benchmark-platform | [file](tasks/IT-112-tracks-llm-eval-benchmark-platform.md) |
-| IT-113 | feat | L | none | Add the missing v2 and v3 code tracks to recommendation-feature-store | [file](tasks/IT-113-tracks-recommendation-feature-store.md) |
-| IT-114 | feat | L | none | Add the missing v2 and v3 code tracks to text-to-sql-assistant | [file](tasks/IT-114-tracks-text-to-sql-assistant.md) |
-| IT-115 | feat | L | none | Add the missing v2 and v3 code tracks to voice-assistant | [file](tasks/IT-115-tracks-voice-assistant.md) |
-| IT-900 | chore | S | all other IT tasks merged | Lower the CI ratchet baselines to the live counts | [file](tasks/IT-900-lower-baselines.md) |
+| IT-080 | feat | L | none (if a `tests` task for the same unit is open, merge it first) | Add the missing v2 and v3 code tracks to api-design | [file](tasks/IT-080-tracks-api-design.md) |
+| IT-081 | feat | L | none (if a `tests` task for the same unit is open, merge it first) | Add the missing v2 and v3 code tracks to cap-theorem | [file](tasks/IT-081-tracks-cap-theorem.md) |
+| IT-082 | feat | L | none (if a `tests` task for the same unit is open, merge it first) | Add the missing v2 and v3 code tracks to cassandra | [file](tasks/IT-082-tracks-cassandra.md) |
+| IT-083 | feat | L | none (if a `tests` task for the same unit is open, merge it first) | Add the missing v2 and v3 code tracks to data-partitioning | [file](tasks/IT-083-tracks-data-partitioning.md) |
+| IT-084 | feat | L | none (if a `tests` task for the same unit is open, merge it first) | Add the missing v2 and v3 code tracks to distributed-coordination | [file](tasks/IT-084-tracks-distributed-coordination.md) |
+| IT-085 | feat | L | none (if a `tests` task for the same unit is open, merge it first) | Add the missing v2 and v3 code tracks to distributed-transactions | [file](tasks/IT-085-tracks-distributed-transactions.md) |
+| IT-086 | feat | L | none (if a `tests` task for the same unit is open, merge it first) | Add the missing v2 and v3 code tracks to dns | [file](tasks/IT-086-tracks-dns.md) |
+| IT-087 | feat | L | none (if a `tests` task for the same unit is open, merge it first) | Add the missing v2 and v3 code tracks to dynamodb | [file](tasks/IT-087-tracks-dynamodb.md) |
+| IT-088 | feat | L | none (if a `tests` task for the same unit is open, merge it first) | Add the missing v2 and v3 code tracks to elasticsearch | [file](tasks/IT-088-tracks-elasticsearch.md) |
+| IT-089 | feat | L | none (if a `tests` task for the same unit is open, merge it first) | Add the missing v2 and v3 code tracks to flink | [file](tasks/IT-089-tracks-flink.md) |
+| IT-090 | feat | L | none (if a `tests` task for the same unit is open, merge it first) | Add the missing v2 and v3 code tracks to idempotency | [file](tasks/IT-090-tracks-idempotency.md) |
+| IT-091 | feat | L | none (if a `tests` task for the same unit is open, merge it first) | Add the missing v2 and v3 code tracks to large-blob-handling | [file](tasks/IT-091-tracks-large-blob-handling.md) |
+| IT-092 | feat | L | none (if a `tests` task for the same unit is open, merge it first) | Add the missing v2 and v3 code tracks to long-running-tasks | [file](tasks/IT-092-tracks-long-running-tasks.md) |
+| IT-093 | feat | L | none (if a `tests` task for the same unit is open, merge it first) | Add the missing v2 and v3 code tracks to message-queue-evolution | [file](tasks/IT-093-tracks-message-queue-evolution.md) |
+| IT-094 | feat | L | none (if a `tests` task for the same unit is open, merge it first) | Add the missing v2 and v3 code tracks to mongodb | [file](tasks/IT-094-tracks-mongodb.md) |
+| IT-095 | feat | L | none (if a `tests` task for the same unit is open, merge it first) | Add the missing v2 and v3 code tracks to mysql | [file](tasks/IT-095-tracks-mysql.md) |
+| IT-096 | feat | L | none (if a `tests` task for the same unit is open, merge it first) | Add the missing v2 and v3 code tracks to nosql-databases | [file](tasks/IT-096-tracks-nosql-databases.md) |
+| IT-097 | feat | L | none (if a `tests` task for the same unit is open, merge it first) | Add the missing v2 and v3 code tracks to read-scaling | [file](tasks/IT-097-tracks-read-scaling.md) |
+| IT-098 | feat | L | none (if a `tests` task for the same unit is open, merge it first) | Add the missing v2 and v3 code tracks to relational-databases | [file](tasks/IT-098-tracks-relational-databases.md) |
+| IT-099 | feat | L | none (if a `tests` task for the same unit is open, merge it first) | Add the missing v2 and v3 code tracks to search-systems | [file](tasks/IT-099-tracks-search-systems.md) |
+| IT-100 | feat | L | none (if a `tests` task for the same unit is open, merge it first) | Add the missing v2 and v3 code tracks to sql-fundamentals | [file](tasks/IT-100-tracks-sql-fundamentals.md) |
+| IT-101 | feat | L | none (if a `tests` task for the same unit is open, merge it first) | Add the missing v2 and v3 code tracks to sql-vs-nosql | [file](tasks/IT-101-tracks-sql-vs-nosql.md) |
+| IT-102 | feat | L | none (if a `tests` task for the same unit is open, merge it first) | Add the missing v2 and v3 code tracks to stream-processing | [file](tasks/IT-102-tracks-stream-processing.md) |
+| IT-103 | feat | L | none (if a `tests` task for the same unit is open, merge it first) | Add the missing v2 and v3 code tracks to websockets | [file](tasks/IT-103-tracks-websockets.md) |
+| IT-104 | feat | L | none (if a `tests` task for the same unit is open, merge it first) | Add the missing v2 and v3 code tracks to write-scaling | [file](tasks/IT-104-tracks-write-scaling.md) |
+| IT-105 | feat | L | none (if a `tests` task for the same unit is open, merge it first) | Add the missing v2 and v3 code tracks to zookeeper | [file](tasks/IT-105-tracks-zookeeper.md) |
+| IT-106 | feat | L | none (if a `tests` task for the same unit is open, merge it first) | Add the missing v2 and v3 code tracks to distributed-workflow-orchestrator | [file](tasks/IT-106-tracks-distributed-workflow-orchestrator.md) |
+| IT-107 | feat | L | none (if a `tests` task for the same unit is open, merge it first) | Add the missing v2 and v3 code tracks to vector-databases | [file](tasks/IT-107-tracks-vector-databases.md) |
+| IT-108 | feat | L | none (if a `tests` task for the same unit is open, merge it first) | Add the missing v2 and v3 code tracks to examples | [file](tasks/IT-108-tracks-examples.md) |
+| IT-109 | feat | L | none (if a `tests` task for the same unit is open, merge it first) | Add the missing v2 and v3 code tracks to ai-search-engine | [file](tasks/IT-109-tracks-ai-search-engine.md) |
+| IT-110 | feat | L | none (if a `tests` task for the same unit is open, merge it first) | Add the missing v2 and v3 code tracks to fine-tuning-pipeline | [file](tasks/IT-110-tracks-fine-tuning-pipeline.md) |
+| IT-111 | feat | L | none (if a `tests` task for the same unit is open, merge it first) | Add the missing v2 and v3 code tracks to inference-serving-platform | [file](tasks/IT-111-tracks-inference-serving-platform.md) |
+| IT-112 | feat | L | none (if a `tests` task for the same unit is open, merge it first) | Add the missing v2 and v3 code tracks to llm-eval-benchmark-platform | [file](tasks/IT-112-tracks-llm-eval-benchmark-platform.md) |
+| IT-113 | feat | L | none (if a `tests` task for the same unit is open, merge it first) | Add the missing v2 and v3 code tracks to recommendation-feature-store | [file](tasks/IT-113-tracks-recommendation-feature-store.md) |
+| IT-114 | feat | L | none (if a `tests` task for the same unit is open, merge it first) | Add the missing v2 and v3 code tracks to text-to-sql-assistant | [file](tasks/IT-114-tracks-text-to-sql-assistant.md) |
+| IT-115 | feat | L | none (if a `tests` task for the same unit is open, merge it first) | Add the missing v2 and v3 code tracks to voice-assistant | [file](tasks/IT-115-tracks-voice-assistant.md) |
+| IT-900 | chore | S | every other IT task merged, and PRs 366 and 367 merged | Lower the CI ratchet baselines to the live counts | [file](tasks/IT-900-lower-baselines.md) |
 
 Held for an owner decision (not tasks): `02-lld-projects/api-gateway-middleware`, `02-lld-projects/circuit-breaker-engine`.

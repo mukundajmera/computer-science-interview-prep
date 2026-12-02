@@ -29,18 +29,18 @@ Docs below the floor (live output of `python3 -B scripts/check_doc_depth.py` for
 - `04-hld-projects/quick-commerce-delivery/PITFALLS.md`: 163 words now, floor 400, so add at least 237 words (aim for 297 more). Cover: 6 to 10 concrete mistakes: what goes wrong, why a candidate makes the mistake, how to notice it, the fix.
 - `04-hld-projects/quick-commerce-delivery/PROBLEM.md`: 382 words now, floor 400, so add at least 18 words (aim for 78 more). Cover: scope, users, numbered functional requirements, non-functional targets, constraints, what is out of scope, two or three concrete example scenarios.
 - `04-hld-projects/quick-commerce-delivery/RUBRIC.md`: 304 words now, floor 400, so add at least 96 words (aim for 156 more). Cover: scoring criteria with what a weak, solid and strong answer looks like for each criterion.
-- Read first: `04-hld-projects/quick-commerce-delivery/README.md`, and the other docs and the code in this folder.
+- Read first (these exist): `04-hld-projects/quick-commerce-delivery/PROBLEM.md`, `04-hld-projects/quick-commerce-delivery/APPROACH.md`, `04-hld-projects/quick-commerce-delivery/DESIGN.md`, `04-hld-projects/quick-commerce-delivery/STRONG-ANSWER.md`, `04-hld-projects/quick-commerce-delivery/java`, `04-hld-projects/quick-commerce-delivery/python`.
 
 ### `04-hld-projects/realtime-gaming-leaderboard`
 - `04-hld-projects/realtime-gaming-leaderboard/PROBLEM.md`: 299 words now, floor 400, so add at least 101 words (aim for 161 more). Cover: scope, users, numbered functional requirements, non-functional targets, constraints, what is out of scope, two or three concrete example scenarios.
 - `04-hld-projects/realtime-gaming-leaderboard/RUBRIC.md`: 371 words now, floor 400, so add at least 29 words (aim for 89 more). Cover: scoring criteria with what a weak, solid and strong answer looks like for each criterion.
-- Read first: `04-hld-projects/realtime-gaming-leaderboard/README.md`, and the other docs and the code in this folder.
+- Read first (these exist): `04-hld-projects/realtime-gaming-leaderboard/PROBLEM.md`, `04-hld-projects/realtime-gaming-leaderboard/APPROACH.md`, `04-hld-projects/realtime-gaming-leaderboard/DESIGN.md`, `04-hld-projects/realtime-gaming-leaderboard/STRONG-ANSWER.md`, `04-hld-projects/realtime-gaming-leaderboard/java`, `04-hld-projects/realtime-gaming-leaderboard/python`.
 
 ### `04-hld-projects/realtime-metrics-platform`
 - `04-hld-projects/realtime-metrics-platform/PITFALLS.md`: 141 words now, floor 400, so add at least 259 words (aim for 319 more). Cover: 6 to 10 concrete mistakes: what goes wrong, why a candidate makes the mistake, how to notice it, the fix.
 - `04-hld-projects/realtime-metrics-platform/PROBLEM.md`: 244 words now, floor 400, so add at least 156 words (aim for 216 more). Cover: scope, users, numbered functional requirements, non-functional targets, constraints, what is out of scope, two or three concrete example scenarios.
 - `04-hld-projects/realtime-metrics-platform/RUBRIC.md`: 190 words now, floor 400, so add at least 210 words (aim for 270 more). Cover: scoring criteria with what a weak, solid and strong answer looks like for each criterion.
-- Read first: `04-hld-projects/realtime-metrics-platform/README.md`, and the other docs and the code in this folder.
+- Read first (these exist): `04-hld-projects/realtime-metrics-platform/PROBLEM.md`, `04-hld-projects/realtime-metrics-platform/APPROACH.md`, `04-hld-projects/realtime-metrics-platform/DESIGN.md`, `04-hld-projects/realtime-metrics-platform/STRONG-ANSWER.md`, `04-hld-projects/realtime-metrics-platform/java`, `04-hld-projects/realtime-metrics-platform/python`.
 
 Checker source: `scripts/check_doc_depth.py`. Style reference: any doc of the same type in a unit that is not listed as thin, for example the same file name in `04-hld-projects/ad-click-aggregator` or a sibling unit you find with `ls`.
 
@@ -52,7 +52,7 @@ Checker source: `scripts/check_doc_depth.py`. Style reference: any doc of the sa
 5. Do not copy a paragraph from another doc. `check_doc_duplication` flags a paragraph of 40 words or more that appears in more than two docs.
 
 **Rules that apply to every task (read before you start).**
-- Work only in the allowed files. Do not edit `.github/workflows/`, `scripts/`, `resources/templates/`, `04-hld-projects/DESIGN-TEMPLATE.md`, any `AGENTS.md`, or any file not listed. A separate final task lowers the CI baselines.
+- Work only in the allowed files. Do not edit `.github/workflows/` (only task IT-900 may), `scripts/`, `resources/templates/`, `04-hld-projects/DESIGN-TEMPLATE.md`, any `AGENTS.md`, or any file not listed. Task IT-900 lowers the CI baselines after everything else is merged.
 - Content must be original prose or code you write. No text copied from paid courses, books, blogs or other sites. No invented benchmark numbers, no fake sources or URLs. Worked numbers must be simple arithmetic you show.
 - Java is 11+ with no external libraries. Python is 3.8+ with the standard library only (no `list[int]`, no `X | Y` types, no `match`, no walrus-heavy code). Tests are plain `main`-method tests in Java and `unittest`/`pytest` style in Python, like the tests already in the same unit.
 - Keep Java and Python behaviour the same wherever a unit has both.
@@ -62,14 +62,20 @@ Checker source: `scripts/check_doc_depth.py`. Style reference: any doc of the sa
 - Do not run `git add -A` blindly; check `git status --short` and stage only allowed files.
 
 ## Acceptance checks (run from the repo root, paste real output into the PR body)
-1. `python3 -B scripts/check_doc_depth.py | grep -E '04\-hld\-projects/quick\-commerce\-delivery/PITFALLS\.md|04\-hld\-projects/quick\-commerce\-delivery/PROBLEM\.md|04\-hld\-projects/quick\-commerce\-delivery/RUBRIC\.md|04\-hld\-projects/realtime\-gaming\-leaderboard/PROBLEM\.md|04\-hld\-projects/realtime\-gaming\-leaderboard/RUBRIC\.md|04\-hld\-projects/realtime\-metrics\-platform/PITFALLS\.md|04\-hld\-projects/realtime\-metrics\-platform/PROBLEM\.md|04\-hld\-projects/realtime\-metrics\-platform/RUBRIC\.md'` -> no output.
-2. `python3 -B scripts/check_doc_duplication.py | tail -1` -> the repeated-paragraph count is not higher than before your change.
-1. `python3 -B scripts/check_markdown_links.py` -> ends without an error.
-2. `git diff --name-only main...HEAD -- '*.md' | xargs -r python3 -B scripts/check_readability_style.py` -> `readability-style: ok`.
-3. `python3 -B scripts/check_content_inventory.py` -> `content-inventory: ok`.
-4. `python3 -B scripts/check_genai_currentness.py` -> `genai-currentness: ok` (avoid the words price, pricing, cost per and credits in GenAI docs).
-5. `python3 -B scripts/check_repo_smoke.py` -> every line is PASS.
-6. `git diff --stat main...HEAD` -> only the allowed files.
+
+Task checks:
+
+T1. `python3 -B scripts/check_doc_depth.py | grep -E '04\-hld\-projects/quick\-commerce\-delivery/PITFALLS\.md|04\-hld\-projects/quick\-commerce\-delivery/PROBLEM\.md|04\-hld\-projects/quick\-commerce\-delivery/RUBRIC\.md|04\-hld\-projects/realtime\-gaming\-leaderboard/PROBLEM\.md|04\-hld\-projects/realtime\-gaming\-leaderboard/RUBRIC\.md|04\-hld\-projects/realtime\-metrics\-platform/PITFALLS\.md|04\-hld\-projects/realtime\-metrics\-platform/PROBLEM\.md|04\-hld\-projects/realtime\-metrics\-platform/RUBRIC\.md'` -> no output.
+T2. `python3 -B scripts/check_doc_duplication.py | grep -E '04\-hld\-projects/quick\-commerce\-delivery/PITFALLS\.md|04\-hld\-projects/quick\-commerce\-delivery/PROBLEM\.md|04\-hld\-projects/quick\-commerce\-delivery/RUBRIC\.md|04\-hld\-projects/realtime\-gaming\-leaderboard/PROBLEM\.md|04\-hld\-projects/realtime\-gaming\-leaderboard/RUBRIC\.md|04\-hld\-projects/realtime\-metrics\-platform/PITFALLS\.md|04\-hld\-projects/realtime\-metrics\-platform/PROBLEM\.md|04\-hld\-projects/realtime\-metrics\-platform/RUBRIC\.md'` -> no output (do not create a new repeated paragraph in these files).
+
+Common checks (run these as well as the task checks above):
+
+C1. `python3 -B scripts/check_markdown_links.py` -> ends without an error.
+C2. `git diff --name-only origin/main...HEAD -- '*.md' | xargs -r python3 -B scripts/check_readability_style.py` -> `readability-style: ok`.
+C3. `python3 -B scripts/check_content_inventory.py` -> `content-inventory: ok`.
+C4. `python3 -B scripts/check_genai_currentness.py` -> `genai-currentness: ok` (avoid the words price, pricing, cost per and credits in GenAI docs).
+C5. `python3 -B scripts/check_repo_smoke.py` -> every line is PASS.
+C6. `git diff --stat origin/main...HEAD` -> only the allowed files.
 
 ## Done when
 Every listed doc is at or above its floor and passes the checks, with original content only.

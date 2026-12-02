@@ -27,18 +27,18 @@ Docs below the floor (live output of `python3 -B scripts/check_doc_depth.py` for
 ### `06-genai-systems/02-llm-hld-projects/multi-tenant-enterprise-rag`
 - `06-genai-systems/02-llm-hld-projects/multi-tenant-enterprise-rag/PITFALLS.md`: 225 words now, floor 400, so add at least 175 words (aim for 235 more). Cover: 6 to 10 concrete mistakes: what goes wrong, why a candidate makes the mistake, how to notice it, the fix.
 - `06-genai-systems/02-llm-hld-projects/multi-tenant-enterprise-rag/RUBRIC.md`: 160 words now, floor 400, so add at least 240 words (aim for 300 more). Cover: scoring criteria with what a weak, solid and strong answer looks like for each criterion.
-- Read first: `06-genai-systems/02-llm-hld-projects/multi-tenant-enterprise-rag/README.md`, and the other docs and the code in this folder.
+- Read first (these exist): `06-genai-systems/02-llm-hld-projects/multi-tenant-enterprise-rag/PROBLEM.md`, `06-genai-systems/02-llm-hld-projects/multi-tenant-enterprise-rag/APPROACH.md`, `06-genai-systems/02-llm-hld-projects/multi-tenant-enterprise-rag/DESIGN.md`, `06-genai-systems/02-llm-hld-projects/multi-tenant-enterprise-rag/STRONG-ANSWER.md`, `06-genai-systems/02-llm-hld-projects/multi-tenant-enterprise-rag/python`.
 
 ### `06-genai-systems/02-llm-hld-projects/recommendation-feature-store`
 - `06-genai-systems/02-llm-hld-projects/recommendation-feature-store/FOLLOW-UPS.md`: 294 words now, floor 400, so add at least 106 words (aim for 166 more). Cover: follow-up questions an interviewer asks next, each with a short strong-answer outline and the trade-off to name.
 - `06-genai-systems/02-llm-hld-projects/recommendation-feature-store/PITFALLS.md`: 316 words now, floor 400, so add at least 84 words (aim for 144 more). Cover: 6 to 10 concrete mistakes: what goes wrong, why a candidate makes the mistake, how to notice it, the fix.
 - `06-genai-systems/02-llm-hld-projects/recommendation-feature-store/PROBLEM.md`: 286 words now, floor 400, so add at least 114 words (aim for 174 more). Cover: scope, users, numbered functional requirements, non-functional targets, constraints, what is out of scope, two or three concrete example scenarios.
 - `06-genai-systems/02-llm-hld-projects/recommendation-feature-store/RUBRIC.md`: 258 words now, floor 400, so add at least 142 words (aim for 202 more). Cover: scoring criteria with what a weak, solid and strong answer looks like for each criterion.
-- Read first: `06-genai-systems/02-llm-hld-projects/recommendation-feature-store/README.md`, and the other docs and the code in this folder.
+- Read first (these exist): `06-genai-systems/02-llm-hld-projects/recommendation-feature-store/README.md`, `06-genai-systems/02-llm-hld-projects/recommendation-feature-store/PROBLEM.md`, `06-genai-systems/02-llm-hld-projects/recommendation-feature-store/APPROACH.md`, `06-genai-systems/02-llm-hld-projects/recommendation-feature-store/DESIGN.md`, `06-genai-systems/02-llm-hld-projects/recommendation-feature-store/STRONG-ANSWER.md`, `06-genai-systems/02-llm-hld-projects/recommendation-feature-store/python`.
 
 ### `06-genai-systems/02-llm-hld-projects/semantic-retrieval-platform`
 - `06-genai-systems/02-llm-hld-projects/semantic-retrieval-platform/RUBRIC.md`: 397 words now, floor 400, so add at least 3 words (aim for 63 more). Cover: scoring criteria with what a weak, solid and strong answer looks like for each criterion.
-- Read first: `06-genai-systems/02-llm-hld-projects/semantic-retrieval-platform/README.md`, and the other docs and the code in this folder.
+- Read first (these exist): `06-genai-systems/02-llm-hld-projects/semantic-retrieval-platform/PROBLEM.md`, `06-genai-systems/02-llm-hld-projects/semantic-retrieval-platform/APPROACH.md`, `06-genai-systems/02-llm-hld-projects/semantic-retrieval-platform/DESIGN.md`, `06-genai-systems/02-llm-hld-projects/semantic-retrieval-platform/python`.
 
 Checker source: `scripts/check_doc_depth.py`. Style reference: any doc of the same type in a unit that is not listed as thin, for example the same file name in `06-genai-systems/ad-click-aggregator` or a sibling unit you find with `ls`.
 
@@ -50,7 +50,7 @@ Checker source: `scripts/check_doc_depth.py`. Style reference: any doc of the sa
 5. Do not copy a paragraph from another doc. `check_doc_duplication` flags a paragraph of 40 words or more that appears in more than two docs.
 
 **Rules that apply to every task (read before you start).**
-- Work only in the allowed files. Do not edit `.github/workflows/`, `scripts/`, `resources/templates/`, `04-hld-projects/DESIGN-TEMPLATE.md`, any `AGENTS.md`, or any file not listed. A separate final task lowers the CI baselines.
+- Work only in the allowed files. Do not edit `.github/workflows/` (only task IT-900 may), `scripts/`, `resources/templates/`, `04-hld-projects/DESIGN-TEMPLATE.md`, any `AGENTS.md`, or any file not listed. Task IT-900 lowers the CI baselines after everything else is merged.
 - Content must be original prose or code you write. No text copied from paid courses, books, blogs or other sites. No invented benchmark numbers, no fake sources or URLs. Worked numbers must be simple arithmetic you show.
 - Java is 11+ with no external libraries. Python is 3.8+ with the standard library only (no `list[int]`, no `X | Y` types, no `match`, no walrus-heavy code). Tests are plain `main`-method tests in Java and `unittest`/`pytest` style in Python, like the tests already in the same unit.
 - Keep Java and Python behaviour the same wherever a unit has both.
@@ -60,14 +60,20 @@ Checker source: `scripts/check_doc_depth.py`. Style reference: any doc of the sa
 - Do not run `git add -A` blindly; check `git status --short` and stage only allowed files.
 
 ## Acceptance checks (run from the repo root, paste real output into the PR body)
-1. `python3 -B scripts/check_doc_depth.py | grep -E '06\-genai\-systems/02\-llm\-hld\-projects/multi\-tenant\-enterprise\-rag/PITFALLS\.md|06\-genai\-systems/02\-llm\-hld\-projects/multi\-tenant\-enterprise\-rag/RUBRIC\.md|06\-genai\-systems/02\-llm\-hld\-projects/recommendation\-feature\-store/FOLLOW\-UPS\.md|06\-genai\-systems/02\-llm\-hld\-projects/recommendation\-feature\-store/PITFALLS\.md|06\-genai\-systems/02\-llm\-hld\-projects/recommendation\-feature\-store/PROBLEM\.md|06\-genai\-systems/02\-llm\-hld\-projects/recommendation\-feature\-store/RUBRIC\.md|06\-genai\-systems/02\-llm\-hld\-projects/semantic\-retrieval\-platform/RUBRIC\.md'` -> no output.
-2. `python3 -B scripts/check_doc_duplication.py | tail -1` -> the repeated-paragraph count is not higher than before your change.
-1. `python3 -B scripts/check_markdown_links.py` -> ends without an error.
-2. `git diff --name-only main...HEAD -- '*.md' | xargs -r python3 -B scripts/check_readability_style.py` -> `readability-style: ok`.
-3. `python3 -B scripts/check_content_inventory.py` -> `content-inventory: ok`.
-4. `python3 -B scripts/check_genai_currentness.py` -> `genai-currentness: ok` (avoid the words price, pricing, cost per and credits in GenAI docs).
-5. `python3 -B scripts/check_repo_smoke.py` -> every line is PASS.
-6. `git diff --stat main...HEAD` -> only the allowed files.
+
+Task checks:
+
+T1. `python3 -B scripts/check_doc_depth.py | grep -E '06\-genai\-systems/02\-llm\-hld\-projects/multi\-tenant\-enterprise\-rag/PITFALLS\.md|06\-genai\-systems/02\-llm\-hld\-projects/multi\-tenant\-enterprise\-rag/RUBRIC\.md|06\-genai\-systems/02\-llm\-hld\-projects/recommendation\-feature\-store/FOLLOW\-UPS\.md|06\-genai\-systems/02\-llm\-hld\-projects/recommendation\-feature\-store/PITFALLS\.md|06\-genai\-systems/02\-llm\-hld\-projects/recommendation\-feature\-store/PROBLEM\.md|06\-genai\-systems/02\-llm\-hld\-projects/recommendation\-feature\-store/RUBRIC\.md|06\-genai\-systems/02\-llm\-hld\-projects/semantic\-retrieval\-platform/RUBRIC\.md'` -> no output.
+T2. `python3 -B scripts/check_doc_duplication.py | grep -E '06\-genai\-systems/02\-llm\-hld\-projects/multi\-tenant\-enterprise\-rag/PITFALLS\.md|06\-genai\-systems/02\-llm\-hld\-projects/multi\-tenant\-enterprise\-rag/RUBRIC\.md|06\-genai\-systems/02\-llm\-hld\-projects/recommendation\-feature\-store/FOLLOW\-UPS\.md|06\-genai\-systems/02\-llm\-hld\-projects/recommendation\-feature\-store/PITFALLS\.md|06\-genai\-systems/02\-llm\-hld\-projects/recommendation\-feature\-store/PROBLEM\.md|06\-genai\-systems/02\-llm\-hld\-projects/recommendation\-feature\-store/RUBRIC\.md|06\-genai\-systems/02\-llm\-hld\-projects/semantic\-retrieval\-platform/RUBRIC\.md'` -> no output (do not create a new repeated paragraph in these files).
+
+Common checks (run these as well as the task checks above):
+
+C1. `python3 -B scripts/check_markdown_links.py` -> ends without an error.
+C2. `git diff --name-only origin/main...HEAD -- '*.md' | xargs -r python3 -B scripts/check_readability_style.py` -> `readability-style: ok`.
+C3. `python3 -B scripts/check_content_inventory.py` -> `content-inventory: ok`.
+C4. `python3 -B scripts/check_genai_currentness.py` -> `genai-currentness: ok` (avoid the words price, pricing, cost per and credits in GenAI docs).
+C5. `python3 -B scripts/check_repo_smoke.py` -> every line is PASS.
+C6. `git diff --stat origin/main...HEAD` -> only the allowed files.
 
 ## Done when
 Every listed doc is at or above its floor and passes the checks, with original content only.

@@ -14,9 +14,11 @@ Start with [INDEX.md](./INDEX.md). Open one task file at a time.
 | Version-track findings | 469 (338 missing tests, 131 missing tracks) | `scripts/check_version_tracks.py` | the `tests` and `tracks` tasks |
 | CI baselines | 8 ceilings | `.github/workflows/repo-smoke.yml` | IT-900 (last) |
 
-Already closed in unmerged PRs: code fences (PR 366), quiz format (PR 366), coding-problem complexity (PR 367). After those merge, set their ceilings to 0 as part of IT-900.
+Already closed in unmerged PRs: code fences (PR 366), quiz format (PR 366), coding-problem complexity (PR 367). Those PRs must merge before IT-900, which then sets their ceilings to 0 (it stops if they have not merged).
 
-Not tasks, waiting for an owner decision: `02-lld-projects/api-gateway-middleware` and `02-lld-projects/circuit-breaker-engine` miss v2 and v3 because they overlap the finished `api-gateway` and `circuit-breaker` units. Do not build them until the owner says merge or keep.
+Not tasks, waiting for an owner decision: `02-lld-projects/api-gateway-middleware` and `02-lld-projects/circuit-breaker-engine` miss v2 and v3 because they overlap the finished `api-gateway` and `circuit-breaker` units. Do not build or deepen them until the owner says merge or keep. Their 8 missing-track findings are the only version-track findings left when every `tests` and `tracks` task is merged, so IT-900 expects that ceiling to be 8, not 0.
+
+Also out of scope: the `check_duplicate_version_tracks.py` warnings for `restaurant-management` (v1 and v2 identical in Python, v2 and v3 identical in Java). They are warnings, not ceilinged findings. A tracks task only has to keep its own unit silent.
 
 The 111 `ADVISE` lines from `check_unit_structure.py` are recommendations (CAPACITY.md, CODE-WALKTHROUGH.md), not gaps. They are out of scope.
 
@@ -33,7 +35,7 @@ The 111 `ADVISE` lines from `check_unit_structure.py` are recommendations (CAPAC
 
 1. IT-001 to IT-006 (headings), independent.
 2. The `deepen` tasks (thin docs), independent of each other.
-3. The `dedupe` tasks and the ai-search-engine task. These touch some files that a `deepen` task also touches. If a `deepen` task for the same folder is still open, wait for it to merge, then re-run the checker and work from the live output.
+3. The `dedupe` tasks and the ai-search-engine task. A `dedupe` task names in `depends_on` any `deepen` task that touches the same files; wait for those to merge, then re-run the checker and work from the live output.
 4. The `tests` tasks, then the `tracks` tasks. A `tracks` task for a unit comes after any `tests` task for the same unit.
 5. IT-900 last.
 
@@ -43,7 +45,7 @@ If two open PRs touch the same file, the later one rebases on `main` and re-runs
 
 - The task's own acceptance checks pass.
 - `python3 -B scripts/check_repo_smoke.py` prints PASS for every line.
-- No file outside the allowed list changed (`git diff --stat main...HEAD`).
+- No file outside the allowed list changed (`git diff --stat origin/main...HEAD`).
 - No generated files left behind (`__pycache__`, `.class`, `.pytest_cache`). The tracked-artifact check fails on them.
 - All new text and code is original, accurate for the unit, and free of invented numbers or sources.
 

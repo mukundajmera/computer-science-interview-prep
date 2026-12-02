@@ -27,26 +27,26 @@ Docs below the floor (live output of `python3 -B scripts/check_doc_depth.py` for
 
 ### `02-lld-projects/webhook-dispatcher`
 - `02-lld-projects/webhook-dispatcher/DESIGN.md`: 287 words now, floor 400, so add at least 113 words (aim for 173 more). Cover: components and responsibilities, data flow, data model, scaling and failure handling, trade-offs, small worked numbers.
-- Read first: `02-lld-projects/webhook-dispatcher/README.md`, and the other docs and the code in this folder.
+- Read first (these exist): `02-lld-projects/webhook-dispatcher/PROBLEM.md`, `02-lld-projects/webhook-dispatcher/APPROACH.md`, `02-lld-projects/webhook-dispatcher/DESIGN.md`, `02-lld-projects/webhook-dispatcher/CODE-WALKTHROUGH.md`, `02-lld-projects/webhook-dispatcher/STRONG-ANSWER.md`, `02-lld-projects/webhook-dispatcher/java`, `02-lld-projects/webhook-dispatcher/python`.
 
 ### `02-lld-projects/youtube-top-k`
 - `02-lld-projects/youtube-top-k/FOLLOW-UPS.md`: 133 words now, floor 400, so add at least 267 words (aim for 327 more). Cover: follow-up questions an interviewer asks next, each with a short strong-answer outline and the trade-off to name.
 - `02-lld-projects/youtube-top-k/PITFALLS.md`: 141 words now, floor 400, so add at least 259 words (aim for 319 more). Cover: 6 to 10 concrete mistakes: what goes wrong, why a candidate makes the mistake, how to notice it, the fix.
 - `02-lld-projects/youtube-top-k/PROBLEM.md`: 106 words now, floor 400, so add at least 294 words (aim for 354 more). Cover: scope, users, numbered functional requirements, non-functional targets, constraints, what is out of scope, two or three concrete example scenarios.
 - `02-lld-projects/youtube-top-k/RUBRIC.md`: 180 words now, floor 400, so add at least 220 words (aim for 280 more). Cover: scoring criteria with what a weak, solid and strong answer looks like for each criterion.
-- Read first: `02-lld-projects/youtube-top-k/README.md`, and the other docs and the code in this folder.
+- Read first (these exist): `02-lld-projects/youtube-top-k/README.md`, `02-lld-projects/youtube-top-k/PROBLEM.md`, `02-lld-projects/youtube-top-k/APPROACH.md`, `02-lld-projects/youtube-top-k/DESIGN.md`, `02-lld-projects/youtube-top-k/CODE-WALKTHROUGH.md`, `02-lld-projects/youtube-top-k/STRONG-ANSWER.md`, `02-lld-projects/youtube-top-k/java`, `02-lld-projects/youtube-top-k/python`.
 
 ### `03-hld-concepts/cassandra`
 - `03-hld-concepts/cassandra/INTERVIEW-QA.md`: 264 words now, floor 400, so add at least 136 words (aim for 196 more). Cover: question and answer pairs, each answer 4 to 8 sentences, covering definitions, trade-offs and failure cases.
-- Read first: `03-hld-concepts/cassandra/README.md`, and the other docs and the code in this folder.
+- Read first (these exist): `03-hld-concepts/cassandra/THEORY.md`, `03-hld-concepts/cassandra/java`, `03-hld-concepts/cassandra/python`.
 
 ### `03-hld-concepts/contention-control`
 - `03-hld-concepts/contention-control/INTERVIEW-QA.md`: 300 words now, floor 400, so add at least 100 words (aim for 160 more). Cover: question and answer pairs, each answer 4 to 8 sentences, covering definitions, trade-offs and failure cases.
-- Read first: `03-hld-concepts/contention-control/README.md`, and the other docs and the code in this folder.
+- Read first (these exist): `03-hld-concepts/contention-control/THEORY.md`, `03-hld-concepts/contention-control/java`, `03-hld-concepts/contention-control/python`.
 
 ### `03-hld-concepts/flink`
 - `03-hld-concepts/flink/INTERVIEW-QA.md`: 306 words now, floor 400, so add at least 94 words (aim for 154 more). Cover: question and answer pairs, each answer 4 to 8 sentences, covering definitions, trade-offs and failure cases.
-- Read first: `03-hld-concepts/flink/README.md`, and the other docs and the code in this folder.
+- Read first (these exist): `03-hld-concepts/flink/THEORY.md`, `03-hld-concepts/flink/java`, `03-hld-concepts/flink/python`.
 
 Checker source: `scripts/check_doc_depth.py`. Style reference: any doc of the same type in a unit that is not listed as thin, for example the same file name in `02-lld-projects/ad-click-aggregator` or a sibling unit you find with `ls`.
 
@@ -58,7 +58,7 @@ Checker source: `scripts/check_doc_depth.py`. Style reference: any doc of the sa
 5. Do not copy a paragraph from another doc. `check_doc_duplication` flags a paragraph of 40 words or more that appears in more than two docs.
 
 **Rules that apply to every task (read before you start).**
-- Work only in the allowed files. Do not edit `.github/workflows/`, `scripts/`, `resources/templates/`, `04-hld-projects/DESIGN-TEMPLATE.md`, any `AGENTS.md`, or any file not listed. A separate final task lowers the CI baselines.
+- Work only in the allowed files. Do not edit `.github/workflows/` (only task IT-900 may), `scripts/`, `resources/templates/`, `04-hld-projects/DESIGN-TEMPLATE.md`, any `AGENTS.md`, or any file not listed. Task IT-900 lowers the CI baselines after everything else is merged.
 - Content must be original prose or code you write. No text copied from paid courses, books, blogs or other sites. No invented benchmark numbers, no fake sources or URLs. Worked numbers must be simple arithmetic you show.
 - Java is 11+ with no external libraries. Python is 3.8+ with the standard library only (no `list[int]`, no `X | Y` types, no `match`, no walrus-heavy code). Tests are plain `main`-method tests in Java and `unittest`/`pytest` style in Python, like the tests already in the same unit.
 - Keep Java and Python behaviour the same wherever a unit has both.
@@ -68,14 +68,20 @@ Checker source: `scripts/check_doc_depth.py`. Style reference: any doc of the sa
 - Do not run `git add -A` blindly; check `git status --short` and stage only allowed files.
 
 ## Acceptance checks (run from the repo root, paste real output into the PR body)
-1. `python3 -B scripts/check_doc_depth.py | grep -E '02\-lld\-projects/webhook\-dispatcher/DESIGN\.md|02\-lld\-projects/youtube\-top\-k/FOLLOW\-UPS\.md|02\-lld\-projects/youtube\-top\-k/PITFALLS\.md|02\-lld\-projects/youtube\-top\-k/PROBLEM\.md|02\-lld\-projects/youtube\-top\-k/RUBRIC\.md|03\-hld\-concepts/cassandra/INTERVIEW\-QA\.md|03\-hld\-concepts/contention\-control/INTERVIEW\-QA\.md|03\-hld\-concepts/flink/INTERVIEW\-QA\.md'` -> no output.
-2. `python3 -B scripts/check_doc_duplication.py | tail -1` -> the repeated-paragraph count is not higher than before your change.
-1. `python3 -B scripts/check_markdown_links.py` -> ends without an error.
-2. `git diff --name-only main...HEAD -- '*.md' | xargs -r python3 -B scripts/check_readability_style.py` -> `readability-style: ok`.
-3. `python3 -B scripts/check_content_inventory.py` -> `content-inventory: ok`.
-4. `python3 -B scripts/check_genai_currentness.py` -> `genai-currentness: ok` (avoid the words price, pricing, cost per and credits in GenAI docs).
-5. `python3 -B scripts/check_repo_smoke.py` -> every line is PASS.
-6. `git diff --stat main...HEAD` -> only the allowed files.
+
+Task checks:
+
+T1. `python3 -B scripts/check_doc_depth.py | grep -E '02\-lld\-projects/webhook\-dispatcher/DESIGN\.md|02\-lld\-projects/youtube\-top\-k/FOLLOW\-UPS\.md|02\-lld\-projects/youtube\-top\-k/PITFALLS\.md|02\-lld\-projects/youtube\-top\-k/PROBLEM\.md|02\-lld\-projects/youtube\-top\-k/RUBRIC\.md|03\-hld\-concepts/cassandra/INTERVIEW\-QA\.md|03\-hld\-concepts/contention\-control/INTERVIEW\-QA\.md|03\-hld\-concepts/flink/INTERVIEW\-QA\.md'` -> no output.
+T2. `python3 -B scripts/check_doc_duplication.py | grep -E '02\-lld\-projects/webhook\-dispatcher/DESIGN\.md|02\-lld\-projects/youtube\-top\-k/FOLLOW\-UPS\.md|02\-lld\-projects/youtube\-top\-k/PITFALLS\.md|02\-lld\-projects/youtube\-top\-k/PROBLEM\.md|02\-lld\-projects/youtube\-top\-k/RUBRIC\.md|03\-hld\-concepts/cassandra/INTERVIEW\-QA\.md|03\-hld\-concepts/contention\-control/INTERVIEW\-QA\.md|03\-hld\-concepts/flink/INTERVIEW\-QA\.md'` -> no output (do not create a new repeated paragraph in these files).
+
+Common checks (run these as well as the task checks above):
+
+C1. `python3 -B scripts/check_markdown_links.py` -> ends without an error.
+C2. `git diff --name-only origin/main...HEAD -- '*.md' | xargs -r python3 -B scripts/check_readability_style.py` -> `readability-style: ok`.
+C3. `python3 -B scripts/check_content_inventory.py` -> `content-inventory: ok`.
+C4. `python3 -B scripts/check_genai_currentness.py` -> `genai-currentness: ok` (avoid the words price, pricing, cost per and credits in GenAI docs).
+C5. `python3 -B scripts/check_repo_smoke.py` -> every line is PASS.
+C6. `git diff --stat origin/main...HEAD` -> only the allowed files.
 
 ## Done when
 Every listed doc is at or above its floor and passes the checks, with original content only.

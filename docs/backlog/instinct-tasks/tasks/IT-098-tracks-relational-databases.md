@@ -6,34 +6,43 @@
 - branch: `agent-task/it-098-tracks-relational-databases`
 - commit message: `feat: add the missing v2 and v3 code tracks to relational-databases`
 - PR title: `feat: add the missing v2 and v3 code tracks to relational-databases`
-- depends_on: none
+- depends_on: none (if a `tests` task for the same unit is open, merge it first)
 - merge rule: open the PR and stop. A human merges.
 
 ## Allowed files
-- `03-hld-concepts/relational-databases/java/**`
 - `03-hld-concepts/relational-databases/python/**`
 - `03-hld-concepts/relational-databases/README.md`
+- `03-hld-concepts/relational-databases/java/**`
 
 ## Goal
 A learner should be able to read v1, then v2, then v3 and see the design improve. This unit stops at v1. Add v2 (extended) and v3 (optimized or production-shaped) in both Java and Python, with the same behaviour, each a real step forward and each with tests.
+
+**Hard scope limit.** Keep this task under about 1,200 changed lines in total. Each of v2 and v3 adds exactly ONE named capability (state it in the PR body), per language. Production code per version per language: 60 to 250 lines. Tests per version per language: 40 to 100 lines. If the unit's v1 is already larger than 250 lines, copy it and change only what the one capability needs. Do not rewrite v1.
 
 ## Input (everything you need is in this repository)
 Missing tracks (live output of `python3 -B scripts/check_version_tracks.py`):
 
 - `03-hld-concepts/relational-databases/java`: missing v2, v3
 - `03-hld-concepts/relational-databases/python`: missing v2, v3
-Theory to implement against: `03-hld-concepts/relational-databases/THEORY.md` or `03-hld-concepts/relational-databases/DESIGN.md` and `03-hld-concepts/relational-databases/README.md`. Existing code: `03-hld-concepts/relational-databases/python/v1*` (and `java/v1*`). Layout and naming to copy: a unit that already has all three, for example `03-hld-concepts/caching (folders v1-simple, v2-realistic, v3-production)`.
+
+Existing v1 code (files that exist now):
+- `03-hld-concepts/relational-databases/python/v1-simple/`: __init__.py, b_plus_tree_index.py
+- `03-hld-concepts/relational-databases/java/v1-simple/`: BPlusTreeIndex.java, Demo.java
+
+Docs that exist for this unit (read them): `03-hld-concepts/relational-databases/THEORY.md`, `03-hld-concepts/relational-databases/README.md`, `03-hld-concepts/relational-databases/INTERVIEW-QA.md`. The trade-offs in them name what v2 and v3 should add.
+
+Layout and naming to copy: `03-hld-concepts/caching (python: v1-simple, v2-realistic, v3-production; java: v1_simple, v2_realistic, v3_production)`.
 
 ## Steps
-1. Read the theory/design doc and v1. Write down, in the PR body, what v2 adds and what v3 adds (3 to 5 bullets each), chosen from the trade-offs the doc names (for example: v2 adds concurrency safety or a second strategy; v3 adds batching, sharding, caching or failure recovery).
-2. Create the `v2-*` and `v3-*` folders next to v1, named like the sibling unit. v2 and v3 must not be copies of the previous version: the `check_duplicate_version_tracks.py` warning must stay silent for this unit.
-3. Each version is runnable and self-contained: a version folder compiles and runs on its own (no import from another version folder; copy shared classes). Add a demo entry point if v1 has one.
-4. Add tests for v2 and v3 in the unit's existing `tests/` folders, named with the track number (`test_<thing>_v2.py`, `<Thing>V2Test.java`), at least 4 cases per version, including a failure case.
-5. Update the unit README's versions table, and `03-hld-concepts/README.md` or the project README row if it lists code versions.
-6. Keep to the standard library. Java 11, Python 3.8.
+1. Read the docs above and v1. Pick the one capability v2 adds and the one v3 adds, from trade-offs the docs name (examples: v2 adds thread safety or a second strategy; v3 adds batching, sharding, a cache layer or failure recovery). Write both, per language, at the top of the PR body.
+2. Create the `v2-*` and `v3-*` folders next to v1, named like the sibling unit. Neither may be a copy of the previous version: `scripts/check_duplicate_version_tracks.py` must stay silent for this unit.
+3. Each version folder is runnable and self-contained: it compiles and runs alone (no import from another version folder; copy shared classes). Add a demo entry point if v1 has one.
+4. Add tests for v2 and v3 in the unit's existing `tests/` folders, named with the track number (`test_<thing>_v2.py`; Java `<Thing>V2Test.java`), at least 4 cases per version including one failure case. Java tests are plain `main` tests in the style of the existing ones.
+5. `03-hld-concepts/relational-databases/README.md`: if it exists, add or update a versions table (v1, v2, v3 with one line each). If it does not exist, create it: a title, a two-sentence summary taken from the docs above, and the versions table. Do not edit any other README.
+6. Standard library only. Java 11, Python 3.8.
 
 **Rules that apply to every task (read before you start).**
-- Work only in the allowed files. Do not edit `.github/workflows/`, `scripts/`, `resources/templates/`, `04-hld-projects/DESIGN-TEMPLATE.md`, any `AGENTS.md`, or any file not listed. A separate final task lowers the CI baselines.
+- Work only in the allowed files. Do not edit `.github/workflows/` (only task IT-900 may), `scripts/`, `resources/templates/`, `04-hld-projects/DESIGN-TEMPLATE.md`, any `AGENTS.md`, or any file not listed. Task IT-900 lowers the CI baselines after everything else is merged.
 - Content must be original prose or code you write. No text copied from paid courses, books, blogs or other sites. No invented benchmark numbers, no fake sources or URLs. Worked numbers must be simple arithmetic you show.
 - Java is 11+ with no external libraries. Python is 3.8+ with the standard library only (no `list[int]`, no `X | Y` types, no `match`, no walrus-heavy code). Tests are plain `main`-method tests in Java and `unittest`/`pytest` style in Python, like the tests already in the same unit.
 - Keep Java and Python behaviour the same wherever a unit has both.
@@ -43,21 +52,27 @@ Theory to implement against: `03-hld-concepts/relational-databases/THEORY.md` or
 - Do not run `git add -A` blindly; check `git status --short` and stage only allowed files.
 
 ## Acceptance checks (run from the repo root, paste real output into the PR body)
-1. `python3 -B scripts/check_version_tracks.py | grep -F '03-hld-concepts/relational-databases'` -> no output.
-2. `python3 -B scripts/check_duplicate_version_tracks.py | grep -F 'relational-databases'` -> no WARN line.
-3. `python3 -B -m unittest discover -s 03-hld-concepts/relational-databases/python/tests` -> all pass (with `PYTHONDONTWRITEBYTECODE=1`).
-3. Java: compile each version folder alone and run its demo and test: `javac -d /tmp/out 03-hld-concepts/relational-databases/java/v2*/*.java && javac -d /tmp/out3 03-hld-concepts/relational-databases/java/v3*/*.java`; then `python3 -B scripts/check_java_all_compile.py` -> exit 0.
-4. `python3 -B scripts/run_python_tests.py` -> no failed folder.
-5. `python3 -B scripts/check_python38_syntax.py` -> pass.
-1. `python3 -B scripts/check_markdown_links.py` -> ends without an error.
-2. `git diff --name-only main...HEAD -- '*.md' | xargs -r python3 -B scripts/check_readability_style.py` -> `readability-style: ok`.
-3. `python3 -B scripts/check_content_inventory.py` -> `content-inventory: ok`.
-4. `python3 -B scripts/check_genai_currentness.py` -> `genai-currentness: ok` (avoid the words price, pricing, cost per and credits in GenAI docs).
-5. `python3 -B scripts/check_repo_smoke.py` -> every line is PASS.
-6. `git diff --stat main...HEAD` -> only the allowed files.
+
+Task checks:
+
+T1. `python3 -B scripts/check_version_tracks.py | grep -F '03-hld-concepts/relational-databases'` -> no output.
+T2. `python3 -B scripts/check_duplicate_version_tracks.py | grep -F 'relational-databases'` -> no WARN line.
+T3. `PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover -s 03-hld-concepts/relational-databases/python/tests` -> all pass.
+T4. Java, per version folder (each folder must compile alone): `for v in 03-hld-concepts/relational-databases/java/v2* 03-hld-concepts/relational-databases/java/v3*; do javac -d /tmp/out_$(basename $v) $v/*.java || echo FAIL $v; done` -> no FAIL. Then compile each new test with its version folder and run it: find the test class with `grep -l 'static void main' 03-hld-concepts/relational-databases/java/tests/*.java`, then `javac -d /tmp/out_t <version folder>/*.java 03-hld-concepts/relational-databases/java/tests/<File>.java && java -cp /tmp/out_t <ClassName>` -> the test's success line, no exception.
+T5. `python3 -B scripts/run_python_tests.py` -> no failed folder.
+T6. `python3 -B scripts/check_python38_syntax.py` -> pass.
+
+Common checks (run these as well as the task checks above):
+
+C1. `python3 -B scripts/check_markdown_links.py` -> ends without an error.
+C2. `git diff --name-only origin/main...HEAD -- '*.md' | xargs -r python3 -B scripts/check_readability_style.py` -> `readability-style: ok`.
+C3. `python3 -B scripts/check_content_inventory.py` -> `content-inventory: ok`.
+C4. `python3 -B scripts/check_genai_currentness.py` -> `genai-currentness: ok` (avoid the words price, pricing, cost per and credits in GenAI docs).
+C5. `python3 -B scripts/check_repo_smoke.py` -> every line is PASS.
+C6. `git diff --stat origin/main...HEAD` -> only the allowed files.
 
 ## Done when
-v2 and v3 exist for each required language, differ from the previous version, run on their own, have tests, and the unit README lists them.
+v2 and v3 exist for each required language, each adds the one capability named in the PR body, differs from the previous version, runs on its own, has tests, and the unit README lists them.
 
 
 ## If you cannot finish

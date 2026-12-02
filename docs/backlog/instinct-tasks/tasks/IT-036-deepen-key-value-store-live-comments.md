@@ -27,29 +27,29 @@ Docs below the floor (live output of `python3 -B scripts/check_doc_depth.py` for
 
 ### `04-hld-projects/key-value-store`
 - `04-hld-projects/key-value-store/PROBLEM.md`: 192 words now, floor 400, so add at least 208 words (aim for 268 more). Cover: scope, users, numbered functional requirements, non-functional targets, constraints, what is out of scope, two or three concrete example scenarios.
-- Read first: `04-hld-projects/key-value-store/README.md`, and the other docs and the code in this folder.
+- Read first (these exist): `04-hld-projects/key-value-store/PROBLEM.md`, `04-hld-projects/key-value-store/APPROACH.md`, `04-hld-projects/key-value-store/DESIGN.md`, `04-hld-projects/key-value-store/STRONG-ANSWER.md`, `04-hld-projects/key-value-store/java`, `04-hld-projects/key-value-store/python`.
 
 ### `04-hld-projects/live-comments`
 - `04-hld-projects/live-comments/PROBLEM.md`: 230 words now, floor 400, so add at least 170 words (aim for 230 more). Cover: scope, users, numbered functional requirements, non-functional targets, constraints, what is out of scope, two or three concrete example scenarios.
-- Read first: `04-hld-projects/live-comments/README.md`, and the other docs and the code in this folder.
+- Read first (these exist): `04-hld-projects/live-comments/PROBLEM.md`, `04-hld-projects/live-comments/APPROACH.md`, `04-hld-projects/live-comments/DESIGN.md`, `04-hld-projects/live-comments/STRONG-ANSWER.md`, `04-hld-projects/live-comments/java`, `04-hld-projects/live-comments/python`.
 
 ### `04-hld-projects/live-video-streaming-pipeline`
 - `04-hld-projects/live-video-streaming-pipeline/PITFALLS.md`: 376 words now, floor 400, so add at least 24 words (aim for 84 more). Cover: 6 to 10 concrete mistakes: what goes wrong, why a candidate makes the mistake, how to notice it, the fix.
 - `04-hld-projects/live-video-streaming-pipeline/RUBRIC.md`: 327 words now, floor 400, so add at least 73 words (aim for 133 more). Cover: scoring criteria with what a weak, solid and strong answer looks like for each criterion.
-- Read first: `04-hld-projects/live-video-streaming-pipeline/README.md`, and the other docs and the code in this folder.
+- Read first (these exist): `04-hld-projects/live-video-streaming-pipeline/PROBLEM.md`, `04-hld-projects/live-video-streaming-pipeline/APPROACH.md`, `04-hld-projects/live-video-streaming-pipeline/DESIGN.md`, `04-hld-projects/live-video-streaming-pipeline/STRONG-ANSWER.md`, `04-hld-projects/live-video-streaming-pipeline/java`, `04-hld-projects/live-video-streaming-pipeline/python`.
 
 ### `04-hld-projects/metrics-monitoring`
 - `04-hld-projects/metrics-monitoring/PROBLEM.md`: 362 words now, floor 400, so add at least 38 words (aim for 98 more). Cover: scope, users, numbered functional requirements, non-functional targets, constraints, what is out of scope, two or three concrete example scenarios.
-- Read first: `04-hld-projects/metrics-monitoring/README.md`, and the other docs and the code in this folder.
+- Read first (these exist): `04-hld-projects/metrics-monitoring/PROBLEM.md`, `04-hld-projects/metrics-monitoring/APPROACH.md`, `04-hld-projects/metrics-monitoring/DESIGN.md`, `04-hld-projects/metrics-monitoring/STRONG-ANSWER.md`, `04-hld-projects/metrics-monitoring/java`, `04-hld-projects/metrics-monitoring/python`.
 
 ### `04-hld-projects/multi-region-active-active`
 - `04-hld-projects/multi-region-active-active/PROBLEM.md`: 313 words now, floor 400, so add at least 87 words (aim for 147 more). Cover: scope, users, numbered functional requirements, non-functional targets, constraints, what is out of scope, two or three concrete example scenarios.
-- Read first: `04-hld-projects/multi-region-active-active/README.md`, and the other docs and the code in this folder.
+- Read first (these exist): `04-hld-projects/multi-region-active-active/PROBLEM.md`, `04-hld-projects/multi-region-active-active/APPROACH.md`, `04-hld-projects/multi-region-active-active/DESIGN.md`, `04-hld-projects/multi-region-active-active/CODE-WALKTHROUGH.md`, `04-hld-projects/multi-region-active-active/STRONG-ANSWER.md`, `04-hld-projects/multi-region-active-active/java`, `04-hld-projects/multi-region-active-active/python`.
 
 ### `04-hld-projects/nearby-friends`
 - `04-hld-projects/nearby-friends/PITFALLS.md`: 342 words now, floor 400, so add at least 58 words (aim for 118 more). Cover: 6 to 10 concrete mistakes: what goes wrong, why a candidate makes the mistake, how to notice it, the fix.
 - `04-hld-projects/nearby-friends/PROBLEM.md`: 315 words now, floor 400, so add at least 85 words (aim for 145 more). Cover: scope, users, numbered functional requirements, non-functional targets, constraints, what is out of scope, two or three concrete example scenarios.
-- Read first: `04-hld-projects/nearby-friends/README.md`, and the other docs and the code in this folder.
+- Read first (these exist): `04-hld-projects/nearby-friends/PROBLEM.md`, `04-hld-projects/nearby-friends/APPROACH.md`, `04-hld-projects/nearby-friends/DESIGN.md`, `04-hld-projects/nearby-friends/STRONG-ANSWER.md`, `04-hld-projects/nearby-friends/java`, `04-hld-projects/nearby-friends/python`.
 
 Checker source: `scripts/check_doc_depth.py`. Style reference: any doc of the same type in a unit that is not listed as thin, for example the same file name in `04-hld-projects/ad-click-aggregator` or a sibling unit you find with `ls`.
 
@@ -61,7 +61,7 @@ Checker source: `scripts/check_doc_depth.py`. Style reference: any doc of the sa
 5. Do not copy a paragraph from another doc. `check_doc_duplication` flags a paragraph of 40 words or more that appears in more than two docs.
 
 **Rules that apply to every task (read before you start).**
-- Work only in the allowed files. Do not edit `.github/workflows/`, `scripts/`, `resources/templates/`, `04-hld-projects/DESIGN-TEMPLATE.md`, any `AGENTS.md`, or any file not listed. A separate final task lowers the CI baselines.
+- Work only in the allowed files. Do not edit `.github/workflows/` (only task IT-900 may), `scripts/`, `resources/templates/`, `04-hld-projects/DESIGN-TEMPLATE.md`, any `AGENTS.md`, or any file not listed. Task IT-900 lowers the CI baselines after everything else is merged.
 - Content must be original prose or code you write. No text copied from paid courses, books, blogs or other sites. No invented benchmark numbers, no fake sources or URLs. Worked numbers must be simple arithmetic you show.
 - Java is 11+ with no external libraries. Python is 3.8+ with the standard library only (no `list[int]`, no `X | Y` types, no `match`, no walrus-heavy code). Tests are plain `main`-method tests in Java and `unittest`/`pytest` style in Python, like the tests already in the same unit.
 - Keep Java and Python behaviour the same wherever a unit has both.
@@ -71,14 +71,20 @@ Checker source: `scripts/check_doc_depth.py`. Style reference: any doc of the sa
 - Do not run `git add -A` blindly; check `git status --short` and stage only allowed files.
 
 ## Acceptance checks (run from the repo root, paste real output into the PR body)
-1. `python3 -B scripts/check_doc_depth.py | grep -E '04\-hld\-projects/key\-value\-store/PROBLEM\.md|04\-hld\-projects/live\-comments/PROBLEM\.md|04\-hld\-projects/live\-video\-streaming\-pipeline/PITFALLS\.md|04\-hld\-projects/live\-video\-streaming\-pipeline/RUBRIC\.md|04\-hld\-projects/metrics\-monitoring/PROBLEM\.md|04\-hld\-projects/multi\-region\-active\-active/PROBLEM\.md|04\-hld\-projects/nearby\-friends/PITFALLS\.md|04\-hld\-projects/nearby\-friends/PROBLEM\.md'` -> no output.
-2. `python3 -B scripts/check_doc_duplication.py | tail -1` -> the repeated-paragraph count is not higher than before your change.
-1. `python3 -B scripts/check_markdown_links.py` -> ends without an error.
-2. `git diff --name-only main...HEAD -- '*.md' | xargs -r python3 -B scripts/check_readability_style.py` -> `readability-style: ok`.
-3. `python3 -B scripts/check_content_inventory.py` -> `content-inventory: ok`.
-4. `python3 -B scripts/check_genai_currentness.py` -> `genai-currentness: ok` (avoid the words price, pricing, cost per and credits in GenAI docs).
-5. `python3 -B scripts/check_repo_smoke.py` -> every line is PASS.
-6. `git diff --stat main...HEAD` -> only the allowed files.
+
+Task checks:
+
+T1. `python3 -B scripts/check_doc_depth.py | grep -E '04\-hld\-projects/key\-value\-store/PROBLEM\.md|04\-hld\-projects/live\-comments/PROBLEM\.md|04\-hld\-projects/live\-video\-streaming\-pipeline/PITFALLS\.md|04\-hld\-projects/live\-video\-streaming\-pipeline/RUBRIC\.md|04\-hld\-projects/metrics\-monitoring/PROBLEM\.md|04\-hld\-projects/multi\-region\-active\-active/PROBLEM\.md|04\-hld\-projects/nearby\-friends/PITFALLS\.md|04\-hld\-projects/nearby\-friends/PROBLEM\.md'` -> no output.
+T2. `python3 -B scripts/check_doc_duplication.py | grep -E '04\-hld\-projects/key\-value\-store/PROBLEM\.md|04\-hld\-projects/live\-comments/PROBLEM\.md|04\-hld\-projects/live\-video\-streaming\-pipeline/PITFALLS\.md|04\-hld\-projects/live\-video\-streaming\-pipeline/RUBRIC\.md|04\-hld\-projects/metrics\-monitoring/PROBLEM\.md|04\-hld\-projects/multi\-region\-active\-active/PROBLEM\.md|04\-hld\-projects/nearby\-friends/PITFALLS\.md|04\-hld\-projects/nearby\-friends/PROBLEM\.md'` -> no output (do not create a new repeated paragraph in these files).
+
+Common checks (run these as well as the task checks above):
+
+C1. `python3 -B scripts/check_markdown_links.py` -> ends without an error.
+C2. `git diff --name-only origin/main...HEAD -- '*.md' | xargs -r python3 -B scripts/check_readability_style.py` -> `readability-style: ok`.
+C3. `python3 -B scripts/check_content_inventory.py` -> `content-inventory: ok`.
+C4. `python3 -B scripts/check_genai_currentness.py` -> `genai-currentness: ok` (avoid the words price, pricing, cost per and credits in GenAI docs).
+C5. `python3 -B scripts/check_repo_smoke.py` -> every line is PASS.
+C6. `git diff --stat origin/main...HEAD` -> only the allowed files.
 
 ## Done when
 Every listed doc is at or above its floor and passes the checks, with original content only.

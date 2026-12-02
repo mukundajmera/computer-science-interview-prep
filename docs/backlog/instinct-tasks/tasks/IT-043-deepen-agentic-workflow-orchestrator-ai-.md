@@ -26,25 +26,25 @@ Docs below the floor (live output of `python3 -B scripts/check_doc_depth.py` for
 
 ### `06-genai-systems/02-llm-hld-projects/agentic-workflow-orchestrator`
 - `06-genai-systems/02-llm-hld-projects/agentic-workflow-orchestrator/RUBRIC.md`: 305 words now, floor 400, so add at least 95 words (aim for 155 more). Cover: scoring criteria with what a weak, solid and strong answer looks like for each criterion.
-- Read first: `06-genai-systems/02-llm-hld-projects/agentic-workflow-orchestrator/README.md`, and the other docs and the code in this folder.
+- Read first (these exist): `06-genai-systems/02-llm-hld-projects/agentic-workflow-orchestrator/PROBLEM.md`, `06-genai-systems/02-llm-hld-projects/agentic-workflow-orchestrator/APPROACH.md`, `06-genai-systems/02-llm-hld-projects/agentic-workflow-orchestrator/DESIGN.md`, `06-genai-systems/02-llm-hld-projects/agentic-workflow-orchestrator/python`.
 
 ### `06-genai-systems/02-llm-hld-projects/ai-coding-copilot`
 - `06-genai-systems/02-llm-hld-projects/ai-coding-copilot/RUBRIC.md`: 336 words now, floor 400, so add at least 64 words (aim for 124 more). Cover: scoring criteria with what a weak, solid and strong answer looks like for each criterion.
-- Read first: `06-genai-systems/02-llm-hld-projects/ai-coding-copilot/README.md`, and the other docs and the code in this folder.
+- Read first (these exist): `06-genai-systems/02-llm-hld-projects/ai-coding-copilot/PROBLEM.md`, `06-genai-systems/02-llm-hld-projects/ai-coding-copilot/APPROACH.md`, `06-genai-systems/02-llm-hld-projects/ai-coding-copilot/DESIGN.md`, `06-genai-systems/02-llm-hld-projects/ai-coding-copilot/python`.
 
 ### `06-genai-systems/02-llm-hld-projects/document-qa-rag`
 - `06-genai-systems/02-llm-hld-projects/document-qa-rag/RUBRIC.md`: 350 words now, floor 400, so add at least 50 words (aim for 110 more). Cover: scoring criteria with what a weak, solid and strong answer looks like for each criterion.
-- Read first: `06-genai-systems/02-llm-hld-projects/document-qa-rag/README.md`, and the other docs and the code in this folder.
+- Read first (these exist): `06-genai-systems/02-llm-hld-projects/document-qa-rag/PROBLEM.md`, `06-genai-systems/02-llm-hld-projects/document-qa-rag/APPROACH.md`, `06-genai-systems/02-llm-hld-projects/document-qa-rag/DESIGN.md`, `06-genai-systems/02-llm-hld-projects/document-qa-rag/python`.
 
 ### `06-genai-systems/02-llm-hld-projects/fine-tuning-pipeline`
 - `06-genai-systems/02-llm-hld-projects/fine-tuning-pipeline/DESIGN.md`: 173 words now, floor 400, so add at least 227 words (aim for 287 more). Cover: components and responsibilities, data flow, data model, scaling and failure handling, trade-offs, small worked numbers.
 - `06-genai-systems/02-llm-hld-projects/fine-tuning-pipeline/PROBLEM.md`: 331 words now, floor 400, so add at least 69 words (aim for 129 more). Cover: scope, users, numbered functional requirements, non-functional targets, constraints, what is out of scope, two or three concrete example scenarios.
-- Read first: `06-genai-systems/02-llm-hld-projects/fine-tuning-pipeline/README.md`, and the other docs and the code in this folder.
+- Read first (these exist): `06-genai-systems/02-llm-hld-projects/fine-tuning-pipeline/README.md`, `06-genai-systems/02-llm-hld-projects/fine-tuning-pipeline/PROBLEM.md`, `06-genai-systems/02-llm-hld-projects/fine-tuning-pipeline/APPROACH.md`, `06-genai-systems/02-llm-hld-projects/fine-tuning-pipeline/DESIGN.md`, `06-genai-systems/02-llm-hld-projects/fine-tuning-pipeline/python`.
 
 ### `06-genai-systems/02-llm-hld-projects/llm-inference-serving-engine`
 - `06-genai-systems/02-llm-hld-projects/llm-inference-serving-engine/PROBLEM.md`: 355 words now, floor 400, so add at least 45 words (aim for 105 more). Cover: scope, users, numbered functional requirements, non-functional targets, constraints, what is out of scope, two or three concrete example scenarios.
 - `06-genai-systems/02-llm-hld-projects/llm-inference-serving-engine/RUBRIC.md`: 388 words now, floor 400, so add at least 12 words (aim for 72 more). Cover: scoring criteria with what a weak, solid and strong answer looks like for each criterion.
-- Read first: `06-genai-systems/02-llm-hld-projects/llm-inference-serving-engine/README.md`, and the other docs and the code in this folder.
+- Read first (these exist): `06-genai-systems/02-llm-hld-projects/llm-inference-serving-engine/PROBLEM.md`, `06-genai-systems/02-llm-hld-projects/llm-inference-serving-engine/APPROACH.md`, `06-genai-systems/02-llm-hld-projects/llm-inference-serving-engine/DESIGN.md`, `06-genai-systems/02-llm-hld-projects/llm-inference-serving-engine/STRONG-ANSWER.md`, `06-genai-systems/02-llm-hld-projects/llm-inference-serving-engine/python`.
 
 Checker source: `scripts/check_doc_depth.py`. Style reference: any doc of the same type in a unit that is not listed as thin, for example the same file name in `06-genai-systems/ad-click-aggregator` or a sibling unit you find with `ls`.
 
@@ -56,7 +56,7 @@ Checker source: `scripts/check_doc_depth.py`. Style reference: any doc of the sa
 5. Do not copy a paragraph from another doc. `check_doc_duplication` flags a paragraph of 40 words or more that appears in more than two docs.
 
 **Rules that apply to every task (read before you start).**
-- Work only in the allowed files. Do not edit `.github/workflows/`, `scripts/`, `resources/templates/`, `04-hld-projects/DESIGN-TEMPLATE.md`, any `AGENTS.md`, or any file not listed. A separate final task lowers the CI baselines.
+- Work only in the allowed files. Do not edit `.github/workflows/` (only task IT-900 may), `scripts/`, `resources/templates/`, `04-hld-projects/DESIGN-TEMPLATE.md`, any `AGENTS.md`, or any file not listed. Task IT-900 lowers the CI baselines after everything else is merged.
 - Content must be original prose or code you write. No text copied from paid courses, books, blogs or other sites. No invented benchmark numbers, no fake sources or URLs. Worked numbers must be simple arithmetic you show.
 - Java is 11+ with no external libraries. Python is 3.8+ with the standard library only (no `list[int]`, no `X | Y` types, no `match`, no walrus-heavy code). Tests are plain `main`-method tests in Java and `unittest`/`pytest` style in Python, like the tests already in the same unit.
 - Keep Java and Python behaviour the same wherever a unit has both.
@@ -66,14 +66,20 @@ Checker source: `scripts/check_doc_depth.py`. Style reference: any doc of the sa
 - Do not run `git add -A` blindly; check `git status --short` and stage only allowed files.
 
 ## Acceptance checks (run from the repo root, paste real output into the PR body)
-1. `python3 -B scripts/check_doc_depth.py | grep -E '06\-genai\-systems/02\-llm\-hld\-projects/agentic\-workflow\-orchestrator/RUBRIC\.md|06\-genai\-systems/02\-llm\-hld\-projects/ai\-coding\-copilot/RUBRIC\.md|06\-genai\-systems/02\-llm\-hld\-projects/document\-qa\-rag/RUBRIC\.md|06\-genai\-systems/02\-llm\-hld\-projects/fine\-tuning\-pipeline/DESIGN\.md|06\-genai\-systems/02\-llm\-hld\-projects/fine\-tuning\-pipeline/PROBLEM\.md|06\-genai\-systems/02\-llm\-hld\-projects/llm\-inference\-serving\-engine/PROBLEM\.md|06\-genai\-systems/02\-llm\-hld\-projects/llm\-inference\-serving\-engine/RUBRIC\.md'` -> no output.
-2. `python3 -B scripts/check_doc_duplication.py | tail -1` -> the repeated-paragraph count is not higher than before your change.
-1. `python3 -B scripts/check_markdown_links.py` -> ends without an error.
-2. `git diff --name-only main...HEAD -- '*.md' | xargs -r python3 -B scripts/check_readability_style.py` -> `readability-style: ok`.
-3. `python3 -B scripts/check_content_inventory.py` -> `content-inventory: ok`.
-4. `python3 -B scripts/check_genai_currentness.py` -> `genai-currentness: ok` (avoid the words price, pricing, cost per and credits in GenAI docs).
-5. `python3 -B scripts/check_repo_smoke.py` -> every line is PASS.
-6. `git diff --stat main...HEAD` -> only the allowed files.
+
+Task checks:
+
+T1. `python3 -B scripts/check_doc_depth.py | grep -E '06\-genai\-systems/02\-llm\-hld\-projects/agentic\-workflow\-orchestrator/RUBRIC\.md|06\-genai\-systems/02\-llm\-hld\-projects/ai\-coding\-copilot/RUBRIC\.md|06\-genai\-systems/02\-llm\-hld\-projects/document\-qa\-rag/RUBRIC\.md|06\-genai\-systems/02\-llm\-hld\-projects/fine\-tuning\-pipeline/DESIGN\.md|06\-genai\-systems/02\-llm\-hld\-projects/fine\-tuning\-pipeline/PROBLEM\.md|06\-genai\-systems/02\-llm\-hld\-projects/llm\-inference\-serving\-engine/PROBLEM\.md|06\-genai\-systems/02\-llm\-hld\-projects/llm\-inference\-serving\-engine/RUBRIC\.md'` -> no output.
+T2. `python3 -B scripts/check_doc_duplication.py | grep -E '06\-genai\-systems/02\-llm\-hld\-projects/agentic\-workflow\-orchestrator/RUBRIC\.md|06\-genai\-systems/02\-llm\-hld\-projects/ai\-coding\-copilot/RUBRIC\.md|06\-genai\-systems/02\-llm\-hld\-projects/document\-qa\-rag/RUBRIC\.md|06\-genai\-systems/02\-llm\-hld\-projects/fine\-tuning\-pipeline/DESIGN\.md|06\-genai\-systems/02\-llm\-hld\-projects/fine\-tuning\-pipeline/PROBLEM\.md|06\-genai\-systems/02\-llm\-hld\-projects/llm\-inference\-serving\-engine/PROBLEM\.md|06\-genai\-systems/02\-llm\-hld\-projects/llm\-inference\-serving\-engine/RUBRIC\.md'` -> no output (do not create a new repeated paragraph in these files).
+
+Common checks (run these as well as the task checks above):
+
+C1. `python3 -B scripts/check_markdown_links.py` -> ends without an error.
+C2. `git diff --name-only origin/main...HEAD -- '*.md' | xargs -r python3 -B scripts/check_readability_style.py` -> `readability-style: ok`.
+C3. `python3 -B scripts/check_content_inventory.py` -> `content-inventory: ok`.
+C4. `python3 -B scripts/check_genai_currentness.py` -> `genai-currentness: ok` (avoid the words price, pricing, cost per and credits in GenAI docs).
+C5. `python3 -B scripts/check_repo_smoke.py` -> every line is PASS.
+C6. `git diff --stat origin/main...HEAD` -> only the allowed files.
 
 ## Done when
 Every listed doc is at or above its floor and passes the checks, with original content only.

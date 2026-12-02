@@ -6,7 +6,7 @@
 - branch: `agent-task/it-047-dedupe-01-llm-lld-projects-ecommerce-bac`
 - commit message: `docs: replace 6 repeated paragraphs in 01-llm-lld-projects, ecommerce-backend, file-storage, lld-amazon-locker.md...`
 - PR title: `docs: replace 6 repeated paragraphs in 01-llm-lld-projects, ecommerce-backend, file-storage, lld-amazon-locker.md...`
-- depends_on: the thin-doc tasks (IT) for the same folders, if still open
+- depends_on: none
 - merge rule: open the PR and stop. A human merges.
 
 ## Allowed files
@@ -67,13 +67,13 @@ Docs: `solutions/lld-amazon-locker.md`, `solutions/lld-connect-four.md`, `soluti
 Checker source: `scripts/check_doc_duplication.py`.
 
 ## Steps
-1. For each paragraph, decide which one or two docs it really belongs in (where it is on topic). Keep it there unchanged.
+1. For each paragraph, decide which one or two docs it really belongs in (where it is on topic). Keep it there unchanged. To make this deterministic: the keepers are the first two docs in each paragraph's `Docs:` list, except that `04-hld-projects/DESIGN-TEMPLATE.md` is never edited: if it is in a list it is one keeper and is left alone, and only the first other doc in the list is the second keeper. Template checklists (for example the 'Requirements and constraints captured' checklist) come from `04-hld-projects/DESIGN-TEMPLATE.md`: keep them in the keepers, and in every other doc rewrite the checklist so each line names this unit's own requirement, estimate or decision instead of the generic label.
 2. In every other doc, either delete the paragraph (if it is boilerplate, a template checklist or generic filler and the doc still reads well) or rewrite it into text that is specific to that doc's unit: its own components, numbers, trade-offs and failure cases. A light rewording of the same sentences does not count; the checker compares the whole paragraph, but a reviewer will also reject reworded filler.
 3. After the edit, a doc must still meet its word floor (400 words for PROBLEM, PITFALLS, FOLLOW-UPS, RUBRIC, DESIGN and INTERVIEW-QA). If you removed text and the doc is now short, write original content to replace it.
 4. Do not edit a doc that is not in the list above. Template files are not in the list on purpose.
 
 **Rules that apply to every task (read before you start).**
-- Work only in the allowed files. Do not edit `.github/workflows/`, `scripts/`, `resources/templates/`, `04-hld-projects/DESIGN-TEMPLATE.md`, any `AGENTS.md`, or any file not listed. A separate final task lowers the CI baselines.
+- Work only in the allowed files. Do not edit `.github/workflows/` (only task IT-900 may), `scripts/`, `resources/templates/`, `04-hld-projects/DESIGN-TEMPLATE.md`, any `AGENTS.md`, or any file not listed. Task IT-900 lowers the CI baselines after everything else is merged.
 - Content must be original prose or code you write. No text copied from paid courses, books, blogs or other sites. No invented benchmark numbers, no fake sources or URLs. Worked numbers must be simple arithmetic you show.
 - Java is 11+ with no external libraries. Python is 3.8+ with the standard library only (no `list[int]`, no `X | Y` types, no `match`, no walrus-heavy code). Tests are plain `main`-method tests in Java and `unittest`/`pytest` style in Python, like the tests already in the same unit.
 - Keep Java and Python behaviour the same wherever a unit has both.
@@ -83,15 +83,20 @@ Checker source: `scripts/check_doc_duplication.py`.
 - Do not run `git add -A` blindly; check `git status --short` and stage only allowed files.
 
 ## Acceptance checks (run from the repo root, paste real output into the PR body)
-1. `python3 -B scripts/check_doc_duplication.py | grep -E 'a019563db6|b96c93076d|25a930497d|011c9cca3a|e91742523e|41aa17d8c4'` -> no output for any paragraph id listed above (run it for each id).
-2. `python3 -B scripts/check_doc_depth.py | grep -E '04\-hld\-projects/ecommerce\-backend/FOLLOW\-UPS\.md|04\-hld\-projects/file\-storage/FOLLOW\-UPS\.md|04\-hld\-projects/notification\-service/FOLLOW\-UPS\.md|04\-hld\-projects/url\-shortener/FOLLOW\-UPS\.md|06\-genai\-systems/01\-llm\-lld\-projects/speculative\-decoding\-cache/APPROACH\.md|06\-genai\-systems/01\-llm\-lld\-projects/speculative\-decoding\-cache/DESIGN\.md|06\-genai\-systems/01\-llm\-lld\-projects/speculative\-decoding\-cache/PROBLEM\.md|solutions/lld\-amazon\-locker\.md|solutions/lld\-connect\-four\.md|solutions/lld\-logging\-framework\.md|solutions/lld\-meeting\-room\-scheduler\.md|solutions/lld\-multi\-policy\-cache\.md|solutions/lld\-online\-auction\.md|solutions/lld\-social\-post\-search\.md|solutions/lld\-stack\-overflow\.md|solutions/lld\-text\-editor\.md|solutions/lld\-unix\-vfs\.md'` -> no output.
-3. `python3 -B scripts/check_doc_duplication.py | tail -1` -> the repeated-paragraph count dropped by 6.
-1. `python3 -B scripts/check_markdown_links.py` -> ends without an error.
-2. `git diff --name-only main...HEAD -- '*.md' | xargs -r python3 -B scripts/check_readability_style.py` -> `readability-style: ok`.
-3. `python3 -B scripts/check_content_inventory.py` -> `content-inventory: ok`.
-4. `python3 -B scripts/check_genai_currentness.py` -> `genai-currentness: ok` (avoid the words price, pricing, cost per and credits in GenAI docs).
-5. `python3 -B scripts/check_repo_smoke.py` -> every line is PASS.
-6. `git diff --stat main...HEAD` -> only the allowed files.
+
+Task checks:
+
+T1. `python3 -B scripts/check_doc_duplication.py | grep -E 'a019563db6|b96c93076d|25a930497d|011c9cca3a|e91742523e|41aa17d8c4'` -> no output for any paragraph id listed above (one grep with all ids joined by `|` is enough).
+T2. `python3 -B scripts/check_doc_depth.py | grep -E '04\-hld\-projects/ecommerce\-backend/FOLLOW\-UPS\.md|04\-hld\-projects/file\-storage/FOLLOW\-UPS\.md|04\-hld\-projects/notification\-service/FOLLOW\-UPS\.md|04\-hld\-projects/url\-shortener/FOLLOW\-UPS\.md|06\-genai\-systems/01\-llm\-lld\-projects/speculative\-decoding\-cache/APPROACH\.md|06\-genai\-systems/01\-llm\-lld\-projects/speculative\-decoding\-cache/DESIGN\.md|06\-genai\-systems/01\-llm\-lld\-projects/speculative\-decoding\-cache/PROBLEM\.md|solutions/lld\-amazon\-locker\.md|solutions/lld\-connect\-four\.md|solutions/lld\-logging\-framework\.md|solutions/lld\-meeting\-room\-scheduler\.md|solutions/lld\-multi\-policy\-cache\.md|solutions/lld\-online\-auction\.md|solutions/lld\-social\-post\-search\.md|solutions/lld\-stack\-overflow\.md|solutions/lld\-text\-editor\.md|solutions/lld\-unix\-vfs\.md'` -> no output.
+
+Common checks (run these as well as the task checks above):
+
+C1. `python3 -B scripts/check_markdown_links.py` -> ends without an error.
+C2. `git diff --name-only origin/main...HEAD -- '*.md' | xargs -r python3 -B scripts/check_readability_style.py` -> `readability-style: ok`.
+C3. `python3 -B scripts/check_content_inventory.py` -> `content-inventory: ok`.
+C4. `python3 -B scripts/check_genai_currentness.py` -> `genai-currentness: ok` (avoid the words price, pricing, cost per and credits in GenAI docs).
+C5. `python3 -B scripts/check_repo_smoke.py` -> every line is PASS.
+C6. `git diff --stat origin/main...HEAD` -> only the allowed files.
 
 ## Done when
 None of the listed paragraphs is in more than two docs, and no listed doc fell under its word floor.

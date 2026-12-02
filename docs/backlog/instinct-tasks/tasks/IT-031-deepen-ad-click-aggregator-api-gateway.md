@@ -26,25 +26,25 @@ Docs below the floor (live output of `python3 -B scripts/check_doc_depth.py` for
 
 ### `04-hld-projects/ad-click-aggregator`
 - `04-hld-projects/ad-click-aggregator/PROBLEM.md`: 378 words now, floor 400, so add at least 22 words (aim for 82 more). Cover: scope, users, numbered functional requirements, non-functional targets, constraints, what is out of scope, two or three concrete example scenarios.
-- Read first: `04-hld-projects/ad-click-aggregator/README.md`, and the other docs and the code in this folder.
+- Read first (these exist): `04-hld-projects/ad-click-aggregator/PROBLEM.md`, `04-hld-projects/ad-click-aggregator/APPROACH.md`, `04-hld-projects/ad-click-aggregator/DESIGN.md`, `04-hld-projects/ad-click-aggregator/STRONG-ANSWER.md`, `04-hld-projects/ad-click-aggregator/java`, `04-hld-projects/ad-click-aggregator/python`.
 
 ### `04-hld-projects/api-gateway`
 - `04-hld-projects/api-gateway/PROBLEM.md`: 210 words now, floor 400, so add at least 190 words (aim for 250 more). Cover: scope, users, numbered functional requirements, non-functional targets, constraints, what is out of scope, two or three concrete example scenarios.
-- Read first: `04-hld-projects/api-gateway/README.md`, and the other docs and the code in this folder.
+- Read first (these exist): `04-hld-projects/api-gateway/PROBLEM.md`, `04-hld-projects/api-gateway/APPROACH.md`, `04-hld-projects/api-gateway/DESIGN.md`, `04-hld-projects/api-gateway/CODE-WALKTHROUGH.md`, `04-hld-projects/api-gateway/STRONG-ANSWER.md`, `04-hld-projects/api-gateway/java`, `04-hld-projects/api-gateway/python`.
 
 ### `04-hld-projects/bot-detection-platform`
 - `04-hld-projects/bot-detection-platform/PROBLEM.md`: 198 words now, floor 400, so add at least 202 words (aim for 262 more). Cover: scope, users, numbered functional requirements, non-functional targets, constraints, what is out of scope, two or three concrete example scenarios.
-- Read first: `04-hld-projects/bot-detection-platform/README.md`, and the other docs and the code in this folder.
+- Read first (these exist): `04-hld-projects/bot-detection-platform/PROBLEM.md`, `04-hld-projects/bot-detection-platform/APPROACH.md`, `04-hld-projects/bot-detection-platform/DESIGN.md`, `04-hld-projects/bot-detection-platform/STRONG-ANSWER.md`, `04-hld-projects/bot-detection-platform/java`, `04-hld-projects/bot-detection-platform/python`.
 
 ### `04-hld-projects/bot-detection`
 - `04-hld-projects/bot-detection/PROBLEM.md`: 270 words now, floor 400, so add at least 130 words (aim for 190 more). Cover: scope, users, numbered functional requirements, non-functional targets, constraints, what is out of scope, two or three concrete example scenarios.
 - `04-hld-projects/bot-detection/RUBRIC.md`: 289 words now, floor 400, so add at least 111 words (aim for 171 more). Cover: scoring criteria with what a weak, solid and strong answer looks like for each criterion.
-- Read first: `04-hld-projects/bot-detection/README.md`, and the other docs and the code in this folder.
+- Read first (these exist): `04-hld-projects/bot-detection/PROBLEM.md`, `04-hld-projects/bot-detection/APPROACH.md`, `04-hld-projects/bot-detection/DESIGN.md`, `04-hld-projects/bot-detection/STRONG-ANSWER.md`, `04-hld-projects/bot-detection/java`, `04-hld-projects/bot-detection/python`.
 
 ### `04-hld-projects/brokerage-platform`
 - `04-hld-projects/brokerage-platform/PROBLEM.md`: 343 words now, floor 400, so add at least 57 words (aim for 117 more). Cover: scope, users, numbered functional requirements, non-functional targets, constraints, what is out of scope, two or three concrete example scenarios.
 - `04-hld-projects/brokerage-platform/RUBRIC.md`: 301 words now, floor 400, so add at least 99 words (aim for 159 more). Cover: scoring criteria with what a weak, solid and strong answer looks like for each criterion.
-- Read first: `04-hld-projects/brokerage-platform/README.md`, and the other docs and the code in this folder.
+- Read first (these exist): `04-hld-projects/brokerage-platform/PROBLEM.md`, `04-hld-projects/brokerage-platform/APPROACH.md`, `04-hld-projects/brokerage-platform/DESIGN.md`, `04-hld-projects/brokerage-platform/STRONG-ANSWER.md`, `04-hld-projects/brokerage-platform/java`, `04-hld-projects/brokerage-platform/python`.
 
 Checker source: `scripts/check_doc_depth.py`. Style reference: any doc of the same type in a unit that is not listed as thin, for example the same file name in `04-hld-projects/ad-click-aggregator` or a sibling unit you find with `ls`.
 
@@ -56,7 +56,7 @@ Checker source: `scripts/check_doc_depth.py`. Style reference: any doc of the sa
 5. Do not copy a paragraph from another doc. `check_doc_duplication` flags a paragraph of 40 words or more that appears in more than two docs.
 
 **Rules that apply to every task (read before you start).**
-- Work only in the allowed files. Do not edit `.github/workflows/`, `scripts/`, `resources/templates/`, `04-hld-projects/DESIGN-TEMPLATE.md`, any `AGENTS.md`, or any file not listed. A separate final task lowers the CI baselines.
+- Work only in the allowed files. Do not edit `.github/workflows/` (only task IT-900 may), `scripts/`, `resources/templates/`, `04-hld-projects/DESIGN-TEMPLATE.md`, any `AGENTS.md`, or any file not listed. Task IT-900 lowers the CI baselines after everything else is merged.
 - Content must be original prose or code you write. No text copied from paid courses, books, blogs or other sites. No invented benchmark numbers, no fake sources or URLs. Worked numbers must be simple arithmetic you show.
 - Java is 11+ with no external libraries. Python is 3.8+ with the standard library only (no `list[int]`, no `X | Y` types, no `match`, no walrus-heavy code). Tests are plain `main`-method tests in Java and `unittest`/`pytest` style in Python, like the tests already in the same unit.
 - Keep Java and Python behaviour the same wherever a unit has both.
@@ -66,14 +66,20 @@ Checker source: `scripts/check_doc_depth.py`. Style reference: any doc of the sa
 - Do not run `git add -A` blindly; check `git status --short` and stage only allowed files.
 
 ## Acceptance checks (run from the repo root, paste real output into the PR body)
-1. `python3 -B scripts/check_doc_depth.py | grep -E '04\-hld\-projects/ad\-click\-aggregator/PROBLEM\.md|04\-hld\-projects/api\-gateway/PROBLEM\.md|04\-hld\-projects/bot\-detection\-platform/PROBLEM\.md|04\-hld\-projects/bot\-detection/PROBLEM\.md|04\-hld\-projects/bot\-detection/RUBRIC\.md|04\-hld\-projects/brokerage\-platform/PROBLEM\.md|04\-hld\-projects/brokerage\-platform/RUBRIC\.md'` -> no output.
-2. `python3 -B scripts/check_doc_duplication.py | tail -1` -> the repeated-paragraph count is not higher than before your change.
-1. `python3 -B scripts/check_markdown_links.py` -> ends without an error.
-2. `git diff --name-only main...HEAD -- '*.md' | xargs -r python3 -B scripts/check_readability_style.py` -> `readability-style: ok`.
-3. `python3 -B scripts/check_content_inventory.py` -> `content-inventory: ok`.
-4. `python3 -B scripts/check_genai_currentness.py` -> `genai-currentness: ok` (avoid the words price, pricing, cost per and credits in GenAI docs).
-5. `python3 -B scripts/check_repo_smoke.py` -> every line is PASS.
-6. `git diff --stat main...HEAD` -> only the allowed files.
+
+Task checks:
+
+T1. `python3 -B scripts/check_doc_depth.py | grep -E '04\-hld\-projects/ad\-click\-aggregator/PROBLEM\.md|04\-hld\-projects/api\-gateway/PROBLEM\.md|04\-hld\-projects/bot\-detection\-platform/PROBLEM\.md|04\-hld\-projects/bot\-detection/PROBLEM\.md|04\-hld\-projects/bot\-detection/RUBRIC\.md|04\-hld\-projects/brokerage\-platform/PROBLEM\.md|04\-hld\-projects/brokerage\-platform/RUBRIC\.md'` -> no output.
+T2. `python3 -B scripts/check_doc_duplication.py | grep -E '04\-hld\-projects/ad\-click\-aggregator/PROBLEM\.md|04\-hld\-projects/api\-gateway/PROBLEM\.md|04\-hld\-projects/bot\-detection\-platform/PROBLEM\.md|04\-hld\-projects/bot\-detection/PROBLEM\.md|04\-hld\-projects/bot\-detection/RUBRIC\.md|04\-hld\-projects/brokerage\-platform/PROBLEM\.md|04\-hld\-projects/brokerage\-platform/RUBRIC\.md'` -> no output (do not create a new repeated paragraph in these files).
+
+Common checks (run these as well as the task checks above):
+
+C1. `python3 -B scripts/check_markdown_links.py` -> ends without an error.
+C2. `git diff --name-only origin/main...HEAD -- '*.md' | xargs -r python3 -B scripts/check_readability_style.py` -> `readability-style: ok`.
+C3. `python3 -B scripts/check_content_inventory.py` -> `content-inventory: ok`.
+C4. `python3 -B scripts/check_genai_currentness.py` -> `genai-currentness: ok` (avoid the words price, pricing, cost per and credits in GenAI docs).
+C5. `python3 -B scripts/check_repo_smoke.py` -> every line is PASS.
+C6. `git diff --stat origin/main...HEAD` -> only the allowed files.
 
 ## Done when
 Every listed doc is at or above its floor and passes the checks, with original content only.

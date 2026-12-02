@@ -6,7 +6,7 @@
 - branch: `agent-task/it-046-dedupe-ad-click-aggregator-bot-detection`
 - commit message: `docs: replace 8 repeated paragraphs in ad-click-aggregator, bot-detection, brokerage-platform, collaborative-doc-editor...`
 - PR title: `docs: replace 8 repeated paragraphs in ad-click-aggregator, bot-detection, brokerage-platform, collaborative-doc-editor...`
-- depends_on: the thin-doc tasks (IT) for the same folders, if still open
+- depends_on: none
 - merge rule: open the PR and stop. A human merges.
 
 ## Allowed files
@@ -48,7 +48,7 @@ Repeated paragraphs and every doc they appear in (live output of `python3 -B scr
 #### Paragraph 2208103baa (in 6 docs)
 Docs: `02-lld-projects/instagram-core/README.md`, `02-lld-projects/live-comments/README.md`, `02-lld-projects/online-auction/README.md`, `02-lld-projects/price-tracking-service/README.md`, `02-lld-projects/social-post-search/README.md`, `02-lld-projects/youtube-top-k/README.md`
 
-> 1. Read [PROBLEM](./PROBLEM.md) first: functional requirements, non-functional requirements, core types, and the version roadmap. 2. Read [APPROACH](./APPROACH.md) for the architectural stance: what the design optimizes for and which trade-offs it accepts. 3. Read [DESIGN](./DESIGN.md) for the class-level structure and the contracts between components. 4. Read [CODE-WALKTHROUGH](./CODE-WALKTHROUGH.md) last, with the code open, tracing one operation end to end. 5. Compare the same operation across v1, v2, and v3: the differences are the interview.
+> 1. Read [PROBLEM] (./PROBLEM.md) first: functional requirements, non-functional requirements, core types, and the version roadmap. 2. Read [APPROACH] (./APPROACH.md) for the architectural stance: what the design optimizes for and which trade-offs it accepts. 3. Read [DESIGN] (./DESIGN.md) for the class-level structure and the contracts between components. 4. Read [CODE-WALKTHROUGH] (./CODE-WALKTHROUGH.md) last, with the code open, tracing one operation end to end. 5. Compare the same operation across v1, v2, and v3: the differences are the interview.
 
 #### Paragraph 29a27f3aef (in 3 docs)
 Docs: `02-lld-projects/library-management/FOLLOW-UPS.md`, `02-lld-projects/linkedin-connection/FOLLOW-UPS.md`, `02-lld-projects/lru-cache/FOLLOW-UPS.md`
@@ -88,13 +88,13 @@ Docs: `04-hld-projects/bot-detection/DESIGN.md`, `04-hld-projects/brokerage-plat
 Checker source: `scripts/check_doc_duplication.py`.
 
 ## Steps
-1. For each paragraph, decide which one or two docs it really belongs in (where it is on topic). Keep it there unchanged.
+1. For each paragraph, decide which one or two docs it really belongs in (where it is on topic). Keep it there unchanged. To make this deterministic: the keepers are the first two docs in each paragraph's `Docs:` list, except that `04-hld-projects/DESIGN-TEMPLATE.md` is never edited: if it is in a list it is one keeper and is left alone, and only the first other doc in the list is the second keeper. Template checklists (for example the 'Requirements and constraints captured' checklist) come from `04-hld-projects/DESIGN-TEMPLATE.md`: keep them in the keepers, and in every other doc rewrite the checklist so each line names this unit's own requirement, estimate or decision instead of the generic label.
 2. In every other doc, either delete the paragraph (if it is boilerplate, a template checklist or generic filler and the doc still reads well) or rewrite it into text that is specific to that doc's unit: its own components, numbers, trade-offs and failure cases. A light rewording of the same sentences does not count; the checker compares the whole paragraph, but a reviewer will also reject reworded filler.
 3. After the edit, a doc must still meet its word floor (400 words for PROBLEM, PITFALLS, FOLLOW-UPS, RUBRIC, DESIGN and INTERVIEW-QA). If you removed text and the doc is now short, write original content to replace it.
 4. Do not edit a doc that is not in the list above. Template files are not in the list on purpose.
 
 **Rules that apply to every task (read before you start).**
-- Work only in the allowed files. Do not edit `.github/workflows/`, `scripts/`, `resources/templates/`, `04-hld-projects/DESIGN-TEMPLATE.md`, any `AGENTS.md`, or any file not listed. A separate final task lowers the CI baselines.
+- Work only in the allowed files. Do not edit `.github/workflows/` (only task IT-900 may), `scripts/`, `resources/templates/`, `04-hld-projects/DESIGN-TEMPLATE.md`, any `AGENTS.md`, or any file not listed. Task IT-900 lowers the CI baselines after everything else is merged.
 - Content must be original prose or code you write. No text copied from paid courses, books, blogs or other sites. No invented benchmark numbers, no fake sources or URLs. Worked numbers must be simple arithmetic you show.
 - Java is 11+ with no external libraries. Python is 3.8+ with the standard library only (no `list[int]`, no `X | Y` types, no `match`, no walrus-heavy code). Tests are plain `main`-method tests in Java and `unittest`/`pytest` style in Python, like the tests already in the same unit.
 - Keep Java and Python behaviour the same wherever a unit has both.
@@ -104,15 +104,20 @@ Checker source: `scripts/check_doc_duplication.py`.
 - Do not run `git add -A` blindly; check `git status --short` and stage only allowed files.
 
 ## Acceptance checks (run from the repo root, paste real output into the PR body)
-1. `python3 -B scripts/check_doc_duplication.py | grep -E '2208103baa|29a27f3aef|be07caa50a|b7bb053cd8|3ff58a7918|95645e1171|a6f8a2ded1|9dd98c8f37'` -> no output for any paragraph id listed above (run it for each id).
-2. `python3 -B scripts/check_doc_depth.py | grep -E '02\-lld\-projects/instagram\-core/README\.md|02\-lld\-projects/library\-management/FOLLOW\-UPS\.md|02\-lld\-projects/library\-management/PITFALLS\.md|02\-lld\-projects/library\-management/RUBRIC\.md|02\-lld\-projects/linkedin\-connection/FOLLOW\-UPS\.md|02\-lld\-projects/linkedin\-connection/PITFALLS\.md|02\-lld\-projects/linkedin\-connection/RUBRIC\.md|02\-lld\-projects/live\-comments/README\.md|02\-lld\-projects/lru\-cache/FOLLOW\-UPS\.md|02\-lld\-projects/lru\-cache/PITFALLS\.md|02\-lld\-projects/lru\-cache/RUBRIC\.md|02\-lld\-projects/online\-auction/README\.md|02\-lld\-projects/price\-tracking\-service/README\.md|02\-lld\-projects/social\-post\-search/README\.md|02\-lld\-projects/youtube\-top\-k/README\.md|04\-hld\-projects/ad\-click\-aggregator/DESIGN\.md|04\-hld\-projects/bot\-detection/DESIGN\.md|04\-hld\-projects/brokerage\-platform/DESIGN\.md|04\-hld\-projects/collaborative\-doc\-editor/DESIGN\.md|04\-hld\-projects/content\-moderation/DESIGN\.md|04\-hld\-projects/distributed\-cache/DESIGN\.md|04\-hld\-projects/job\-scheduler/DESIGN\.md|04\-hld\-projects/metrics\-monitoring/DESIGN\.md|04\-hld\-projects/quick\-commerce\-delivery/DESIGN\.md|04\-hld\-projects/ride\-sharing/DESIGN\.md|04\-hld\-projects/search\-autocomplete/DESIGN\.md|04\-hld\-projects/ticketing\-platform/DESIGN\.md|04\-hld\-projects/video\-recommendations/DESIGN\.md'` -> no output.
-3. `python3 -B scripts/check_doc_duplication.py | tail -1` -> the repeated-paragraph count dropped by 8.
-1. `python3 -B scripts/check_markdown_links.py` -> ends without an error.
-2. `git diff --name-only main...HEAD -- '*.md' | xargs -r python3 -B scripts/check_readability_style.py` -> `readability-style: ok`.
-3. `python3 -B scripts/check_content_inventory.py` -> `content-inventory: ok`.
-4. `python3 -B scripts/check_genai_currentness.py` -> `genai-currentness: ok` (avoid the words price, pricing, cost per and credits in GenAI docs).
-5. `python3 -B scripts/check_repo_smoke.py` -> every line is PASS.
-6. `git diff --stat main...HEAD` -> only the allowed files.
+
+Task checks:
+
+T1. `python3 -B scripts/check_doc_duplication.py | grep -E '2208103baa|29a27f3aef|be07caa50a|b7bb053cd8|3ff58a7918|95645e1171|a6f8a2ded1|9dd98c8f37'` -> no output for any paragraph id listed above (one grep with all ids joined by `|` is enough).
+T2. `python3 -B scripts/check_doc_depth.py | grep -E '02\-lld\-projects/instagram\-core/README\.md|02\-lld\-projects/library\-management/FOLLOW\-UPS\.md|02\-lld\-projects/library\-management/PITFALLS\.md|02\-lld\-projects/library\-management/RUBRIC\.md|02\-lld\-projects/linkedin\-connection/FOLLOW\-UPS\.md|02\-lld\-projects/linkedin\-connection/PITFALLS\.md|02\-lld\-projects/linkedin\-connection/RUBRIC\.md|02\-lld\-projects/live\-comments/README\.md|02\-lld\-projects/lru\-cache/FOLLOW\-UPS\.md|02\-lld\-projects/lru\-cache/PITFALLS\.md|02\-lld\-projects/lru\-cache/RUBRIC\.md|02\-lld\-projects/online\-auction/README\.md|02\-lld\-projects/price\-tracking\-service/README\.md|02\-lld\-projects/social\-post\-search/README\.md|02\-lld\-projects/youtube\-top\-k/README\.md|04\-hld\-projects/ad\-click\-aggregator/DESIGN\.md|04\-hld\-projects/bot\-detection/DESIGN\.md|04\-hld\-projects/brokerage\-platform/DESIGN\.md|04\-hld\-projects/collaborative\-doc\-editor/DESIGN\.md|04\-hld\-projects/content\-moderation/DESIGN\.md|04\-hld\-projects/distributed\-cache/DESIGN\.md|04\-hld\-projects/job\-scheduler/DESIGN\.md|04\-hld\-projects/metrics\-monitoring/DESIGN\.md|04\-hld\-projects/quick\-commerce\-delivery/DESIGN\.md|04\-hld\-projects/ride\-sharing/DESIGN\.md|04\-hld\-projects/search\-autocomplete/DESIGN\.md|04\-hld\-projects/ticketing\-platform/DESIGN\.md|04\-hld\-projects/video\-recommendations/DESIGN\.md'` -> no output.
+
+Common checks (run these as well as the task checks above):
+
+C1. `python3 -B scripts/check_markdown_links.py` -> ends without an error.
+C2. `git diff --name-only origin/main...HEAD -- '*.md' | xargs -r python3 -B scripts/check_readability_style.py` -> `readability-style: ok`.
+C3. `python3 -B scripts/check_content_inventory.py` -> `content-inventory: ok`.
+C4. `python3 -B scripts/check_genai_currentness.py` -> `genai-currentness: ok` (avoid the words price, pricing, cost per and credits in GenAI docs).
+C5. `python3 -B scripts/check_repo_smoke.py` -> every line is PASS.
+C6. `git diff --stat origin/main...HEAD` -> only the allowed files.
 
 ## Done when
 None of the listed paragraphs is in more than two docs, and no listed doc fell under its word floor.
