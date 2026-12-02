@@ -447,3 +447,61 @@ The implementation of LLMOps requires a shift from reactive monitoring to proact
 ### Diagram
 
 - [LLMOps Observability & Telemetry Signals](../../diagrams/cross_cut_3.mmd)
+
+## When to Use This Stack
+
+Invest in full LLMOps tooling when the system has real users, a bill that matters, or a regulator. Concretely:
+
+- **More than one prompt or model in production.** Without a registry and versions, nobody can say which template produced a bad answer.
+- **Several tenants share one provider key.** You need per-tenant cost attribution and quotas before one noisy tenant spends the budget.
+- **Prompts or outputs contain personal data.** Redaction must run before spans leave the process.
+- **Releases change behavior silently.** Regression gates in CI and shadow or canary traffic catch quality drops that unit tests cannot see.
+
+For a prototype with one prompt and a few users, a request log with token counts and a spend alert is enough. Add the rest when the first incident shows what was missing.
+
+## Trade-offs
+
+| Choice | Benefit | Cost |
+|--------|---------|------|
+| Log full prompts and completions | Fast debugging and replay | Storage cost and privacy exposure; needs redaction |
+| Redact in-stream (before export) | Sensitive text never reaches the backend | Adds latency; regex and NER both miss cases |
+| Sample traces instead of keeping all | Lower storage and vendor cost | Rare failures can be missing when you need them |
+| Shadow traffic before canary | Compares candidates with no user risk | Doubles provider spend for the shadow period |
+| Strict CI regression gates | Blocks quality drops before release | Slower merges; flaky evals cause false blocks |
+| Provider failover | Survives outages | Prompt and tokenizer differences change outputs and cost |
+
+## Architecture Diagrams
+
+```mermaid
+flowchart LR
+  App[Application] --> Reg[Prompt and Model Registry]
+  Reg --> Gate[Gateway: quotas and failover]
+  Gate --> Prov[LLM Provider]
+  Gate --> Span[OTel Span]
+  Span --> Red[PII Redaction]
+  Red --> Col[Collector]
+  Col --> Store[Trace Store]
+  Col --> Cost[Cost per Tenant]
+  Col --> Drift[Drift Monitor]
+  Drift --> CI[CI Regression Gate]
+  CI --> Reg
+```
+*Request path and telemetry loop: the registry versions each template, spans are redacted before export, and drift findings feed back into the CI gate that guards the registry.*
+
+```mermaid
+flowchart TD
+  New[Candidate Prompt or Model] --> CI[CI Eval Gate]
+  CI -->|pass| Shadow[Shadow Traffic]
+  CI -->|fail| Fix[Revise Candidate]
+  Shadow -->|quality holds| Canary[Canary at Small Share]
+  Shadow -->|regression| Fix
+  Canary -->|SLOs hold| Full[Full Rollout]
+  Canary -->|SLO breach| Roll[Roll Back]
+```
+*Release path for a prompt or model change.*
+
+## 📊 Diagrams
+
+- [LLMOps observability and telemetry signals](../../diagrams/cross_cut_3.mmd) - shows tracing spans, in-stream PII redaction, the collector, cost attribution and the drift and regression loop in one view.
+- [Model drift monitor](../../diagrams/ml_drift.mmd) - shows a production data monitor that triggers retraining or evaluation when drift is detected.
+- [Fallback and escalation routing](../../diagrams/route_fallback.mmd) - shows retries and escalation to a heavier model on errors or low confidence, the pattern behind provider failover.
