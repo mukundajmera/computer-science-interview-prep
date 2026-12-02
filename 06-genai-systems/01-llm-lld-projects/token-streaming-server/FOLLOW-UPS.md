@@ -33,3 +33,23 @@ See baseline implementation: [streaming_server.py](./python/v1-basic/streaming_s
 - **Trade-off:** True tokenization ensures exact semantic rendering, but adds CPU overhead and requires maintaining state for partial byte-sequences across chunks.
 - **Python Concept:** Accumulating `bytes` and using `buffer.decode('utf-8', errors='strict')` in a try-catch block to wait for a complete character.
 - **Java Concept:** Accumulating `byte[]` and using `new String(bytes, StandardCharsets.UTF_8)` with a `CharsetDecoder` to detect malformed partial sequences.
+
+## Interviewer probes to prepare
+
+- "A client reads slowly. Where does backpressure come from in this design, and how would you make it explicit?"
+- "The server sends a heartbeat after 15 seconds of silence. Why, and what could go wrong if it were missing?"
+- "When the client disconnects, what exactly calls `abort()` on the provider, and how fast does generation stop?"
+- "What happens at the token budget limit, and what does the client receive?"
+
+## Level expectations
+
+- **Mid-level**: an async generator that buffers tokens on boundaries, formats valid SSE events and ends with a done event.
+- **Senior**: client disconnects mapped to provider aborts, heartbeats during long pauses, and a token budget that fails cleanly with an error event.
+- **Staff**: a generation tier behind a message broker with distributed cancellation, explicit backpressure signals, and sub-word tokenizer handling of partial UTF-8 sequences.
+
+## Questions to ask back
+
+- "Does the model run in the same process as the HTTP server, or on a separate tier?"
+- "How long can a stream stay silent before a proxy or load balancer closes it?"
+- "Is there a hard cap on tokens per request, and who sets it?"
+- "Must output from different tenants be kept strictly apart in memory?"

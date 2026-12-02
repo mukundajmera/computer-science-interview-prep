@@ -33,3 +33,23 @@ class DynamicScorer(ABC):
 
 ## References
 - [Python Source](python/v1-basic/context_manager.py)
+
+## Interviewer probes to prepare
+
+- "The soft limit trips at 80% of the budget. Why summarize before the budget is full, and who triggers the summary?"
+- "History is evicted before RAG context, and RAG before tool definitions. When is that order wrong?"
+- "Why does the manager reorder segments for lost-in-the-middle, and what does it cost in determinism?"
+- "How does `FallbackTokenizer` differ from a real tokenizer, and what breaks if its counts are too low?"
+
+## Level expectations
+
+- **Mid-level**: a `ContextSegment` with a priority, a budget check against a tokenizer interface, and eviction from the lowest priority first.
+- **Senior**: a summarization hook with a soft limit, reordering that keeps important segments away from the middle, and cancellation handled cleanly.
+- **Staff**: a production tokenizer adapter, dynamic priority scoring instead of a fixed enum, and an asynchronous summarizer queue with its failure modes.
+
+## Questions to ask back
+
+- "Which model and tokenizer will this serve, and how exact must the token count be?"
+- "Is the budget fixed, or does it vary per request or per model?"
+- "Can the system call an LLM to summarize history, and what delay is acceptable?"
+- "Are there segments that must never be evicted, such as system instructions?"

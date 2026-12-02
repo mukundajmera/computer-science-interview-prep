@@ -1,5 +1,7 @@
 # Vector Store & Inverted Index: Problem Definition
 
+## Problem Statement
+
 In modern generative AI and retrieval-augmented generation (RAG) systems, efficiently retrieving relevant context is critical. Models convert documents into dense, high-dimensional vector embeddings. A **Vector Store** must handle storing these embeddings, performing rapid similarity searches, and accommodating metadata filtering. 
 
 ## 1. Vector Embedding Storage Requirements

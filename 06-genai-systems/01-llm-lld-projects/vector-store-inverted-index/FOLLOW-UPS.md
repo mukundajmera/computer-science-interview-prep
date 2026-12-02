@@ -30,3 +30,23 @@ For datasets exceeding single-node capacity (even with DiskANN), the index must 
 *   A centralized aggregator merges and resorts the top-K results before returning them to the user (gather).
 
 *Note: All follow-ups listed in this document are explicitly optional.*
+
+## Interviewer probes to prepare
+
+- "What is the cost of one query on `InMemoryVectorStore`, and where does the time go as `N` and the dimension `d` grow?"
+- "When is a metadata filter applied: before the similarity search or after, and what does each choice do to recall?"
+- "A vector with the wrong dimension is added. Where is that caught, and what does the caller see?"
+- "What does deleting a vector mean for a graph index that other vectors point into?"
+
+## Level expectations
+
+- **Mid-level**: add, delete and exact cosine search with metadata filtering, plus validation of vector dimensions.
+- **Senior**: the trade-off between exact and approximate search, an inverted index for filters, and quantization as a memory reduction.
+- **Staff**: a hierarchical graph index with repair after deletions, disk-backed storage for very large corpora, and sharding with scatter and gather.
+
+## Questions to ask back
+
+- "How many vectors and what dimension do we need to support, and does it fit in memory?"
+- "What recall is acceptable, and how much latency are we willing to trade for it?"
+- "How often are vectors added, changed and deleted?"
+- "How selective are the metadata filters in typical queries?"

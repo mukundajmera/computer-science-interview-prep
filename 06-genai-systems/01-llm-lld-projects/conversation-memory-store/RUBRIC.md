@@ -18,6 +18,19 @@ Use this rubric to evaluate design quality and implementation thinking consisten
 
 ---
 
+## Performance Bands
+
+Convert the weighted score from the table above into an overall level. Apply the hard gates below first, since they cap the band.
+
+| Weighted score | Band | What it looks like |
+|----------------|------|--------------------|
+| 4.5 to 5.0 | Strong hire | Clean `MemoryStrategy` abstraction, correct token and window math, summarization behind an interface, and a deterministic testing story. |
+| 3.5 to 4.4 | Hire | Sound design with one or two edge cases missed, such as the most recent message exceeding a token budget. |
+| 2.5 to 3.4 | Borderline | Entities exist and most strategies work, but memory logic is coupled or the extension story needs edits to existing classes. |
+| Below 2.5 | No hire | One class does everything, budgets are not enforced, or conversations share state. |
+
+---
+
 ## 1 to 5 Guidance
 
 ### 1. Requirements and constraints clarity
