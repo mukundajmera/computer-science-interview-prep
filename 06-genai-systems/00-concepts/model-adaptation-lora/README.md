@@ -1,5 +1,9 @@
 # Model Adaptation and LoRA
 
+## What Is It
+
+LoRA adapts a large model to a new task by freezing its weights and training two small matrices per layer whose product is added to the original weights. You store and ship only those small matrices, called an adapter, and keep one shared copy of the base model.
+
 ## Theory
 
 When adapting large language models to new tasks, **Full Fine-Tuning (FFT)** updates all parameters in the model. This approach poses severe trade-offs.
@@ -88,6 +92,14 @@ Modern serving architectures like **Punica** and **S-LoRA** enable dynamic adapt
 - **Task-Specific Specialization**: Adapting a foundation model to specific domains (e.g., medical, legal) or tasks (e.g., JSON extraction, SQL generation).
 - **Resource-Constrained Environments**: Training large models on consumer-grade GPUs using QLoRA.
 - **Multi-Tenant SaaS Platforms**: Serving personalized models to thousands of different users economically by multiplexing adapters over a shared base model.
+
+## Key Takeaways
+
+- LoRA trains the low-rank update $BA$ and leaves $W_0$ frozen, so the trainable parameter count scales with $r(d + k)$ instead of $d \times k$.
+- The scaling factor $\alpha / r$ keeps activation scale steady when you change the rank, so the base learning rate rarely needs retuning.
+- QLoRA stores the frozen base in 4-bit NF4 form and pages optimizer states, so training fits on smaller GPUs.
+- One base model can serve many adapters, because each request only needs its own small matrices.
+- Choose full fine-tuning when the task is far from the pre-trained distribution and the low-rank limit hurts quality.
 
 ## Cross-links
 
