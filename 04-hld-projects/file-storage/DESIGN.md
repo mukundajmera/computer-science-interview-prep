@@ -470,6 +470,23 @@ With GenAI Extension:
 - [GenAI Concepts: RAG Architecture](../../06-genai-systems/00-concepts/rag-architecture/) — Retrieval-augmented generation patterns
 
 
+## Deep Dives
+
+Rates come from the estimation above (`50M` DAU, `4` files of `2 MB` per user per day, `400 TB/day`, `6.9K` peak QPS). The metadata row size is a scenario assumption.
+
+### Deep Dive A: Keep Upload Bytes Off the App Tier
+- **Bottleneck:** `400 TB/day` is about `4.6 GB/s` (`37 Gbps`) on average and about `111 Gbps` at the `3x` peak. Routing that through the Block Service would make it a bandwidth proxy.
+- **Pattern:** The client splits files into `4 MB` chunks, hashes each, and asks which chunks are missing. It then sends the missing chunks straight to the block store over presigned URLs. The Block Service handles hashes and metadata only.
+- **Trade-off accepted:** Presigned URLs need short expiry and per-chunk scoping, and the service must verify the stored hash before it marks an upload complete.
+
+### Deep Dive B: What Chunk Deduplication Saves
+- **Bottleneck:** Storage growth at `400 TB/day`.
+- **Sizing:** The `30-40%` cross-user dedup savings in the design bring the net to about `240-280 TB/day`. Because the average file is `2 MB`, most files are a single chunk, so dedup is mostly whole-file dedup. Only larger files gain from sharing individual chunks.
+- **Metadata cost:** About `200M` files/day at an assumed `200 B` of metadata each is about `40 GB/day`, or about `15 TB/year`. That outgrows one PostgreSQL primary, so shard metadata by `user_id`.
+- **Trade-off accepted:** Cross-user dedup leaks whether a chunk already exists. Apply it only to the hash check, and never reveal who else holds the chunk.
+
+---
+
 ## Bottlenecks and Failure Modes
 
 | Component | Failure Mode | Mitigation | Impact | Detection | Recovery |
