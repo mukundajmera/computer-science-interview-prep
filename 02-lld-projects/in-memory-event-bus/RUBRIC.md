@@ -50,3 +50,12 @@ Weight the dimensions against the version reached: an L4 answer is judged mainly
 Partial credit fits a candidate who implements v2 cleanly but only sketches v3: the concurrency and mechanics dimensions can still score strong while retries and DLQ stay aspirational.
 
 Reserve failing marks for correctness breaks: lost events, rewound offsets, or deadlocked retry paths are mechanics failures, not polish gaps.
+
+## Cross-links
+- [Problem](./PROBLEM.md)
+- [Approach](./APPROACH.md)
+- [Design](./DESIGN.md)
+- [Follow-ups](./FOLLOW-UPS.md)
+- [Pitfalls](./PITFALLS.md)
+- [Strong answer](./STRONG-ANSWER.md)
+- [Code walkthrough](./CODE-WALKTHROUGH.md)

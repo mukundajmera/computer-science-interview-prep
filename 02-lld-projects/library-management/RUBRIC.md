@@ -215,3 +215,12 @@ Red Flag Warning: Candidate fails to address Code Maintainability effectively.
 Red Flag Warning: Candidate fails to address Extensibility effectively.
 Red Flag Warning: Candidate fails to address Deployment Strategies effectively.
 Red Flag Warning: Candidate fails to address Observability Practices effectively.
+
+## Cross-links
+- [Problem](./PROBLEM.md)
+- [Approach](./APPROACH.md)
+- [Design](./DESIGN.md)
+- [Follow-ups](./FOLLOW-UPS.md)
+- [Pitfalls](./PITFALLS.md)
+- [Strong answer](./STRONG-ANSWER.md)
+- [Code walkthrough](./CODE-WALKTHROUGH.md)

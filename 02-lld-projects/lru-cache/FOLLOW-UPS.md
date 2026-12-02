@@ -207,3 +207,19 @@ Deep Dive Scenario: Imagine Hardware Acceleration fails in the lru-cache system.
 Deep Dive Scenario: Imagine Kernel Tuning fails in the lru-cache system.
 Deep Dive Scenario: Imagine Memory Fragmentation fails in the lru-cache system.
 Deep Dive Scenario: Imagine Network Topologies fails in the lru-cache system.
+
+## Variants and extensions
+
+- **LFU instead of LRU:** keep the same hash-map-plus-list idea but bucket nodes by use count, so eviction removes from the lowest-count bucket in O(1). The `put` and `get` contract does not change.
+- **TTL entries:** store an expiry time on each entry. Expire lazily on `get` and sweep in the background, so a read never returns an expired value.
+- **Read-through loading:** on a miss, call a loader and insert the result, with one in-flight load per key so a cold key does not stampede the source.
+- **Distributed cache:** partition keys across nodes by a hash ring. Each node keeps its own LRU list, so eviction order is per node, not global.
+
+## Interviewer probes to prepare
+
+- **Probe:** "Your `get` reads the value. Why does it need the write lock in the v3 design?"
+  - *Direction:* a hit moves the node to the head of the list, which changes shared structure. A read lock alone would let two readers reorder the list at once. The design notes say `get` is only "mostly" a read.
+- **Probe:** "The capacity is 3 and you `put` a fourth key. Which structures change, and in what order?"
+  - *Direction:* remove the tail node, delete its key from the map, then insert the new node at the head and add its key. Do all of it under one lock so no reader sees the map and list disagree.
+- **Probe:** "How would you test eviction order without sleeping?"
+  - *Direction:* drive a fixed sequence of `put` and `get` calls and assert which key is gone. If TTL is added, inject a clock instead of waiting.

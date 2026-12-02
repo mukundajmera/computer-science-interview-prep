@@ -83,6 +83,15 @@ Use these variants to probe concurrency, durability, and delivery-semantics dept
 
 ---
 
+## Interviewer probes to prepare
+
+- **Probe:** "Two workers commit offsets 7 and 5 for the same partition, in that order. Where does the offset end up?"
+  - *Direction:* at 7. The commit keeps the larger value, so a late, lower commit cannot roll the offset back and cause reprocessing. Deliberate replay goes through an explicit seek call that validates the target, not through a weaker commit.
+- **Probe:** "One subscriber uses the `BLOCK` policy and its queue is full. Who is affected?"
+  - *Direction:* the publisher thread blocks inside `push`, so every later subscriber on the topic waits too. A bounded `offer` with a timeout, an async fan-out, or a pull-based consumer with its own offset removes the coupling.
+- **Probe:** "Why keep retries in a separate queue instead of re-publishing the event?"
+  - *Direction:* re-publishing would assign a new offset and reorder the partition, and it would reach every subscriber. A retry queue keeps redelivery local to the consumer that failed.
+
 ## Cross-Links
 
 - Approach flow: [APPROACH](./APPROACH.md)
