@@ -7,7 +7,7 @@
 - Adapt rapidly to evolving attack campaigns.
 - Preserve explainability for remediation decisions.
 
-## 2) Back-of-Envelope Estimates
+## 2) Back-of-Envelope Estimation
 
 - 500M DAU, multiple sensitive actions/session.
 - Multi-billion behavioral events/day.
@@ -45,7 +45,7 @@ Response:
 - `InvestigationTask(task_id, account_id, priority, status)`
 - `AccountRiskTimeline(account_id, snapshots, actions)`
 
-## 5) Architecture
+## 5) High-Level Architecture
 
 [Architecture Diagram](./diagrams/architecture.mmd)
 
