@@ -58,3 +58,45 @@ Since multiple threads may attempt to execute calls through the circuit breaker 
 *   **Timeouts**: The `OpenState` needs a thread-safe way to check if the `resetTimeout` has passed based on the timestamp when it was entered.
 
 This design ensures minimal overhead during normal operation (Closed state) while providing robust protection during failure scenarios.
+
+## Class Diagram
+
+This diagram restates the classes named in "Architectural Patterns" and "Core Components and Responsibilities" above. Method names are the ones those sections give; nothing is added.
+
+```mermaid
+classDiagram
+    class CircuitBreakerConfig {
+        thresholds
+        timeouts
+    }
+    class CircuitBreaker {
+        -State state
+        +execute(action)
+    }
+    class State {
+        <<interface>>
+        +acquirePermission()
+        +recordResult(success)
+    }
+    class ClosedState
+    class OpenState
+    class HalfOpenState
+    class FallbackStrategy {
+        <<interface>>
+    }
+    class RetryStrategy {
+        <<interface>>
+    }
+    class ExecutionWrapper
+
+    CircuitBreaker --> CircuitBreakerConfig : reads
+    CircuitBreaker o--> State : holds current
+    State <|.. ClosedState
+    State <|.. OpenState
+    State <|.. HalfOpenState
+    ExecutionWrapper --> CircuitBreaker : wraps
+    ExecutionWrapper --> RetryStrategy : uses
+    ExecutionWrapper --> FallbackStrategy : uses
+```
+
+Each state transitions the context to another state, as described under "Architectural Patterns": Closed to Open on the failure threshold, Open to Half-Open after the reset timeout, Half-Open to Closed on success or back to Open on failure.
