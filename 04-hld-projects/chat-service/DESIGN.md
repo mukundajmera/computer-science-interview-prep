@@ -684,12 +684,12 @@ With GenAI Extension:
 
 ## Deep Dives
 
-The traffic figures come from the estimation above (`231K` average and `693K` peak messages/s). Connection counts, heartbeat interval and group mix are scenario assumptions.
+The traffic figures come from the estimation above (`231K` average and `693K` peak messages/s). Connection counts and group mix are scenario assumptions. The heartbeat interval is the `30 s` stated in the Client Layer above.
 
 ### Deep Dive A: Connection and Presence Load
 - **Bottleneck:** Persistent connections and presence, not message storage, set the size of the real-time tier.
 - **Sizing:** If `20%` of `500M` DAU is connected at peak, that is `100M` WebSocket connections. At an assumed `100,000` connections per server, the tier needs about `1,000` servers.
-- **Presence cost:** The presence entry has a `5` minute TTL refreshed by heartbeat. A `60 s` heartbeat from `100M` clients is about `1.7M` writes/s, more than twice the peak message rate (`693K/s`).
+- **Presence cost:** The presence entry has a `5` minute TTL refreshed by the `30 s` heartbeat. `100M` connected clients refresh at about `3.3M` writes/s, nearly five times the peak message rate (`693K/s`).
 - **Pattern:** Piggyback presence on existing traffic, send heartbeats only when idle, and refresh the TTL in batches per connection server.
 - **Trade-off accepted:** A longer heartbeat cuts load but shows stale presence. Presence can be a minute behind; message delivery cannot.
 
