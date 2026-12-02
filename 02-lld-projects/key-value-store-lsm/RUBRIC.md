@@ -50,3 +50,12 @@ Anchor the L6/L7 band on volunteered failure traces, not on prompted ones; the d
 
 Weight durability highest: every other tier of the design exists to serve the write-ahead guarantee, and a candidate who gets the ordering right usually gets the rest right.
 Rubric band thresholds are rubric artifacts: they steer scoring conversations and are not factual claims about the code.
+
+## Cross-links
+- [Problem](./PROBLEM.md)
+- [Approach](./APPROACH.md)
+- [Design](./DESIGN.md)
+- [Follow-ups](./FOLLOW-UPS.md)
+- [Pitfalls](./PITFALLS.md)
+- [Strong answer](./STRONG-ANSWER.md)
+- [Code walkthrough](./CODE-WALKTHROUGH.md)
