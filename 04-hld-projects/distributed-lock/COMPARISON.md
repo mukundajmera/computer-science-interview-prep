@@ -67,6 +67,17 @@ For the target scenario in [DESIGN.md](./DESIGN.md) (`100,000` active locks, `30
 | **Single-partition queue ownership** | Partition topic (e.g., Kafka) by `entity_id`; 1 consumer per partition | High throughput, natural FIFO ordering per key, no per-message lock | Rebalances can briefly overlap consumers (still need idempotency or fencing); fixed parallelism per partition |
 | **Distributed lock + fencing** | Consensus lease + monotonic `fencing_token` checked by storage | Coordinates multi-step, cross-service critical sections safely | Highest latency and operational complexity; requires storage to validate fencing tokens |
 
+## Beginner vs Staff
+
+### Beginner
+- Treats a TTL lease as mutual exclusion and ships a single Redis `SET NX PX` lock, without asking what happens when the holder pauses past its expiry.
+- Compares options on speed and setup effort only.
+
+### Staff
+- Separates efficiency locks, where a rare double run is harmless, from correctness locks, where it is not, and picks the backend for each class.
+- For correctness locks, requires a fencing token that the protected resource checks, and names the resource that cannot check one as the open risk.
+- Prices the consensus option against its real costs: a write-path round trip of about `6 ms` p50, a leader election pause, and the resharding work in the DESIGN scale-out plan.
+
 ---
 
 *See [DESIGN](./DESIGN.md) for the sharded Raft architecture and [FOLLOW-UPS](./FOLLOW-UPS.md) for interview questions comparing these approaches.*
