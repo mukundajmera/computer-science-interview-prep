@@ -4,6 +4,14 @@ ML system design interviews often fail when candidates discuss models without di
 
 ---
 
+## Why Do We Need It
+
+A model is trained on yesterday's data and paid for by tomorrow's users. Offline scores only describe the first. Generalization checks tell you whether the score will carry over, so you find out from a dashboard instead of from a customer complaint or a revenue dip.
+
+They also give you a way to act. When a metric drops, the split between train, validation and online numbers points to the cause: capacity, data quality or a shifted population. That keeps the fix targeted instead of a retrain by default.
+
+---
+
 ## What Generalization Means
 
 Generalization is the ability of a model to perform well on unseen production data, not only on training or offline test slices. In both traditional ML and GenAI systems, this means ensuring that a model captures the underlying phenomena without merely memorizing the training set.
@@ -102,6 +110,29 @@ Relying solely on offline evaluation is dangerous. Online guardrails ensure safe
 - How would you detect covariate shift vs concept drift?
 - How do you run safe canaries with rollback criteria?
 - How do you prioritize labels when annotation budget is constrained?
+
+---
+
+## When to Use These Checks
+
+- **Before launch:** build a held-out split that matches production, and slice it by the cohorts that matter.
+- **After launch:** monitor input distributions and delayed labels, since drift is slow and rarely raises an error.
+- **After a change:** rerun slice evaluation when you change the model, the features, the prompt or the data source.
+- **In an interview:** use the diagnostic flow when asked why a model that looked good offline underperforms in production.
+
+Skip heavy drift tooling for a one-off analysis or a model that is retrained on every run with fresh labels. A simple holdout check is enough there.
+
+---
+
+## Trade-offs
+
+| Choice | Benefit | Cost |
+|--------|---------|------|
+| More regularization or a smaller model | Less overfitting, cheaper serving | Can underfit and lose accuracy on hard cases |
+| More training data or augmentation | Better coverage of rare cases | Labeling cost; synthetic data can add bias |
+| Fine-grained slice evaluation | Finds weak subpopulations | More metrics to track and more noisy small slices |
+| Frequent retraining | Follows drift closely | Compute cost and risk of training on bad recent data |
+| Tight online guardrails | Quick rollback on harm | More false alarms and slower experiments |
 
 ---
 
