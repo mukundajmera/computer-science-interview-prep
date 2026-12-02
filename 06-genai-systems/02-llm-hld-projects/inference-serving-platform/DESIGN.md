@@ -131,3 +131,11 @@ The design's operational surface concentrates in four places:
 - **Inference workers**: track KV block allocation failures and preemption counts. A rising preemption rate is the signal to raise the memory pool or shorten max sequence defaults, not to add replicas blindly.
 - **Autoscaling**: weight pulls are the slow path, so node drains must wait for active sequences to finish while the load balancer shifts new requests away first.
 - **Model registry**: every rollout needs a rollback path that keeps the previous weights resident until the new version completes its first full batch without elevated error rates.
+
+## Diagrams
+
+The diagrams are inline Mermaid blocks. This index lists them in document order:
+
+- [High-level architecture](#1-high-level-architecture) - client to gateway, router, global queue and scheduler, with the prefix cache manager feeding the router and two GPU worker pools.
+- [Continuous batching sequence](#21-continuous-batching-scheduler) - prompt submission, prefill dispatch and the per-step decode and streaming loop.
+- [PagedAttention block mapping](#22-pagedattention-and-kv-cache-management) - the logical KV cache mapped through a block table to physical GPU memory pages.

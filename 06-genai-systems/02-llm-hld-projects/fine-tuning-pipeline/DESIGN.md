@@ -46,3 +46,7 @@ The following is an interview guide for the candidate.
 When the candidate discusses hot-swapping, look for their understanding of base model memory sharing. Since LoRA adapters are small (e.g., 10-50MB), multiple adapters can reside in VRAM simultaneously while sharing a single base model instance.
 - Question: How do you route inference requests to the correct adapter?
 - Expected Answer: Using custom routing headers and injecting the LoRA weights at inference time, potentially using batched inference engines like vLLM.
+
+## 📊 Diagrams
+
+- [Architecture diagram](./diagrams/architecture.mmd) - shows the tenant request path through the gateway and control plane into data curation, scheduled LoRA training with checkpoints, evaluation gates, the versioned adapter registry, multi-tenant serving and rollback.
