@@ -133,3 +133,45 @@ To prevent "sniping" (placing a bid at the very last millisecond), the system in
 Money is represented strictly using exact integer units (e.g., cents or smallest currency denominators) to avoid floating-point inaccuracies. Invalid amounts (e.g., negative values, non-integer inputs, or amounts not aligning with the minimum increment) are strictly rejected during validation.
 
 Each assigned document describes actual supported versions; no line/word minimum replaces semantic review.
+
+## Class Diagram
+
+This diagram restates "Core Components" and the lifecycle under "State Transitions". The lifecycle link is the only relationship the text states.
+
+```mermaid
+classDiagram
+    class ApiGateway {
+        rate limiter
+        authentication
+    }
+    class BiddingEngine {
+        active auctions
+        lock
+    }
+    class AuctionService {
+        create
+        modify
+        finalize
+    }
+    class WebSocketService {
+        bid updates
+        outbid alerts
+    }
+    class DurableDatabaseInterface {
+        profiles
+        historical auctions
+        completed bids
+        payment records
+    }
+    class AuctionState {
+        <<enumeration>>
+        DRAFT
+        OPEN
+        CLOSED
+        SETTLED
+    }
+
+    AuctionService --> AuctionState : lifecycle
+```
+
+"Core Components" does not say which component calls which, so only the lifecycle link is drawn.
