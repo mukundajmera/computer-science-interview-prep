@@ -4,6 +4,12 @@ Rotary Position Embedding (RoPE) is a state-of-the-art technique used in Transfo
 
 ---
 
+## What Is It
+
+RoPE tells attention where each token sits by rotating its query and key vectors. Each pair of dimensions is turned by an angle that grows with the token's position, so the dot product between two tokens depends on how far apart they are, not on where they are.
+
+---
+
 ## Theory: The Positional Encoding Problem
 
 Transformers are inherently permutation invariant; without positional embeddings, the attention mechanism treats the input sequence as a bag of words. To solve this, positional information must be injected.
@@ -121,6 +127,16 @@ RoPE is the undisputed industry standard for positional encoding in modern LLM a
 ## When to Use
 
 RoPE should be the default choice for any new Transformer architecture being built today for autoregressive language modeling, particularly if scaling to context lengths above 4,096 tokens is a requirement.
+
+## Key Takeaways
+
+- Rotating queries and keys by $m\theta$ makes the attention score depend on the offset $m - n$, which gives relative position without adding parameters.
+- Each dimension pair has its own frequency $\theta_i$: low pairs rotate fast for local detail, high pairs rotate slowly for long range.
+- Going past the trained length means unseen angles, and the model degrades unless the scaling is adjusted.
+- Position Interpolation squeezes positions into the trained range, NTK-aware scaling changes the base so high frequencies keep their resolution, and YaRN treats frequency bands differently.
+- Dynamic NTK leaves short inputs unchanged and scales only as much as a long input needs.
+
+---
 
 ## Cross-links
 * [LLM System Design](../llm-system-design/README.md)
