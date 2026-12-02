@@ -16,7 +16,7 @@ High-frequency market data can starve command processing if paths are not isolat
 External acks can be delayed or dropped; periodic reconciliation is mandatory.
 
 ## 6. Ignoring Backpressure on Stream Subscribers
-Without bounded queues and drop/degrade rules, websocket hubs fail under bursts.
+Without bounded queues and drop/degrade rules, WebSocket hubs fail under bursts.
 
 ## 7. No Explicit Order State Machine
 Ad-hoc string updates create illegal transitions and debugging dead ends.

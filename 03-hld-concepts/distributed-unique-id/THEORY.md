@@ -74,7 +74,7 @@ Hardcoding `workerId` in config files is an operational nightmare. Instead, we u
 | **Core Architecture** | 30% | Accurately describes Snowflake bit layout, why 64-bit is optimal, and custom epochs. |
 | **Concurrency & Synchronization** | 20% | Designs thread-safe sequence increment, handles sequence rollover within the same millisecond by spin-waiting to the next millisecond. |
 | **Failure Modes (Clock Drift)** | 30% | Explicitly identifies NTP backward drift. Provides multiple mitigation strategies (wait vs error out). |
-| **Scalability & Node Identity** | 20% | Solves worker ID assignment dynamically using Zookeeper or K8s StatefulSets rather than static configs. |
+| **Scalability & Node Identity** | 20% | Solves worker ID assignment dynamically using ZooKeeper or K8s StatefulSets rather than static configs. |
 
 ### Performance Bands
 - **Band 1 (Junior)**: Proposes DB Auto-Increment or UUIDv4 without understanding index fragmentation or bottlenecks.

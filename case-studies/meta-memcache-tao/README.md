@@ -196,7 +196,7 @@ Interviewers often push on these two specifically, so it helps to have the defen
 | Layer | Technology | Role |
 | :--- | :--- | :--- |
 | Durable storage | Sharded MySQL | Authoritative store for objects, associations, and the data behind memcache |
-| Cache | memcached (heavily extended in-house) | In-memory look-aside tier and TAO's leader/follower caches |
+| Cache | Memcached (heavily extended in-house) | In-memory look-aside tier and TAO's leader/follower caches |
 | Routing | In-house routing layer (described publicly as mcrouter in later write-ups) | Sharding keys across cache servers, UDP get path, failover |
 | Invalidation | mcsqueal daemon | Turns committed SQL into batched cache deletes across regions |
 | Identity | 64-bit ID space with shard mapping | Single-hop placement for objects and associations |

@@ -37,7 +37,7 @@ Use this rubric to evaluate a WhatsApp-like chat design answer across seven dime
 | Score | Descriptor |
 |---|---|
 | 1 | REST-only CRUD with no realtime semantics. |
-| 3 | Includes basic send/read endpoints and simple websocket events. |
+| 3 | Includes basic send/read endpoints and simple WebSocket events. |
 | 5 | Defines idempotent send contract, reconnect replay token/cursor, ack semantics, and failure/error behavior. |
 
 ## 4. Data model
@@ -62,7 +62,7 @@ Use this rubric to evaluate a WhatsApp-like chat design answer across seven dime
 |---|---|
 | 1 | Skips failure mode discussion. |
 | 3 | Covers one or two deep dives. |
-| 5 | Handles all: websocket disconnect/reconnect replay, Redis/presence degradation plan, out-of-order mitigation, multi-device cursor sync, and last-seen privacy controls. |
+| 5 | Handles all: WebSocket disconnect/reconnect replay, Redis/presence degradation plan, out-of-order mitigation, multi-device cursor sync, and last-seen privacy controls. |
 
 ## 7. Trade-offs and communication
 

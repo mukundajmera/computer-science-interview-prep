@@ -33,7 +33,7 @@ In KRaft, controller failover is nearly instantaneous.
 Using KRaft simplifies deployment and security.
 KRaft is the production standard for Kafka 3.x.
 With KRaft, the active controller epoch is clearly defined.
-Migrating to KRaft eliminates Zookeeper bottlenecks.
+Migrating to KRaft eliminates ZooKeeper bottlenecks.
 
 ### ISR, High Watermark, and Leader Epoch
 Each partition has a leader. Followers fetch from the leader.

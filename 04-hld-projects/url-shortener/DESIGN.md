@@ -484,7 +484,7 @@ sequenceDiagram
 
 | Component | Technology | Purpose | Scaling |
 |-----------|------------|---------|---------|
-| CDN | CloudFlare | Edge caching | Global PoPs |
+| CDN | Cloudflare | Edge caching | Global PoPs |
 | Load Balancer | AWS ALB | Traffic distribution | Auto-scaling |
 | API Servers | Java/Python | Business logic | Horizontal (10-100) |
 | Cache | Redis Cluster | Hot data | 6 nodes |

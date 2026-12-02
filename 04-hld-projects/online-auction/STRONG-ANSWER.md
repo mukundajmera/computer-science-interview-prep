@@ -28,11 +28,11 @@ Say: "The bid API must be idempotent and reject stale clients rather than accept
 
 ## 20-35 min: Architecture
 
-Say: "Writes go through a correctness path first; caches, websocket fanout, and search indexes are derived from the committed event log."
+Say: "Writes go through a correctness path first; caches, WebSocket fanout, and search indexes are derived from the committed event log."
 
 - API Gateway handles auth/rate limits and sends bid writes to Auction API.
 - Auction API checks idempotency, validates amount, applies conditional update or hot-auction sequencer, and appends `BidAccepted`.
-- Projection workers update auction-detail cache, bid history views, websocket fanout, and seller analytics.
+- Projection workers update auction-detail cache, bid history views, WebSocket fanout, and seller analytics.
 - Close workers finalize only when `now >= close_at` and the head version has not changed since the close read.
 
 ## 35-42 min: Deep Dives

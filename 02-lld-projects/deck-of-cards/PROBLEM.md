@@ -1,5 +1,9 @@
 # Deck of Cards and Blackjack Game - Problem Description
 
+## Problem Statement
+
+Design a deck of cards and a Blackjack game built on it. The deck holds 52 cards by suit and rank, can be shuffled and can deal single cards. The game scores hands with flexible Aces, detects a natural blackjack, and moves through betting, dealing, player turns, dealer turn and settlement. The sections below list the exact requirements.
+
 ## Functional Requirements
 * **Standard Deck**: A deck consists of 52 cards, each having a Suit (Clubs, Diamonds, Hearts, Spades) and a Rank (Two through Ace).
 * **Shuffling**: Support shuffling the deck using a random algorithm (e.g., Fisher-Yates).
@@ -38,3 +42,12 @@
 * `BlackjackHand`: A specialized Hand with Blackjack scoring logic.
 * `Player`: Represents a participant in the game with a Hand and a balance.
 * `BlackjackGame`: Coordinates the flow of the game, managing players, the deck, and rules.
+
+## Version Roadmap
+
+| Version | Scope |
+|---------|-------|
+| v1-basic | Basic card simulator with a stateless `Deck` |
+| v2-extended | State-managed `BlackjackGame` with strict `GameState` enforcement, thread-safe `doubleDown`, dealer soft 17 logic and detailed settlement rules |
+
+Scope per version follows "Version-Specific Feature Deltas" in [STRONG-ANSWER.md](./STRONG-ANSWER.md), which compares v2 with v1 only. No v3 scope is stated there, so none is listed.

@@ -190,7 +190,7 @@
 **Answer: B**
 
 **Why Correct:**
-- Websockets provide persistent, full-duplex connections. This pushes quote updates to the client instantly as they happen, yielding much lower fanout latency compared to polling, and significantly reducing backend CPU and network overhead by eliminating repeated HTTP request headers.
+- WebSockets provide persistent, full-duplex connections. This pushes quote updates to the client instantly as they happen, yielding much lower fanout latency compared to polling, and significantly reducing backend CPU and network overhead by eliminating repeated HTTP request headers.
 
 **Why Not Distractors:**
 - **A**: This distractor (Assuming that lower fanout latency and lower polling overhead is the only solution) represents a suboptimal trade-off or incorrect assumption for this scenario.
@@ -258,7 +258,7 @@
 - To properly apply a concurrent edit, the system must know which document state the client was looking at when the edit was made. Tracking the `base_version` (or operation ID) allows the server to safely validate, transform (rebase), and apply the operation against the current server state.
 
 **Why Not Distractors:**
-- **A**: This distractor (To reduce websocket count) represents a suboptimal trade-off or incorrect assumption for this scenario.
+- **A**: This distractor (To reduce WebSocket count) represents a suboptimal trade-off or incorrect assumption for this scenario.
 - **B**: This distractor (To increase font rendering quality) represents a suboptimal trade-off or incorrect assumption for this scenario.
 - **C**: This distractor (Assuming that to validate/rebase concurrent operations safely is the only solution) represents a suboptimal trade-off or incorrect assumption for this scenario.
 
@@ -307,11 +307,11 @@
 **Answer: D**
 
 **Why Correct:**
-- Assuming that the order in which a websocket server receives messages equals the correct global consistency order is a major anti-pattern. Network latency varies, so operations must be explicitly ordered and transformed (via OT/CRDT) based on their logical versions, not just arrival time.
+- Assuming that the order in which a WebSocket server receives messages equals the correct global consistency order is a major anti-pattern. Network latency varies, so operations must be explicitly ordered and transformed (via OT/CRDT) based on their logical versions, not just arrival time.
 
 **Why Not Distractors:**
 - **A**: This distractor (Separating metadata CRUD from realtime path) represents a suboptimal trade-off or incorrect assumption for this scenario.
-- **B**: This distractor (Assuming that assuming websocket order equals global consistency is the only solution) represents a suboptimal trade-off or incorrect assumption for this scenario.
+- **B**: This distractor (Assuming that assuming WebSocket order equals global consistency is the only solution) represents a suboptimal trade-off or incorrect assumption for this scenario.
 - **C**: This distractor (Explicit operation schema) represents a suboptimal trade-off or incorrect assumption for this scenario.
 
 [Read more about this architecture pattern](../hld-projects-quiz.md#question-24)

@@ -1,6 +1,6 @@
 # Google Maps & Navigation - Problem Statement
 
-## 1. System to Design
+## 1. Problem Statement
 Design the backend infrastructure for a global mapping and navigation system similar to Google Maps. The system must support map tile rendering, real-time telemetry ingestion, dynamic traffic-aware routing, and turn-by-turn navigation.
 
 ## 2. Core User Value

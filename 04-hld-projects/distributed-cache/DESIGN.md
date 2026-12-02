@@ -84,7 +84,7 @@ Instead of universal hardcoded constants, this design evaluates a specific decla
 ## 3. 🔌 API / System Interface
 
 ### External Contract
-- Protocol choice: A custom binary protocol (e.g., RESP - REdis Serialization Protocol) or gRPC for internal node-to-node communication due to its low overhead and efficient serialization. REST or gRPC via a Proxy/Gateway for external clients.
+- Protocol choice: A custom binary protocol (e.g., RESP - Redis Serialization Protocol) or gRPC for internal node-to-node communication due to its low overhead and efficient serialization. REST or gRPC via a Proxy/Gateway for external clients.
 - Auth model: Mutual TLS (mTLS) between internal components; token-based (JWT) or API keys at the external gateway.
 
 ### Core Endpoints

@@ -31,6 +31,50 @@ Provides POSIX-like system calls:
 - `lseek(fd, offset, whence)`: Moves the cursor.
 - `chmod(path, mode)`: Changes permissions.
 
+## Class Diagram
+
+This diagram restates "Data Models" and "File System Interface (`VFS`)" above. Relationships are inferred from those descriptions.
+
+```mermaid
+classDiagram
+    class FileType {
+        <<enumeration>>
+        FILE
+        DIRECTORY
+        SYMLINK
+    }
+    class Inode {
+        permissions
+        linkCount
+        data
+        symlinkTarget
+        directoryEntries
+    }
+    class FileDescriptor {
+        independent cursor
+    }
+    class VFS {
+        +stat(path)
+        +mkdir(path, mode)
+        +create(path, mode)
+        +link(oldPath, newPath)
+        +symlink(target, linkPath)
+        +unlink(path)
+        +open(path, mode)
+        +read(fd, size)
+        +write(fd, data)
+        +lseek(fd, offset, whence)
+        +chmod(path, mode)
+    }
+
+    Inode --> FileType : type
+    VFS --> Inode : stat returns
+    VFS --> FileDescriptor : open returns
+    FileDescriptor --> Inode : open file
+```
+
+The text says an `Inode` does not know its own name, only its ID. It lists `directoryEntries` as a map of string to int, and the diagram does not interpret that field further.
+
 ## Complexity
 - **Time Complexity**: Path resolution takes `O(P)` where `P` is the number of components in the path (ignoring symlink restarts which are bounded to 40). `read` and `write` take `O(N)` where `N` is the number of bytes processed.
 - **Space Complexity**: `O(N)` where `N` is the total size of file data and directory structures across all Inodes in memory.

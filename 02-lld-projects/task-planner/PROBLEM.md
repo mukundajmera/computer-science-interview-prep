@@ -1,5 +1,9 @@
 # Task Planner - Problem Statement
 
+## Problem Statement
+
+Design a task planner with typed tasks (Epic, Story, Feature, Bug, Subtask), subtasks nested under stories, and a task state machine. Sprints follow a created, active, completed lifecycle with one active sprint at a time, incomplete work rolls over or returns to the backlog when a sprint completes, and delayed tasks can be queried. The sections below list the exact requirements.
+
 ## Functional Requirements
 1. **Task Management**: Support creation of different types of tasks (Epic, Story, Feature, Bug, Subtask).
 2. **Task Hierarchy**: Support Subtasks nested under Stories.
@@ -26,3 +30,13 @@
 - `Epic`, `Story`, `Feature`, `Bug`, `Subtask`
 - `Sprint`
 - `TaskPlannerService`
+
+## Version Roadmap
+
+| Version | Scope |
+|---------|-------|
+| v1-basic | Basic tasks and statuses |
+| v2-extended | Sprint rollover and velocity (points sum) |
+| v3-optimized | Cyclical dependency detection via DFS and hierarchical state validation (Epic, Story, Subtask) |
+
+Scope per version follows the "Version Delta" note in [STRONG-ANSWER.md](./STRONG-ANSWER.md).

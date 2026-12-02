@@ -39,6 +39,14 @@ If a candidate finishes the core design quickly, use these follow-up questions t
 *   **What to look for**: A breaker placed around the backend dispatch (not the whole chain), counting only downstream failures (5xx, timeouts) and never gateway-generated rejections (401, 429). The OPEN state short-circuits like any filter, returning a structured error.
 *   **Expected direction**: attribution is the whole answer: the backend pays only for its own failures, and the breaker is a filter with state, not a wrapper around the gateway.
 
+## Variants and Extensions
+
+The unit's [CODE-WALKTHROUGH](./CODE-WALKTHROUGH.md) section "Planned Progression (`v2-extended` and `v3-optimized`)" lists these:
+- Register filters in priority order, and let a route skip or replace the global filters.
+- Add payload transformation and response caching as pluggable filters.
+- Route by prefix tree so a lookup costs `O(P)` instead of `O(R * P)`.
+- Run the filter chain without blocking, bound the log with a ring buffer, use sliding-window buckets for the circuit breaker, and keep metrics in atomic or lock-free counters.
+
 ## Probes Worth Volunteering
 - Filter order is a security property: authentication before routing, rate limiting before expensive work, logging on every exit including short-circuits.
 - The `RequestContext` is the only mutation surface: filters that share state outside it break the pipeline's reasonability.

@@ -1,6 +1,6 @@
 # Problem Statement: Streaming Token Aggregator
 
-## Overview
+## Problem Statement
 
 Modern Generative AI systems rely on autoregressive language models that generate responses one token at a time. Because users expect low latency, it is essential to begin streaming tokens to the client immediately rather than waiting for the entire response to be generated. The `Streaming Token Aggregator` sits at the edge of the backend serving layer, buffering tokens emitted by the LLM inference engine and streaming them to HTTP clients using Server-Sent Events (SSE).
 

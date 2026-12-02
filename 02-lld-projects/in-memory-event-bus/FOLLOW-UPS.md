@@ -92,6 +92,14 @@ Use these variants to probe concurrency, durability, and delivery-semantics dept
 - **Probe:** "Why keep retries in a separate queue instead of re-publishing the event?"
   - *Direction:* re-publishing would assign a new offset and reorder the partition, and it would reach every subscriber. A retry queue keeps redelivery local to the consumer that failed.
 
+## Variants and Extensions
+
+These are the extensions the unit's own [PITFALLS](./PITFALLS.md) section "Variants and Extensions You Should Mention" lists, as follow-up directions:
+- Bound partition memory with a ring buffer that tracks `baseOffset`, so `Partition.events` stops growing without limit.
+- Make partition hashing safe for negative values with `Math.floorMod`, which avoids the `Integer.MIN_VALUE` overflow.
+- Assign partitions to consumer groups and rebalance them across several consumer instances.
+- Move toward a durable, distributed deployment with a segmented append-only disk log and leader-follower replication.
+
 ## Cross-Links
 
 - Approach flow: [APPROACH](./APPROACH.md)

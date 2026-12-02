@@ -19,6 +19,35 @@
 8. If success (200 OK), task completes.
 9. If failure, attempt count increments. If `attempt <= max_retries`, a new delayed task is scheduled using exponential backoff with full jitter. If exhausted, it routes to the DLQ.
 
+## Class Diagram
+
+This diagram restates the five parts listed under "Architecture" and the steps under "Component Interactions". Relationships are inferred from those steps.
+
+```mermaid
+classDiagram
+    class DispatcherEngine
+    class SubscriptionManager {
+        target URL
+        HMAC secret
+        topic or regex filter
+    }
+    class WorkerPool
+    class WebhookTask {
+        attempt count
+    }
+    class HttpDispatcher {
+        HMAC-SHA256 signature
+        per-destination semaphore
+    }
+
+    DispatcherEngine --> SubscriptionManager : looks up subscribers
+    DispatcherEngine --> WebhookTask : creates and queues
+    WorkerPool --> WebhookTask : consumes
+    WorkerPool --> HttpDispatcher : signs and sends
+```
+
+Failed tasks are rescheduled with backoff or sent to the dead letter queue, as described in step 9 above; the design text does not name a class for the queue.
+
 ## Cross-links
 - [Problem Statement](PROBLEM.md)
 - [Approach](APPROACH.md)

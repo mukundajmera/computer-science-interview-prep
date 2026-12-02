@@ -62,6 +62,26 @@ class UnitStructureTest(unittest.TestCase):
             self.assertIn("ALLOW 03-hld-concepts/caching/INTERVIEW-QA.md: pending", result.stdout)
             self.assertIn("STALE-ALLOW 03-hld-concepts/kafka/INTERVIEW-QA.md", result.stdout)
 
+    def test_deprecated_unit_is_skipped(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            unit = root / "06-genai-systems" / "02-llm-hld-projects" / "old-platform"
+            unit.mkdir(parents=True)
+            (unit / "README.md").write_text("\n# Deprecated\n\nUse the successor.\n", encoding="utf-8")
+            result = self.run_script(root, "--strict")
+            self.assertEqual(0, result.returncode, result.stdout)
+            self.assertIn("SKIP-DEPRECATED", result.stdout)
+            self.assertIn("1 units, 0 missing", result.stdout)
+
+    def test_non_deprecated_readme_only_unit_still_reported(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            unit = root / "06-genai-systems" / "02-llm-hld-projects" / "live-platform"
+            unit.mkdir(parents=True)
+            (unit / "README.md").write_text("# Live platform\n", encoding="utf-8")
+            result = self.run_script(root, "--strict")
+            self.assertEqual(1, result.returncode, result.stdout)
+
     def test_recommended_docs_only_advise(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

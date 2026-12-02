@@ -40,7 +40,7 @@ Front: How does Raft handle log inconsistencies between a new leader and its fol
 Front: What happens in Paxos if multiple proposers try to propose values simultaneously?
 
 ### Card 12
-Front: How do distributed systems typically use consensus algorithms in practice (e.g., Zookeeper, etcd)?
+Front: How do distributed systems typically use consensus algorithms in practice (e.g., ZooKeeper, etcd)?
 
 ---
 

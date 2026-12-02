@@ -7,11 +7,11 @@ Say: "I will make concurrent editing explicit: clients can be optimistic, but th
 - Confirm realtime, convergence, and durability goals.
 
 ## 5-10 min: Estimates
-- Estimate websocket concurrency and per-document edit rate.
+- Estimate WebSocket concurrency and per-document edit rate.
 - Use limits to justify doc-session sharding strategy.
 
 ## 10-15 min: API + Entities
-- Define metadata REST APIs and websocket session endpoint.
+- Define metadata REST APIs and WebSocket session endpoint.
 - Define operation model and replay token contract.
 
 ## 15-30 min: Architecture

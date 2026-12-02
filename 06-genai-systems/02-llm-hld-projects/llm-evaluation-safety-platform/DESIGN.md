@@ -68,8 +68,4 @@ Use it to explain why offline evaluation platforms exist as a distinct concern (
 
 ## 📊 Diagrams
 
-This retired design has no diagrams of its own and none were drawn for it, since its architecture now lives in the successor. See the successor's [evaluation platform architecture](../llm-eval-benchmark-platform/diagrams/eval-architecture.mmd).
-
-## 📊 Diagrams
-
 - [Legacy to successor map](./diagrams/legacy-to-successor-map.mmd) - shows the retired offline evaluation concerns and where each one now lives in the unified LLM Evaluation & Benchmark Platform.

@@ -129,3 +129,13 @@ Player X wins! Three in a column!
 3. **Algorithm**: Minimax with alpha-beta pruning for AI
 4. **Extensibility**: N×N board support, different player types
 5. **Testing**: Edge cases, win conditions, draw scenarios
+
+## Version Roadmap
+
+| Version | Scope |
+|---------|-------|
+| v1-basic | Core game loop, abstract `Player` and a basic win checker that scans the board |
+| v2-extended | `Move` history (Command pattern) for undo, and an `AIPlayer` using minimax |
+| v3-optimized | Alpha-beta pruning in the `AIPlayer`, a `GameSession` manager for concurrent games, and `GameFlowCoordinator` |
+
+Scope per version follows "APIs and Version Deltas" in [STRONG-ANSWER.md](./STRONG-ANSWER.md) and "Version Progression" in [APPROACH.md](./APPROACH.md). The two sources differ on where N×N board support lands: APPROACH lists it under v2, STRONG-ANSWER mentions larger N×N boards only under v3. It is left out of the table until the docs agree.

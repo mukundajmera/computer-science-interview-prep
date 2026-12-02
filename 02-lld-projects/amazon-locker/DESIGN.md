@@ -26,6 +26,45 @@
 - `markAvailable()`
 - `markOutOfService()` / `markInService()` (v2+)
 
+## Class Diagram
+
+This diagram restates "Core entities" and "Key APIs" above. The `(v2+)` and `(v3+)` members are marked as in those sections. Relationships are inferred from the entity table.
+
+```mermaid
+classDiagram
+    class Locker {
+        +depositPackage(size) tokenCode
+        +pickupPackage(tokenCode) bool
+        +clearExpiredDeposits() int
+        +reserveCompartment(size) reservationId  v3
+        +confirmDeposit(reservationId) tokenCode  v3
+        +cancelReservation(reservationId) bool  v3
+    }
+    class Compartment {
+        +isAvailable()
+        +markOccupied()
+        +markAvailable()
+        +markOutOfService()  v2+
+        +markInService()  v2+
+    }
+    class AccessToken {
+        code
+        expiry
+        compartment mapping
+    }
+    class AllocationPolicy {
+        exact-size or fallback-size  v2+
+    }
+    class Reservation {
+        reserve-confirm lifecycle  v3+
+    }
+
+    Locker --> Compartment
+    Locker --> AccessToken : token map
+    Locker --> AllocationPolicy : size selection
+    Locker --> Reservation
+```
+
 ## Invariants
 1. At most one active token per occupied compartment.
 2. Pickup with valid token invalidates the token.
