@@ -87,3 +87,9 @@ Design a social networking connection system similar to LinkedIn that allows use
 | v1-basic | Users, connections, send/accept requests |
 | v2-extended | Mutual connections, recommendations, endorsements |
 | v3-optimized | Thread-safe, graph-based algorithms, caching |
+
+### Code note
+
+Mutual connections are already in the v1 `NetworkService` (`get_mutual_connections`), and the 30 day request expiry appears in the v2 and v3 `user.py`.
+
+The 30,000 connection cap is not enforced in either language's code.
