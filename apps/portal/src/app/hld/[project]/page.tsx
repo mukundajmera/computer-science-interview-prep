@@ -1,10 +1,26 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import type { HLDProject } from "@/content/types";
 import { buildRegistry } from "@/content/registry";
 import { loadMarkdownSections } from "@/content/markdown-sections";
 import { ContentArticlePage } from "@/components/content/ContentArticlePage";
+import {
+  articleDescriptionFromMarkdown,
+  buildArticleMetadata,
+} from "@/lib/article-metadata";
 
 interface Props {
   params: { project: string };
+}
+
+function findProject(params: Props["params"]) {
+  const { hldProjects } = buildRegistry();
+  return hldProjects.find((p) => p.id === `hld-${params.project}`);
+}
+
+/** Description source: the first tab the page actually renders. */
+function leadDocPath(project: HLDProject) {
+  return project.docs.problem ?? project.docs.design ?? project.docs.approach;
 }
 
 export function generateStaticParams() {
@@ -14,11 +30,22 @@ export function generateStaticParams() {
   }));
 }
 
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const project = findProject(params);
+  if (!project) return {};
+
+  return buildArticleMetadata({
+    title: project.title,
+    href: project.href,
+    description: await articleDescriptionFromMarkdown(
+      leadDocPath(project),
+      project.href
+    ),
+  });
+}
+
 export default async function HLDProjectPage({ params }: Props) {
-  const { hldProjects } = buildRegistry();
-  const project = hldProjects.find(
-    (p) => p.id === `hld-${params.project}`
-  );
+  const project = findProject(params);
   if (!project) notFound();
 
   const docEntries = [

@@ -1,11 +1,31 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import type { DesignPattern } from "@/content/types";
 import { buildRegistry } from "@/content/registry";
 import { loadFile } from "@/content/loader";
 import { renderPortalMarkdown } from "@/content/portal-markdown";
 import { ContentArticlePage } from "@/components/content/ContentArticlePage";
+import {
+  articleDescriptionFromMarkdown,
+  buildArticleMetadata,
+} from "@/lib/article-metadata";
 
 interface Props {
   params: { category: string; pattern: string };
+}
+
+function findPattern(params: Props["params"]) {
+  const { patterns } = buildRegistry();
+  return patterns.find(
+    (p) =>
+      p.patternCategory === params.category &&
+      p.id === `pattern-${params.category}-${params.pattern}`
+  );
+}
+
+/** Prefer THEORY.md, fall back to README.md */
+function patternDocPath(pattern: DesignPattern) {
+  return pattern.docs.theory ?? pattern.docs.readme;
 }
 
 export function generateStaticParams() {
@@ -16,17 +36,25 @@ export function generateStaticParams() {
   }));
 }
 
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const pattern = findPattern(params);
+  if (!pattern) return {};
+
+  return buildArticleMetadata({
+    title: pattern.title,
+    href: pattern.href,
+    description: await articleDescriptionFromMarkdown(
+      patternDocPath(pattern),
+      pattern.href
+    ),
+  });
+}
+
 export default async function PatternPage({ params }: Props) {
-  const { patterns } = buildRegistry();
-  const pattern = patterns.find(
-    (p) =>
-      p.patternCategory === params.category &&
-      p.id === `pattern-${params.category}-${params.pattern}`
-  );
+  const pattern = findPattern(params);
   if (!pattern) notFound();
 
-  // Prefer THEORY.md, fall back to README.md
-  const mdPath = pattern.docs.theory ?? pattern.docs.readme;
+  const mdPath = patternDocPath(pattern);
   const raw = mdPath ? loadFile(mdPath) : null;
   const html = raw && mdPath
     ? (await renderPortalMarkdown(raw, mdPath, pattern.href)).html

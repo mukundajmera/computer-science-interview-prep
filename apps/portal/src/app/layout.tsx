@@ -5,11 +5,29 @@ import { buildSectionSummaries } from "@/content/section-summaries";
 import { buildSearchIndex } from "@/content/search-index";
 import { buildRegistry } from "@/content/registry";
 import { AppShell } from "@/components/layout/AppShell";
+import {
+  resolveSiteUrl,
+  SITE_DESCRIPTION,
+  SITE_TITLE,
+} from "../../site-config.mjs";
+
+// Site-level defaults. Article pages override them with their own tags. No
+// page URL is set here: a constant one would describe the home page on every
+// route, so each page supplies its own absolute URL from the SITE_URL value.
+const siteUrl = `${resolveSiteUrl()}/`;
 
 export const metadata: Metadata = {
-  title: "System Design Prep",
-  description:
-    "The ultimate system-design and GenAI system-design preparation portal",
+  metadataBase: new URL(siteUrl),
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_TITLE,
+  openGraph: {
+    type: "website",
+    siteName: SITE_TITLE,
+    locale: "en_US",
+  },
+  twitter: { card: "summary" },
+  robots: { index: true, follow: true },
 };
 
 export default function RootLayout({
