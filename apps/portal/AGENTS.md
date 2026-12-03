@@ -32,6 +32,7 @@ apps/portal/
 │   ├── content/
 │   │   ├── registry.ts   # Auto-discovery registry (scans content dirs at build time)
 │   │   ├── loader.ts     # Build-time Markdown file reader
+│   │   ├── heading-anchors.ts # Heading ids, anchor links, contents list, table boxes
 │   │   └── types.ts      # TypeScript types for content objects
 │   └── lib/
 │       ├── sections.ts   # Portal section navigation contract
@@ -54,6 +55,32 @@ a mismatch log from the latest coherence audit.
 2. `loader.ts` reads the Markdown file at build time, extracts frontmatter via `gray-matter`, and converts the body to HTML via the `unified` pipeline.
 3. Route handlers in `src/app/<section>/` call the loader and pass the result to page components.
 4. **No content is duplicated.** The portal is a read-only view over the canonical Markdown in the repo.
+
+## Article Reading Layout
+
+`src/components/content/ContentArticlePage.tsx` owns the reading contract for
+every article route (`/theory`, `/patterns`, `/lld`, `/hld-concepts`, `/hld`,
+`/genai`, `/coding`, `/case-studies`):
+
+- **Measure and type scale:** the article column is capped at `max-w-[70ch]`
+  (`MarkdownRenderer`); body copy is 17 px on a 1.7 line grid (`globals.css`
+  `.prose`). Keep the measure in the 65–75ch range when changing either.
+- **Heading anchors and contents:** `src/content/heading-anchors.ts` is a pure,
+  dependency-free pass over the already-sanitised section HTML. It writes
+  heading ids from the heading text (hand-rolled slug, no
+  `rehype-slug`/`github-slugger`), adds the `#` anchor link, gives each Markdown
+  table its own `.table-scroll` box, and returns the headings in document order
+  so ids stay unique across *all* sections a page renders. Run the pass once per
+  page — do not move it into `loader.ts`, which renders one file at a time.
+- **Contents rail:** `Toc.tsx` is the only client component here; it highlights
+  the current heading with `IntersectionObserver` and is hidden below `lg`.
+- **Previous/next:** `PrevNext.tsx` reads `buildRegistry()` on the server and
+  walks the registry's own order, grouping theory by `topicArea` and patterns by
+  `patternCategory`. Registry order is the reading order; do not re-sort it.
+
+Because ids are derived from heading text, renaming a Markdown heading changes
+its anchor. `tests/site-reading-layout.test.mjs` checks the contract in source
+and, when `out/` exists, that every contents link resolves inside the same page.
 
 ## When to Update the Portal
 
