@@ -44,6 +44,11 @@ Use these variants to drive deeper interview discussion after the baseline desig
 
 ---
 
+## 7. How would you make dispatch safe under concurrent calls?
+- Name the gap first: in the v3 Python code `get_best_elevator` reads each car under its own lock, but `request_elevator` then calls `add_request` separately, so two calls can pick the same car from stale state. `PROBLEM.md` also says v3 sample operations are not fully thread-safe.
+- Outline: make choose-and-assign one guarded step, or give one dispatcher thread ownership of assignment.
+- Trade-off: one lock is simple but serializes dispatch; a single owner thread is deterministic but needs a queue.
+
 ## Follow-Up Scoring Signals
 
 1. Candidate explains trade-offs, not only feature lists.
