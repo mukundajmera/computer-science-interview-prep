@@ -9,7 +9,7 @@
 
 ### Strong-answer outlines
 
-**1. Idempotent repeated ingestion.** Outline: v3 stores idempotency key to timestamp and rejects a repeat inside a 60-second window (both languages); a later retry with the same key reprocesses. Trade-off: a longer window blocks legitimate re-ingests that reuse a key, a shorter one lets delayed duplicates through, and the in-memory map forgets every key on restart.
+**1. Idempotent repeated ingestion.** Outline: v3 stores idempotency key to timestamp and rejects a repeat inside a 60-second window (both languages); a later retry with the same key reprocesses. Note the check is get-then-put in both languages, so even Java's `ConcurrentHashMap` lets two threads both pass it. Trade-off: a longer window blocks legitimate re-ingests that reuse a key, a shorter one lets delayed duplicates through, and the in-memory map forgets every key on restart.
 
 **2. Token normalization before the index write.** Outline: lowercase, the `\b\w+\b` word pattern, and the 15-word stop list, applied by one shared `Tokenizer` on the write and query paths in both languages, so a query for "The" can never match. Trade-off: stemming would merge "run" and "running" but adds a linguistic dependency; the current rule is exact-token only.
 
@@ -17,7 +17,7 @@
 
 **4. Deterministic tie-breaking.** Outline: v2/v3 sort by BM25 score descending, then post id ascending, in both languages, so repeated queries return identical orders. Trade-off: id order is stable but arbitrary; a recency tie-break needs a timestamp stored per posting.
 
-**5. Removing stale entries on delete or edit.** Outline: Java v2's `indexPost` deletes any existing entry for the post id before re-indexing, and `deletePost` removes the document, its term frequencies, and every posting-list reference (synchronized in Java v2, `ConcurrentHashMap` in v3). Trade-off: delete-then-reindex is simple and obviously correct; incremental token deltas save work but risk index drift.
+**5. Removing stale entries on delete or edit.** Outline: Java v2's `indexPost` deletes any existing entry for the post id before re-indexing, and `deletePost` removes the document, its term frequencies, and every posting-list reference (Java v2 and v3 both pair `ConcurrentHashMap` maps with synchronized mutation methods). Trade-off: delete-then-reindex is simple and obviously correct; incremental token deltas save work but risk index drift.
 
 ## Variants and extensions
 1. Hashtag and author filters.

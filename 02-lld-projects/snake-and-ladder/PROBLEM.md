@@ -60,9 +60,9 @@ Gameplay:
 
 ### Concrete example scenarios
 
-1. **Ladder (both languages, standard board).** A player at 26 rolls 2, lands on 28, and the ladder 28 to 84 moves them to 84. The standard factory (`Board.createStandardBoard` in Java, `Board.create_standard_board` in Python) wires exactly the 10 snakes and 9 ladders listed in the sample above.
-2. **Overflow (both languages).** A player at 97 rolls 5: 97 + 5 = 102 is past square 100, so `getNextPosition` / `get_next_position` returns the current position and the player stays at 97. The stay-in-place rule runs before any snake or ladder lookup.
-3. **Snake wash (both languages).** A player at 60 rolls 4, lands on 64, and the snake 64 to 60 returns them to 60 - a net movement of zero squares for the turn.
+1. **Ladder (both languages, standard board).** A player at 26 rolls 2, lands on 28, and the ladder 28 to 84 moves them to 84. `Board.createStandardBoard` (Java v1), `BoardV3.createStandardBoard` (Java v3), and Python's `Board.create_standard_board` (all versions) wire exactly the 10 snakes and 9 ladders listed in the sample above; Java v2's `BoardV2.createStandardBoard` adds two trampolines (at 15 and 30), an elevator ladder 20 to 70, and a crooked snake 99 to 10 on top.
+2. **Overflow (both languages).** A player at 97 rolls 5: 97 + 5 = 102 is past square 100, so `getNextPosition` (on `Board`, `BoardV2`, and `BoardV3` alike) and Python's `get_next_position` return the current position and the player stays at 97. The stay-in-place rule runs before any snake or ladder lookup.
+3. **Snake wash (both languages).** A player at 60 rolls 4, lands on 64, and the snake 64 to 60 returns them to 60 - a net movement of zero squares for the turn. The result holds in Java v2 as well, whose `getNextPosition` chains effects until none apply, because square 60 carries no effect.
 
 ## Clarifying Questions to Ask
 

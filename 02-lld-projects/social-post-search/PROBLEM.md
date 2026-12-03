@@ -34,7 +34,7 @@ The unit models the backend of a keyword search feature: one writer path (ingest
 
 1. **Tokenization (v2/v3, both languages).** "The quick, THE fox!" is lowercased, matched against `\b\w+\b`, and filtered through the 15 stop words ("a", "an", "the", "and", "or", ...) leaving [quick, fox]. The same `Tokenizer` runs on ingestion and on query terms, so both sides normalize identically.
 2. **AND/OR planning (v2/v3, both languages).** `QueryPlanner` splits the raw query into OR-groups, treats AND as a no-op separator, intersects postings within a group, and unions across groups: "cats AND dogs OR birds" evaluates as (cats AND dogs) OR birds. AND binds tighter by construction; there are no parentheses or NOT.
-3. **Ranking and tie-break (v2/v3, both languages).** BM25 with k1 = 1.5 and b = 0.75; scores sort descending and ties break by post id ascending. Python v1's separate `_rank_results` instead sums raw term frequencies and breaks ties by post id descending - the opposite tie order for equal scores.
+3. **Ranking and tie-break (v2/v3, both languages).** BM25 with k1 = 1.5 and b = 0.75; scores sort descending and ties break by post id ascending. Python v1's separate `_rank_results` instead sums raw term frequencies and breaks ties by post id descending - the opposite tie order for equal scores. Java v1 is a third design: it ranks by post timestamp descending (recency) and tracks no term frequencies at all.
 4. **Idempotent ingest (v3, both languages).** `upsert` with key K records its timestamp; a second upsert with K within 60 seconds (60000 ms in Java) returns false and skips indexing, and after the window it reprocesses and refreshes the timestamp. Java keeps the keys in a `ConcurrentHashMap`; Python uses a plain dict.
 
 ## Version Roadmap
