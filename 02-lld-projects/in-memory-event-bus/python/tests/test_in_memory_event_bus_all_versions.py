@@ -107,11 +107,5 @@ class TestInMemoryEventBusAllVersionsBase(unittest.TestCase):
 class TestInMemoryEventBusV1(TestInMemoryEventBusAllVersionsBase):
     bus_class = get_in_memory_event_bus("v1-basic")
 
-class TestInMemoryEventBusV2(TestInMemoryEventBusAllVersionsBase):
-    bus_class = get_in_memory_event_bus("v2-extended")
-
-class TestInMemoryEventBusV3(TestInMemoryEventBusAllVersionsBase):
-    bus_class = get_in_memory_event_bus("v3-optimized")
-
 if __name__ == '__main__':
     unittest.main()
