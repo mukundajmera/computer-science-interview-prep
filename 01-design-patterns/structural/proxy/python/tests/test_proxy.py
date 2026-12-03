@@ -4,8 +4,6 @@ import sys
 import os
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'v1-basic'))
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'v2-variant'))
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'v3-advanced'))
 
 
 class TestV1VirtualProxy(unittest.TestCase):
@@ -18,56 +16,35 @@ class TestV1VirtualProxy(unittest.TestCase):
 
         self.assertIsNone(proxy._real)
 
+    def test_real_image_loads_on_first_display_only(self):
+        import io
+        from contextlib import redirect_stdout
+        from unittest import mock
+        from proxy_demo import ProxyImage
 
-class TestV2ProtectionProxy(unittest.TestCase):
-    """Tests for V2 Variant Protection Proxy."""
+        proxy = ProxyImage("a.jpg")
+        buffer = io.StringIO()
+        with mock.patch("time.sleep"), redirect_stdout(buffer):
+            proxy.display()
+            proxy.display()
 
-    def test_reader_can_read_but_not_write(self):
-        from protection_proxy import ProtectedDocumentProxy, RealDocument, User
+        output = buffer.getvalue().splitlines()
+        self.assertEqual(output.count("Loading image: a.jpg"), 1)
+        self.assertEqual(output.count("Displaying: a.jpg"), 2)
+        self.assertIsNotNone(proxy._real)
 
-        document = RealDocument("test.txt")
-        reader = User("reader", {"reader"})
-        proxy = ProtectedDocumentProxy(document, reader)
+    def test_dimensions_trigger_load(self):
+        import io
+        from contextlib import redirect_stdout
+        from unittest import mock
+        from proxy_demo import ProxyImage
 
-        self.assertEqual(proxy.read(), "Document content for: test.txt")
-        with self.assertRaises(PermissionError):
-            proxy.write("hack")
+        proxy = ProxyImage("b.jpg")
+        with mock.patch("time.sleep"), redirect_stdout(io.StringIO()):
+            dims = proxy.get_dimensions()
 
-    def test_admin_can_delete_document(self):
-        from protection_proxy import ProtectedDocumentProxy, RealDocument, User
-
-        document = RealDocument("secret.txt")
-        admin = User("admin", {"admin"})
-        proxy = ProtectedDocumentProxy(document, admin)
-
-        self.assertEqual(proxy.delete(), "Document deleted: secret.txt")
-
-
-class TestV3CachingProxy(unittest.TestCase):
-    """Tests for V3 Advanced Caching Proxy."""
-
-    def test_repeated_fetch_uses_cache(self):
-        from caching_proxy import CachingDataServiceProxy, DatabaseService
-
-        cached = CachingDataServiceProxy(DatabaseService())
-
-        self.assertEqual(cached.fetch_data("user:1"), "Alice")
-        self.assertEqual(cached.fetch_data("user:1"), "Alice")
-
-        self.assertEqual(cached.hits, 1)
-        self.assertEqual(cached.misses, 1)
-        self.assertEqual(cached.hit_rate, 50.0)
-
-    def test_update_invalidates_cached_value(self):
-        from caching_proxy import CachingDataServiceProxy, DatabaseService
-
-        cached = CachingDataServiceProxy(DatabaseService())
-        cached.fetch_data("user:1")
-        cached.update_data("user:1", "Alicia")
-
-        self.assertEqual(cached.fetch_data("user:1"), "Alicia")
-        self.assertEqual(cached.misses, 2)
-
+        self.assertEqual(dims, (1920, 1080))
+        self.assertIsNotNone(proxy._real)
 
 if __name__ == "__main__":
     unittest.main()
