@@ -20,6 +20,7 @@ The numbers below are illustrative. A rule has a cooldown of 60,000 ms and ticks
 - At 30,000 the gap is 29,000, which is below 60,000, so the alert is suppressed and the entry stays 1,000.
 - At 61,000 the gap is 60,000, which equals the cooldown, so the alert fires and the entry becomes 61,000.
 The same rule on a different symbol has its own entry, so it is not throttled by this one.
+Note that PITFALLS.md item 1 writes the rule as a strict greater-than comparison, while the code compares with greater-or-equal (Python v1 `engine.py:35`, Java v1 `AlertEngine.java`). The example follows the code.
 
 ### Version deltas
 - v1 already has the symbol index, the cooldown map, composite AND/OR/NOT conditions and multiple sinks per rule (Python `models.py`, `engine.py`). PROBLEM.md's roadmap describes some of these as later versions. This is a difference between the text and the code, not a fix.
@@ -29,7 +30,7 @@ The same rule on a different symbol has its own entry, so it is not throttled by
 ### Failure handling
 - Dispatch location differs by language. Python v1 dispatches after it releases the cooldown lock. Java v1 dispatches inside `lastAlertTimes.compute(...)` (`AlertEngine.java` lines 21-29), so a slow sink holds that map entry while it runs.
 - In v3, a full queue drops the tick without any signal. Python v3 `process_tick` uses `put_nowait` and ignores `queue.Full`. Java v3 calls `offer` and ignores the boolean result.
-- Python v3 does not check the result of the sink futures, so a sink exception inside the pool is not reported.
+- Both v3 implementations discard the sink future (Python `ThreadPoolExecutor` futures, Java `sinkExecutor.submit`), so a sink exception inside the pool is not reported. In Java v3 one task loops over all sinks, so an exception from one sink also skips the sinks after it in that task.
 
 ## Class Diagram
 

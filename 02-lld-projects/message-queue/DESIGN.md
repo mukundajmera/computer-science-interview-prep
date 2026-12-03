@@ -10,18 +10,18 @@
 - **SubscriberDAG**: Manages dependencies between consumer groups for a given topic.
 
 ### How a message moves
-1. `publish` looks up the topic. A topic that does not exist raises an error (`ValueError` in Python, per `broker.py`).
-2. The topic picks a partition by a round-robin counter guarded by a lock, so messages without a chosen partition spread evenly. Java also has `publishToPartition`, which throws `IllegalArgumentException` for a bad index. The Python v1 `Producer.send` takes only a topic and a message.
-3. The partition appends the message under its own lock. The offset of a message is its list position.
+1. `publish` looks up the topic. A topic that does not exist raises an error (`ValueError` in Python `broker.py`, `IllegalArgumentException` in Java `MessageQueueBroker.java`).
+2. The topic picks a partition by a round-robin counter, so messages without a chosen partition spread evenly. The counter is guarded by a lock in Python (`topic.py` `counter_lock`) and is an `AtomicInteger` with `getAndIncrement` in Java v1 (`Topic.java`), with no lock. Java also has `publishToPartition`, which throws `IllegalArgumentException` for a bad index. The Python v1 `Producer.send` takes only a topic and a message.
+3. The partition appends the message under its own lock (a re-entrant lock in Python, a read-write lock in Java v1). The offset of a message is its list position.
 4. A consumer finds topics whose names match its regex, reads at its group's offset for each partition, and moves the offset forward.
 
 ### Offsets worked example
 The numbers are illustrative. A topic has 2 partitions. Group G has read nothing, so both offsets are 0. Partition 0 holds 3 messages. A poll in Python v1 reads one message from each partition per call, so after one `poll_and_commit` G's offset on partition 0 is 1. Another group H has its own offsets and still reads from 0.
 
 ### Version deltas (Python and Java file layout)
-- v1: one offset per group, topic and partition. `poll` reads and does not commit, `poll_and_commit` reads and commits in one step (Python v1 `consumer.py`). Retry uses a fixed delay.
+- v1: one offset per group, topic and partition. `poll` reads and does not commit, and `poll_and_commit` reads and commits in one step (Python v1 `consumer.py` and Java v1 `Consumer.java`). Retry uses a fixed delay.
 - v2: consumers register in their group, and partitions are shared among them by sorted position. Reads are tracked as unacknowledged until `ack`, and `nack` puts the offset back for redelivery (Python v2 `consumer_group.py`).
-- v3: adds a per-topic subscriber DAG that the group consults when it reads and acks, and a retry policy with exponential backoff capped at a maximum (Python v3 `retry_policy.py`).
+- v3: wires a per-topic subscriber DAG into the broker, and the group consults it when it reads and acks (Python v3 `broker.py`, Java v3 `MessageQueueBroker.java`). The `SubscriberDAG` classes also exist in v1 and v2 (`subscriber_dag.py`, `SubscriberDAG.java`) but the broker, consumer and group there do not use them. v3 also adds a retry policy with exponential backoff capped at a maximum (Python v3 `retry_policy.py`).
 
 ### Failure handling
 - Python `RetryPolicy.execute` tries `max_retries + 1` times in total, sleeps between attempts, and appends the message to its dead letter list after the last failure.
