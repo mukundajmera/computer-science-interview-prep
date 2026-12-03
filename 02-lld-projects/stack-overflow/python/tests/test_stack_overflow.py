@@ -1,19 +1,33 @@
 """
-Stack Overflow Test Suite
+Tests for Stack Overflow v1 Basic: users, questions, answers, voting, tags.
+
+The module is loaded from v1-basic under a unique name so this suite always
+exercises v1, never a cached copy of another version. v2 adds comments and
+top-question ranking; v3 adds badges, question status, keyword search and
+duplicate detection. Those live in test_stack_overflow_v2.py and
+test_stack_overflow_v3.py.
 """
 
-import unittest
-import sys
+import importlib.util
 import os
+import sys
+import unittest
 
-from concurrent.futures import ThreadPoolExecutor
 
-# Add v3-optimized to path
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'v3-optimized'))
+def _load_v1():
+    """Load v1-basic/stack_overflow.py under a unique module name."""
+    path = os.path.join(
+        os.path.dirname(__file__), '..', 'v1-basic', 'stack_overflow.py')
+    spec = importlib.util.spec_from_file_location('stack_overflow_v1_mod', path)
+    module = importlib.util.module_from_spec(spec)
+    sys.modules['stack_overflow_v1_mod'] = module
+    spec.loader.exec_module(module)
+    return module
 
-from stack_overflow import (
-    StackOverflowService, VoteType, QuestionStatus, Badge
-)
+
+_v1 = _load_v1()
+StackOverflowService = _v1.StackOverflowService
+VoteType = _v1.VoteType
 
 
 class TestStackOverflow(unittest.TestCase):
@@ -21,197 +35,153 @@ class TestStackOverflow(unittest.TestCase):
     def setUp(self):
         StackOverflowService.reset_instance()
         self.service = StackOverflowService()
-        
         self.alice = self.service.register_user("U1", "Alice", "alice@test.com")
         self.bob = self.service.register_user("U2", "Bob", "bob@test.com")
-        self.charlie = self.service.register_user("U3", "Charlie", "charlie@test.com")
-        
-        # Give bob and charlie enough reputation to vote
-        for _ in range(20):
-            self.bob.update_reputation(10)
-            self.charlie.update_reputation(10)
 
-    def test_user_registration(self):
-        self.assertIsNotNone(self.alice)
+    def test_user_registration_starts_at_one_reputation(self):
         self.assertEqual("Alice", self.alice.name)
+        self.assertEqual("alice@test.com", self.alice.email)
         self.assertEqual(1, self.alice.reputation)
 
-    def test_post_question(self):
+    def test_register_same_id_twice_returns_the_existing_user(self):
+        again = self.service.register_user("U1", "Alice Clone", "other@test.com")
+
+        self.assertIs(self.alice, again)
+        self.assertEqual("Alice", again.name)
+
+    def test_post_question_records_tags_and_author(self):
         question = self.service.post_question(
-            self.alice,
-            "What is Python?",
-            "Please explain Python basics",
-            ["python", "programming"]
-        )
-        
-        self.assertIsNotNone(question)
+            self.alice, "What is Python?", "Explain basics", ["Python", "Intro"])
+
         self.assertEqual("What is Python?", question.title)
-        self.assertEqual(2, len(question.tags))
-        self.assertTrue(question.has_tag("python"))
+        self.assertTrue(question.has_tag("python"))  # tags are lower-cased
+        self.assertTrue(question.has_tag("intro"))
+        self.assertIn(question, self.alice.questions)
+        self.assertIs(self.service.get_question(question.post_id), question)
 
-    def test_post_answer(self):
-        question = self.service.post_question(
-            self.alice, "Test question", "Content", ["test"]
-        )
-        
-        answer = self.service.post_answer(self.bob, question, "This is my answer")
-        
-        self.assertIsNotNone(answer)
-        self.assertEqual(1, len(question.answers))
-        self.assertEqual(self.bob, answer.author)
+    def test_post_answer_links_question_and_author(self):
+        question = self.service.post_question(self.alice, "Q", "Body", ["q"])
+        answer = self.service.post_answer(self.bob, question, "An answer")
 
-    def test_voting_updates_score_and_reputation(self):
-        question = self.service.post_question(
-            self.alice, "Test", "Content", ["test"]
-        )
-        
-        initial_rep = self.alice.reputation
-        
+        self.assertIn(answer, question.answers)
+        self.assertIn(answer, self.bob.answers)
+        self.assertIs(answer.question, question)
+
+    def test_upvote_raises_score_and_author_reputation(self):
+        question = self.service.post_question(self.alice, "Q", "Body", ["q"])
+
         voted = self.service.vote(self.bob, question, VoteType.UPVOTE)
-        
+
         self.assertTrue(voted)
         self.assertEqual(1, question.score)
-        self.assertEqual(initial_rep + 10, self.alice.reputation)
+        self.assertEqual(11, self.alice.reputation)  # 1 + 10
 
-    def test_cannot_vote_on_own_post(self):
-        question = self.service.post_question(
-            self.alice, "Test", "Content", ["test"]
-        )
-        
-        # Give alice voting privileges
-        for _ in range(20):
-            self.alice.update_reputation(10)
-        
+    def test_vote_change_reverses_the_old_vote(self):
+        for _ in range(5):
+            self.alice.update_reputation(10)  # 51 reputation headroom
+        question = self.service.post_question(self.alice, "Q", "Body", ["q"])
+
+        self.service.vote(self.bob, question, VoteType.UPVOTE)
+        changed = self.service.vote(self.bob, question, VoteType.DOWNVOTE)
+
+        self.assertTrue(changed)
+        self.assertEqual(-1, question.score)
+        self.assertEqual(51 + 10 - 10 - 2, self.alice.reputation)
+
+    def test_same_vote_twice_is_rejected(self):
+        question = self.service.post_question(self.alice, "Q", "Body", ["q"])
+
+        self.service.vote(self.bob, question, VoteType.UPVOTE)
+        again = self.service.vote(self.bob, question, VoteType.UPVOTE)
+
+        self.assertFalse(again)
+        self.assertEqual(1, question.score)
+
+    def test_voting_on_own_post_is_rejected(self):
+        question = self.service.post_question(self.alice, "Q", "Body", ["q"])
+
         voted = self.service.vote(self.alice, question, VoteType.UPVOTE)
-        
+
         self.assertFalse(voted)
         self.assertEqual(0, question.score)
 
-    def test_accept_answer_gives_reputation(self):
-        question = self.service.post_question(
-            self.alice, "Test", "Content", ["test"]
-        )
-        answer = self.service.post_answer(self.bob, question, "Answer")
-        
-        rep_before = self.bob.reputation
+    def test_reputation_never_drops_below_one(self):
+        question = self.service.post_question(self.alice, "Q", "Body", ["q"])
+
+        # Alice is at the starting reputation of 1; a downvote cannot take
+        # her below 1 because update_reputation clamps with max(1, ...).
+        voted = self.service.vote(self.bob, question, VoteType.DOWNVOTE)
+
+        self.assertTrue(voted)
+        self.assertEqual(-1, question.score)
+        self.assertEqual(1, self.alice.reputation)
+
+    def test_accept_answer_marks_it_and_rewards_the_author(self):
+        question = self.service.post_question(self.alice, "Q", "Body", ["q"])
+        answer = self.service.post_answer(self.bob, question, "An answer")
+
         accepted = question.accept_answer(answer)
-        
+
         self.assertTrue(accepted)
         self.assertTrue(answer.is_accepted)
-        self.assertEqual(rep_before + 15, self.bob.reputation)
+        self.assertIs(question.accepted_answer, answer)
+        self.assertEqual(16, self.bob.reputation)  # 1 + 15
 
-    def test_search_by_tag(self):
-        self.service.post_question(self.alice, "Java Q", "Content", ["java"])
-        self.service.post_question(self.bob, "Python Q", "Content", ["python"])
-        
-        results = self.service.search_by_tag("java")
-        
+    def test_accepting_another_answer_unmarks_the_first(self):
+        question = self.service.post_question(self.alice, "Q", "Body", ["q"])
+        first = self.service.post_answer(self.bob, question, "First")
+        second_author = self.service.register_user("U3", "Carol", "carol@test.com")
+        second = self.service.post_answer(second_author, question, "Second")
+
+        question.accept_answer(first)
+        question.accept_answer(second)
+
+        self.assertFalse(first.is_accepted)
+        self.assertTrue(second.is_accepted)
+        self.assertIs(question.accepted_answer, second)
+
+    def test_accept_answer_rejects_an_answer_from_another_question(self):
+        question = self.service.post_question(self.alice, "Q", "Body", ["q"])
+        other = self.service.post_question(self.bob, "Other", "Body", ["o"])
+        foreign = self.service.post_answer(self.bob, other, "Foreign")
+
+        self.assertFalse(question.accept_answer(foreign))
+        self.assertIsNone(question.accepted_answer)
+
+    def test_search_by_tag_finds_matching_questions_only(self):
+        self.service.post_question(self.alice, "Java Q", "Body", ["java"])
+        self.service.post_question(self.bob, "Python Q", "Body", ["python"])
+
+        results = self.service.search_by_tag("JAVA")  # case-insensitive
+
         self.assertEqual(1, len(results))
         self.assertEqual("Java Q", results[0].title)
+        self.assertEqual([], self.service.search_by_tag("cobol"))
 
-    def test_search_by_keyword(self):
-        self.service.post_question(self.alice, "Java Memory", "About heap", ["java"])
-        self.service.post_question(self.bob, "Python Lists", "About lists", ["python"])
-        
-        results = self.service.search_by_keyword("memory")
-        
-        self.assertEqual(1, len(results))
-        self.assertIn("Memory", results[0].title)
-
-    def test_answer_ranking_puts_accepted_first(self):
+    def test_sixth_tag_is_dropped_from_the_question(self):
         question = self.service.post_question(
-            self.alice, "Test", "Content", ["test"]
-        )
-        
-        answer1 = self.service.post_answer(self.bob, question, "First answer")
-        answer2 = self.service.post_answer(self.charlie, question, "Second answer")
-        
-        # Upvote first answer
-        voter = self.service.register_user("V1", "Voter", "v@test.com")
-        for _ in range(20):
-            voter.update_reputation(10)
-        self.service.vote(voter, answer1, VoteType.UPVOTE)
-        
-        # Accept second answer
-        question.accept_answer(answer2)
-        
-        ranked = question.get_ranked_answers()
-        
-        self.assertEqual(answer2, ranked[0])  # Accepted answer first
-        self.assertEqual(answer1, ranked[1])
+            self.alice, "Q", "Body",
+            ["t1", "t2", "t3", "t4", "t5", "t6"])
 
-    def test_concurrent_voting_is_thread_safe(self):
-        question = self.service.post_question(
-            self.alice, "Test", "Content", ["test"]
-        )
-        
-        def voter_task(idx):
-            voter = self.service.register_user(f"V{idx}", f"Voter{idx}", f"v{idx}@test.com")
-            for _ in range(20):
-                voter.update_reputation(10)
-            return self.service.vote(voter, question, VoteType.UPVOTE)
-        
-        with ThreadPoolExecutor(max_workers=10) as executor:
-            results = list(executor.map(voter_task, range(10)))
-        
-        self.assertEqual(10, question.score)
-        self.assertTrue(all(results))
-
-    def test_duplicate_detection(self):
-        self.service.post_question(
-            self.alice, "How to sort array in Java", "Content", ["java"]
-        )
-        
-        duplicates = self.service.find_potential_duplicates("sorting array in Java")
-        
-        self.assertGreater(len(duplicates), 0)
-
-    def test_badges_awarded_correctly(self):
-        user = self.service.register_user("TEST", "Test", "test@test.com")
-        
-        # Initially no badges
-        self.assertEqual(0, len(user.badges))
-        
-        # Get to 100 reputation
-        for _ in range(10):
-            user.update_reputation(10)
-        self.assertIn(Badge.BRONZE, user.badges)
-        
-        # Get to 500 reputation
-        for _ in range(40):
-            user.update_reputation(10)
-        self.assertIn(Badge.SILVER, user.badges)
-
-    def test_question_status_change(self):
-        question = self.service.post_question(
-            self.alice, "Test", "Content", ["test"]
-        )
-        
-        self.assertEqual(QuestionStatus.OPEN, question.status)
-        
-        question.close_question()
-        self.assertEqual(QuestionStatus.CLOSED, question.status)
-        
-        # Cannot add answer to closed question
-        with self.assertRaises(ValueError):
-            self.service.post_answer(self.bob, question, "Answer")
-
-    def test_tag_counts(self):
-        self.service.post_question(self.alice, "Q1", "Content", ["java"])
-        self.service.post_question(self.bob, "Q2", "Content", ["java", "spring"])
-        
-        java_tag = self.service.get_tag("java")
-        
-        self.assertIsNotNone(java_tag)
-        self.assertEqual(2, java_tag.question_count)
-
-    def test_max_five_tags_per_question(self):
-        question = self.service.post_question(
-            self.alice, "Test", "Content",
-            ["tag1", "tag2", "tag3", "tag4", "tag5", "tag6"]
-        )
-        
         self.assertEqual(5, len(question.tags))
+        self.assertFalse(question.has_tag("t6"))
+
+    def test_sixth_tag_still_appears_in_tag_search(self):
+        # Current v1 behaviour: the service indexes every posted tag name even
+        # when the question itself refused the sixth tag, so tag search and
+        # the question's own tag list disagree. Pinned as-is; see follow-ups.
+        question = self.service.post_question(
+            self.alice, "Q", "Body",
+            ["t1", "t2", "t3", "t4", "t5", "t6"])
+
+        results = self.service.search_by_tag("t6")
+
+        self.assertIn(question, results)
+        self.assertFalse(question.has_tag("t6"))
+
+    def test_unknown_lookups_return_none(self):
+        self.assertIsNone(self.service.get_user("NOPE"))
+        self.assertIsNone(self.service.get_question("POST-999"))
 
 
 if __name__ == "__main__":
