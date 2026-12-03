@@ -64,6 +64,12 @@ Design an expense sharing application (like Splitwise) that allows users to add 
 
 ---
 
+### Concrete example scenarios
+
+1. **Equal-split rounding (per language).** A $100 expense split 3 ways: Java's `Expense.createEqualExpense` (v1 and v2) rounds each share to $33.33, gets $99.99, and adds the $0.01 remainder to the first participant's share ($33.34). Python (all versions) stores 100/3 as a raw float, so the three shares sum to 100.00000000000001, which the 0.01 tolerance in `_validate_splits` absorbs.
+2. **Pairwise netting (per language).** Bob owes Alice $100 from dinner and Alice owes Bob $75 from the movie. Java v1 stores both directions and nets only when `getBalance` runs, so it reports Bob owes Alice $25; Python subtracts the reverse pair at write time and arrives at the same $25 by a different path.
+3. **Greedy settle-up (v3, both languages).** From the sample above, net positions are Alice +125, Bob +5, Charlie -130. Java v3's max-heaps (ties by user id) and Python v3's greedy lists both emit 2 transfers, Charlie pays Alice $125, then Charlie pays Bob $5 - at most n-1 transfers for n users, versus the 3 pairwise payments the sample lists.
+
 ## Clarifying Questions to Ask
 
 1. "What split types need to be supported?"

@@ -7,6 +7,12 @@
 4. Creating self-loops or duplicate opposite-direction balances between the same users.
 5. Treating debt simplification as exact optimal minimization without explaining the greedy tradeoff.
 
+6. **Claiming v1 is equal-split-only.** Python v1's `add_expense` already handles equal, exact, and percentage splits inline; on the Java side v1 and v2 share byte-identical `Expense`/`Split` files, with exact and percentage arriving as classes in v2's `ExactSplit.java`. Notice it by reading the split factory, not the roadmap. Fix: name the language and version for each split-type claim.
+7. **Expecting one rounding rule everywhere.** Java rounds each equal share to 2 decimals and assigns the leftover cents to the first participant (`createEqualExpense`); Python divides raw and relies on a 0.01 validation tolerance; no BigDecimal or Decimal exists despite the design note. Fix: state the rounding rule per language.
+8. **Assuming one balance storage model.** Java v1 stores directional debts and nets at read (dropping nets under $0.01); Python nets at write with mirrored updates. "The balance table" means different things per language. Fix: say where and when netting happens.
+9. **Saying simplification ships in v2.** The roadmap lists simplify for v2, but Java's v2 `ExpenseManager` is byte-identical to v1 and has no simplification; Java v3 adds the max-heap version and Python v3 the greedy two-list pass. Fix: version-scope the feature.
+10. **Treating greedy settlements as deterministic across languages.** Java v3's heaps tie-break by amount then user id, so runs agree; Python v3's debtor/creditor lists follow dict insertion order, so equal amounts can settle in different orders between runs. Fix: name the tie-break per language before promising reproducible output.
+
 ## Why these fail interviews
 - They produce balances users cannot reconcile from the expense ledger.
 - They make rounding drift accumulate across groups and settlements.
