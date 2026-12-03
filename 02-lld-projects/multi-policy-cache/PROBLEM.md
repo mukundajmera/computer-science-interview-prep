@@ -26,3 +26,14 @@ Design and implement an in-memory caching system that supports multiple eviction
 - The solution must use Java 11+ and Python 3.8+ standard libraries exclusively. No external dependencies (e.g., Guava, Redis).
 - Thread safety should be achieved using standard lock primitives (`ReentrantReadWriteLock` in Java, `threading.RLock` in Python).
 - O(1) average time complexity for `get` and `put` operations.
+
+### Example scenarios
+The numbers are illustrative.
+1. **LRU eviction.** Capacity 2 with LRU, as in the single-lock v1 and v2 caches (v3 splits capacity across segments). Put A, put B, get A, put C. B is evicted because A was read after B.
+2. **FIFO ignores reads.** The same steps with FIFO evict A, since A was inserted first and a read does not change its place.
+3. **TTL.** Put K with a 1,000 ms TTL. A `get` at 1,200 ms returns null and removes K.
+
+### Out of scope
+- Persistence, replication and a network API.
+- Eviction by memory size. The capacity counts entries.
+- Policies other than LRU, LFU and FIFO.
