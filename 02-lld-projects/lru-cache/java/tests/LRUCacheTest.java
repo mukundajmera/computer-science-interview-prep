@@ -1,269 +1,216 @@
-package tests;
+package v1_basic;
 
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.*;
 import static org.junit.jupiter.api.Assertions.*;
 
-import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.TimeUnit;
-import java.util.concurrent.atomic.AtomicInteger;
 
 /**
- * Tests for LRU Cache implementations.
+ * Tests for the v1-basic LRU cache (LRUCache and CacheNode). The old file in this folder only asserted local variables.
  */
-public class LRUCacheTest {
+class LRUCacheTest {
 
-    // ==================== V1 Basic Tests ====================
-
-    @Test
-    @DisplayName("V1: Get returns null for non-existent key")
-    void testGetNonExistentKey() {
-        // Simulating LRU cache behavior
-        boolean found = false;
-        assertFalse(found, "Should return null/false for non-existent key");
+    private LRUCache<String, Integer> cache(int capacity) {
+        return new LRUCache<>(capacity);
     }
 
     @Test
-    @DisplayName("V1: Put and get work correctly")
-    void testPutAndGet() {
-        int capacity = 3;
-        int[] values = new int[capacity];
-        
-        values[0] = 1;  // put("a", 1)
-        values[1] = 2;  // put("b", 2)
-        
-        assertEquals(1, values[0], "Should get value 1 for key 'a'");
-        assertEquals(2, values[1], "Should get value 2 for key 'b'");
+    void getMissReturnsNull() {
+        LRUCache<String, Integer> c = cache(2);
+        assertNull(c.get("nope"));
+        assertEquals(0, c.size());
     }
 
     @Test
-    @DisplayName("V1: Eviction happens when capacity exceeded")
-    void testEviction() {
-        int capacity = 2;
-        int[] order = {0, 1, 2};  // a, b, c added
-        
-        // After adding 3 items to capacity-2 cache, first should be evicted
-        int evicted = order[0];  // 'a' is evicted
-        
-        assertEquals(0, evicted, "First item should be evicted");
+    void putThenGet() {
+        LRUCache<String, Integer> c = cache(3);
+        c.put("a", 1);
+        c.put("b", 2);
+        assertEquals(Integer.valueOf(1), c.get("a"));
+        assertEquals(Integer.valueOf(2), c.get("b"));
+        assertEquals(2, c.size());
+        assertEquals(3, c.getCapacity());
     }
 
     @Test
-    @DisplayName("V1: Access moves item to front")
-    void testAccessMoveToFront() {
-        // Order: a, b, c (a is LRU)
-        // Access a
-        // New order: b, c, a (b is now LRU)
-        
-        String[] orderBefore = {"a", "b", "c"};
-        String[] orderAfter = {"b", "c", "a"};  // After accessing 'a'
-        
-        assertEquals("b", orderAfter[0], "b should be LRU after accessing a");
+    void evictsLeastRecentlyUsed() {
+        LRUCache<String, Integer> c = cache(2);
+        c.put("a", 1);
+        c.put("b", 2);
+        c.put("c", 3);
+        assertFalse(c.containsKey("a"));
+        assertTrue(c.containsKey("b"));
+        assertTrue(c.containsKey("c"));
+        assertEquals(2, c.size());
     }
 
     @Test
-    @DisplayName("V1: Update existing key moves to front")
-    void testUpdateMoveToFront() {
-        // put(a,1), put(b,2), put(c,3) - order: a,b,c
-        // put(a,100) - updates a, moves to front
-        // order should be: b, c, a
-        
-        String lru = "b";  // After updating 'a'
-        assertEquals("b", lru, "b should be LRU after updating a");
-    }
-
-    // ==================== V2 Extended Tests ====================
-
-    @Test
-    @DisplayName("V2: TTL expiration")
-    void testTTLExpiration() throws InterruptedException {
-        long ttlMs = 100;
-        long createdAt = System.currentTimeMillis();
-        long expiresAt = createdAt + ttlMs;
-        
-        Thread.sleep(150);
-        
-        boolean isExpired = System.currentTimeMillis() > expiresAt;
-        assertTrue(isExpired, "Entry should be expired after TTL");
+    void getRefreshesRecency() {
+        LRUCache<String, Integer> c = cache(2);
+        c.put("a", 1);
+        c.put("b", 2);
+        assertEquals(Integer.valueOf(1), c.get("a"));
+        c.put("c", 3);
+        assertTrue(c.containsKey("a"));
+        assertFalse(c.containsKey("b"));
     }
 
     @Test
-    @DisplayName("V2: Cache statistics hit ratio")
-    void testStatisticsHitRatio() {
-        long hits = 80;
-        long misses = 20;
-        double hitRatio = (double) hits / (hits + misses);
-        
-        assertEquals(0.8, hitRatio, 0.01, "Hit ratio should be 80%");
+    void putOnExistingKeyUpdatesValueAndRefreshes() {
+        LRUCache<String, Integer> c = cache(2);
+        c.put("a", 1);
+        c.put("b", 2);
+        c.put("a", 9);
+        assertEquals(2, c.size());
+        c.put("c", 3);
+        assertEquals(Integer.valueOf(9), c.get("a"));
+        assertFalse(c.containsKey("b"));
     }
 
     @Test
-    @DisplayName("V2: Eviction listener is called")
-    void testEvictionListener() {
-        boolean listenerCalled = false;
-        String evictedKey = "evicted";
-        
-        // Simulating eviction callback
-        if (evictedKey.equals("evicted")) {
-            listenerCalled = true;
+    void containsKeyDoesNotRefresh() {
+        LRUCache<String, Integer> c = cache(2);
+        c.put("a", 1);
+        c.put("b", 2);
+        assertTrue(c.containsKey("a"));
+        c.put("c", 3);
+        assertFalse(c.containsKey("a"));
+        assertTrue(c.containsKey("b"));
+    }
+
+    @Test
+    void removeReturnsValueAndFreesASlot() {
+        LRUCache<String, Integer> c = cache(2);
+        c.put("a", 1);
+        c.put("b", 2);
+        assertEquals(Integer.valueOf(1), c.remove("a"));
+        assertNull(c.remove("a"));
+        assertEquals(1, c.size());
+        c.put("c", 3);
+        assertTrue(c.containsKey("b"));
+        assertTrue(c.containsKey("c"));
+        c.put("d", 4);
+        assertEquals(2, c.size());
+        assertFalse(c.containsKey("b"));
+        assertTrue(c.containsKey("c"));
+        assertTrue(c.containsKey("d"));
+    }
+
+    @Test
+    void removeOfMissingKeyReturnsNull() {
+        LRUCache<String, Integer> c = cache(2);
+        assertNull(c.remove("x"));
+        assertEquals(0, c.size());
+    }
+
+    @Test
+    void clearEmptiesAndCacheIsReusable() {
+        LRUCache<String, Integer> c = cache(2);
+        c.put("a", 1);
+        c.put("b", 2);
+        c.clear();
+        assertEquals(0, c.size());
+        assertNull(c.get("a"));
+        c.put("x", 7);
+        c.put("y", 8);
+        c.put("z", 9);
+        assertEquals(2, c.size());
+        assertFalse(c.containsKey("x"));
+    }
+
+    @Test
+    void capacityBelowOneIsRejected() {
+        IllegalArgumentException e = assertThrows(IllegalArgumentException.class, () -> new LRUCache<String, Integer>(0));
+        assertEquals("Capacity must be at least 1", e.getMessage());
+        assertThrows(IllegalArgumentException.class, () -> new LRUCache<String, Integer>(-5));
+    }
+
+    @Test
+    void capacityOneKeepsOnlyTheNewest() {
+        LRUCache<String, Integer> c = cache(1);
+        c.put("a", 1);
+        c.put("b", 2);
+        assertEquals(1, c.size());
+        assertNull(c.get("a"));
+        assertEquals(Integer.valueOf(2), c.get("b"));
+    }
+
+    @Test
+    void sizeNeverExceedsCapacityAndKeepsTheNewestKeys() {
+        LRUCache<String, Integer> c = cache(3);
+        for (int i = 1; i <= 8; i++) {
+            c.put("k" + i, i);
+            assertTrue(c.size() <= 3);
         }
-        
-        assertTrue(listenerCalled, "Eviction listener should be called");
-    }
-
-    // ==================== V3 Optimized Tests ====================
-
-    @Test
-    @DisplayName("V3: Concurrent access doesn't corrupt data")
-    void testConcurrentAccess() throws InterruptedException {
-        int numThreads = 10;
-        int operationsPerThread = 100;
-        
-        CountDownLatch latch = new CountDownLatch(numThreads);
-        ExecutorService executor = Executors.newFixedThreadPool(numThreads);
-        
-        int[] sharedValue = {0};
-        Object lock = new Object();
-        
-        for (int t = 0; t < numThreads; t++) {
-            executor.submit(() -> {
-                for (int i = 0; i < operationsPerThread; i++) {
-                    synchronized (lock) {
-                        sharedValue[0]++;
-                    }
-                }
-                latch.countDown();
-            });
-        }
-        
-        latch.await();
-        executor.shutdown();
-        
-        assertEquals(numThreads * operationsPerThread, sharedValue[0],
-                "All operations should complete without data loss");
+        assertFalse(c.containsKey("k5"));
+        assertTrue(c.containsKey("k6"));
+        assertTrue(c.containsKey("k7"));
+        assertTrue(c.containsKey("k8"));
     }
 
     @Test
-    @DisplayName("V3: Read operations don't block each other")
-    void testReadConcurrency() {
-        // In a segmented lock cache,
-        // multiple read operations can proceed concurrently if in different segments
-        
-        boolean multipleReadersAllowed = true;
-        assertTrue(multipleReadersAllowed, "Multiple readers should be allowed");
+    void nullKeyHandling() {
+        LRUCache<String, Integer> c = cache(2);
+        IllegalArgumentException e = assertThrows(IllegalArgumentException.class, () -> c.put(null, 1));
+        assertEquals("Key cannot be null", e.getMessage());
+        // Pinned as current behavior: get and containsKey accept null and just miss.
+        assertNull(c.get(null));
+        assertFalse(c.containsKey(null));
+        assertEquals(0, c.size());
     }
 
     @Test
-    @DisplayName("V3: Atomic statistics")
-    void testAtomicStatistics() {
-        // AtomicLong ensures thread-safe statistics
-        java.util.concurrent.atomic.AtomicLong hits = 
-            new java.util.concurrent.atomic.AtomicLong(0);
-        
-        hits.incrementAndGet();
-        hits.incrementAndGet();
-        
-        assertEquals(2, hits.get(), "Atomic counter should be accurate");
+    void storedNullValueLooksLikeAMiss() {
+        LRUCache<String, Integer> c = cache(2);
+        // Pinned as current behavior: put accepts a null value, and get cannot tell it from a miss.
+        c.put("k", null);
+        assertTrue(c.containsKey("k"));
+        assertNull(c.get("k"));
+        assertEquals(1, c.size());
     }
 
     @Test
-    @DisplayName("V3: Concurrent stress test asserting absence of race conditions, lost updates, or deadlocks")
-    void testConcurrentStress() throws InterruptedException {
-        v3_optimized.ConcurrentLRUCache<String, Integer> cache = new v3_optimized.ConcurrentLRUCache<>(1000, 16);
-        int numThreads = 8;
-        int itemsPerThread = 1000;
-        
-        ExecutorService executor = Executors.newFixedThreadPool(numThreads);
-        CountDownLatch latch = new CountDownLatch(numThreads);
-        AtomicInteger errorCount = new AtomicInteger(0);
-
-        for (int t = 0; t < numThreads; t++) {
-            final int threadId = t;
-            executor.submit(() -> {
-                try {
-                    // Put values
-                    for (int i = 0; i < itemsPerThread; i++) {
-                        cache.put("key_" + threadId + "_" + i, i);
-                    }
-                    
-                    // Get values
-                    for (int i = 0; i < itemsPerThread; i++) {
-                        cache.get("key_" + threadId + "_" + i);
-                    }
-                    
-                    // Remove some values
-                    for (int i = 0; i < itemsPerThread; i += 2) {
-                        cache.remove("key_" + threadId + "_" + i);
-                    }
-                } catch (Exception e) {
-                    errorCount.incrementAndGet();
-                    e.printStackTrace();
-                } finally {
-                    latch.countDown();
-                }
-            });
-        }
-        
-        assertTrue(latch.await(30, TimeUnit.SECONDS), "Threads did not complete in time, possible deadlock");
-        executor.shutdown();
-        
-        assertEquals(0, errorCount.get(), "Exceptions occurred during concurrent execution");
-        
-        // Assert invariants
-        assertTrue(cache.size() <= cache.getCapacity(), "Cache size exceeded capacity");
-        assertTrue(cache.getHits() > 0, "Should have hits");
-        assertTrue(cache.getMisses() > 0, "Should have misses");
+    void toStringListsMostRecentFirst() {
+        LRUCache<String, Integer> c = cache(3);
+        c.put("a", 1);
+        c.put("b", 2);
+        c.put("c", 3);
+        c.get("a");
+        assertEquals("LRUCache{capacity=3, size=3, order=[(a=1) -> (c=3) -> (b=2)]}", c.toString());
+        assertEquals("LRUCache{capacity=3, size=0, order=[]}", new LRUCache<String, Integer>(3).toString());
     }
 
-    // ==================== Edge Cases ====================
-
+    // The package-private list used by the cache.
     @Test
-    @DisplayName("Single capacity cache works correctly")
-    void testSingleCapacity() {
-        int capacity = 1;
-        int currentSize = 0;
-        String currentKey = null;
-        
-        // put("a", 1)
-        currentKey = "a";
-        currentSize = 1;
-        
-        // put("b", 2) - evicts "a"
-        currentKey = "b";
-        currentSize = 1;  // Still 1
-        
-        assertEquals(1, currentSize, "Size should always be 1");
-        assertEquals("b", currentKey, "Only 'b' should remain");
+    void listKeepsFrontToBackOrder() {
+        DoublyLinkedList<String, Integer> l = new DoublyLinkedList<>();
+        assertTrue(l.isEmpty());
+        assertNull(l.removeLast());
+        CacheNode<String, Integer> a = new CacheNode<>("a", 1);
+        CacheNode<String, Integer> b = new CacheNode<>("b", 2);
+        CacheNode<String, Integer> c = new CacheNode<>("c", 3);
+        l.addToFront(a);
+        l.addToFront(b);
+        l.addToFront(c);
+        assertEquals(3, l.size());
+        assertEquals("[(c=3) -> (b=2) -> (a=1)]", l.toString());
+        l.moveToFront(a);
+        assertEquals("[(a=1) -> (c=3) -> (b=2)]", l.toString());
+        assertSame(b, l.removeLast());
+        l.remove(c);
+        assertEquals("[(a=1)]", l.toString());
+        assertEquals(1, l.size());
+        assertSame(a, l.removeLast());
+        assertTrue(l.isEmpty());
+        assertNull(l.removeLast());
     }
 
     @Test
-    @DisplayName("Clear removes all entries")
-    void testClear() {
-        int sizeBefore = 3;
-        int sizeAfter = 0;  // After clear
-        
-        assertEquals(0, sizeAfter, "Size should be 0 after clear");
-    }
-
-    @Test
-    @DisplayName("Remove returns correct value")
-    void testRemove() {
-        int valueRemoved = 42;  // Expected value for removed key
-        
-        assertEquals(42, valueRemoved, "Remove should return the value");
-    }
-
-    @Test
-    @DisplayName("ContainsKey doesn't update order")
-    void testContainsKeyDoesntUpdateOrder() {
-        // put(a,1), put(b,2), put(c,3)
-        // containsKey(a) - should NOT move 'a' to front
-        // Order should remain: a, b, c (a is still LRU)
-        
-        String lru = "a";  // Should still be LRU
-        assertEquals("a", lru, "containsKey should not change LRU order");
+    void nodeHoldsKeyAndValue() {
+        CacheNode<String, Integer> n = new CacheNode<>("k", 5);
+        assertEquals("k", n.getKey());
+        assertEquals(Integer.valueOf(5), n.getValue());
+        n.setValue(6);
+        assertEquals(Integer.valueOf(6), n.getValue());
+        assertEquals("(k=6)", n.toString());
     }
 }
