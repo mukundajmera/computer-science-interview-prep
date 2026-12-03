@@ -19,6 +19,15 @@
 8. If success (200 OK), task completes.
 9. If failure, attempt count increments. If `attempt <= max_retries`, a new delayed task is scheduled using exponential backoff with full jitter. If exhausted, it routes to the DLQ.
 
+### Data model and state ownership
+- `Event`: `topic` plus a small JSON payload map; the unit of fan-out.
+- `Subscriber`: `id`, `endpoint` URL, HMAC `secret`, and a compiled `topicRegex`; the delivery `host` is parsed from the endpoint.
+- `WebhookTask`: an event/subscriber snapshot with its own `attempt` counter and retry constants (`maxRetries = 5`, `baseDelayMs = 100`, `maxDelayMs = 5000` in both languages).
+- The dispatcher owns the subscriber map, one `Semaphore` per destination host, one `CircuitBreaker` per endpoint (v3: threshold 5 failures, 5000 ms cooldown), and the `PersistentDlq` (7-day retention marker).
+
+### Scaling, failure handling and worked numbers
+The worker pool bounds live deliveries; retries wait in a scheduler (Java `ScheduledExecutorService`, Python timer/queue), so no thread sleeps while holding a worker. Full-jitter backoff draws `random(0, min(5000, 100 * 2^attempt))`, so per-attempt ceilings are 200, 400, 800, 1600 and 3200 ms; the expected total wait before the DLQ is about (200+400+800+1600+3200)/2 = 3100 ms. A breaker that opens fast-fails tasks into the same retry path without spending an outbound call. Only 5xx and transport failures (status 0) count toward the breaker; 4xx does not. Signature verification rejects timestamps older than the max age and allows 5 seconds of future skew; Python compares with `hmac.compare_digest`, Java with string equality.
+
 ## Class Diagram
 
 This diagram restates the five parts listed under "Architecture" and the steps under "Component Interactions". Relationships are inferred from those steps.

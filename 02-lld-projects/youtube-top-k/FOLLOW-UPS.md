@@ -7,6 +7,15 @@
 4. What tie-breaker makes top-K results deterministic when counts match?
 5. How should `WindowStateStore` expire old windows without breaking active queries?
 
+### Strong-answer outlines
+1. **Dedup retried view events**: claim an idempotency key before counting. v3's `IdempotencyStore.claim(key, 60000)` returns false for a key already claimed within 60,000 ms, and the ingestor skips the event (Java and Python v3). Trade-off: a TTL that is too short re-counts late stragglers; too long grows the claim store.
+2. **Structure for frequent top-K queries**: a bounded min-heap of size K per window beside the Count-Min Sketch. An event updates the sketch, and the heap only changes when the new estimate strictly exceeds the heap root, an O(log K) path (Python v3 `WindowState.record`). Trade-off: heap answers are approximate because sketch counts are.
+3. **Window boundaries for late or out-of-order events**: bucket by event time, not arrival time. The window key is `(eventTimeMs // 3,600,000) * 3,600,000`, so a late event updates the historical window it belongs to; v3 reloads that window from the `DistributedRepository` if it was evicted. Trade-off: event-time correctness needs per-window state and reloads, arrival-time is simpler and wrong.
+4. **Deterministic tie-breaker**: two rules together. Eviction requires a strictly greater estimate, so an equal-count challenger never displaces an incumbent; the final merged ranking then sorts ties by ascending video id (Java v3's merge comparator). Name both, or repeated queries can disagree.
+5. **Expiring old windows safely**: bound in-memory windows (Python v3 `max_windows = 5`) and persist each window's state (`WindowState` serializes its sketch table and heap to a JSON payload). A query for an evicted window falls back to the repository instead of failing. Trade-off: restoration adds read latency to cold-window queries.
+
+Each outline names the mechanism in the code and ends with the trade-off an interviewer is listening for.
+
 ## Variants and extensions
 1. Top-K by region, channel, or category.
 2. Sliding windows instead of fixed windows.

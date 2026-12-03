@@ -33,6 +33,10 @@
 ### 9. When should you avoid Flink entirely?
 **A**: If business SLAs accept batch latency or team operational maturity is low, use simpler batch/event-driven pipelines.
 
+### 10. What stalls a job-wide watermark?
+*(A favorite follow-up to the late-events question.)*
+**A**: One idle or slow source partition. The job-wide watermark is the minimum over all source partitions, so a partition that stops emitting holds every event-time window open even while the rest of the stream is healthy. The symptom is windows that stop firing with no error anywhere. The fixes are configuring idle-source handling so silent partitions are excluded from the watermark, and monitoring per-partition watermark lag so the stall is visible before windows back up. It is the classic reason a correct-looking pipeline quietly stops producing results, and it needs no code change to diagnose.
+
 ## Common Follow-ups
 
 - How do you select checkpoint interval?
