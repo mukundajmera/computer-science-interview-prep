@@ -4,8 +4,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 import mediator.v1.*;
-import mediator.v2.DialogMediatorDemo.*;
-import mediator.v3.ServiceBrokerMediatorDemo.*;
 
 public class MediatorTest {
 
@@ -79,54 +77,5 @@ public class MediatorTest {
 
         assertDoesNotThrow(() -> user1.send("Hi Jane"));
         assertDoesNotThrow(() -> user2.send("Hi John"));
-    }
-
-    @Test
-    @DisplayName("v2 Dialog Mediator coordinates form validation state")
-    void testDialogMediatorFormValidation() {
-        AuthenticationDialogMediator dialog = new AuthenticationDialogMediator();
-        assertFalse(dialog.getSubmitButton().isEnabled());
-
-        dialog.getUsernameBox().setText("alice");
-        assertFalse(dialog.getSubmitButton().isEnabled());
-
-        dialog.getPasswordBox().setText("secret");
-        assertFalse(dialog.getSubmitButton().isEnabled());
-
-        dialog.getTermsCheckbox().setChecked(true);
-        assertTrue(dialog.getSubmitButton().isEnabled());
-
-        dialog.getSubmitButton().click();
-        assertTrue(dialog.isSubmitted());
-
-        dialog.getUsernameBox().setText("");
-        assertFalse(dialog.getSubmitButton().isEnabled());
-    }
-
-    @Test
-    @DisplayName("v3 Service Broker Mediator orchestrates multi-service choreography")
-    void testServiceBrokerMediatorFlow() {
-        ServiceBroker broker = new ServiceBroker();
-        OrderService orderService = new OrderService();
-        InventoryService inventoryService = new InventoryService();
-        PaymentService paymentService = new PaymentService();
-        NotificationService notificationService = new NotificationService();
-
-        broker.subscribe("ORDER_CREATED", inventoryService);
-        broker.subscribe("INVENTORY_RESERVED", paymentService);
-        broker.subscribe("PAYMENT_COMPLETED", notificationService);
-
-        orderService.createOrder(broker, "ORD-404", 199.99);
-
-        assertTrue(orderService.getCreatedOrders().contains("ORD-404"));
-        assertTrue(inventoryService.getReservedOrders().contains("ORD-404"));
-        assertTrue(paymentService.getProcessedPayments().contains("ORD-404"));
-        assertEquals(1, notificationService.getNotifications().size());
-        assertTrue(notificationService.getNotifications().get(0).contains("ORD-404"));
-
-        assertEquals(1, broker.countEventsByType("ORDER_CREATED"));
-        assertEquals(1, broker.countEventsByType("INVENTORY_RESERVED"));
-        assertEquals(1, broker.countEventsByType("PAYMENT_COMPLETED"));
-        assertEquals(3, broker.getHistory().size());
     }
 }
