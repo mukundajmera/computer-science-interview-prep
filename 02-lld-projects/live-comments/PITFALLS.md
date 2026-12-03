@@ -9,9 +9,9 @@
 
 ### More mistakes, with signs and fixes
 
-6. **A cursor that does not parse.** In the v2 ring, a cursor that is not a number is treated as 0, so the client may get a gap marker it did not earn. Notice it when a bad cursor returns old comments. Fix: reject it or return the latest window.
-7. **Unbounded per-subscriber queues.** The v1 service appends each comment to a list per subscriber until `get_comments` is called, so a slow reader grows memory without limit. Fix: bound the queue and say what is dropped.
-8. **Claiming the key before moderation.** In v3 the idempotency key is claimed first, then moderation runs. A rejected comment still uses up its key, so a retry with the same key is refused. Fix: claim after the checks, or release the key on rejection.
+6. **A cursor that does not parse.** In the v2 ring (both languages), a cursor that is not a number is treated as 0, so the client may get a gap marker it did not earn. Notice it when a bad cursor returns old comments. Fix: reject it or return the latest window.
+7. **Unbounded per-subscriber queues.** In Python v1 (`comment_ingress_service.py`, `subscriber_queues`) each comment is appended to a list per subscriber until `get_comments` is called, so a slow reader grows memory without limit. Java v1 has no subscriber lists: it reads a per-video ring buffer with `getRecent` and `getSince`. Fix: bound the queue and say what is dropped.
+8. **Claiming the key before moderation.** In v3 (both languages) the idempotency key is claimed first, then moderation runs. A rejected comment still uses up its key, so a retry with the same key is refused. Fix: claim after the checks, or release the key on rejection.
 9. **Counting the gap marker as a comment.** The replay result can start with the marker string, and the limit trims it too. A client that treats every item as a comment shows the marker. Fix: give the marker its own field.
 10. **Silent send failures.** The v2 fanout catches every send error and continues. That protects other sessions, but nothing records or removes the dead session. Fix: count failures and unregister after a few.
 

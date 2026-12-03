@@ -11,7 +11,7 @@ The unit covers one process that accepts comments for a live stream, delivers th
 
 ### Example scenarios
 
-1. A viewer joins stream `s1`. The service registers the session and returns the last 50 stored comments (`join_stream` in v2 and v3).
+1. A viewer joins stream `s1`. The service registers the session and returns the last 50 stored comments (v2 and v3, in both languages).
 2. An author posts a comment that contains a blocked word. The moderation step rejects it, so it is not delivered and not stored.
 3. A viewer reconnects with the cursor `1` after the ring has moved on. The replay starts with a gap marker and then the oldest comments still held.
 
@@ -25,9 +25,9 @@ The unit covers one process that accepts comments for a live stream, delivers th
 
 ### Detail on each requirement
 
-- **Ingest.** v1 accepts a comment per user and applies a sliding-window rate limit (default 5 comments per 1.0 second window, `CommentIngressService`). v2 and v3 run a moderation check first.
-- **Fanout.** A comment goes to every session registered for the stream. A connection that fails on send must not stop delivery to the others.
-- **Replay.** Each stream keeps a ring buffer of recent comments. A cursor is a sequence number. A cursor older than the ring gives a gap marker.
+- **Ingest.** Python v1 applies a sliding-window rate limit per user (default 5 comments per 1.0 second window, `comment_ingress_service.py`). Java v1 has no rate limit: it keeps one ring buffer per video and reads it with `getRecent` and `getSince`. In v2, moderation runs before fanout in both languages. In v3 the idempotency claim runs first, then moderation, then the store write and broadcast (Python `comment_ingress_service_v3.py` lines 34-42, Java `CommentIngressServiceV3.java` lines 49-58).
+- **Fanout.** A comment goes to every session registered for the stream. In the v2 pub/sub (both languages) a connection that fails on send is skipped and does not stop delivery to the others.
+- **Replay.** In v2 (both languages) each stream keeps a ring buffer of recent comments. A cursor is a sequence number, and a cursor older than the ring gives a gap marker.
 - **Sessions.** `register` and `unregister` track who is on which stream.
 - **Retries (v3).** A repeated idempotency key within 60 seconds is refused.
 
@@ -39,7 +39,7 @@ The unit covers one process that accepts comments for a live stream, delivers th
 
 ### Targets and constraints
 
-- Replay order follows the per-stream sequence number, which is the ring buffer's counter.
+- In v2, replay order follows the per-stream sequence number, which is the ring buffer's counter.
 - Replay memory is bounded by the ring capacity per stream.
 - One slow or broken subscriber must not block unrelated subscribers.
 - Standard library only, in memory, one process.

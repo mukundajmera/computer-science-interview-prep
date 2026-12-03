@@ -5,7 +5,7 @@ The application retrieves a `Logger` from the `LoggerFactory`. When a logging me
 
 ### Level lookup and additivity
 
-`get_effective_level` walks from the logger to its parents and returns the first level that is set, falling back to INFO if none is. For `com.app.db`, the factory creates the parent `com.app` and then `com`, with `root` at the top, by cutting the name at the last dot. When an event is dispatched, the appender list is collected from the logger and each parent, and the walk stops at the first logger whose `additive` flag is false.
+In the Python v1 code (the Java v1 `Logger` does the same), `get_effective_level` walks from the logger to its parents and returns the first level that is set, falling back to INFO if none is. For `com.app.db`, the factory creates the parent `com.app` and then `com`, with `root` at the top, by cutting the name at the last dot. When an event is dispatched, the appender list is collected from the logger and each parent, and the walk stops at the first logger whose `additive` flag is false.
 
 ### Worked example (illustrative)
 
@@ -13,9 +13,9 @@ Root has level INFO and a console appender. `com.app` has no level and an in-mem
 
 ### Async pipeline and failure handling
 
-In Python v1 the factory gives every logger the same `AsyncLogProcessor` with a queue of 10,000 tasks. `submit` waits up to 1 second for room and then drops the event. The worker catches an exception from any appender, prints it, and carries on, so one bad appender does not stop the rest. `stop` clears the running flag and joins the worker for up to 5 seconds so queued events drain.
+In Python v1 and Java v1 the factory gives every logger the same `AsyncLogProcessor` with a queue of 10,000 tasks. In Python v1 `submit` waits up to 1 second for room and then drops the event (Java v1 differs, see below). The worker catches an exception from any appender, prints it, and carries on, so one bad appender does not stop the rest. `stop` clears the running flag and joins the worker for up to 5 seconds (5000 ms in Java) so queued events drain.
 
-The v3 processor adds a `batch_size` (default 100): after taking one task the worker pulls more with `get_nowait` until it has a batch, then appends them in order. This reduces wake-ups when many threads log at once.
+The v3 processor, in both languages, adds a batch size (default 100): after taking one task the worker pulls more (`get_nowait` in Python) until it has a batch, then appends them in order. This reduces wake-ups when many threads log at once.
 
 ### Where Java differs
 

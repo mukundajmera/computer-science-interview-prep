@@ -9,11 +9,11 @@
 
 ### Strong-answer outlines
 
-1. **Deduplicating a retry.** Claim an idempotency key before doing work. v3 does `claim(key, 60_000)` and returns false for a repeat. Trade-off: the window must outlast the client's retry time, but a long window holds keys in memory. v2 has no such check: its test sends the same text twice and expects two broadcasts (`test_duplicates`).
+1. **Deduplicating a retry.** Claim an idempotency key before doing work. v3 does `claim(key, 60_000)` and returns false for a repeat. Trade-off: the window must outlast the client's retry time, but a long window holds keys in memory. v2 has no such check: the Python `test_duplicates` sends the same text twice and expects two broadcasts, and the Java v2 `testDuplicates` expects the same two.
 2. **Reconnect cursor.** The client sends the last sequence number it saw. The ring returns everything newer. If the cursor is older than the oldest kept comment, the replay starts with a `[GAP]` marker so the client knows it missed some. Trade-off: a bigger ring means fewer gaps and more memory.
 3. **Replay window size.** Pick it from the longest outage you want to cover, times the comment rate. For example (illustrative), 20 comments per second and a 30 second outage needs a ring of at least 600.
 4. **Fanout failure after acceptance.** In v2 the comment is sent to sessions first and added to the replay store after. A failure between the two leaves a comment that was delivered and cannot be replayed. Say whether you prefer the other order, which risks storing a comment nobody saw.
-5. **Ordering with concurrent writers.** The ring takes a lock and increments one counter, so writers get a total order per stream.
+5. **Ordering with concurrent writers.** The v2 ring (both languages) takes a lock and increments one counter, so writers get a total order per stream.
 
 ## Variants and extensions
 1. Moderation hold or delete events.
