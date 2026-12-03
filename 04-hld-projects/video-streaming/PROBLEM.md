@@ -50,7 +50,6 @@ Design a VOD platform that supports large uploads, asynchronous transcoding, and
 
 - Uploads: 1M/day averages about 11.6 uploads/s, and 100M watches/day averages about 1.1K watch starts/s; both burst well above average.
 - Storage: raw ingest is about 500 TB/day; with transcoded ABR profiles at roughly 1.25x the raw size, total storage growth is about 1.125 PB/day.
-- Delivery: 100M views x 15 minutes at 5 Mbps is about 520 Gbps average egress, doubling to roughly 1 Tbps at peak.
 - Recommendation latency: the stage budgets (candidate 50 ms, light 30 ms, heavy 80 ms, rerank 20 ms) sum to 180 ms, inside the 200 ms p95 request budget with little slack.
 
 ### Example Scenarios
