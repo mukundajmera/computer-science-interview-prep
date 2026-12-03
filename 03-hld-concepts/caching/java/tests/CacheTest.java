@@ -152,8 +152,8 @@ public class CacheTest {
                 return 42;
             });
 
-            assertEquals(42, result1);
-            assertEquals(42, result2);
+            assertEquals(Integer.valueOf(42), result1);
+            assertEquals(Integer.valueOf(42), result2);
             assertEquals(1, computeCount.get());
         }
 
