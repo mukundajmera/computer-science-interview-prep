@@ -40,22 +40,11 @@ If the draft model's predictions align with the target model's distribution, the
 
 ## Actual Public APIs
 
-- `__init__(self, k: int = 4)`
-- `generate_draft_tokens(self, vocab_size: int = 32000) -> Tuple[List[int], List[float]]`
-- `calculate_acceptance_probability(self, p_target: float, p_draft: float) -> float`
-- `verify_step(self, draft_tokens: List[int], p_draft: List[float], p_target: List[float], resample_token_id: int, fallback_token_id: int) -> Tuple[List[int], int]`
-- `get_speedup_ratio(self) -> float`
+The simulator's public contract is deliberately small. Construct it with a draft length `k` (default 4). It can produce draft tokens with their probabilities, compute the acceptance probability between a target and a draft probability, and run one verify step that takes the draft tokens, both probability lists, a resample token and a fallback token, then returns the accepted tokens plus the number of target evaluations used. A final accessor reports the overall speedup ratio.
 
 ## Hand-Checked Normal/Error Fixture
 
-From the test suite (`test_partial_rejection_and_resample`), here is a boundary case showing partial rejection:
-- **Given:** $K=3$. Draft tokens `[10, 20, 30]`.
-- **Probabilities:** $P_{draft} = [0.5, 0.8, 0.5]$ and $P_{target} = [0.5, 0.2, 0.5]$.
-- **Execution Trace:**
-  - Token `10`: $P_{target} / P_{draft} = 0.5 / 0.5 = 1.0$. Always accepted.
-  - Token `20`: $P_{target} / P_{draft} = 0.2 / 0.8 = 0.25$.
-  - If the random uniform sample $> 0.25$, Token `20` is **rejected**.
-- **Result:** Evaluation halts immediately for the 3rd token. It appends the accepted token `10` and immediately appends a fallback `resample_token_id` (e.g., `99`) in place of `20`. The final accepted list is `[10, 99]`, and the sequence's KV cache length increases by 2. Target evaluations increment by 1.
+The boundary behavior this fixture must show: when a draft token's acceptance probability falls below the uniform sample, evaluation stops at that token. The accepted prefix is kept, a resampled fallback token immediately replaces the rejected one, and no further draft tokens are evaluated. The accepted list therefore holds the prefix plus the fallback, the sequence's KV cache grows by exactly that many entries, and the target-evaluation count increments by one. This is the case that separates a correct acceptance rule from one that silently matches the draft model's distribution.
 
 ## Algorithm Complexity
 

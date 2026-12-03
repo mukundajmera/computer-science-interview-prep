@@ -11,10 +11,10 @@ This is a coach wrapper. The full canonical answer and interview progression for
 **[Canonical Stack Overflow Answer](../02-lld-projects/stack-overflow/STRONG-ANSWER.md)**
 
 Please refer to the link above for the complete breakdown, including:
-- 45-minute pacing and interview narrative.
-- Entity modeling, data structure rationales, and design pattern justifications.
-- Concurrency defenses, including concurrent barrier-start contention strategies.
-- Failure handling, idempotency, and edge cases.
+- 45-minute pacing and interview narrative for the Stack Overflow project.
+- Entity modeling for posts, votes, and reputation, with data structure rationales.
+- Concurrency defenses for simultaneous upvotes/downvotes and concurrent edits to the same post.
+- Failure handling, idempotency, and edge cases that keep reputation adjustments consistent.
 - Reference contracts matching Java and Python implementations.
 - Version-specific feature deltas (v1, v2, v3).
 

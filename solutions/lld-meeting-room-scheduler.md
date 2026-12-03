@@ -11,10 +11,10 @@ This is a coach wrapper. The full canonical answer and interview progression for
 **[Canonical Meeting Room Scheduler Answer](../02-lld-projects/meeting-room-scheduler/STRONG-ANSWER.md)**
 
 Please refer to the link above for the complete breakdown, including:
-- 45-minute pacing and interview narrative.
-- Entity modeling, data structure rationales, and design pattern justifications.
-- Concurrency defenses, including concurrent barrier-start contention strategies.
-- Failure handling, idempotency, and edge cases.
+- 45-minute pacing and interview narrative for the Meeting Room Scheduler project.
+- Entity modeling around rooms and reserved Meeting time blocks, with data structure rationales.
+- Concurrency defenses for simultaneous reservations of the same room.
+- Failure handling, idempotency, and edge cases for overlapping bookings.
 - Reference contracts matching Java and Python implementations.
 - Version-specific feature deltas (v1, v2, v3).
 

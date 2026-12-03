@@ -11,10 +11,10 @@ This is a coach wrapper. The full canonical answer and interview progression for
 **[Canonical Multi Policy Cache Answer](../02-lld-projects/multi-policy-cache/STRONG-ANSWER.md)**
 
 Please refer to the link above for the complete breakdown, including:
-- 45-minute pacing and interview narrative.
-- Entity modeling, data structure rationales, and design pattern justifications.
-- Concurrency defenses, including concurrent barrier-start contention strategies.
-- Failure handling, idempotency, and edge cases.
+- 45-minute pacing and interview narrative for the Multi Policy Cache project.
+- Entity modeling and data structure rationales for pluggable eviction policies under strict memory bounds.
+- Concurrency defenses for thread-safe reads and writes without significant performance bottlenecks.
+- Failure handling, idempotency, and edge cases that keep hit rates high under pressure.
 - Reference contracts matching Java and Python implementations.
 - Version-specific feature deltas (v1, v2, v3).
 
