@@ -15,6 +15,14 @@ Design a recommendation system powered by an online/offline feature store. The s
 5. Handle cold start for new users and items effectively.
 
 
+### Example Scenarios
+
+Three scenarios exercise the requirements end to end.
+
+1. **Leakage caught in training:** a join without time semantics pairs a click with a user profile updated after the click; point-in-time joins reject the row, and the offline metric drops from its inflated value to its honest one.
+2. **Reranker over budget:** the LLM reranker stage is offered too many candidates; the design truncates to the few a user might actually see, because reranking is a deliberate cost-explainability trade made per request, not a bulk operation.
+3. **Brand-new item:** a newly listed item has no interactions yet; cold-start handling falls back to item metadata features and a small exploration budget until real interaction signals accumulate for it.
+
 ## Out of Scope
 
 - Training the LLM used for reranking. The design calls an existing model.

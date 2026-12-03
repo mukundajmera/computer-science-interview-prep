@@ -4,6 +4,8 @@
 - Applying LLM reranking to too many candidates, violating latency budgets.
 - Failing to address training-serving skew, resulting in unpredictable online behavior.
 - Lack of a coherent cold-start strategy, leading to a poor experience for new users.
+- Skipping the filtering step, so deleted or banned items survive into the ranked list the user actually sees.
+- Treating cold start as an edge case instead of a permanent condition, given continuous user and catalog churn.
 
 
 ## The Danger of Data Leakage
@@ -13,6 +15,7 @@ The most catastrophic pitfall in recommendation systems is data leakage during o
 If a system only trains on what it recommends, it creates a feedback loop. If the model thinks a user likes Action movies, it only recommends Action movies. The user clicks them because that's all they see. The model becomes even more confident they only like Action movies. This 'filter bubble' destroys discovery and long-term retention. Random exploration or bandit algorithms must be implemented to inject diversity into the feed.
 
 ## Ignoring Position Bias
+Items shown higher in the feed get clicked more regardless of relevance, so a click is evidence about placement as much as about preference. A model trained on raw click labels learns position, not taste. The fix is debiasing the labels (for example propensity weighting, or a small randomization budget that reveals true click-through by position) before they are treated as ground truth.
 
 
 ## Extended Technical Analysis
