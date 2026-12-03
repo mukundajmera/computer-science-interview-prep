@@ -51,6 +51,12 @@ Placed → Preparing → Ready → Served → Billed → Completed
 
 ---
 
+### Worked example scenarios
+
+1. **Bill with tax and tip (both languages, every version).** An order's items sum to a $50.00 subtotal. The bill is created with tax rate 0.08 (the Java demo passes 0.08 explicitly), so tax is 50.00 x 0.08 = $4.00. A 20% tip on the subtotal (the Java demo computes tip this way) adds 50.00 x 0.20 = $10.00. Total = 50.00 + 4.00 + 10.00 = $64.00.
+2. **Reservation first-fit (Java v2/v3, Python v3).** Tables T1 (seats 2) and T2 (seats 4) are available and a party of 3 reserves: the scan takes the first table whose capacity fits, so insertion order decides, not best fit. In both languages the requested time is stored on the reservation but never compared, so two reservations for the same table at different times are not distinguished.
+3. **Waitlist skip-ahead (Python v3 only; Java has no waitlist code).** The waitlist holds a party of 6, then a party of 2. A 2-seat table frees: `get_next_from_waitlist` scans in arrival order and returns the first entry that fits the freed capacity, so the party of 2 is seated while the party of 6 keeps waiting.
+
 ## Entities to Identify
 
 | Entity | Responsibility |

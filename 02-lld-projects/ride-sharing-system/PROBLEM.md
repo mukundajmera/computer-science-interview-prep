@@ -84,6 +84,12 @@ Design a ride-sharing system similar to Uber or Ola that allows riders to reques
    Driver's new average: 4.8
 ```
 
+### Worked example scenarios
+
+1. **Fare from the shipped formula (both languages, all versions).** The code charges `BASE_FARE + distance x PER_KM` with BASE_FARE = 5.0 and PER_KM = 2.0 (Java `Ride.java`, Python `ride_sharing.py`), where distance is Euclidean on the raw coordinates. A trip from (0, 0) to (3, 4) is sqrt(3^2 + 4^2) = 5 units, so the fare is 5.0 + 5 x 2.0 = $15.00. Note the sample interaction above prices 10 km at $10.00 with separate time and surge lines; the shipped code has no per-minute or surge term, so its 10-unit trip costs $25.00 - treat the sample numbers as illustrative, not as the code's output.
+2. **Nearest-driver matching (both languages).** A rider at (0, 0) with available drivers at (1, 1) and (3, 3): the distances are about 1.41 and 4.24, so the nearer driver is matched. Matching scans every available driver and ignores the requested vehicle type - the vehicle is stored on the driver but never compared - so a CAR request can match a BIKE driver.
+3. **Trip state flow (both languages).** A ride is created as REQUESTED, becomes MATCHED when a driver is assigned, then IN_PROGRESS, and ends COMPLETED or CANCELLED; the enums in both languages define exactly these five states.
+
 ## Key Design Challenges
 
 1. **Real-time Matching**: Efficiently find nearest available driver
