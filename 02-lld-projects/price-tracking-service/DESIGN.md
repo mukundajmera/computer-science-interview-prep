@@ -46,6 +46,12 @@ classDiagram
     SubscriptionService --> Dispatcher : triggers if threshold crossed
 ```
 
+### Scaling and failure handling
+
+v3's ring buffer bounds only the statistics window: 1000 ticks per product/merchant with a running sum, so current price, moving average, and all-time low are O(1) reads in both languages. The v3 stores in both languages also keep a parallel history list per product/merchant that is bounded by the injected retention window alone, not by the ring. Duplicate suppression differs by language: Java v3 uses a bloom-filter pre-check (1024 bits, three MD5-derived hashes) followed by an exact window scan, so a false positive costs a scan but never drops a real tick (the bloom bits are never cleared, so the exact scan fires more often over time); Python v3 compares each tick only against the immediately previous one.
+
+In Java v2 and Python v2/v3, the rate-limited dispatcher caps notification traffic per subscription (Python default 60 seconds, Java constructor-injected), and every timer reads an injected clock, which keeps failure-path tests deterministic.
+
 ## Domain Contracts and API Boundaries
 
 The `v2-extended` and `v3-optimized` versions introduce strict domain contracts. These ensure that business rules are enforced deterministically, regardless of transport mechanisms or concurrent execution environments.
