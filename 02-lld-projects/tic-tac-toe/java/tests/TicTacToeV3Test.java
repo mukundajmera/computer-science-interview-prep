@@ -8,7 +8,7 @@ import java.util.Arrays;
 /**
  * Tests for Tic-Tac-Toe v3 Optimized: the alpha-beta AIPlayer, the
  * GameSession manager, the gameId on Game, and the policy-based
- * GameFlowCoordinator. The remaining v3 classes match v2 and are covered
+ * GameFlowCoordinator. The remaining v3 classes match v2 except TicTacToeDemo and are covered
  * by TicTacToeTest and TicTacToeV2Test.
  */
 public class TicTacToeV3Test {

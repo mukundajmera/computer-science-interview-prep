@@ -192,5 +192,86 @@ class TestV3GameCore(unittest.TestCase):
         self.assertEqual(Mark.EMPTY, board.get_mark(Position(0, 0)))
 
 
+
+class TestWinCheckerNegatives(unittest.TestCase):
+    """Negative win checks through the real WinChecker, plus the is_full
+    boundary. Each test here kills a mutant that survived the positive
+    suite: shortened line scans, a removed EMPTY guard, a relaxed is_full
+    comparison, and forced diagonal gates."""
+
+    def test_two_in_a_row_is_not_a_win(self):
+        board = Board(3)
+        checker = WinChecker()
+        board.place_mark(Position(0, 0), Mark.X)
+        board.place_mark(Position(0, 1), Mark.X)
+        self.assertFalse(checker.check_win(board, Position(0, 1)))
+
+    def test_two_in_a_column_is_not_a_win(self):
+        board = Board(3)
+        checker = WinChecker()
+        board.place_mark(Position(0, 0), Mark.X)
+        board.place_mark(Position(1, 0), Mark.X)
+        self.assertFalse(checker.check_win(board, Position(1, 0)))
+
+    def test_two_on_main_diagonal_is_not_a_win(self):
+        board = Board(3)
+        checker = WinChecker()
+        board.place_mark(Position(0, 0), Mark.X)
+        board.place_mark(Position(1, 1), Mark.X)
+        self.assertFalse(checker.check_win(board, Position(1, 1)))
+
+    def test_two_on_anti_diagonal_is_not_a_win(self):
+        board = Board(3)
+        checker = WinChecker()
+        board.place_mark(Position(0, 2), Mark.X)
+        board.place_mark(Position(1, 1), Mark.X)
+        self.assertFalse(checker.check_win(board, Position(1, 1)))
+
+    def test_blocked_row_is_not_a_win(self):
+        board = Board(3)
+        checker = WinChecker()
+        board.place_mark(Position(0, 0), Mark.X)
+        board.place_mark(Position(0, 1), Mark.X)
+        board.place_mark(Position(0, 2), Mark.O)
+        self.assertFalse(checker.check_win(board, Position(0, 1)))
+
+    def test_empty_cell_is_never_a_winning_move(self):
+        board = Board(3)
+        checker = WinChecker()
+        # every cell is EMPTY, so a missing EMPTY guard would "win" any line
+        self.assertFalse(checker.check_win(board, Position(0, 0)))
+
+    def test_off_diagonal_move_not_credited_for_main_diagonal(self):
+        board = Board(3)
+        checker = WinChecker()
+        board.place_mark(Position(0, 0), Mark.X)
+        board.place_mark(Position(1, 1), Mark.X)
+        board.place_mark(Position(2, 2), Mark.X)
+        board.place_mark(Position(0, 1), Mark.X)
+        # the diagonal was completed by the (2,2) move; the off-diagonal
+        # move at (0,1) wins nothing of its own
+        self.assertFalse(checker.check_win(board, Position(0, 1)))
+
+    def test_off_diagonal_move_not_credited_for_anti_diagonal(self):
+        board = Board(3)
+        checker = WinChecker()
+        board.place_mark(Position(0, 2), Mark.X)
+        board.place_mark(Position(1, 1), Mark.X)
+        board.place_mark(Position(2, 0), Mark.X)
+        board.place_mark(Position(0, 1), Mark.X)
+        self.assertFalse(checker.check_win(board, Position(0, 1)))
+
+    def test_one_empty_cell_is_not_full(self):
+        board = Board(3)
+        for row in range(3):
+            for col in range(3):
+                if (row, col) != (2, 2):
+                    board.place_mark(Position(row, col), Mark.X)
+        self.assertFalse(board.is_full())
+        self.assertEqual(1, board.empty_cells)
+        board.place_mark(Position(2, 2), Mark.O)
+        self.assertTrue(board.is_full())
+
+
 if __name__ == "__main__":
     unittest.main()
