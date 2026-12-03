@@ -364,6 +364,23 @@ public boolean lockSeat(String seatId, String userId) {
 }
 ```
 
+### What the v3 code does (differs from the sketch above)
+The snippet above shows a `ConcurrentHashMap` with `computeIfPresent`, and the decisions list mentions optimistic locking, CAS and a scheduled cleanup. The v3 code uses coarse locks and lazy expiry instead. This is a difference between the text and the code, not a fix.
+- Python v3 (`booking_entities.py`): one `RLock` per `ShowSeat`, one per `Show` (taken by `lock_seats`, `unlock_seats`, `book_seats`), and one per `BookingSystem` (taken by `create_booking`, `confirm_booking`, `cancel_booking`).
+- Java v3 (`BookingEntities.java`, `BookingSystem.java`): `synchronized` methods on `ShowSeat` and `Show`, plus a single `stateLock` object in `BookingSystem`.
+- Expiry is lazy in both languages. A `LOCKED` seat is released only when something calls `is_available` (Python) or `isAvailable` (Java) on it. No background thread cleans up.
+- `SeatLockCoordinator` (v3 in both languages) tracks lock tokens with a TTL, but nothing in `BookingSystem` calls it.
+
+### Worked example: lock timeout and price
+The numbers are illustrative. The timeout is 10 minutes, which is 600 seconds. User A locks seat A1 at t = 0. At t = 601 s user B asks for A1. `is_available` sees the lock is older than 600 s (Python compares with `>`), unlocks it and B gets the seat. If nobody asks, A1 stays `LOCKED` after 600 s.
+Python v1 prices a seat from its type (REGULAR 10, PREMIUM 15, VIP 20), so two VIP seats and one regular seat total 20 + 20 + 10 = 50.
+
+### Version differences per language
+- v1 has no lock in either language. `Show.lock_seats` (Python) checks every seat and then locks every seat in two passes with nothing between them, so two threads can both pass the check.
+- Python v2 adds pricing strategies (a time-based one gives 0.8 times the price before 12:00 and 1.2 times from 18:00) and an asynchronous payment provider whose callback confirms or cancels the booking. Java v2 instead adds a `SnackConcession` add-on. Neither extra is in v3 in either language, so v3 is not a superset of v2.
+- Cancellation: in v1 and v2 `Booking.cancel` unlocks every seat without looking at its status (Python `booking_entities.py`, Java v1 `BookingEntities.java` lines 359-365), so cancelling a confirmed booking would free sold seats. v3 refuses to cancel a `CONFIRMED` booking in both languages.
+- Booking a seat in v3 checks the status and the owner, and does not check the lock age (Python `ShowSeat.book`, Java v3 `isLockedBy` at `BookingEntities.java:137-139`). An expired lock that nobody else claimed can still be confirmed.
+
 ---
 
 ## Complexity Analysis
