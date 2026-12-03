@@ -36,9 +36,9 @@ Reads stay cheap as history grows: v3 targets O(1) current price, moving average
 
 ### Concrete example scenarios
 
-1. **One alert per crossing (v2/v3, both languages).** A subscription sets `thresholdPrice` 5000 cents for product P at merchant M. Ticks arrive at 6000, then 4900: the condition becomes true and one alert dispatches. A further tick at 4800 keeps the condition true, so no second alert. When the price returns to 5500 the alert state resets, and a later drop to 4500 alerts again.
-2. **Out-of-order tick dropped (v2/v3, both languages).** After a tick with timestamp 1000 is recorded for (P, M), a tick with timestamp 900 arrives; `onPriceUpdate` compares it with the maximum stored timestamp and returns without recording or evaluating alerts.
-3. **Exact duplicate suppressed (v3, both languages).** The ring buffer keys each tick on `timestamp:priceCents`. Two ticks with identical timestamp and price: the second returns false from `add`/`add_tick` and never enters the history list, while the same price at a later timestamp is accepted as a real new tick.
+1. **One alert per crossing (Java v2, Python v2/v3).** A subscription sets `thresholdPrice` 5000 cents for product P at merchant M. Ticks arrive at 6000, then 4900: the condition becomes true and one alert dispatches. A further tick at 4800 keeps the condition true, so no second alert. When the price returns to 5500 the alert state resets, and a later drop to 4500 alerts again (assuming the injected clock has moved past the dispatcher's rate-limit window; inside the window `dispatch` returns false while the alert state is still set, so that crossing is not retried).
+2. **Out-of-order tick dropped (Java v2, Python v2/v3).** After a tick with timestamp 1000 is recorded for (P, M), a tick with timestamp 900 arrives; `onPriceUpdate` compares it with the maximum stored timestamp and returns without recording or evaluating alerts.
+3. **Exact duplicate suppressed (v3).** Two identical ticks in a row (same timestamp and price): the second returns false from `add` in both languages and never enters the statistics window. Java v3 goes further, keying each tick on `timestamp:priceCents` with a bloom pre-check plus an exact scan, so even a non-adjacent duplicate is rejected; Python v3 dedups only against the immediately previous tick. In both languages, the same price at a later timestamp is accepted as a real new tick.
 
 ## Version Roadmap
 
