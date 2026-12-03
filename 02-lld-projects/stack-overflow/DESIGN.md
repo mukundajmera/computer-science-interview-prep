@@ -307,19 +307,19 @@ VoteType { UPVOTE, DOWNVOTE }
 ## Key Design Decisions
 
 ### Components and responsibilities
-`StackOverflowService` is a singleton facade over in-memory maps: users, questions, and (in Java v3) a unified posts map plus a tag index. `User` carries reputation and owned content. `Question` and `Answer` share vote and comment behavior through the abstract `Post` in Java v3 and in Python's tested `stack_overflow.py` family from v1 onward. `Vote`, `Comment` and `Tag` are small value objects around a user, text and a question set.
+`StackOverflowService` is a singleton facade over in-memory maps: users, questions, and (in Java v3) a unified posts map plus a tag index. `User` carries reputation and owned content. `Question` and `Answer` share voting behavior through the abstract `Post` in Java v3 and in Python's tested `stack_overflow.py` family from v1 onward; comments join that shared base in Java v3 and from Python v2. `Vote`, `Comment` and `Tag` are small value objects around a user, text and a question set.
 
 ### Version split to state up front
-Java v1/v2 use plain integer counters: `Question.vote(int value)` adds to the score and gives the author `value * 5` reputation, with no record of who voted. Java v3 replaces this with the full `Post` object model: per-user vote map, cached score, +10/-2 reputation deltas and a floor of 1. Python's tested family has the object model in every version; v2 adds comments and top questions, v3 adds badges, question status, keyword search and duplicate detection.
+Java v1/v2 use plain integer counters: `Question.vote(int value)` adds to the score and gives the author `value * 5` reputation (`value * 10` on `Answer.vote`), with no record of who voted and no reputation floor. Java v3 replaces this with the full `Post` object model: per-user vote map, cached score, +10/-2 reputation deltas and a floor of 1. Python's tested family has the object model in every version; v2 adds comments and top questions, v3 adds badges, question status, keyword search and duplicate detection.
 
 ### Data flow
-Posting a question stores it by id and registers each tag in the tag index. Voting goes through the service to `Post.addVote`, which rejects self-votes and repeat votes, reverses the previous delta on a change, and updates the author's reputation. Accepting an answer checks the caller is the question author, clears the old accepted answer, flags the new one and awards +15.
+Posting a question stores it by id and registers each tag in the tag index. Voting goes through the service to `Post.addVote`, which rejects self-votes and repeat votes, reverses the previous delta on a change, and updates the author's reputation. Accepting an answer clears the old accepted answer, flags the new one and awards +15; only Java v3 checks that the caller is the question author - Java v1/v2 take just an answer id, and no Python version checks a caller (the Python service exposes no accept method).
 
 ### Scaling and failure handling
-All lookups by id are O(1); tag search is O(1) via the index; keyword search is a case-insensitive substring scan, O(n) over questions, and is the first thing an inverted index would replace. Memory grows linearly with posts and votes. Missing ids return `null`/`false` rather than throwing, so callers must check results.
+All lookups by id are O(1); tag search is O(1) via the index; keyword search is a case-insensitive substring scan, O(n) over questions, and is the first thing an inverted index would replace. Memory grows linearly with posts and votes. Missing ids return `null`/`false` rather than throwing, so callers must check results; the exception is Python v3, which raises `ValueError` when answering a closed question.
 
 ### Trade-offs and worked numbers
-A vote change moves the score by 2 and swings the author's reputation by 12: an upvote gives +10, and switching it to a downvote removes that 10 and applies -2. If Bob had 1 reputation, the upvote takes him to 11 and the switch floors him back at 1, because reputation never drops below 1.
+A vote change moves the score by 2 and swings the author's reputation by 12 nominally: an upvote gives +10, and switching it to a downvote removes that 10 and applies -2. With the floor, the real swing can be smaller: if Bob had 1 reputation, the upvote takes him to 11 and the switch floors him back at 1, a swing of 10.
 
 ### Decision 1: Post as Abstract Base Class
 **Rationale**: Questions and answers share voting, comments, and scoring behavior.

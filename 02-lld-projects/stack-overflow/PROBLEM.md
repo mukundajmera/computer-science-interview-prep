@@ -56,7 +56,7 @@ Bob's answer sits at score 0 and Bob has 1 reputation. Charlie upvotes it: the a
 Alice's question has two answers. She accepts Bob's, giving Bob +15 reputation. Diana then posts a stronger answer and Alice accepts that instead: Bob's answer loses its accepted flag, Diana's answer becomes the single accepted answer, and Diana receives +15.
 
 ### Scenario 3: Tag limit and lookup
-Alice asks a question with tags "java", "jvm", "gc", "memory", "tuning" and tries to add a sixth tag "performance". The question keeps only the first five tags. Searching by the tag "JAVA" still finds the question because tags are matched case-insensitively.
+Alice asks a question with tags "java", "jvm", "gc", "memory", "tuning" and tries to add a sixth tag "performance". The question keeps only the first five tags. Searching by the tag "JAVA" still finds the question because tags are matched case-insensitively. Note the split in how the cap is enforced: Java v3's service indexes the question under the sixth tag even though the question drops it, while Python's service indexes a tag only when the question accepts it.
 
 ---
 
