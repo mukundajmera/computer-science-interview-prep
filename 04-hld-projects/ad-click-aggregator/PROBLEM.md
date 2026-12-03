@@ -37,6 +37,14 @@ Design a click aggregation system with real-time counters, deduplication, and qu
 - Creative review, campaign management, and ad-serving auction decisions.
 - Organization-specific compliance implementation details.
 
+### Users and scope
+- Ad-serving clients write click events; advertisers read dashboards and corrections; operators watch ingest lag and replay jobs.
+- Billing-grade counters and dashboard counters are different products of the same pipeline: dashboards tolerate eventual consistency, billing does not.
+
+### Example scenarios
+1. **Client retry after timeout**: an ad client re-sends a click with the same event id. The idempotency key drops the duplicate before any counter moves, so billing and pacing never see it twice.
+2. **Late event inside the watermark**: a click arrives 10 minutes after its 1-minute bucket closed. The window is still accepted, a correction entry updates the historical bucket, and the advertiser-visible correction lands within the 15-minute correction target.
+
 ## API / system interface
 
 

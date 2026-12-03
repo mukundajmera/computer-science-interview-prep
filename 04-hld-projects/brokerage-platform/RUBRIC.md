@@ -44,6 +44,9 @@
 - **3:** Mentions retries.
 - **5:** Covers ack ambiguity, replay safety, and reconciliation workflows.
 
+### Estimation anchor (dimension 2)
+The unit's own numbers: 5M orders per day averages about 58 orders per second (5,000,000 / 86,400), but traffic concentrates at open, close and news events, so the average says little; the burst profile is what sizes the command path. Fanout math is the other half: with 100K+ concurrent subscribers, one hot symbol ticking twice per second at the open becomes about 200,000 outbound messages per second for that symbol alone. A strong answer uses exactly these two numbers to justify splitting the read-fanout pipeline from the write-command pipeline, and states the consequence: prices may lag and recover, but an order may never be lost, duplicated, or stuck in a guessed state.
+
 ### 7. Trade-offs & Communication
 - **1:** Tool listing without rationale.
 - **3:** Mentions alternatives.

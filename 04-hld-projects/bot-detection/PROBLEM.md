@@ -38,6 +38,13 @@ Design a bot-detection system for a large social platform that identifies malici
 - Generic content moderation for post payloads.
 - End-to-end legal enforcement workflow.
 
+### Users and scope
+- Gateway paths consume inline decisions; the async pipeline deepens scores off the critical path; investigators and appellants supply the highest-quality labels.
+- The inline risk engine has under 5 ms on a path serving about 52K peak requests per second, so deep inference cannot live inline; on timeout the engine fails OPEN, because a missed bot is cheaper than a blocked customer.
+
+### Example scenario
+1. **Peak-hour login**: a request hits the inline engine, which reads cached profiles and counters in single-digit milliseconds and returns allow or a challenge. Behavioral ML updates the profile asynchronously; if the engine times out, the request proceeds and the miss is logged for the adaptation loop. A second scenario: an appealed suspension is overturned by an investigator, and that label becomes training signal for the next model refresh, which is why appeal outcomes are a write API and not an inbox.
+
 ### Scope Guardrail
 
 This project targets account-level adversarial detection, not a generic content moderation redesign.

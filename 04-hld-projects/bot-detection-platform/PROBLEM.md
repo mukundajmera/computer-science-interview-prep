@@ -35,6 +35,15 @@ Design a platform that detects automated malicious account behavior, combines kn
 
 ---
 
+### Users and scope
+- Product gates (login, posting, messaging) call the online risk path; investigators work the review queue; affected account holders experience the remediation ladder.
+- Humans are the bottleneck resource by far: investigator review covers a tiny fraction of traffic, so the queue is prioritized by risk and impact, and every human decision feeds back as training signal for the next scoring refresh.
+
+### Example scenarios
+1. **Borderline account at a sensitive action**: the request path reads the account's precomputed features (no heavy computation online), both lanes score, and the calibrator returns `challenge` with reason codes and a policy version. The challenge is the workhorse remediation: cheap, reversible, and expensive for attackers to pass at scale.
+2. **New attack campaign**: the anomaly lane fires first because no labeled examples exist yet; as investigator labels arrive, the supervised lane catches up, and policy changes roll out by traffic slice with automatic rollback if false-positive guardrails breach.
+3. **High risk AND high confidence**: only this combination justifies `suspend`, because a wrong suspension of a trusted user is the most expensive error the system can make. Intermediate steps (`allow`, `limit`, `challenge`) carry the everyday load precisely because they are reversible when a score is wrong.
+
 ## Interview Focus
 
 - Frame the problem as adversarial and dynamic, not static classification.
