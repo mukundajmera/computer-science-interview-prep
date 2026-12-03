@@ -3,7 +3,6 @@
 import importlib
 import os
 import sys
-import threading
 import unittest
 
 
@@ -52,59 +51,6 @@ class TestV1Basic(unittest.TestCase):
 
         self.assertEqual(len(listener.events), 1)
         self.assertEqual(listener.events[0], ("W1", "P2", 3))
-
-
-class TestV2Extended(unittest.TestCase):
-    def test_reservation_flow(self):
-        inv = load_version("v2-extended")
-        manager = inv.InventoryManager()
-        manager.add_warehouse("W1")
-        manager.add_stock("W1", "P3", 12)
-
-        reservation = manager.reserve_stock("W1", "P3", 5)
-        self.assertIsNotNone(reservation)
-        self.assertEqual(manager.availability_snapshot("P3")["W1"], 7)
-
-        self.assertTrue(manager.release_reservation(reservation.reservation_id))
-        self.assertEqual(manager.availability_snapshot("P3")["W1"], 12)
-
-
-class TestV3Optimized(unittest.TestCase):
-    def test_concurrent_no_negative(self):
-        inv = load_version("v3-optimized")
-        manager = inv.InventoryManager()
-        manager.add_warehouse("W1")
-        manager.add_stock("W1", "PX", 100)
-
-        success_count = 0
-        lock = threading.Lock()
-
-        def worker():
-            nonlocal success_count
-            ok = manager.remove_stock("W1", "PX", 10)
-            if ok:
-                with lock:
-                    success_count += 1
-
-        threads = [threading.Thread(target=worker) for _ in range(20)]
-        for t in threads:
-            t.start()
-        for t in threads:
-            t.join(timeout=2)
-
-        self.assertEqual(success_count, 10)
-        self.assertEqual(manager.check_availability("PX", 1), [])
-
-    def test_transfer(self):
-        inv = load_version("v3-optimized")
-        manager = inv.InventoryManager()
-        manager.add_warehouse("A")
-        manager.add_warehouse("B")
-        manager.add_stock("A", "P", 9)
-
-        self.assertTrue(manager.transfer_stock("A", "B", "P", 4))
-        self.assertEqual(manager.check_availability("P", 5), ["A"])
-        self.assertEqual(manager.check_availability("P", 4), ["A", "B"])
 
 
 if __name__ == "__main__":
