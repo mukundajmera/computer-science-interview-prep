@@ -55,9 +55,9 @@ class TestV1Tables(V1TestCase):
         self.assertEqual([t.id for t in available], ["T2"])
 
     def test_v1_cannot_seat_a_reserved_table(self):
-        # Pinned as current behavior, contrast with v2/v3: v1
-        # can_accommodate requires AVAILABLE, so a RESERVED table cannot be
-        # seated directly.
+        # Pinned as current behavior, contrast with v3 only (Python v2 is a
+        # copy of v1): v1 can_accommodate requires AVAILABLE, so a RESERVED
+        # table cannot be seated directly.
         table = self.service.get_table("T1")
         table.status = self.mod.TableStatus.RESERVED
         self.assertFalse(self.service.seat_party("T1", 2))

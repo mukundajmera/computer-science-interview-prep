@@ -152,8 +152,8 @@ class TestRestaurantService(unittest.TestCase):
         self.assertEqual(self.restaurant.get_table("T1").status, TableStatus.AVAILABLE)
 
     def test_reservation_with_no_fitting_table_returns_none(self):
-        # Edge case: no table can hold a party of 10 -> None, and nothing
-        # is recorded.
+        # Edge case: no table can hold a party of 10, so the request
+        # returns None.
         result = self.restaurant.make_reservation("Big", "555-0000", 10, datetime.now())
         self.assertIsNone(result)
 
@@ -165,6 +165,17 @@ class TestRestaurantService(unittest.TestCase):
         self.assertEqual(res.customer_name, "John")
         self.assertTrue(res.confirmed)
         self.assertIsNotNone(res.assigned_table)
+        self.assertEqual(res.assigned_table.status, TableStatus.RESERVED)
+
+    def test_seat_a_reserved_table(self):
+        # v3 try_seat works for RESERVED tables too (v1/v2 require AVAILABLE).
+        res_time = datetime.now() + timedelta(hours=2)
+        res = self.restaurant.make_reservation("John", "555-1234", 4, res_time)
+        table_id = res.assigned_table.id
+        self.assertEqual(self.restaurant.get_table(table_id).status, TableStatus.RESERVED)
+
+        self.assertTrue(self.restaurant.seat_party(table_id, 4))
+        self.assertEqual(self.restaurant.get_table(table_id).status, TableStatus.OCCUPIED)
 
     def test_waitlist(self):
         entry = self.restaurant.add_to_waitlist("Jane", "555-5678", 2)
