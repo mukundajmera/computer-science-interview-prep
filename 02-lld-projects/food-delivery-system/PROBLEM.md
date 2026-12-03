@@ -33,6 +33,11 @@ Design a Food Delivery System that connects customers, restaurants, and delivery
 4. **Low Latency**: Search and menu retrieval should be fast. Notifications should be delivered in near real-time.
 5. **Extensibility**: The system should easily support adding new order states, pricing strategies, or notification types.
 
+## Example Scenarios
+- **Cancel early:** a customer cancels a `Placed` order and it moves to `Cancelled` with no penalty (state diagram in `DESIGN.md`).
+- **Cancel late:** the same request on an order that is `Preparing` is refused in the v1 code, which raises an error.
+- **Two drivers, one order:** both tap accept at once and only one assignment may succeed.
+
 ## Out of Scope (For typical LLD)
 * Real-time GPS tracking implementation (assume location updates are discrete events).
 * Complex payment gateway integration (assume a simplified internal payment interface).

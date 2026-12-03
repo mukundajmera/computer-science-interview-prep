@@ -29,6 +29,12 @@ After establishing the core Low-Level Design, interviewers often ask follow-up q
 *   Implementations could be `ClosestDriverStrategy` or `HighestRatedDriverStrategy`.
 *   Acknowledge that in reality, this involves geospatial queries (Quadtrees/Geohashes) and is often handled by a dedicated microservice.
 
+## 5a. Backpressure on Dispatch
+**Question:** What happens when orders arrive faster than couriers can take them?
+**Expected Approach:**
+*   Cap the pending queue and answer "full" explicitly; the v3 `BoundedOrderQueue.offer` returns false past capacity and counts the rejection.
+*   Name the trade-off: rejecting sheds load early, an unbounded queue hides it until memory runs out.
+
 ## 5. Idempotency in Payments
 **Question:** If the customer's app loses network connection right as they click "Place Order", and they click it again, how do you prevent double-charging?
 **Expected Approach:**
