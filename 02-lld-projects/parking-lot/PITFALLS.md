@@ -59,6 +59,13 @@ Common failure patterns and stronger alternatives.
 
 ---
 
+### How to notice these during a code review
+
+- A fit rule written as an if/else chain in the allocator instead of one place: in this unit `canFit` lives on `ParkingSpot` (Java) and `parking_spot.py` (Python), and both languages encode the same rule - motorcycle spots fit motorcycles only, compact fits motorcycle or car, large fits all.
+- A `park` method that reads `isOccupied` and sets it in two steps without holding the spot's lock across both: v3 in both languages keeps check-and-claim inside one lock acquisition.
+- Fee math inside `Ticket` or `ParkingLot` instead of the v2 `PricingStrategy` implementations (`HourlyPricing`, `FlatRatePricing`).
+- Tests that sleep to simulate parking duration instead of injecting entry and exit times.
+
 ## Variants and Extensions You Should Mention
 
 1. Reservation TTL and confirmation flow.
