@@ -40,3 +40,11 @@ Design and implement a Meeting Room Scheduler. The system should manage a set of
 | v3-optimized | Interval tree for `O(log N)` overlap detection, and recurring meetings |
 
 Scope per version follows "Version-Specific Feature Deltas" in [STRONG-ANSWER.md](./STRONG-ANSWER.md).
+
+### Worked example
+The numbers are illustrative. Room A holds 4 people and room B holds 10. A request for 3 people over [9, 10) goes to room A, since best fit prefers the smaller room. A second request for 3 people over [9, 10) goes to room B because A now overlaps. A request over [10, 11) fits in A again, because the intervals are half open.
+
+### Out of scope
+- Time zones and calendar integration.
+- Permissions on who may cancel or move a meeting.
+- Approval workflows and room priorities.
