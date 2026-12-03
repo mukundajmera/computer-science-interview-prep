@@ -1,9 +1,21 @@
-// Restaurant Management System - JUnit Tests
-
-import org.junit.jupiter.api.*;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.BeforeEach;
 import static org.junit.jupiter.api.Assertions.*;
-import java.time.*;
 
+import java.util.List;
+
+/**
+ * Tests for the v1-basic track of restaurant-management (Java).
+ *
+ * v1 covers the core flow: tables, menu, orders and bills. Reservations
+ * are a v2 addition; waitlist and kitchen display exist only in Python v3
+ * (the Java versions have neither - see RestaurantV3Test).
+ *
+ * The previous version of this file did not compile against any Java
+ * version: it used WaitlistEntry and KitchenDisplay, which only exist in
+ * the Python v3 track. This rewrite is v1-only and compiles against
+ * v1-basic. All classes are in the default package.
+ */
 public class RestaurantTest {
 
     private RestaurantService restaurant;
@@ -11,18 +23,16 @@ public class RestaurantTest {
     @BeforeEach
     void setUp() {
         restaurant = new RestaurantService();
-        // Setup tables
         restaurant.addTable("T1", 2);
         restaurant.addTable("T2", 4);
         restaurant.addTable("T3", 6);
-        // Setup menu
         restaurant.addMenuItem("A1", "Appetizer", 10.0, MenuCategory.APPETIZER);
         restaurant.addMenuItem("M1", "Main", 25.0, MenuCategory.MAIN_COURSE);
         restaurant.addMenuItem("D1", "Dessert", 8.0, MenuCategory.DESSERT);
     }
 
     @Test
-    void testTableManagement() {
+    void tableManagement() {
         Table table = restaurant.getTable("T1");
         assertNotNull(table);
         assertEquals(2, table.getCapacity());
@@ -30,165 +40,140 @@ public class RestaurantTest {
     }
 
     @Test
-    void testSeatParty() {
+    void seatPartyMarksTableOccupied() {
         assertTrue(restaurant.seatParty("T2", 4));
         assertEquals(TableStatus.OCCUPIED, restaurant.getTable("T2").getStatus());
-        
-        // Cannot seat another party at same table
+        // Already occupied: cannot seat again.
         assertFalse(restaurant.seatParty("T2", 2));
     }
 
     @Test
-    void testAvailableTables() {
-        var available = restaurant.getAvailableTables(4);
-        assertEquals(2, available.size()); // T2 and T3 can fit 4
-        
+    void seatPartyRejectsOversizedAndUnknown() {
+        assertFalse(restaurant.seatParty("T1", 5)); // capacity 2
+        assertFalse(restaurant.seatParty("NOPE", 1));
+    }
+
+    @Test
+    void availableTablesShrinkAfterSeating() {
+        assertEquals(2, restaurant.getAvailableTables(4).size()); // T2 and T3
         restaurant.seatParty("T2", 4);
-        available = restaurant.getAvailableTables(4);
-        assertEquals(1, available.size()); // Only T3 now
+        List<Table> available = restaurant.getAvailableTables(4);
+        assertEquals(1, available.size());
+        assertEquals("T3", available.get(0).getId());
     }
 
     @Test
-    void testMenuItems() {
-        MenuItem item = restaurant.getMenuItem("M1");
-        assertNotNull(item);
-        assertEquals("Main", item.getName());
-        assertEquals(25.0, item.getPrice());
-        assertTrue(item.isAvailable());
+    void v1CannotSeatAReservedTable() {
+        // Pinned as current behavior, contrast with v2/v3: v1
+        // canAccommodate requires AVAILABLE, so a RESERVED table cannot be
+        // seated directly.
+        restaurant.getTable("T1").setStatus(TableStatus.RESERVED);
+        assertFalse(restaurant.seatParty("T1", 2));
     }
 
     @Test
-    void testCreateOrder() {
-        // Cannot create order for unseated table
+    void menuByCategorySkipsUnavailable() {
+        assertEquals(1, restaurant.getMenuByCategory(MenuCategory.MAIN_COURSE).size());
+        restaurant.getMenuItem("M1").setAvailable(false);
+        assertEquals(0, restaurant.getMenuByCategory(MenuCategory.MAIN_COURSE).size());
+    }
+
+    @Test
+    void createOrderRequiresAnOccupiedTable() {
+        // Edge case: ordering before seating is rejected.
         assertNull(restaurant.createOrder("T1"));
-        
-        // Seat and create order
+        assertNull(restaurant.createOrder("NOPE"));
+
         restaurant.seatParty("T1", 2);
         Order order = restaurant.createOrder("T1");
         assertNotNull(order);
+        assertEquals("ORD-1", order.getId());
         assertEquals(OrderStatus.PLACED, order.getStatus());
+        assertSame(order, restaurant.getTable("T1").getCurrentOrder());
     }
 
     @Test
-    void testAddItemsToOrder() {
+    void addItemsAndTotal() {
         restaurant.seatParty("T1", 2);
         Order order = restaurant.createOrder("T1");
-        
-        assertNotNull(restaurant.addItemToOrder(order.getId(), "A1", 2, null));
-        assertNotNull(restaurant.addItemToOrder(order.getId(), "M1", 2, "no salt"));
-        
+
+        assertTrue(restaurant.addItemToOrder(order.getId(), "A1", 2, null));
+        assertTrue(restaurant.addItemToOrder(order.getId(), "M1", 2, "no salt"));
+        // 2 * 10 + 2 * 25 = 70
+        assertEquals(70.0, order.getTotal(), 0.001);
         assertEquals(2, order.getItems().size());
-        assertEquals(70.0, order.getTotal()); // 2*10 + 2*25 = 70
     }
 
     @Test
-    void testOrderWorkflow() {
+    void addItemRejectsUnknownOrUnavailable() {
+        restaurant.seatParty("T1", 2);
+        Order order = restaurant.createOrder("T1");
+
+        assertFalse(restaurant.addItemToOrder("NOPE", "A1", 1, null));
+        assertFalse(restaurant.addItemToOrder(order.getId(), "NOPE", 1, null));
+        restaurant.getMenuItem("A1").setAvailable(false);
+        assertFalse(restaurant.addItemToOrder(order.getId(), "A1", 1, null));
+    }
+
+    @Test
+    void orderWorkflow() {
         restaurant.seatParty("T1", 2);
         Order order = restaurant.createOrder("T1");
         restaurant.addItemToOrder(order.getId(), "M1", 1, null);
-        
+
         assertEquals(OrderStatus.PLACED, order.getStatus());
-        
         restaurant.updateOrderStatus(order.getId(), OrderStatus.PREPARING);
         assertEquals(OrderStatus.PREPARING, order.getStatus());
-        
         restaurant.updateOrderStatus(order.getId(), OrderStatus.READY);
         assertEquals(OrderStatus.READY, order.getStatus());
-        
         restaurant.updateOrderStatus(order.getId(), OrderStatus.SERVED);
         assertEquals(OrderStatus.SERVED, order.getStatus());
     }
 
-    @Test
-    void testBillGeneration() {
+    private Order makeOrderWithTwoMains() {
         restaurant.seatParty("T1", 2);
         Order order = restaurant.createOrder("T1");
         restaurant.addItemToOrder(order.getId(), "M1", 2, null);
-        restaurant.updateOrderStatus(order.getId(), OrderStatus.SERVED);
-        
-        Bill bill = restaurant.generateBill(order.getId(), 0.10); // 10% tax
+        return order;
+    }
+
+    @Test
+    void billMath() {
+        Order order = makeOrderWithTwoMains();
+        Bill bill = restaurant.generateBill(order.getId(), 0.10);
+
         assertNotNull(bill);
-        assertEquals(50.0, bill.getSubtotal()); // 2 * 25
-        assertEquals(5.0, bill.getTax()); // 10% of 50
-        assertEquals(55.0, bill.getTotal()); // Before tip
+        assertEquals(50.0, bill.getSubtotal(), 0.001);
+        assertEquals(5.0, bill.getTax(), 0.001);
+        assertEquals(55.0, bill.getTotal(), 0.001);
+        assertFalse(bill.isPaid());
     }
 
     @Test
-    void testBillPayment() {
-        restaurant.seatParty("T1", 2);
-        Order order = restaurant.createOrder("T1");
-        restaurant.addItemToOrder(order.getId(), "M1", 2, null);
-        restaurant.updateOrderStatus(order.getId(), OrderStatus.SERVED);
-        
+    void generateBillTwiceReturnsNull() {
+        Order order = makeOrderWithTwoMains();
+        assertNotNull(restaurant.generateBill(order.getId(), 0.10));
+        // Edge case: a BILLED order cannot be billed again.
+        restaurant.updateOrderStatus(order.getId(), OrderStatus.BILLED);
+        assertNull(restaurant.generateBill(order.getId(), 0.10));
+    }
+
+    @Test
+    void payBillFreesTheTable() {
+        Order order = makeOrderWithTwoMains();
         Bill bill = restaurant.generateBill(order.getId(), 0.10);
-        assertTrue(restaurant.payBill(bill.getId(), 10.0)); // $10 tip
-        
+
+        assertTrue(restaurant.payBill(bill.getId(), 10.0));
         assertTrue(bill.isPaid());
-        assertEquals(10.0, bill.getTip());
-        assertEquals(65.0, bill.getTotal()); // 50 + 5 + 10
-        assertEquals(TableStatus.AVAILABLE, restaurant.getTable("T1").getStatus());
-    }
+        assertEquals(10.0, bill.getTip(), 0.001);
+        assertEquals(65.0, bill.getTotal(), 0.001);
+        assertEquals(OrderStatus.COMPLETED, order.getStatus());
 
-    @Test
-    void testReservation() {
-        LocalDateTime time = LocalDateTime.now().plusHours(2);
-        Reservation res = restaurant.makeReservation("John", "555-1234", 4, time);
-        
-        assertNotNull(res);
-        assertEquals("John", res.getCustomerName());
-        assertTrue(res.isConfirmed());
-        assertNotNull(res.getAssignedTable());
-    }
+        Table table = restaurant.getTable("T1");
+        assertEquals(TableStatus.AVAILABLE, table.getStatus());
+        assertNull(table.getCurrentOrder());
 
-    @Test
-    void testWaitlist() {
-        WaitlistEntry entry = restaurant.addToWaitlist("Jane", "555-5678", 2);
-        assertNotNull(entry);
-        assertFalse(entry.isSeated());
-        
-        assertEquals(1, restaurant.getWaitlist().size());
-        
-        WaitlistEntry next = restaurant.getNextFromWaitlist(2);
-        assertNotNull(next);
-        assertEquals("Jane", next.getCustomerName());
-        assertTrue(next.isSeated());
-    }
-
-    @Test
-    void testKitchenDisplay() throws InterruptedException {
-        restaurant.seatParty("T1", 2);
-        Order order = restaurant.createOrder("T1");
-        restaurant.addItemToOrder(order.getId(), "M1", 1, null);
-        restaurant.submitOrderToKitchen(order.getId());
-        
-        KitchenDisplay kitchen = restaurant.getKitchenDisplay();
-        assertEquals(1, kitchen.getPendingOrders().size());
-        
-        Order takenOrder = kitchen.takeNextOrder();
-        assertEquals(order.getId(), takenOrder.getId());
-        assertEquals(OrderStatus.PREPARING, order.getStatus());
-        assertEquals(1, kitchen.getInProgressOrders().size());
-        
-        kitchen.markReady(order.getId());
-        assertEquals(OrderStatus.READY, order.getStatus());
-        assertEquals(1, kitchen.getReadyOrders().size());
-    }
-
-    @Test
-    void testSplitBill() {
-        restaurant.seatParty("T2", 4);
-        Order order = restaurant.createOrder("T2");
-        restaurant.addItemToOrder(order.getId(), "M1", 4, null);
-        
-        Bill bill = restaurant.generateBill(order.getId(), 0.10);
-        bill.setTip(20.0);
-        bill.splitEvenly(4);
-        
-        var splits = bill.getSplits();
-        assertEquals(4, splits.size());
-        double expected = (100.0 + 10.0 + 20.0) / 4; // 32.5 per person
-        for (double amount : splits.values()) {
-            assertEquals(expected, amount, 0.01);
-        }
+        // Edge case: paying twice is rejected.
+        assertFalse(restaurant.payBill(bill.getId(), 5.0));
     }
 }
