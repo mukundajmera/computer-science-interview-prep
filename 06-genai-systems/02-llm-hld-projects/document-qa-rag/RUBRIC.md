@@ -26,7 +26,7 @@ Use this rubric to evaluate design quality and implementation thinking consisten
 
 ### Worked example: embedding storage
 
-The storage estimate separates levels: a 1M-document corpus at about 10 chunks per document gives 10M chunks; at 1,536 dimensions x 4 bytes per float that is about 61 GB of raw vectors (10M x 6,144 bytes) before index overhead. A 3-level answer says "use a vector database"; a 5-level answer produces this number and ties it to the build-vs-use trade-off between a dedicated vector store and pgvector inside the existing database.
+The storage estimate separates levels: the unit's 500,000-document corpus at 10 pages each is 5M pages; at roughly 500 tokens per page that is 2.5B tokens, or about 5M chunks at the unit's 512-token chunk size (2.5B / 512 ~ 4.9M). At 1,536 dimensions x 4 bytes per float, 5M chunks are about 31 GB of raw vectors (5M x 6,144 bytes) before index overhead. A 3-level answer says "use a vector database"; a 5-level answer produces this number and ties it to the build-vs-use trade-off between a dedicated vector store and pgvector inside the existing database.
 
 ### What separates a 3 from a 5
 

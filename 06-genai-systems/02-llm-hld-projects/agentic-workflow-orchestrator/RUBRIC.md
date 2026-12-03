@@ -26,7 +26,7 @@ Use this rubric to evaluate design quality and implementation thinking consisten
 
 ### Worked example: LLM calls per task
 
-The estimation dimension separates levels with one count: a 10-step workflow needs roughly 1 planning call plus 10 extraction calls, and a 20% retry rate on extraction adds about 2 more, so about 13 LLM calls per task. A 3-level answer quotes a call count; a 5-level answer ties it to the audit log (every call is a logged step) and to idempotency (a retried tool call reuses the same idempotency key rather than minting a new one).
+The estimation dimension separates levels with one count: at the unit's own average of 1.5 LLM calls per step (1 planning + 0.5 re-planning), an average 4-step task costs about 6 calls and a 10-step task about 15. A 3-level answer quotes a call count; a 5-level answer ties it to the audit log (every call is a logged step) and to idempotency (a retried tool call reuses the same idempotency key rather than minting a new one).
 
 ### What separates a 3 from a 5
 
