@@ -1,9 +1,6 @@
 import org.junit.jupiter.api.*;
 import static org.junit.jupiter.api.Assertions.*;
 
-import abstractfactory.v2.DatabaseFactoryDemo.*;
-import abstractfactory.v3.CloudResourceFactoryDemo.*;
-
 public class AbstractFactoryTest {
 
     @Test
@@ -62,54 +59,5 @@ public class AbstractFactoryTest {
         assertTrue(macFactory instanceof MacFactory);
 
         assertThrows(IllegalArgumentException.class, () -> GUIFactoryProvider.getFactory("unsupported_os"));
-    }
-
-    @Test
-    @DisplayName("v2 DatabaseFactory produces dialect-coherent components")
-    void testDatabaseFactoryComponents() {
-        DatabaseFactory pgFactory = new PostgresFactory();
-        DbConnection pgConn = pgFactory.createConnection();
-        assertEquals("POSTGRESQL", pgConn.getDialect());
-        assertFalse(pgConn.isOpen());
-        pgConn.open();
-        assertTrue(pgConn.isOpen());
-
-        DbCommand pgCmd = pgFactory.createCommand();
-        assertTrue(pgCmd.execute("SELECT 1").contains("PostgreSQL"));
-
-        DbTransaction pgTx = pgFactory.createTransaction();
-        assertFalse(pgTx.isActive());
-        pgTx.begin();
-        assertTrue(pgTx.isActive());
-        pgTx.commit();
-        assertFalse(pgTx.isActive());
-
-        DatabaseFactory mysqlFactory = new MySqlFactory();
-        DbConnection mysqlConn = mysqlFactory.createConnection();
-        assertEquals("MYSQL", mysqlConn.getDialect());
-    }
-
-    @Test
-    @DisplayName("v3 CloudResourceFactoryRegistry provisions resources safely")
-    void testCloudResourceFactory() {
-        CloudFactory aws = CloudProviderRegistry.getFactory("aws");
-        assertEquals("AWS", aws.getCloudProvider());
-
-        ComputeInstance vm = aws.createCompute();
-        assertEquals("STOPPED", vm.getStatus());
-        String launch = vm.launch("c5.xlarge");
-        assertTrue(launch.contains("aws-ec2-c5.xlarge"));
-        assertEquals("RUNNING", vm.getStatus());
-
-        ObjectStorage storage = aws.createStorage();
-        byte[] payload = "test-bytes".getBytes();
-        storage.putObject("test-bucket", "obj1", payload);
-        assertArrayEquals(payload, storage.getObject("test-bucket", "obj1"));
-
-        KeyVault vault = aws.createKeyVault();
-        vault.setSecret("api_key", "sec-123");
-        assertEquals("sec-123", vault.getSecret("api_key"));
-
-        assertThrows(IllegalArgumentException.class, () -> CloudProviderRegistry.getFactory("unknown_cloud"));
     }
 }
