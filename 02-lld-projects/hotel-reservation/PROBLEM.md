@@ -31,6 +31,22 @@ Design a Hotel Reservation System that allows guests to search for available roo
 5. Maximum stay: 30 nights
 6. Room types: SINGLE, DOUBLE, DELUXE, SUITE
 
+## Scope and Users
+Guests search and book, front-desk staff check guests in and out, and the system keeps availability accurate. Payment goes through an abstract interface, and one hotel is the starting scope.
+
+## Worked Numbers
+Using the sample interaction below: 3 nights x $150 = $450. The quoted total of $495.00 is $450 plus $45 tax, which is 10%. The deposit of $99.00 is 20% of $495.00. Cancelling within 24 hours of check-in would cost 50% of the stay under constraint 3, and cancelling earlier refunds in full under constraint 4.
+
+## Example Scenarios
+- **Overlap:** a guest books room 201 for March 15 to 18; a second guest asking for the same room on March 17 must be refused.
+- **Late cancel:** a guest cancels 10 hours before check-in and pays 50%.
+- **Long stay:** a 31-night request is refused because the maximum is 30 nights.
+
+## Out of Scope
+Real payment gateways. Multi-hotel inventory is a later extension: non-functional requirement 3 asks for multiple hotels, but the clarifying answer says to start with a single hotel and design for extensibility.
+
+Doc-versus-code gap: the clarifying answer on group bookings says they are added in v2, but the v2 Python code still books one room per reservation (`python/v2-extended/hotel.py`, `make_reservation` takes a single `room`).
+
 ## Clarifying Questions for Interview
 
 1. **Q: Should we support multiple hotels?**

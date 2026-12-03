@@ -35,6 +35,11 @@ Using the same entity for a user's shopping cart and the final placed order.
 *   **Why it's bad**: A cart is highly mutable; users add and remove things constantly. An order is an immutable snapshot of intent at checkout. Merging them leads to complex validation logic.
 *   **The Fix**: Keep `Cart` and `Order` as distinct entities.
 
+## 5a. Dispatching With No Courier Available
+Dequeuing an order and dropping it when no driver is in range.
+*   **Why it's bad**: The order is silently lost.
+*   **The Fix**: Return the order to the head of the queue, as the v3 `dispatch_next` does, and retry later.
+
 ## 6. Over-engineering Live Location Tracking
 Spending 30 minutes designing a real-time WebSockets/Kafka pipeline for GPS pings.
 *   **Why it's bad**: This is a High-Level Design (HLD) concern. In an LLD interview, focus on the domain model, interfaces, and state transitions.
