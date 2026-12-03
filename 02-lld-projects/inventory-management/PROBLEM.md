@@ -35,6 +35,11 @@ Design an inventory management system that tracks stock for products across mult
 - Alerting is callback-based (`AlertListener`); delivery mechanism is external.
 - Transfers validate source stock before applying destination updates.
 
+### Example scenarios
+
+1. `W1` has 5 of `SKU-1`. A removal of 8 returns `False` and stock stays 5.
+2. A transfer of 2 from `W1` to `W2` leaves `W1` at 3 and `W2` at 2.
+
 ---
 
 ## Clarifying Questions to Ask
