@@ -17,6 +17,19 @@ The system needs to understand the database schema, handle security (RLS, read-o
 7. **Caching**: Reuse results for repeated questions.
 8. **Evaluation and logging**: Record execution success and accuracy so quality can be tracked.
 
+### Non-Functional Targets
+
+- Load: 10k users at 50 queries/user/day is 500k queries/day, about 10 average QPS with ~50 QPS peaks.
+- Token budget: roughly 2k input tokens (schema plus prompt) and 500 output tokens (SQL plus explanation) per generation.
+- Security: no path may execute anything but one read-only SELECT under the caller's tenant filter.
+- Quality: execution success and accuracy are both measured, so regressions surface in metrics rather than anecdotes.
+
+### Example Scenarios
+
+1. **Schema too big:** a warehouse has hundreds of tables; retrieval narrows the prompt to the handful relevant to "revenue by region", keeping input near the ~2k-token budget.
+2. **First attempt fails:** the generated SQL references a column that does not exist; the database error is fed back to the model with the schema, and the corrected query re-validates and runs within the retry limit.
+3. **Cross-tenant attempt:** a user asks for "all customers"; the executor injects the caller's tenant filter, so the result only ever contains that tenant's rows.
+
 ## Out of Scope
 
 - Writing or changing data. The assistant is read-only.

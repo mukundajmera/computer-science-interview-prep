@@ -37,6 +37,12 @@ flowchart TD
 - [Sandboxed SQL Validation & Execution Diagram](../../../diagrams/exec.mmd)
 - [Bounded SQL Self-Correction Loop Diagram](../../../diagrams/corr.mmd)
 
+### Component Responsibilities
+- **Text2SQL_Service:** orchestrates the request - cache lookup, schema retrieval, generation, validation, execution - and owns the retry limit.
+- **Schema_Retrieval:** returns the top-k relevant tables so the prompt stays near the ~2k input-token budget instead of carrying the whole schema.
+- **SQL_Validator:** parses the generated SQL and allows exactly one read-only SELECT; anything else is rejected before execution.
+- **Sandbox_Executor:** runs validated SQL with read-only credentials against the warehouse and returns either rows or the database error that drives self-correction.
+
 ## 4. Model Selection & Routing
 - Code Llama or GPT-4 for SQL generation.
 - Fallback routing for high-complexity queries.
