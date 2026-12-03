@@ -40,6 +40,14 @@ Design a distributed in-memory cache supporting `set/get/delete`, TTL, and evict
 
 ---
 
+### Users and scope
+- Application services are the clients through a router SDK or proxy; the source of truth stays a durable database, and the cache is explicitly disposable.
+
+### Example scenarios
+1. **Node joins the cluster**: with consistent hashing, joining one node remaps about 1/N of the keyspace, so only that slice of requests misses and refills; a modulo-based route would remap nearly everything at once.
+2. **Hot key**: one celebrity-profile key draws a large share of reads. The router spreads it across replicas and short-TTL local copies instead of letting one node melt.
+3. **Sizing check**: a 1 TB working set at 25 GB usable memory per node needs at least 40 data nodes (1000 / 25) before replicas; throughput sizing may demand fewer, and the larger number wins.
+
 ## High-Level Design Outline
 
 ### Core Services

@@ -23,3 +23,9 @@
 - **Root Cause:** Creating a massive network and disk I/O bottleneck on the coordinator.
 - **Mitigation:** Parts should be uploaded directly to chunk servers. The metadata DB simply tracks the list of chunks forming the object. Reassembly only happens virtually at read time (streaming parts sequentially).
 - **Validation:** Ask how a 5TB object is handled during a multipart upload.
+
+## 5. Listing by Full-Bucket Scan
+- **Signal:** Candidate implements `ListBucketObjects` as a scan of every object record in the bucket.
+- **Root Cause:** Forgetting that prefix-based listing is a requirement, and that bucket namespaces hold billions of keys.
+- **Mitigation:** Store object metadata ordered by key so prefix listing is a range read, not a scan.
+- **Validation:** Ask how `list("photos/2026/")` behaves when the bucket holds a billion objects.

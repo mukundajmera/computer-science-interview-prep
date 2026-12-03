@@ -44,6 +44,9 @@
 - **3:** Mentions hot keys and failover.
 - **5:** Concrete mitigation strategies and triggers.
 
+### Estimation anchor (dimension 2)
+Node sizing is max(memory-based, throughput-based), and both numbers should appear. Memory: a 1 TB working set at 25 GB usable per node needs 40 data nodes (1000 / 25). Throughput: 100K requests/sec at a few thousand requests per node needs far fewer. The memory number wins, then doubles or more once replica count and a safety margin for node loss and hot-key skew are added. A 3-level answer produces one of the two numbers; a 5-level answer shows both, takes the max, and states the margin. It also ties the 1 TB and 100K req/s figures back to the targets table rather than inventing new ones.
+
 ### 7. Trade-offs & Communication
 - **1:** No alternatives discussed.
 - **3:** Basic pros/cons mentioned.
