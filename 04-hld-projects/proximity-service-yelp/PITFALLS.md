@@ -24,6 +24,16 @@
 - **Mitigation:** Ask about the required SLA for write consistency.
 - **Validation:** Candidate pivots to an asynchronous, eventually consistent update pipeline (e.g., via Kafka).
 
+## 5. Haversine on Every Candidate
+- **Signal:** Computing exact great-circle distance for every business returned by the 9 cells.
+- **Root Cause:** A dense cell set can hold thousands of businesses; exact math on all of them blows the 100 ms P99 budget.
+- **Mitigation:** Use the Geohash ordering as a cheap pre-filter and compute exact Haversine distances only for the top N candidates before sorting.
+
+## 6. One Fixed Geohash Precision Everywhere
+- **Signal:** A single Geohash length for the whole planet.
+- **Root Cause:** Ignoring density skew: a length-6 cell in Manhattan can hold thousands of businesses while a rural cell holds two.
+- **Mitigation:** Adjust precision dynamically per area (finer cells where density is high), or enforce strict pagination limits on oversized cells.
+
 ## Cross-links
 - [Rubric](RUBRIC.md)
 - [Design Document](DESIGN.md)

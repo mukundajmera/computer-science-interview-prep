@@ -77,6 +77,11 @@ Error contract:
 | `invalid_state_transition` | 409 | Requested operation is not legal from current state. |
 | `gateway_timeout_unknown` | 202 | Gateway outcome is unknown; reconciliation will finalize state. |
 
+### Example scenarios
+1. **Client retry after timeout**: the merchant retries intent creation with the same `Idempotency-Key` and an identical payload; the original intent is returned and no second charge path opens. The same key with a different payload hash is rejected `409 duplicate_idempotency_key`.
+2. **Gateway timeout**: a confirm call times out at the gateway; the API answers `202 gateway_timeout_unknown`, and reconciliation finalizes the state from the gateway's record rather than blindly retrying the charge - the zero double-charge invariant holds.
+3. **Duplicate webhook**: the gateway delivers the same capture webhook twice; the second delivery is a replay no-op against the recorded transaction state, and settlement still converges within 24 hours.
+
 ## Key design challenges
 
 1. Financial correctness across async gateway interactions

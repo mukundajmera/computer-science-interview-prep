@@ -14,6 +14,9 @@
 4. **How do you filter results (e.g., "Open Now", "Highly Rated") along with distance?**
    - Pure Geohash in Redis struggles with complex secondary filtering. At this stage, we would likely migrate from Redis to a dedicated search engine like Elasticsearch or Apache Solr, which natively supports combining geospatial queries with text and attribute filtering.
 
+5. **What happens if the Redis cache is completely wiped out?**
+   - Searches degrade to the primary database at much lower sustainable QPS, so the first defense is a rebuild path, not a bigger database: repopulate the Geohash index from the durable store, coalesce duplicate rebuild requests for the same cells, and let the hottest regions warm first. The trade-off to name: during the rebuild you accept elevated P99 latency rather than downtime, because the index is a cache, not the source of truth.
+
 ## Variants and extensions
 - **Moving targets:** What if businesses are moving (e.g., a ride-sharing service like Uber)? The write path becomes hyper-active. Geohash in Redis might suffer from write contention. A custom in-memory grid or QuadTree specifically designed for high-frequency updates might be required.
 - **Offline mode:** How to support users without internet? Download regional Geohash data directly to the client device on Wi-Fi and perform local SQLite queries.
