@@ -39,5 +39,11 @@
 ### 11. How do you support high fanout of shared files?
 **A:** Cacheable signed delivery policy, CDN TTL tuning, and controlled invalidation for revoked content.
 
-### 12. Strong trade-off statement?
-**A:** "I move bytes off app servers for scale, then recover consistency with event-confirmed state and reconciliation."
+### 12. Walk a direct upload end to end.
+**A:** The client asks to upload; the app server authenticates, writes a pending metadata row, and returns a presigned URL constrained by size and content type. The client PUTs bytes straight to object storage, using multipart for anything large so a failed part retries alone. A storage event then flips the metadata to complete, a reconciliation pass catches events that never arrived, and only validated files become visible. If the client abandons the session, lifecycle cleanup deletes the incomplete parts so storage does not leak. The app server never touches the payload bytes.
+
+### 13. How do you pick a multipart part size?
+**A:** Work it from failure cost: a 5 GB file at 25 MB per part is 5000 / 25 = 200 parts, so losing one connection mid-upload re-sends at most 25 MB instead of 5 GB. Smaller parts shrink the retry unit but add per-part request overhead and tracking state; larger parts do the reverse. In an interview, pick a number, show the arithmetic, and state which side of the trade-off you optimized for.
+
+### 14. Strong trade-off statement?
+**A:** "I move bytes off app servers for scale, then recover consistency with event-confirmed state and reconciliation.

@@ -39,5 +39,11 @@
 ### 11. When should you adopt orchestration?
 **A:** When workflows have branching, compensations, or strict step-level observability/retry control.
 
-### 12. Strong trade-off statement?
+### 12. How does the transactional outbox close the dual-write race?
+**A:** The API writes the job row and an outbox row in one database transaction, so "job exists" and "job will be published" commit or fail together. A relay then reads the outbox and publishes to the queue, retrying until the broker acknowledges. A crash after commit but before publish is safe because the relay replays the pending row; that makes delivery at-least-once, which is exactly why the worker side must be idempotent. Without the outbox, the order "write DB, then publish" loses jobs on the crash in between, and "publish, then write" creates phantom jobs.
+
+### 13. What does backpressure look like with real numbers?
+**A:** Suppose the queue holds a 50,000-job backlog, workers drain 100 jobs per second, and producers add 150. The backlog then grows 50 jobs per second, so the oldest message gets 50 seconds older every second; from 8 minutes of lag, you reach 20 minutes in under 15 more minutes. The correct response is admission control before the queue, not a bigger queue: defer or reject low-priority classes and keep the accept path inside its latency target. Autoscaling workers helps only while downstream dependencies tolerate the extra concurrency.
+
+### 14. Strong trade-off statement?
 **A:** "I accept eventual completion for heavy tasks to protect API latency, and compensate with durable job state, retries, and explicit failure paths."
