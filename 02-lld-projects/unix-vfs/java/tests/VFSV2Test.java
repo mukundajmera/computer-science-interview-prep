@@ -1,249 +1,170 @@
-
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
-import java.lang.reflect.Method;
-import java.util.Map;
-import java.util.Optional;
-import java.lang.reflect.InvocationTargetException;
 
+import java.util.Map;
+
+import v2_extended.UnixVfs;
+import v2_extended.UnixVfs.FileDescriptor;
+import v2_extended.UnixVfs.Inode;
+import v2_extended.UnixVfs.FileType;
+
+/**
+ * Tests for v2_extended.UnixVfs, compiled against the v2 sources only -
+ * a missing v2 folder fails compilation instead of silently testing
+ * something else. v2's observable contract matches v1 (the v2 change is a
+ * single-file rewrite plus dropping freed inodes from the map), so most
+ * of this suite is a same-contract suite; the v2-specific pins are the
+ * map-free behaviour and the monotonic inode counter (which v3 breaks by
+ * reusing freed ids).
+ */
 public class VFSV2Test {
 
-    private Object createVFS() throws Exception {
-        try {
-            return Class.forName("v2_extended.UnixVfs").getDeclaredConstructor().newInstance();
-        } catch (ClassNotFoundException e) {
-            return Class.forName("v1_basic.VFS").getDeclaredConstructor().newInstance();
-        }
-    }
-
-    private Object invokeMethod(Object obj, String methodName, Object... args) throws Exception {
-        Class<?>[] argTypes = new Class<?>[args.length];
-        for (int i = 0; i < args.length; i++) {
-            if (args[i] instanceof Integer) {
-                argTypes[i] = int.class;
-            } else if (args[i] instanceof String) {
-                argTypes[i] = String.class;
-            } else if (args[i] instanceof byte[]) {
-                argTypes[i] = byte[].class;
-            } else {
-                argTypes[i] = args[i].getClass();
-            }
-        }
-        
-        // Find method
-        Method method = null;
-        for (Method m : obj.getClass().getMethods()) {
-            if (m.getName().equals(methodName) && m.getParameterTypes().length == args.length) {
-                boolean match = true;
-                for (int i = 0; i < args.length; i++) {
-                    Class<?> paramType = m.getParameterTypes()[i];
-                    if (args[i] != null && !paramType.isAssignableFrom(args[i].getClass())) {
-                        if (paramType == int.class && args[i] instanceof Integer) continue;
-                        if (paramType == byte[].class && args[i] instanceof byte[]) continue;
-                        if (paramType.getName().endsWith("FileDescriptor")) continue; // Approximate match
-                        match = false;
-                    }
-                }
-                if (match) {
-                    method = m;
-                    break;
-                }
-            }
-        }
-        
-        if (method != null) {
-            return method.invoke(obj, args);
-        }
-        throw new NoSuchMethodException(methodName);
-    }
-    
-    private Object getLinkCount(Object inode) throws Exception {
-        return inode.getClass().getMethod("getLinkCount").invoke(inode);
-    }
-
-    private Object getOpenCount(Object inode) throws Exception {
-        try {
-            return inode.getClass().getMethod("getOpenCount").invoke(inode);
-        } catch (NoSuchMethodException e) {
-            return 0;
-        }
-    }
-    
-    private Object getPermissions(Object inode) throws Exception {
-        return inode.getClass().getMethod("getPermissions").invoke(inode);
-    }
-    
-    private int getInodeId(Object inode) throws Exception {
-        return (int) inode.getClass().getMethod("getInodeId").invoke(inode);
-    }
-    
-    private boolean isDirectory(Object inode) throws Exception {
-        Object fileType = inode.getClass().getMethod("getFileType").invoke(inode);
-        return "DIRECTORY".equals(fileType.toString());
-    }
-
-    private int getOffset(Object fd) throws Exception {
-        return (int) fd.getClass().getMethod("getOffset").invoke(fd);
-    }
-
     @Test
-    public void testHardLinksAndRefCounting() throws Exception {
-        Object vfs = createVFS();
-        invokeMethod(vfs, "mkdir", "/dir1");
-        invokeMethod(vfs, "create", "/dir1/file1");
+    public void testHardLinksAndRefCounting() {
+        UnixVfs vfs = new UnixVfs();
+        vfs.mkdir("/dir1");
+        vfs.create("/dir1/file1");
 
-        Object inode = invokeMethod(vfs, "stat", "/dir1/file1");
+        Inode inode = vfs.stat("/dir1/file1");
         assertNotNull(inode);
-        assertEquals(1, (int) getLinkCount(inode));
+        assertEquals(1, inode.getLinkCount());
 
-        invokeMethod(vfs, "mkdir", "/dir2");
-        assertTrue((Boolean) invokeMethod(vfs, "link", "/dir1/file1", "/dir2/file2"));
+        vfs.mkdir("/dir2");
+        assertTrue(vfs.link("/dir1/file1", "/dir2/file2"));
 
-        assertEquals(2, (int) getLinkCount(inode));
+        assertEquals(2, inode.getLinkCount());
 
-        assertTrue((Boolean) invokeMethod(vfs, "unlink", "/dir1/file1"));
-        assertEquals(1, (int) getLinkCount(inode));
-        assertEquals(inode, invokeMethod(vfs, "stat", "/dir2/file2"));
+        assertTrue(vfs.unlink("/dir1/file1"));
+        assertEquals(1, inode.getLinkCount());
+        assertEquals(inode, vfs.stat("/dir2/file2"));
 
-        assertTrue((Boolean) invokeMethod(vfs, "unlink", "/dir2/file2"));
-        assertEquals(0, (int) getLinkCount(inode));
-        
-        Map<?, ?> inodes = (Map<?, ?>) invokeMethod(vfs, "getInodes");
-        assertFalse(inodes.containsKey(getInodeId(inode)));
+        assertTrue(vfs.unlink("/dir2/file2"));
+        assertEquals(0, inode.getLinkCount());
+        assertFalse(vfs.getInodes().containsKey(inode.getInodeId()));
     }
 
     @Test
-    public void testSymlinkCycleDetection() throws Exception {
-        Object vfs = createVFS();
-        invokeMethod(vfs, "symlink", "/link2", "/link1");
-        invokeMethod(vfs, "symlink", "/link1", "/link2");
+    public void testSymlinkCycleDetection() {
+        UnixVfs vfs = new UnixVfs();
+        vfs.symlink("/link2", "/link1");
+        vfs.symlink("/link1", "/link2");
 
-        InvocationTargetException exception = assertThrows(InvocationTargetException.class, () -> {
-            invokeMethod(vfs, "stat", "/link1");
+        RuntimeException exception = assertThrows(RuntimeException.class, () -> {
+            vfs.stat("/link1");
         });
-        assertTrue(exception.getTargetException() instanceof RuntimeException);
-        assertEquals("Too many levels of symbolic links", exception.getTargetException().getMessage());
+        assertEquals("Too many levels of symbolic links", exception.getMessage());
     }
 
     @Test
-    public void testFileDescriptorIndependentCursor() throws Exception {
-        Object vfs = createVFS();
-        invokeMethod(vfs, "create", "/testfile");
+    public void testFileDescriptorIndependentCursor() {
+        UnixVfs vfs = new UnixVfs();
+        vfs.create("/testfile");
 
-        Object fd1 = invokeMethod(vfs, "open", "/testfile", "w");
+        FileDescriptor fd1 = vfs.open("/testfile", "w");
         assertNotNull(fd1);
-        invokeMethod(vfs, "write", fd1, "Hello, World!".getBytes());
+        vfs.write(fd1, "Hello, World!".getBytes());
 
-        Object fd2 = invokeMethod(vfs, "open", "/testfile", "r");
+        FileDescriptor fd2 = vfs.open("/testfile", "r");
         assertNotNull(fd2);
-        assertEquals(0, getOffset(fd2));
+        assertEquals(0, fd2.getOffset());
 
-        byte[] data = (byte[]) invokeMethod(vfs, "read", fd2, 5);
+        byte[] data = vfs.read(fd2, 5);
         assertArrayEquals("Hello".getBytes(), data);
-        assertEquals(5, getOffset(fd2));
+        assertEquals(5, fd2.getOffset());
 
-        Object fd3 = invokeMethod(vfs, "open", "/testfile", "r");
+        FileDescriptor fd3 = vfs.open("/testfile", "r");
         assertNotNull(fd3);
-        assertEquals(0, getOffset(fd3));
-        byte[] data2 = (byte[]) invokeMethod(vfs, "read", fd3, 5);
+        assertEquals(0, fd3.getOffset());
+        byte[] data2 = vfs.read(fd3, 5);
         assertArrayEquals("Hello".getBytes(), data2);
 
-        invokeMethod(vfs, "lseek", fd2, 7, 0); // SEEK_SET
-        byte[] data3 = (byte[]) invokeMethod(vfs, "read", fd2, 6);
+        vfs.lseek(fd2, 7, 0); // SEEK_SET
+        byte[] data3 = vfs.read(fd2, 6);
         assertArrayEquals("World!".getBytes(), data3);
-        assertEquals(13, getOffset(fd2));
+        assertEquals(13, fd2.getOffset());
     }
 
     @Test
-    public void testOctalPermissionBitmask() throws Exception {
-        Object vfs = createVFS();
-        invokeMethod(vfs, "create", "/file1", 0644);
-        Object inode = invokeMethod(vfs, "stat", "/file1");
+    public void testOctalPermissionBitmask() {
+        UnixVfs vfs = new UnixVfs();
+        vfs.create("/file1", 0644);
+        Inode inode = vfs.stat("/file1");
         assertNotNull(inode);
-        assertEquals(0644, (int) getPermissions(inode));
+        assertEquals(0644, inode.getPermissions());
 
-        assertTrue((Boolean) invokeMethod(vfs, "chmod", "/file1", 0755));
-        assertEquals(0755, (int) getPermissions(inode));
+        assertTrue(vfs.chmod("/file1", 0755));
+        assertEquals(0755, inode.getPermissions());
     }
-    
+
     @Test
-    public void testErrorCasesAndHierarchy() throws Exception {
-        Object vfs = createVFS();
-        
+    public void testErrorCasesAndHierarchy() {
+        UnixVfs vfs = new UnixVfs();
+
         // 1. Directory recursion and path parsing
-        assertTrue((Boolean) invokeMethod(vfs, "mkdir", "/a"));
-        assertTrue((Boolean) invokeMethod(vfs, "mkdir", "/a/b"));
-        assertTrue((Boolean) invokeMethod(vfs, "mkdir", "/a/b/c"));
-        assertTrue((Boolean) invokeMethod(vfs, "create", "/a/b/c/file.txt"));
-        
-        Object inode = invokeMethod(vfs, "stat", "/a/b/c/file.txt");
+        assertTrue(vfs.mkdir("/a"));
+        assertTrue(vfs.mkdir("/a/b"));
+        assertTrue(vfs.mkdir("/a/b/c"));
+        assertTrue(vfs.create("/a/b/c/file.txt"));
+
+        Inode inode = vfs.stat("/a/b/c/file.txt");
         assertNotNull(inode);
-        assertFalse(isDirectory(inode));
-        
+        assertNotEquals(FileType.DIRECTORY, inode.getFileType());
+
         // 2. File not found
-        assertNull(invokeMethod(vfs, "stat", "/a/b/c/missing.txt"));
-        assertNull(invokeMethod(vfs, "open", "/a/b/c/missing.txt", "r"));
-        
+        assertNull(vfs.stat("/a/b/c/missing.txt"));
+        assertNull(vfs.open("/a/b/c/missing.txt", "r"));
+
         // 3. Not a directory error
-        assertFalse((Boolean) invokeMethod(vfs, "create", "/a/b/c/file.txt/nested.txt"));
-        assertFalse((Boolean) invokeMethod(vfs, "mkdir", "/a/b/c/file.txt/dir"));
-        
+        assertFalse(vfs.create("/a/b/c/file.txt/nested.txt"));
+        assertFalse(vfs.mkdir("/a/b/c/file.txt/dir"));
+
         // 4. Opening a directory as a file should fail
-        assertNull(invokeMethod(vfs, "open", "/a/b", "r"));
+        assertNull(vfs.open("/a/b", "r"));
     }
-    
+
     @Test
-    public void testOpenFilesAreNotFreedOnUnlink() throws Exception {
-        Object vfs = createVFS();
-        if (vfs.getClass().getName().contains("v1_basic")) return; // Only for v2
-        
-        invokeMethod(vfs, "mkdir", "/dir1");
-        invokeMethod(vfs, "create", "/dir1/file1");
-        
-        Object fd = invokeMethod(vfs, "open", "/dir1/file1", "w");
+    public void testOpenFilesAreNotFreedOnUnlink() {
+        UnixVfs vfs = new UnixVfs();
+        vfs.mkdir("/dir1");
+        vfs.create("/dir1/file1");
+
+        FileDescriptor fd = vfs.open("/dir1/file1", "w");
         assertNotNull(fd);
-        
-        Object inode = invokeMethod(vfs, "stat", "/dir1/file1");
+
+        Inode inode = vfs.stat("/dir1/file1");
         assertNotNull(inode);
-        assertEquals(1, (int) getLinkCount(inode));
-        assertEquals(1, (int) getOpenCount(inode));
-        
-        assertTrue((Boolean) invokeMethod(vfs, "unlink", "/dir1/file1"));
-        assertEquals(0, (int) getLinkCount(inode));
-        assertEquals(1, (int) getOpenCount(inode));
-        
-        Map<?, ?> inodes = (Map<?, ?>) invokeMethod(vfs, "getInodes");
-        assertTrue(inodes.containsKey(getInodeId(inode)));
-        
-        invokeMethod(vfs, "close", fd);
-        assertEquals(0, (int) getOpenCount(inode));
-        
-        Map<?, ?> inodesAfter = (Map<?, ?>) invokeMethod(vfs, "getInodes");
-        assertFalse(inodesAfter.containsKey(getInodeId(inode)));
+        assertEquals(1, inode.getLinkCount());
+        assertEquals(1, inode.getOpenCount());
+
+        assertTrue(vfs.unlink("/dir1/file1"));
+        assertEquals(0, inode.getLinkCount());
+        assertEquals(1, inode.getOpenCount());
+        assertTrue(vfs.getInodes().containsKey(inode.getInodeId()));
+
+        vfs.close(fd);
+        assertEquals(0, inode.getOpenCount());
+        assertFalse(vfs.getInodes().containsKey(inode.getInodeId()));
     }
 
     @Test
-    public void testInodeIdsNotReusedAfterUnlink() throws Exception {
-        Object vfs = createVFS();
-        if (vfs.getClass().getName().contains("v1_basic")) return; // Only for v2
+    public void testInodeIdsNotReusedAfterUnlink() {
+        UnixVfs vfs = new UnixVfs();
+        vfs.mkdir("/dir1");
+        vfs.create("/dir1/file1");
+        vfs.create("/dir1/file2");
 
-        invokeMethod(vfs, "mkdir", "/dir1");
-        invokeMethod(vfs, "create", "/dir1/file1");
-        invokeMethod(vfs, "create", "/dir1/file2");
+        Inode inode1 = vfs.stat("/dir1/file1");
+        Inode inode2 = vfs.stat("/dir1/file2");
+        int id1 = inode1.getInodeId();
+        int id2 = inode2.getInodeId();
 
-        Object inode1 = invokeMethod(vfs, "stat", "/dir1/file1");
-        Object inode2 = invokeMethod(vfs, "stat", "/dir1/file2");
-        int id1 = getInodeId(inode1);
-        int id2 = getInodeId(inode2);
+        assertTrue(vfs.unlink("/dir1/file1"));
+        assertFalse(vfs.getInodes().containsKey(id1));
 
-        assertTrue((Boolean) invokeMethod(vfs, "unlink", "/dir1/file1"));
-        Map<?, ?> inodes = (Map<?, ?>) invokeMethod(vfs, "getInodes");
-        assertFalse(inodes.containsKey(id1));
-
-        invokeMethod(vfs, "create", "/dir1/file3");
-        Object inode3 = invokeMethod(vfs, "stat", "/dir1/file3");
+        vfs.create("/dir1/file3");
+        Inode inode3 = vfs.stat("/dir1/file3");
         assertNotNull(inode3);
         // v2 keeps a monotonic counter: the freed id is not reused
-        assertEquals(id2 + 1, getInodeId(inode3));
+        assertEquals(id2 + 1, inode3.getInodeId());
     }
 }

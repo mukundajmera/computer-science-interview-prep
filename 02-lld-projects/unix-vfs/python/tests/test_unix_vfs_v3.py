@@ -100,7 +100,7 @@ class TestUnixVfs(unittest.TestCase):
         vfs.create("/c", 0o755)
         self.assertEqual(vfs.stat("/c").inode_id, id_a)
 
-    def test_lowest_free_inode_id_reused(self):
+    def test_freed_inode_id_reused(self):
         vfs = UnixVfs()
         vfs.create("/a", 0o755)
         vfs.create("/b", 0o755)
@@ -109,6 +109,40 @@ class TestUnixVfs(unittest.TestCase):
         self.assertTrue(vfs.unlink("/b"))
         vfs.create("/d", 0o755)
         self.assertEqual(vfs.stat("/d").inode_id, id_b)
+
+    def test_lowest_free_id_reused_first(self):
+        vfs = UnixVfs()
+        for name in ("/a", "/b", "/c", "/d"):
+            vfs.create(name, 0o755)
+        id_b = vfs.stat("/b").inode_id
+        id_c = vfs.stat("/c").inode_id
+        self.assertTrue(vfs.unlink("/b"))
+        self.assertTrue(vfs.unlink("/c"))
+        vfs.create("/e", 0o755)
+        # two ids are free; the allocator must hand out the lower one
+        self.assertEqual(vfs.stat("/e").inode_id, min(id_b, id_c))
+
+    def test_link_increments_link_count(self):
+        vfs = UnixVfs()
+        vfs.create("/a", 0o755)
+        inode = vfs.stat("/a")
+        self.assertEqual(inode.link_count, 1)
+        self.assertTrue(vfs.link("/a", "/b"))
+        self.assertEqual(inode.link_count, 2)
+        self.assertIs(vfs.stat("/b"), inode)
+        self.assertTrue(vfs.unlink("/a"))
+        self.assertEqual(inode.link_count, 1)
+        self.assertIn(inode.inode_id, vfs.inodes)
+
+    def test_inode_bitmap_grows_beyond_initial_capacity(self):
+        vfs = UnixVfs()
+        # the initial bitmap holds 1000 slots (id 0 unused); this forces the
+        # append growth path
+        for i in range(1001):
+            self.assertTrue(vfs.create("/f%d" % i, 0o755))
+        last = vfs.stat("/f1000")
+        self.assertIsNotNone(last)
+        self.assertGreater(last.inode_id, 1000)
 
 if __name__ == '__main__':
     unittest.main()

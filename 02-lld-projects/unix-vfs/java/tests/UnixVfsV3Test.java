@@ -91,7 +91,7 @@ public class UnixVfsV3Test {
     }
 
     @Test
-    public void testLowestFreeInodeIdReused() {
+    public void testFreedInodeIdReused() {
         UnixVfs vfs = new UnixVfs();
         vfs.create("/a", 0755);
         vfs.create("/b", 0755);
@@ -100,5 +100,60 @@ public class UnixVfsV3Test {
         assertTrue(vfs.unlink("/b"));
         vfs.create("/d", 0755);
         assertEquals(idB, vfs.stat("/d").getInodeId());
+    }
+
+    @Test
+    public void testLowestFreeIdReusedFirst() {
+        UnixVfs vfs = new UnixVfs();
+        vfs.create("/a", 0755);
+        vfs.create("/b", 0755);
+        vfs.create("/c", 0755);
+        vfs.create("/d", 0755);
+        int idB = vfs.stat("/b").getInodeId();
+        int idC = vfs.stat("/c").getInodeId();
+        assertTrue(vfs.unlink("/b"));
+        assertTrue(vfs.unlink("/c"));
+        vfs.create("/e", 0755);
+        // two ids are free; the allocator must hand out the lower one
+        assertEquals(Math.min(idB, idC), vfs.stat("/e").getInodeId());
+    }
+
+    @Test
+    public void testLinkedInodeSurvivesWithZeroOpens() {
+        UnixVfs vfs = new UnixVfs();
+        vfs.create("/a", 0755);
+        assertTrue(vfs.link("/a", "/b"));
+        Inode inode = vfs.stat("/a");
+        assertEquals(2, inode.getLinkCount());
+
+        FileDescriptor fd = vfs.open("/a", "r");
+        assertNotNull(fd);
+        vfs.close(fd);
+        // linkCount 2, openCount 0: the inode must NOT be freed
+        assertNotNull(vfs.stat("/b"));
+        assertTrue(vfs.getInodes().containsKey(inode.getInodeId()));
+    }
+
+    @Test
+    public void testInodeLeavesMapAfterLastUnlink() {
+        UnixVfs vfs = new UnixVfs();
+        vfs.create("/a", 0755);
+        int idA = vfs.stat("/a").getInodeId();
+        assertTrue(vfs.unlink("/a"));
+        assertNull(vfs.stat("/a"));
+        assertFalse(vfs.getInodes().containsKey(idA));
+    }
+
+    @Test
+    public void testBitmapGrowsBeyondInitialCapacity() {
+        UnixVfs vfs = new UnixVfs();
+        // the initial bitmap holds 1000 slots (id 0 unused); this forces the
+        // doubling growth path
+        for (int i = 0; i < 1001; i++) {
+            assertTrue(vfs.create("/f" + i, 0755));
+        }
+        Inode last = vfs.stat("/f1000");
+        assertNotNull(last);
+        assertTrue(last.getInodeId() > 1000);
     }
 }
