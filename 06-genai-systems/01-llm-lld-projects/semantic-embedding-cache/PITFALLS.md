@@ -46,3 +46,9 @@ Candidates must explicitly validate inputs and raise a `ValueError` for empty qu
         # Missing validation for empty query or embedding
         # Missing validation for mismatched embedding dimension during semantic match
 ```
+
+### 6. Sharing One Cache Across Tenants
+Candidates sometimes keep a single cache dictionary and bolt a `tenant_id` filter onto the exact-match path, then let the semantic scan iterate every entry. A query from Tenant A can then return a response cached for Tenant B. The reference design avoids the filter entirely: each tenant gets a dedicated cache instance, so the semantic scan physically cannot cross the boundary. If a shared structure is used instead, the isolation fixture must cover the semantic path, not just exact match.
+
+### 7. Treating `tau` as a Distance Instead of a Similarity
+Cosine similarity runs from -1 to 1, with higher values meaning closer vectors. A threshold check written with distance semantics (accepting when the score is *below* `tau`) silently inverts the cache: near-duplicates miss and unrelated queries hit. The correct check accepts only when the best similarity is `>= tau`. A sanity test with two identical embeddings (similarity 1.0, an obvious hit) plus two orthogonal ones (similarity 0.0, an obvious miss case) exposes the inversion in one run.

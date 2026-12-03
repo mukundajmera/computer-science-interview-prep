@@ -45,3 +45,6 @@ Even if the Python application streams tokens perfectly, infrastructure like Ngi
 
 ## 5. SSE Formatting Errors
 The Server-Sent Events protocol is simple but strict. Failing to prefix every line of a multi-line string with `data: ` will cause the client's `EventSource` parser to silently drop or corrupt the event. Failing to terminate the event with a double newline (`\n\n`) will cause the client to hang, waiting for the end of the message.
+
+## 6. Backpressure Blind Spots Between Producer and Buffer
+Bounding the buffer (pitfall 2) is only half the story: the producer must also decide what to do when the buffer is full. Blocking the producer stalls the upstream token stream; dropping tokens silently corrupts the output. The aggregator needs an explicit policy - block with a timeout, shed the connection, or fail the stream - and the choice must be visible to operators, because a full buffer almost always means a slow or dead client, not a fast producer.
