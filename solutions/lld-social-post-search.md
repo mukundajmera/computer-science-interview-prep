@@ -13,7 +13,7 @@ This is a coach wrapper. The full canonical answer and interview progression for
 Please refer to the link above for the complete breakdown, including:
 - 45-minute pacing and interview narrative for the Social Post Search project.
 - Entity modeling and data structure rationales for the search index.
-- Concurrency defenses for near-real-time index updates that never block search queries.
+- Concurrency defenses: thread-safe ingestion with near real-time index updates.
 - Failure handling, idempotency, and edge cases for ingestion and query planning.
 - Reference contracts matching Java and Python implementations.
 - Version-specific feature deltas (v1, v2, v3).

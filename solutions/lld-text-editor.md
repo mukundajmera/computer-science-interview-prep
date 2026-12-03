@@ -12,7 +12,7 @@ This is a coach wrapper. The full canonical answer and interview progression for
 
 Please refer to the link above for the complete breakdown, including:
 - 45-minute pacing and interview narrative for the Text Editor project.
-- Entity modeling around atomic Action modifications to the document.
+- Entity modeling around EditorCommand (Command pattern) objects with execute/undo.
 - Concurrency defenses for collaborative edits and performance on large documents.
 - Failure handling, idempotency, and edge cases for applying actions to large documents.
 - Reference contracts matching Java and Python implementations.

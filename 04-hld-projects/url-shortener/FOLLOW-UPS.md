@@ -90,7 +90,7 @@ Tests your ability to keep business consistency across partial failures in workf
 - **State machine first:** A link's lifecycle is small: active, expired once expires_at passes, or flagged is_custom for aliases; guard the redirect on it before issuing the 301/302.
 - **Saga style:** Creation is a single database write, and the click event to Kafka is asynchronous, so analytics can never block a redirect.
 - **Durability:** The link row is the source of truth; edge caches and analytics tables are rebuildable from it.
-- **Idempotency:** Re-requesting the same custom alias returns the existing record instead of creating a duplicate.
+- **Idempotency:** Creation is idempotent on the long URL: re-creating the same long URL returns the existing short code. A colliding custom alias instead gets a 409 Conflict, never a silent overwrite.
 - **Versioning:** Link records are not versioned; cache entries are disposable with a 24-hour TTL.
 
 #### Key trade-off

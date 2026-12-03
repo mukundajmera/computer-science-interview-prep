@@ -13,7 +13,7 @@ This is a coach wrapper. The full canonical answer and interview progression for
 Please refer to the link above for the complete breakdown, including:
 - 45-minute pacing and interview narrative for the Online Auction project.
 - Entity modeling for auctions and bids, with data structure rationales.
-- Concurrency defenses using atomic compare-and-swap when multiple users bid simultaneously.
+- Concurrency defenses for simultaneous bids: per-auction locks (ReentrantLock / threading.Lock), with compare-and-set guarding settlement finality only.
 - Failure handling, idempotency, and edge cases for the bidding lifecycle.
 - Reference contracts matching Java and Python implementations.
 - Version-specific feature deltas (v1, v2, v3).
