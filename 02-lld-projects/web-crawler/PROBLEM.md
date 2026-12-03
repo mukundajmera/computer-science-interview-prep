@@ -25,7 +25,7 @@ Design interview-focused low-level components for a web crawler with progressive
 ### Example scenarios
 1. **Cycle in the graph**: start links to cycle1, cycle1 links back to start. Each normalized URL is visited exactly once because the visited set (v1/v2) or fingerprint store (v3) rejects the second scheduling; the crawl terminates instead of looping.
 2. **Malformed link**: a page contains `bad://url`. In v1 and v2 the HTTP-prefix guard drops it before any fetch is attempted, so malformed input costs no fetch budget. v3 has no such guard: the URL is enqueued, fetched, fails, and the error is swallowed while the request is still listed as completed.
-3. **Depth bound**: with `maxDepth = 1`, a seed (depth 0) is fetched and its links (depth 1) are fetched, but depth-1 pages enqueue nothing - children are added only when the parent's depth is below the bound. With a 100 ms politeness delay (Python's default; Java takes the delay as a constructor argument), three pages on one host take about 300 ms of enforced waiting, serialized.
+3. **Depth bound**: with `maxDepth = 1`, a seed (depth 0) is fetched and its links (depth 1) are fetched, but depth-1 pages enqueue nothing - children are added only when the parent's depth is below the bound. With a 100 ms politeness delay (Python's default; Java takes the delay as a constructor argument), three pages on one host take about 200 ms of enforced waiting, serialized: the first fetch to a host is unthrottled in both languages, so only the second and third fetches sleep.
 
 ### Constraints
 - Standard library only in both languages; Java is 11+ and Python is 3.8+.
