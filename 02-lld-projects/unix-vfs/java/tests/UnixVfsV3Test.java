@@ -6,7 +6,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import v3_optimized.UnixVfs;
 import v3_optimized.UnixVfs.FileDescriptor;
 import v3_optimized.UnixVfs.Inode;
-public class UnixVfsTest {
+public class UnixVfsV3Test {
 
     @Test
     public void testNormalUseCase() {
@@ -63,5 +63,42 @@ public class UnixVfsTest {
         assertFalse(vfs.link("/dir1/file1", "/missing/file2"));
         Inode inode = vfs.stat("/dir1/file1");
         assertEquals(1, inode.getLinkCount());
+    }
+
+    @Test
+    public void testInodeIdReusedAfterUnlink() {
+        UnixVfs vfs = new UnixVfs();
+        vfs.create("/a", 0755);
+        vfs.create("/b", 0755);
+        int idA = vfs.stat("/a").getInodeId();
+        assertTrue(vfs.unlink("/a"));
+        vfs.create("/c", 0755);
+        assertEquals(idA, vfs.stat("/c").getInodeId());
+    }
+
+    @Test
+    public void testInodeIdNotReusedWhileFileOpen() {
+        UnixVfs vfs = new UnixVfs();
+        vfs.create("/a", 0755);
+        FileDescriptor fd = vfs.open("/a", "w");
+        int idA = vfs.stat("/a").getInodeId();
+        assertTrue(vfs.unlink("/a"));
+        vfs.create("/b", 0755);
+        assertFalse(idA == vfs.stat("/b").getInodeId());
+        vfs.close(fd);
+        vfs.create("/c", 0755);
+        assertEquals(idA, vfs.stat("/c").getInodeId());
+    }
+
+    @Test
+    public void testLowestFreeInodeIdReused() {
+        UnixVfs vfs = new UnixVfs();
+        vfs.create("/a", 0755);
+        vfs.create("/b", 0755);
+        vfs.create("/c", 0755);
+        int idB = vfs.stat("/b").getInodeId();
+        assertTrue(vfs.unlink("/b"));
+        vfs.create("/d", 0755);
+        assertEquals(idB, vfs.stat("/d").getInodeId());
     }
 }

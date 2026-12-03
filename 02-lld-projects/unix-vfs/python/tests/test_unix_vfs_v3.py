@@ -3,12 +3,12 @@ import sys
 import os
 
 # dynamic import to avoid ImportErrors with hyphenated directories
+# unix_vfs shares its module name across versions, so evict any cached copy
+# (the v2 suite may have imported it first) before loading v3-optimized.
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'v3-optimized')))
+sys.modules.pop('unix_vfs', None)
 
-try:
-    from unix_vfs import UnixVfs, FileType
-except ImportError:
-    pass
+from unix_vfs import UnixVfs, FileType
 
 class TestUnixVfs(unittest.TestCase):
     def test_open_files_are_not_freed_on_unlink(self):
@@ -78,6 +78,37 @@ class TestUnixVfs(unittest.TestCase):
         self.assertFalse(vfs.link("/dir1/file1", "/missing/file2"))
         inode = vfs.stat("/dir1/file1")
         self.assertEqual(inode.link_count, 1)
+
+    def test_inode_id_reused_after_unlink(self):
+        vfs = UnixVfs()
+        vfs.create("/a", 0o755)
+        vfs.create("/b", 0o755)
+        id_a = vfs.stat("/a").inode_id
+        self.assertTrue(vfs.unlink("/a"))
+        vfs.create("/c", 0o755)
+        self.assertEqual(vfs.stat("/c").inode_id, id_a)
+
+    def test_inode_id_not_reused_while_file_open(self):
+        vfs = UnixVfs()
+        vfs.create("/a", 0o755)
+        fd = vfs.open("/a", "w")
+        id_a = vfs.stat("/a").inode_id
+        self.assertTrue(vfs.unlink("/a"))
+        vfs.create("/b", 0o755)
+        self.assertNotEqual(vfs.stat("/b").inode_id, id_a)
+        vfs.close(fd)
+        vfs.create("/c", 0o755)
+        self.assertEqual(vfs.stat("/c").inode_id, id_a)
+
+    def test_lowest_free_inode_id_reused(self):
+        vfs = UnixVfs()
+        vfs.create("/a", 0o755)
+        vfs.create("/b", 0o755)
+        vfs.create("/c", 0o755)
+        id_b = vfs.stat("/b").inode_id
+        self.assertTrue(vfs.unlink("/b"))
+        vfs.create("/d", 0o755)
+        self.assertEqual(vfs.stat("/d").inode_id, id_b)
 
 if __name__ == '__main__':
     unittest.main()
