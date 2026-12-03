@@ -33,6 +33,9 @@
 ### 9. How do you explain deadlock handling?
 **A**: Minimize lock scope, enforce lock ordering, set timeout, and fail/retry with bounded backoff.
 
+### 10. Why is a distributed lock alone not enough?
+**A**: Because a lock lease can expire while its holder is paused, not dead. A stalled process loses its lease, another process acquires the lock and writes, and then the first process resumes and writes too, believing it still holds the lock. The fix is fencing: the lock manager issues a monotonically increasing token per acquisition, and the storage authority records the highest token seen and rejects any write with a smaller or equal one. Locks save work, fencing preserves correctness, and idempotency covers retries; a strong answer says which problem each one solves.
+
 ## Rapid Follow-up Drill
 
 1. How would you protect last-seat booking correctness?

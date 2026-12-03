@@ -30,6 +30,14 @@
 **Q**: How does Cassandra stay available?
 **A**: Replica-based design with coordinator routing keeps service alive if consistency requirements can still be met.
 
+### 7. Write path
+**Q**: Why are Cassandra writes so fast?
+**A**: A write is appended to the on-disk commit log for durability and inserted into an in-memory memtable; there is no read-before-write and no random I/O. When the memtable fills it flushes to an immutable SSTable, and compaction merges SSTables in the background. The trade-off is that reads may merge several SSTables, and deletes are tombstone writes that reads must skip until compaction discards them. So the write path is cheap by construction, but the cluster owes compaction headroom and repair discipline for it.
+
+### 8. Tombstones
+**Q**: What goes wrong with heavy deletes?
+**A**: A delete is a tombstone, a marker write that hides the old value until compaction removes it. Under a delete-heavy workload, tombstones accumulate and every read over the affected SSTables must scan and skip them, so read latency climbs even though throughput looks fine. The mitigations are data-model changes (short-lived partitions, time bucketing), a compaction strategy that matches the shape, and monitoring tombstone counts per read. Naming tombstones unprompted is what separates operating Cassandra from reading about it.
+
 ## Common follow-ups
 - How do you tune replication factor per region?
 - What workload indicates compaction pressure?
