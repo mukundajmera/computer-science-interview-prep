@@ -162,7 +162,7 @@ classDiagram
 
 ## Data Flow
 
-1. Items in a cart become `OrderItem` rows (a menu item and a quantity) when an order is placed.
+1. An order holds `OrderItem` rows (a menu item and a quantity). The v1 code has no cart class, so the order is built directly from items.
 2. `calculateTotal` asks the strategy for the amount.
 3. Each `nextState` call swaps the state object and then notifies observers.
 4. A rejected action (for example a cancel after preparation started) raises instead of changing state, so observers hear nothing for it.
@@ -177,7 +177,7 @@ The v3 code (`python/v3-optimized/service_v3.py`) adds three pieces on top of v2
 
 ### Cancellation rules by state
 
-In the v1 code `PlacedState` is the only state where `cancel` succeeds. `PreparingState` raises "Cannot cancel after preparation has started without manager approval", which matches the manager-approval option in `FOLLOW-UPS.md`. A delivered order refuses both `cancel` and `nextState`.
+In the v1 code `PlacedState` is the only state where `cancel` succeeds. `PreparingState` raises "Cannot cancel after preparation has started without manager approval", which is the approval option that `FOLLOW-UPS.md` mentions (it says restaurant approval; the code message says manager approval). A delivered order refuses both `cancel` and `nextState`.
 
 ## Trade-offs
 

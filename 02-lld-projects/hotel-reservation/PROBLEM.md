@@ -43,7 +43,9 @@ Using the sample interaction below: 3 nights x $150 = $450. The quoted total of 
 - **Long stay:** a 31-night request is refused because the maximum is 30 nights.
 
 ## Out of Scope
-Multi-hotel inventory, group booking in v1 (group booking arrives in v2), and real payment gateways.
+Real payment gateways. Multi-hotel inventory is a later extension: non-functional requirement 3 asks for multiple hotels, but the clarifying answer says to start with a single hotel and design for extensibility.
+
+Doc-versus-code gap: the clarifying answer on group bookings says they are added in v2, but the v2 Python code still books one room per reservation (`python/v2-extended/hotel.py`, `make_reservation` takes a single `room`).
 
 ## Clarifying Questions for Interview
 

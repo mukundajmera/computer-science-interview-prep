@@ -81,7 +81,7 @@ A guest with a 2-night stay at 100.00 per night plus a 12.50 minibar charge owes
 
 - `check_in` holds the manager lock, scans the rooms, and takes a room only when its type matches, it is not occupied and its status is `INSPECTED`. It returns `None` when there is no match.
 - `check_out` removes the stay, deactivates its keys, marks the room vacant and `DIRTY`.
-- `Folio.balance` is a Python float starting at `0.0`. `PROBLEM.md` and `APPROACH.md` ask for integer minor units, so this is a difference between the text and the code; `DESIGN.md` itself lists `AtomicDouble` in the data model above.
+- `Folio.balance` is a Python float starting at `0.0`, and the Java v3 `Folio` also keeps a `double` balance (line 54). `PROBLEM.md` and `APPROACH.md` ask for integer minor units, so this is a difference between the text and the code in both languages; `DESIGN.md` itself lists `AtomicDouble` in the data model above.
 
 ### Trade-offs
 
