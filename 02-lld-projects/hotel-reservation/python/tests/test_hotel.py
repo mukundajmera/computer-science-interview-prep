@@ -54,51 +54,7 @@ class TestHotelReservationV1(unittest.TestCase):
         res.check_out()
         self.assertEqual(self.enums.ReservationStatus.CHECKED_OUT, res.status)
 
-class TestHotelReservationV2(unittest.TestCase):
-    def setUp(self):
-        self.enums, self.models, self.hotel = load_version("v2-extended")
-        
-        self.guest = self.models.Guest("G001", "John", "john@email.com", "555-123")
-        self.room = self.models.Room("201", self.enums.RoomType.DOUBLE, 2)
-        self.check_in = date.today() + timedelta(days=5)
-        self.check_out = date.today() + timedelta(days=8)
-        
-    def test_room_decorators(self):
-        base_price = self.room.base_price
-        
-        wifi_room = self.models.WiFiAddon(self.room)
-        self.assertEqual(base_price + 10.0, wifi_room.base_price)
-        
-        breakfast_room = self.models.BreakfastAddon(wifi_room)
-        self.assertEqual(base_price + 30.0, breakfast_room.base_price)
-        self.assertTrue("WiFi" in breakfast_room.description)
-        self.assertTrue("Breakfast" in breakfast_room.description)
-
-class TestHotelReservationV3(unittest.TestCase):
-    def setUp(self):
-        self.enums, self.models, self.hotel = load_version("v3-optimized")
-        
-        self.guest = self.models.Guest("G001", "John", "john@email.com", "555-123")
-        self.room1 = self.models.Room("201", self.enums.RoomType.DOUBLE, 2)
-        self.room2 = self.models.Room("202", self.enums.RoomType.DOUBLE, 2)
-        self.check_in = date.today() + timedelta(days=5)
-        self.check_out = date.today() + timedelta(days=8)
-        
-    def test_multi_room_booking(self):
-        h = self.hotel.Hotel("Test Hotel")
-        h.reset_instance()
-        h = self.hotel.Hotel("Test Hotel")
-        
-        h.add_room(self.room1)
-        h.add_room(self.room2)
-        h.register_guest(self.guest)
-        
-        res = h.make_reservation(self.guest, [self.room1, self.room2], self.check_in, self.check_out)
-        self.assertIsNotNone(res)
-        self.assertEqual(2, len(res.rooms))
-        
-        # 3 nights * $120 * 2 rooms = $720
-        self.assertEqual(720.0, res.total_amount)
+# v2 and v3 are covered by test_hotel_reservation_v2.py and test_hotel_reservation_v3.py
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
