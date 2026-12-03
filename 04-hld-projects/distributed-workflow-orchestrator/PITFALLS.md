@@ -24,3 +24,9 @@
 - **Failure Signal:** Failing to realize why `Math.random()` or `Date.now()` breaks the system.
 - **Root Cause:** If a workflow executes a different code path on replay than it did originally, the orchestrator will see a command sequence mismatch and panic, halting the workflow.
 - **Mitigation:** Emphasize that the orchestrator must provide deterministic APIs for random numbers and time, which are recorded in the event history and replayed exactly.
+
+## 6. Treating Durable Timers as In-Memory Sleeps
+- **Failure Signal:** The candidate implements "sleep for 3 days" as a timer held in a worker or scheduler process's memory.
+- **Root Cause:** Forgetting that any node holding the in-memory timer can crash, silently losing the wakeup.
+- **Mitigation:** Store timers as rows in a partitioned database table; a timer service scans for due timers and enqueues them, so a crash only delays, never loses, the wakeup.
+

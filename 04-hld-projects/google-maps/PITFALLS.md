@@ -24,3 +24,14 @@
 - **Signal:** Suggesting mobile phones send a GPS ping every 1 second over cellular networks.
 - **Root Cause:** Ignoring client battery life and cellular radio overhead.
 - **Mitigation:** Propose client-side batching (e.g., collect data every second, but send a batched payload every 15-30 seconds).
+
+## 6. Computing the ETA Once and Never Revisiting It
+- **Signal:** The route answer includes an ETA that stays fixed for the whole trip.
+- **Root Cause:** Treating routing as a static query instead of a session that live traffic continuously invalidates.
+- **Mitigation:** Keep active routing states in a fast store (e.g., Redis); when stream-processed segment speeds degrade the ETA, trigger a reroute.
+
+## 7. Assuming Connectivity Throughout Navigation
+- **Signal:** Turn-by-turn guidance that breaks the moment the cellular connection drops.
+- **Root Cause:** Designing navigation as a thin client over live APIs and ignoring the resilience requirement.
+- **Mitigation:** Cache the needed vector tiles and the route on the client at navigation start; guidance continues offline until connectivity returns.
+
