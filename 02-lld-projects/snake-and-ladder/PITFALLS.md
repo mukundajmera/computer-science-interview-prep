@@ -7,6 +7,12 @@
 4. Advancing the turn before recording the full move result for replay or undo.
 5. Mixing random dice generation with game logic so tests cannot control rolls.
 
+6. **Describing roadmap features as shipped.** The roadmap lists move history and restart for v2 and undo for v3, but no `Move` or history class exists in any version of either language. How to notice: grep for the class before citing it. Fix: present history and undo as design answers, not existing code.
+7. **Applying effects before the overflow check.** Both languages check `newPosition > size` first and stay in place; looking up a snake or ladder for an off-board square first would teleport the player. Notice the ordering inside `get_next_position`. Fix: overflow first, then the effect lookup.
+8. **Assuming all versions share one rule set.** Java v2/v3 add Trampoline, ElevatorLadder, and CrookedSnake effects; Python v3's `Board.add_effect` accepts a `TileEffectStrategy` (its board.py is identical to v2's, so v2 has the hook too); Python v3's `Game` adds a 5-second turn timeout (`TurnTimeoutError`) that Java's `GameV3` does not have. Fix: name the version and language for every rule claim.
+9. **Hard-coding a 1-6 die.** v2's `Dice` constructor takes min/max in both languages, so code that assumes 6 breaks overflow and extra-turn math for a 1-4 die. Why it happens: v1's demos roll a single six-sided die. Fix: read the range from the injected dice object.
+10. **Silent map collisions on custom boards.** Snakes and ladders live in maps keyed by start square (Python dicts, Java HashMaps), so a snake and a ladder registered at the same square keep only the second write. Neither language validates the overlap the constraints section describes. Fix: validate disjoint start squares at setup time.
+
 ## Why these fail interviews
 - They make common rule variations expensive to add.
 - They create off-by-one and final-square bugs that are easy for interviewers to probe.
