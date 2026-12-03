@@ -26,6 +26,21 @@ The system needs to accept code submissions in various programming languages, pa
 2. **Extensibility**: It should be easy to add support for new fake programming languages.
 3. **Immutability of Verdicts**: Trusted fake executor results drive pending/running/terminal verdicts once. Duplicate callbacks, cancellation, and timeout generations cannot replace a final verdict.
 
+### Example verdicts
+The numbers are illustrative. A problem has a 1,000 ms time limit and a 65,536 KB memory limit, and one test with input `in` and expected output `in`.
+- Code with no marker text: the fake runner echoes the input, so the verdict is `AC`.
+- Code containing `WA`: the runner returns `wrong`, so `WA`.
+- Code containing `TLE`: 2,000 ms is above 1,000 ms, so `TLE`.
+- A submission for an unknown problem: `CE`.
+
+### Out of scope
+- Running real code, compilers or shells.
+- Scoring partial results across tests and ranking users.
+- Real limits on time and memory. They are reported by the fake runner.
+
+### Notes on the example above
+The example in section 3 expects `5` for input `2 3`. The fake runner echoes the input and does not add, so it would give `WA` in the Python v3 and Java v3 code. The example shows the API shape, not an outcome of the fake runner.
+
 ## 3. Example Use Case
 
 ```python
