@@ -30,6 +30,15 @@ Design a distributed tracing system to monitor and troubleshoot microservices-ba
 - Deciding between Head-based Sampling (easy, early decision) vs. Tail-based Sampling (complex, requires buffering, but captures all errors/anomalies).
 - Efficiently querying and aggregating traces distributed across multiple storage nodes.
 
+### Users and scope
+- Application developers instrument services through a standard SDK (e.g., OpenTelemetry) and propagate context with W3C TraceContext headers; SREs query by Trace ID, service, tags and time range.
+- The monitored services' latency budget is the binding constraint: instrumentation batches spans in memory and ships them asynchronously, never synchronously on the request path.
+
+### Example scenarios
+1. **Slow checkout**: an SRE searches the metadata index for `service=checkout, error=true, last 15 min`, gets matching Trace IDs, fetches the raw spans from the write-optimized store, and the UI renders the DAG with its critical path.
+2. **Ingestion spike**: the Kafka tier absorbs a burst; because partitions are keyed by Trace ID, one stream processor still sees every span of a trace, which is what makes tail-based decisions possible.
+3. **Tail decision**: a processor buffers a trace for a 30-second window, then keeps it if any span has `error=true`, if duration exceeds a latency threshold, or via a small baseline rate; everything else is dropped.
+
 ## Related Links
 
 - [Design](./DESIGN.md)

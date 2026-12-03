@@ -22,6 +22,12 @@ Use this rubric to evaluate design quality and implementation thinking consisten
 - `3/5`: Mentions the Snowflake bit layout and worker ID concept, but lacks a concrete mechanism for assigning worker IDs or mishandles the JavaScript 53-bit precision issue.
 - `5/5`: Clear architecture using ZooKeeper for dynamic worker lease assignment, strict clock backward shift logic, and clear trade-off articulation between availability and collision-freedom.
 
+## Bit-budget anchor
+
+The 64-bit layout is a budget, and a strong answer spends it deliberately: 1 sign bit, 41 timestamp bits, 10 worker bits, 12 sequence bits. The arithmetic each candidate should produce on demand: 2^41 milliseconds is about 69.7 years from the custom epoch; 2^12 is 4,096 IDs per millisecond per worker (about 4 million per second per node); 2^10 is 1,024 workers, so the theoretical cluster ceiling is roughly 4.2 billion IDs per second.
+
+A 3-level answer recites the layout; a 5-level answer derives the lifespan, per-node and cluster ceilings from the bit counts and ties each to a requirement (69-year lifespan, 10K/sec per-node target with huge headroom, 1,024-node scalability target). It also connects the layout to the failure modes: why a shared worker ID breaks collision-freedom, and why a JavaScript client needs the ID serialized as a string at the API boundary to survive the 53-bit safe-integer limit that silently truncates raw JSON numbers.
+
 ## Cross-links
 
 - [Problem statement](./PROBLEM.md)
