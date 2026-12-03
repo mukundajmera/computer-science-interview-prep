@@ -1,208 +1,156 @@
-# Restaurant Management System - Tests
+"""
+Tests for the v1-basic track of restaurant-management (Python).
 
-import unittest
-import sys
+v1 covers the core flow: tables, menu, orders and bills. Reservations,
+waitlist and the kitchen display are v3 additions and are not here.
+
+The unmarked file in this folder used to be a v3 test file (it loaded
+v3-optimized and tested WaitlistEntry); it moved to test_restaurant_v3.py
+per the marker-name rule, and this file is the v1-only replacement. Every
+class reloads the v1 modules with a purge loader so the version under test
+is always v1-basic.
+"""
+import importlib
 import os
-from datetime import datetime, timedelta
+import sys
+import unittest
 
-# Add v3-optimized to path for comprehensive tests
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'v3-optimized'))
-
-from restaurant import (
-    RestaurantService, Table, MenuItem, Order, Bill,
-    TableStatus, OrderStatus, MenuCategory, WaitlistEntry
-)
+V1_PATH = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'v1-basic'))
 
 
-class TestTable(unittest.TestCase):
-    def test_table_creation(self):
-        table = Table("T1", 4)
-        self.assertEqual(table.id, "T1")
-        self.assertEqual(table.capacity, 4)
-        self.assertEqual(table.status, TableStatus.AVAILABLE)
-
-    def test_try_reserve(self):
-        table = Table("T1", 4)
-        self.assertTrue(table.try_reserve(4))
-        self.assertEqual(table.status, TableStatus.RESERVED)
-        # Cannot reserve again
-        self.assertFalse(table.try_reserve(2))
-
-    def test_try_seat(self):
-        table = Table("T1", 4)
-        self.assertTrue(table.try_seat(4))
-        self.assertEqual(table.status, TableStatus.OCCUPIED)
-        # Cannot seat again
-        self.assertFalse(table.try_seat(2))
-
-    def test_release(self):
-        table = Table("T1", 4)
-        table.try_seat(4)
-        table.release()
-        self.assertEqual(table.status, TableStatus.AVAILABLE)
+def load_v1():
+    while V1_PATH in sys.path:
+        sys.path.remove(V1_PATH)
+    sys.path.insert(0, V1_PATH)
+    sys.modules.pop('restaurant', None)
+    return importlib.import_module('restaurant')
 
 
-class TestMenuItem(unittest.TestCase):
-    def test_menu_item_creation(self):
-        item = MenuItem("M1", "Salmon", 24.99, MenuCategory.MAIN_COURSE)
-        self.assertEqual(item.id, "M1")
-        self.assertEqual(item.name, "Salmon")
-        self.assertEqual(item.price, 24.99)
-        self.assertEqual(item.category, MenuCategory.MAIN_COURSE)
-        self.assertTrue(item.available)
-
-
-class TestRestaurantService(unittest.TestCase):
+class V1TestCase(unittest.TestCase):
     def setUp(self):
-        self.restaurant = RestaurantService()
-        self.restaurant.add_table("T1", 2)
-        self.restaurant.add_table("T2", 4)
-        self.restaurant.add_table("T3", 6)
-        self.restaurant.add_menu_item("A1", "Appetizer", 10.0, MenuCategory.APPETIZER)
-        self.restaurant.add_menu_item("M1", "Main", 25.0, MenuCategory.MAIN_COURSE)
-        self.restaurant.add_menu_item("D1", "Dessert", 8.0, MenuCategory.DESSERT)
+        self.mod = load_v1()
+        self.service = self.mod.RestaurantService()
+        self.service.add_table("T1", 2)
+        self.service.add_table("T2", 4)
+        self.service.add_menu_item("A1", "Appetizer", 10.0, self.mod.MenuCategory.APPETIZER)
+        self.service.add_menu_item("M1", "Main", 25.0, self.mod.MenuCategory.MAIN_COURSE)
 
-    def test_table_management(self):
-        table = self.restaurant.get_table("T1")
-        self.assertIsNotNone(table)
-        self.assertEqual(table.capacity, 2)
-        self.assertEqual(table.status, TableStatus.AVAILABLE)
 
-    def test_seat_party(self):
-        self.assertTrue(self.restaurant.seat_party("T2", 4))
-        self.assertEqual(self.restaurant.get_table("T2").status, TableStatus.OCCUPIED)
-        # Cannot seat another party at same table
-        self.assertFalse(self.restaurant.seat_party("T2", 2))
+class TestV1Tables(V1TestCase):
+    def test_seat_party_marks_table_occupied(self):
+        self.assertTrue(self.service.seat_party("T2", 4))
+        self.assertEqual(self.service.get_table("T2").status,
+                         self.mod.TableStatus.OCCUPIED)
+        # Already occupied: cannot seat again.
+        self.assertFalse(self.service.seat_party("T2", 2))
 
-    def test_available_tables(self):
-        available = self.restaurant.get_available_tables(4)
-        self.assertEqual(len(available), 2)  # T2 and T3 can fit 4
-        
-        self.restaurant.seat_party("T2", 4)
-        available = self.restaurant.get_available_tables(4)
-        self.assertEqual(len(available), 1)  # Only T3 now
+    def test_seat_party_rejects_oversized_and_unknown(self):
+        self.assertFalse(self.service.seat_party("T1", 5))  # capacity 2
+        self.assertFalse(self.service.seat_party("NOPE", 1))
 
-    def test_menu_items(self):
-        item = self.restaurant.get_menu_item("M1")
-        self.assertIsNotNone(item)
-        self.assertEqual(item.name, "Main")
-        self.assertEqual(item.price, 25.0)
-        self.assertTrue(item.available)
+    def test_available_tables_shrink_after_seating(self):
+        self.assertEqual(len(self.service.get_available_tables(2)), 2)
+        self.service.seat_party("T1", 2)
+        available = self.service.get_available_tables(2)
+        self.assertEqual([t.id for t in available], ["T2"])
 
-    def test_create_order(self):
-        # Cannot create order for unseated table
-        self.assertIsNone(self.restaurant.create_order("T1"))
-        
-        # Seat and create order
-        self.restaurant.seat_party("T1", 2)
-        order = self.restaurant.create_order("T1")
+    def test_v1_cannot_seat_a_reserved_table(self):
+        # Pinned as current behavior, contrast with v2/v3: v1
+        # can_accommodate requires AVAILABLE, so a RESERVED table cannot be
+        # seated directly.
+        table = self.service.get_table("T1")
+        table.status = self.mod.TableStatus.RESERVED
+        self.assertFalse(self.service.seat_party("T1", 2))
+
+
+class TestV1Menu(V1TestCase):
+    def test_menu_by_category_skips_unavailable(self):
+        self.assertEqual(len(self.service.get_menu_by_category(
+            self.mod.MenuCategory.MAIN_COURSE)), 1)
+        self.service.get_menu_item("M1").available = False
+        self.assertEqual(len(self.service.get_menu_by_category(
+            self.mod.MenuCategory.MAIN_COURSE)), 0)
+
+
+class TestV1Orders(V1TestCase):
+    def test_create_order_requires_an_occupied_table(self):
+        # Edge case: ordering before seating is rejected.
+        self.assertIsNone(self.service.create_order("T1"))
+        self.assertIsNone(self.service.create_order("NOPE"))
+
+        self.service.seat_party("T1", 2)
+        order = self.service.create_order("T1")
         self.assertIsNotNone(order)
-        self.assertEqual(order.status, OrderStatus.PLACED)
+        self.assertEqual(order.id, "ORD-1")
+        self.assertEqual(order.status, self.mod.OrderStatus.PLACED)
+        self.assertIs(self.service.get_table("T1").current_order, order)
 
-    def test_add_items_to_order(self):
-        self.restaurant.seat_party("T1", 2)
-        order = self.restaurant.create_order("T1")
-        
-        self.assertIsNotNone(self.restaurant.add_item_to_order(order.id, "A1", 2))
-        self.assertIsNotNone(self.restaurant.add_item_to_order(order.id, "M1", 2, "no salt"))
-        
+    def test_add_items_and_total(self):
+        self.service.seat_party("T1", 2)
+        order = self.service.create_order("T1")
+
+        self.assertTrue(self.service.add_item_to_order(order.id, "A1", 2, None))
+        self.assertTrue(self.service.add_item_to_order(order.id, "M1", 2, "no salt"))
+        # 2 * 10 + 2 * 25 = 70
+        self.assertAlmostEqual(order.get_total(), 70.0)
         self.assertEqual(len(order.items), 2)
-        self.assertEqual(order.get_total(), 70.0)  # 2*10 + 2*25 = 70
 
-    def test_order_workflow(self):
-        self.restaurant.seat_party("T1", 2)
-        order = self.restaurant.create_order("T1")
-        self.restaurant.add_item_to_order(order.id, "M1", 1)
-        
-        self.assertEqual(order.status, OrderStatus.PLACED)
-        
-        self.restaurant.update_order_status(order.id, OrderStatus.PREPARING)
-        self.assertEqual(order.status, OrderStatus.PREPARING)
-        
-        self.restaurant.update_order_status(order.id, OrderStatus.READY)
-        self.assertEqual(order.status, OrderStatus.READY)
-        
-        self.restaurant.update_order_status(order.id, OrderStatus.SERVED)
-        self.assertEqual(order.status, OrderStatus.SERVED)
+    def test_add_item_rejects_unknown_or_unavailable(self):
+        self.service.seat_party("T1", 2)
+        order = self.service.create_order("T1")
 
-    def test_bill_generation(self):
-        self.restaurant.seat_party("T1", 2)
-        order = self.restaurant.create_order("T1")
-        self.restaurant.add_item_to_order(order.id, "M1", 2)
-        self.restaurant.update_order_status(order.id, OrderStatus.SERVED)
-        
-        bill = self.restaurant.generate_bill(order.id, 0.10)  # 10% tax
+        self.assertFalse(self.service.add_item_to_order("NOPE", "A1", 1, None))
+        self.assertFalse(self.service.add_item_to_order(order.id, "NOPE", 1, None))
+        self.service.get_menu_item("A1").available = False
+        self.assertFalse(self.service.add_item_to_order(order.id, "A1", 1, None))
+
+    def test_update_order_status(self):
+        self.service.seat_party("T1", 2)
+        order = self.service.create_order("T1")
+        self.service.update_order_status(order.id, self.mod.OrderStatus.PREPARING)
+        self.assertEqual(order.status, self.mod.OrderStatus.PREPARING)
+
+
+class TestV1Billing(V1TestCase):
+    def make_order(self):
+        self.service.seat_party("T1", 2)
+        order = self.service.create_order("T1")
+        self.service.add_item_to_order(order.id, "M1", 2, None)
+        return order
+
+    def test_bill_math(self):
+        order = self.make_order()
+        bill = self.service.generate_bill(order.id, 0.10)
+
         self.assertIsNotNone(bill)
-        self.assertEqual(bill.subtotal, 50.0)  # 2 * 25
-        self.assertEqual(bill.tax, 5.0)  # 10% of 50
-        self.assertEqual(bill.get_total(), 55.0)  # Before tip
+        self.assertAlmostEqual(bill.subtotal, 50.0)
+        self.assertAlmostEqual(bill.tax, 5.0)
+        self.assertAlmostEqual(bill.get_total(), 55.0)
+        self.assertFalse(bill.paid)
 
-    def test_bill_payment(self):
-        self.restaurant.seat_party("T1", 2)
-        order = self.restaurant.create_order("T1")
-        self.restaurant.add_item_to_order(order.id, "M1", 2)
-        self.restaurant.update_order_status(order.id, OrderStatus.SERVED)
-        
-        bill = self.restaurant.generate_bill(order.id, 0.10)
-        self.assertTrue(self.restaurant.pay_bill(bill.id, 10.0))  # $10 tip
-        
+    def test_generate_bill_twice_returns_none(self):
+        order = self.make_order()
+        self.assertIsNotNone(self.service.generate_bill(order.id, 0.10))
+        # Edge case: a BILLED order cannot be billed again.
+        self.service.update_order_status(order.id, self.mod.OrderStatus.BILLED)
+        self.assertIsNone(self.service.generate_bill(order.id, 0.10))
+
+    def test_pay_bill_frees_the_table(self):
+        order = self.make_order()
+        bill = self.service.generate_bill(order.id, 0.10)
+
+        self.assertTrue(self.service.pay_bill(bill.id, 10.0))
         self.assertTrue(bill.paid)
-        self.assertEqual(bill.tip, 10.0)
-        self.assertEqual(bill.get_total(), 65.0)  # 50 + 5 + 10
-        self.assertEqual(self.restaurant.get_table("T1").status, TableStatus.AVAILABLE)
+        self.assertAlmostEqual(bill.tip, 10.0)
+        self.assertAlmostEqual(bill.get_total(), 65.0)
+        self.assertEqual(order.status, self.mod.OrderStatus.COMPLETED)
 
-    def test_reservation(self):
-        res_time = datetime.now() + timedelta(hours=2)
-        res = self.restaurant.make_reservation("John", "555-1234", 4, res_time)
-        
-        self.assertIsNotNone(res)
-        self.assertEqual(res.customer_name, "John")
-        self.assertTrue(res.confirmed)
-        self.assertIsNotNone(res.assigned_table)
+        table = self.service.get_table("T1")
+        self.assertEqual(table.status, self.mod.TableStatus.AVAILABLE)
+        self.assertIsNone(table.current_order)
 
-    def test_waitlist(self):
-        entry = self.restaurant.add_to_waitlist("Jane", "555-5678", 2)
-        self.assertIsNotNone(entry)
-        self.assertFalse(entry.seated)
-        
-        self.assertEqual(len(self.restaurant.get_waitlist()), 1)
-        
-        next_entry = self.restaurant.get_next_from_waitlist(2)
-        self.assertIsNotNone(next_entry)
-        self.assertEqual(next_entry.customer_name, "Jane")
-        self.assertTrue(next_entry.seated)
-
-    def test_kitchen_display(self):
-        self.restaurant.seat_party("T1", 2)
-        order = self.restaurant.create_order("T1")
-        self.restaurant.add_item_to_order(order.id, "M1", 1)
-        self.restaurant.submit_order_to_kitchen(order.id)
-        
-        kitchen = self.restaurant.get_kitchen_display()
-        self.assertEqual(len(kitchen.get_pending_orders()), 1)
-        
-        taken_order = kitchen.take_next_order(timeout=1)
-        self.assertEqual(taken_order.id, order.id)
-        self.assertEqual(order.status, OrderStatus.PREPARING)
-        self.assertEqual(len(kitchen.get_in_progress_orders()), 1)
-        
-        kitchen.mark_ready(order.id)
-        self.assertEqual(order.status, OrderStatus.READY)
-        self.assertEqual(len(kitchen.get_ready_orders()), 1)
-
-    def test_split_bill(self):
-        self.restaurant.seat_party("T2", 4)
-        order = self.restaurant.create_order("T2")
-        self.restaurant.add_item_to_order(order.id, "M1", 4)
-        
-        bill = self.restaurant.generate_bill(order.id, 0.10)
-        bill.tip = 20.0
-        bill.split_evenly(4)
-        
-        self.assertEqual(len(bill.splits), 4)
-        expected = (100.0 + 10.0 + 20.0) / 4  # 32.5 per person
-        for amount in bill.splits.values():
-            self.assertAlmostEqual(amount, expected, places=2)
+        # Edge case: paying twice is rejected.
+        self.assertFalse(self.service.pay_bill(bill.id, 5.0))
 
 
 if __name__ == '__main__':
