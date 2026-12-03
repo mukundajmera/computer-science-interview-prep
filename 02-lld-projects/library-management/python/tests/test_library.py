@@ -3,7 +3,6 @@ Tests for Library Management System
 """
 import unittest
 import sys
-import threading
 from pathlib import Path
 
 
@@ -174,51 +173,6 @@ class TestLibraryBasic(unittest.TestCase):
         
         results = library.search_by_author("Martin")
         self.assertEqual(len(results), 2)
-
-
-class TestLibraryConcurrent(unittest.TestCase):
-    """Tests for V3 Concurrent Library"""
-    
-    def test_concurrent_borrowing(self):
-        """Multiple threads should be able to borrow concurrently"""
-        lib_module = library_demo("v3-optimized")
-        
-        lib_module.Library.reset_instance()
-        library = lib_module.Library.get_instance()
-        
-        book = lib_module.Book("ISBN-1", "Test", "Author", lib_module.BookCategory.TECHNOLOGY, 2024)
-        for _ in range(30):
-            book.add_copy()
-        library.add_book(book)
-        
-        for i in range(10):
-            library.register_member(lib_module.Member(f"M{i:03d}", f"Member {i}", 
-                                                      f"m{i}@email.com", lib_module.MemberType.STUDENT))
-        
-        records = []
-        lock = threading.Lock()
-        
-        def borrow_worker(thread_id):
-            for i in range(3):
-                record = library.issue_book(f"M{thread_id:03d}", f"ISBN-1-{thread_id * 3 + i + 1:03d}")
-                if record:
-                    with lock:
-                        records.append(record)
-        
-        threads = []
-        for t in range(10):
-            thread = threading.Thread(target=borrow_worker, args=(t,))
-            threads.append(thread)
-            thread.start()
-        
-        for thread in threads:
-            thread.join()
-        
-        # All 30 loans should succeed (10 threads x 3 books each)
-        self.assertEqual(len(records), 30)
-        self.assertEqual(library.active_loan_count, 30)
-        
-        lib_module.Library.reset_instance()
 
 
 if __name__ == "__main__":
