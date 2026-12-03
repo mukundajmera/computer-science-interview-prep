@@ -35,6 +35,7 @@ def test_v2_starts_idle_at_floor_zero_with_closed_doors():
     e = Elevator(0)
     assert isinstance(e._state, m.IdleState)
     assert e.current_floor == 0
+    assert e.direction == Direction.IDLE
     assert e.door_state == DoorState.CLOSED
 
 
@@ -43,6 +44,9 @@ def test_v2_request_moves_idle_elevator_to_moving_state():
     e.add_request(3)
     assert isinstance(e._state, m.MovingState)
     assert e._requests == [3]
+    e.move()
+    assert e.current_floor == 1
+    assert e.direction == Direction.UP
 
 
 def test_v2_requests_are_sorted_and_deduplicated():

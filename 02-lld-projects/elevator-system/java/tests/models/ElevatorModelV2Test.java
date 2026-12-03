@@ -19,7 +19,7 @@ class ElevatorModelV2Test {
 
     @Test
     void addingTheCurrentFloorIsIgnored() {
-        // Pinned as current behavior: v1 stops at once for the current floor, V2 ignores the request.
+        // Pinned as current behavior: the Java elevator ignores a request for the current floor (v1 too); the Python elevator queues it.
         Elevator e = new Elevator(1, 1, 10);
         e.addDestination(1);
         assertFalse(e.hasDestinations());
