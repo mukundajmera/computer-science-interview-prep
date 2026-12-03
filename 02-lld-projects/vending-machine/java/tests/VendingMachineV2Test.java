@@ -16,7 +16,10 @@ class VendingMachineV2Test {
     @DisplayName("Coin and Note values are correct")
     void testCurrencyValues() {
         assertEquals(0.01, Coin.PENNY.getValue(), 0.001);
+        assertEquals(0.05, Coin.NICKEL.getValue(), 0.001);
+        assertEquals(0.10, Coin.DIME.getValue(), 0.001);
         assertEquals(0.25, Coin.QUARTER.getValue(), 0.001);
+        assertEquals(0.50, Coin.HALF_DOLLAR.getValue(), 0.001);
         assertEquals(1.00, Coin.DOLLAR.getValue(), 0.001);
         assertEquals(1.00, Note.ONE.getValue(), 0.001);
         assertEquals(5.00, Note.FIVE.getValue(), 0.001);
@@ -100,6 +103,14 @@ class VendingMachineV2Test {
     }
 
     @Test
+    @DisplayName("Card with 12 digits is rejected (just under boundary)")
+    void testCardTwelveDigitsRejected() {
+        CardPayment card = new CardPayment("411111111111");
+        assertFalse(card.pay(1.00));
+        assertEquals(0.0, card.getPaymentAmount(), 0.001);
+    }
+
+    @Test
     @DisplayName("Card with exactly 13 digits is accepted")
     void testCardThirteenDigitsBoundary() {
         CardPayment card = new CardPayment("4111111111111");
@@ -113,6 +124,14 @@ class VendingMachineV2Test {
     @DisplayName("Phone number under 10 digits cannot pay")
     void testMobileShortPhoneRejected() {
         MobilePayment mobile = new MobilePayment("555");
+        assertFalse(mobile.pay(1.00));
+        assertEquals(0.0, mobile.getPaymentAmount(), 0.001);
+    }
+
+    @Test
+    @DisplayName("Phone with 9 digits is rejected (just under boundary)")
+    void testMobileNineDigitsRejected() {
+        MobilePayment mobile = new MobilePayment("555123456");
         assertFalse(mobile.pay(1.00));
         assertEquals(0.0, mobile.getPaymentAmount(), 0.001);
     }

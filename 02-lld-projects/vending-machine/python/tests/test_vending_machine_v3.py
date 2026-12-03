@@ -95,6 +95,17 @@ class TestV3TransactionLock(unittest.TestCase):
         self.assertTrue(machine._transaction_lock.acquire(blocking=False))
         machine._transaction_lock.release()
 
+    def test_select_product_acquires_the_lock(self):
+        machine = VendingMachine()
+        # select_product acquires the transaction lock and does not
+        # release it; on a fresh machine the idle state only prints,
+        # so the lock stays held by this thread after the call
+        machine.select_product("A1")
+        self.assertFalse(machine._transaction_lock.acquire(blocking=False))
+        machine.cancel_transaction()
+        self.assertTrue(machine._transaction_lock.acquire(blocking=False))
+        machine._transaction_lock.release()
+
     def test_dispense_releases_the_lock(self):
         machine = self._machine_with_product()
         machine.insert_money(Coin.DOLLAR)
