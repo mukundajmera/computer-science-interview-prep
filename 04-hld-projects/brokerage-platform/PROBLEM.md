@@ -40,6 +40,11 @@ Design a brokerage platform that shows near-real-time prices and lets users plac
 
 ---
 
+### Example scenarios
+1. **Market-open burst**: over 100K concurrent WebSocket subscribers watch quotes while order submissions spike. The price fanout path and the order command path are separate services, so quote lag degrades gracefully without ever blocking an order.
+2. **Submit, timeout, retry**: a user's order submit times out and the client retries with the same idempotency key. The order command service returns the original order rather than creating a duplicate, and the user sees one order with a correct state.
+3. **Silent exchange adapter**: an order ack never arrives. The order stays in a non-terminal state, and the reconciliation worker polls the exchange to resolve it, instead of guessing filled or cancelled.
+
 ## High-Level Design Outline
 
 ### Core Services

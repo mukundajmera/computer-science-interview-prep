@@ -44,6 +44,9 @@
 - **3:** mentions calibration and labels.
 - **5:** concrete active-learning + adversarial operations plan.
 
+### Estimation anchor (dimension 2)
+The unit's own worked numbers: 500M DAU with 3 login attempts per DAU per day is 1.5B requests/day, about 17.4K average QPS and roughly 52K peak at a 3x burst. Investigator labels arrive at about 1M per day, so label economy is a design input: a strong candidate routes scarce human attention by risk and impact instead of treating labeling as an ops detail. A weak answer estimates nothing; a 3-level answer sizes the event stream; a 5-level answer connects both numbers to where the architecture spends its budget. The same dimension also rewards naming what scale forbids: at 52K peak requests per second, nothing on the inline path can call a model service synchronously.
+
 ### 7. Trade-offs & Communication
 - **1:** no explicit alternatives.
 - **3:** simple pros/cons list.
