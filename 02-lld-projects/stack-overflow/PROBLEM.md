@@ -37,6 +37,26 @@ Design a Q&A platform similar to Stack Overflow where users can ask questions, p
 - Answer author cannot vote on own answer
 - Maximum 5 tags per question
 - Reputation change: +10 for upvote, -2 for downvote
+- Accepting an answer awards +15 reputation to the answer author
+- Reputation never drops below 1
+- Only the question author can accept an answer
+- Re-voting the same way is a no-op; switching a vote reverses the old effect before applying the new one
+- Tag names are case-insensitive and stored lowercase
+- A closed question does not accept new answers
+- All state is in-memory for this exercise; persistence and moderation tooling are out of scope
+
+---
+
+## Example Scenarios
+
+### Scenario 1: Vote change reverses reputation
+Bob's answer sits at score 0 and Bob has 1 reputation. Charlie upvotes it: the answer's score becomes 1 and Bob moves to 11 reputation (+10). Charlie then switches to a downvote: the score drops by 2 (from 1 to -1) and Bob loses the 10 he gained plus 2 more, landing at 1 because reputation is floored at 1.
+
+### Scenario 2: Accepting a different answer
+Alice's question has two answers. She accepts Bob's, giving Bob +15 reputation. Diana then posts a stronger answer and Alice accepts that instead: Bob's answer loses its accepted flag, Diana's answer becomes the single accepted answer, and Diana receives +15.
+
+### Scenario 3: Tag limit and lookup
+Alice asks a question with tags "java", "jvm", "gc", "memory", "tuning" and tries to add a sixth tag "performance". The question keeps only the first five tags. Searching by the tag "JAVA" still finds the question because tags are matched case-insensitively.
 
 ---
 

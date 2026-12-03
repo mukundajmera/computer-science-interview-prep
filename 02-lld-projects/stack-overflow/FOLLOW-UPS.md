@@ -7,6 +7,13 @@
 4. How would you index tags and keywords while keeping post writes simple?
 5. How would you rank answers using score, acceptance, age, and author reputation?
 
+### Strong-answer outlines
+1. **Idempotent voting**: keep one `Vote` per user id on each post (`Map<String, Vote>` in Java v3, a dict in Python). A repeat vote with the same type is rejected, so a double-click is a no-op. Trade-off to name: one object per vote costs more memory than a bare counter but is the only way to detect duplicates.
+2. **Upvote to downvote**: reverse the old effect first - subtract the old vote value from the cached score and undo the author's old reputation delta - then apply the new one. The score moves by 2 and the author's net swing is 12 points (+10 removed, -2 applied). Trade-off: this requires retaining each voter's previous vote type.
+3. **Concurrent accept-answer**: the service rejects anyone who is not the question author, and `acceptAnswer` unsets the previously accepted answer before flagging the new one, so even two racing requests leave exactly one accepted answer (last write wins). Trade-off to name: last-write-wins is simple; rejecting a re-accept once one exists is stricter but surprises users who change their minds.
+4. **Tag and keyword indexing**: maintain a tag-to-questions index at post time (Python's `_tag_questions`, Java v3's `Tag` objects), which makes tag search O(1) while writes stay a constant-time map update. Keyword search is a case-insensitive substring scan, O(n) over questions; the upgrade path is an inverted index from word to question ids, trading write time and memory for query speed.
+5. **Answer ranking**: the implementations sort accepted-first, then by score descending (`getSortedAnswers` in Java v3, `get_ranked_answers` in Python). Extending to age or author reputation means adding comparator keys; sorting on read is O(k log k) for k answers, fine until a question accumulates thousands of answers, at which point you precompute a rank score on each vote.
+
 ## Variants and extensions
 1. Close and reopen workflows with reputation thresholds.
 2. Badge awards through observer-style reputation events.

@@ -19,6 +19,16 @@ Design a task planner with typed tasks (Epic, Story, Feature, Bug, Subtask), sub
 1. **Extensibility**: It should be easy to add new task types or new status transitions without modifying existing code.
 2. **Maintainability**: Clear separation of concerns between task management and sprint lifecycle.
 
+### Example scenarios
+1. **Blocked completion**: A Story has two Subtasks, one DONE and one IN_PROGRESS. Marking the Story DONE is rejected with an error until the second Subtask finishes; the Story stays IN_PROGRESS.
+2. **Sprint rollover**: Sprint 1 is active with three tasks. Two are DONE and one is OPEN. Completing Sprint 1 marks it COMPLETED, clears it as the active sprint, and returns the OPEN task to the backlog, where it can be pulled into Sprint 2.
+3. **Delayed query**: After Sprint 1 completes with an unfinished task, the delayed-tasks query lists exactly that task because it belongs to a COMPLETED sprint but is not DONE.
+
+### Out of scope
+- User accounts, permissions and authentication.
+- Persistence: all state lives in memory for this exercise.
+- Notifications, comments, attachments and due-date tracking.
+
 ## Clarifying Questions
 - Q: Can tasks belong to multiple sprints?
   A: No, a task can be in at most one sprint at a time.
