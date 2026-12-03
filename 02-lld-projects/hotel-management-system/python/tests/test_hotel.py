@@ -12,7 +12,8 @@ def load_module(version):
     spec.loader.exec_module(module)
     return module
 
-VERSIONS = ["v1-basic", "v2-extended", "v3-optimized"]
+# v2 and v3 are covered by test_hotel_management_system_v2.py and test_hotel_management_system_v3.py
+VERSIONS = ["v1-basic"]
 
 @pytest.mark.parametrize("version", VERSIONS)
 def test_housekeeping_status(version):
