@@ -20,7 +20,7 @@ Use these variants to probe depth after baseline parking-lot design.
 
 ### Starting point in this unit
 
-Java v2 already isolates fees behind `PricingStrategy`, with `HourlyPricing` (a rate per vehicle type) and `FlatRatePricing` (a daily rate) as interchangeable implementations. A dynamic multiplier wraps that interface instead of editing it: `DynamicPricing(base, multiplier)` delegates to the wrapped strategy and scales the result by occupancy. The trade-off to name: wrapping keeps core entities untouched, but the multiplier's inputs (occupancy, time of day) need a defined source, or the fee becomes hard to reproduce in a dispute.
+Java v2 and Python v2/v3 already isolate fees behind a `PricingStrategy` interface, with `HourlyPricing` (a rate per vehicle type) and `FlatRatePricing` (a daily rate) as interchangeable implementations. Java v2 also ships a decorator-style example, `WeekendPricing(weekdayStrategy, weekendMultiplier)`, which wraps another strategy and multiplies the fee when the entry time falls on a weekend (day-of-week 6 or 7). An occupancy-based multiplier would follow the same wrapping shape rather than editing the interface. The trade-off to name: wrapping keeps core entities untouched, but the multiplier's inputs (occupancy, time of day, calendar) need a defined source, or the fee becomes hard to reproduce in a dispute.
 
 ## 3. How do you make allocation thread-safe?
 

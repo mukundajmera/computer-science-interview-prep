@@ -58,7 +58,9 @@ Use this rubric to evaluate design quality and implementation thinking consisten
 
 ### Example evaluation
 
-A candidate models floors and spots cleanly and swaps pricing through a strategy, but their `parkVehicle` checks availability and then assigns in separate unsynchronized steps. Scoring: requirements 4, domain modeling 4, extensibility 4, code quality 3 - but behavioral correctness caps at 2 because hard gate 1 (no atomic assignment story) is tripped, so the overall read is "2, with a clear fix": move check-and-claim under one lock, the way v3 does with a per-spot `ReentrantLock` in Java and a `threading.Lock` in Python. Naming the gate and the fix shows the rubric rewards diagnosis, not only the final number.
+A candidate models floors and spots cleanly and swaps pricing through a strategy, but their `parkVehicle` checks availability and then assigns in separate unsynchronized steps. Dimension scores: requirements 4, domain modeling 4, behavioral correctness 2, extensibility 4, code quality 3. The weights (20/20/25/20/15) turn those into 4*0.20 + 4*0.20 + 2*0.25 + 4*0.20 + 3*0.15 = 3.35 before gates.
+
+Then the hard-gate rule applies: the atomic-assignment gate is tripped, and the rule this rubric states is that a tripped gate caps the overall score below the weighted number. Taking the cap as 2, the read is "2, with a clear fix" - move check-and-claim under one lock, the way v3 does with a per-spot `ReentrantLock` in Java and a `threading.Lock` in Python. Naming the gate and the fix keeps the scoring consistent across candidates.
 
 ## Follow-Up Scoring Boosters
 

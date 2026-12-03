@@ -68,7 +68,7 @@ Design an online shopping cart system that handles product management, cart oper
 1. Two users each add the last unit of "Headphones" ($59.99) to their carts; Java v1 checks stock at add time, so both adds succeed.
 2. User A checks out first; `deductStock` succeeds and the order confirms.
 3. User B checks out a minute later; `deductStock` fails because the unit is gone.
-4. A strong design states what user B sees: an out-of-stock message at checkout, with the item kept in the cart or moved to the wishlist - never a silently charged order.
+4. A strong design states what user B sees: an out-of-stock message at checkout, with the item kept in the cart or, illustratively, moved to a wishlist (this unit has no wishlist code) - never a silently charged order.
 
 ## Clarifying Questions to Ask
 
