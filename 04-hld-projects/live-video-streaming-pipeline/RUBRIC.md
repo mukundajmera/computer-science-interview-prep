@@ -32,6 +32,9 @@
 - Accurately details injecting SEI frame metadata at the ingest layer to ensure frame-perfect chat synchronization at the client player.
 - Discusses edge-caching mechanics (HTTP Chunked Transfer Encoding).
 
+### Manifest-request math (Scale & CDN)
+The forcing number for the CDN tier: 10M live viewers each pulling a fresh manifest about once per second is 10,000,000 RPS if nothing is cached. A 3-level answer says "use a CDN". A 5-level answer shows this arithmetic, then explains how edge PoPs collapse viewer requests and regional Origin Shields collapse edge misses, so the packager/origin sees only a handful of requests per second per stream - and what a failover between tiers must do (request collapsing plus bounded backoff) so it never unleashes the full miss rate on the origin.
+
 ## Cross-links
 * [Problem Statement](PROBLEM.md)
 * [Design Document](DESIGN.md)
