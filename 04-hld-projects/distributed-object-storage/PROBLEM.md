@@ -18,6 +18,14 @@ Design a distributed object storage system similar to Amazon S3 or Google Cloud 
 - **Scale:** Capable of storing $100\text{ PB}$ of data globally, comprising roughly $0.68\text{B}$ objects. Traffic scaling to $10,000\text{ write QPS}$ and $100,000\text{ read QPS}$.
 - **Storage Efficiency:** The system must eliminate small-file OS inode exhaustion and wasted block fragments by packing small objects into append-only block containers.
 
+### Users and Scope
+- Clients are applications storing unstructured bytes in bucket namespaces; the control plane (metadata DB) and data plane (chunk servers) are scaled and reasoned about separately.
+
+### Example Scenarios
+1. **5 TB multipart upload**: parts stream directly to chunk servers in parallel; the metadata DB records the ordered chunk list, and assembly is virtual - a read streams the parts sequentially, so no coordinator ever stitches 5 TB through itself.
+2. **Accidental delete**: a delete writes a delete marker, and the prior version stays recoverable because versions are TIMEUUID-ordered; a later GET without a version sees the marker and reports not-found.
+3. **One billion small images**: at 500 bytes each, per-object filesystem files would exhaust inodes and waste blocks; packing objects into append-only ~1 GB containers with offset indexes keeps both problems away.
+
 ### Out of Scope
 - Object lifecycle management (e.g., auto-archiving to cold storage like Glacier).
 - Access Control Lists (ACLs) and complex IAM policies.

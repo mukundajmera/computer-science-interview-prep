@@ -17,6 +17,15 @@ The system must handle an exceptionally high volume of transactions while mainta
 - **Availability:** $99.99\%$ uptime guarantee.
 - **Fault Tolerance:** Partition tolerance with Raft consensus per shard group to survive node failures without compromising correctness.
 
+## Constraints
+- Every transfer carries an `idempotency_key`; a retried transfer must execute exactly once.
+- Holds reserve funds without moving them; capture converts a hold to a posted entry, release cancels it.
+- The double-entry invariant ($\sum \text{Debits} == \sum \text{Credits}$) is checked per transaction, not reconciled later.
+
+## Example scenarios
+1. **Retry after timeout**: a transfer times out client-side and is retried with the same `idempotency_key`; the ledger returns the original result and posts no second pair of entries.
+2. **Hold, then cancel**: an external payment locks $50 as a hold in the TRY phase; when the destination TRY times out, a CANCEL moves the $50 from `held_balance` back to `balance`, with both transitions replayable from the event history.
+
 ## Sizing & Scale Estimations
 - **Throughput:** $10,000\text{ avg TPS}, 50,000\text{ peak TPS}$.
 - **RDBMS Bottleneck:** A single standard RDBMS cloud node handles $\approx 1,000\text{ to }3,000\text{ TPS}$. Thus, a naive 2-Phase Commit (2PC) RDBMS approach would require roughly 20-50 database nodes with heavy, contention-prone locking to handle peaks.
