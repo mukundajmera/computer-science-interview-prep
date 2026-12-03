@@ -56,6 +56,10 @@ Use this rubric to evaluate design quality and implementation thinking consisten
 
 ---
 
+### Example evaluation
+
+A candidate models floors and spots cleanly and swaps pricing through a strategy, but their `parkVehicle` checks availability and then assigns in separate unsynchronized steps. Scoring: requirements 4, domain modeling 4, extensibility 4, code quality 3 - but behavioral correctness caps at 2 because hard gate 1 (no atomic assignment story) is tripped, so the overall read is "2, with a clear fix": move check-and-claim under one lock, the way v3 does with a per-spot `ReentrantLock` in Java and a `threading.Lock` in Python. Naming the gate and the fix shows the rubric rewards diagnosis, not only the final number.
+
 ## Follow-Up Scoring Boosters
 
 1. Clear lock granularity decision with trade-offs.

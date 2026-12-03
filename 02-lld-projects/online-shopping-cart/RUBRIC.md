@@ -9,6 +9,14 @@
 | Extensibility boundaries | 20% | Uses strategy/factory/decorator-style seams for discounts, coupons, product bundles, and price modifiers |
 | Concurrency and communication | 15% | Explains cart locking, atomic inventory operations, coupon usage limits, and order creation tradeoffs |
 
+### Weak, solid, and strong by dimension
+
+- **Requirements clarity.** Weak: starts coding from the first paragraph of the prompt. Solid: asks the clarifying questions listed in PROBLEM.md. Strong: also pins down the answers this unit encodes - one coupon per cart in Java v2, up to three coupons under validator rules in Java v3, and inventory reserved at add-to-cart with a 15-minute hold TTL in Java v3.
+- **Cart and pricing model.** Weak: a product list with a running total field. Solid: a separate `CartItem` with quantity and a price snapshot, as both languages do (`priceAtAdd` / `price_at_add`). Strong: a stateless pricing engine that orders subtotal, discount, tax, then shipping and can explain why, matching Java v2's `PricingEngine` (8% tax on the discounted amount, free shipping at $100 or more).
+- **Inventory and checkout correctness.** Weak: deducts stock at add-to-cart. Solid: checks before add and deducts at checkout, as Java v1 does. Strong: reserves with expiry and releases on failure - Java v3's cross-warehouse holds or Python v3's per-user reservations in `Inventory` - and names the payment-failure rollback.
+- **Extensibility boundaries.** Weak: discount if/else chains inside the cart. Solid: a `DiscountStrategy` seam. Strong: shows where a new coupon type plugs in without touching checkout, for example extending the Java v3 `CouponValidator` rules.
+- **Concurrency and communication.** Weak: "make it synchronized." Solid: names the shared structures (Java v3's `ConcurrentHashMap` of carts, Python v3's per-cart `RLock`). Strong: picks lock granularity deliberately and says which language each mechanism belongs to.
+
 ## Performance bands
 - `1/5`: cart as a product list with totals recalculated by scattered conditionals.
 - `3/5`: working cart, coupon, and checkout flow with basic inventory validation.
