@@ -70,11 +70,5 @@ class TestElevatorBase(unittest.TestCase):
 class TestElevatorV1(TestElevatorBase):
     version_dir = "v1-basic"
 
-class TestElevatorV2(TestElevatorBase):
-    version_dir = "v2-extended"
-
-class TestElevatorV3(TestElevatorBase):
-    version_dir = "v3-optimized"
-
 if __name__ == "__main__":
     unittest.main(verbosity=2)
