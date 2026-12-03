@@ -290,6 +290,118 @@ export function mergeProgressStates(
   return merged;
 }
 
+/** Prefix of the downloaded backup file: `cs-prep-progress-YYYY-MM-DD.json`. */
+export const PROGRESS_EXPORT_PREFIX = "cs-prep-progress";
+
+/** Backup file name for an export, stamped with the UTC day so repeated
+ *  downloads stay distinguishable in the learner's Downloads folder. */
+export function progressExportFileName(date: Date = new Date()): string {
+  return `${PROGRESS_EXPORT_PREFIX}-${date.toISOString().slice(0, 10)}.json`;
+}
+
+function sortedRecord(source: Record<string, string>): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const key of Object.keys(source).sort()) out[key] = source[key];
+  return out;
+}
+
+/**
+ * Canonical JSON for the export file. Ids are sorted so two exports of the
+ * same progress are byte-identical, and the payload always carries `version`
+ * so the strict importer accepts it back unchanged.
+ */
+export function serializeProgressExport(state: ProgressState): string {
+  const payload: Record<string, unknown> = {
+    version: CURRENT_PROGRESS_VERSION,
+    completed: sortedRecord(state.completed),
+    legacyCompleted: sortedRecord(state.legacyCompleted),
+  };
+  if (state.reviews) {
+    const cards: Record<string, StoredCardReview> = {};
+    for (const key of Object.keys(state.reviews.cards).sort()) {
+      cards[key] = state.reviews.cards[key];
+    }
+    payload.reviews = { version: REVIEWS_VERSION, cards };
+  }
+  return JSON.stringify(payload, null, 2);
+}
+
+/** The slice of the Web Storage API the tracker needs, so callers can inject a
+ *  stub in tests and every access stays inside a try/catch. */
+export interface ProgressStorage {
+  getItem(key: string): string | null;
+  setItem(key: string, value: string): void;
+}
+
+/**
+ * Reads stored progress. Never throws: a missing store (server render, blocked
+ * third-party storage) or an unreadable value degrades to an empty state,
+ * which downstream writes may still replace.
+ */
+export function readProgressFromStorage(
+  storage: ProgressStorage | null | undefined,
+  options?: NormalizeProgressOptions
+): ProgressState {
+  if (!storage) return emptyProgressState();
+  try {
+    return parseProgressState(storage.getItem(STORAGE_KEY), options);
+  } catch {
+    console.warn("sdp-progress: unreadable storage, starting from empty");
+    return emptyProgressState();
+  }
+}
+
+/**
+ * Writes progress, reporting success instead of throwing. A failed write
+ * (private mode, quota) leaves the caller's in-memory state intact, so the UI
+ * keeps working for this session rather than losing it to an exception.
+ */
+export function writeProgressToStorage(
+  storage: ProgressStorage | null | undefined,
+  state: ProgressState
+): boolean {
+  if (!storage) return false;
+  try {
+    storage.setItem(STORAGE_KEY, JSON.stringify(state));
+    return true;
+  } catch {
+    console.warn("sdp-progress: storage failure, unable to save");
+    return false;
+  }
+}
+
+export interface ProgressImportOptions extends NormalizeProgressOptions {
+  storage: ProgressStorage;
+}
+
+/**
+ * Imports an export file into storage. The payload is validated first and an
+ * invalid file returns before any write, so a truncated or foreign JSON file
+ * can never blank out the progress already in this browser.
+ */
+export function importProgressFile(
+  rawJson: string,
+  current: ProgressState,
+  mode: "merge" | "replace",
+  options: ProgressImportOptions
+): ParseProgressExportResult {
+  const { storage, ...normalizeOptions } = options;
+  const parsed = parseProgressExportFile(rawJson, normalizeOptions);
+  if (!parsed.ok) return parsed;
+
+  const next =
+    mode === "merge" ? mergeProgressStates(current, parsed.state) : parsed.state;
+  const normalized = normalizeProgressState(next, normalizeOptions);
+  if (!writeProgressToStorage(storage, normalized)) {
+    return {
+      ok: false,
+      error:
+        "The file is valid but this browser refused to store the imported progress.",
+    };
+  }
+  return { ok: true, state: normalized };
+}
+
 if (process.env.NODE_ENV === "test") {
   // eslint-disable-next-line @typescript-eslint/ban-ts-comment
   // @ts-expect-error

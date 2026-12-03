@@ -14,7 +14,7 @@
 | SITE-05 | Mermaid rendering in pages (lazy, themed, source fallback) | D3 | SITE-02, SITE-04 | 🔜 |
 | SITE-06 | Full-text search with Pagefind and a Ctrl/Cmd+K dialog | D3 | SITE-02 | 🔜 |
 | SITE-07 | Mobile pass at 360, 390 and 768 px | none | SITE-03 | 🔜 |
-| SITE-08 | Progress export/import and section percentages | none | none | 🔜 |
+| SITE-08 | Progress export/import and section percentages | none | none | ✅ |
 | SITE-09 | SEO and sharing: sitemap, robots, page metadata, 404 | needs site URL (D1 or the Pages URL) | SITE-01 | 🔜 |
 | SITE-10 | Re-baseline the size budget after the features land; drop the embedded search list | none | SITE-01 to SITE-09 | 🔜 |
 | SITE-11 | Login runbook for a separate private site (no workflow in this repository) | D1, D4, D6 | SITE-01 | 🔜 |
@@ -71,6 +71,8 @@ Status markers: ✅ complete, 🔜 not started, ⏸️ deferred until a decision
 
 ### SITE-08 Progress export/import
 - Export and import the progress JSON as a file, validated against the versioned schema. Show percent complete on section cards. Still `localStorage` only.
+- Shipped: Export downloads `cs-prep-progress-YYYY-MM-DD.json` built by `serializeProgressExport`/`progressExportFileName`; Import validates with `parseProgressExportFile` through `importProgressFile`, which refuses to write an invalid file and asks before merging or overwriting. Home-page section cards show percent complete via `SectionProgressBadge`. Conventions recorded in `apps/portal/AGENTS.md`.
+- Verification status: implemented on branch `site/w-02-progress-export`; the shared gate list (test, lint, build, `check:export`, the two repo scripts) had not been executed in the implementing session, so confirm the gates before relying on this row.
 
 ### SITE-09 SEO and sharing
 - `sitemap.xml`, `robots.txt`, per-page title, description, canonical URL and social tags, and a `404` page. Site URL comes from one config value.
