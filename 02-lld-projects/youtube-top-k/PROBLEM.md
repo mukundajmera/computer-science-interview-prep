@@ -8,7 +8,7 @@ Windowed top-K aggregation over large video-view event streams.
 ---
 
 ### Scope and users
-The system serves one query: "which K videos have the most views in a given time window?" The users are an internal analytics API serving a trending page (reads) and a view-event pipeline (writes). Events arrive continuously, may be retried by the transport, and can arrive out of order. Both Java and Python implement the same components across three versions.
+The system serves one query: "which K videos have the most views in a given time window?" The users are an internal analytics API serving a trending page (reads) and a view-event pipeline (writes). Events arrive continuously, may be retried by the transport, and can arrive out of order. v2 and v3 are parallel across both languages; v1 diverges: Java v1 is a `VideoRankingService` keeping exact counts in a `ConcurrentHashMap` (its `resetWindow` just clears the map), while Python v1 is a `ViewEventIngestor` built on a Count-Min Sketch and a bounded heap.
 
 ## Functional Requirements
 
@@ -33,7 +33,7 @@ The system serves one query: "which K videos have the most views in a given time
 - Standard library only in both languages; Java 11+, Python 3.8+.
 - Tumbling windows are 1 hour: a window key is `(eventTimeMs // 3,600,000) * 3,600,000` (v2 and v3).
 - Count-Min Sketch defaults are width 1000, depth 5, with deterministic MD5-based hashing per depth.
-- Bounded memory: the top-K heap holds exactly K entries per window; Python v3 keeps at most 5 window states in memory.
+- Bounded memory: the top-K heap holds at most K entries per window; v2 and v3 keep at most 5 window states in memory in both languages.
 
 ### Example scenarios
 1. **Replayed event**: the transport delivers view event `e7` twice. v3's `IdempotencyStore.claim(e7, 60000)` succeeds on the first delivery and fails on the retry within 60 seconds, so the Count-Min Sketch is incremented once.

@@ -22,11 +22,13 @@
 ### Data model and state ownership
 - `Event`: `topic` plus a small JSON payload map; the unit of fan-out.
 - `Subscriber`: `id`, `endpoint` URL, HMAC `secret`, and a compiled `topicRegex`; the delivery `host` is parsed from the endpoint.
-- `WebhookTask`: an event/subscriber snapshot with its own `attempt` counter and retry constants (`maxRetries = 5`, `baseDelayMs = 100`, `maxDelayMs = 5000` in both languages).
-- The dispatcher owns the subscriber map, one `Semaphore` per destination host, one `CircuitBreaker` per endpoint (v3: threshold 5 failures, 5000 ms cooldown), and the `PersistentDlq` (7-day retention marker).
+- `WebhookTask`: an event/subscriber snapshot with its own `attempt` counter and retry constants (v3: `maxRetries = 5`, `baseDelayMs = 100`, capped at `maxDelayMs = 5000`; v1 and v2: `maxRetries = 3` with uncapped backoff, in both languages).
+- The dispatcher owns the subscriber map, one `Semaphore` per destination host, and the dead-letter store (v3 adds one `CircuitBreaker` per endpoint, threshold 5 failures with 5000 ms cooldown, and a `PersistentDlq` with a 7-day retention marker; v1 and v2 have no circuit breaker, and v1's DLQ is a plain list).
 
 ### Scaling, failure handling and worked numbers
-The worker pool bounds live deliveries; retries wait in a scheduler (Java `ScheduledExecutorService`, Python timer/queue), so no thread sleeps while holding a worker. Full-jitter backoff draws `random(0, min(5000, 100 * 2^attempt))`, so per-attempt ceilings are 200, 400, 800, 1600 and 3200 ms; the expected total wait before the DLQ is about (200+400+800+1600+3200)/2 = 3100 ms. A breaker that opens fast-fails tasks into the same retry path without spending an outbound call. Only 5xx and transport failures (status 0) count toward the breaker; 4xx does not. Signature verification rejects timestamps older than the max age and allows 5 seconds of future skew; Python compares with `hmac.compare_digest`, Java with string equality.
+The worker pool bounds live deliveries; retries wait in a scheduler (Java `ScheduledExecutorService`, Python timer/queue), so no thread sleeps while holding a worker. In v3, full-jitter backoff draws `random(0, min(5000, 100 * 2^attempt))`, so per-attempt ceilings are 200, 400, 800, 1600 and 3200 ms and the expected total wait before the DLQ is about (200+400+800+1600+3200)/2 = 3100 ms; v1/v2 run 3 retries with no cap (ceilings 200, 400, 800 ms, about 700 ms expected).
+
+A v3 breaker that opens fast-fails tasks into the same retry path without spending an outbound call; only 5xx and transport failures count toward it (a thrown transport exception converts to status 500 in both languages; status 0 is the null-result path), and 4xx does not. Signature verification exists from v2 onward, rejecting timestamps older than the max age and allowing 5 seconds of future skew; in v3, Python compares with `hmac.compare_digest` and Java with string equality.
 
 ## Class Diagram
 
