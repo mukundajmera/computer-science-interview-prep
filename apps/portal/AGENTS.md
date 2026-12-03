@@ -116,6 +116,7 @@ Use Node.js 20.x with the committed `package-lock.json`; CI and GitHub Pages wor
 - `/progress` must exclude unmapped legacy IDs from completion counts while still surfacing them for manual cleanup or future alias recovery.
 
 ## Gotchas
+- For the private-site login steps (Cloudflare Access), see [`docs/AUTH-RUNBOOK.md`](docs/AUTH-RUNBOOK.md). The public repository content is already public; the private site is built from a separate private repository.
 - The portal's `next.config.mjs` may reference paths outside `apps/portal/` to read repo Markdown; do not move or rename top-level content directories without updating the config.
 - Mermaid diagrams are stored as `.mmd` source; the portal does not render Mermaid at runtime. Link diagram sources as learning artifacts, and render temporary `/tmp` assets only for validation or external export.
 - The portal has its own `.gitignore` and `node_modules/`; do not commit `node_modules` or `.next/` build output.
