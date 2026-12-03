@@ -32,6 +32,19 @@ Design a large-scale live comment stream for broadcasts with low-latency fanout 
 
 ---
 
+### Users and scope
+- Viewers post and read comments on a live broadcast; reconnecting and late-joining viewers replay the recent tail; the streamer and moderation tooling are consumers of the same stream.
+- The unit covers the comment path only: posting, near-real-time fanout, and replay. Recommendations, ads, and billing stay out.
+
+### Constraints
+- Fanout latency is < 250 ms P99 end to end, so the poster's write returns after the durable store accepts it; the push to viewers happens on the async pipeline, not in the request path.
+- Ordering is eventual and scoped to the stream's partition: comments on one stream have a defined order, and no global ordering across streams is promised.
+
+### Example scenarios
+1. **Reconnect**: a viewer drops for a minute, pages the recent tail with `GET .../comments?cursor=...`, then attaches to the live event stream - no gap and no duplicate window.
+2. **Viral stream**: one broadcast's comment rate spikes far above the fleet average. Because partitioning and ordering are per stream, the hotspot is isolated to that stream's partition and other streams keep their latency.
+3. **Slow viewer**: a client on a weak connection falls behind; the replay cursor lets it catch up in order instead of the connection backpressuring the fanout tier.
+
 ## High-Level Design Outline
 
 - API Gateway + stateless app tier

@@ -31,3 +31,9 @@ This project focuses on the foundational routing, replication, and conflict reso
 3. **Conflict Resolution:** Implementing LWW (Last-Write-Wins) with Hybrid Logical Clocks (HLC), CRDTs, or Spanner-style TrueTime limits.
 4. **Session Pinning:** Sticky sessions versus read tokens with version vectors for read-after-write consistency.
 5. **Split-Brain Fencing:** Preventing data corruption during complete network partitions.
+
+### Example scenarios
+1. **Roaming writer**: a user writes in the EU region and seconds later reconnects through APAC. Read-after-write still holds because the client presents a read token / version vector, so the APAC region serves the write even though normal replication lag is under 1 second.
+2. **Split-brain**: a US-EU partition lets both regions accept writes to the same entity. On heal, LWW with Hybrid Logical Clocks picks the same winner in every region, and the regions re-sync without manual reconciliation.
+3. **Region loss**: the routing layer (GeoDNS/Anycast) shifts users to the next closest healthy region; read latency rises above the < 50ms p99 target for displaced users, but writes continue and the five-nines availability goal survives the outage.
+

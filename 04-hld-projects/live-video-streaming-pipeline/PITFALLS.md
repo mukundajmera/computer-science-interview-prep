@@ -20,6 +20,11 @@
 - **Root Cause:** Lack of domain knowledge regarding how video players switch resolutions mid-stream.
 - **Mitigation:** Explicitly state that the transcoders must be configured to output time-aligned IDR (Instantaneous Decoding Refresh) keyframes. If the 1080p and 720p streams have keyframes at different timestamps, the player will stutter or crash when switching between them.
 
+## 5. One Transcoder Per Stream, No Failover
+- **Failure Signal:** The transcode tier is drawn as a single node per stream with no standby.
+- **Root Cause:** Forgetting that a GPU or host crash mid-broadcast kills every viewer's feed at once.
+- **Mitigation:** Consistently hash the `stream_id` to a transcode node with a warm standby (dual active-active for high-profile events); on a crash the ingest gateway reroutes to the standby, and viewers see only a 1-2 second blip on the next IDR boundary.
+
 ## Cross-links
 * [Design Document](DESIGN.md)
 * [Scoring Rubric](RUBRIC.md)
