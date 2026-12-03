@@ -1,5 +1,5 @@
 /**
- * Command Pattern - Unit Tests
+ * Command Pattern - Unit Tests (v1 basic: remote control)
  */
 
 import java.util.*;
@@ -8,8 +8,10 @@ public class CommandTest {
 
     public static void main(String[] args) {
         CommandTest test = new CommandTest();
-        test.textEditorCommandsSupportUndoAndRedo();
-        test.macroCommandRollsBackCompletedStepsOnFailure();
+        test.pressOnTurnsLightOn();
+        test.pressOffTurnsLightOff();
+        test.undoReversesLastPress();
+        test.unsetSlotIsANoop();
         System.out.println("All tests passed.");
     }
 
@@ -19,39 +21,45 @@ public class CommandTest {
         }
     }
 
-    private void textEditorCommandsSupportUndoAndRedo() {
-        TextEditor editor = new TextEditor();
-        CommandHistory history = new CommandHistory();
+    private void pressOnTurnsLightOn() {
+        Light light = new Light("Living Room");
+        RemoteControl remote = new RemoteControl(1);
+        remote.setCommand(0, new LightOnCommand(light), new LightOffCommand(light));
 
-        history.execute(new InsertTextCommand(editor, "hello"));
-        history.execute(new InsertTextCommand(editor, " world"));
-        history.execute(new DeleteTextCommand(editor, 5, 6));
-
-        assertEquals("hello", editor.getContent());
-        history.undo();
-        assertEquals("hello world", editor.getContent());
-        history.undo();
-        assertEquals("hello", editor.getContent());
-        history.redo();
-        assertEquals("hello world", editor.getContent());
+        remote.pressOnButton(0);
+        assertEquals(true, light.isOn());
     }
 
-    private void macroCommandRollsBackCompletedStepsOnFailure() {
-        TextDocument document = new TextDocument();
-        MacroCommand macro = new MacroCommand(
-            "unsafe publish",
-            Arrays.asList(
-                new AppendLineCommand(document, "draft"),
-                new FailingCommand("storage unavailable")
-            )
-        );
+    private void pressOffTurnsLightOff() {
+        Light light = new Light("Kitchen");
+        RemoteControl remote = new RemoteControl(1);
+        remote.setCommand(0, new LightOnCommand(light), new LightOffCommand(light));
 
-        try {
-            macro.execute();
-            throw new AssertionError("Expected IllegalStateException");
-        } catch (IllegalStateException e) {
-            // Expected
-        }
-        assertEquals("", document.getContent());
+        remote.pressOnButton(0);
+        remote.pressOffButton(0);
+        assertEquals(false, light.isOn());
+    }
+
+    private void undoReversesLastPress() {
+        Light light = new Light("Hall");
+        RemoteControl remote = new RemoteControl(1);
+        remote.setCommand(0, new LightOnCommand(light), new LightOffCommand(light));
+
+        remote.pressOnButton(0);
+        remote.pressUndo();
+        assertEquals(false, light.isOn());
+    }
+
+    private void unsetSlotIsANoop() {
+        Light light = new Light("Porch");
+        RemoteControl remote = new RemoteControl(2);
+        remote.setCommand(0, new LightOnCommand(light), new LightOffCommand(light));
+
+        // Slot 1 was never assigned; pressing it and undoing it must not throw
+        // or disturb the light.
+        remote.pressOnButton(1);
+        remote.pressOffButton(1);
+        remote.pressUndo();
+        assertEquals(false, light.isOn());
     }
 }

@@ -15,61 +15,51 @@ def load_module(name: str, relative_path: str):
     return module
 
 
-text_editor = load_module("text_editor", "python/v2-variant/text_editor.py")
-macro_commands = load_module("macro_commands", "python/v3-advanced/macro_commands.py")
+command_v1 = load_module("command_v1", "python/v1-basic/command_demo.py")
 
 
-class TestCommandPattern(unittest.TestCase):
-    def test_text_editor_commands_support_undo_and_redo(self):
-        """Editor commands encapsulate reversible text changes."""
-        editor = text_editor.TextEditor()
-        history = text_editor.CommandHistory()
+class TestRemoteControl(unittest.TestCase):
+    def test_press_on_turns_light_on(self):
+        """Pressing a slot's on button runs the assigned command."""
+        light = command_v1.Light("Living Room")
+        remote = command_v1.RemoteControl(1)
+        remote.set_command(0, command_v1.LightOnCommand(light), command_v1.LightOffCommand(light))
 
-        history.execute(text_editor.InsertTextCommand(editor, "hello"))
-        history.execute(text_editor.InsertTextCommand(editor, " world"))
-        history.execute(text_editor.DeleteTextCommand(editor, 5, 6))
+        remote.press_on(0)
+        self.assertTrue(light.on)
 
-        self.assertEqual(editor.content, "hello")
-        history.undo()
-        self.assertEqual(editor.content, "hello world")
-        history.undo()
-        self.assertEqual(editor.content, "hello")
-        history.redo()
-        self.assertEqual(editor.content, "hello world")
+    def test_press_off_turns_light_off(self):
+        """Pressing a slot's off button runs the off command."""
+        light = command_v1.Light("Kitchen")
+        remote = command_v1.RemoteControl(1)
+        remote.set_command(0, command_v1.LightOnCommand(light), command_v1.LightOffCommand(light))
 
-    def test_macro_command_executes_and_undoes_in_reverse_order(self):
-        """A macro command behaves like one reversible command."""
-        document = macro_commands.TextDocument()
-        macro = macro_commands.MacroCommand(
-            "publish draft",
-            [
-                macro_commands.AppendLineCommand(document, "title"),
-                macro_commands.AppendLineCommand(document, "body"),
-                macro_commands.ReplaceTextCommand(document, "body", "final body"),
-            ],
-        )
+        remote.press_on(0)
+        remote.press_off(0)
+        self.assertFalse(light.on)
 
-        macro.execute()
-        self.assertEqual(document.content, "title\nfinal body")
+    def test_undo_reverses_the_last_press(self):
+        """Undo pops the last pressed command and reverses it."""
+        light = command_v1.Light("Hall")
+        remote = command_v1.RemoteControl(1)
+        remote.set_command(0, command_v1.LightOnCommand(light), command_v1.LightOffCommand(light))
 
-        macro.undo()
-        self.assertEqual(document.content, "")
+        remote.press_on(0)
+        remote.press_undo()
+        self.assertFalse(light.on)
 
-    def test_macro_command_rolls_back_completed_steps_on_failure(self):
-        """Failed macros undo already-completed commands."""
-        document = macro_commands.TextDocument()
-        macro = macro_commands.MacroCommand(
-            "unsafe publish",
-            [
-                macro_commands.AppendLineCommand(document, "draft"),
-                macro_commands.FailingCommand("storage unavailable"),
-            ],
-        )
+    def test_unset_slot_is_a_noop(self):
+        """Unset slots hold a NoCommand, so pressing them changes nothing."""
+        light = command_v1.Light("Porch")
+        remote = command_v1.RemoteControl(2)
+        remote.set_command(0, command_v1.LightOnCommand(light), command_v1.LightOffCommand(light))
 
-        with self.assertRaises(RuntimeError):
-            macro.execute()
-
-        self.assertEqual(document.content, "")
+        # Slot 1 was never assigned; pressing it and undoing it must not throw
+        # or disturb the light.
+        remote.press_on(1)
+        remote.press_off(1)
+        remote.press_undo()
+        self.assertFalse(light.on)
 
 
 if __name__ == "__main__":
