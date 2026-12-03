@@ -95,3 +95,7 @@ Design a library management system that handles book inventory, member managemen
 | v1-basic | Core entities, issue/return, simple search |
 | v2-extended | Fines, reservations, notifications, categories |
 | v3-optimized | Thread-safe, concurrent access, optimized search |
+
+### Code note
+
+The v1 code in both languages uses a fine of 0.50 per late day (`models.py` line 18, `Loan.java` line 16), not the $1 stated above, and takes the loan period from the member type.

@@ -61,6 +61,12 @@ See [FOLLOW-UPS.md](./FOLLOW-UPS.md).
 | `v2-extended` | Retry policy, trigger variants, richer metrics |
 | `v3-optimized` | Concurrent workers, recovery helpers, bounded coordination |
 
+### Where the code differs from this text
+
+- Terminal states: this text lists `SUCCESS`, `FAILED` and `DEAD_LETTER`. The v1 `JobStatus` enum has `SUCCEEDED`, `FAILED` and `CANCELLED`, and no `DEAD_LETTER` (`java/v1-basic/JobStatus.java`).
+- Pause and resume are not implemented in any version; only cancel is (`JobScheduler.cancelJob`).
+- The v2 classes in both languages are small placeholders with an id and a `describe` method, so retry, trigger and metrics behavior is covered by the v1 code only.
+
 ## Cross-links
 - [Concurrency in LLD](../../00-theory/system-design-fundamentals/concurrency-in-lld.md)
 - [State pattern](../../01-design-patterns/behavioral/state/)

@@ -38,6 +38,20 @@ graph TD
 - **Flush Mechanism:** Triggered when MemTable size >= threshold. Writes all entries to a new `.sst` file.
 - **Compaction Mechanism:** Triggered when the number of SSTables exceeds a limit. Merges all SSTables into one, dropping overridden values and tombstones.
 
+### Worked flush and compaction example (illustrative)
+
+With a threshold of 3 and compaction when more than 2 files exist: after three flushes there are three `.sst` files, so the third flush triggers a merge into one `_compacted.sst`. The merge reads files from oldest to newest, so a newer value for a key replaces an older one.
+
+### Read path and failure points
+
+`get` checks the memtable, then each `.sst` from newest to oldest, and returns the first hit. A tombstone hit returns nothing without looking at older files. In v3 each file also has a 64-bit mask (`bloom_filters`). A clear bit skips the file, and a set bit still reads the file, so a positive is never trusted alone.
+
+A write goes to `wal.log` before the memtable, so a crash after the append loses nothing. A crash between writing the `.sst` and deleting the WAL replays the WAL on reopen, which writes the same keys again and is harmless.
+
+### Where the code differs from the text above
+
+This section says compaction drops tombstones. The v3 code keeps them: `_compact` and `compact` copy every merged value, including `<TOMBSTONE>`, into the new file, which matches the problem's rule that tombstones survive compaction. Also, the Python memtable is a dict sorted at flush time, while the Java memtable is a `ConcurrentSkipListMap`.
+
 ## Class Diagram
 
 This diagram restates "Data Model" and "Components Breakdown" above. Relationships are inferred from those descriptions.

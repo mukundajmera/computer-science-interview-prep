@@ -33,3 +33,13 @@ The project is divided into three versions:
 *   Injected crash points around WAL append/flush and memtable/SST publication recover acknowledged operations under a simulated durability contract.
 *   Latest-write/delete tombstones survive compaction and reopen; corrupt/truncated records, duplicate replay and range boundaries are tested.
 *   Bloom positives use exact lookup.
+
+### Example scenarios (illustrative numbers)
+
+1. Threshold 3. The store receives `put(a,1)`, `put(b,2)`, `put(c,3)`. The third write reaches the threshold, so the memtable is flushed to one `.sst` file and the WAL is removed.
+2. `put(a,1)` is flushed, then `delete(a)` is flushed in a newer file. `get(a)` reads the newer file first, sees the tombstone and returns nothing.
+3. The process stops after the WAL append but before the flush. On reopen the WAL is replayed into the memtable, so the acknowledged write is still there.
+
+### Where the code differs from this text
+
+Compaction exists only in the v3 stores (Python `_compact`, Java `compact`), which run it when more than 2 `.sst` files exist. The v2 stores have no compaction, although this text says v2 adds it.
