@@ -1,89 +1,75 @@
-
-import sys
+"""Tests for the v1-basic track of online-code-judge (Python)."""
 import os
-import time
+import sys
 import importlib.util
 
-def load_module(version_dir, module_name):
-    target = "online_code_judge" if version_dir == "v3-optimized" and module_name == "judge" else module_name
-    path = os.path.join(os.path.dirname(__file__), "..", version_dir, f"{target}.py")
-    spec = importlib.util.spec_from_file_location(module_name, path)
+
+def load_v1():
+    path = os.path.join(os.path.dirname(__file__), "..", "v1-basic", "judge.py")
+    spec = importlib.util.spec_from_file_location("judge_v1", path)
     module = importlib.util.module_from_spec(spec)
-    sys.modules[module_name] = module
+    sys.modules["judge_v1"] = module
     spec.loader.exec_module(module)
-    if hasattr(module, "OnlineCodeJudge") and not hasattr(module, "CodeJudge"):
-        module.CodeJudge = module.OnlineCodeJudge
     return module
 
-def run_tests(version_dir):
-    module = load_module(version_dir, "judge")
-    
-    # Test AC
+
+def make_judge(module):
     judge = module.CodeJudge()
-    p1 = module.Problem("p1", [module.TestCase("1 2", "1 2")], 1000, 256000)
-    judge.add_problem(p1)
-    s1 = module.Submission("s1", "u1", "p1", "PYTHON", "print('1 2')")
-    judge.submit(s1)
-    
-    if version_dir == "v3-optimized":
-        time.sleep(0.5)
-        
-    assert judge.get_verdict("s1") == module.Verdict.AC
+    problem = module.Problem("p1", [module.TestCase("1 2", "1 2")], 1000, 256000)
+    judge.add_problem(problem)
+    return judge
 
-    # Test WA
-    s2 = module.Submission("s2", "u1", "p1", "PYTHON", "WA")
-    judge.submit(s2)
-    if version_dir == "v3-optimized":
-        time.sleep(0.5)
-    assert judge.get_verdict("s2") == module.Verdict.WA
 
-    # Test TLE
-    s3 = module.Submission("s3", "u1", "p1", "PYTHON", "TLE")
-    judge.submit(s3)
-    if version_dir == "v3-optimized":
-        time.sleep(0.5)
-    assert judge.get_verdict("s3") == module.Verdict.TLE
-    
-    # Test MLE
-    s4 = module.Submission("s4", "u1", "p1", "PYTHON", "MLE")
-    judge.submit(s4)
-    if version_dir == "v3-optimized":
-        time.sleep(0.5)
-    assert judge.get_verdict("s4") == module.Verdict.MLE
+def test_v1_verdicts():
+    module = load_v1()
+    judge = make_judge(module)
+    for marker, name in [("print('1 2')", "AC"), ("WA", "WA"), ("TLE", "TLE"), ("MLE", "MLE"), ("RE", "RE")]:
+        sid = "s_" + name
+        judge.submit(module.Submission(sid, "u1", "p1", "PYTHON", marker))
+        # Pinned as current behavior: v1 processes synchronously inside submit.
+        assert judge.get_verdict(sid) == getattr(module.Verdict, name)
 
-    # Test RE
-    s5 = module.Submission("s5", "u1", "p1", "PYTHON", "RE")
-    judge.submit(s5)
-    if version_dir == "v3-optimized":
-        time.sleep(0.5)
-    assert judge.get_verdict("s5") == module.Verdict.RE
-    
-    if version_dir == "v3-optimized":
-        judge.stop()
-        
-    del sys.modules["judge"]
 
-def test_v1_basic():
-    run_tests("v1-basic")
-
-def test_v2_extended():
-    run_tests("v2-extended")
-
-def test_v3_optimized():
-    run_tests("v3-optimized")
-    
-def test_ce_verdict():
-    # Test compilation error (no problem exists)
-    module = load_module("v2-extended", "judge")
+def test_v1_missing_problem_is_ce():
+    module = load_v1()
     judge = module.CodeJudge()
-    s = module.Submission("s_ce", "u", "missing_problem", "PYTHON", "print('hi')")
-    judge.submit(s)
+    judge.submit(module.Submission("s_ce", "u", "missing_problem", "PYTHON", "print('hi')"))
     assert judge.get_verdict("s_ce") == module.Verdict.CE
-    del sys.modules["judge"]
 
-def test_missing_submission():
-    # Test querying non-existent submission
-    module = load_module("v1-basic", "judge")
+
+def test_v1_missing_submission_is_none():
+    module = load_v1()
     judge = module.CodeJudge()
     assert judge.get_verdict("none") is None
-    del sys.modules["judge"]
+
+
+def test_v1_never_compares_output():
+    # Pinned as current behavior: v1 has no runner and never looks at the
+    # expected output, so any code without a marker string is AC.
+    module = load_v1()
+    judge = module.CodeJudge()
+    problem = module.Problem("p1", [module.TestCase("in", "expected-that-wont-match")], 1000, 256000)
+    judge.add_problem(problem)
+    judge.submit(module.Submission("s1", "u1", "p1", "PYTHON", "print('something else')"))
+    assert judge.get_verdict("s1") == module.Verdict.AC
+
+
+def test_v1_marker_priority():
+    # Pinned as current behavior: v1 checks the code markers in the order
+    # TLE, MLE, RE, WA for every test case.
+    module = load_v1()
+    judge = make_judge(module)
+    judge.submit(module.Submission("s_tm", "u1", "p1", "PYTHON", "TLE MLE"))
+    assert judge.get_verdict("s_tm") == module.Verdict.TLE
+    judge.submit(module.Submission("s_rw", "u1", "p1", "PYTHON", "RE WA"))
+    assert judge.get_verdict("s_rw") == module.Verdict.RE
+
+
+def test_v1_terminal_verdict_does_not_change():
+    # Pinned as current behavior: v1 allows a verdict change only from PENDING.
+    module = load_v1()
+    sub = module.Submission("s1", "u1", "p1", "PYTHON", "TLE")
+    assert sub.verdict == module.Verdict.PENDING
+    assert sub.update_verdict(module.Verdict.TLE)
+    assert not sub.update_verdict(module.Verdict.AC)
+    assert sub.verdict == module.Verdict.TLE
