@@ -22,3 +22,10 @@ These follow-ups probe whether the design survives contact with changing data:
 - A viral trend is a feature-freshness problem first: real-time features must reflect the surge within one streaming window, or the ranker keeps serving yesterday's popularity.
 - Continuous evaluation needs a held-out metric that is immune to the system's own feedback loop, which is why offline wins from retraining must be confirmed by online A/B before full rollout.
 - Feature drift detection compares the live feature distributions against the training distributions; drift in a high-weight feature is a page-worthy event, not a dashboard footnote.
+
+### Additional follow-ups
+
+Two more probes interviewers reach for after the core design is on the table.
+
+- **"How do you keep online features consistent with what training saw?"** Strong answer: the online store serves the same feature definitions the offline pipeline materializes, and point-in-time joins guarantee that training rows reflect only what was knowable at event time; the trade-off to name is the added storage and pipeline complexity of time-travel snapshots.
+- **"What happens when the LLM reranker times out?"** Strong answer: reranking is an optional final stage, so the fallback is to serve the ranker's original ordering directly; the trade-off is losing explainability and personalized ordering for that request while still staying inside its latency budget.
