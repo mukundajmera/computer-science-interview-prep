@@ -58,6 +58,40 @@ class TestV2ExtendedParkingLot(unittest.TestCase):
         self.assertIsNotNone(lot.reserve_spot("VIP-001", self.mod.VehicleType.CAR))
         self.assertIsNone(lot.reserve_spot("VIP-002", self.mod.VehicleType.CAR))
 
+    def test_reserve_twice_same_plate(self):
+        # Pinned as current behavior: reserve_spot does not check for an
+        # existing reservation on the plate. A second reserve hands out a
+        # second spot and overwrites the mapping; the first spot stays
+        # reserved (leaked) and the plate parks in the second spot.
+        lot = self.make_lot()
+        first = lot.reserve_spot("VIP-001", self.mod.VehicleType.CAR)
+        second = lot.reserve_spot("VIP-001", self.mod.VehicleType.CAR)
+        self.assertIsNotNone(first)
+        self.assertIsNotNone(second)
+        self.assertNotEqual(first.spot_id, second.spot_id)
+
+        ticket = lot.park_vehicle(self.mod.Car("VIP-001"))
+        self.assertEqual(ticket.spot.spot_id, second.spot_id)
+        self.assertTrue(first.is_reserved)
+
+    def test_reservation_cleared_on_park(self):
+        # Pinned as current behavior: parking a reserved plate deletes the
+        # reservation, so the plate can reserve again afterwards, and a
+        # later re-park (after unpark) is a regular, non-reservation park.
+        lot = self.make_lot()
+        lot.reserve_spot("VIP-001", self.mod.VehicleType.CAR)
+        ticket = lot.park_vehicle(self.mod.Car("VIP-001"))
+        self.assertTrue(ticket.is_reservation)
+        again = lot.reserve_spot("VIP-001", self.mod.VehicleType.CAR)
+        self.assertIsNotNone(again)
+
+        lot2 = self.make_lot()
+        lot2.reserve_spot("VIP-002", self.mod.VehicleType.CAR)
+        first_park = lot2.park_vehicle(self.mod.Car("VIP-002"))
+        lot2.unpark_vehicle(first_park)
+        second_park = lot2.park_vehicle(self.mod.Car("VIP-002"))
+        self.assertFalse(second_park.is_reservation)
+
     def test_vip_parks_in_reserved_spot(self):
         """VIP should park in reserved spot"""
         lot = self.make_lot()

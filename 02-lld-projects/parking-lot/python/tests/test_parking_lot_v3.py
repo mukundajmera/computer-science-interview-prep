@@ -35,6 +35,11 @@ class TestV3ConcurrentParkingLot(unittest.TestCase):
     def tearDown(self):
         self.mod.ParkingLot.reset_instance()
 
+    def make_lot(self):
+        lot = self.mod.ParkingLot.get_instance()
+        lot.add_floor(5, 10, 5)
+        return lot
+
     def test_concurrent_parking(self):
         """Multiple threads should be able to park concurrently"""
         lot = self.mod.ParkingLot.get_instance()
@@ -116,13 +121,18 @@ class TestV3ConcurrentParkingLot(unittest.TestCase):
     def test_concurrent_get_instance_returns_one_lot(self):
         # Pinned as current behavior: singleton creation is guarded by
         # _create_lock, so racing get_instance calls share one object.
+        # The calls themselves race (released together by the barrier);
+        # only the list append is serialized.
         self.mod.ParkingLot.reset_instance()
         lots = []
-        lock = threading.Lock()
+        append_lock = threading.Lock()
+        barrier = threading.Barrier(10)
 
         def getter():
-            with lock:
-                lots.append(self.mod.ParkingLot.get_instance())
+            barrier.wait()
+            lot = self.mod.ParkingLot.get_instance()
+            with append_lock:
+                lots.append(lot)
 
         threads = [threading.Thread(target=getter) for _ in range(10)]
         for t in threads:
@@ -134,6 +144,31 @@ class TestV3ConcurrentParkingLot(unittest.TestCase):
         first = lots[0]
         for other in lots:
             self.assertIs(first, other)
+
+    def test_find_vehicle_returns_none_after_unpark(self):
+        # Pinned as current behavior: unpark removes the plate from
+        # _vehicle_to_spot, so find_vehicle finds nothing afterwards.
+        lot = self.make_lot()
+        ticket = lot.park_vehicle(self.mod.Car("C-001"))
+        self.assertIsNotNone(lot.find_vehicle("C-001"))
+        lot.unpark_vehicle(ticket)
+        self.assertIsNone(lot.find_vehicle("C-001"))
+
+    def test_park_none_raises(self):
+        # Pinned as current behavior: parking None raises ValueError.
+        lot = self.make_lot()
+        with self.assertRaises(ValueError):
+            lot.park_vehicle(None)
+
+    def test_rejected_duplicate_park_keeps_available_count(self):
+        # Pinned as current behavior: a duplicate park is rejected with the
+        # spot rolled back, so the available count is unchanged.
+        lot = self.make_lot()
+        ticket = lot.park_vehicle(self.mod.Car("C-001"))
+        self.assertIsNotNone(ticket)
+        before = lot.get_available_spots(self.mod.VehicleType.CAR)
+        self.assertIsNone(lot.park_vehicle(self.mod.Car("C-001")))
+        self.assertEqual(lot.get_available_spots(self.mod.VehicleType.CAR), before)
 
     def test_v3_has_no_reservations_or_payments(self):
         # Pinned as current behavior: v3 grew from v1 and lacks the v2
