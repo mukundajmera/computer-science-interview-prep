@@ -26,6 +26,10 @@ Use this rubric to evaluate a candidate's system design for an LLM Inference Ser
 | **Okay (3-4)** | Understands KV cache fragmentation. Mentions paging or block-based allocation conceptually. |
 | **Strong (5)** | Explicitly designs a Block Manager with block tables (PagedAttention). Discusses prefix caching (RadixTree) to eliminate redundant pre-fill for shared prompts. |
 
+### Worked example: VRAM budgeting
+
+A strong answer budgets VRAM explicitly: a 70B model in FP16 needs about 140 GB for weights alone (70B x 2 bytes), so it cannot fit on one 80 GB GPU and needs tensor parallelism before any KV cache exists; across 2 GPUs that is about 70 GB of weights per GPU, leaving under 10 GB per GPU for the KV pool after runtime reserves. A weak answer equates nominal VRAM with usable KV space, which the constraints section explicitly forbids.
+
 ## 4. Latency Optimization & Streaming (15%)
 
 | Level | Description |

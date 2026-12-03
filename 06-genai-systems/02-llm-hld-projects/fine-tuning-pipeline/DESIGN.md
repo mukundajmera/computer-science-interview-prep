@@ -39,6 +39,24 @@ stateDiagram-v2
     Evaluating --> Registered
 ```
 
+### Component Responsibilities
+
+- **Control Plane:** owns the job lifecycle (Queued -> Training -> Evaluating -> Registered, per the state machine) and enforces tenant budgets at admission.
+- **Scheduler:** queues by priority and binds jobs to GPUs; per-tenant fair sharing keeps one tenant's backlog from starving the others.
+- **Trainer nodes:** run LoRA optimization and write periodic checkpoints, so a node failure resumes from the last snapshot instead of restarting.
+- **Eval Gate:** blocks registration of adapters that fail evaluation and notifies the tenant.
+- **Registry:** stores versioned adapter artifacts; serving hot-swaps versions without restarting the base model, and rollback restores the prior version.
+
+### Worked Numbers
+
+LoRA's size advantage drives the serving design: a 10-50 MB adapter against a multi-GB base model means one GPU can hold many adapters in VRAM while sharing a single base model copy. With 50 MB adapters and about 10 GB of spare VRAM, roughly 200 adapters fit per GPU (10,240 MB / 50 MB = 204), so adapter capacity is rarely the binding constraint; base-model memory and compute are.
+
+### Scaling and Failure Handling
+
+- Training scales by adding trainer nodes; the scheduler is the control point, so it must stay tenant-aware as the fleet grows.
+- Checkpoint frequency trades GPU time against lost progress: hourly snapshots bound the lost work to one hour of training per failure.
+- A failed eval gate never reaches the registry, so serving only ever sees passing versions.
+
 ## INTERVIEW-GUIDE
 The following is an interview guide for the candidate.
 
