@@ -41,6 +41,15 @@ Design a quick-commerce platform backend that answers location-based item availa
 
 ---
 
+### Users and scope
+- Shoppers ask "what can reach me within the SLA" and then check out a basket; the platform answers from nearby micro-fulfillment center inventory, not the global catalog.
+- In scope: availability reads, geo resolution to nearby centers, strongly consistent reservation/decrement, order creation. Out: payments, driver routing, catalog editorial.
+
+### Example scenarios
+1. **Availability read**: 20K peak QPS hit a Redis-backed, geo-filtered availability view inside 100 ms P99; results may be slightly stale (eventual), and a stock change converges without blocking reads.
+2. **Last-unit contention**: two checkouts race for the final unit of a SKU at one center. The reservation path uses strong, versioned decrements, so exactly one order commits and the other gets an unavailable/substitute outcome - never an oversell.
+3. **Reservation degraded**: if the reservation service is impaired, the design states the degraded mode explicitly: availability reads continue from cache while order placement sheds load or pauses, instead of one shared path cascading.
+
 ## High-Level Design Outline
 
 ### Services
