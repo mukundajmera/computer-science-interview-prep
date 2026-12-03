@@ -24,6 +24,16 @@ Use this rubric to evaluate design quality and implementation thinking consisten
 - `3/5`: Identifies the need for asynchronous execution and retry limits but lacks checkpointing on failures or a unified tool gateway. Basic idempotency concepts discussed.
 - `5/5`: Elegant asynchronous, checkpoint-driven execution engine. Excellent handling of long-lived tasks, idempotent tool gateways, robust LLM schema validation, and complete audit logging.
 
+### Worked example: LLM calls per task
+
+The estimation dimension separates levels with one count: a 10-step workflow needs roughly 1 planning call plus 10 extraction calls, and a 20% retry rate on extraction adds about 2 more, so about 13 LLM calls per task. A 3-level answer quotes a call count; a 5-level answer ties it to the audit log (every call is a logged step) and to idempotency (a retried tool call reuses the same idempotency key rather than minting a new one).
+
+### What separates a 3 from a 5
+
+- **Execution:** a 3 retries failed steps; a 5 checkpoints each completed step so a retry resumes mid-workflow instead of restarting it.
+- **Tool calls:** a 3 mentions idempotency; a 5 shows the key lifecycle - generated per logical operation, stored with the step record, reused on every retry.
+- **Guardrails:** a 5 separates the planning model from the extraction model and validates extracted parameters against a JSON schema before any tool executes.
+
 ## Cross-links
 
 - [Problem statement](./PROBLEM.md)

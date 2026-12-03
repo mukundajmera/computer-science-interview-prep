@@ -23,6 +23,12 @@ The system must ensure that data curation constraints are strictly adhered to. T
 7. **Hot-swap and rollback**: Serve many adapters on one base model, switch versions without a restart, and restore the prior version on a quality regression.
 8. **Isolation and costing**: Keep each tenant's data and keys separate, and report GPU-hours per tenant.
 
+### Example Scenarios
+
+1. **Rejected at the gate:** a tenant's adapter finishes training but scores below the evaluation threshold; the pipeline refuses registration, notifies the tenant, and serving continues on the prior version.
+2. **Resume after failure:** a trainer node dies mid-job; the scheduler requeues the job and it resumes from the last checkpoint rather than restarting, so the tenant loses at most one checkpoint interval of GPU time.
+3. **Hot rollback:** a newly swapped adapter regresses answer quality in production; the platform switches traffic back to the previous version without restarting the base model.
+
 ## Out of Scope
 
 - Full fine-tuning and pre-training of the base model. This platform trains LoRA adapters only.
