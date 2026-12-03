@@ -23,3 +23,9 @@
 ## Code Quality & Design (20%)
 * [ ] **Time Abstraction**: Are time lookups abstracted or injected (e.g., passing `current_time`) to allow deterministic unit testing?
 * [ ] **Data Structure Efficiency**: Is an ordered structure (like `OrderedDict`) used to make LRU operations $O(1)$ rather than manually shifting list indices?
+
+### What separates L4 from L5
+
+- L4 wires exact match with a semantic fallback; L5 explains the cost model: the exact hash lookup is O(1) and the semantic scan is O(N) per miss, so the exact path must short-circuit before any vector math runs.
+- L5 also names the scaling boundary: the linear scan is the right choice for an in-memory exercise, and the candidate can say at what cache size an approximate nearest neighbor structure would take over.
+- L6/L7 adds the operational edges: deterministic time injection for TTL tests, tenant isolation verified on the semantic path, and validation errors raised before any similarity work begins.

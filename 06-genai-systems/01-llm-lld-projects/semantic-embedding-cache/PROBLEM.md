@@ -17,6 +17,11 @@ To eliminate redundant LLM inference (which is slow and expensive), this cache m
 * **Capacity Bounding**: The cache must not grow indefinitely. It must evict the least recently used (LRU) entries when reaching a maximum capacity.
 * **TTL Expiration**: Cache entries must expire after a configurable time-to-live (TTL).
 
+### Example Scenarios
+1. **Paraphrase hit:** "What is the capital of France?" is cached; "Tell me the capital of France" arrives with cosine similarity 0.94 against a `tau` of 0.90, so the cache returns the stored response with no model call.
+2. **Near miss:** a related but different question scores 0.87 against `tau` 0.90; the cache misses, the model is called, and the new query-embedding pair is stored for next time.
+3. **Tenant boundary:** Tenant A and Tenant B ask the identical question; B must not receive A's cached response, so each namespace keeps its own entries and the semantic scan stays inside the caller's namespace.
+
 ## 3. Constraints
 * The implementation must be entirely in-memory.
 * Do not use external vector databases or external caching services (like Redis or Pinecone).

@@ -7,6 +7,7 @@
 4. **Poor Deduplication Logic:** Returning the same document multiple times from different retrievers (e.g., dense and sparse) because chunk IDs are not merged correctly before ranking.
 5. **Inefficient Ranking:** Sorting the entire retrieval corpus instead of using O(N log K) heap-select approaches for top-k elements, leading to performance degradation on large retrieval sets.
 6. **Violating SRP in Orchestration:** Mixing the orchestrating pipeline, retriever fetching logic, and ranker ordering logic into a single monolithic class.
+7. **Re-ranking the full candidate set:** Applying an expensive cross-encoder to every retrieved document instead of only the fused top candidates. The two-stage budget (fast retrieval to K1=50, then re-rank down to K2=5) exists precisely because the re-ranker is the costly stage; running it over the full corpus erases the savings and blows the latency budget.
 
 ## Why these fail interviews
 - **Breaks Open/Closed Principle:** If a new retrieval source or reranker strategy requires modifying existing class methods rather than plugging in a new subclass, extensibility is lost.
