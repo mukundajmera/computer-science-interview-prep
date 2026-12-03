@@ -28,7 +28,7 @@ Note that PITFALLS.md item 1 writes the rule as a strict greater-than comparison
 - v3 puts ticks on a bounded queue of 100,000 entries that a worker thread drains, and sends to sinks through a pool of 4 workers. Python v3 uses `queue.Queue` and `ThreadPoolExecutor`. Java v3 uses `ArrayBlockingQueue` and a 4-thread executor.
 
 ### Failure handling
-- Dispatch location differs by language. Python v1 dispatches after it releases the cooldown lock. Java v1 dispatches inside `lastAlertTimes.compute(...)` (`AlertEngine.java` lines 21-29), so a slow sink holds that map entry while it runs.
+- Dispatch location differs by language. Python v1 dispatches after it releases the cooldown lock. Java v1 dispatches inside `lastAlertTimes.compute(...)` (`AlertEngine.java` lines 22-29), so a slow sink holds that map entry while it runs.
 - In v3, a full queue drops the tick without any signal. Python v3 `process_tick` uses `put_nowait` and ignores `queue.Full`. Java v3 calls `offer` and ignores the boolean result.
 - Both v3 implementations discard the sink future (Python `ThreadPoolExecutor` futures, Java `sinkExecutor.submit`), so a sink exception inside the pool is not reported. In Java v3 one task loops over all sinks, so an exception from one sink also skips the sinks after it in that task.
 
