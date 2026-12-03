@@ -18,6 +18,12 @@
 - **Mitigation:** Discuss debouncing, browser caching, and cancelling stale AJAX requests.
 - **Validation Signal:** Network logs show an excessive number of duplicate or overlapping API calls.
 
+## 4. Overcomplicating Real-Time Updates
+- **Failure Signal:** Building a complex streaming pipeline (Flink/Storm) to update autocomplete instantly.
+- **Root Cause:** Ignoring the business requirement that stale data is acceptable (most popular searches don't change by the second).
+- **Mitigation:** Acknowledge that a small delay (hours/days) in trending searches is a valid trade-off for simplicity and performance.
+- **Validation Signal:** Architectural complexity significantly increases without noticeable user benefit.
+
 ## 5. One Trie on One Machine
 - **Failure Signal:** The whole trie is served from a single server's memory with no distribution story.
 - **Root Cause:** Missing the sizing step: at this unit's scale the trie is ~100 GB, which exceeds one machine's practical limits, and ~48K peak QPS needs headroom a single node cannot offer.
@@ -29,9 +35,3 @@
 - **Root Cause:** Node-level caching trades memory for O(p) reads; applied blindly to every node of a ~100 GB trie it multiplies the footprint.
 - **Mitigation:** Cache top-k only on high-traffic prefixes (or cap cached nodes by frequency), and state the trade-off explicitly.
 - **Validation Signal:** The memory estimate for the cache layer is larger than the trie itself.
-
-## 4. Overcomplicating Real-Time Updates
-- **Failure Signal:** Building a complex streaming pipeline (Flink/Storm) to update autocomplete instantly.
-- **Root Cause:** Ignoring the business requirement that stale data is acceptable (most popular searches don't change by the second).
-- **Mitigation:** Acknowledge that a small delay (hours/days) in trending searches is a valid trade-off for simplicity and performance.
-- **Validation Signal:** Architectural complexity significantly increases without noticeable user benefit.

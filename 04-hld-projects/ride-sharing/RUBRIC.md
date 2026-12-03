@@ -25,7 +25,7 @@
 - **5:** Estimates drive architecture split and capacity plan.
 
 ### Estimation anchor (dimension 2)
-The unit's own assumptions: 50M riders, 5M drivers, 1M concurrent rides, and 10M+ location updates per minute - about 167K location writes per second against a far lower rate of match decisions. The 5-level signal is letting that asymmetry split the architecture: a write-heavy ingestion path optimized for the firehose, and a separate, strongly consistent assignment path where double-booking a driver is the failure to design against. A 3-level answer quotes the update rate; a 5-level answer shows which path each number belongs to and what each path's failure mode is (dropped locations vs double-assigned drivers), and and which one the strong-consistency budget is deliberately spent on, and why the other path tolerates occasional bounded loss.
+The unit's own assumptions: 50M riders, 5M drivers, 1M concurrent rides, and 10M+ location updates per minute - about 167K location writes per second against a far lower rate of match decisions. The 5-level signal is letting that asymmetry split the architecture: a write-heavy ingestion path optimized for the firehose, and a separate, strongly consistent assignment path where double-booking a driver is the failure to design against. A 3-level answer quotes the update rate; a 5-level answer shows which path each number belongs to and what each path's failure mode is (dropped locations vs double-assigned drivers), and which one the strong-consistency budget is deliberately spent on, and why the other path deliberately tolerates occasional bounded loss.
 
 ### 3. API Design
 - **1:** Vague endpoints.
