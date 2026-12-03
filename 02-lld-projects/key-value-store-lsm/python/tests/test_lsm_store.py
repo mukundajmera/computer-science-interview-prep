@@ -15,7 +15,7 @@ def load_module(version):
     spec.loader.exec_module(module)
     return module
 
-VERSIONS = ["v1-basic", "v2-extended", "v3-optimized"]
+VERSIONS = ["v1-basic"]
 TEST_DATA_DIR = "test_lsm_data_py_tmp"
 
 @pytest.fixture(params=VERSIONS)

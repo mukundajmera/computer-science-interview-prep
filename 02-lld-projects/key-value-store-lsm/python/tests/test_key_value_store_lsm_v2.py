@@ -55,3 +55,31 @@ def test_delete(store_class, test_dir):
     store.put("key1", "val1")
     store.delete("key1")
     assert store.get("key1") is None
+
+def test_alias_module_persists_flushed_and_unflushed_keys_across_a_reopen(store_class, test_dir):
+    # key_value_store_lsm.py is the v2 store under the class name KeyValueStoreLsm (the code of lsm_store.py).
+    store = store_class(test_dir, 2)
+    store.put("a", "1")
+    store.put("b", "2")  # flush
+    store.put("c", "3")  # stays in the WAL
+    reopened = store_class(test_dir, 2)
+    assert (reopened.get("a"), reopened.get("b"), reopened.get("c")) == ("1", "2", "3")
+    assert reopened.get("missing") is None
+
+
+def test_alias_module_delete_hides_a_flushed_value_after_a_reopen(store_class, test_dir):
+    store = store_class(test_dir, 2)
+    store.put("a", "1")
+    store.put("b", "2")  # flush
+    store.delete("a")
+    reopened = store_class(test_dir, 2)
+    assert reopened.get("a") is None
+    assert reopened.get("b") == "2"
+
+
+def test_alias_module_has_no_compaction_and_no_crash_hooks(store_class, test_dir):
+    store = store_class(test_dir, 2)
+    for i in range(6):
+        store.put("k%d" % i, "v")
+    assert len([f for f in os.listdir(test_dir) if f.endswith(".sst")]) == 3
+    assert not hasattr(store, "flush_crash_point")
