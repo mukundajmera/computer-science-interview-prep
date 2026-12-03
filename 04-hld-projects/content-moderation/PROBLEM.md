@@ -50,7 +50,7 @@ This project focuses on applied ML moderation architecture (classification + act
 
 ### Example scenarios
 1. **Exact vs perceptual match**: an image whose SHA-256 matches a known-bad hash blocks immediately; a perceptual near-match routes to review, because similarity is evidence, not proof.
-2. **Appeal halts automation**: an opened appeal moves the decision through its own lifecycle (`Submitted -> Under_Review -> Overridden / Upheld`) and pauses automated deletion while open.
+2. **Appeal halts automation**: an opened appeal moves the decision through its own lifecycle (`Submitted -> Under_Review -> Overridden_by_Reviewer / Upheld`) and pauses automated deletion while open.
 3. **Load check**: 1B posts/day is about 11.6K/s average and 40K/s peak (3.45x burst). With ~1% harmful prevalence, about 10M items/day are flagged; human review cannot cover that, so the ambiguous band and queue priorities decide what people see.
 
 ## API / System Interface
