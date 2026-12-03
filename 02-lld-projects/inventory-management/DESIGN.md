@@ -47,7 +47,7 @@ classDiagram
 
 ### Worked numbers (illustrative)
 
-Warehouse `W1` holds 5 units of `SKU-1` and has an alert with threshold 3. `remove_stock("SKU-1", 2)` leaves 3. The check is `qty < threshold`, so 3 does not fire. A second removal of 1 leaves 2, and the listener is called with 2. Adding 1 unit afterwards leaves 3 and does not fire. Adding nothing else and removing another unit fires again with 1, so the alert fires on every mutation while the level stays below the threshold, not only when it crosses.
+Warehouse `W1` holds 5 units of `SKU-1` and has an alert with threshold 3. `remove_stock("SKU-1", 2)` leaves 3. The check is `qty < threshold`, so 3 does not fire. A second removal of 1 leaves 2, and the listener is called with 2. Adding 1 unit afterwards leaves 3 and does not fire. Removing 1 unit again leaves 2 and fires again with 2, so the alert fires on every mutation while the level stays below the threshold, not only when it crosses.
 
 ### Components and failure handling
 
