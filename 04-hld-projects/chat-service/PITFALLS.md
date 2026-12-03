@@ -53,3 +53,18 @@ Common failure patterns for WhatsApp-like chat interviews.
 
 - Mistake: Claiming E2E and still proposing server-side full-text search/moderation on plaintext.
 - Expected: Explicitly note feature constraints and viable alternatives.
+
+## 11. Treating presence as strongly consistent
+
+- Mistake: Designing presence and last-seen as accurate-at-all-times, with synchronous writes per status flip.
+- Expected: Presence is eventual by the requirements; batch updates, tolerate staleness, and enforce privacy rules in the presence pipeline.
+
+## 12. Fan-out-on-write for very large groups with no pull fallback
+
+- Mistake: Pushing every message to every member of a huge group synchronously, so one hot group becomes a write storm.
+- Expected: Hybrid policy by group size and activity: push for small groups, pull-based catch-up channels for very large ones, throttled typing/presence events.
+
+## 13. Acking a send before persisting it
+
+- Mistake: The server acknowledges `send_message` before the durable write completes, so a crash loses an acknowledged message.
+- Expected: Persist before ack, then drain offline backlogs on reconnect without duplicates; the non-functional table's "no acknowledged message loss" depends on this order.
