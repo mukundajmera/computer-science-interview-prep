@@ -46,6 +46,10 @@ classDiagram
     SubscriptionService --> Dispatcher : triggers if threshold crossed
 ```
 
+### Scaling and failure handling
+
+v3 bounds memory per product/merchant: the ring buffer keeps a 1000-tick window with a running sum, so current price, moving average, and all-time low are O(1) reads in both languages, and the store purges by injected retention seconds on each add. Duplicate suppression is a bloom-filter pre-check (1024 bits, three MD5-derived hashes) followed by an exact window scan, so a false positive costs a scan but never drops a real tick. The rate-limited dispatcher caps notification traffic per subscription (Python default 60 seconds, Java constructor-injected), and every timer reads an injected clock, which keeps failure-path tests deterministic.
+
 ## Domain Contracts and API Boundaries
 
 The `v2-extended` and `v3-optimized` versions introduce strict domain contracts. These ensure that business rules are enforced deterministically, regardless of transport mechanisms or concurrent execution environments.
