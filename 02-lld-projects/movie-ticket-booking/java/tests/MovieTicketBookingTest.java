@@ -2,355 +2,443 @@ import org.junit.jupiter.api.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 import java.util.*;
-import java.util.concurrent.*;
 
 /**
- * Tests for Movie Ticket Booking System
+ * Tests for the v1-basic track of the movie ticket booking example.
+ * v2 and v3 have their own marker files (MovieTicketBookingV2Test and MovieTicketBookingV3Test).
+ * Compile with the v1-basic folder only: all three versions use the default package.
  */
-public class MovieTicketBookingTest {
-    
-    // ==================== V1 Basic Tests ====================
-    
-    @Nested
-    @DisplayName("V1 Basic Tests")
-    class V1BasicTests {
-        
-        @Test
-        @DisplayName("Should create movie with correct properties")
-        void testMovieCreation() {
-            Movie movie = new Movie("M1", "Avengers", 180, "Action");
-            
-            assertEquals("M1", movie.getId());
-            assertEquals("Avengers", movie.getTitle());
-            assertEquals(180, movie.getDurationMinutes());
-            assertEquals("Action", movie.getGenre());
-        }
-        
-        @Test
-        @DisplayName("Should create standard screen with correct seat layout")
-        void testScreenCreation() {
-            Screen screen = Screen.createStandardScreen("S1", "Screen 1", 1, 2, 3, 5);
-            
-            assertEquals("S1", screen.getId());
-            assertEquals("Screen 1", screen.getName());
-            assertEquals(30, screen.getCapacity()); // 6 rows * 5 seats
-            
-            List<Seat> seats = screen.getSeats();
-            // Check VIP row
-            assertEquals(SeatType.VIP, seats.get(0).getType());
-            // Check Premium rows
-            assertEquals(SeatType.PREMIUM, seats.get(5).getType());
-            // Check Regular rows
-            assertEquals(SeatType.REGULAR, seats.get(15).getType());
-        }
-        
-        @Test
-        @DisplayName("Should lock and book seats correctly")
-        void testSeatLockingAndBooking() {
-            Seat seat = new Seat("A1", "A", 1, SeatType.VIP);
-            ShowSeat showSeat = new ShowSeat(seat, 20.0);
-            
-            assertTrue(showSeat.isAvailable());
-            
-            // Lock seat
-            assertTrue(showSeat.lock("user1"));
-            assertEquals(SeatStatus.LOCKED, showSeat.getStatus());
-            assertFalse(showSeat.isAvailable());
-            
-            // Cannot lock again
-            assertFalse(showSeat.lock("user2"));
-            
-            // Book seat
-            assertTrue(showSeat.book("user1"));
-            assertEquals(SeatStatus.BOOKED, showSeat.getStatus());
-        }
-        
-        @Test
-        @DisplayName("Should prevent booking by wrong user")
-        void testBookingByWrongUser() {
-            Seat seat = new Seat("A1", "A", 1, SeatType.VIP);
-            ShowSeat showSeat = new ShowSeat(seat, 20.0);
-            
-            showSeat.lock("user1");
-            assertFalse(showSeat.book("user2")); // Wrong user
-            assertEquals(SeatStatus.LOCKED, showSeat.getStatus());
-        }
-        
-        @Test
-        @DisplayName("Should create show with seats from screen")
-        void testShowCreation() {
-            Movie movie = new Movie("M1", "Test", 120, "Drama");
-            Screen screen = Screen.createStandardScreen("S1", "Screen 1", 1, 1, 1, 5);
-            Show show = new Show("SH1", movie, screen, new Date());
-            
-            assertEquals(15, show.getAvailableSeats().size());
-            assertNotNull(show.getShowSeat("A1"));
-        }
-        
-        @Test
-        @DisplayName("Should lock multiple seats atomically")
-        void testMultipleSeatLocking() {
-            Movie movie = new Movie("M1", "Test", 120, "Drama");
-            Screen screen = Screen.createStandardScreen("S1", "Screen 1", 1, 1, 1, 5);
-            Show show = new Show("SH1", movie, screen, new Date());
-            
-            List<String> seatIds = Arrays.asList("A1", "A2", "A3");
-            assertTrue(show.lockSeats(seatIds, "user1"));
-            
-            // All seats should be locked
-            for (String seatId : seatIds) {
-                assertEquals(SeatStatus.LOCKED, show.getShowSeat(seatId).getStatus());
-            }
-            
-            // Cannot lock same seats again
-            assertFalse(show.lockSeats(Arrays.asList("A2", "A3"), "user2"));
-        }
-        
-        @Test
-        @DisplayName("Should calculate booking total correctly")
-        void testBookingTotal() {
-            Movie movie = new Movie("M1", "Test", 120, "Drama");
-            Screen screen = Screen.createStandardScreen("S1", "Screen 1", 1, 1, 0, 3);
-            Show show = new Show("SH1", movie, screen, new Date());
-            
-            show.lockSeats(Arrays.asList("A1", "B1"), "user1");
-            
-            List<ShowSeat> seats = Arrays.asList(
-                show.getShowSeat("A1"),
-                show.getShowSeat("B1")
-            );
-            
-            Booking booking = new Booking("BK1", show, "user1", seats);
-            
-            // VIP (20) + Premium (15) = 35
-            assertEquals(35.0, booking.getTotalAmount(), 0.01);
+class MovieTicketBookingTest {
+
+    private BookingSystem system;
+    private Show show;
+
+    @BeforeEach
+    void setUp() {
+        system = new BookingSystem();
+        show = system.createShow("SH1", movie(), Screen.createStandardScreen("S1", "Screen 1", 1, 1, 1, 3), new Date(0L));
+    }
+
+    // ---- helpers
+    private static void setField(Object target, String name, Object value) {
+        try {
+            java.lang.reflect.Field f = target.getClass().getDeclaredField(name);
+            f.setAccessible(true);
+            f.set(target, value);
+        } catch (ReflectiveOperationException e) {
+            throw new AssertionError(e);
         }
     }
-    
-    // ==================== V3 Concurrency Tests ====================
-    
-    @Nested
-    @DisplayName("V3 Concurrency Tests")
-    class V3ConcurrencyTests {
-        
-        @Test
-        @DisplayName("Should handle concurrent seat locking")
-        void testConcurrentSeatLocking() throws InterruptedException {
-            Movie movie = new Movie("M1", "Test", 120, "Drama");
-            Screen screen = Screen.createStandardScreen("S1", "Screen 1", 1, 0, 0, 5);
-            Show show = new Show("SH1", movie, screen, new Date());
-            
-            List<String> targetSeats = Arrays.asList("A1", "A2");
-            
-            CountDownLatch startLatch = new CountDownLatch(1);
-            CountDownLatch doneLatch = new CountDownLatch(10);
-            List<Boolean> results = new CopyOnWriteArrayList<>();
-            
-            for (int i = 0; i < 10; i++) {
-                final String userId = "user" + i;
-                new Thread(() -> {
-                    try {
-                        startLatch.await();
-                        boolean locked = show.lockSeats(targetSeats, userId);
-                        results.add(locked);
-                    } catch (InterruptedException e) {
-                        Thread.currentThread().interrupt();
-                    } finally {
-                        doneLatch.countDown();
-                    }
-                }).start();
-            }
-            
-            startLatch.countDown(); // Start all threads
-            doneLatch.await(5, TimeUnit.SECONDS);
-            
-            // Only one should succeed
-            long successCount = results.stream().filter(r -> r).count();
-            assertEquals(1, successCount);
-        }
-        
-        @Test
-        @DisplayName("Should handle concurrent booking creation")
-        void testConcurrentBookingCreation() throws InterruptedException {
-            BookingSystem system = BookingSystem.createNewInstance(60000);
-            
-            Movie movie = new Movie("M1", "Test", 120, "Drama");
-            Screen screen = Screen.createStandardScreen("S1", "Screen 1", 1, 0, 0, 5);
-            Show show = new Show("SH1", movie, screen, new Date());
-            
-            system.addMovie(movie);
-            system.addScreen(screen);
-            system.addShow(show);
-            
-            List<String> targetSeats = Arrays.asList("A3", "A4");
-            
-            CountDownLatch startLatch = new CountDownLatch(1);
-            CountDownLatch doneLatch = new CountDownLatch(5);
-            List<Booking> bookings = new CopyOnWriteArrayList<>();
-            
-            for (int i = 0; i < 5; i++) {
-                final String userId = "user" + i;
-                new Thread(() -> {
-                    try {
-                        startLatch.await();
-                        Booking booking = system.createBooking(userId, "SH1", targetSeats);
-                        if (booking != null) {
-                            bookings.add(booking);
-                        }
-                    } catch (InterruptedException e) {
-                        Thread.currentThread().interrupt();
-                    } finally {
-                        doneLatch.countDown();
-                    }
-                }).start();
-            }
-            
-            startLatch.countDown();
-            doneLatch.await(5, TimeUnit.SECONDS);
-            
-            // Only one booking should be created
-            assertEquals(1, bookings.size());
-            
-            system.shutdown();
-        }
-        
-        @Test
-        @DisplayName("Should handle booking confirmation correctly")
-        void testBookingConfirmation() {
-            BookingSystem system = BookingSystem.createNewInstance(60000);
-            
-            Movie movie = new Movie("M1", "Test", 120, "Drama");
-            Screen screen = Screen.createStandardScreen("S1", "Screen 1", 0, 1, 0, 3);
-            Show show = new Show("SH1", movie, screen, new Date());
-            
-            system.addMovie(movie);
-            system.addScreen(screen);
-            system.addShow(show);
-            
-            Booking booking = system.createBooking("user1", "SH1", Arrays.asList("A1", "A2"));
-            assertNotNull(booking);
-            assertEquals(BookingStatus.PENDING, booking.getStatus());
-            
-            // Confirm (may fail due to simulated payment)
-            // Run multiple times to account for 5% failure rate
-            boolean confirmed = false;
-            for (int i = 0; i < 5 && !confirmed; i++) {
-                if (booking.getStatus() == BookingStatus.PENDING) {
-                    confirmed = system.confirmBooking(booking.getId(), "CREDIT_CARD");
-                }
-            }
-            
-            system.shutdown();
-        }
-        
-        @Test
-        @DisplayName("Should handle booking cancellation")
-        void testBookingCancellation() {
-            BookingSystem system = BookingSystem.createNewInstance(60000);
-            
-            Movie movie = new Movie("M1", "Test", 120, "Drama");
-            Screen screen = Screen.createStandardScreen("S1", "Screen 1", 0, 1, 0, 3);
-            Show show = new Show("SH1", movie, screen, new Date());
-            
-            system.addMovie(movie);
-            system.addScreen(screen);
-            system.addShow(show);
-            
-            Booking booking = system.createBooking("user1", "SH1", Arrays.asList("A1"));
-            assertNotNull(booking);
-            
-            // Cancel pending booking
-            assertTrue(system.cancelBooking(booking.getId(), "user1"));
-            assertEquals(BookingStatus.CANCELLED, booking.getStatus());
-            
-            // Seat should be available again
-            assertTrue(show.getShowSeat("A1").isAvailable());
-            
-            system.shutdown();
-        }
-        
-        @Test
-        @DisplayName("Should not allow cancellation by wrong user")
-        void testCancellationByWrongUser() {
-            BookingSystem system = BookingSystem.createNewInstance(60000);
-            
-            Movie movie = new Movie("M1", "Test", 120, "Drama");
-            Screen screen = Screen.createStandardScreen("S1", "Screen 1", 0, 1, 0, 3);
-            Show show = new Show("SH1", movie, screen, new Date());
-            
-            system.addMovie(movie);
-            system.addScreen(screen);
-            system.addShow(show);
-            
-            Booking booking = system.createBooking("user1", "SH1", Arrays.asList("A1"));
-            
-            // Wrong user cannot cancel
-            assertFalse(system.cancelBooking(booking.getId(), "user2"));
-            assertEquals(BookingStatus.PENDING, booking.getStatus());
-            
-            system.shutdown();
+
+    private static Object getField(Object target, String name) {
+        try {
+            java.lang.reflect.Field f = target.getClass().getDeclaredField(name);
+            f.setAccessible(true);
+            return f.get(target);
+        } catch (ReflectiveOperationException e) {
+            throw new AssertionError(e);
         }
     }
-    
-    // ==================== Integration Tests ====================
-    
-    @Nested
-    @DisplayName("Integration Tests")
-    class IntegrationTests {
-        
-        @Test
-        @DisplayName("Complete booking flow")
-        void testCompleteBookingFlow() {
-            BookingSystem system = BookingSystem.createNewInstance(60000);
-            
-            // Setup
-            Movie movie = new Movie("M1", "Avengers", 180, "Action");
-            Screen screen = Screen.createStandardScreen("S1", "Screen 1", 1, 2, 3, 8);
-            Show show = new Show("SH1", movie, screen, new Date());
-            
-            system.addMovie(movie);
-            system.addScreen(screen);
-            system.addShow(show);
-            
-            // Search movie
-            List<Movie> searchResults = system.searchMovies("Avengers");
-            assertEquals(1, searchResults.size());
-            
-            // Get shows
-            List<Show> shows = system.getShowsForMovie("M1");
-            assertEquals(1, shows.size());
-            
-            // Create booking
-            List<String> seatIds = Arrays.asList("B1", "B2", "B3");
-            Booking booking = system.createBooking("user1", "SH1", seatIds);
-            assertNotNull(booking);
-            
-            // Total = 3 * Premium ($15) = $45
-            assertEquals(45.0, booking.getTotalAmount(), 0.01);
-            
-            system.shutdown();
+
+    /** Moves a lock into the past so it counts as expired, without sleeping. */
+    private static void ageLock(ShowSeat seat, long millisAgo) {
+        setField(seat, "lockedAt", System.currentTimeMillis() - millisAgo);
+    }
+
+    private static String captureOut(Runnable r) {
+        java.io.PrintStream old = System.out;
+        java.io.ByteArrayOutputStream buf = new java.io.ByteArrayOutputStream();
+        System.setOut(new java.io.PrintStream(buf));
+        try {
+            r.run();
+        } finally {
+            System.setOut(old);
         }
-        
-        @Test
-        @DisplayName("Should get system statistics")
-        void testSystemStatistics() {
-            BookingSystem system = BookingSystem.createNewInstance(60000);
-            
-            Movie movie = new Movie("M1", "Test", 120, "Drama");
-            Screen screen = Screen.createStandardScreen("S1", "Screen 1", 1, 1, 1, 3);
-            Show show = new Show("SH1", movie, screen, new Date());
-            
-            system.addMovie(movie);
-            system.addScreen(screen);
-            system.addShow(show);
-            
-            Map<String, Object> stats = system.getSystemStats();
-            
-            assertEquals(1, stats.get("totalMovies"));
-            assertEquals(1, stats.get("totalScreens"));
-            assertEquals(1, stats.get("totalShows"));
-            
-            system.shutdown();
+        return buf.toString();
+    }
+
+    private static Movie movie() {
+        return new Movie("M1", "Avengers", 180, "Action");
+    }
+
+    private static Show show(int vip, int premium, int regular, int perRow) {
+        return new Show("SH1", movie(), Screen.createStandardScreen("S1", "Screen 1", vip, premium, regular, perRow),
+                new Date(0L));
+    }
+
+    private static List<String> ids(String... s) {
+        return new ArrayList<>(Arrays.asList(s));
+    }
+
+    // ---- entities
+    @Test
+    void movieKeepsItsProperties() {
+        Movie m = movie();
+        assertEquals("M1", m.getId());
+        assertEquals("Avengers", m.getTitle());
+        assertEquals(180, m.getDurationMinutes());
+        assertEquals("Action", m.getGenre());
+        assertEquals("Avengers (Action, 180 min)", m.toString());
+    }
+
+    @Test
+    void standardScreenLayoutFollowsRowTypes() {
+        Screen screen = Screen.createStandardScreen("S1", "Screen 1", 1, 2, 3, 5);
+        assertEquals(30, screen.getCapacity());
+        List<Seat> seats = screen.getSeats();
+        assertEquals(SeatType.VIP, seats.get(0).getType());
+        assertEquals(SeatType.PREMIUM, seats.get(5).getType());
+        assertEquals(SeatType.PREMIUM, seats.get(14).getType());
+        assertEquals(SeatType.REGULAR, seats.get(15).getType());
+        assertEquals("A1", seats.get(0).getId());
+        assertEquals("F5", seats.get(29).getId());
+    }
+
+    @Test
+    void screenGetSeatsReturnsACopy() {
+        Screen screen = Screen.createStandardScreen("S1", "Screen 1", 1, 0, 0, 2);
+        screen.getSeats().clear();
+        assertEquals(2, screen.getSeats().size());
+    }
+
+    @Test
+    void screenWithNoRowsIsEmpty() {
+        assertEquals(0, Screen.createStandardScreen("S1", "Empty", 0, 0, 0, 5).getCapacity());
+    }
+
+    @Test
+    void seatTypeBasePrices() {
+        assertEquals(10.0, SeatType.REGULAR.getBasePrice(), 0.001);
+        assertEquals(15.0, SeatType.PREMIUM.getBasePrice(), 0.001);
+        assertEquals(20.0, SeatType.VIP.getBasePrice(), 0.001);
+    }
+
+    @Test
+    void showSeatLockThenBook() {
+        ShowSeat ss = new ShowSeat(new Seat("A1", "A", 1, SeatType.VIP), 20.0);
+        assertTrue(ss.isAvailable());
+        assertTrue(ss.lock("user1"));
+        assertEquals(SeatStatus.LOCKED, ss.getStatus());
+        assertFalse(ss.isAvailable());
+        assertFalse(ss.lock("user2"));
+        assertTrue(ss.book("user1"));
+        assertEquals(SeatStatus.BOOKED, ss.getStatus());
+    }
+
+    @Test
+    void wrongUserCannotBookALockedSeat() {
+        ShowSeat ss = new ShowSeat(new Seat("A1", "A", 1, SeatType.VIP), 20.0);
+        ss.lock("user1");
+        assertFalse(ss.book("user2"));
+        assertEquals(SeatStatus.LOCKED, ss.getStatus());
+    }
+
+    @Test
+    void cannotBookAnUnlockedSeat() {
+        ShowSeat ss = new ShowSeat(new Seat("A1", "A", 1, SeatType.VIP), 20.0);
+        assertFalse(ss.book("user1"));
+        assertEquals(SeatStatus.AVAILABLE, ss.getStatus());
+    }
+
+    @Test
+    void bookedSeatCannotBeLockedAgain() {
+        ShowSeat ss = new ShowSeat(new Seat("A1", "A", 1, SeatType.VIP), 20.0);
+        ss.lock("u1");
+        ss.book("u1");
+        assertFalse(ss.lock("u2"));
+    }
+
+    @Test
+    void lockWithANullUserSucceedsAndThenBookThrows() {
+        // Pinned as current behavior: v1 does not validate the user, and book() calls lockedBy.equals.
+        ShowSeat ss = new ShowSeat(new Seat("A1", "A", 1, SeatType.VIP), 20.0);
+        assertTrue(ss.lock(null));
+        assertThrows(NullPointerException.class, () -> ss.book("u1"));
+    }
+
+    @Test
+    void lockExpiresAfterTenMinutes() {
+        ShowSeat ss = new ShowSeat(new Seat("A1", "A", 1, SeatType.VIP), 20.0);
+        ss.lock("u1");
+        ageLock(ss, 9L * 60 * 1000);
+        assertFalse(ss.isAvailable());
+        ageLock(ss, 10L * 60 * 1000 + 5000);
+        assertTrue(ss.isLockExpired());
+        assertTrue(ss.isAvailable());
+        assertNull(ss.getLockedBy());
+    }
+
+    @Test
+    void expiredLockCanBeTakenByAnotherUser() {
+        ShowSeat ss = new ShowSeat(new Seat("A1", "A", 1, SeatType.VIP), 20.0);
+        ss.lock("u1");
+        ageLock(ss, 11L * 60 * 1000);
+        assertTrue(ss.lock("u2"));
+        assertEquals("u2", ss.getLockedBy());
+    }
+
+    @Test
+    void bookDoesNotCheckLockExpiry() {
+        // Pinned as current behavior: book() trusts the LOCKED status, so a stale lock still books.
+        ShowSeat ss = new ShowSeat(new Seat("A1", "A", 1, SeatType.VIP), 20.0);
+        ss.lock("u1");
+        ageLock(ss, 60L * 60 * 1000);
+        assertTrue(ss.book("u1"));
+    }
+
+    @Test
+    void showSeatStringMarks() {
+        ShowSeat ss = new ShowSeat(new Seat("A1", "A", 1, SeatType.VIP), 20.0);
+        assertEquals("A1[ ]", ss.toString());
+        ss.lock("u");
+        assertEquals("A1[L]", ss.toString());
+        ss.book("u");
+        assertEquals("A1[X]", ss.toString());
+    }
+
+    // ---- show
+    @Test
+    void showHasOneShowSeatPerScreenSeatAtBasePrice() {
+        Show s = show(1, 1, 1, 5);
+        assertEquals(15, s.getAvailableSeats().size());
+        assertEquals(20.0, s.getShowSeat("A1").getPrice(), 0.001);
+        assertEquals(15.0, s.getShowSeat("B1").getPrice(), 0.001);
+        assertEquals(10.0, s.getShowSeat("C1").getPrice(), 0.001);
+        assertNull(s.getShowSeat("Z9"));
+    }
+
+    @Test
+    void lockSeatsIsAllOrNothing() {
+        Show s = show(1, 1, 1, 5);
+        assertTrue(s.lockSeats(ids("A1", "A2", "A3"), "user1"));
+        for (String id : ids("A1", "A2", "A3")) {
+            assertEquals(SeatStatus.LOCKED, s.getShowSeat(id).getStatus());
+        }
+        assertFalse(s.lockSeats(ids("A4", "A2"), "user2"));
+        assertEquals(SeatStatus.AVAILABLE, s.getShowSeat("A4").getStatus());
+    }
+
+    @Test
+    void lockSeatsWithAnUnknownSeatLocksNothing() {
+        Show s = show(1, 0, 0, 3);
+        assertFalse(s.lockSeats(ids("A1", "Z9"), "u1"));
+        assertTrue(s.getShowSeat("A1").isAvailable());
+    }
+
+    @Test
+    void unlockSeatsIgnoresUnknownIds() {
+        Show s = show(1, 0, 0, 3);
+        s.lockSeats(ids("A1"), "u1");
+        s.unlockSeats(ids("A1", "Z9"));
+        assertTrue(s.getShowSeat("A1").isAvailable());
+    }
+
+    @Test
+    void bookSeatsCanBookSomeAndThenFail() {
+        // Pinned as current behavior: v1 books seat by seat, so a failure part way leaves earlier seats BOOKED.
+        Show s = show(1, 0, 0, 3);
+        s.lockSeats(ids("A1"), "u1");
+        s.lockSeats(ids("A2"), "u2");
+        assertFalse(s.bookSeats(ids("A1", "A2"), "u1"));
+        assertEquals(SeatStatus.BOOKED, s.getShowSeat("A1").getStatus());
+        assertEquals(SeatStatus.LOCKED, s.getShowSeat("A2").getStatus());
+    }
+
+    @Test
+    void displaySeatsPrintsOneLinePerRow() {
+        Show s = show(1, 1, 0, 2);
+        String out = captureOut(s::displaySeats);
+        assertTrue(out.contains("A: A1[ ] A2[ ] (VIP)"));
+        assertTrue(out.contains("B: B1[ ] B2[ ] (PREMIUM)"));
+        assertTrue(out.contains("Legend: [ ] = Available, [L] = Locked, [X] = Booked"));
+    }
+
+    // ---- booking
+    @Test
+    void bookingTotalIsTheSumOfSeatPrices() {
+        Show s = show(1, 1, 0, 3);
+        s.lockSeats(ids("A1", "B1"), "user1");
+        Booking b = new Booking("BK1", s, "user1", Arrays.asList(s.getShowSeat("A1"), s.getShowSeat("B1")));
+        assertEquals(35.0, b.getTotalAmount(), 0.01);
+        assertEquals(BookingStatus.PENDING, b.getStatus());
+    }
+
+    @Test
+    void bookingCancelUnlocksItsSeats() {
+        Show s = show(1, 0, 0, 3);
+        s.lockSeats(ids("A1"), "u1");
+        Booking b = new Booking("BK1", s, "u1", Arrays.asList(s.getShowSeat("A1")));
+        b.cancel();
+        assertEquals(BookingStatus.CANCELLED, b.getStatus());
+        assertTrue(s.getShowSeat("A1").isAvailable());
+    }
+
+    @Test
+    void bookingGetSeatsExposesTheInternalList() {
+        // Pinned as current behavior: v1 returns the list itself, v3 returns a copy.
+        Show s = show(1, 0, 0, 3);
+        s.lockSeats(ids("A1"), "u1");
+        Booking b = new Booking("BK1", s, "u1", new ArrayList<>(Arrays.asList(s.getShowSeat("A1"))));
+        b.getSeats().clear();
+        assertEquals(0, b.getSeats().size());
+    }
+
+    @Test
+    void bookingCopiesTheSeatListItWasGiven() {
+        Show s = show(1, 0, 0, 3);
+        s.lockSeats(ids("A1"), "u1");
+        List<ShowSeat> given = new ArrayList<>(Arrays.asList(s.getShowSeat("A1")));
+        Booking b = new Booking("BK1", s, "u1", given);
+        given.clear();
+        assertEquals(1, b.getSeats().size());
+    }
+
+    @Test
+    void bookingStringListsMovieSeatsAndTotal() {
+        Show s = show(1, 0, 0, 3);
+        s.lockSeats(ids("A1"), "u1");
+        String text = new Booking("BK1", s, "u1", Arrays.asList(s.getShowSeat("A1"))).toString();
+        assertTrue(text.contains("Booking #BK1"));
+        assertTrue(text.contains("Movie: Avengers"));
+        assertTrue(text.contains("Total: $20.00"));
+        assertTrue(text.contains("Status: PENDING"));
+    }
+
+    // ---- system
+    @Test
+    void createShowRegistersTheShow() {
+        assertSame(show, system.getShow("SH1"));
+        assertNull(system.getShow("nope"));
+    }
+
+    @Test
+    void getShowsForMovieFiltersByMovie() {
+        Movie other = new Movie("M2", "Other", 90, "Drama");
+        system.createShow("SH2", other, show.getScreen(), new Date(0L));
+        assertEquals(1, system.getShowsForMovie("M1").size());
+        assertEquals(1, system.getShowsForMovie("M2").size());
+        assertEquals(0, system.getShowsForMovie("none").size());
+    }
+
+    @Test
+    void movieAndScreenLookup() {
+        system.addMovie(movie());
+        system.addScreen(show.getScreen());
+        assertEquals("Avengers", system.getMovie("M1").getTitle());
+        assertEquals(1, system.getAllMovies().size());
+        assertEquals("Screen 1", system.getScreen("S1").getName());
+        assertNull(system.getMovie("x"));
+        assertNull(system.getScreen("x"));
+    }
+
+    @Test
+    void createBookingNeedsSeatsAlreadyLockedByTheSameUser() {
+        assertNull(system.createBooking("SH1", ids("A1"), "u1"));
+        assertTrue(system.lockSeats("SH1", ids("A1"), "u1"));
+        assertNull(system.createBooking("SH1", ids("A1"), "u2"));
+        Booking b = system.createBooking("SH1", ids("A1"), "u1");
+        assertEquals("BK1", b.getId());
+        assertEquals(20.0, b.getTotalAmount(), 0.001);
+    }
+
+    @Test
+    void createBookingFailsForUnknownShowOrSeat() {
+        assertNull(system.createBooking("nope", ids("A1"), "u1"));
+        system.lockSeats("SH1", ids("A1"), "u1");
+        assertNull(system.createBooking("SH1", ids("A1", "Z9"), "u1"));
+    }
+
+    @Test
+    void lockSeatsThroughTheSystemFailsForAnUnknownShow() {
+        assertFalse(system.lockSeats("nope", ids("A1"), "u1"));
+    }
+
+    @Test
+    void bookingIdsCountUp() {
+        system.lockSeats("SH1", ids("A1", "A2"), "u1");
+        assertEquals("BK1", system.createBooking("SH1", ids("A1"), "u1").getId());
+        assertEquals("BK2", system.createBooking("SH1", ids("A2"), "u1").getId());
+    }
+
+    @Test
+    void confirmBookingBooksTheSeats() {
+        system.lockSeats("SH1", ids("A1"), "u1");
+        Booking b = system.createBooking("SH1", ids("A1"), "u1");
+        assertTrue(system.confirmBooking(b.getId()));
+        assertEquals(BookingStatus.CONFIRMED, b.getStatus());
+        assertEquals(SeatStatus.BOOKED, show.getShowSeat("A1").getStatus());
+    }
+
+    @Test
+    void confirmTwiceFailsTheSecondTime() {
+        system.lockSeats("SH1", ids("A1"), "u1");
+        Booking b = system.createBooking("SH1", ids("A1"), "u1");
+        assertTrue(system.confirmBooking(b.getId()));
+        assertFalse(system.confirmBooking(b.getId()));
+    }
+
+    @Test
+    void confirmUnknownBookingIsFalse() {
+        assertFalse(system.confirmBooking("BK99"));
+    }
+
+    @Test
+    void confirmFailsAfterTheLockWasReleased() {
+        system.lockSeats("SH1", ids("A1"), "u1");
+        Booking b = system.createBooking("SH1", ids("A1"), "u1");
+        show.unlockSeats(ids("A1"));
+        assertFalse(system.confirmBooking(b.getId()));
+        assertEquals(BookingStatus.PENDING, b.getStatus());
+    }
+
+    @Test
+    void cancelFreesTheSeatsAndHasNoOwnerCheck() {
+        // Pinned as current behavior: v1 cancelBooking takes only a booking id.
+        system.lockSeats("SH1", ids("A1"), "u1");
+        Booking b = system.createBooking("SH1", ids("A1"), "u1");
+        assertTrue(system.cancelBooking(b.getId()));
+        assertEquals(BookingStatus.CANCELLED, b.getStatus());
+        assertTrue(show.getShowSeat("A1").isAvailable());
+    }
+
+    @Test
+    void cancelUnknownBookingIsFalse() {
+        assertFalse(system.cancelBooking("BK99"));
+    }
+
+    @Test
+    void cancelAfterConfirmFreesABookedSeat() {
+        // Pinned as current behavior: v1 lets a confirmed booking be cancelled and the BOOKED seat becomes AVAILABLE.
+        system.lockSeats("SH1", ids("A1"), "u1");
+        Booking b = system.createBooking("SH1", ids("A1"), "u1");
+        system.confirmBooking(b.getId());
+        assertTrue(system.cancelBooking(b.getId()));
+        assertEquals(SeatStatus.AVAILABLE, show.getShowSeat("A1").getStatus());
+    }
+
+    @Test
+    void getBookingLookup() {
+        system.lockSeats("SH1", ids("A1"), "u1");
+        Booking b = system.createBooking("SH1", ids("A1"), "u1");
+        assertSame(b, system.getBooking(b.getId()));
+        assertNull(system.getBooking("BK99"));
+    }
+
+    @Test
+    void displayShowsReportsAvailableSeatCounts() {
+        String out = captureOut(() -> system.displayShows("M1"));
+        assertTrue(out.contains("9 seats available"));
+        String none = captureOut(() -> system.displayShows("none"));
+        assertTrue(none.contains("No shows available for this movie"));
+    }
+
+    @Test
+    void v1HasNoSearchStatsOrSingletonApi() {
+        for (String name : new String[] {"searchMovies", "getSystemStats", "createNewInstance", "getInstance",
+                "shutdown", "getUserBookings", "addShow"}) {
+            for (java.lang.reflect.Method m : BookingSystem.class.getDeclaredMethods()) {
+                assertFalse(m.getName().equals(name));
+            }
         }
     }
 }
