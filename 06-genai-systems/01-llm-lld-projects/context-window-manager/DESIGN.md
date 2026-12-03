@@ -77,6 +77,10 @@ The core controller.
 - **`compile`**: Executes eviction, executes reordering, and returns a finalized list of strings ready to be passed to a message builder or API client.
 - **`cancel`**: Sets an internal flag (`is_cancelled`) to abort any ongoing assembly or eviction processes mid-flight, satisfying the cancellation fixture.
 
+### Worked example: eviction and the summarization hook
+
+With a `total_budget` of 8,000 tokens and `soft_limit_ratio` 0.8, `requires_summarization` fires once `Priority.HISTORY` segments pass 6,400 tokens (8,000 x 0.8). If registered segments total 9,500 tokens with 2,000 in the history tier, `_evict_to_fit` drops lowest-tier segments until the cached total is at most 8,000, removing 1,500 tokens of history first. If `SYSTEM` plus `USER_QUERY` alone exceed 8,000, the manager raises `ContextOverflowError` instead of trimming mandatory content. Because `ContextSegment` caches `token_count` at construction, each eviction pass is O(segments) with no re-tokenization.
+
 ## Unsupported Guarantees
 
 Because this is an offline Python-first simulation intended for structural and architectural evaluation, the design explicitly lacks support for several production-grade guarantees:

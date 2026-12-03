@@ -27,6 +27,15 @@ This rubric evaluates the candidate's structural design and deterministic logic 
 
 **Assessment:** The candidate anticipates absolute failure edges and implements defensive boundary testing, ensuring the framework would not accidentally leak or bypass foundational safety rules under impossible constraints.
 
+### What Separates Level 4 from Level 5
+
+- Level 4 proves the manager assembles and counts; Level 5 proves it decides - eviction follows strict priority order, and compilation reorders for attention rather than insertion convenience.
+- A Level 4 answer treats token estimation as a detail; a Level 5 answer injects the tokenizer so the estimate is testable offline and swappable in production.
+
+### Worked acceptance example
+
+A candidate strong at Level 5 can trace one concrete case: budget 8,000, segments totaling 9,500 with 2,000 of history. The trace ends with 1,500 history tokens evicted, the system segment at index 0, the user query at the end, and no mandatory segment touched. A Level 6 trace adds the failure branch: if system plus user query alone exceed 8,000, `compile` raises `ContextOverflowError` rather than returning a silently truncated prompt.
+
 ## Code Parity
 
 ```python
