@@ -6,6 +6,30 @@ The FSM Engine utilizes the Builder Pattern to construct the state transitions a
 
 We utilize the Observer Pattern to push transition notifications via `StateChangeListener`.
 
+### Components and responsibilities
+
+`StateMachineBuilder` assembles the tables. `StateMachine` holds the states by name, the transitions grouped by from-state, and a pointer to the current state. `State` holds a name, a terminal flag and its entry and exit actions. `Transition` holds the event, the destination, an optional guard and its actions. Listeners receive a notification after a successful change.
+
+### Worked trace
+
+Take states `A` (start), `B` and `C` (terminal), a transition `A -go-> B` with a guard that is true, and `B -done-> C`. `fire("go", ctx)` runs the guard, then `A.onExit`, the transition actions, moves to `B`, runs `B.onEntry`, and notifies listeners: 4 steps in that order, matching the lifecycle in `APPROACH.md`. If the guard returns false, `fire` returns false and nothing else runs. After `fire("done", ctx)` the machine is in terminal `C`, so every later `fire` returns false.
+
+### Code details for the v3 Python engine
+
+In `python/v3-optimized/state_machine.py`:
+- `fire` returns false at once if there is no current state or it is terminal (lines 26 to 27).
+- Transitions are looked up by the current state name and, if none matches, by the state's `parent` (line 60), so v3 supports parent states.
+- If an exit, transition or entry action raises, the current-state pointer is put back to the original state and the exception is raised again (lines 57 to 59). This is stronger than the plain "bubble up" text in `APPROACH.md`. Side effects of actions that already ran are not undone.
+- A notification goes out only when the global switch is on and the source state's own switch is on.
+
+### Starting the machine
+
+`start(context)` only runs the initial state's entry action; it does not fire an event. A machine built with an unknown initial name has no current state, and `fire` then returns false in the v3 Python code.
+
+### Scaling and trade-offs
+
+The tables are plain maps, so a lookup is a dictionary access plus a scan of that state's transitions. The engine keeps one mutable pointer, so concurrent `fire` calls need either one thread owning the machine or an outer lock (see `PITFALLS.md`).
+
 ## Class Diagram
 
 ```mermaid
