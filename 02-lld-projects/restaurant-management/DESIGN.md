@@ -356,14 +356,14 @@ erDiagram
 ### What ships in each version
 
 - **v1 (both languages).** Tables, menu, orders, order items, and bills. Bill math is identical: `tax = subtotal x taxRate`, `total = subtotal + tax + tip` (Java `Bill` in Restaurant.java, Python `Bill` in restaurant.py).
-- **Java v2 adds** `Reservation` with first-fit table assignment, `OrderItem.cancel()` and quantity edits for order modification, and a `splits` map on `Bill` for split payments. **Java v3 is byte-identical to Java v2** for all three source files, so nothing described as v3-only exists in Java.
-- **Python v2 is byte-identical to Python v1.** **Python v3 adds** `Reservation` (first-fit, stores `reservation_time` without comparing it), a `WaitlistEntry` deque with fit-based skip-ahead seating, `Bill.split_evenly` (rounds each share to 2 decimals, so a $64.00 total split 3 ways yields 3 x $21.33 = $63.99, one cent unallocated), and a `KitchenDisplay` queue.
-- **Concurrency.** Python v3's `KitchenDisplay` guards its queues with a `threading.Lock` and offers `take_next_order(timeout)`. Nothing else in either language synchronizes: Java's service maps are plain `HashMap`, and Python v3's `Table.try_reserve` is a check-then-set with no lock.
+- **Java v2 adds** `Reservation` with first-fit table assignment over `HashMap` order (storing the reservation even when no table fits), `OrderItem.cancel()` and quantity edits for order modification, and a `splits` map on `Bill` for split payments. **Java v3 is byte-identical to Java v2** for all three source files, so nothing described as v3-only exists in Java.
+- **Python v2 is byte-identical to Python v1.** **Python v3 adds** `Reservation` (first-fit over dict insertion order, returns None when nothing fits, stores `reservation_time` without comparing it), a `WaitlistEntry` deque with fit-based skip-ahead seating, `Bill.split_evenly` (rounds each share to 2 decimals, so a $64.00 total split 3 ways yields 3 x $21.33 = $63.99, one cent unallocated), and a `KitchenDisplay` queue.
+- **Concurrency.** Python v3's `KitchenDisplay` guards its pending, in-progress, and ready lists with a `threading.Lock` (the hand-off `queue.Queue` is self-synchronized) and offers `take_next_order(timeout)`. Nothing else in either language synchronizes: Java's service maps are plain `HashMap`, and Python v3's `Table.try_reserve` is a check-then-set with no lock.
 - **Diagram vs code.** The class diagram shows a `Kitchen` class and a `Waiter` class; neither exists in the Java or Python sources. Python v3's `KitchenDisplay` is the only kitchen code in the unit. Treat the diagram as the design target and the sources as what is implemented.
 
 ### Data flow
 
-Reservation or walk-in assigns a table (first fit by capacity), an order is opened against that table, items are added while the menu item's `available` flag is true, the order moves through PLACED to COMPLETED, and a bill is generated from the order's items with the caller-supplied tax rate. In Python v3 the order additionally flows through `KitchenDisplay.submit`, `take_next_order`, and `mark_ready`; in Java the same states are advanced by direct calls on `Order`.
+Reservation or walk-in assigns a table (first fit by capacity), an order is opened against that table, items are added while the menu item's `available` flag is true, the order moves through PLACED to COMPLETED, and a bill is generated from the order's items with the caller-supplied tax rate. In Python v3 the order additionally flows through `KitchenDisplay.submit`, `take_next_order`, and `mark_ready`; in Java the same states are advanced through the service's `updateOrderStatus`.
 
 ## Key Design Decisions
 
