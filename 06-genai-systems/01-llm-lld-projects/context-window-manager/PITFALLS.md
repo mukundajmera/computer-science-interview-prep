@@ -36,7 +36,7 @@ Calling the tokenizer on every segment inside each eviction loop iteration.
 **Counterexample:**
 Dropping the oldest or first-added segments when over budget, regardless of priority.
 **Implementation Boundary:**
-`_evict_to_fit` walks tiers from 5 (history) upward, so a RAG chunk is sacrificed before a tool definition and never before the system or user-query segments. Insertion-order eviction can silently drop the user's actual question while keeping stale history.
+`_evict_to_fit` starts at tier 5 (history) and moves down to 4 (RAG context) then 3 (tool definitions), so a RAG chunk is sacrificed before a tool definition and never before the system or user-query segments. Insertion-order eviction can silently drop the user's actual question while keeping stale history.
 
 ## Code Parity
 
