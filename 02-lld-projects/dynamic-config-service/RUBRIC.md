@@ -22,7 +22,7 @@
 
 ## Beyond L5: What a Strong Answer Adds
 - **Percentage Rollouts**: states the bucket rule exactly (MD5 over the UTF-8 bytes of `userId:flagKey`, non-negative, modulo 100) and shows that bucket 17 falls inside a 20% range, so the answer is reproducible in any language.
-- **Change Listeners**: says who owns the stale-update check. The Java `DynamicConfigService` compares versions; the Python `ConfigEngine` does not, and a strong answer notices the difference instead of assuming parity.
+- **Change Listeners**: says who owns the stale-update check. In both languages `DynamicConfigService` (`applySnapshot` / `apply_snapshot`) rejects a version that is not greater than the current one, while `ConfigEngine.update_flag` does not compare versions. A strong answer keeps the two layers apart.
 - **Correctness Invariants**: names the three evaluation invariants in `APPROACH.md` (override first, stable bucket, failure ends at the default) and has a test for each.
 - **Weak signal**: the answer calls a random draw per request a "rollout".
 

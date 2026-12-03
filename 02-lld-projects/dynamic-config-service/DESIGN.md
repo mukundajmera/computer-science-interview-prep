@@ -57,7 +57,7 @@ In the v3 Python code (`entities.py`) the bucket is the first 4 bytes of the MD5
 
 ### Code differences to know
 
-The version check and history live in the v3 Java `DynamicConfigService.java`, which rejects a snapshot whose version is not greater than the current one (lines 35 to 36). The v3 Python `config_engine.py` has no version check: `update_flag` just replaces the flag, takes an `RLock` on both reads and writes, and calls listeners on the update thread. Name both when asked about stale updates, and treat the Python engine as the simpler variant.
+The stale-version check lives in `DynamicConfigService`, not in `ConfigEngine`, in both languages. Java `applySnapshot` (`DynamicConfigService.java` lines 33 to 37) and Python `apply_snapshot` (`dynamic_config_service.py` lines 16 to 22, under an `RLock`) both return false when the new version is not greater than the current one, and both keep a history with a rollback. `ConfigEngine.update_flag` does not compare versions in either language: the Python one (`config_engine.py` lines 12 to 15) just replaces the flag. The v3 Python `ConfigEngine` also takes an `RLock` on reads and calls listeners on the update thread. When asked about stale updates, say which layer owns the check.
 
 ### Scaling and trade-offs
 
