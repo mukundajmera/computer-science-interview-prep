@@ -46,6 +46,10 @@ Design and implement a Least Recently Used (LRU) cache with O(1) time complexity
 - Cache starts empty
 - Capacity must be at least 1
 
+### Capacity rule in code
+
+A capacity below 1 is rejected in the v1 code, by `ValueError` in Python and by an exception check in Java.
+
 ---
 
 ## Sample Interactions
