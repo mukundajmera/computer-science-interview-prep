@@ -36,6 +36,17 @@ Design a crawler that starts from seed URLs, respects politeness constraints, ex
 - Geo-specific legal takedown workflows beyond crawl allow/deny policy hooks.
 - Build/deploy pipeline internals.
 
+### Worked scale anchor
+
+- 100M successful fetches/day averages about 1,157 fetches/s; with ~20% failed attempts, the system attempts about 1,389/s, and the 50K/s peak is roughly 36x average.
+- Recrawling 5% of a 2B-URL corpus daily is 100M recrawls/day, which is exactly the average fetch budget - freshness scheduling and new-URL discovery compete for the same capacity.
+- At about 100 KB per page, raw HTML grows about 10 TB/day, which is why content storage must live in object storage while metadata stays in databases.
+
+### Example scenarios
+
+1. **Retry storm on one host:** a popular domain starts timing out; per-host politeness caps and backoff keep retries inside the host's configured rate instead of amplifying the storm.
+2. **Crawler trap:** a calendar site generates infinite unique URLs; path-scope rules and near-duplicate detection stop the frontier from filling with junk.
+
 ## API / system interface
 
 

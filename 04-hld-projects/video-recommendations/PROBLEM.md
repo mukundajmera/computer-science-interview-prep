@@ -42,6 +42,17 @@ Design an “up next” video recommendation system that ranks candidate videos 
 
 This project is ranking/recommendation architecture only, not streaming delivery architecture.
 
+### Worked Scale Anchor
+
+- Requests: 1B DAU x 20 recommendation requests/day = 20B requests/day, about 231,000 average QPS and roughly 700,000 peak QPS at a 3x burst factor.
+- Catalog: 1B videos with 512-dimension float32 embeddings is about 2 TB of vector data, so scoring the full catalog per request is impossible and retrieval must be multi-stage.
+
+### Example Scenarios
+
+1. **Cold user, first session:** no history exists, so the system falls back to trending and exploration candidates instead of personalizing from nothing, and the feedback endpoint starts collecting signal from the very first served list.
+2. **Cold video, fresh upload:** a new video has no interactions; an exploration budget gives it controlled impressions so it can gather signal without tanking session quality.
+3. **Viral event burst:** traffic triples average QPS; cached rankings for common contexts and graceful degradation keep p95 inside 250 ms while the heavy ranker sheds load.
+
 ---
 
 ## API / System Interface

@@ -50,6 +50,12 @@ Design a URL shortener that converts long URLs into compact links, serves low-la
 - Billing/subscription logic.
 - Rich campaign attribution modeling.
 
+### Example Scenarios
+
+1. **Viral link burst:** a link shared by a large account goes from zero to thousands of redirects per second. The redirect path must serve it from cache; with 12,000 peak redirects/s against 120 peak creations/s, one hot key must never reach the primary store.
+2. **Custom alias collision:** two clients request the same vanity alias concurrently. Exactly one create succeeds; the loser gets a conflict response, never a silently overwritten mapping.
+3. **Steady-state math check:** 10B redirects/month averages 3,860/s and 100M creations averages 39/s. Both scale by a 3x peak factor, which is why the redirect path is cache-first while the create path can stay simple.
+
 ---
 
 ## High-Level Design Outline
