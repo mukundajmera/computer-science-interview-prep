@@ -37,7 +37,7 @@ Design a distributed unique ID generator that generates 64-bit numerical identif
 ### Example scenarios
 1. **Sequence exhaustion**: a burst asks one node for 5,000 IDs in one millisecond; the 12-bit sequence covers 4,096, so the 4,097th request blocks until the next millisecond tick. The 10K IDs/sec per-node target is far under the 4,096/ms capacity.
 2. **Small NTP step back**: the clock moves back 3 ms; the generator sleeps and retries. A 500 ms backward step instead fails fast or borrows from the sequence rather than risking duplicates.
-3. **Node death**: a generator dies; its ephemeral ZooKeeper node disappears, the worker ID is recycled to a replacement node, and the dead node's cached ID never collides because its clock+sequence state died with it.
+3. **Node death**: a generator dies; its ephemeral ZooKeeper node disappears, the worker ID is recycled to a replacement node, and IDs from the recycled worker ID are safe because wall-clock time has moved forward: they carry later timestamps than anything the dead node issued.
 
 ---
 
