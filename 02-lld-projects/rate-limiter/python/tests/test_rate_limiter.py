@@ -67,17 +67,22 @@ class TestV1TokenBucketBurstAndRejection(V1TestCase):
 
 class TestV1Refill(V1TestCase):
     def test_tokens_refill_with_elapsed_time(self):
-        # Rate 0.5 tokens/ms, so 2 tokens are due after 4 ms.
-        limiter = self.make_limiter(capacity=2, refill_per_ms=0.5)
+        # Rate 0.001 tokens/ms (1 per second): a whole token needs 1000 ms
+        # of real time, so wall-clock jitter between calls cannot add one.
+        # Capacity 3 with 2 tokens due leaves headroom, so the exact
+        # refill math (not just the cap) is asserted.
+        limiter = self.make_limiter(capacity=3, refill_per_ms=0.001)
+        self.assertTrue(limiter.allow_request("c1").allowed)
         self.assertTrue(limiter.allow_request("c1").allowed)
         self.assertTrue(limiter.allow_request("c1").allowed)
         self.assertFalse(limiter.allow_request("c1").allowed)
 
-        # Move the client's last refill time 4 ms into the past: 2 tokens
-        # are due. Deterministic, no sleeping.
+        # Move the client's last refill time 2000 ms into the past:
+        # exactly 2 tokens are due. Deterministic, no sleeping.
         state = limiter._client_states["c1"]
-        state.last_refill_time_ms -= 4
+        state.last_refill_time_ms -= 2000
 
+        self.assertEqual(limiter.get_remaining_requests("c1"), 2)
         refilled = limiter.allow_request("c1")
         self.assertTrue(refilled.allowed)
         self.assertEqual(refilled.remaining_tokens, 1)
@@ -86,7 +91,6 @@ class TestV1Refill(V1TestCase):
 
     def test_refill_is_capped_at_capacity(self):
         limiter = self.make_limiter(capacity=2, refill_per_ms=1.0)
-        state = limiter._client_states.get("c1")
         self.assertEqual(limiter.get_remaining_requests("c1"), 2)
 
         # A huge due amount still caps at capacity.

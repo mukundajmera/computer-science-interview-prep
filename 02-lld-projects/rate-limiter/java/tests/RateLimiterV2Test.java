@@ -58,7 +58,7 @@ public class RateLimiterV2Test {
         assertTrue(limiter.allowRequest("c1").isAllowed());
         assertFalse(limiter.allowRequest("c1").isAllowed());
 
-        Thread.sleep(80); // both requests leave the 60 ms window
+        Thread.sleep(100); // both requests leave the 60 ms window
 
         assertTrue(limiter.allowRequest("c1").isAllowed());
         assertTrue(limiter.allowRequest("c1").isAllowed());
@@ -66,12 +66,11 @@ public class RateLimiterV2Test {
     }
 
     @Test
-    void cleanupBoundaryIsStrictLessThan() {
+    void entriesOutsideTheWindowStopCounting() {
         // Pinned as current behavior: cleanOldEntries removes timestamps
-        // strictly older than the window start (< windowStartMs). A
-        // timestamp well inside the window still counts; one just outside
-        // does not. A 60 s window keeps the injected timestamps far from
-        // the moving boundary.
+        // older than the window start. A timestamp well inside the window
+        // still counts; one just outside does not. A 60 s window keeps
+        // the injected timestamps far from the moving boundary.
         SlidingWindowLog algorithm = new SlidingWindowLog();
         RateLimitConfig config = new RateLimitConfig(1, 0.0, 60000);
 
@@ -194,7 +193,7 @@ public class RateLimiterV2Test {
     }
 
     @Test
-    void tokenBucketStateCountsMemoryByEntries() {
+    void slidingWindowLogStateCountsMemoryByEntries() {
         // SlidingWindowLogState reports ~8 bytes per stored timestamp.
         SlidingWindowLogState state = new SlidingWindowLogState();
         assertEquals(0, state.getMemoryUsage());

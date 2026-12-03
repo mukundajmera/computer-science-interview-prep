@@ -49,7 +49,7 @@ public class RateLimiterV3Test {
         assertTrue(limiter.allowRequest("c1").isAllowed());
         assertFalse(limiter.allowRequest("c1").isAllowed());
 
-        Thread.sleep(130); // more than two windows: everything resets
+        Thread.sleep(150); // more than two windows: everything resets
 
         // Pinned: after more than two windows both counters are zero, so
         // the remaining quota is the full max again.
@@ -77,7 +77,7 @@ public class RateLimiterV3Test {
     }
 
     @Test
-    void counterIsThreadSafeUnderContention() throws InterruptedException {
+    void counterNeverUnderServesTheLimit() throws InterruptedException {
         final RateLimiter limiter = newCounterLimiter(100, 60000);
         final int threads = 8;
         final int perThread = 50;
@@ -226,7 +226,9 @@ public class RateLimiterV3Test {
 
     @Test
     void localModeUsesTheTokenBucket() {
-        RateLimitConfig config = new RateLimitConfig(2, 1000);
+        // Refill 0 tokens/sec so the burst is deterministic (no token can
+        // appear between back-to-back calls).
+        RateLimitConfig config = new RateLimitConfig(2, 0);
         RateLimiter limiter = new RateLimiter(config);
 
         assertTrue(limiter.allowRequest("c1").isAllowed());

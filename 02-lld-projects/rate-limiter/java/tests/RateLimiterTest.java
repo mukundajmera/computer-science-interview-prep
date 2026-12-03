@@ -59,8 +59,9 @@ public class RateLimiterTest {
     @Test
     void tokensRefillWithElapsedTime() {
         // Algorithm-level test so the clock can be moved deterministically:
-        // 0.5 tokens/ms (500/sec), exactly 2 tokens are due after 4 ms.
-        RateLimitConfig cfg = new RateLimitConfig(10, 500);
+        // 0.001 tokens/ms (1/sec), so a whole token needs 1000 ms of real
+        // time and wall-clock jitter between calls cannot add one.
+        RateLimitConfig cfg = new RateLimitConfig(10, 1);
         TokenBucket bucket = new TokenBucket(cfg);
         TokenBucketState state = bucket.createInitialState();
 
@@ -69,7 +70,7 @@ public class RateLimiterTest {
         }
         assertEquals(5, bucket.getRemainingTokens(state));
 
-        state.setLastRefillTimeMs(state.getLastRefillTimeMs() - 4);
+        state.setLastRefillTimeMs(state.getLastRefillTimeMs() - 2000);
 
         // 5 + 2 due = 7, well below the cap so the exact refill math shows.
         assertEquals(7, bucket.getRemainingTokens(state));
