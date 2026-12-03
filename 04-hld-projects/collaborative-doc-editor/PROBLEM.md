@@ -31,6 +31,13 @@ Design a browser-based collaborative editor where multiple users can edit the sa
 - Billions of documents total.
 - Highly skewed active-document distribution.
 
+### Users and scope
+- Up to 100 active editors per document plus readers; billions of stored documents with a highly skewed active set, so a few hot documents dominate live session load.
+
+### Example scenarios
+1. **Same-sentence collision**: two editors type into the same sentence. Both operations are accepted, transformed against each other, and both clients converge to identical text within the 100 ms P99 propagation target.
+2. **Drop and reconnect**: an editor loses connection mid-edit. On reconnect the client presents its last applied operation token, the server replays missed operations, and a snapshot plus the operation log restores state after a server restart.
+
 ### Out of Scope
 
 - Full ACL/permission matrix.
