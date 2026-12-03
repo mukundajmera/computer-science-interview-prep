@@ -41,7 +41,7 @@ public class ShoppingCartTest {
         check(cart.isEmpty(), "cart empty after removal");
         check(!cart.updateQuantity("P1", 1), "update of missing returns false");
 
-        // Pinned as current behavior: v1/v2 reject a non-positive add (v3 does not).
+        // Pinned as current behavior: v1 rejects a non-positive add (v2 and v3 do not).
         boolean threw = false;
         try {
             cart.addItem(laptop, 0);

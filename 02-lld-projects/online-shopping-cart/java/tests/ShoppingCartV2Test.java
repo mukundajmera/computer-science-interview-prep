@@ -95,6 +95,14 @@ public class ShoppingCartV2Test {
         c2.clear();
         check(c2.getAppliedCoupon() == null && c2.isEmpty(), "clear drops the coupon");
 
+        // Pinned as current behavior: v2 addItem does not reject a
+        // non-positive quantity; only v1 throws IllegalArgumentException
+        // (v2-extended/models/Cart.java addItem has no check, like v3).
+        Cart cz = new Cart("CART-4", "user1");
+        cz.addItem(new Product("P4", "Cable", 5.00, null, 0.1), 0);
+        check(cz.getItems().size() == 1 && cz.getItems().get(0).getQuantity() == 0,
+                "zero-quantity add accepted in v2");
+
         System.out.println("\nAll Shopping Cart V2 Tests PASSED! (" + passed + " checks)");
     }
 }

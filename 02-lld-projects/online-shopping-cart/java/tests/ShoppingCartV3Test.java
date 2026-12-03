@@ -104,7 +104,7 @@ public class ShoppingCartV3Test {
         check(cc.getItems().get(0).getQuantity() == 50, "concurrent quantity 50");
 
         // Pinned as current behavior: v3 addItem does not reject a
-        // non-positive quantity (v1/v2 throw IllegalArgumentException).
+        // non-positive quantity (v1 throws IllegalArgumentException, v2 and v3 do not).
         Cart cz = new Cart("CART-3", "user1");
         cz.addItem(phone, 0);
         check(cz.getItems().size() == 1 && cz.getItems().get(0).getQuantity() == 0,
