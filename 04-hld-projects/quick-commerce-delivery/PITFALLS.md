@@ -28,6 +28,22 @@ Client retries can produce duplicate orders when no idempotency key is enforced.
 
 A practical design must state what still works if reservation or geo services are degraded.
 
+## 8. Geo Resolution Only on the Browse Path
+
+Orders placed without re-resolving the nearest stocked center can route to a center that cannot fulfill them. Browse-time proximity is a cache decision; order-time proximity is a correctness decision, and the two can disagree after the user moves or a center sells out. Re-resolve (or validate) the fulfilling center inside the strongly consistent reservation step, not from the stale browse result.
+
+## 9. Ignoring the Substitute/Unavailable Contract
+
+Checkout that assumes every line is in stock breaks on the first partial basket; FR4 requires explicit substitute/unavailable outcomes per line. A candidate who never mentions partial baskets has not read the requirements; the order API should return per-line outcomes so one out-of-stock item fails only that line, not the whole order.
+
+## 10. Hot-Item Decrement Without Versioning
+
+A viral SKU at one center serializes decrements on one row; without OCC or a versioned update, retries oversell or livelock under the 1K-2K order QPS peak. The fix is a conditional decrement (compare-and-set on remaining count or row version) so exactly one of two racing checkouts commits, plus an idempotency key so a retried commit is a no-op.
+
+## 11. Serving Availability From the Transactional Store
+
+Answering 20K availability QPS from the same SQL store that owns decrements couples the read spike to the write path; availability belongs on a short-lived cache with bounded staleness and an explicit invalidation trigger on reservation events.
+
 ---
 
 ## Quick Self-Check

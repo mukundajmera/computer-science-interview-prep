@@ -33,6 +33,11 @@
 - Payment/rewards disbursement based on tournament outcome.
 - Client-side rendering logic or game client implementation.
 
+## Example Scenarios
+1. **Tie on the Top-10 boundary**: two players reach 9,800 points; the one who got there first ranks higher. The composite Redis score (integer points plus a `1.0 - fractional_time` decimal) encodes this so identical scores never fall back to lexicographic member ordering.
+2. **Redis node loss mid-tournament**: the in-memory board is rebuilt from the durable MySQL state plus the Kafka offset stream, so a crash costs recovery time, not score history.
+3. **Monthly rollover**: a tournament archives on schedule and a fresh board starts empty; players' historical standings stay queryable from the archived snapshot in the durable store.
+
 ## 🔗 Cross-links
 - [Approach](APPROACH.md)
 - [Design](DESIGN.md)

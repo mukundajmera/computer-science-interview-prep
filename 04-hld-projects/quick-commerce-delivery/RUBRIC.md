@@ -26,6 +26,9 @@
 - **3:** Gives rough availability/order QPS.
 - **5:** Quantifies read skew and hotspot implications that drive cache and partition choices.
 
+### Estimation anchor (dimension 2)
+The unit's own assumptions: 20K availability QPS vs 1K-2K order create QPS at peak - a 10-20x read skew that justifies a cached, geo-filtered read path while only the small write path pays for strong reservation. The 5-level signal is quantifying that skew and its hotspot implication (a viral SKU concentrates decrements on one center's rows) rather than reciting the two QPS numbers. It also names the 1K+ center count as the reason inventory is partitioned by center ID from the start, keeping any hotspot local to one center's partition instead of a global lock.
+
 ## 3. API Design
 
 - **1:** Vague endpoints and payloads.
