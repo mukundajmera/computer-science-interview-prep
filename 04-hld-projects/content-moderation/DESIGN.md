@@ -484,11 +484,11 @@ We accepted the trade-off of asynchronous processing to maintain system availabi
 
 ## 📌 Final Checklist
 
-- [x] Requirements and constraints captured
-- [x] Estimates tied to decisions
-- [x] APIs and entities are coherent
-- [x] Read/write paths are explicit
-- [x] Deep dive completed
-- [x] Trade-offs stated
+- [x] Requirements and constraints captured: text, image, and video moderation at 50M videos/day
+- [x] Estimates tied to decisions: frame sampling at 1 frame per second drives the chunk extraction service
+- [x] APIs and entities are coherent: uploads, moderation decisions, review queues
+- [x] Read/write paths are explicit: pipeline stages from upload to decision status
+- [x] Deep dive completed: exact versus perceptual hash matching and adversarial evasion
+- [x] Trade-offs stated: high-impact content prioritized over chronological order under spikes
 - [x] Follow-ups addressed
 - [x] Strong summary delivered

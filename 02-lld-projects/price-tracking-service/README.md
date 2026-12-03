@@ -23,11 +23,11 @@ The core types you will meet in the code are `PriceCollector`, the subscription 
 
 ## How to Study It
 
-1. Read [PROBLEM](./PROBLEM.md) first: functional requirements, non-functional requirements, core types, and the version roadmap.
-2. Read [APPROACH](./APPROACH.md) for the architectural stance: what the design optimizes for and which trade-offs it accepts.
-3. Read [DESIGN](./DESIGN.md) for the class-level structure and the contracts between components.
-4. Read [CODE-WALKTHROUGH](./CODE-WALKTHROUGH.md) last, with the code open, tracing one operation end to end.
-5. Compare the same operation across v1, v2, and v3: the differences are the interview.
+1. Read [PROBLEM](./PROBLEM.md) first: price tick ingestion, threshold alerting, and the version roadmap.
+2. Read [APPROACH](./APPROACH.md) for the architectural stance: bounded history with retention and exactly-once alerting per crossing.
+3. Read [DESIGN](./DESIGN.md) for the class-level structure: PriceCollector, the subscription evaluator, and the PriceHistoryStore.
+4. Read [CODE-WALKTHROUGH](./CODE-WALKTHROUGH.md) last, with the code open, tracing one price tick until an alert fires.
+5. Compare that tick's path across v1, v2, and v3: the differences are the interview.
 
 ## Version Progression
 

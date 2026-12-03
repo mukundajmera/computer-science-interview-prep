@@ -346,11 +346,11 @@ GET /api/v1/recommendations/model-metadata
 
 ## 10. 🚨 Common Pitfalls (Self-Check)
 
-- [x] I skipped clarifying requirements
-- [x] I did estimates that did not influence design
-- [x] I added sharding/queueing without scale justification
-- [x] I did not mention failure handling
-- [x] I did not articulate trade-offs explicitly
+- [x] I skipped clarifying the diversity and creator-discovery requirements
+- [x] I did estimates that did not influence design, quoting 20B daily requests without acting on it
+- [x] I added sharding/queueing without tying them to the 700,000 peak QPS estimate
+- [x] I did not mention failure handling for an unavailable Feature Store or Vector DB
+- [x] I did not articulate trade-offs explicitly, such as ANN recall versus exact scoring
 - [x] I left no time for summary
 
 ---
@@ -392,12 +392,12 @@ Use this closing pattern:
 
 ## 📌 Final Checklist
 
-- [x] Requirements and constraints captured
-- [x] Estimates tied to decisions
-- [x] APIs and entities are coherent
-- [x] Read/write paths are explicit
-- [x] Deep dive completed
-- [x] Trade-offs stated
+- [x] Requirements and constraints captured: relevant feeds with diversity and creator discovery for 1B DAU
+- [x] Estimates tied to decisions: a 1B-video catalog with p95 < 50 ms forces the multi-stage funnel
+- [x] APIs and entities are coherent: users, videos, embeddings, rankings
+- [x] Read/write paths are explicit: feed request, candidate generation via ANN search, ranking, interaction logging
+- [x] Deep dive completed: candidate generation through light and heavy ranking
+- [x] Trade-offs stated: ANN's 95%+ recall traded for sub-millisecond speed
 - [x] Follow-ups addressed
 - [x] Strong summary delivered
 

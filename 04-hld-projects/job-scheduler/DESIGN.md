@@ -485,12 +485,12 @@ To summarize:
 
 ## 📌 Final Checklist
 
-- [x] Requirements and constraints captured
-- [x] Estimates tied to decisions
-- [x] APIs and entities are coherent
-- [x] Read/write paths are explicit
-- [x] Deep dive completed
-- [x] Trade-offs stated
+- [x] Requirements and constraints captured: scheduled execution with at-least-once guarantees
+- [x] Estimates tied to decisions: lease windows and heartbeat intervals sized for long-running jobs
+- [x] APIs and entities are coherent: jobs, leases, workers, fencing tokens
+- [x] Read/write paths are explicit: checkout, heartbeat, completion, retry on lease expiry
+- [x] Deep dive completed: fencing tokens preventing zombie-worker writes
+- [x] Trade-offs stated: Timing Wheels versus Redis in Section 7
 - [x] Follow-ups addressed
 - [x] Strong summary delivered
 

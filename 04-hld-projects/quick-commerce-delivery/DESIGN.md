@@ -295,12 +295,12 @@ We accepted the trade-off of using eventual consistency for availability display
 
 ## 📌 Final Checklist
 
-- [x] Requirements and constraints captured
-- [x] Estimates tied to decisions
-- [x] APIs and entities are coherent
-- [x] Read/write paths are explicit
-- [x] Deep dive completed
-- [x] Trade-offs stated
+- [x] Requirements and constraints captured: SLA-bounded delivery queries and atomic inventory locking
+- [x] Estimates tied to decisions: ~231 average read QPS with 100x read skew shapes the catalog path
+- [x] APIs and entities are coherent: items, inventory, orders
+- [x] Read/write paths are explicit: availability query, order placement, inventory lock
+- [x] Deep dive completed: atomic inventory locking under concurrent orders
+- [x] Trade-offs stated: eventual consistency for availability displays, compensated on picker shortfall
 - [x] Follow-ups addressed
 - [x] Strong summary delivered
 
