@@ -3,6 +3,24 @@
 ## System Architecture
 The application retrieves a `Logger` from the `LoggerFactory`. When a logging method (e.g., `info()`) is called, the logger checks if the event's level is enabled. If it is, a `LogEvent` is created and either sent directly to the `Appender`s (synchronous) or added to an `AsyncLogProcessor` queue (asynchronous).
 
+### Level lookup and additivity
+
+`get_effective_level` walks from the logger to its parents and returns the first level that is set, falling back to INFO if none is. For `com.app.db`, the factory creates the parent `com.app` and then `com`, with `root` at the top, by cutting the name at the last dot. When an event is dispatched, the appender list is collected from the logger and each parent, and the walk stops at the first logger whose `additive` flag is false.
+
+### Worked example (illustrative)
+
+Root has level INFO and a console appender. `com.app` has no level and an in-memory appender. `com.app.db.warn(...)` is enabled because the effective level is INFO, and WARN is above it. The event goes to the appenders of `com.app.db` (none), `com.app` (in-memory) and root (console). If `com.app` had `additive = false`, root's console would be skipped.
+
+### Async pipeline and failure handling
+
+In Python v1 the factory gives every logger the same `AsyncLogProcessor` with a queue of 10,000 tasks. `submit` waits up to 1 second for room and then drops the event. The worker catches an exception from any appender, prints it, and carries on, so one bad appender does not stop the rest. `stop` clears the running flag and joins the worker for up to 5 seconds so queued events drain.
+
+The v3 processor adds a `batch_size` (default 100): after taking one task the worker pulls more with `get_nowait` until it has a batch, then appends them in order. This reduces wake-ups when many threads log at once.
+
+### Where Java differs
+
+The Java v1 `AsyncLogProcessor` calls `queue.put`, which waits until there is room, while Python v1 and the Java v3 processor give up after 1 second. A full queue therefore stalls the caller in Java v1 and drops an event in the other two, which is the "block or drop" choice named in the problem statement.
+
 ## Class Diagram
 
 ```mermaid
