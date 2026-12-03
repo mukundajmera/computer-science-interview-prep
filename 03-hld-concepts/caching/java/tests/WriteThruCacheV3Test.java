@@ -99,6 +99,31 @@ public class WriteThruCacheV3Test {
     }
 
     @Test
+    void testEvictionPicksLeastRecentlyUsed() throws InterruptedException {
+        // order pin: with distinct access times the LRU entry (b) is
+        // the one evicted, not the recently read a
+        FakeSource source = new FakeSource();
+        WriteThruCache<String, Integer> cache = makeCache(source, 2, 60);
+        cache.put("a", 1);
+        Thread.sleep(20);
+        cache.put("b", 2);
+        Thread.sleep(20);
+        cache.get("a");      // a is now most recently used
+        Thread.sleep(20);
+        cache.put("c", 3);   // must evict b
+        assertEquals(1, cache.stats().evictions());
+        source.getCalls.set(0);
+        assertEquals(Integer.valueOf(2), cache.get("b")); // reloaded from source
+        assertEquals(1, source.getCalls.get());
+        // same re-put quirk as F449: the reload runs putInternal on a
+        // full cache, so it evicts the then-LRU entry (a) before
+        // caching b; pinned as current behavior
+        assertEquals(2, cache.stats().evictions());
+        assertEquals(Integer.valueOf(1), cache.get("a")); // reloaded too
+        assertEquals(2, source.getCalls.get());
+    }
+
+    @Test
     void testEvictionDropsCacheButNotSource() {
         FakeSource source = new FakeSource();
         WriteThruCache<String, Integer> cache = makeCache(source, 1, 60);
@@ -135,6 +160,9 @@ public class WriteThruCacheV3Test {
         assertEquals(Integer.valueOf(7), cache.get("k")); // source still holds the value
         assertEquals(1, source.getCalls.get());
         assertEquals(1, cache.stats().loads());
+        // the reload must not write back through the source: writeThrus
+        // is still only the 1 recorded by the put at the top of this test
+        assertEquals(1, cache.stats().writeThrus());
     }
 
     @Test
