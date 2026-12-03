@@ -53,11 +53,11 @@ pie title Query Cost Distribution
 
 ### Deep Dive: Query Decomposition
 
-A dedicated decomposition LLM call sits first in the budget: 150 ms at P50, 300 ms at P99, batched. Its output is bounded before anything downstream runs: the v1 code enforces MAX_SUB_QUERIES = 5, so a runaway decomposition cannot multiply retrieval fan-out or generation tokens. Simple lookups skip the call entirely. In v1 the decomposer sits behind an interface with a deterministic fake, so the cap and the skip path are executable in tests.
+A dedicated decomposition LLM call sits first in the budget: 150 ms at P50, 300 ms at P99, batched. Its output is bounded before anything downstream runs: the v1 code enforces MAX_SUB_QUERIES = 5, so a runaway decomposition cannot multiply retrieval fan-out or generation tokens. Skipping decomposition for simple lookups is a production requirement from PROBLEM; v1 does not implement a skip: its RuleBasedDecomposer always runs, returning a simple question as a single sub-query. The cap itself is enforced inside the decomposer (parts[:MAX_SUB_QUERIES]).
 
 ### Deep Dive: Web Retrieval
 
-Retrieval is budgeted at 100 ms at P50 and 250 ms at P99 as a concurrent scatter-gather across the vector index and the BM25 index, so the slower path, not their sum, sets the stage latency. The v1 code retrieves RETRIEVE_TOP_K = 20 candidates per sub-query behind the same interface pattern, with in-memory fakes standing in for both index families.
+Retrieval is budgeted at 100 ms at P50 and 250 ms at P99 as a concurrent scatter-gather across the vector index and the BM25 index, so the slower path, not their sum, sets the stage latency. The v1 code retrieves RETRIEVE_TOP_K = 20 candidates per sub-query behind the same interface pattern; the fake is a single InMemoryHybridRetriever that combines BM25-style term scoring with embedding cosine at equal weights, not two separate index backends.
 
 ### Deep Dive: Reranking
 
@@ -73,7 +73,7 @@ After first token, streaming runs at 15-30 ms per token over SSE, as the sequenc
 
 ### Deep Dive: Caching
 
-Caching is part of the v1 contract: the orchestrator returns a result marked cached on repeats, behind the same interfaces as the live path, so hit and miss behavior are both testable. Keys are tenant-scoped because quotas and accounting are per tenant; a cache that ignores tenancy quietly moves one tenant's spend onto another's results.
+Caching is part of the v1 contract: the orchestrator returns a result marked cached on repeats, behind the same interfaces as the live path, so hit and miss behavior are both testable. Note the keying difference: v1's caches are keyed by the exact query string only, while the production design requires tenant-scoped keys, because quotas and accounting are per tenant; a cache that ignores tenancy quietly moves one tenant's spend onto another's results.
 
 ### Deep Dive: Freshness and Cost
 

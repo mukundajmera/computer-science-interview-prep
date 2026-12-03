@@ -24,7 +24,7 @@ Stance: optimize for time to first token, because that is what the user feels. T
 
 ### Deep Dive: Caching
 
-Stance: cache at several levels (full answers, decompositions, retrieval results) with tenant-scoped keys, since the platform's accounting and quotas are per tenant. The accepted trade-off is staleness: every hit is a answer computed for an earlier index state, so freshness-sensitive query classes need bypass rules rather than longer TTLs.
+Stance: cache at several levels (full answers, decompositions, retrieval results) with tenant-scoped keys, since the platform's accounting and quotas are per tenant. The accepted trade-off is staleness: every hit is an answer computed for an earlier index state, so freshness-sensitive query classes need bypass rules rather than longer TTLs.
 
 ### Deep Dive: Freshness and Cost
 
