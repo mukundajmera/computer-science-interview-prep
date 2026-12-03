@@ -165,10 +165,12 @@ partitioning and queuing mechanisms can handle the throughput. Remember that no
 system design is perfect; it's about making informed compromises and being able
 to defend them intelligently.
 
-Finally, consider the operational aspects. How will you deploy this? How do you
-monitor its health? What are the key SLIs (Service Level Indicators) you would
-track? A senior engineer not only designs the architecture but also plans for
-its long-term maintainability and operability in a production environment.
+Finally, consider the operational aspects of an LRU cache in production. The
+SLIs that matter are hit rate, eviction rate, and p99 latency for get and put,
+which should stay flat under load. Watch memory too: the cache must honor its
+capacity bound, so track entry count and bytes against the configured limit. A
+senior engineer not only designs the recency ordering but also plans how the
+cache is sized, deployed, and observed over time.
 
 Note on Database Indexing: Consider this deeply when discussing lru-cache.
 Note on Message Queues: Consider this deeply when discussing lru-cache.

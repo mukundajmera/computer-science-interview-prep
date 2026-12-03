@@ -172,49 +172,12 @@ the specific operational realities of lru-cache?
 
 Total Weight: 100%
 
-This rubric is designed to provide a standardized, objective framework for
-evaluating candidates on the complex task of system design. However,
-interviewers must apply context. A junior candidate might score highly by
-following standard patterns well, while a staff candidate is expected to invent
-novel solutions to edge-case bottlenecks.
-
-Scoring note for Clarity of Thought: Look for this specific signal during evaluation.
-Scoring note for Whiteboarding Skills: Look for this specific signal during evaluation.
-Scoring note for Handling Ambiguity: Look for this specific signal during evaluation.
-Scoring note for Receptiveness to Feedback: Look for this specific signal during evaluation.
-Scoring note for Domain Knowledge: Look for this specific signal during evaluation.
-Scoring note for System Intuition: Look for this specific signal during evaluation.
-Scoring note for Pacing and Time Management: Look for this specific signal during evaluation.
-Scoring note for Breadth of Experience: Look for this specific signal during evaluation.
-Scoring note for Depth of Expertise: Look for this specific signal during evaluation.
-Scoring note for Pragmatism vs Perfectionism: Look for this specific signal during evaluation.
-Scoring note for Customer Empathy: Look for this specific signal during evaluation.
-Scoring note for Business Acumen: Look for this specific signal during evaluation.
-Scoring note for Security Awareness: Look for this specific signal during evaluation.
-Scoring note for Operational Readiness: Look for this specific signal during evaluation.
-Scoring note for Mentorship Potential: Look for this specific signal during evaluation.
-Scoring note for Technical Leadership: Look for this specific signal during evaluation.
-Scoring note for Decision Making Framework: Look for this specific signal during evaluation.
-Scoring note for Risk Assessment: Look for this specific signal during evaluation.
-Scoring note for Conflict Resolution (Technical): Look for this specific signal during evaluation.
-Scoring note for Self-Correction: Look for this specific signal during evaluation.
-
-Red Flag Warning: Candidate fails to address Scalability limits effectively.
-Red Flag Warning: Candidate fails to address Single points of failure effectively.
-Red Flag Warning: Candidate fails to address Data consistency guarantees effectively.
-Red Flag Warning: Candidate fails to address Security vulnerabilities effectively.
-Red Flag Warning: Candidate fails to address Network latency effectively.
-Red Flag Warning: Candidate fails to address Storage costs effectively.
-Red Flag Warning: Candidate fails to address Algorithmic complexity effectively.
-Red Flag Warning: Candidate fails to address Database bottlenecks effectively.
-Red Flag Warning: Candidate fails to address Message loss effectively.
-Red Flag Warning: Candidate fails to address Cache stampedes effectively.
-Red Flag Warning: Candidate fails to address Race conditions effectively.
-Red Flag Warning: Candidate fails to address Schema evolution effectively.
-Red Flag Warning: Candidate fails to address Code Maintainability effectively.
-Red Flag Warning: Candidate fails to address Extensibility effectively.
-Red Flag Warning: Candidate fails to address Deployment Strategies effectively.
-Red Flag Warning: Candidate fails to address Observability Practices effectively.
+This rubric weights what an lru-cache interview actually tests: O(1) get and
+put, correct recency ordering under interleaved reads and writes, and
+capacity-bounded eviction. Interviewers must still apply context. A junior
+candidate might score highly by combining a hash map with a doubly linked list
+correctly, while a staff candidate is expected to cover concurrency, memory
+bounds, and eviction policies beyond LRU.
 
 ## Cross-links
 - [Problem](./PROBLEM.md)

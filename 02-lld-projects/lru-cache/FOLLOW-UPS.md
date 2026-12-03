@@ -170,27 +170,6 @@ single 'correct' answer, but rather evaluating your thought process, your
 familiarity with different architectural patterns, and your ability to weigh
 competing trade-offs.
 
-Follow-up context regarding Storage Costs: Prepare to discuss this in depth.
-Follow-up context regarding Compute Costs: Prepare to discuss this in depth.
-Follow-up context regarding Network Bandwidth: Prepare to discuss this in depth.
-Follow-up context regarding Data Compliance (GDPR): Prepare to discuss this in depth.
-Follow-up context regarding Security Posture: Prepare to discuss this in depth.
-Follow-up context regarding Incident Response: Prepare to discuss this in depth.
-Follow-up context regarding On-call Playbooks: Prepare to discuss this in depth.
-Follow-up context regarding Performance Testing: Prepare to discuss this in depth.
-Follow-up context regarding Chaos Engineering: Prepare to discuss this in depth.
-Follow-up context regarding Capacity Planning: Prepare to discuss this in depth.
-Follow-up context regarding Tech Debt Management: Prepare to discuss this in depth.
-Follow-up context regarding Team Topologies: Prepare to discuss this in depth.
-Follow-up context regarding Vendor Lock-in: Prepare to discuss this in depth.
-Follow-up context regarding Open Source Alternatives: Prepare to discuss this in depth.
-Follow-up context regarding Build vs Buy Decisions: Prepare to discuss this in depth.
-Follow-up context regarding Time to Market: Prepare to discuss this in depth.
-Follow-up context regarding A/B Testing Infrastructure: Prepare to discuss this in depth.
-Follow-up context regarding Feature Flags: Prepare to discuss this in depth.
-Follow-up context regarding Schema Migrations: Prepare to discuss this in depth.
-Follow-up context regarding Data Archival: Prepare to discuss this in depth.
-
 Deep Dive Scenario: Imagine Primary Database fails in the lru-cache system.
 Deep Dive Scenario: Imagine Cache Layer fails in the lru-cache system.
 Deep Dive Scenario: Imagine Message Queue fails in the lru-cache system.

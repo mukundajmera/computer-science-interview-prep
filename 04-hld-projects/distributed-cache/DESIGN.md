@@ -401,12 +401,12 @@ flowchart LR
 
 ## 📌 Final Checklist
 
-- [x] Requirements and constraints captured
-- [x] Estimates tied to decisions
-- [x] APIs and entities are coherent
-- [x] Read/write paths are explicit
-- [x] Deep dive completed
-- [x] Trade-offs stated
+- [x] Requirements and constraints captured: set/get/delete with TTL and eviction at 100K peak QPS, 90/10 read-write mix
+- [x] Estimates tied to decisions: 90,000 read QPS at ~1 KB values implies ~90 MB/s read bandwidth, 78 nodes at R=3
+- [x] APIs and entities are coherent: keys, values, TTLs, eviction metadata
+- [x] Read/write paths are explicit: lookup, write, replication, eviction
+- [x] Deep dive completed: R=3 replication and eviction under memory pressure
+- [x] Trade-offs stated: asynchronous master-replica replication chosen over quorum writes for latency
 - [x] Follow-ups addressed
 - [x] Strong summary delivered
 

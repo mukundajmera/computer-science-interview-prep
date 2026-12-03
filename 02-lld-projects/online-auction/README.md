@@ -23,11 +23,11 @@ The core types you will meet in the code are `AuctionService`, `BidService`, `Au
 
 ## How to Study It
 
-1. Read [PROBLEM](./PROBLEM.md) first: functional requirements, non-functional requirements, core types, and the version roadmap.
-2. Read [APPROACH](./APPROACH.md) for the architectural stance: what the design optimizes for and which trade-offs it accepts.
-3. Read [DESIGN](./DESIGN.md) for the class-level structure and the contracts between components.
-4. Read [CODE-WALKTHROUGH](./CODE-WALKTHROUGH.md) last, with the code open, tracing one operation end to end.
-5. Compare the same operation across v1, v2, and v3: the differences are the interview.
+1. Read [PROBLEM](./PROBLEM.md) first: bidding rules, the auction lifecycle, and the version roadmap.
+2. Read [APPROACH](./APPROACH.md) for the architectural stance: how the design enforces monotonic bids and where it draws contention boundaries.
+3. Read [DESIGN](./DESIGN.md) for the class-level structure: AuctionService, BidService, and the validation policy between them.
+4. Read [CODE-WALKTHROUGH](./CODE-WALKTHROUGH.md) last, with the code open, tracing one bid from validation to settlement.
+5. Compare that bid's path across v1, v2, and v3: the differences are the interview.
 
 ## Version Progression
 

@@ -23,11 +23,11 @@ The core types you will meet in the code are `ViewEventIngestor`, `WindowedTopKA
 
 ## How to Study It
 
-1. Read [PROBLEM](./PROBLEM.md) first: functional requirements, non-functional requirements, core types, and the version roadmap.
-2. Read [APPROACH](./APPROACH.md) for the architectural stance: what the design optimizes for and which trade-offs it accepts.
-3. Read [DESIGN](./DESIGN.md) for the class-level structure and the contracts between components.
-4. Read [CODE-WALKTHROUGH](./CODE-WALKTHROUGH.md) last, with the code open, tracing one operation end to end.
-5. Compare the same operation across v1, v2, and v3: the differences are the interview.
+1. Read [PROBLEM](./PROBLEM.md) first: view-event ingestion, windowed top-K queries, and the version roadmap.
+2. Read [APPROACH](./APPROACH.md) for the architectural stance: approximate counting with a Count-Min Sketch and a bounded min-heap for heavy hitters.
+3. Read [DESIGN](./DESIGN.md) for the class-level structure: ViewEventIngestor, WindowedTopKAggregator, and TopKQueryService.
+4. Read [CODE-WALKTHROUGH](./CODE-WALKTHROUGH.md) last, with the code open, tracing one window's events into a top-K result.
+5. Compare that window's path across v1, v2, and v3: the differences are the interview.
 
 ## Version Progression
 

@@ -195,11 +195,11 @@ GET /api/v1/search/autocomplete?q={prefix}
 
 ## 10. 🚨 Common Pitfalls (Self-Check)
 
-- [x] I skipped clarifying requirements
-- [x] I did estimates that did not influence design
-- [x] I added sharding/queueing without scale justification
-- [x] I did not mention failure handling
-- [x] I did not articulate trade-offs explicitly
+- [x] I skipped clarifying latency and freshness requirements for suggestions
+- [x] I did estimates that did not influence design, quoting 48,000 peak QPS without acting on it
+- [x] I added sharding/queueing without justifying them from the 400M daily request estimate
+- [x] I did not mention failure handling for a node losing its in-memory trie
+- [x] I did not articulate trade-offs explicitly, such as per-node caching's memory footprint versus read latency
 - [x] I left no time for summary
 
 ---
@@ -228,12 +228,12 @@ Use this closing pattern:
 
 ## 📌 Final Checklist
 
-- [x] Requirements and constraints captured
-- [x] Estimates tied to decisions
-- [x] APIs and entities are coherent
-- [x] Read/write paths are explicit
-- [x] Deep dive completed
-- [x] Trade-offs stated
+- [x] Requirements and constraints captured: sub-100 ms suggestions at 48,000 peak QPS
+- [x] Estimates tied to decisions: 400M daily requests justify caching at the node level in the trie, served from RAM
+- [x] APIs and entities are coherent: suggestion queries, trie nodes, rate limits
+- [x] Read/write paths are explicit: query serving from RAM, trie build and refresh
+- [x] Deep dive completed: trie structure and top-k selection
+- [x] Trade-offs stated: per-node top-5 caching's memory footprint for lower read latency
 - [x] Follow-ups addressed
 - [x] Strong summary delivered
 
