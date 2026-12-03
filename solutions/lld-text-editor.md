@@ -11,10 +11,10 @@ This is a coach wrapper. The full canonical answer and interview progression for
 **[Canonical Text Editor Answer](../02-lld-projects/text-editor/STRONG-ANSWER.md)**
 
 Please refer to the link above for the complete breakdown, including:
-- 45-minute pacing and interview narrative.
-- Entity modeling, data structure rationales, and design pattern justifications.
-- Concurrency defenses, including concurrent barrier-start contention strategies.
-- Failure handling, idempotency, and edge cases.
+- 45-minute pacing and interview narrative for the Text Editor project.
+- Entity modeling around atomic Action modifications to the document.
+- Concurrency defenses for collaborative edits and performance on large documents.
+- Failure handling, idempotency, and edge cases for applying actions to large documents.
 - Reference contracts matching Java and Python implementations.
 - Version-specific feature deltas (v1, v2, v3).
 

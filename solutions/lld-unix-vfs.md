@@ -11,10 +11,10 @@ This is a coach wrapper. The full canonical answer and interview progression for
 **[Canonical Unix Vfs Answer](../02-lld-projects/unix-vfs/STRONG-ANSWER.md)**
 
 Please refer to the link above for the complete breakdown, including:
-- 45-minute pacing and interview narrative.
-- Entity modeling, data structure rationales, and design pattern justifications.
-- Concurrency defenses, including concurrent barrier-start contention strategies.
-- Failure handling, idempotency, and edge cases.
+- 45-minute pacing and interview narrative for the Unix VFS project.
+- Entity modeling for Inodes, Superblocks, and data block pointers.
+- Concurrency defenses and thread-safety rationale for shared file system state.
+- Failure handling, idempotency, and edge cases for metadata and free-space accounting.
 - Reference contracts matching Java and Python implementations.
 - Version-specific feature deltas (v1, v2, v3).
 

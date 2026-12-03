@@ -11,10 +11,10 @@ This is a coach wrapper. The full canonical answer and interview progression for
 **[Canonical Online Auction Answer](../02-lld-projects/online-auction/STRONG-ANSWER.md)**
 
 Please refer to the link above for the complete breakdown, including:
-- 45-minute pacing and interview narrative.
-- Entity modeling, data structure rationales, and design pattern justifications.
-- Concurrency defenses, including concurrent barrier-start contention strategies.
-- Failure handling, idempotency, and edge cases.
+- 45-minute pacing and interview narrative for the Online Auction project.
+- Entity modeling for auctions and bids, with data structure rationales.
+- Concurrency defenses using atomic compare-and-swap when multiple users bid simultaneously.
+- Failure handling, idempotency, and edge cases for the bidding lifecycle.
 - Reference contracts matching Java and Python implementations.
 - Version-specific feature deltas (v1, v2, v3).
 
