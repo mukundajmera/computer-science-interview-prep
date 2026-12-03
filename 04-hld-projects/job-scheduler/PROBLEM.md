@@ -37,6 +37,15 @@ Design a scheduler that supports one-time and recurring jobs, near-time executio
 - Worker implementation internals beyond the scheduler/handler adapter contract.
 - Organization-specific compliance implementation details.
 
+### Users and scope
+- Services register one-time, recurring, and dependency-triggered jobs over the API; operators watch dispatch lag, retry backlog, and tenant fairness diagnostics.
+- Workers sit behind the scheduler/handler adapter contract; the scheduler never runs business logic itself.
+
+### Example scenarios
+1. **Top-of-hour burst**: 30M runs/day averages ~347/sec, but boundary bursts run 3x, and peak dispatch reaches 100K jobs/minute (~1,667/sec). The p95 <3s trigger-delay target only holds if due-job lookup avoids scanning every schedule on each tick.
+2. **Worker crash mid-run**: the lease expires and the run is re-dispatched; the handler dedupes by the idempotency/run key, which is why dispatch is at-least-once but side effects stay safe.
+3. **DST spring forward**: a daily 2:30 AM job lands on a nonexistent local time; the schedule's explicit timezone and missed-run policy decide skip vs shift, never a silent guess.
+
 ## API / system interface
 
 

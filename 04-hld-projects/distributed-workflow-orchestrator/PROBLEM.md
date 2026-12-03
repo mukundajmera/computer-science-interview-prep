@@ -38,6 +38,11 @@ Design a resilient Distributed Workflow Orchestrator (similar to Temporal, Caden
 - **Worker Execution:** User code runs on external worker nodes, not within the orchestrator itself.
 - **Event Limits:** Individual workflow event histories must be paginated and have upper bounds (e.g., 50k events max) to prevent unbounded replay overhead.
 
+### Example scenarios
+1. **Zombie worker**: a worker crashes mid-activity; its heartbeat lease expires, and the task is re-queued immediately instead of stalling until the overall workflow timeout.
+2. **Non-deterministic replay**: a workflow calls `Math.random()` directly; on replay the command sequence diverges from the recorded history and the workflow halts. Deterministic APIs recorded in the event history prevent this.
+3. **History cap**: a long-running workflow approaches the 50k-event limit; it Continues-As-New, carrying its logical state into a fresh execution with a clean history.
+
 ## Out of Scope
 - Workflow code compilation or container scheduling (focus is on orchestration, not compute provisioning).
 - Complex UI dashboards (focus on the backend APIs and state management).

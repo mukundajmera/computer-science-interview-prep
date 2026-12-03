@@ -34,6 +34,10 @@
 - Proposes an efficient database partition key scheme (e.g., by `namespace_id` and `workflow_id`).
 - Explains how durable timers work (scanning a partitioned database table).
 
+## Estimation anchor
+
+The unit's own sizing drives the storage and partitioning discussion: 10,000 workflow starts/sec and 100,000 activity dispatches/sec, 864 million executions/day, and - at an average 7.5 KB event history per workflow - 864M x 7.5 KB = 6.48 TB/day of history storage. A 3-level answer quotes the throughput targets. A 5-level answer connects the 6.48 TB/day to concrete consequences: a partitioned strongly consistent store keyed by `namespace_id` + `workflow_id`, paginated histories, and the 50k-event cap with Continue-As-New so replay cost stays bounded.
+
 ## Cross-links
 - [Problem Context](PROBLEM.md)
 - [Design Document](DESIGN.md)

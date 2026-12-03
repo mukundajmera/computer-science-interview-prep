@@ -26,6 +26,19 @@ Design a distributed, partitioned, replicated commit log service (similar to Apa
 - 5M messages per second peak ingress rate.
 - Read heavy: Each message might be read by 5-10 different consumer groups.
 
+## Users and Scope
+- Producers publish in micro-batches; many independent consumer groups (5-10 per message) pull the same stream at their own pace.
+- Consumers own their read state (offsets), which is what lets one slow group lag without backpressuring the broker or other groups.
+
+## Constraints
+- Ordering is guaranteed only within a partition; a topic is partitioned precisely so throughput scales past one machine.
+- Durability is configurable per producer: with `required_acks=-1`, the batch returns success only after all In-Sync Replicas have appended it; if the leader is down or min-ISR is unmet, the write errors rather than silently committing.
+
+## Example scenarios
+1. **Broker crash**: the metadata controller detects the failure and promotes new leaders for the affected partitions from the in-sync set; producers and consumers re-route via refreshed metadata.
+2. **Slow consumer group**: one group falls behind and lags in its offset while the other groups keep pace; on recovery it resumes from its last committed checkpoint, replaying retained history.
+3. **Network partition**: the ISR shrinks; writes continue while min-ISR is met and error cleanly when it is not, so no acknowledged event is lost.
+
 ## Related Links
 
 - [Design](./DESIGN.md)
