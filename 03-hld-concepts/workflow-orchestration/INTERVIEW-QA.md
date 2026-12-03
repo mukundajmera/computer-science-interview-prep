@@ -33,6 +33,9 @@
 ### 9. What metrics matter for workflow health?
 **A**: Success ratio, mean completion time, stuck workflow count, compensation rate, retry depth, and dead-letter volume.
 
+### 10. How do you make a single step retry-safe?
+**A**: Give the step an idempotency key derived from the workflow ID and step name, and persist the intent to execute before calling the external service. On resume after a crash, the step checks whether its effect already happened - a payment lookup, a sent-message record - and skips or completes accordingly. Persist a checkpoint after each successful step so a restart resumes from the last good point, not the beginning. A step that cannot be made idempotent gets a human-review or compensation path instead of blind retries, because retrying it is how double charges and duplicate shipments happen.
+
 ## Rapid Follow-up Drill
 
 1. Which checkout step would you never retry blindly?

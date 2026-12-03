@@ -79,6 +79,13 @@ DNS limitations:
 
 ---
 
+### 7. Heartbeats vs TTL expiry for deregistration?
+**Q**: How should dead instances be removed?
+
+**A**: Heartbeats with a TTL are the common pair: the instance renews its registration, and the registry drops it when the TTL lapses without a heartbeat. The tuning trade-off is detection speed versus false positives - a short TTL catches crashes fast but evicts healthy instances over a slow network or a long GC pause. Graceful shutdown should deregister explicitly so good nodes never wait out the TTL.
+
+---
+
 ## How to Explain in 30 Seconds
 
 "Service discovery solves the problem of finding services in dynamic environments where IPs change frequently. Services register themselves with a registry on startup, and clients query the registry to find healthy instances. There are two patterns: client-side where the client queries directly and does load balancing, and server-side where a load balancer handles discovery. Health checks ensure only healthy instances are returned, and TTL-based deregistration handles crashed services. Common implementations include Consul, Eureka, and Kubernetes DNS."

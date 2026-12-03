@@ -28,6 +28,10 @@ Choose relational databases for transactional workloads requiring strong consist
 
 Stronger isolation and strict transactional guarantees improve correctness but can reduce throughput and increase contention under heavy concurrent writes.
 
+## 6) What does an index cost you?
+
+An index is a maintained copy of a slice of your data, usually a B+Tree, that turns lookups and range scans into logarithmic-time operations. The cost lands on writes: every insert, update or delete must also update every index on the table, so write throughput drops as index count grows, and storage grows with it. This is why index design starts from the actual query patterns, and why "add an index" is a trade-off statement, not a free fix.
+
 ## Deep Dives
 
 - [PostgreSQL Interview Q&A](../postgresql/INTERVIEW-QA.md)
