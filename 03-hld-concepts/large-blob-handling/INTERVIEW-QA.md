@@ -46,4 +46,4 @@
 **A:** Work it from failure cost: a 5 GB file at 25 MB per part is 5000 / 25 = 200 parts, so losing one connection mid-upload re-sends at most 25 MB instead of 5 GB. Smaller parts shrink the retry unit but add per-part request overhead and tracking state; larger parts do the reverse. In an interview, pick a number, show the arithmetic, and state which side of the trade-off you optimized for.
 
 ### 14. Strong trade-off statement?
-**A:** "I move bytes off app servers for scale, then recover consistency with event-confirmed state and reconciliation.
+**A:** "I move bytes off app servers for scale, then recover consistency with event-confirmed state and reconciliation."
