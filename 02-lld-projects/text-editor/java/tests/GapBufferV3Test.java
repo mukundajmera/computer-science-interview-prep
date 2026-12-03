@@ -128,6 +128,16 @@ public class GapBufferV3Test {
     }
 
     @Test
+    public void testGapMovesRightAcrossInsertedLines() {
+        GapBuffer gb = new GapBuffer(5);
+        gb.insert(0, "A");
+        gb.insert(1, "B");
+        gb.insert(0, "X"); // gap moves left of A
+        gb.insert(3, "Y"); // gap moves right across A and B
+        assertEquals(Arrays.asList("X", "A", "B", "Y"), gb.getAll());
+    }
+
+    @Test
     public void testResizeWithGapClosedInTheMiddle() {
         GapBuffer gb = new GapBuffer(4);
         gb.insert(0, "A");
