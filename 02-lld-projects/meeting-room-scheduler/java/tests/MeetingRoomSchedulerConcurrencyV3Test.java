@@ -11,7 +11,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class MeetingRoomSchedulerConcurrencyTest {
+class MeetingRoomSchedulerConcurrencyV3Test {
 
     private MeetingRoomScheduler scheduler;
 
