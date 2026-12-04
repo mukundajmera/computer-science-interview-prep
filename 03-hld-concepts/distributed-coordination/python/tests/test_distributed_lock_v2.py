@@ -320,9 +320,9 @@ class TestHeartbeatAndTimeoutV2(unittest.TestCase):
         server.acquire("r", "holder", 60)
         server.acquire_calls = 0
         lock = DistributedLock(server, "r", ttl=5, heartbeat_interval=60)
-        lock.acquire(blocking=True, timeout=0.55)
-        self.assertGreaterEqual(server.acquire_calls, 4)
-        self.assertLessEqual(server.acquire_calls, 8)
+        lock.acquire(blocking=True, timeout=1.05)
+        self.assertGreaterEqual(server.acquire_calls, 8)
+        self.assertLessEqual(server.acquire_calls, 12)
 
     def test_nonblocking_acquire_asks_the_server_once(self):
         server = CountingServer()
