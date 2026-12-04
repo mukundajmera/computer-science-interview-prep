@@ -151,6 +151,7 @@ Use Node.js 20.x with the committed `package-lock.json`; CI and GitHub Pages wor
 - Section completion percentages come from `CATEGORY_TO_SECTION_LABEL` in `src/lib/sections.ts`, rendered by `SectionProgressBadge` through `SectionCard`; do not keep a second copy of that category map inside a component.
 
 ## Gotchas
+- For the private-site login steps (Cloudflare Access), see [`docs/AUTH-RUNBOOK.md`](docs/AUTH-RUNBOOK.md). The public repository content is already public; the private site is built from a separate private repository.
 - The portal's `next.config.mjs` may reference paths outside `apps/portal/` to read repo Markdown; do not move or rename top-level content directories without updating the config.
 - Mermaid diagrams are stored as `.mmd` source; the portal does not render Mermaid at runtime. Link diagram sources as learning artifacts, and render temporary `/tmp` assets only for validation or external export.
 - The portal has its own `.gitignore` and `node_modules/`; do not commit `node_modules` or `.next/` build output.

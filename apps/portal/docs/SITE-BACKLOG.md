@@ -17,7 +17,7 @@
 | SITE-08 | Progress export/import and section percentages | none | none | ✅ |
 | SITE-09 | SEO and sharing: sitemap, robots, page metadata, 404 | needs site URL (D1 or the Pages URL) | SITE-01 | 🔜 |
 | SITE-10 | Re-baseline the size budget after the features land; drop the embedded search list | none | SITE-01 to SITE-09 | 🔜 |
-| SITE-11 | Login runbook for a separate private site (no workflow in this repository) | D1, D4, D6 | SITE-01 | 🔜 |
+| SITE-11 | Login runbook for a separate private site (no workflow in this repository) | D1, D4, D6 | SITE-01 | ✅ |
 | SITE-12 | Progress sync behind login (deferred, backend needed) | D4 | SITE-08, SITE-11 | ⏸️ deferred |
 
 Status markers: ✅ complete, 🔜 not started, ⏸️ deferred until a decision is made.
