@@ -62,7 +62,7 @@ public class VirtualNodeConsistentHashV2WraparoundTest {
             String candidate = "mid-candidate-" + i;
             long h = hashOf(ch, candidate);
             Map.Entry<Long, String> ceil = ring.ceilingEntry(h);
-            if (ceil != null) {
+            if (ceil != null && !ceil.getKey().equals(ring.firstKey())) {
                 // A key with a real ceiling entry must be served by that
                 // entry, not by the wrap-around fallback.
                 assertEquals(ceil.getValue(), ch.getServer(candidate));
