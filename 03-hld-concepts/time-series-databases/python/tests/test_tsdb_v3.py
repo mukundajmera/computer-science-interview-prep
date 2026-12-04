@@ -21,6 +21,9 @@ def test_tsdb_cardinality():
     
     with pytest.raises(ValueError, match="Cardinality limit reached"):
         db.insert("disk", 100, 1.0)
+    # Existing series still accept points at the limit.
+    db.insert("cpu", 200, 2.0)
+    assert db.range_query("cpu", 0, 1000) == [(100, 1.0), (200, 2.0)]
 
 def test_tsdb_downsample():
     db = TSDBEngine()
@@ -41,3 +44,17 @@ def test_tsdb_retention():
     
     db.apply_retention(150)
     assert db.range_query("cpu", 0, 1000) == [(200, 2.0)]
+
+def test_retention_keeps_a_point_exactly_at_the_cutoff():
+    # Pinned as current behavior: retention keeps ts >= cutoff (inclusive).
+    db = TSDBEngine()
+    db.insert("cpu", 150, 1.0)
+    db.apply_retention(150)
+    assert db.range_query("cpu", 0, 1000) == [(150, 1.0)]
+
+def test_out_of_order_write_is_rejected():
+    # Edge: a point older than the series tail raises.
+    db = TSDBEngine()
+    db.insert("cpu", 100, 1.0)
+    with pytest.raises(ValueError, match="Out of order write"):
+        db.insert("cpu", 50, 2.0)
