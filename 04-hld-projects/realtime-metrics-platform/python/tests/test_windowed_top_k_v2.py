@@ -55,7 +55,7 @@ def test_empty_top_k():
 # Protocol that the module actually declares, and check that the fake matches it.
 
 import inspect
-from typing import List
+from typing import List, get_type_hints
 
 
 def _protocol_methods(proto):
@@ -78,9 +78,9 @@ def test_protocol_signatures_pin_parameter_names_types_and_returns():
     top_k = WindowedTopKService.top_k
     assert _param_names(ingest) == ["self", "video_id", "timestamp_ms"]
     assert _param_names(top_k) == ["self", "window_key", "k"]
-    ingest_hints = ingest.__annotations__
-    assert ingest_hints == {"video_id": str, "timestamp_ms": int, "return": None}
-    assert top_k.__annotations__ == {"window_key": str, "k": int, "return": List[str]}
+    ingest_hints = get_type_hints(ingest)
+    assert ingest_hints == {"video_id": str, "timestamp_ms": int, "return": type(None)}
+    assert get_type_hints(top_k) == {"window_key": str, "k": int, "return": List[str]}
 
 
 def test_fake_in_this_file_matches_the_protocol_parameter_names():
@@ -93,3 +93,22 @@ def test_v2_protocol_has_no_region_or_replay_operations():
     # v3 adds partition_key, region and replay_window; v2 must not have them.
     assert not hasattr(WindowedTopKService, "replay_window")
     assert "region" not in _param_names(WindowedTopKService.top_k)
+
+
+def test_protocol_base_is_kept():
+    # Dropping the (Protocol) base would turn this into a plain class.
+    assert getattr(WindowedTopKService, "_is_protocol", False) is True
+
+
+def test_protocol_methods_are_plain_sync_methods_with_no_defaults():
+    for name in ['ingest_view', 'top_k']:
+        func = getattr(WindowedTopKService, name)
+        assert not inspect.iscoroutinefunction(func), name
+        for pname, param in inspect.signature(func).parameters.items():
+            assert param.kind == inspect.Parameter.POSITIONAL_OR_KEYWORD, (name, pname)
+            assert param.default is inspect.Parameter.empty, (name, pname)
+        # The in-file fake follows the same shape.
+        fake_sig = inspect.signature(getattr(InMemoryWindowedTopKService, name))
+        for pname, param in fake_sig.parameters.items():
+            assert param.kind == inspect.Parameter.POSITIONAL_OR_KEYWORD, (name, pname)
+            assert param.default is inspect.Parameter.empty, (name, pname)

@@ -61,7 +61,7 @@ def test_replay_window():
 # Protocol that the module actually declares, and check that the fake matches it.
 
 import inspect
-from typing import List
+from typing import List, get_type_hints
 
 
 def _protocol_methods(proto):
@@ -87,15 +87,34 @@ def test_protocol_signatures_pin_v3_additions():
     assert _param_names(ingest) == ["self", "video_id", "timestamp_ms", "partition_key"]
     assert _param_names(top_k) == ["self", "window_key", "k", "region"]
     assert _param_names(replay) == ["self", "window_key", "replay_token"]
-    assert ingest.__annotations__ == {
-        "video_id": str, "timestamp_ms": int, "partition_key": str, "return": None}
-    assert top_k.__annotations__ == {
+    assert get_type_hints(ingest) == {
+        "video_id": str, "timestamp_ms": int, "partition_key": str, "return": type(None)}
+    assert get_type_hints(top_k) == {
         "window_key": str, "k": int, "region": str, "return": List[str]}
-    assert replay.__annotations__ == {
-        "window_key": str, "replay_token": str, "return": None}
+    assert get_type_hints(replay) == {
+        "window_key": str, "replay_token": str, "return": type(None)}
 
 
 def test_fake_in_this_file_matches_the_protocol_parameter_names():
     for name in ("ingest_view", "top_k", "replay_window"):
         assert _param_names(getattr(InMemoryDistributedTopKService, name)) == \
             _param_names(getattr(DistributedTopKService, name)), name
+
+
+def test_protocol_base_is_kept():
+    # Dropping the (Protocol) base would turn this into a plain class.
+    assert getattr(DistributedTopKService, "_is_protocol", False) is True
+
+
+def test_protocol_methods_are_plain_sync_methods_with_no_defaults():
+    for name in ['ingest_view', 'top_k', 'replay_window']:
+        func = getattr(DistributedTopKService, name)
+        assert not inspect.iscoroutinefunction(func), name
+        for pname, param in inspect.signature(func).parameters.items():
+            assert param.kind == inspect.Parameter.POSITIONAL_OR_KEYWORD, (name, pname)
+            assert param.default is inspect.Parameter.empty, (name, pname)
+        # The in-file fake follows the same shape.
+        fake_sig = inspect.signature(getattr(InMemoryDistributedTopKService, name))
+        for pname, param in fake_sig.parameters.items():
+            assert param.kind == inspect.Parameter.POSITIONAL_OR_KEYWORD, (name, pname)
+            assert param.default is inspect.Parameter.empty, (name, pname)
