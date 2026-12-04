@@ -6,6 +6,7 @@ import { buildSearchIndex } from "@/content/search-index";
 import { buildRegistry } from "@/content/registry";
 import { AppShell } from "@/components/layout/AppShell";
 import {
+  resolveGitHubPagesBasePath,
   resolveSiteUrl,
   SITE_DESCRIPTION,
   SITE_TITLE,
@@ -35,9 +36,10 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const searchEntries = buildSearchIndex();
+  const basePath =
+    process.env.GITHUB_PAGES === "true" ? resolveGitHubPagesBasePath() : "";
   const sections = buildSectionSummaries();
-  const routeHrefs = searchEntries.map((entry) => entry.href);
+  const routeHrefs = buildSearchIndex().map((entry) => entry.href);
 
   const registry = buildRegistry();
   const totalItems = [
@@ -54,7 +56,7 @@ export default function RootLayout({
   ].length;
 
   return (
-    <html lang="en">
+    <html lang="en" data-base-path={basePath}>
       <body>
         <a
           href="#main-content"
@@ -71,7 +73,7 @@ export default function RootLayout({
           {`(function(){try{var t=window.localStorage.getItem("sdp-theme");if(t==="dark"||(t!=="light"&&window.matchMedia("(prefers-color-scheme: dark)").matches)){document.documentElement.classList.add("dark");}}catch(e){}})()`}
         </Script>
         <AppShell
-          searchEntries={searchEntries}
+          searchEntries={[]}
           sections={sections}
           routeHrefs={routeHrefs}
           totalItems={totalItems}

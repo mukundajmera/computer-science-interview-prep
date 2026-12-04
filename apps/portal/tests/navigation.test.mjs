@@ -60,7 +60,7 @@ test("breadcrumb and section nav use route-aware matching", () => {
   assert.doesNotMatch(sectionNavSource, /pathname\.startsWith\(section\.href\)/);
   assert.match(layoutSource, /buildSectionSummaries\(\)/);
   assert.match(appShellSource, /<SectionNav sections=\{sections\}/);
-  assert.match(layoutSource, /const routeHrefs = searchEntries\.map/);
+  assert.match(layoutSource, /const routeHrefs = buildSearchIndex\(\)\.map\(\(entry\) => entry\.href\)/);
   assert.match(appShellSource, /<Breadcrumb routeHrefs=\{routeHrefs\}/);
   assert.match(breadcrumbSource, /knownRoutes\.has\(href\)/);
 });

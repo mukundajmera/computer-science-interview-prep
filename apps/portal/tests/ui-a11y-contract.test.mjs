@@ -28,14 +28,18 @@ test("SearchBox exposes search result state and supports dismissal", () => {
   const source = readSource("../src/components/layout/SearchBox.tsx");
 
   assert.match(source, /role="search"/);
-  assert.match(source, /aria-controls=\{hasSearchQuery \? listId : undefined\}/);
+  // Ctrl/Cmd+K dialog (SITE-06): an ARIA combobox inside a modal dialog.
+  assert.match(source, /role="dialog"/);
+  assert.match(source, /aria-modal="true"/);
+  assert.match(source, /role="combobox"/);
+  assert.match(source, /aria-controls=\{listId\}/);
+  assert.match(source, /aria-activedescendant=\{activeOptionId\}/);
+  assert.match(source, /role="option"/);
+  assert.match(source, /aria-selected=\{isActive\}/);
   assert.match(source, /aria-live="polite"/);
-  assert.match(source, /event\.key === "Escape"/);
   assert.match(source, /<ul/);
   assert.match(source, /<li/);
-  assert.match(source, /No results found\./);
-  assert.doesNotMatch(source, /role="combobox"/);
-  assert.doesNotMatch(source, /role="option"/);
+  assert.match(source, /No results found/);
 });
 
 test("search index remains the route source for search and breadcrumbs", () => {

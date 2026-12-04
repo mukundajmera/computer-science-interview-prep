@@ -80,7 +80,10 @@ const representativePages = [
 function walkIndexFiles(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
     const fullPath = path.join(dir, entry.name);
-    if (entry.isDirectory()) return walkIndexFiles(fullPath);
+    if (entry.isDirectory()) {
+      if (entry.name === "pagefind") return [];
+      return walkIndexFiles(fullPath);
+    }
     return entry.isFile() && entry.name === "index.html" ? [fullPath] : [];
   });
 }
@@ -180,8 +183,8 @@ export function validateInternalLinks(rootDir = outDir) {
   const basePathFailures = [];
 
   for (const filePath of walkIndexFiles(rootDir)) {
-    const relativeFile = path.relative(rootDir, filePath);
-    if (relativeFile.startsWith("404/")) continue;
+    const relativeFile = path.relative(rootDir, filePath).split(path.sep).join("/");
+    if (relativeFile.startsWith("404/") || relativeFile.startsWith("pagefind/")) continue;
 
     const html = fs.readFileSync(filePath, "utf-8");
     for (const match of html.matchAll(attributeUrlPattern)) {
@@ -226,9 +229,16 @@ export function validateInternalLinks(rootDir = outDir) {
 export const PER_ROUTE_JS_BUDGET_BYTES = 530000;
 
 const nextAssetPrefix = "/_next/";
+const pagefindAssetPrefix = "/pagefind/";
+
+function isPagefindUrl(url) {
+  const withoutQuery = url.split(/[?#]/)[0];
+  return withoutQuery.includes(pagefindAssetPrefix);
+}
 
 function isNextJavaScriptUrl(url) {
   const withoutQuery = url.split(/[?#]/)[0];
+  if (isPagefindUrl(withoutQuery)) return false;
   return withoutQuery.includes(nextAssetPrefix) && withoutQuery.endsWith(".js");
 }
 
@@ -241,7 +251,7 @@ export function measureRouteJs(rootDir = outDir) {
 
   for (const filePath of walkIndexFiles(rootDir)) {
     const relativeFile = path.relative(rootDir, filePath).split(path.sep).join("/");
-    if (relativeFile.startsWith("404/")) continue;
+    if (relativeFile.startsWith("404/") || relativeFile.startsWith("pagefind/")) continue;
 
     const html = fs.readFileSync(filePath, "utf-8");
     const seenChunks = new Set();
