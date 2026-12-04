@@ -6,7 +6,7 @@ import java.util.Arrays;
 import v3.Node;
 import v3.ShardedClient;
 
-public class ShardedClientTest {
+public class ShardedClientV3Test {
     @Test
     public void testBasicSetGet() {
         Node node1 = new Node("node1", "localhost", 6379);
