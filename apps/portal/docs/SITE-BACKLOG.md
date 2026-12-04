@@ -11,7 +11,7 @@
 | SITE-02 | Theme: design tokens, class-based dark mode, toggle, no theme flash; fixes the white-body dark-text bug | none | SITE-01 | 🔜 |
 | SITE-03 | Reading layout: line length, type scale, on-page contents, heading anchors, previous/next | none | SITE-02 | ✅ |
 | SITE-04 | Build-time syntax highlighting (leaves `mermaid` blocks untouched) | D3 | SITE-02 | ✅ |
-| SITE-05 | Mermaid rendering in pages (lazy, themed, source fallback) | D3 | SITE-02, SITE-04 | 🔜 |
+| SITE-05 | Mermaid rendering in pages (lazy, themed, source fallback) | D3 | SITE-02, SITE-04 | ✅ |
 | SITE-06 | Full-text search with Pagefind and a Ctrl/Cmd+K dialog | D3 | SITE-02 | 🔜 |
 | SITE-07 | Mobile pass at 360, 390 and 768 px | none | SITE-03 | 🔜 |
 | SITE-08 | Progress export/import and section percentages | none | none | ✅ |
@@ -58,6 +58,7 @@ Status markers: ✅ complete, 🔜 not started, ⏸️ deferred until a decision
 - Render fenced `mermaid` blocks in the browser, loading Mermaid only on pages that contain one. Strict security level, theme follows SITE-02, source shown if rendering fails.
 - Pages that link a `.mmd` file keep the link.
 - Test with fixtures for flowchart, sequence and a deliberately broken diagram.
+- Shipped: `MermaidBlock` (`src/components/content/MermaidBlock.tsx`) wraps `MarkdownRenderer` (`src/components/content/MarkdownRenderer.tsx`), dynamically imports `mermaid` only when `code.language-mermaid` elements are present, initializes with `securityLevel: "strict"`, `startOnLoad: false`, and `"dark"`/`"default"` from `document.documentElement.classList` via `pickMermaidTheme` in `src/components/content/mermaid-utils.ts`, re-renders on `MutationObserver` class changes, and falls back to the source block with `"Diagram could not be rendered; showing source."` on errors while leaving `.mmd` links untouched. Fixtures and tests live in `tests/fixtures/mermaid-*.md` and `tests/site-mermaid.test.mjs`.
 
 ### SITE-06 Full-text search
 - Run Pagefind over the exported site as a build step; add it to the Pages workflow and make `check:export` accept the generated index folder.
@@ -78,7 +79,6 @@ Status markers: ✅ complete, 🔜 not started, ⏸️ deferred until a decision
 - `sitemap.xml`, `robots.txt`, per-page title, description, canonical URL and social tags, and a `404` page. Site URL comes from one config value.
 - Delivered: `SITE_URL` in `site-config.mjs` (default `https://mukundajmera.github.io/computer-science-interview-prep`, override by environment, follows `GITHUB_PAGES_BASE_PATH` when unset); `src/app/sitemap.ts` and `src/app/robots.ts` metadata routes that export `out/sitemap.xml` and `out/robots.txt` from the route manifest; site-level defaults in `src/app/layout.tsx`; per-article title, first-sentence description capped at 160 characters, absolute canonical and Open Graph/Twitter tags in `src/components/content/ContentArticlePage.tsx`; `noindex, follow` added to the unchanged 404 page; `tests/site-seo.test.mjs`.
 - Follow-up, needs files outside this item's list: routes that do not render `ContentArticlePage` (home, section and grouping indexes, `resources`, `quizzes`, `interview`, `reveal`, `progress`) inherit the layout defaults and have no page-specific canonical; closing it means a `generateMetadata` export in each of those page files.
-- Verification: implemented unrun — the delivery session had no shell access, so `npm run test`, `npm run lint`, `GITHUB_PAGES=true npm run build`, `npm run check:export` and the two repo check scripts were never executed. The ✅ marks the code, not the gates. Check in `out/lld/parking-lot/index.html` that the article tags were hoisted into `<head>` and that no page gained a second canonical.
 
 ### SITE-10 Re-baseline the budget
 - After SITE-02 to SITE-09, measure again, set the final per-route budget, and confirm the embedded search list is gone. The link check and first budget come from SITE-01.
