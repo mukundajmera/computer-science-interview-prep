@@ -5,7 +5,9 @@ import static org.junit.jupiter.api.Assertions.*;
 import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 /**
  * Tests for the v2-scaled PartitionedCacheService contract. The v2 track
@@ -68,10 +70,12 @@ public class PartitionedCacheServiceV2Test {
     @Test
     public void testMembershipServiceDeclaresOnlyCurrentRing() throws Exception {
         // Pins the package-private MembershipService surface reflectively:
-        // exactly one method, currentRing, returning RingSnapshot.
+        // exactly one method, currentRing, whose return type is RingSnapshot.
         Class<?> membership = Class.forName("dcache.v2.MembershipService");
         assertEquals(1, membership.getDeclaredMethods().length);
-        assertEquals("currentRing", membership.getDeclaredMethods()[0].getName());
+        java.lang.reflect.Method currentRing = membership.getDeclaredMethods()[0];
+        assertEquals("currentRing", currentRing.getName());
+        assertEquals(Class.forName("dcache.v2.RingSnapshot"), currentRing.getReturnType());
     }
 
     @Test
@@ -80,9 +84,11 @@ public class PartitionedCacheServiceV2Test {
         // fields are all final.
         Class<?> snapshot = Class.forName("dcache.v2.RingSnapshot");
         assertTrue(Modifier.isFinal(snapshot.getModifiers()));
-        assertTrue(snapshot.getDeclaredFields().length >= 2);
+        Set<String> fieldNames = new HashSet<>();
         for (Field field : snapshot.getDeclaredFields()) {
+            fieldNames.add(field.getName());
             assertTrue(Modifier.isFinal(field.getModifiers()), field.getName());
         }
+        assertEquals(Set.of("version", "serializedAssignments"), fieldNames);
     }
 }
