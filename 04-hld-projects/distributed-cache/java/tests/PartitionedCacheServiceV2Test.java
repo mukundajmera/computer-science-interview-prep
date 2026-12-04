@@ -1,0 +1,65 @@
+import dcache.v2.PartitionedCacheService;
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Tests for the v2-scaled PartitionedCacheService contract. The v2 track
+ * defines the interface, not a concrete cache, so these tests pin the
+ * contract through a recording fake. (MembershipService and RingSnapshot are
+ * package-private in dcache.v2, so they are not reachable from this package.)
+ */
+public class PartitionedCacheServiceV2Test {
+
+    static class RecordingPartitionedCache implements PartitionedCacheService {
+        public final List<String> replicated = new ArrayList<>();
+        public final List<String> rebalanced = new ArrayList<>();
+
+        @Override
+        public String resolveNodeForKey(String key) {
+            return "node-" + key.length();
+        }
+
+        @Override
+        public void replicateWrite(String key, String value, long ttlSeconds) {
+            replicated.add(key + "=" + value + ":" + ttlSeconds);
+        }
+
+        @Override
+        public void rebalanceRange(String tokenRange, String targetNodeId) {
+            rebalanced.add(tokenRange + "->" + targetNodeId);
+        }
+    }
+
+    @Test
+    public void testResolveNodeForKeyIsDeterministic() {
+        RecordingPartitionedCache cache = new RecordingPartitionedCache();
+        assertEquals("node-4", cache.resolveNodeForKey("key1"));
+        assertEquals("node-4", cache.resolveNodeForKey("key1"));
+        assertEquals("node-10", cache.resolveNodeForKey("longer-key"));
+    }
+
+    @Test
+    public void testReplicateWriteRecordsKeyValueAndTtl() {
+        RecordingPartitionedCache cache = new RecordingPartitionedCache();
+        cache.replicateWrite("key2", "val2", 120L);
+        assertEquals(List.of("key2=val2:120"), cache.replicated);
+    }
+
+    @Test
+    public void testRebalanceRangeRecordsRangeAndTarget() {
+        RecordingPartitionedCache cache = new RecordingPartitionedCache();
+        cache.rebalanceRange("0-100", "node-2");
+        assertEquals(List.of("0-100->node-2"), cache.rebalanced);
+    }
+
+    @Test
+    public void testEmptyKeyIsPassedThroughUnchecked() {
+        // Pinned as current behavior: the interface does no validation, so an
+        // empty key routes by its (zero) length like any other key.
+        RecordingPartitionedCache cache = new RecordingPartitionedCache();
+        assertEquals("node-0", cache.resolveNodeForKey(""));
+    }
+}
