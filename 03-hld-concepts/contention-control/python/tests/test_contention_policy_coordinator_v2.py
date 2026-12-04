@@ -35,12 +35,14 @@ class TestContentionPolicyCoordinatorV2(unittest.TestCase):
 
         self.assertEqual(first, "one")
         self.assertEqual(second, "two")
-        # Each execute appends and then drains, so nothing is left queued.
+        # The serial path must actually create the queue (a direct-execution
+        # fall-through would not), and each execute drains it.
+        self.assertIn("res", coord._queue_by_resource)
         self.assertEqual(len(coord._queue_by_resource["res"]), 0)
 
     def test_non_queue_policies_execute_directly(self):
-        # Current behaviour: PESSIMISTIC and DISTRIBUTED_LOCK fall through to
-        # the same direct execution as OPTIMISTIC and create no queue.
+        # Pinned as current behavior: PESSIMISTIC and DISTRIBUTED_LOCK fall
+        # through to the same direct execution as OPTIMISTIC and create no queue.
         coord = ContentionPolicyCoordinator()
         for policy in (ContentionPolicy.OPTIMISTIC, ContentionPolicy.PESSIMISTIC,
                        ContentionPolicy.DISTRIBUTED_LOCK):
@@ -57,8 +59,9 @@ class TestContentionPolicyCoordinatorV2(unittest.TestCase):
 
         with self.assertRaises(ValueError):
             coord.execute("res", boom)
-        # The action was popped before it ran, so the failure leaves no entry.
-        self.assertEqual(len(coord._queue_by_resource["res"]), 0)
+        # The action was popped before it ran, so the failure leaves the
+        # queue empty (use .get: indexing the defaultdict would create it).
+        self.assertEqual(len(coord._queue_by_resource.get("res", ())), 0)
         # The resource still works after the failure.
         self.assertEqual(coord.execute("res", lambda: "recovered"), "recovered")
 

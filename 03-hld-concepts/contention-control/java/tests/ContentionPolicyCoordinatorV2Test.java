@@ -48,6 +48,19 @@ public final class ContentionPolicyCoordinatorV2Test {
         }
     }
 
+    @SuppressWarnings("unchecked")
+    private static java.util.Map<String, java.util.Deque<Runnable>> queuesOf(
+            ContentionPolicyCoordinator coord) {
+        try {
+            java.lang.reflect.Field f =
+                    ContentionPolicyCoordinator.class.getDeclaredField("queueByResource");
+            f.setAccessible(true);
+            return (java.util.Map<String, java.util.Deque<Runnable>>) f.get(coord);
+        } catch (ReflectiveOperationException e) {
+            throw new AssertionError("reflection on queueByResource failed", e);
+        }
+    }
+
     private static void serialQueueReturnsResultAndDrains() {
         ContentionPolicyCoordinator coord = new ContentionPolicyCoordinator();
         coord.setPolicy("res", ContentionPolicyCoordinator.ContentionPolicy.SERIAL_QUEUE);
@@ -57,11 +70,15 @@ public final class ContentionPolicyCoordinatorV2Test {
 
         check("one".equals(first), "serial queue should return the first result");
         check("two".equals(second), "serial queue should accept another action after draining");
+        // The serial path must create the queue (a direct fall-through would
+        // not), and each execute leaves it empty.
+        check(queuesOf(coord).containsKey("res"), "serial execute should create the queue");
+        check(queuesOf(coord).get("res").isEmpty(), "serial queue should drain after execute");
     }
 
     private static void nonQueuePoliciesExecuteDirectly() {
-        // Current behaviour: PESSIMISTIC and DISTRIBUTED_LOCK fall through to
-        // the same direct execution as OPTIMISTIC. Pinned as-is.
+        // Pinned as current behavior: PESSIMISTIC and DISTRIBUTED_LOCK fall
+        // through to the same direct execution as OPTIMISTIC.
         ContentionPolicyCoordinator coord = new ContentionPolicyCoordinator();
         for (ContentionPolicyCoordinator.ContentionPolicy policy
                 : new ContentionPolicyCoordinator.ContentionPolicy[]{
@@ -92,6 +109,9 @@ public final class ContentionPolicyCoordinatorV2Test {
             thrown = true;
         }
         check(thrown, "action failure should propagate");
+        // The failed action was popped before it ran, so the queue drains.
+        check(queuesOf(coord).get("res") == null || queuesOf(coord).get("res").isEmpty(),
+                "serial queue should be empty after a failed action");
 
         String after = coord.execute("res", () -> "recovered");
         check("recovered".equals(after), "resource should still work after a failed action");
