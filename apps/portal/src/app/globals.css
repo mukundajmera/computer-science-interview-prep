@@ -88,3 +88,36 @@ body {
   min-width: 100%;
   margin: 0;
 }
+
+/* Syntax highlighting (SITE-04). Shiki emits dual-theme CSS variables
+   (--shiki-light / --shiki-dark) so colors follow the .dark class with zero
+   client JS. */
+.prose pre {
+  overflow-x: auto;
+}
+.prose figure[data-rehype-pretty-code-figure] {
+  margin: 1.5rem 0;
+}
+.prose pre[data-theme*=" "] {
+  overflow-x: auto;
+  color: var(--shiki-light);
+  background-color: var(--shiki-light-bg);
+  border: 1px solid var(--border);
+}
+.dark .prose pre[data-theme*=" "] {
+  color: var(--shiki-dark);
+  background-color: var(--shiki-dark-bg);
+}
+.prose pre[data-theme*=" "] > code {
+  background-color: transparent;
+  padding: 0;
+  color: inherit;
+}
+.prose code[data-theme*=" "],
+.prose code[data-theme*=" "] span {
+  color: var(--shiki-light);
+}
+.dark .prose code[data-theme*=" "],
+.dark .prose code[data-theme*=" "] span {
+  color: var(--shiki-dark);
+}

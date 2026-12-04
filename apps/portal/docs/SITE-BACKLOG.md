@@ -10,7 +10,7 @@
 | SITE-01 | Deploy readiness: test the root-path build, fix stale workflow text, owner runbook, link check and size budget | D2 to go live | none | ✅ |
 | SITE-02 | Theme: design tokens, class-based dark mode, toggle, no theme flash; fixes the white-body dark-text bug | none | SITE-01 | 🔜 |
 | SITE-03 | Reading layout: line length, type scale, on-page contents, heading anchors, previous/next | none | SITE-02 | ✅ |
-| SITE-04 | Build-time syntax highlighting (leaves `mermaid` blocks untouched) | D3 | SITE-02 | 🔜 |
+| SITE-04 | Build-time syntax highlighting (leaves `mermaid` blocks untouched) | D3 | SITE-02 | ✅ |
 | SITE-05 | Mermaid rendering in pages (lazy, themed, source fallback) | D3 | SITE-02, SITE-04 | 🔜 |
 | SITE-06 | Full-text search with Pagefind and a Ctrl/Cmd+K dialog | D3 | SITE-02 | 🔜 |
 | SITE-07 | Mobile pass at 360, 390 and 768 px | none | SITE-03 | 🔜 |
