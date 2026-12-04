@@ -132,6 +132,7 @@ public class VersionedBookingApiV3Test {
         assertThrows(IllegalArgumentException.class, () -> api.postV1EventsEventIdBookings("e-1", "u-1", " "));
         assertThrows(IllegalArgumentException.class, () -> api.postV1EventsEventIdBookings("e-1", "u-1", ""));
         assertThrows(IllegalArgumentException.class, () -> api.postV1EventsEventIdBookings("e-1", "u-1", null));
+        assertThrows(IllegalArgumentException.class, () -> api.postV1EventsEventIdBookings("e-1", "u-1", "\u00a0 \t"));
     }
 
     @Test
@@ -151,5 +152,40 @@ public class VersionedBookingApiV3Test {
         assertThrows(IllegalArgumentException.class, () -> VersionedBookingApi.decodeCursor("2"));
         VersionedBookingApi api = makeApi(1);
         assertThrows(IllegalArgumentException.class, () -> api.postV1EventsEventIdBookings("e-2", "u-1", "k-1"));
+    }
+
+    @Test
+    public void testALimitOfOneReturnsOneBookingPerPage() {
+        VersionedBookingApi api = makeApi(3);
+        Map<String, Object> page = api.getV1BookingsCursor(null, 1);
+        assertEquals("b-1", ids(page));
+        assertEquals(true, page.get("hasMore"));
+        page = api.getV1BookingsCursor((String) page.get("nextCursor"), 1);
+        assertEquals("b-2", ids(page));
+        page = api.getV1BookingsCursor((String) page.get("nextCursor"), 1);
+        assertEquals("b-3", ids(page));
+        assertNull(page.get("nextCursor"));
+    }
+
+    @Test
+    public void testAHugeLimitDoesNotOverflowAfterTheFirstPage() {
+        VersionedBookingApi api = makeApi(3);
+        Map<String, Object> page = api.getV1BookingsCursor(VersionedBookingApi.encodeCursor(1), Integer.MAX_VALUE);
+        assertEquals("b-2 b-3", ids(page));
+        assertNull(page.get("nextCursor"));
+        assertEquals(false, page.get("hasMore"));
+        page = api.getV1BookingsCursor(null, Integer.MAX_VALUE);
+        assertEquals("b-1 b-2 b-3", ids(page));
+    }
+
+    @Test
+    public void testARetryWithNullEventAndUserReturnsTheFirstBookingLikeV1() {
+        VersionedBookingApi api = new VersionedBookingApi();
+        VersionedBookingApi.Booking first = api.postV1EventsEventIdBookings(null, null, "k-1");
+        assertSame(first, api.postV1EventsEventIdBookings(null, null, "k-1"));
+        assertThrows(VersionedBookingApi.IdempotencyConflictException.class,
+                () -> api.postV1EventsEventIdBookings("e-1", null, "k-1"));
+        assertThrows(VersionedBookingApi.IdempotencyConflictException.class,
+                () -> api.postV1EventsEventIdBookings(null, "u-1", "k-1"));
     }
 }

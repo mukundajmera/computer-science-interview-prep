@@ -117,7 +117,7 @@ def test_the_v2_idempotency_checks_are_kept():
         api.post_v1_events_event_id_bookings("e-2", "u-1", "k-1")
     with pytest.raises(IdempotencyConflictError):
         api.post_v1_events_event_id_bookings("e-1", "u-2", "k-1")
-    for key in ("", " ", None):
+    for key in ("", " ", "\u00a0 \t", None):
         with pytest.raises(ValueError):
             api.post_v1_events_event_id_bookings("e-1", "u-1", key)
 
@@ -129,3 +129,34 @@ def test_cursor_numbers_up_to_eighteen_digits_are_accepted_and_nineteen_are_not(
     assert decode_cursor(encode_cursor(10 ** 18 - 1)) == 10 ** 18 - 1
     with pytest.raises(InvalidCursorError):
         api.get_v1_bookings_cursor(encode_cursor(10 ** 18), 2)
+
+
+def test_a_limit_of_one_returns_one_booking_per_page():
+    api = make_api(3)
+    items, cursor, has_more = api.get_v1_bookings_cursor(None, 1)
+    assert ids(items) == ["b-1"] and has_more is True
+    items, cursor, has_more = api.get_v1_bookings_cursor(cursor, 1)
+    assert ids(items) == ["b-2"]
+    items, cursor, has_more = api.get_v1_bookings_cursor(cursor, 1)
+    assert ids(items) == ["b-3"] and cursor is None and has_more is False
+
+
+def test_a_huge_limit_returns_the_rest():
+    api = make_api(3)
+    items, cursor, has_more = api.get_v1_bookings_cursor(encode_cursor(1), 2 ** 31 - 1)
+    assert ids(items) == ["b-2", "b-3"] and cursor is None and has_more is False
+
+
+def test_the_conflict_error_is_a_value_error():
+    assert issubclass(IdempotencyConflictError, ValueError)
+    api = make_api(1)
+    with pytest.raises(ValueError):
+        api.post_v1_events_event_id_bookings("e-9", "u-1", "k-1")
+
+
+def test_a_retry_with_none_event_and_user_returns_the_first_booking():
+    api = VersionedBookingApi()
+    first = api.post_v1_events_event_id_bookings(None, None, "k-1")
+    assert api.post_v1_events_event_id_bookings(None, None, "k-1") is first
+    with pytest.raises(IdempotencyConflictError):
+        api.post_v1_events_event_id_bookings("e-1", None, "k-1")

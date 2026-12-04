@@ -2,6 +2,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 
 /**
  * Booking API v2: a retry with the same key but a different request is rejected.
@@ -50,16 +51,30 @@ public class VersionedBookingApi {
     private final Map<String, Booking> byKey = new HashMap<>();
     private int sequence = 1;
 
+    // Blank means empty or only whitespace, including non-breaking spaces, like Python's str.isspace().
+    private static boolean isBlank(String text) {
+        if (text == null) {
+            return true;
+        }
+        for (int i = 0; i < text.length(); i++) {
+            char c = text.charAt(i);
+            if (!Character.isWhitespace(c) && !Character.isSpaceChar(c)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
     // The lookup, the comparison and the insert run under one lock, so two concurrent first
     // requests with the same key create one booking.
     public synchronized Booking postV1EventsEventIdBookings(String eventId, String userId, String idempotencyKey) {
-        if (idempotencyKey == null || idempotencyKey.trim().isEmpty()) {
+        if (isBlank(idempotencyKey)) {
             throw new IllegalArgumentException("idempotencyKey must not be blank");
         }
 
         Booking existing = byKey.get(idempotencyKey);
         if (existing != null) {
-            if (!existing.eventId.equals(eventId) || !existing.userId.equals(userId)) {
+            if (!Objects.equals(existing.eventId, eventId) || !Objects.equals(existing.userId, userId)) {
                 throw new IdempotencyConflictException(
                         "idempotency key '" + idempotencyKey + "' was used for a different request");
             }

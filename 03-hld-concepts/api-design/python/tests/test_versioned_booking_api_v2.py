@@ -56,7 +56,7 @@ def test_a_rejected_retry_does_not_use_up_a_booking_id(api):
     assert second.booking_id == "b-2"
 
 
-@pytest.mark.parametrize("key", ["", "   ", None])
+@pytest.mark.parametrize("key", ["", "   ", "\u00a0 \t", None])
 def test_blank_key_is_rejected(api, key):
     with pytest.raises(ValueError):
         api.post_v1_events_event_id_bookings("e-1", "u-1", key)
@@ -95,3 +95,12 @@ def test_an_empty_cursor_string_is_not_the_first_page(api):
     api.post_v1_events_event_id_bookings("e-1", "u-1", "k-1")
     with pytest.raises(ValueError):
         api.get_v1_bookings_cursor("", 2)
+
+
+def test_a_retry_with_none_event_and_user_returns_the_first_booking(api):
+    first = api.post_v1_events_event_id_bookings(None, None, "k-1")
+    assert api.post_v1_events_event_id_bookings(None, None, "k-1") is first
+    with pytest.raises(IdempotencyConflictError):
+        api.post_v1_events_event_id_bookings("e-1", None, "k-1")
+    with pytest.raises(IdempotencyConflictError):
+        api.post_v1_events_event_id_bookings(None, "u-1", "k-1")

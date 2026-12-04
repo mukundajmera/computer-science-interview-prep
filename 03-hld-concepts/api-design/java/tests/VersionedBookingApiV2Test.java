@@ -70,6 +70,7 @@ public class VersionedBookingApiV2Test {
         assertThrows(IllegalArgumentException.class, () -> api.postV1EventsEventIdBookings("e-1", "u-1", ""));
         assertThrows(IllegalArgumentException.class, () -> api.postV1EventsEventIdBookings("e-1", "u-1", "   "));
         assertThrows(IllegalArgumentException.class, () -> api.postV1EventsEventIdBookings("e-1", "u-1", null));
+        assertThrows(IllegalArgumentException.class, () -> api.postV1EventsEventIdBookings("e-1", "u-1", "\u00a0 \t"));
         assertEquals(0, api.getV1BookingsOffset(0, 10).size());
     }
 
@@ -137,5 +138,18 @@ public class VersionedBookingApiV2Test {
         List<VersionedBookingApi.Booking> page = api.getV1BookingsOffset(0, 10);
         api.postV1EventsEventIdBookings("e-2", "u-2", "k-2");
         assertEquals(1, page.size());
+    }
+
+    @Test
+    public void testARetryWithNullEventAndUserReturnsTheFirstBookingLikeV1() {
+        VersionedBookingApi.Booking first = api.postV1EventsEventIdBookings(null, null, "k-1");
+        assertSame(first, api.postV1EventsEventIdBookings(null, null, "k-1"));
+        assertThrows(VersionedBookingApi.IdempotencyConflictException.class,
+                () -> api.postV1EventsEventIdBookings("e-1", null, "k-1"));
+        assertThrows(VersionedBookingApi.IdempotencyConflictException.class,
+                () -> api.postV1EventsEventIdBookings(null, "u-1", "k-1"));
+        api.postV1EventsEventIdBookings("e-2", "u-2", "k-2");
+        assertThrows(VersionedBookingApi.IdempotencyConflictException.class,
+                () -> api.postV1EventsEventIdBookings(null, "u-2", "k-2"));
     }
 }
