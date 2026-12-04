@@ -138,8 +138,11 @@ Status meanings:
 | `03-hld-concepts/distributed-transactions/java/v1-simple/TwoPhaseCommitCoordinator.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/distributed-transactions/java/v2-extended/Demo.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/distributed-transactions/java/v2-extended/TwoPhaseCommitCoordinator.java` | tested | Same-language test suite present. |
+| `03-hld-concepts/distributed-transactions/java/v3-optimized/Demo.java` | tested | Same-language test suite present. |
+| `03-hld-concepts/distributed-transactions/java/v3-optimized/TwoPhaseCommitCoordinator.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/distributed-transactions/python/v1-simple/two_phase_commit_coordinator.py` | tested | Same-language test suite present. |
 | `03-hld-concepts/distributed-transactions/python/v2-extended/two_phase_commit_coordinator.py` | tested | Same-language test suite present. |
+| `03-hld-concepts/distributed-transactions/python/v3-optimized/two_phase_commit_coordinator.py` | tested | Same-language test suite present. |
 | `03-hld-concepts/distributed-unique-id/java/ClockMovedBackwardsException.java` | illustrative-only | No same-language test suite present. |
 | `03-hld-concepts/distributed-unique-id/java/Demo.java` | illustrative-only | No same-language test suite present. |
 | `03-hld-concepts/distributed-unique-id/java/IdComponents.java` | illustrative-only | No same-language test suite present. |
