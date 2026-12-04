@@ -1,0 +1,173 @@
+/**
+ * Reading-layout pass for article pages (SITE-03).
+ *
+ * The Markdown pipeline emits attribute-free headings (`remark-rehype` drops
+ * raw HTML, so every heading in the output came from `#` syntax), which lets
+ * this module add anchor ids, anchor links and table scroll boxes as a pure
+ * string pass over already-sanitised HTML. A heading that already carries an id
+ * is skipped, so the pass is idempotent. Keeping the pass page-scoped is the
+ * point: an article renders several Markdown files, and ids must stay unique
+ * across all of them, not just within one file.
+ *
+ * No imports on purpose — the pass is dependency-free so it can be unit tested
+ * by transpiling this file alone (see tests/site-reading-layout.test.mjs).
+ */
+
+/** One heading of a rendered article, in document order. */
+export interface ArticleHeading {
+  id: string;
+  text: string;
+  level: number;
+}
+
+/** Shape of a rendered Markdown section (structurally `MarkdownSection`). */
+export interface ArticleSection {
+  label?: string;
+  html: string;
+}
+
+/** Sections with anchors applied, plus the headings collected across them. */
+export interface ArticleOutline {
+  sections: ArticleSection[];
+  moreSections: ArticleSection[];
+  headings: ArticleHeading[];
+}
+
+export const ANCHOR_CLASS = "heading-anchor";
+export const TABLE_BOX_CLASS = "table-scroll";
+
+/** Minimum h2/h3 headings before the on-page contents list is worth showing. */
+export const MIN_TOC_HEADINGS = 3;
+
+const HEADING_PATTERN = /<h([1-4])((?:\s[^>]*)?)>([\s\S]*?)<\/h\1>/g;
+
+const ESCAPED_ENTITIES: Record<string, string> = {
+  "&amp;": "&",
+  "&lt;": "<",
+  "&gt;": ">",
+  "&quot;": '"',
+  "&#39;": "'",
+  "&#x27;": "'",
+  "&nbsp;": " ",
+};
+
+/** Heading markup into the plain text used for the slug and the contents list. */
+export function headingPlainText(inlineHtml: string): string {
+  const withoutTags = inlineHtml.replace(/<[^>]*>/g, " ");
+  const decoded = withoutTags.replace(
+    /&(?:amp|lt|gt|quot|nbsp|#39|#x27);/g,
+    (entity) => ESCAPED_ENTITIES[entity] ?? entity
+  );
+  return decoded.replace(/\s+/g, " ").trim();
+}
+
+/**
+ * GitHub-flavoured slug written by hand: lowercase, punctuation dropped,
+ * whitespace collapsed into single hyphens. Emoji and other non-letter,
+ * non-digit characters become word breaks, so "📊 Scoring Rubric" slugs to
+ * "scoring-rubric".
+ */
+export function slugifyHeading(text: string): string {
+  return text
+    .toLowerCase()
+    .replace(/['\u2018\u2019\u201B\u02BC]/g, "")
+    .replace(/[\u2010-\u2015\u2212]/g, "-")
+    .replace(/[^a-z0-9\u00C0-\u024F\s_-]/g, " ")
+    .replace(/[_\s]+/g, "-")
+    .replace(/-{2,}/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+function uniqueHeadingId(text: string, used: Record<string, boolean>): string {
+  const root = slugifyHeading(text) || "heading";
+  if (!used[root]) {
+    used[root] = true;
+    return root;
+  }
+  let suffix = 1;
+  while (used[`${root}-${suffix}`]) {
+    suffix += 1;
+  }
+  const id = `${root}-${suffix}`;
+  used[id] = true;
+  return id;
+}
+
+function anchorMarkup(id: string): string {
+  return (
+    `<a class="${ANCHOR_CLASS}" href="#${id}" aria-label="Link to this section">#</a>`
+  );
+}
+
+/** Gives every wide table its own horizontally scrolling box. */
+export function wrapWideTables(html: string): string {
+  if (html.indexOf(`class="${TABLE_BOX_CLASS}"`) !== -1) {
+    return html;
+  }
+  return html
+    .replace(/<table(\s[^>]*)?>/g, `<div class="${TABLE_BOX_CLASS}"><table$1>`)
+    .replace(/<\/table>/g, "</table></div>");
+}
+
+function annotateSections(
+  sections: readonly ArticleSection[],
+  used: Record<string, boolean>,
+  headings: ArticleHeading[]
+): ArticleSection[] {
+  return sections.map((section) => {
+    const html = section.html.replace(
+      HEADING_PATTERN,
+      (
+        match: string,
+        levelText: string,
+        attributes: string,
+        innerHtml: string
+      ) => {
+        // Already anchored: leave it alone so a second pass changes nothing.
+        if (/(?:^|\s)id=/.test(attributes)) {
+          return match;
+        }
+        const level = Number(levelText);
+        const text = headingPlainText(innerHtml);
+        const id = uniqueHeadingId(text, used);
+        headings.push({ id, text, level });
+        return `<h${level}${attributes} id="${id}">${innerHtml}${anchorMarkup(
+          id
+        )}</h${level}>`;
+      }
+    );
+    const labeled: ArticleSection = { html: wrapWideTables(html) };
+    if (section.label !== undefined) {
+      labeled.label = section.label;
+    }
+    return labeled;
+  });
+}
+
+/**
+ * Adds heading ids, heading anchor links and table scroll boxes to every
+ * section of one article page. Headings are numbered in document order and ids
+ * are unique across both the main and the "more" sections, so contents links
+ * and anchor links always resolve inside the same page.
+ */
+export function buildArticleOutline(
+  sections: readonly ArticleSection[],
+  moreSections: readonly ArticleSection[] = []
+): ArticleOutline {
+  const used: Record<string, boolean> = {};
+  const headings: ArticleHeading[] = [];
+  return {
+    sections: annotateSections(sections, used, headings),
+    moreSections: annotateSections(moreSections, used, headings),
+    headings,
+  };
+}
+
+/** Headings that belong in the contents list (h2 and h3 only). */
+export function selectTocHeadings(
+  headings: readonly ArticleHeading[]
+): ArticleHeading[] {
+  return headings.filter(
+    (heading) => heading.level === 2 || heading.level === 3
+  );
+}

@@ -1,7 +1,14 @@
 import type { Difficulty } from "@/content/types";
 import type { MarkdownSection } from "@/content/markdown-sections";
+import {
+  buildArticleOutline,
+  MIN_TOC_HEADINGS,
+  selectTocHeadings,
+} from "@/content/heading-anchors";
 import { DifficultyBadge } from "@/components/content/DifficultyBadge";
 import { MarkdownRenderer } from "@/components/content/MarkdownRenderer";
+import { PrevNext } from "@/components/content/PrevNext";
+import { Toc } from "@/components/content/Toc";
 import { MarkCompleteButton } from "@/components/progress/MarkCompleteButton";
 
 interface ContentArticlePageProps {
@@ -47,6 +54,12 @@ export function ContentArticlePage({
   moreSections = [],
   moreTitle = "More",
 }: ContentArticlePageProps) {
+  // One page-scoped pass: heading ids stay unique across every Markdown file the
+  // article renders, and the contents list is built from the same ids.
+  const outline = buildArticleOutline(sections, moreSections);
+  const tocHeadings = selectTocHeadings(outline.headings);
+  const hasToc = tocHeadings.length >= MIN_TOC_HEADINGS;
+
   return (
     <div>
       <div className="flex items-center gap-3">
@@ -63,20 +76,26 @@ export function ContentArticlePage({
         </div>
       ) : null}
 
-      {sections.length > 0 ? (
-        <div className="mt-6">
-          <MarkdownSectionList sections={sections} />
-        </div>
-      ) : (
-        <p className="mt-6 text-gray-500">{emptyText}</p>
-      )}
+      <div className="mt-6 lg:flex lg:items-start lg:gap-6 xl:gap-10">
+        <div className="min-w-0 flex-1">
+          {outline.sections.length > 0 ? (
+            <MarkdownSectionList sections={outline.sections} />
+          ) : (
+            <p className="text-gray-500">{emptyText}</p>
+          )}
 
-      {moreSections.length > 0 ? (
-        <div className="mt-10 border-t pt-8">
-          <h2 className="mb-6 text-xl font-bold text-gray-800">{moreTitle}</h2>
-          <MarkdownSectionList sections={moreSections} />
+          {outline.moreSections.length > 0 ? (
+            <div className="mt-10 border-t pt-8">
+              <h2 className="mb-6 text-xl font-bold text-gray-800">{moreTitle}</h2>
+              <MarkdownSectionList sections={outline.moreSections} />
+            </div>
+          ) : null}
+
+          <PrevNext contentId={contentId} />
         </div>
-      ) : null}
+
+        {hasToc ? <Toc items={tocHeadings} /> : null}
+      </div>
     </div>
   );
 }

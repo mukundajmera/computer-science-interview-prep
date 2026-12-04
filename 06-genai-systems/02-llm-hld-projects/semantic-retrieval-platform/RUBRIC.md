@@ -33,3 +33,8 @@ Define `score_i` in 1..5 for each dimension. The overall score is calculated as 
 - [Problem statement](./PROBLEM.md)
 - [Approach](./APPROACH.md)
 - [Design](./DESIGN.md)
+
+### What separates a 3 from a 5
+
+- A 3 estimates capacity loosely; a 5 reproduces the raw figure from its factors (50M chunks x 1,536 dimensions x 4 bytes = 307.2 GB) and states what it excludes: index structures and replication.
+- A 3 treats ANN results as exact; a 5 names the approximation, plans reranking where precision matters, and treats overfetch as a recall tactic rather than authorization.

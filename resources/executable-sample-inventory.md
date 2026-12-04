@@ -17,8 +17,12 @@ Status meanings:
 | `03-hld-concepts/api-design/java/v1-simple/Demo.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/api-design/java/v1-simple/IdempotencyStore.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/api-design/java/v1-simple/VersionedBookingApi.java` | tested | Same-language test suite present. |
+| `03-hld-concepts/api-design/java/v2-extended/VersionedBookingApi.java` | tested | Same-language test suite present. |
+| `03-hld-concepts/api-design/java/v3-optimized/VersionedBookingApi.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/api-design/python/v1-simple/idempotency_store.py` | tested | Same-language test suite present. |
 | `03-hld-concepts/api-design/python/v1-simple/versioned_booking_api.py` | tested | Same-language test suite present. |
+| `03-hld-concepts/api-design/python/v2-extended/versioned_booking_api.py` | tested | Same-language test suite present. |
+| `03-hld-concepts/api-design/python/v3-optimized/versioned_booking_api.py` | tested | Same-language test suite present. |
 | `03-hld-concepts/api-gateway/java/v1-simple/SimpleGateway.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/api-gateway/java/v2/GatewayV2.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/api-gateway/java/v3/GatewayV3.java` | tested | Same-language test suite present. |
@@ -42,9 +46,19 @@ Status meanings:
 | `03-hld-concepts/caching/python/v4-xfetch/xfetch_cache.py` | tested | Same-language test suite present. |
 | `03-hld-concepts/cap-theorem/java/v1-simple/CapSystem.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/cap-theorem/java/v1-simple/Demo.java` | tested | Same-language test suite present. |
+| `03-hld-concepts/cap-theorem/java/v2-extended/CapSystem.java` | tested | Same-language test suite present. |
+| `03-hld-concepts/cap-theorem/java/v2-extended/Demo.java` | tested | Same-language test suite present. |
+| `03-hld-concepts/cap-theorem/java/v3-optimized/CapSystem.java` | tested | Same-language test suite present. |
+| `03-hld-concepts/cap-theorem/java/v3-optimized/Demo.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/cap-theorem/python/v1-simple/cap_mode.py` | tested | Same-language test suite present. |
+| `03-hld-concepts/cap-theorem/python/v2-extended/cap_mode.py` | tested | Same-language test suite present. |
+| `03-hld-concepts/cap-theorem/python/v3-optimized/cap_mode.py` | tested | Same-language test suite present. |
 | `03-hld-concepts/cassandra/java/v1-simple/SimpleCassandraTable.java` | tested | Same-language test suite present. |
+| `03-hld-concepts/cassandra/java/v2-extended/SimpleCassandraTable.java` | tested | Same-language test suite present. |
+| `03-hld-concepts/cassandra/java/v3-optimized/SimpleCassandraTable.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/cassandra/python/v1-simple/simple_cassandra_table.py` | tested | Same-language test suite present. |
+| `03-hld-concepts/cassandra/python/v2-extended/simple_cassandra_table.py` | tested | Same-language test suite present. |
+| `03-hld-concepts/cassandra/python/v3-optimized/simple_cassandra_table.py` | tested | Same-language test suite present. |
 | `03-hld-concepts/cdn/java/v1-simple/SimpleDemo.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/cdn/java/v1-simple/SimpleProxyCache.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/cdn/java/v2-realistic/GeographicCDN.java` | tested | Same-language test suite present. |
@@ -70,8 +84,14 @@ Status meanings:
 | `03-hld-concepts/contention-control/python/v2-realistic/contention_policy_coordinator.py` | tested | Same-language test suite present. |
 | `03-hld-concepts/contention-control/python/v3-production/distributed_contention_coordinator.py` | tested | Same-language test suite present. |
 | `03-hld-concepts/data-partitioning/java/v1-simple/DataPartitioner.java` | tested | Same-language test suite present. |
+| `03-hld-concepts/data-partitioning/java/v2-extended/DataPartitioner.java` | tested | Same-language test suite present. |
+| `03-hld-concepts/data-partitioning/java/v3-optimized/DataPartitioner.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/data-partitioning/java/v1-simple/Demo.java` | tested | Same-language test suite present. |
+| `03-hld-concepts/data-partitioning/java/v2-extended/Demo.java` | tested | Same-language test suite present. |
+| `03-hld-concepts/data-partitioning/java/v3-optimized/Demo.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/data-partitioning/python/v1-simple/partitioner.py` | tested | Same-language test suite present. |
+| `03-hld-concepts/data-partitioning/python/v2-extended/partitioner.py` | tested | Same-language test suite present. |
+| `03-hld-concepts/data-partitioning/python/v3-optimized/partitioner.py` | tested | Same-language test suite present. |
 | `03-hld-concepts/database-isolation-levels/java/src/main/java/com/sysdesign/databaseisolationlevels/MvccTransactionEngine.java` | illustrative-only | No same-language test suite present. |
 | `03-hld-concepts/database-isolation-levels/java/src/test/java/com/sysdesign/databaseisolationlevels/MvccTransactionEngineTest.java` | illustrative-only | No same-language test suite present. |
 | `03-hld-concepts/database-isolation-levels/python/mvcc/mvcc_transaction_engine.py` | tested | Same-language test suite present. |
@@ -99,7 +119,10 @@ Status meanings:
 | `03-hld-concepts/distributed-consensus-raft/python/raft_cluster_simulator.py` | tested | Same-language test suite present. |
 | `03-hld-concepts/distributed-coordination/java/v1-simple/Demo.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/distributed-coordination/java/v1-simple/DistributedLock.java` | tested | Same-language test suite present. |
+| `03-hld-concepts/distributed-coordination/java/v2-extended/Demo.java` | tested | Same-language test suite present. |
+| `03-hld-concepts/distributed-coordination/java/v2-extended/DistributedLock.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/distributed-coordination/python/v1-simple/distributed_lock.py` | tested | Same-language test suite present. |
+| `03-hld-concepts/distributed-coordination/python/v2-extended/distributed_lock.py` | tested | Same-language test suite present. |
 | `03-hld-concepts/distributed-rate-limiting-scale/java/src/RedisSimulator.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/distributed-rate-limiting-scale/java/src/Tier1DistributedRateLimiter.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/distributed-rate-limiting-scale/python/implementation/rate_limiter.py` | tested | Same-language test suite present. |

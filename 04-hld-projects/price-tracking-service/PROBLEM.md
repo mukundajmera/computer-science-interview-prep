@@ -32,6 +32,19 @@ Design a product price tracking platform that ingests observed prices, stores hi
 
 ---
 
+### Users and scope
+- Shoppers subscribe to price-drop alerts on specific products and read price-history charts; collectors (crawlers/partner feeds) continuously post observed prices.
+- The product boundary is tracking and alerting: ingestion, history storage, and threshold alerts. Recommendations and ads are out.
+
+### Constraints
+- History reads answer in < 500 ms P95 even across hundreds of millions of products, so price points live in a time-series-optimized store, not the alert pipeline.
+- Alerts are near-real-time but not instant: detection to notification must stay under 1 hour, which lets alert evaluation run on the async pipeline instead of the ingest path.
+
+### Example scenarios
+1. **Price drop**: a collector posts a new low price; the async pipeline evaluates subscriptions for that product and notifies matching subscribers within the 1-hour budget, while ingestion of the next products continues unaffected.
+2. **Chart request**: a shopper opens a product page; the 90-day price history renders from the time-series store inside the 500 ms P95 budget.
+3. **Collector burst**: a partner feed replays a day of backlog; the ingest buffer absorbs the burst so live prices and history queries are not starved.
+
 ## High-Level Design Outline
 
 - API Gateway + stateless app tier

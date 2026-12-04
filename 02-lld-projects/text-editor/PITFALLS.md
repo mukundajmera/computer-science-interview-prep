@@ -24,3 +24,8 @@
 - **Signal**: A user holding down a key creates millions of commands, leading to OutOfMemoryError.
 - **Root Cause**: The undo stack has no maximum capacity.
 - **Mitigation**: Implement a capacity limit on the undo stack, dropping the oldest commands when the limit is reached.
+
+### Three more mistakes worth naming
+- **6. Treating redo as a branch of history.** The candidate sketches a tree of futures. The implementations keep a single redo stack and `execute()` clears it (Java v1 `HistoryManager`, Python v1 `history_manager.py`), so a new edit after an undo permanently discards the abandoned future. Notice it by tracing edit-undo-edit.
+- **7. Undoing a macro one step at a time.** In v2 a recorded macro is one undoable unit: `MacroCommand.undo()` reverses its commands in reverse order, and `undo()` is a no-op while recording. A design that lets a macro half-undo leaves the buffer in a state no user ever saw.
+- **8. Assuming v2 snapshots are free.** Every v2 command, including a single-line insert, saves the whole buffer through `EditorMemento` before mutating (Java and Python). That is simple and correct for block edits; applied per keystroke it is the memory blow-up pitfall 2 warns about. Name the granularity when choosing Memento over deltas.

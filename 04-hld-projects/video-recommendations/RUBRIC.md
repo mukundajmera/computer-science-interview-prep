@@ -48,3 +48,14 @@
 - **1:** no alternatives discussed.
 - **3:** basic pros/cons.
 - **5:** clear narrative connecting metrics to business outcomes.
+
+### Estimation Anchor
+
+The estimation dimension separates levels with one computation: 1B DAU x 20 requests/day gives roughly 231,000 average QPS and about 700,000 peak. A 3-level answer states a QPS figure; a 5-level answer pairs it with the catalog argument - 1B videos cannot be scored per request within the read-path latency SLA, so multi-stage retrieval is forced, not chosen.
+
+### What Separates a 3 from a 5
+
+- **Requirements:** a 3 names CTR or watch time; a 5 names the tension between them and says which one constrains the objective.
+- **Architecture:** a 3 draws candidate generation plus one ranker; a 5 draws the full funnel (candidate generation, light ranker, heavy ranker, policy reranker) and says what each stage costs in latency.
+- **Deep dives:** a 3 says "handle cold start"; a 5 sets a concrete exploration budget, monitors drift, and describes a long-horizon evaluation plan.
+- **Trade-offs:** a 5 ties every metric choice back to a business outcome and states the failure mode of the rejected option.

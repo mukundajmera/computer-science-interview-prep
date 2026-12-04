@@ -39,6 +39,15 @@ Design a ride-sharing backend that estimates fares, matches riders to nearby dri
 
 ---
 
+### Users and scope
+- Riders request fare estimates and rides, then track the trip; drivers receive offers, accept or decline, and advance trip states.
+- In scope: estimates, matching, trip lifecycle. Out: payments, driver onboarding, carpool routing.
+
+### Example scenarios
+1. **Match with declines**: a rider request is offered to the nearest available drivers in turn, each with an accept/decline deadline; the first accept wins, and strong assignment consistency makes it impossible for two drivers to own the same ride.
+2. **Stadium egress**: a local burst of 100K+ requests hits one city; regional partitioning of matching and geo indexes keeps the rest of the platform's match latency inside 60 seconds.
+3. **Location firehose**: 10M+ location updates per minute (about 167K/sec) flow through a dedicated ingestion path, so write volume never starves the lower-rate, correctness-critical assignment path.
+
 ## High-Level Design Outline
 
 ### Core Services

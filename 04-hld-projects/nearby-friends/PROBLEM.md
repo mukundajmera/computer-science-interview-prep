@@ -35,6 +35,11 @@ Design a "Nearby Friends" feature for a mobile app (similar to Facebook's Nearby
 - Precise turn-by-turn navigation data.
 - User management and friend graph setup (assume existing services for these).
 
+### Example scenarios
+1. **Sizing the real bottleneck**: 1M concurrent users each updating every 30 seconds is ~33K updates/sec inbound; each update fans out to an average of 40 online friends, giving ~1.33M pushes/sec. The Pub/Sub tier is sized on the 1.33M (~14 nodes at ~100K msgs/sec each), not on ingest.
+2. **Friend goes offline**: a user closes the app; their presence key reaches its 10-minute TTL and they drop off everyone's nearby list automatically.
+3. **Reconnect**: a user comes back online and pulls the current state of nearby friends in one read instead of receiving a backlog of stale pushes from the offline window.
+
 ## Key design challenges
 1. P2P is unviable on mobile due to battery, firewalls, and NAT. Centralized fan-out via WebSocket and Pub/Sub is required.
 2. Handling the massive fan-out of $1.33\text{M}$ pushes/sec reliably and cost-effectively.

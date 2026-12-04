@@ -2,7 +2,11 @@
 
 import { useRef } from "react";
 import { useProgress } from "./use-progress";
-import type { PortalSection } from "@/lib/sections";
+import {
+  progressExportFileName,
+  serializeProgressExport,
+} from "@/lib/progress-schema";
+import { CATEGORY_TO_SECTION_LABEL, type PortalSection } from "@/lib/sections";
 
 interface Props {
   knownIds: string[];
@@ -24,26 +28,13 @@ export function ProgressDashboard({ knownIds, registryMap, sections }: Props) {
   const totalKnown = knownIds.length;
   const overallPct = totalKnown > 0 ? Math.round((completedCount / totalKnown) * 100) : 0;
 
-  const categoryToSectionLabel: Record<string, string> = {
-    "theory": "Theory",
-    "pattern": "Design Patterns",
-    "lld-project": "LLD Projects",
-    "hld-concept": "HLD Concepts",
-    "hld-project": "HLD Projects",
-    "genai-concept": "GenAI Systems",
-    "genai-lld": "GenAI Systems",
-    "genai-hld": "GenAI Systems",
-    "coding-topic": "Coding Patterns",
-    "case-study": "Case Studies",
-  };
-
   const sectionStats: Record<string, { total: number; completed: number }> = {};
   sections.forEach(s => {
     sectionStats[s.label] = { total: 0, completed: 0 };
   });
 
   Object.values(registryMap).forEach(item => {
-    const label = categoryToSectionLabel[item.category];
+    const label = CATEGORY_TO_SECTION_LABEL[item.category];
     if (label && sectionStats[label]) {
       sectionStats[label].total++;
       if (progress.completed[item.id]) {
@@ -53,19 +44,36 @@ export function ProgressDashboard({ knownIds, registryMap, sections }: Props) {
   });
 
   const handleExport = () => {
-    const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(progress, null, 2));
-    const downloadAnchorNode = document.createElement('a');
-    downloadAnchorNode.setAttribute("href", dataStr);
-    downloadAnchorNode.setAttribute("download", "sdp-progress.json");
-    document.body.appendChild(downloadAnchorNode);
-    downloadAnchorNode.click();
-    downloadAnchorNode.remove();
+    let fileName = "";
+    try {
+      fileName = progressExportFileName();
+      const blob = new Blob([serializeProgressExport(progress)], {
+        type: "application/json",
+      });
+      const url = URL.createObjectURL(blob);
+      const anchor = document.createElement("a");
+      anchor.href = url;
+      anchor.download = fileName;
+      document.body.appendChild(anchor);
+      anchor.click();
+      anchor.remove();
+      // Revoking synchronously can abort the download; the click has only
+      // queued it, so release the object URL on the next task.
+      setTimeout(() => URL.revokeObjectURL(url), 0);
+    } catch {
+      alert(
+        `Could not save ${fileName || "the progress file"}. The browser blocked the download.`
+      );
+    }
   };
 
   const handleImport = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
     const reader = new FileReader();
+    reader.onerror = () => {
+      alert(`Could not read ${file.name}.`);
+    };
     reader.onload = (event) => {
       const content = event.target?.result as string;
       const validation = validateProgressFile(content);

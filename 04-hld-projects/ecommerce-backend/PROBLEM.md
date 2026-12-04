@@ -70,6 +70,11 @@ Design a scalable e-commerce backend similar to Amazon that supports product cat
 - Order record: 5 KB average
 - User record: 2 KB average
 
+### Example scenarios
+1. **Flash sale**: 10M orders/day averages only ~116 orders/sec, but peak hits 50,000/sec - roughly 430x average. Inventory stays strongly consistent so the hot SKU never oversells, while the catalog read path absorbs the same spike behind caching with 5-second eventual consistency.
+2. **Slow payment provider**: with a 95% payment success rate, about 1 in 20 orders needs a retry path that never double-charges and still lands order confirmation inside 2 seconds.
+3. **Cart burst**: 500M cart operations/day (~5.8K/sec average) must each stay under 100ms P99 and survive sessions, so cart state lives in a low-latency store, not the order pipeline.
+
 ---
 
 ## Out of Scope

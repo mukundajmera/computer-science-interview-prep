@@ -44,6 +44,9 @@
 - **3:** Mentions hot keys and failover.
 - **5:** Concrete mitigation strategies and triggers.
 
+### Estimation anchor (dimension 2)
+Node sizing is max(memory-based, throughput-based), and both numbers should appear. Memory: 1 TB logical becomes ~1.28 TB physical after allocator overhead, and at ~50 GB usable per 64 GB node that is ~26 data nodes; with R=3 replication, 78 physical nodes. Throughput: 100K requests/sec at a few thousand requests per node needs far fewer, so the cluster is strictly memory-bound (78 x 10 Gbps NICs vs ~960 Mbps offered load). A 3-level answer produces one of the two numbers; a 5-level answer shows both, takes the max, and states the margin. It also ties the 1 TB and 100K req/s figures back to the targets table rather than inventing new ones.
+
 ### 7. Trade-offs & Communication
 - **1:** No alternatives discussed.
 - **3:** Basic pros/cons mentioned.

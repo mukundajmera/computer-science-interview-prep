@@ -24,6 +24,15 @@ Use this rubric to evaluate design quality and implementation thinking consisten
 - `3/5`: Identifies the need for dual paths and low latency, but struggles with context window limits, IDE integration details, or how to practically achieve sub-300ms response times globally.
 - `5/5`: Elegant dual-path architecture with deep understanding of IDE debouncing, FIM context building, inference latency optimizations (vLLM, KV caching), and a robust telemetry feedback loop.
 
+### Worked example: the 300 ms completion budget
+
+A strong answer budgets the fast path end to end: against the sub-300 ms target, network round trip and queueing might consume about 100 ms, leaving under 200 ms for inference; at 50 ms per generated token that is roughly 4 tokens of headroom unless speculative decoding or KV cache reuse cuts per-token time. A 3-level answer names the 300 ms target; a 5-level answer shows what fits inside it and which technique buys the headroom.
+
+### What separates a 3 from a 5
+
+- **Context:** a 3 sends the whole file; a 5 ranks context (cursor position, open tabs, imports) and uses Fill-in-the-Middle formatting for inline completion.
+- **Architecture:** a 5 explains why one model cannot serve both paths - the fast path needs a small, latency-optimized model while the chat path trades latency for reasoning quality.
+
 ## Cross-links
 
 - [Problem statement](./PROBLEM.md)

@@ -41,7 +41,7 @@ Quick-reference counts (auto-discovery means these grow without portal changes):
 | Resources | 53 | `resources/{study-plans,cheatsheets,interview-tips,templates}/` public learner resource files (excludes category README files) |
 | Flashcard Decks | 28 | `flashcards/` (design-patterns, lld-concepts, hld-concepts, infra-technologies, ai-coding-interview, ai-coding-interviews, applied-ml-system-design, genai-system-design, two-pointers, sliding-window, binary-search, bfs-dfs, dynamic-programming, greedy, backtracking, heap-priority-queue, trie, union-find, behavioral-interviews, salary-negotiation, distributed-systems-core) |
 | Prompt Workflow Files | 0 | `prompts/` (not published in this public repository) |
-| Executable Sample Files | 305 | `00-theory/`, `03-hld-concepts/`, and `06-genai-systems/00-concepts/` source samples; excludes tests and `__init__.py` |
+| Executable Sample Files | 328 | `00-theory/`, `03-hld-concepts/`, and `06-genai-systems/00-concepts/` source samples; excludes tests and `__init__.py` |
 | Mermaid Diagrams | 29 | `diagrams/` (23 patterns + 6 components) |
 
 ---
@@ -85,6 +85,15 @@ filesystem** and **reachable through the portal UI**.
   `HOW-TO-APPROACH.md`, `DESIGN-TEMPLATE.md`) are **not** scanned by the
   registry — only subdirectories and their contents are discovered. See the
   [Mismatch Log](#mismatch-log) for specific files affected.
+- **Article reading layout is generated, not authored.** Every route rendered by
+  `ContentArticlePage` gets heading anchor ids, an on-page contents rail (shown
+  from the `lg` breakpoint when a page has three or more `##`/`###` headings),
+  previous/next links in registry order, and a scrolling box around Markdown
+  tables. Writers add nothing to the Markdown: ids come from the heading text,
+  and duplicate heading text within one page is suffixed (`-1`, `-2`). Only the
+  article sections rendered through `ContentArticlePage` get the pass —
+  `/quizzes`, `/interview`, `/reveal/*` and `/resources/*` bodies keep plain
+  headings.
 
 ---
 

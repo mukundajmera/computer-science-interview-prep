@@ -422,12 +422,12 @@ To guarantee correctness during chaotic events, we outline the exact state owner
 
 ## 📌 Final Checklist
 
-- [x] Requirements and constraints captured
-- [x] Estimates tied to decisions
-- [x] APIs and entities are coherent
-- [x] Read/write paths are explicit
-- [x] Deep dive completed
-- [x] Trade-offs stated
+- [x] Requirements and constraints captured: real-time editing, presence, offline merge, multi-region
+- [x] Estimates tied to decisions: 50M DAU and 10M concurrent WebSocket connections drive the stateful connection-node layer
+- [x] APIs and entities are coherent: documents, operations, cursors
+- [x] Read/write paths are explicit: op broadcast, persistence, and reconnection merge
+- [x] Deep dive completed: merging concurrent edits without locking
+- [x] Trade-offs stated: decisions table in Section 7
 - [x] Follow-ups addressed
 - [x] Strong summary delivered
 

@@ -434,11 +434,11 @@ For the Kafka cluster handling 250,000 QPS, we need to carefully design our part
 
 ## 10. 🚨 Common Pitfalls (Self-Check)
 
-- [x] I skipped clarifying requirements
-- [x] I did estimates that did not influence design
-- [x] I added sharding/queueing without scale justification
-- [x] I did not mention failure handling
-- [x] I did not articulate trade-offs explicitly
+- [x] I skipped clarifying the matching, tracking, and payment requirements
+- [x] I did estimates that did not influence design, quoting 250,000 location ingest QPS without acting on it
+- [x] I added sharding/queueing without the Kafka driver_id partitioning justification
+- [x] I did not mention failure handling for the 10-30 second PostgreSQL primary failover window
+- [x] I did not articulate trade-offs explicitly, such as H3 versus Geohash or QuadTree indexing
 - [x] I left no time for summary
 
 ---

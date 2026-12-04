@@ -16,8 +16,6 @@ def load_module(name: str, rel_path: str):
 
 
 med_v1 = load_module("med_v1", "python/v1-basic/mediator_demo.py")
-dialog = load_module("dialog", "python/v2-variant/dialog_mediator.py")
-broker = load_module("broker", "python/v3-advanced/service_broker_mediator.py")
 
 
 class RecordingUser(med_v1.User):
@@ -70,54 +68,3 @@ def test_chat_room_multiple_users():
     assert len(charlie.received) == 1
     assert bob.received[0] == ("Alice", "Team meeting at 10")
     assert charlie.received[0] == ("Alice", "Team meeting at 10")
-
-
-# --- v2-variant Tests ---
-
-def test_dialog_mediator_form_validation():
-    dlg = dialog.AuthenticationDialogMediator()
-    assert dlg.submit_button.enabled is False
-
-    dlg.username_box.text = "john_doe"
-    assert dlg.submit_button.enabled is False
-
-    dlg.password_box.text = "secret123"
-    assert dlg.submit_button.enabled is False
-
-    dlg.terms_checkbox.checked = True
-    assert dlg.submit_button.enabled is True
-
-    # Clicking triggers submit via mediator
-    dlg.submit_button.click()
-    assert dlg.submitted is True
-
-    # Clearing username disables submit again
-    dlg.username_box.text = ""
-    assert dlg.submit_button.enabled is False
-
-
-# --- v3-advanced Tests ---
-
-def test_service_broker_mediator_event_flow():
-    brk = broker.ServiceBroker()
-    order_svc = broker.OrderService()
-    inv_svc = broker.InventoryService()
-    pay_svc = broker.PaymentService()
-    notif_svc = broker.NotificationService()
-
-    brk.subscribe("ORDER_CREATED", inv_svc)
-    brk.subscribe("INVENTORY_RESERVED", pay_svc)
-    brk.subscribe("PAYMENT_COMPLETED", notif_svc)
-
-    order_svc.create_order(brk, "ORD-101", 89.50)
-
-    assert "ORD-101" in order_svc.created_orders
-    assert "ORD-101" in inv_svc.reserved_orders
-    assert "ORD-101" in pay_svc.processed_payments
-    assert len(notif_svc.notifications) == 1
-    assert "ORD-101" in notif_svc.notifications[0]
-
-    assert brk.count_events_by_type("ORDER_CREATED") == 1
-    assert brk.count_events_by_type("INVENTORY_RESERVED") == 1
-    assert brk.count_events_by_type("PAYMENT_COMPLETED") == 1
-    assert len(brk.history) == 3

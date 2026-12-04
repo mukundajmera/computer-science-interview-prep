@@ -44,6 +44,9 @@
 - **3:** Mentions OT/CRDT conceptually.
 - **5:** Explains transform/rebase flow and reconnect recovery.
 
+### Estimation anchor (dimension 2)
+The forcing numbers: at most 100 active editors per document, millions of concurrent WebSocket sessions overall. One hot document with 100 editors producing 1 operation per second each means 100 ops/s to transform, and each op fans out to 99 other sessions - about 9,900 outbound frames per second for that single document. A 3-level answer quotes these magnitudes; a 5-level answer uses them to justify session routing by document, per-document operation ordering, and snapshot compaction cadence driven by operation rate. The skew assumption matters too: with billions of documents but few hot ones, routing and memory planning follow the active set, not the total count.
+
 ### 7. Trade-offs & Communication
 - **1:** No rationale.
 - **3:** Mentions alternatives.

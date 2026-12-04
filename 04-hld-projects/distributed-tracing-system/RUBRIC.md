@@ -26,3 +26,6 @@ This rubric helps interviewers evaluate a candidate's high-level design for a Di
 - **Excellent:** Provides realistic estimates for QPS, bandwidth, and storage. Correctly applies the sampling rate to storage calculations but not to ingestion bandwidth (if doing Tail-Based).
 - **Good:** Rough estimates, but logic is sound. Might miss the distinction between ingestion volume and retained volume.
 - **Poor:** Wildly inaccurate estimates, math errors, or skips estimations entirely.
+
+### Worked example
+100K RPS entering the system at 50 spans per request is 5M spans/sec; at ~500 bytes per span that is about 2.5 GB/s of ingestion bandwidth regardless of sampling. The unit's tail-based strategy retains about 1% of all traces: 50,000 spans/sec is 25 MB/sec, about 2.16 TB/day, or ~15 TB over 7 days (~30 TB at 14). A 3-level answer sizes only ingestion; a 5-level answer separates ingestion bandwidth from retained volume and shows both.

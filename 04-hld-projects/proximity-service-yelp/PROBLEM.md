@@ -30,6 +30,15 @@ Design a proximity service (similar to Yelp or Google Places) that allows users 
 - Navigation and routing (turn-by-turn directions) are out of scope.
 - We focus primarily on the geospatial indexing and retrieval mechanics.
 
+## Users and Scope
+- Searchers issue radius queries around their location and expect distance-sorted results; business owners add and update profiles, and those updates may propagate eventually.
+- The system under design is the geospatial index and its read path; navigation, routing, and the broader social graph stay out.
+
+## Example scenarios
+1. **Boundary case**: a user stands 5 meters from a business that falls in the adjacent Geohash cell. Querying only the user's own cell misses it, so the read fetches the center cell plus its 8 neighbors and then filters by exact distance.
+2. **Profile update**: an owner changes opening hours; the write goes through the asynchronous pipeline and the search index converges eventually - the P99 < 100 ms search path never waits on it.
+3. **Sizing check**: 200M businesses at roughly 16 bytes of index entry (business ID + Geohash) is about 3.2 GB, so the entire hot index fits in one Redis node's memory; the 20,000 search QPS are served from memory, and the 100:1 read/write ratio keeps the write path trivial by comparison.
+
 ## Related Links
 
 - [Design](./DESIGN.md)

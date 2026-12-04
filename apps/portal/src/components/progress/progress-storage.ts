@@ -1,3 +1,10 @@
+/**
+ * Legacy copy of the progress schema, kept only for its existing test suite.
+ * Production code reads and writes `sdp-progress` through
+ * `src/lib/progress-schema.ts`, whose `ProgressState` also carries the spaced
+ * repetition `reviews` map; saving through this module would drop it. Import
+ * from the lib module instead of extending this one.
+ */
 export const STORAGE_KEY = "sdp-progress";
 export const CURRENT_PROGRESS_VERSION = 1;
 

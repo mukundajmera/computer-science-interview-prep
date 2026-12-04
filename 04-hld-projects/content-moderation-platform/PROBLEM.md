@@ -34,6 +34,15 @@ Design a content moderation platform that classifies user-generated text and med
 
 ---
 
+### Users and scope
+- Feeds and upload paths consume decisions; reviewers work prioritized queues; content authors are on the receiving end of the action ladder.
+- Inference, calibration, and enforcement are separate responsibilities: a score is not a decision, and the enforcement layer owns the guardrails.
+
+### Example scenarios
+1. **High risk, high confidence**: a text post crosses the auto-remove bar (precision guardrail 95%+), the action reaches feeds within the 2-second propagation target, and the decision is logged with its model and policy versions so an auditor can replay exactly why that item was removed months later.
+2. **Borderline media item**: confidence is low, so the item enters a reviewer queue ordered by potential impact; after a policy update it is re-evaluated without a new upload.
+3. **Average load check**: 1B items per day is about 11,600 items per second (1,000,000,000 / 86,400), all under a 300 ms p95 decision budget - humans cannot be on the hot path, only in the escalation path. The same arithmetic caps reviewer queues: if even 1% of items need review, that is about 116 items per second of human work, so queue prioritization decides what gets seen at all.
+
 ## Interview Focus
 
 - Separate inference, calibration, and enforcement responsibilities.

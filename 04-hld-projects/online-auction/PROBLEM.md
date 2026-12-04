@@ -32,6 +32,19 @@ Design a high-contention auction platform where sellers create auctions and buye
 
 ---
 
+### Users and scope
+- Sellers create auctions with a start price and close time; buyers place strictly increasing bids and read the live highest bid; after close, everyone reads the same winner.
+- The correctness boundary is the single auction item: bid ordering and the winner must be strongly consistent per item, while everything around it (outbid notifications, search, analytics) can be asynchronous.
+
+### Constraints
+- A bid is only accepted if it strictly exceeds the current highest bid for that item; ties and late bids after close are rejected.
+- An accepted bid is never lost, and the bid API answers in < 200 ms P99 even during closing-second contention on a hot item.
+
+### Example scenarios
+1. **Closing-second pile-up**: dozens of bids hit one hot item in its final second. Per-item strong consistency serializes them, so exactly one sequence of strictly increasing bids is accepted and the winner after close is unambiguous.
+2. **Stale bid**: a client retries a bid that was already topped; it is rejected as non-monotonic without touching the current winner record, and the retry is safe.
+3. **Outbid fanout**: after a bid lands, notifying the previous leader happens on the async pipeline - a slow notification never delays the next bid.
+
 ## High-Level Design Outline
 
 - API Gateway + stateless app tier

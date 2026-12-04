@@ -20,6 +20,12 @@
 | **Throughput** | Maximum tokens/second/GPU within latency constraints |
 | **Resource Efficiency** | > 90% GPU memory utilization, < 5% fragmentation |
 
+### Example Scenarios
+
+1. **Burst of long prompts:** several 8K-token prompts arrive together; continuous batching admits them into the running loop iteration by iteration, so their one-pass pre-fill phases interleave with ongoing decode work instead of stalling it, holding ITL under the 50 ms P90 target.
+2. **KV pressure:** concurrent long generations exhaust the KV pool; the engine preempts a lower-priority request, swaps its KV blocks to CPU RAM, and resumes it later without recomputing the prefix.
+3. **Shared system prompt:** many requests share one long system prompt; prefix caching computes its KV once and reuses it, eliminating redundant pre-fill.
+
 ## Constraints & Assumptions
 - The system must serve autoregressive transformer models.
 - GPU memory (VRAM) is the primary constraint.

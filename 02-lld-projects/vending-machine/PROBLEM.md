@@ -111,6 +111,10 @@ Design a vending machine system that handles product selection, payment processi
 
 ---
 
+### Example scenarios
+1. **Change refused at selection**: the machine holds no $1 coins. A user inserts $5 and selects a $2.50 snack; the selection is rejected because exact change ($2.50) cannot be made, and the user stays in `HAS_MONEY` free to cancel for a full refund.
+2. **Cancel refunds the exact insertion**: a user inserts a $1 coin and two quarters, then cancels. The refund is exactly those three coins (1 x $1, 2 x 25c), because inserted coins are kept on the transaction and only join the coin inventory at dispense.
+
 ## Version Roadmap
 
 | Version | Features |

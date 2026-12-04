@@ -33,6 +33,12 @@ Design an interview-grade rate limiter that enforces per-client request limits w
 | `RateLimitResult` | Decision + metadata returned to caller |
 | `ClientState` | Per-key mutable state used by algorithm |
 
+### Concrete example scenarios
+
+1. **Token bucket burst (v1-v3, both languages).** With a custom config of capacity 10 and refill 5 tokens/second (0.005 per ms; note `per_second(5)` would build capacity 5, not 10), 10 requests at once drain the bucket and are all allowed; the 11th is denied with a wait of about (1 - 0) / 0.005 = 200 ms for one token to refill. After 2 idle seconds the refill adds 0.005 x 2000 = 10 tokens, so the bucket is full again at its capacity of 10.
+2. **Sliding window counter at a boundary (Java v3; the Python v3 file carries the same formula but fails to import, so this behaviour is unreachable in Python).** Window 60 s, limit 100; the previous window saw 80 requests and we are 30 s into the current one, so the previous window weighs 1 - 30/60 = 0.5 and the estimate is 80 x 0.5 + current count. With 55 requests in the current window the estimate is 95, so the next request is allowed as number 96; the estimate is an approximation, not an exact count.
+3. **Weighted permits (v3, both languages).** A gate with 10 permits where a write costs 3 admits three writes (9 permits); a fourth write blocks in `tryAcquire(3, timeoutMs)` until a release or the timeout returns false.
+
 ## Concurrency and scarcity expectations
 - Updates for the same key are serialized or made atomic.
 - No over-admission during concurrent check/update operations.

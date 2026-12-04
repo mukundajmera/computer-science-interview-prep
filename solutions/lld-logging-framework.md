@@ -11,10 +11,10 @@ This is a coach wrapper. The full canonical answer and interview progression for
 **[Canonical Logging Framework Answer](../02-lld-projects/logging-framework/STRONG-ANSWER.md)**
 
 Please refer to the link above for the complete breakdown, including:
-- 45-minute pacing and interview narrative.
-- Entity modeling, data structure rationales, and design pattern justifications.
-- Concurrency defenses, including concurrent barrier-start contention strategies.
-- Failure handling, idempotency, and edge cases.
+- 45-minute pacing and interview narrative for the Logging Framework project.
+- Entity modeling and data structure rationales for a non-blocking, highly configurable logging pipeline.
+- Concurrency defenses for asynchronous logging under heavy application load.
+- Failure handling, idempotency, and edge cases that guarantee message delivery without slowing the host application.
 - Reference contracts matching Java and Python implementations.
 - Version-specific feature deltas (v1, v2, v3).
 

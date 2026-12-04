@@ -333,12 +333,12 @@ Bot traffic can overwhelm the system and ruin the user experience. Mitigations i
 
 ## 📌 Final Checklist
 
-- [x] Requirements and constraints captured
-- [x] Estimates tied to decisions
-- [x] APIs and entities are coherent
-- [x] Read/write paths are explicit
-- [x] Deep dive completed
-- [x] Trade-offs stated
+- [x] Requirements and constraints captured: browse, seat maps, temporary holds, booking without double booking
+- [x] Estimates tied to decisions: 50,000 QPS browse and 10,000 QPS reservation bursts shape caching and hold expiry
+- [x] APIs and entities are coherent: events, seats, holds, bookings, tickets
+- [x] Read/write paths are explicit: search, hold placement, booking confirmation
+- [x] Deep dive completed: temporary holds preventing double booking
+- [x] Trade-offs stated: decisions table in Section 7
 - [x] Follow-ups addressed
 - [x] Strong summary delivered
 

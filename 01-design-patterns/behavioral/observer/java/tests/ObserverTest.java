@@ -1,64 +1,58 @@
 /**
- * Observer Pattern - Unit Tests
+ * Observer Pattern - v1 weather station tests without external test dependencies.
  */
-
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
 
 public class ObserverTest {
+    private static class Recorder implements Observer {
+        final List<String> readings = new ArrayList<>();
+
+        public void update(float temperature, float humidity, float pressure) {
+            readings.add(temperature + "/" + humidity + "/" + pressure);
+        }
+    }
 
     public static void main(String[] args) {
-        ObserverTest test = new ObserverTest();
-        test.stockTickerNotifiesAndDetachesObservers();
-        test.eventBusRoutesTopicAndWildcardSubscribers();
-        System.out.println("All tests passed.");
+        attachedObserversReceiveMeasurements();
+        detachedObserverStopsReceiving();
+        detachUnknownObserverIsIgnored();
+        System.out.println("ObserverTest: all passed");
     }
 
-    private void assertEquals(Object expected, Object actual, double delta) {
-        if (expected instanceof Double && actual instanceof Double) {
-            if (Math.abs((Double) expected - (Double) actual) > delta) {
-                throw new AssertionError("Expected " + expected + " but got " + actual);
-            }
-        } else if (!Objects.equals(expected, actual)) {
-            throw new AssertionError("Expected " + expected + " but got " + actual);
+    private static void attachedObserversReceiveMeasurements() {
+        WeatherStation station = new WeatherStation();
+        Recorder first = new Recorder();
+        Recorder second = new Recorder();
+        station.attach(first);
+        station.attach(second);
+        station.setMeasurements(70f, 40f, 30.5f);
+        check(first.readings.equals(List.of("70.0/40.0/30.5")), "first observer reading");
+        check(second.readings.equals(first.readings), "second observer reading");
+    }
+
+    private static void detachedObserverStopsReceiving() {
+        WeatherStation station = new WeatherStation();
+        Recorder rec = new Recorder();
+        station.attach(rec);
+        station.setMeasurements(1f, 2f, 3f);
+        station.detach(rec);
+        station.setMeasurements(4f, 5f, 6f);
+        check(rec.readings.size() == 1, "detached observer must not get the second update");
+    }
+
+    private static void detachUnknownObserverIsIgnored() {
+        WeatherStation station = new WeatherStation();
+        Recorder rec = new Recorder();
+        station.detach(new Recorder());
+        station.attach(rec);
+        station.setMeasurements(1f, 2f, 3f);
+        check(rec.readings.size() == 1, "unknown detach must not disturb attached observers");
+    }
+
+    private static void check(boolean condition, String message) {
+        if (!condition) {
+            throw new AssertionError(message);
         }
-    }
-
-    private void assertEquals(Object expected, Object actual) {
-        if (!Objects.equals(expected, actual)) {
-            throw new AssertionError("Expected " + expected + " but got " + actual);
-        }
-    }
-
-    private void stockTickerNotifiesAndDetachesObservers() {
-        StockTicker ticker = new StockTicker();
-        PortfolioDisplay portfolio = new PortfolioDisplay(Map.of("ORCL", 4));
-        PriceAlert alert = new PriceAlert("ORCL", 120.0);
-
-        ticker.attach(portfolio);
-        ticker.attach(alert);
-        ticker.updatePrice("ORCL", 125.50);
-
-        assertEquals(125.50, portfolio.getLastPrices().get("ORCL"), 0.01);
-        assertEquals(502.0, portfolio.getTotalValue(), 0.01);
-        assertEquals(List.of("ORCL crossed 120.00 at 125.50"), alert.getMessages());
-
-        ticker.detach(portfolio);
-        ticker.updatePrice("ORCL", 130.0);
-        assertEquals(125.50, portfolio.getLastPrices().get("ORCL"), 0.01);
-    }
-
-    private void eventBusRoutesTopicAndWildcardSubscribers() {
-        EventBus bus = new EventBus();
-        List<String> orders = new ArrayList<>();
-        List<String> audit = new ArrayList<>();
-
-        bus.subscribe("order.created", event -> orders.add((String) event.getPayload().get("id")));
-        bus.subscribe("*", event -> audit.add(event.getTopic()));
-
-        bus.publish("order.created", Map.of("id", "ord-1"));
-        bus.publish("payment.failed", Map.of("id", "pay-1"));
-
-        assertEquals(List.of("ord-1"), orders);
-        assertEquals(List.of("order.created", "payment.failed"), audit);
     }
 }

@@ -18,11 +18,19 @@ Use these variants to probe depth after baseline parking-lot design.
 - Keep pricing context decoupled from core entities.
 - Define customer transparency rule (entry-time vs exit-time pricing).
 
+### Starting point in this unit
+
+Java v2, Java v3, and Python v2/v3 all isolate fees behind a pricing interface, with `HourlyPricing` (a rate per vehicle type) and `FlatRatePricing` (a daily rate) as interchangeable implementations. Java v2 also defines a decorator-style example, `WeekendPricing(weekdayStrategy, weekendMultiplier)` - package-private in `PricingStrategy.java` and not wired into `ParkingLot` - which wraps another strategy and multiplies the fee when the entry time falls on a weekend (day-of-week 6 or 7). An occupancy-based multiplier would follow the same wrapping shape rather than editing the interface. The trade-off to name: wrapping keeps core entities untouched, but the multiplier's inputs (occupancy, time of day, calendar) need a defined source, or the fee becomes hard to reproduce in a dispute.
+
 ## 3. How do you make allocation thread-safe?
 
 - Protect check-and-claim as one atomic operation.
 - Compare global lock vs per-floor lock trade-offs.
 - Add contention metrics to validate design choices.
+
+### What the v3 code does today
+
+Both languages make the claim step atomic at the spot: Java v3 gives each `ParkingSpot` a `ReentrantLock`, and Python v3 gives each spot a `threading.Lock`; `park` checks occupancy and claims under that one lock, so two threads cannot both take the same spot. Java v3 additionally keeps `activeTickets` and `vehicleToSpot` in `ConcurrentHashMap`s, so lookup by ticket or plate does not contend with allocation. The remaining trade-off is scan cost: finding a candidate spot still walks the floor's spots.
 
 ## 4. How do you support EV charging?
 

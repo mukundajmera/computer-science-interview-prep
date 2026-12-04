@@ -33,6 +33,9 @@
 ### 9. What failure metrics matter most?
 **A**: Session expiration rate, leader re-election frequency, write latency, outstanding requests, and ensemble quorum health.
 
+### 10. Why are ensembles odd-sized?
+**A**: Because quorum, not node count, is what matters. A 3-node ensemble needs 2 votes and survives 1 loss; a 4-node ensemble needs 3 votes and still survives only 1 loss, so the fourth node adds failure surface without adding tolerance. Going to 5 nodes raises tolerance to 2 losses while still needing 3 votes. The arithmetic to carry: tolerance is (N - 1) / 2 for odd N, and even N wastes a node. This is why 3 and 5 are the standard answers and 4 is a red flag.
+
 ## Common Follow-ups
 
 - How many nodes should the ensemble have and why odd counts?

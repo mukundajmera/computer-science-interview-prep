@@ -32,6 +32,10 @@ Design and implement an in-memory text editor that supports basic operations suc
 - Large files may result in OOM if history is unbounded or full copies are made on each keystroke, so the design should prefer structured line/piece storage or command-pattern reversing over full snapshots.
 - Thread safety is not strictly required for this basic local editor, but the design should allow it if needed.
 
+### Example scenarios
+1. **Edit, undo, edit**: insert "a" at line 1, insert "b" at line 2, undo (line "b" disappears), then insert "c" at line 2. The redo history for "b" is discarded the moment "c" executes, so redo now does nothing.
+2. **Paste and reverse**: copy lines 2-4 and paste them at line 6. The buffer grows by three lines; one undo removes exactly those three pasted lines and restores the previous line numbering.
+
 ## Version Roadmap
 
 | Version | Scope |

@@ -23,3 +23,14 @@
 - **Root Cause:** Misunderstanding the latency requirements and ephemeral nature of the "currently online" state. Kafka is durable and slower; RDBMS cannot handle the $334\text{k}/s$ writes efficiently without heavy sharding.
 - **Mitigation:** Separate the architecture into a real-time ephemeral path (Redis cache + Pub/Sub) and an async durable path (Cassandra).
 - **Validation:** Verify two distinct storage sinks in the design diagram.
+
+## 5. Pushing updates to offline friends
+- **Failure Signal:** The fan-out tier queues pushes for every friend, online or not.
+- **Root Cause:** Forgetting the constraint that real-time fan-out targets only *online* friends; offline friends pull the latest state when they return.
+- **Mitigation:** Check presence before push; spend the ~1.33M pushes/sec budget only on online recipients.
+
+## 6. Forgetting the presence TTL
+- **Failure Signal:** Friends who closed the app keep appearing as nearby indefinitely.
+- **Root Cause:** No expiry on presence state, so a dead client's last update never ages out.
+- **Mitigation:** TTL presence keys at 10 minutes in the ephemeral store; drop-off is automatic, no cleanup sweep needed.
+

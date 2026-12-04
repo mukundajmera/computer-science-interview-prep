@@ -69,3 +69,9 @@ Common follow-ups after the baseline chat design.
 - Persist swipe intent idempotently before inverse-like lookup.
 - Use deterministic pair keys to avoid double/missed match races.
 - Emit match events via durable queue for notification fan-out.
+
+## 12. How do you keep read receipts from overwhelming the write path?
+
+- Batch or checkpoint read acknowledgments per conversation instead of writing per message.
+- Accept eventual consistency on receipts; the durability target covers messages, not receipt freshness.
+- Trade-off to name: coarser checkpoints cut write volume but delay the sender's "read" tick.

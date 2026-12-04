@@ -50,6 +50,11 @@ GET  /api/v1/tenants/{tenant_id}/cardinality
 GET  /api/v1/operators/rollup-lag?tenant_id=...
 ```
 
+### Example scenarios
+1. **Cardinality runaway**: a tenant adds a `user_id` label to a hot metric; the per-tenant series budget trips and new series are refused or dropped before storage and query latency degrade, with the drop visible on the operator view.
+2. **Rollup lag during a dashboard load**: a 24-hour query spans hot and warm tiers while rollups lag; the response returns partial data with an explicit freshness/partial indicator rather than a silently incomplete graph.
+3. **Flapping alert**: a metric crosses its threshold repeatedly in a minute; dedup and suppression yield one notification per episode, and hot rules still evaluate within 30 seconds.
+
 ## Key design challenges
 
 1. Preventing unbounded label cardinality from creating too many series.

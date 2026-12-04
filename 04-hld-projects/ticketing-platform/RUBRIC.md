@@ -20,6 +20,9 @@
 - **3 (Acceptable):** Captures search, hold, booking, and non-functional targets.
 - **5 (Strong):** Explicitly defines booking correctness, queueing assumptions, and out-of-scope boundaries.
 
+### Estimation anchor (dimension 2)
+The unit's own onsale math: a 100,000-seat stadium selling out in 60 seconds is about 1,667 successful seat sales/sec; independently, 50,000 QPS of search/browse and 10,000 QPS of reservation attempts are burst assumptions. The 5-level signal is keeping these separate (browse burst vs reservation burst vs actual sales rate) and letting the 10K reservation QPS - not the 1,667 sales/sec - size the admission queue and hold machinery, respectively, rather than merging them into one peak figure.
+
 ## 2. Estimation
 
 - **1:** No peak/burst estimate.

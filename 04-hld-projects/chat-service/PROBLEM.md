@@ -41,6 +41,10 @@ Design a WhatsApp-like real-time messaging system that supports one-to-one and g
 - Users frequently change network quality and reconnect.
 - End-to-end encryption implementation details are out of scope, but its architectural implications must be discussed.
 
+### Example scenarios
+1. **Reconnect after a tunnel drop**: the client replays from its last message cursor; idempotent client send IDs suppress the duplicate it re-sent, and the backlog drains in order.
+2. **Average load check**: 500M DAU at 40 sends each is 20B messages per day, about 231K messages per second on average (20,000,000,000 / 86,400) - already above the 100K msg/s throughput row, so burst headroom is a real requirement, not a nicety.
+
 ---
 
 ## Out of Scope

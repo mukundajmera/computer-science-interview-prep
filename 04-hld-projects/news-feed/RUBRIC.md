@@ -58,6 +58,9 @@
 
 ---
 
+## Estimation anchor (dimension 2)
+The unit's own sizing: 300M DAU at 20 feed reads/day is 6B reads / 86,400 s = ~69K average QPS, and 3x peak is ~207K QPS; writes are 300M x 2 posts = 600M posts/day at ~1 KB, ~600 GB/day. The 5-level signal is what those numbers do to the design: fan-out amplification on write, and the high-skew publisher effect that forces the hybrid - fan-out on write for normal users, fan-out on read for celebrities over the >10K-follower threshold - instead of one strategy for everyone.
+
 ## Instagram Variant Signals
 
 Strong answers for the Instagram variant should additionally cover:

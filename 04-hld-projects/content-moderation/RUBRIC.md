@@ -44,6 +44,9 @@
 - **3:** Mentions thresholds + drift.
 - **5:** Concrete calibration, imbalance, and adversarial adaptation plan.
 
+### Estimation anchor (dimension 2)
+The unit's own numbers: 1B posts/day is about 11.6K/s average and 40K/s peak; at under 1% prevalence, roughly 10M items/day get flagged while reviewer capacity is scarce. Storage is the second forcing number: persisting full multi-modal payloads for every post is unaffordable (on the order of 100 PB/day of images), so the design filters at ingestion and keeps rich data only for flagged items (about 100 GB/day of hashing data). The reviewer-queue estimate matters as much: 10M flagged per day against scarce reviewers forces severity-and-virality priority, not FIFO. A 3-level answer sizes QPS; a 5-level answer lets prevalence and the storage asymmetry choose the architecture.
+
 ### 7. Trade-offs & Communication
 - **1:** No explicit alternatives.
 - **3:** Lists pros/cons at high level.

@@ -53,10 +53,10 @@ Tests whether you can avoid defaulting to a single transport and instead choose 
 
 #### Approach
 
-- **Channel matrix:** Polling for low-frequency updates, long polling for compatibility fallback, SSE for one-way server push, WebSocket for bidirectional high-frequency flows.
-- **Fallback policy:** Keep a deterministic downgrade path (`websocket -> sse -> long polling`) for restrictive networks.
-- **Ordering + replay:** Assign monotonic event IDs and replay missed ranges after reconnect.
-- **Connection management:** Maintain user-to-connection mapping with heartbeat and idle timeouts.
+- **Channel matrix:** Redirects are plain HTTP 301/302 responses; the realtime surface is analytics, which streams click events through Kafka into Spark and the Analytics DB.
+- **Fallback policy:** Edge caching of 301 responses for 24 hours keeps redirects working through a database or analytics outage; 302 responses are never cached.
+- **Ordering + replay:** Click events are append-only Kafka records, so replay is re-consumption by offset rather than event-ID bookkeeping.
+- **Connection management:** Redirect serving is stateless; the only connection-level control is the per-IP rate limit of 1000 requests/minute.
 
 #### Key trade-off
 
@@ -70,10 +70,10 @@ Probes whether you can pick the least-complex coordination model first, then esc
 
 #### Approach
 
-- **Start optimistic:** Version-check + bounded retry for low conflict workloads.
-- **Escalate selectively:** Move hot keys to pessimistic lock or serialized queue lanes.
-- **Distributed coordination:** Use distributed lock only when cross-node exclusivity is truly required.
-- **Safety controls:** Add idempotency keys, retry jitter, lock timeout, and deadlock avoidance rules.
+- **Start optimistic:** Creation is the only write path; pre-generated unique 7-character codes make collisions a check-and-retry, not a lock.
+- **Escalate selectively:** Custom aliases are the contended resource; resolve them with the database existence check at creation time instead of a lock.
+- **Distributed coordination:** Uniqueness of short_code in the database is the single arbiter; there are no locks on the redirect path at all.
+- **Safety controls:** Bounded retries on creation, no user-facing writes during redirects, and click counts kept as asynchronous analytics events.
 
 #### Key trade-off
 
@@ -87,11 +87,11 @@ Tests your ability to keep business consistency across partial failures in workf
 
 #### Approach
 
-- **State machine first:** Define explicit lifecycle states and transition guards.
-- **Saga style:** Commit each step independently with compensating actions for rollback.
-- **Durability:** Persist workflow checkpoints before advancing to the next step.
-- **Idempotency:** Require stable idempotency keys for all side-effecting steps.
-- **Versioning:** Keep old workflow definitions alive for in-flight instances during upgrades.
+- **State machine first:** A link's lifecycle is small: active, expired once expires_at passes, or flagged is_custom for aliases; guard the redirect on it before issuing the 301/302.
+- **Saga style:** Creation is a single database write, and the click event to Kafka is asynchronous, so analytics can never block a redirect.
+- **Durability:** The link row is the source of truth; edge caches and analytics tables are rebuildable from it.
+- **Idempotency:** Creation is idempotent on the long URL: re-creating the same long URL returns the existing short code. A colliding custom alias instead gets a 409 Conflict, never a silent overwrite.
+- **Versioning:** Link records are not versioned; cache entries are disposable with a 24-hour TTL.
 
 #### Key trade-off
 

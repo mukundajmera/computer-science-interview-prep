@@ -207,11 +207,11 @@ Agents/SDK -> Ingestion Gateway -> Kafka (Buffer) -> TSDB Writer -> Hot Store (L
 
 ## 11. 🚨 Common Pitfalls (Self-Check)
 
-- [x] I skipped clarifying requirements
-- [x] I did estimates that did not influence design
-- [x] I added sharding/queueing without scale justification
-- [x] I did not mention failure handling
-- [x] I did not articulate trade-offs explicitly
+- [x] I skipped clarifying which tenants and ingestion limits the gateway must enforce
+- [x] I quoted the 500,000 requests/s ingest estimate without letting it shape the pipeline
+- [x] I added sharding/queueing without tying it to the 5,000,000 samples/s peak
+- [x] I did not mention failure handling for ingest spikes beyond the peak
+- [x] I did not articulate trade-offs explicitly, such as dropping unauthorized requests at the gateway
 - [x] I left no time for summary
 
 ---

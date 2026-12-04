@@ -34,10 +34,12 @@ apps/portal/
 │   ├── content/
 │   │   ├── registry.ts   # Auto-discovery registry (scans content dirs at build time)
 │   │   ├── loader.ts     # Build-time Markdown file reader
+│   │   ├── heading-anchors.ts # Heading ids, anchor links, contents list, table boxes
 │   │   └── types.ts      # TypeScript types for content objects
 │   └── lib/
 │       ├── article-metadata.ts # generateMetadata for the article routes
 │       ├── sections.ts   # Portal section navigation contract
+│       ├── progress-schema.ts # Versioned `sdp-progress` schema: validate, merge, export/import
 │       └── utils.ts      # Shared utility functions and compatibility exports
 ├── package.json
 ├── next.config.mjs
@@ -57,6 +59,32 @@ a mismatch log from the latest coherence audit.
 2. `loader.ts` reads the Markdown file at build time, extracts frontmatter via `gray-matter`, and converts the body to HTML via the `unified` pipeline.
 3. Route handlers in `src/app/<section>/` call the loader and pass the result to page components.
 4. **No content is duplicated.** The portal is a read-only view over the canonical Markdown in the repo.
+
+## Article Reading Layout
+
+`src/components/content/ContentArticlePage.tsx` owns the reading contract for
+every article route (`/theory`, `/patterns`, `/lld`, `/hld-concepts`, `/hld`,
+`/genai`, `/coding`, `/case-studies`):
+
+- **Measure and type scale:** the article column is capped at `max-w-[70ch]`
+  (`MarkdownRenderer`); body copy is 17 px on a 1.7 line grid (`globals.css`
+  `.prose`). Keep the measure in the 65–75ch range when changing either.
+- **Heading anchors and contents:** `src/content/heading-anchors.ts` is a pure,
+  dependency-free pass over the already-sanitised section HTML. It writes
+  heading ids from the heading text (hand-rolled slug, no
+  `rehype-slug`/`github-slugger`), adds the `#` anchor link, gives each Markdown
+  table its own `.table-scroll` box, and returns the headings in document order
+  so ids stay unique across *all* sections a page renders. Run the pass once per
+  page — do not move it into `loader.ts`, which renders one file at a time.
+- **Contents rail:** `Toc.tsx` is the only client component here; it highlights
+  the current heading with `IntersectionObserver` and is hidden below `lg`.
+- **Previous/next:** `PrevNext.tsx` reads `buildRegistry()` on the server and
+  walks the registry's own order, grouping theory by `topicArea` and patterns by
+  `patternCategory`. Registry order is the reading order; do not re-sort it.
+
+Because ids are derived from heading text, renaming a Markdown heading changes
+its anchor. `tests/site-reading-layout.test.mjs` checks the contract in source
+and, when `out/` exists, that every contents link resolves inside the same page.
 
 ## When to Update the Portal
 
@@ -152,7 +180,15 @@ Use Node.js 20.x with the committed `package-lock.json`; CI and GitHub Pages wor
 - Before any folder/slug/registry ID rename, add an entry to the progress alias map, preserve unknown IDs as legacy progress, and verify migration idempotency with `npm run test`.
 - `/progress` must exclude unmapped legacy IDs from completion counts while still surfacing them for manual cleanup or future alias recovery.
 
+## Progress Export/Import (SITE-08)
+- Export downloads the whole `sdp-progress` state as `cs-prep-progress-YYYY-MM-DD.json` (UTC day). Build the name with `progressExportFileName()` and the body with `serializeProgressExport()` — both pure functions in `src/lib/progress-schema.ts`, so `tests/progress-export-import.test.mjs` can assert the export/import round trip without a browser.
+- Import is validated against the versioned schema by `parseProgressExportFile` (corrupt JSON, missing version, unknown version, wrong field types, empty file). `importProgressFile` returns before writing on any rejection, so a bad file can never blank stored progress. Do not add a write path that runs ahead of that validation.
+- Merge vs replace is the learner's choice, and replace is confirmed twice. Merging keeps the newer timestamp per id and unions spaced-repetition reviews.
+- All progress storage access goes through `readProgressFromStorage` / `writeProgressToStorage`, which are try/catch wrapped; `window.localStorage` is acquired defensively in `use-progress.ts` because touching it throws when site data is blocked. Progress stays `localStorage`-only — server sync is deferred to SITE-12.
+- Section completion percentages come from `CATEGORY_TO_SECTION_LABEL` in `src/lib/sections.ts`, rendered by `SectionProgressBadge` through `SectionCard`; do not keep a second copy of that category map inside a component.
+
 ## Gotchas
+- For the private-site login steps (Cloudflare Access), see [`docs/AUTH-RUNBOOK.md`](docs/AUTH-RUNBOOK.md). The public repository content is already public; the private site is built from a separate private repository.
 - The portal's `next.config.mjs` may reference paths outside `apps/portal/` to read repo Markdown; do not move or rename top-level content directories without updating the config.
 - Mermaid diagrams are stored as `.mmd` source; the portal does not render Mermaid at runtime. Link diagram sources as learning artifacts, and render temporary `/tmp` assets only for validation or external export.
 - The portal has its own `.gitignore` and `node_modules/`; do not commit `node_modules` or `.next/` build output.

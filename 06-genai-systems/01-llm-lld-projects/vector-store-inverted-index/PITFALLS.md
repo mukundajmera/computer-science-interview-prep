@@ -31,3 +31,6 @@ The system computes distances via `cosine_similarity`.
 *   The raw storage of these float lists in `self.vectors` means memory consumption scales linearly `O(N * d)`, quickly exhausting RAM for large datasets.
 
 *Note: The pitfall outlined above regarding graph partition under node deletion serves as a concrete counterexample to proper HNSW healing mechanics.*
+
+## 4. Entry-Point Sensitivity in Greedy Search
+`approximate_search` starts its greedy walk from a fixed entry point. If the entry point sits in a sparse region of the graph, the walk can settle into a local optimum and return neighbors that are merely close, not closest. The in-memory design accepts this trade-off for simplicity, but recall should be measured against the exact `query_similarity` scan on a known dataset, so the approximation error is a number rather than a surprise.

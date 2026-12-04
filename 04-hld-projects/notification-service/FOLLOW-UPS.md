@@ -173,10 +173,10 @@ Tests whether you can avoid defaulting to a single transport and instead choose 
 
 #### Approach
 
-- **Channel matrix:** Polling for low-frequency updates, long polling for compatibility fallback, SSE for one-way server push, WebSocket for bidirectional high-frequency flows.
-- **Fallback policy:** Keep a deterministic downgrade path (`websocket -> sse -> long polling`) for restrictive networks.
-- **Ordering + replay:** Assign monotonic event IDs and replay missed ranges after reconnect.
-- **Connection management:** Maintain user-to-connection mapping with heartbeat and idle timeouts.
+- **Channel matrix:** Email via SendGrid, SMS through the SMS workers, and push via Firebase/APNs; the ChannelRouter selects the channel per notification.
+- **Fallback policy:** Priority queues (Critical, High, Normal, Low) absorb provider slowdowns, and the DLQ catches messages that exhaust retries instead of silently downgrading channels.
+- **Ordering + replay:** Delivery status (queued, sent, delivered, failed) is persisted per notification, so a worker crash replays from the database rather than in-memory state.
+- **Connection management:** Workers are stateless; idempotency keys with a 24-hour TTL stop duplicate sends when clients or workers retry.
 
 #### Key trade-off
 
@@ -190,10 +190,10 @@ Probes whether you can pick the least-complex coordination model first, then esc
 
 #### Approach
 
-- **Start optimistic:** Version-check + bounded retry for low conflict workloads.
-- **Escalate selectively:** Move hot keys to pessimistic lock or serialized queue lanes.
-- **Distributed coordination:** Use distributed lock only when cross-node exclusivity is truly required.
-- **Safety controls:** Add idempotency keys, retry jitter, lock timeout, and deadlock avoidance rules.
+- **Start optimistic:** Each notification is an independent unit of work, so sends rarely conflict; the API's idempotency key (24-hour TTL) makes client retries safe.
+- **Escalate selectively:** The shared mutable state is the rate-limit counters and template records, not the notifications themselves; keep those behind the Rate Limiter and Template Service.
+- **Distributed coordination:** Kafka partition assignment already serializes work within each priority queue, so workers need no distributed locks.
+- **Safety controls:** Bounded retries, a DLQ for poison messages, and persisted status transitions so every state change is recoverable.
 
 #### Key trade-off
 
@@ -207,11 +207,11 @@ Tests your ability to keep business consistency across partial failures in workf
 
 #### Approach
 
-- **State machine first:** Define explicit lifecycle states and transition guards.
-- **Saga style:** Commit each step independently with compensating actions for rollback.
-- **Durability:** Persist workflow checkpoints before advancing to the next step.
-- **Idempotency:** Require stable idempotency keys for all side-effecting steps.
-- **Versioning:** Keep old workflow definitions alive for in-flight instances during upgrades.
+- **State machine first:** The notification record carries the lifecycle explicitly: queued, sent, delivered, failed, advanced by worker status updates.
+- **Saga style:** A send spans our workers and an external provider; if the provider accepted the message but status reconciliation fails, reconcile the recorded status instead of re-sending and risking duplicates.
+- **Durability:** The notification is saved with status queued before any worker picks it up, so a crash between the API and the queue loses nothing.
+- **Idempotency:** Client-supplied idempotency keys guard every side-effecting request.
+- **Versioning:** The Template Service owns template definitions, so workers render a stable definition while a notification is in flight.
 
 #### Key trade-off
 
