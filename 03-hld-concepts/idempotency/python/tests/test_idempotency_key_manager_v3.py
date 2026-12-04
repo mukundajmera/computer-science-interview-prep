@@ -130,6 +130,21 @@ class TestManagerV3(unittest.TestCase):
         self.clock.now = 1011.0
         self.assertEqual(1, self.m.begin_request("k", "p").attempts)
 
+    def test_a_record_restarted_after_expiry_is_the_stored_one(self):
+        self.m.begin_request("k", "p")
+        self.clock.now = 1011.0
+        fresh = self.m.begin_request("k", "p")
+        self.assertIs(fresh, self.m.store["k"])
+        self.m.complete_request("k", "resp")
+        self.assertEqual((Status.COMPLETED, "resp"), (fresh.status, fresh.response))
+        self.assertIs(fresh, self.m.begin_request("k", "p"))
+        other = self.m.begin_request("j", "p")
+        self.clock.now = 1030.0
+        again = self.m.begin_request("j", "p")
+        self.assertIsNot(other, again)
+        with self.assertRaises(InProgressException):
+            self.m.begin_request("j", "p")
+
     def test_cleanup_removes_only_records_past_their_expiry(self):
         self.m.begin_request("old", "p")
         self.clock.now = 1005.0
