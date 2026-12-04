@@ -253,7 +253,10 @@ Status meanings:
 | `03-hld-concepts/mlops/python/test_mlops_demos.py` | illustrative-only | No same-language test suite present. |
 | `03-hld-concepts/mongodb/java/v1-simple/Demo.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/mongodb/java/v1-simple/DocumentStoreEngine.java` | tested | Same-language test suite present. |
+| `03-hld-concepts/mongodb/java/v2-extended/Demo.java` | tested | Same-language test suite present. |
+| `03-hld-concepts/mongodb/java/v2-extended/DocumentStoreEngine.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/mongodb/python/v1-simple/document_store_engine.py` | tested | Same-language test suite present. |
+| `03-hld-concepts/mongodb/python/v2-extended/document_store_engine.py` | tested | Same-language test suite present. |
 | `03-hld-concepts/monitoring-observability/java/v1-simple/SimpleMetrics.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/monitoring-observability/java/v2-realistic/TimeSeriesMetrics.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/monitoring-observability/java/v3-production/AlertWindowEvaluator.java` | tested | Same-language test suite present. |
