@@ -63,21 +63,27 @@ public class DynamicServiceRegistryV3Test {
     }
 
     @Test
-    public void testCleanupExpiresTheInstanceAndNotifiesListeners() throws Exception {
+    public void testCleanupExpiresOnlyTheStaleInstanceAndNotifies() throws Exception {
         List<String> events = new ArrayList<>();
         registry.addListener((type, instance) -> events.add(type + ":" + instance.id));
-        String id = registry.register("api", "10.0.0.1", 8080, Map.of());
-        DynamicServiceRegistry.ServiceInstance instance = registry.discover("api").get(0);
-        instance.expirationTime = System.currentTimeMillis() - 1; // expired
+        String expired = registry.register("api", "10.0.0.1", 8080, Map.of());
+        String live = registry.register("api", "10.0.0.2", 8080, Map.of());
+        for (DynamicServiceRegistry.ServiceInstance i : registry.discover("api")) {
+            if (i.id.equals(expired)) {
+                i.expirationTime = System.currentTimeMillis() - 1; // expired
+            }
+        }
         cleanup(registry);
-        assertTrue(registry.discover("api").isEmpty());
-        assertEquals(List.of("REGISTERED:" + id, "EXPIRED:" + id), events);
+        // The live instance survives; only the expired one fires EXPIRED.
+        assertEquals(Set.of(live), ids(registry.discover("api")));
+        assertEquals(List.of("REGISTERED:" + expired, "REGISTERED:" + live,
+                "EXPIRED:" + expired), events);
     }
 
     @Test
-    public void testInstanceAtItsExpirationTimeIsUnhealthy() {
+    public void testInstancePastItsExpirationTimeIsUnhealthy() {
         // Pinned as current behavior: isHealthy is strictly before the
-        // expiration time, so at/past it the instance is unhealthy.
+        // expiration time, so an already-past expiration is unhealthy.
         String id = registry.register("api", "10.0.0.1", 8080, Map.of());
         DynamicServiceRegistry.ServiceInstance instance = registry.discover("api").get(0);
         instance.expirationTime = System.currentTimeMillis() - 1;
@@ -107,6 +113,13 @@ public class DynamicServiceRegistryV3Test {
         }
         assertEquals(1, seen.size()); // sticky: same session, one instance
         assertTrue(Set.of(first, second).containsAll(seen));
+        // The session id drives the pick: "session-1" (even hashCode) and
+        // "session-2" (odd hashCode) land on different instances of two.
+        String bySession1 = registry.discoverOne("api", "session-1").id;
+        String bySession2 = registry.discoverOne("api", "session-2").id;
+        assertNotEquals(bySession1, bySession2);
+        // Edge: a negative hashCode ("sess-0") still resolves via Math.abs.
+        assertNotNull(registry.discoverOne("api", "sess-0"));
         // Edge: no instances means no discovery result.
         assertNull(registry.discoverOne("unknown", "session-1"));
     }

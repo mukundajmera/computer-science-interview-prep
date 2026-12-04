@@ -45,13 +45,16 @@ public class HealthCheckRegistryV2Test {
     }
 
     @Test
-    public void testMissedHeartbeatMarksTheInstanceUnhealthy() throws Exception {
+    public void testMissedHeartbeatMarksOnlyTheStaleInstanceUnhealthy() throws Exception {
         registry.register("auth", "a1", "10.0.0.1", 9000);
-        HealthCheckRegistry.ServiceInstance instance = registry.discoverHealthy("auth").get(0);
-        instance.lastHeartbeat -= 4000; // past the 3000ms timeout
+        registry.register("auth", "a2", "10.0.0.2", 9000);
+        HealthCheckRegistry.ServiceInstance stale = registry.discoverHealthy("auth").stream()
+                .filter(i -> i.id.equals("a1")).findFirst().get();
+        stale.lastHeartbeat -= 4000; // past the 3000ms timeout
         checkHealth(registry);
-        assertTrue(registry.discoverHealthy("auth").isEmpty());
-        assertFalse(instance.healthy);
+        assertFalse(stale.healthy);
+        // Only the stale instance is marked; a2 stays healthy.
+        assertEquals(Set.of("a2"), ids(registry.discoverHealthy("auth")));
     }
 
     @Test
@@ -64,6 +67,9 @@ public class HealthCheckRegistryV2Test {
         registry.heartbeat("auth", "a1");
         assertEquals(Set.of("a1"), ids(registry.discoverHealthy("auth")));
         assertTrue(instance.healthy);
+        // The heartbeat also refreshed lastHeartbeat: the next check keeps it healthy.
+        checkHealth(registry);
+        assertEquals(Set.of("a1"), ids(registry.discoverHealthy("auth")));
     }
 
     @Test

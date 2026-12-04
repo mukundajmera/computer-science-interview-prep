@@ -61,6 +61,10 @@ def test_register_assigns_an_id_and_discovers_the_instance(registry_and_clock):
     assert found[0].metadata == {"region": "us-east"}
     # Edge: an unknown service discovers nothing.
     assert registry.discover("unknown") == []
+    # Registering without metadata defaults to an empty map (java throws).
+    no_meta_id = registry.register("api", "10.0.0.9", 8080)
+    assert registry.discover("api")[1].metadata == {}
+    assert _ids(registry.discover("api")) == {instance_id, no_meta_id}
 
 
 def test_renew_extends_the_instance_beyond_its_ttl(registry_and_clock):
@@ -113,10 +117,15 @@ def test_deregister_removes_and_notifies_once(registry_and_clock):
 
 def test_discover_one_is_sticky_for_a_session(registry_and_clock):
     registry, _ = registry_and_clock
-    first = registry.register("api", "10.0.0.1", 8080)
-    second = registry.register("api", "10.0.0.2", 8080)
+    ids = {registry.register("api", "10.0.0.1", 8080),
+           registry.register("api", "10.0.0.2", 8080),
+           registry.register("api", "10.0.0.3", 8080)}
     seen = {registry.discover_one("api", "session-1").id for _ in range(5)}
     assert len(seen) == 1  # sticky: same session always lands on one instance
-    assert seen <= {first, second}
+    assert seen <= ids
+    # The session id drives the pick: many sessions spread over instances.
+    spread = {registry.discover_one("api", "session-%d" % i).id for i in range(50)}
+    assert len(spread) > 1
+    assert spread <= ids
     # Edge: no instances means no discovery result.
     assert registry.discover_one("unknown", "session-1") is None
