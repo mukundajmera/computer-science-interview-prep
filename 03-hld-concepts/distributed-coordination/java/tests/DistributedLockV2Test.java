@@ -466,4 +466,16 @@ public class DistributedLockV2Test {
         assertTrue(server.renewCalls >= 1, "renews " + server.renewCalls);
         lock.release();
     }
+
+    @Test
+    @DisplayName("the heartbeat renews about once per interval")
+    void heartbeatRenewRate() {
+        CountingServer server = new CountingServer();
+        DistributedLock lock = new DistributedLock(server, "r", 5000, 300);
+        lock.acquire(false, null);
+        sleep(1000);
+        lock.release();
+        assertTrue(server.renewCalls >= 2, "renews " + server.renewCalls);
+        assertTrue(server.renewCalls <= 5, "renews " + server.renewCalls);
+    }
 }
