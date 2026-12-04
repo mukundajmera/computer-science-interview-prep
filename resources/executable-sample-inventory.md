@@ -152,8 +152,14 @@ Status meanings:
 | `03-hld-concepts/dns/java/v1-simple/Demo.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/dns/java/v1-simple/DnsResolver.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/dns/java/v1-simple/SimpleDnsResolver.java` | tested | Same-language test suite present. |
+| `03-hld-concepts/dns/java/v2-extended/Demo.java` | tested | Same-language test suite present. |
+| `03-hld-concepts/dns/java/v2-extended/DnsResolver.java` | tested | Same-language test suite present. |
+| `03-hld-concepts/dns/java/v3-optimized/Demo.java` | tested | Same-language test suite present. |
+| `03-hld-concepts/dns/java/v3-optimized/DnsResolver.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/dns/python/v1-simple/dns_resolver.py` | tested | Same-language test suite present. |
 | `03-hld-concepts/dns/python/v1-simple/simple_dns_resolver.py` | tested | Same-language test suite present. |
+| `03-hld-concepts/dns/python/v2-extended/dns_resolver.py` | tested | Same-language test suite present. |
+| `03-hld-concepts/dns/python/v3-optimized/dns_resolver.py` | tested | Same-language test suite present. |
 | `03-hld-concepts/dynamodb/java/v1-simple/DynamoAccessPatterns.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/dynamodb/java/v1-simple/SimpleDynamoTable.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/dynamodb/python/v1-simple/dynamo_access_patterns.py` | tested | Same-language test suite present. |
