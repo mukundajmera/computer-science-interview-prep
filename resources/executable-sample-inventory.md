@@ -175,7 +175,11 @@ Status meanings:
 | `03-hld-concepts/elasticsearch/python/v2-extended/simple_elasticsearch_client.py` | tested | Same-language test suite present. |
 | `03-hld-concepts/elasticsearch/python/v3-optimized/simple_elasticsearch_client.py` | tested | Same-language test suite present. |
 | `03-hld-concepts/flink/java/v1-simple/StreamJobSkeleton.java` | tested | Same-language test suite present. |
+| `03-hld-concepts/flink/java/v2-extended/StreamJobSkeleton.java` | tested | Same-language test suite present. |
+| `03-hld-concepts/flink/java/v3-optimized/StreamJobSkeleton.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/flink/python/v1-simple/stream_job_skeleton.py` | tested | Same-language test suite present. |
+| `03-hld-concepts/flink/python/v2-extended/stream_job_skeleton.py` | tested | Same-language test suite present. |
+| `03-hld-concepts/flink/python/v3-optimized/stream_job_skeleton.py` | tested | Same-language test suite present. |
 | `03-hld-concepts/idempotency/java/v1-simple/Demo.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/idempotency/java/v1-simple/IdempotencyKeyManager.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/idempotency/python/v1-simple/idempotency_key_manager.py` | tested | Same-language test suite present. |
