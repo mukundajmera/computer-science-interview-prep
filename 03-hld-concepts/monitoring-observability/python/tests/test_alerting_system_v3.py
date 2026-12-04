@@ -73,6 +73,67 @@ def test_max_value_type_and_multiple_handlers():
     assert also_fired == fired  # every handler gets every alert
 
 
+def test_greater_than_boundary_does_not_fire_at_exact_threshold():
+    metrics, system, fired = make_system()
+    system.add_rule(AlertRule(
+        name="Boundary", metric_name="latency", value_type="avg",
+        comparator=Comparator.GREATER_THAN, threshold=100.0,
+        severity=Severity.WARNING))
+    metrics.record("latency", 100.0)
+    system._check_rules()
+    assert fired == []  # avg 100.0 is not > 100.0
+
+
+def test_p99_value_type_uses_p99_not_avg():
+    metrics, system, fired = make_system()
+    system.add_rule(AlertRule(
+        name="TailLatency", metric_name="latency", value_type="p99",
+        comparator=Comparator.GREATER_THAN, threshold=99.5,
+        severity=Severity.WARNING))
+    for v in range(1, 101):
+        metrics.record("latency", float(v))
+    system._check_rules()
+    # p99 = sorted[99] = 100 > 99.5 fires; the avg (50.5) or an off-by-one
+    # p99 index (99) would both stay silent.
+    assert len(fired) == 1
+    assert "p99" in fired[0].message
+
+
+def test_unknown_value_type_falls_back_to_avg():
+    # Pinned as current behavior: an unrecognized value_type silently falls
+    # back to avg (the dict.get default in _get_value_for_type).
+    metrics, system, fired = make_system()
+    system.add_rule(AlertRule(
+        name="BogusHigh", metric_name="latency", value_type="bogus",
+        comparator=Comparator.GREATER_THAN, threshold=50.0,
+        severity=Severity.INFO))
+    system.add_rule(AlertRule(
+        name="BogusLow", metric_name="latency", value_type="bogus",
+        comparator=Comparator.GREATER_THAN, threshold=30.0,
+        severity=Severity.INFO))
+    for v in (10.0, 10.0, 10.0, 100.0):  # avg 32.5, max/p99 100, count 4
+        metrics.record("latency", v)
+    system._check_rules()
+    # avg 32.5 crosses only the 30.0 rule. A max/p99 fallback would fire
+    # both rules; a zero fallback would fire neither.
+    assert [a.rule_name for a in fired] == ["BogusLow"]
+
+
+def test_no_dedup_or_for_duration_refires_each_check():
+    # Pinned as current behavior: there is no for-duration or dedup
+    # suppression - every check whose condition holds fires a fresh alert.
+    metrics, system, fired = make_system()
+    system.add_rule(AlertRule(
+        name="High", metric_name="latency", value_type="avg",
+        comparator=Comparator.GREATER_THAN, threshold=100.0,
+        severity=Severity.WARNING))
+    metrics.record("latency", 200.0)
+    system._check_rules()
+    system._check_rules()
+    assert len(fired) == 2
+    assert fired[0].rule_name == fired[1].rule_name == "High"
+
+
 def test_alert_window_evaluator_and_cardinality_guard():
     evaluator = AlertWindowEvaluator()
     assert evaluator.should_fire(150.0, 100.0)

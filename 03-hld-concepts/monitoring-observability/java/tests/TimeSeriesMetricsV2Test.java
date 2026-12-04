@@ -30,9 +30,22 @@ public class TimeSeriesMetricsV2Test {
             m.record("m", v);
         }
         TimeSeriesMetrics.MetricStats stats = m.getStats("m");
-        // (int)(100 * 0.99) == 99, the last element: p99 equals the max.
+        // Pinned as current behavior: (int)(100 * 0.99) == 99, the last
+        // element: p99 equals the max.
         assertEquals(100.0, stats.p99);
         assertEquals(100, stats.count);
+    }
+
+    @Test
+    public void statsSortValuesRegardlessOfInsertionOrder() {
+        TimeSeriesMetrics m = new TimeSeriesMetrics(60000);
+        m.record("latency", 30.0);
+        m.record("latency", 10.0);
+        m.record("latency", 20.0);
+        TimeSeriesMetrics.MetricStats stats = m.getStats("latency");
+        assertEquals(10.0, stats.min);
+        assertEquals(30.0, stats.max);
+        assertEquals(30.0, stats.p99); // small-count p99 is the max
     }
 
     @Test

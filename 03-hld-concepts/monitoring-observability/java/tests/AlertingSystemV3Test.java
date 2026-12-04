@@ -7,9 +7,12 @@ import java.util.List;
 
 /**
  * Tests for the v3-production AlertingSystem (+ CardinalityGuard and
- * AlertWindowEvaluator). The private checkRules() and the package-private
- * nested metrics class are driven via reflection so the tests stay
- * synchronous (no sleeping on the background loop).
+ * AlertWindowEvaluator). The nested metrics class and its record method
+ * are package-private in the same (unnamed) package, so tests use them
+ * directly; only the private checkRules() is driven via reflection so the
+ * tests stay synchronous (no sleeping on the background loop).
+ * CardinalityGuard and AlertWindowEvaluator are standalone classes - they
+ * are not wired into AlertingSystem - and are tested directly.
  */
 public class AlertingSystemV3Test {
 
@@ -19,50 +22,29 @@ public class AlertingSystemV3Test {
         m.invoke(system);
     }
 
-    private static AlertingSystem.TimeSeriesMetrics newMetrics() {
-        try {
-            java.lang.reflect.Constructor<AlertingSystem.TimeSeriesMetrics> c =
-                    AlertingSystem.TimeSeriesMetrics.class.getDeclaredConstructor();
-            c.setAccessible(true);
-            return c.newInstance();
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
-    }
-
-    private static void record(AlertingSystem.TimeSeriesMetrics metrics, String name, double value) {
-        try {
-            Method m = AlertingSystem.TimeSeriesMetrics.class
-                    .getDeclaredMethod("record", String.class, double.class);
-            m.setAccessible(true);
-            m.invoke(metrics, name, value);
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
-    }
-
     @Test
     public void ruleFiresWhenThresholdCrossed() throws Exception {
-        AlertingSystem.TimeSeriesMetrics metrics = newMetrics();
+        AlertingSystem.TimeSeriesMetrics metrics = new AlertingSystem.TimeSeriesMetrics();
         AlertingSystem system = new AlertingSystem(metrics);
         List<AlertingSystem.Alert> fired = new ArrayList<>();
         system.addAlertHandler(fired::add);
         system.addRule(new AlertingSystem.AlertRule("HighLatency", "latency", "avg",
                 AlertingSystem.Comparator.GREATER_THAN, 100.0,
                 AlertingSystem.Severity.WARNING));
-        record(metrics, "latency", 50.0);
+        metrics.record("latency", 50.0);
         checkOnce(system);
         assertTrue(fired.isEmpty());
-        record(metrics, "latency", 250.0); // avg now 150 > 100
+        metrics.record("latency", 250.0); // avg now 150 > 100
         checkOnce(system);
         assertEquals(1, fired.size());
         assertEquals("HighLatency", fired.get(0).ruleName);
         assertEquals(AlertingSystem.Severity.WARNING, fired.get(0).severity);
+        assertTrue(fired.get(0).message.contains("latency"), fired.get(0).message);
     }
 
     @Test
     public void countValueTypeAndLessThan() throws Exception {
-        AlertingSystem.TimeSeriesMetrics metrics = newMetrics();
+        AlertingSystem.TimeSeriesMetrics metrics = new AlertingSystem.TimeSeriesMetrics();
         AlertingSystem system = new AlertingSystem(metrics);
         List<AlertingSystem.Alert> fired = new ArrayList<>();
         system.addAlertHandler(fired::add);
@@ -71,15 +53,15 @@ public class AlertingSystemV3Test {
                 AlertingSystem.Severity.CRITICAL));
         checkOnce(system);
         assertEquals(1, fired.size()); // count 0 < 2
-        record(metrics, "jobs", 1.0);
-        record(metrics, "jobs", 1.0);
+        metrics.record("jobs", 1.0);
+        metrics.record("jobs", 1.0);
         checkOnce(system);
         assertEquals(1, fired.size()); // count 2 is not < 2
     }
 
     @Test
     public void maxValueTypeAndMultipleHandlers() throws Exception {
-        AlertingSystem.TimeSeriesMetrics metrics = newMetrics();
+        AlertingSystem.TimeSeriesMetrics metrics = new AlertingSystem.TimeSeriesMetrics();
         AlertingSystem system = new AlertingSystem(metrics);
         List<AlertingSystem.Alert> fired = new ArrayList<>();
         List<AlertingSystem.Alert> alsoFired = new ArrayList<>();
@@ -88,12 +70,90 @@ public class AlertingSystemV3Test {
         system.addRule(new AlertingSystem.AlertRule("Spike", "cpu", "max",
                 AlertingSystem.Comparator.GREATER_THAN, 90.0,
                 AlertingSystem.Severity.CRITICAL));
-        record(metrics, "cpu", 10.0);
-        record(metrics, "cpu", 95.0);
-        record(metrics, "cpu", 20.0);
+        metrics.record("cpu", 10.0);
+        metrics.record("cpu", 95.0);
+        metrics.record("cpu", 20.0);
         checkOnce(system);
         assertEquals(1, fired.size());
         assertEquals(fired, alsoFired);
+    }
+
+    @Test
+    public void greaterThanBoundaryDoesNotFireAtExactThreshold() throws Exception {
+        AlertingSystem.TimeSeriesMetrics metrics = new AlertingSystem.TimeSeriesMetrics();
+        AlertingSystem system = new AlertingSystem(metrics);
+        List<AlertingSystem.Alert> fired = new ArrayList<>();
+        system.addAlertHandler(fired::add);
+        system.addRule(new AlertingSystem.AlertRule("Boundary", "latency", "avg",
+                AlertingSystem.Comparator.GREATER_THAN, 100.0,
+                AlertingSystem.Severity.WARNING));
+        metrics.record("latency", 100.0);
+        checkOnce(system);
+        assertTrue(fired.isEmpty()); // avg 100.0 is not > 100.0
+    }
+
+    @Test
+    public void p99ValueTypeUsesP99NotAvg() throws Exception {
+        AlertingSystem.TimeSeriesMetrics metrics = new AlertingSystem.TimeSeriesMetrics();
+        AlertingSystem system = new AlertingSystem(metrics);
+        List<AlertingSystem.Alert> fired = new ArrayList<>();
+        system.addAlertHandler(fired::add);
+        system.addRule(new AlertingSystem.AlertRule("TailLatency", "latency", "p99",
+                AlertingSystem.Comparator.GREATER_THAN, 99.5,
+                AlertingSystem.Severity.WARNING));
+        for (int v = 1; v <= 100; v++) {
+            metrics.record("latency", v);
+        }
+        checkOnce(system);
+        // p99 = sorted[99] = 100 > 99.5 fires; the avg (50.5) or an
+        // off-by-one p99 index (99) would both stay silent.
+        assertEquals(1, fired.size());
+        assertTrue(fired.get(0).message.contains("p99"), fired.get(0).message);
+    }
+
+    @Test
+    public void unknownValueTypeFallsBackToAvg() throws Exception {
+        // Pinned as current behavior: an unrecognized value_type silently
+        // falls back to avg (the switch default in getValueForType).
+        AlertingSystem.TimeSeriesMetrics metrics = new AlertingSystem.TimeSeriesMetrics();
+        AlertingSystem system = new AlertingSystem(metrics);
+        List<AlertingSystem.Alert> fired = new ArrayList<>();
+        system.addAlertHandler(fired::add);
+        system.addRule(new AlertingSystem.AlertRule("BogusHigh", "latency", "bogus",
+                AlertingSystem.Comparator.GREATER_THAN, 50.0,
+                AlertingSystem.Severity.INFO));
+        system.addRule(new AlertingSystem.AlertRule("BogusLow", "latency", "bogus",
+                AlertingSystem.Comparator.GREATER_THAN, 30.0,
+                AlertingSystem.Severity.INFO));
+        metrics.record("latency", 10.0); // avg 32.5, max/p99 100, count 4
+        metrics.record("latency", 10.0);
+        metrics.record("latency", 10.0);
+        metrics.record("latency", 100.0);
+        checkOnce(system);
+        // avg 32.5 crosses only the 30.0 rule. A max/p99 fallback would
+        // fire both rules; a zero fallback would fire neither.
+        assertEquals(1, fired.size());
+        assertEquals("BogusLow", fired.get(0).ruleName);
+    }
+
+    @Test
+    public void noDedupOrForDurationRefiresEachCheck() throws Exception {
+        // Pinned as current behavior: there is no for-duration or dedup
+        // suppression - every check whose condition holds fires a fresh
+        // alert.
+        AlertingSystem.TimeSeriesMetrics metrics = new AlertingSystem.TimeSeriesMetrics();
+        AlertingSystem system = new AlertingSystem(metrics);
+        List<AlertingSystem.Alert> fired = new ArrayList<>();
+        system.addAlertHandler(fired::add);
+        system.addRule(new AlertingSystem.AlertRule("High", "latency", "avg",
+                AlertingSystem.Comparator.GREATER_THAN, 100.0,
+                AlertingSystem.Severity.WARNING));
+        metrics.record("latency", 200.0);
+        checkOnce(system);
+        checkOnce(system);
+        assertEquals(2, fired.size());
+        assertEquals("High", fired.get(0).ruleName);
+        assertEquals("High", fired.get(1).ruleName);
     }
 
     @Test
