@@ -56,7 +56,7 @@ A step-by-step thought process for designing an LLM-powered document Q&A system 
 
 ### Traffic
 
-```
+```text
 Users: 10,000 total, 2,000 DAU
 Queries per user: 10/day → 20,000 queries/day
 QPS: 20,000 / 86,400 ≈ 0.23 QPS average
@@ -65,7 +65,7 @@ Peak QPS: 0.23 × 5 ≈ 1.2 QPS (burst during work hours)
 
 ### Token Math (Critical for Cost)
 
-```
+```text
 Per query:
 - Input tokens: query (~50) + system prompt (~200) + 5 retrieved chunks × 512 tokens = ~2,810 tokens
 - Output tokens: ~500 tokens (answer with citations)
@@ -80,7 +80,7 @@ Daily:
 
 Pricing note (audited 2026-06-14): the dollar values below are historical interview-arithmetic examples, not current vendor pricing. Refresh them against provider pricing pages before quoting exact costs.
 
-```
+```text
 GPT-4o pricing (example):
 - Input: $2.50/1M tokens → 56.2M × $2.50/1M = $140.50/day
 - Output: $10.00/1M tokens → 10M × $10.00/1M = $100.00/day
@@ -100,7 +100,7 @@ Total: ~$7,500/month
 
 ### Storage
 
-```
+```text
 Raw documents: 500K × 50 KB avg = 25 GB
 Chunks (text): 10M chunks × 2 KB = 20 GB
 Embeddings: 10M × 1536 × 4 bytes = 60 GB
@@ -116,7 +116,7 @@ Total: ~150 GB + 36 GB/year growth
 
 ### Endpoint 1: Ingest Document
 
-```
+```text
 POST /api/v1/documents
 
 Headers: Authorization: Bearer <token>
@@ -146,7 +146,7 @@ Errors:
 
 ### Endpoint 2: Query (Streaming)
 
-```
+```text
 POST /api/v1/query
 
 Headers:
@@ -179,7 +179,7 @@ Errors:
 
 ### Endpoint 3: Document Status
 
-```
+```text
 GET /api/v1/documents/{documentId}
 
 Response:
@@ -195,7 +195,7 @@ Response:
 
 ### Endpoint 4: Conversation History
 
-```
+```text
 GET /api/v1/conversations/{conversationId}
 
 Response:
@@ -227,7 +227,7 @@ Response:
 ### Schema
 
 **documents**
-```
+```text
 {
     id:             uuid (PK)
     filename:       string
@@ -246,7 +246,7 @@ Indexes: owner_id, status, access_teams (GIN)
 ```
 
 **chunks**
-```
+```text
 {
     id:             uuid (PK)
     document_id:    uuid (FK → documents)
@@ -262,7 +262,7 @@ Indexes: document_id, (document_id, chunk_index)
 ```
 
 **conversations**
-```
+```text
 {
     id:             uuid (PK)
     user_id:        uuid (FK → users)
@@ -274,7 +274,7 @@ Indexes: user_id, updated_at
 ```
 
 **messages**
-```
+```text
 {
     id:             uuid (PK)
     conversation_id: uuid (FK → conversations)
@@ -290,7 +290,7 @@ Indexes: conversation_id, created_at
 ```
 
 **Vector Store Collection: document_chunks**
-```
+```text
 {
     id:             string           -- matches chunks.embedding_id
     vector:         float[1536]      -- embedding
@@ -386,7 +386,7 @@ flowchart TB
 
 ### Query Path (Read)
 
-```
+```text
 1. User submits question via POST /api/v1/query
 2. Auth validates token + rate limit check
 3. Query Service loads conversation context (if follow-up)
@@ -407,7 +407,7 @@ flowchart TB
 
 ### Ingestion Path (Write)
 
-```
+```text
 1. User uploads document via POST /api/v1/documents
 2. Raw file stored in S3, metadata in PostgreSQL (status: processing)
 3. Message queued for async processing
@@ -439,7 +439,7 @@ Pricing note (audited 2026-06-14): model names and dollar values here are exampl
 
 #### Chunking Strategy
 
-```
+```text
 Method: Recursive character splitting with semantic awareness
 - Primary split: by section headers (H1, H2, H3)
 - Secondary split: by paragraphs
@@ -456,7 +456,7 @@ Why 512 tokens?
 
 #### Hybrid Retrieval
 
-```
+```text
 Step 1: Vector Search (semantic)
   - Embed query using text-embedding-3-small
   - Cosine similarity search in vector DB
@@ -483,7 +483,7 @@ Step 5: Access Control Filter
 
 #### Prompt Template
 
-```
+```text
 System: You are a document Q&A assistant. Answer questions using ONLY the
 provided context. If the answer is not in the context, say "I don't have
 enough information to answer this." Always cite your sources using [Source N].
@@ -530,7 +530,7 @@ Current Question: How does that compare to Q2?
 | Cost per query | Token usage tracking | < $0.05 | > $0.08 |
 
 **Feedback Loop:**
-```
+```text
 1. User rates answer (👍/👎)
 2. Low-rated answers reviewed by QA team
 3. Failing patterns → improve chunking, retrieval, or prompts
@@ -562,7 +562,7 @@ Current Question: How does that compare to Q2?
 
 ### 7.1 Scaling Strategy
 
-```
+```text
 Query Service: Stateless → horizontal auto-scale on CPU/QPS
 Ingestion: Queue-based → scale workers independently
 Vector DB: Sharded by document collection
@@ -580,7 +580,7 @@ Redis: Cluster mode for session + cache
 | Embedding cache (local) | chunk_id → vector | Indefinite | On re-ingestion |
 
 **Semantic Cache Implementation:**
-```
+```text
 1. Embed incoming query
 2. Search cache for similar query (cosine > 0.95)
 3. If hit: return cached answer (latency < 100ms)

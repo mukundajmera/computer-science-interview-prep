@@ -113,7 +113,7 @@ graph TD
 ### 7.1 🎯 Token & Context Budget Planning
 
 **Context Window Allocation (Judge):**
-```
+```text
 ┌─────────────────────────────────────────────┐
 │           Context Window (8192 tokens)       │
 ├─────────────┬──────────┬─────────┬──────────┤

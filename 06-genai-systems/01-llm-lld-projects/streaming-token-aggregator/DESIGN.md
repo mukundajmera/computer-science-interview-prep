@@ -65,14 +65,14 @@ Tokens read from the buffer are formatted for HTTP streaming using the SSE proto
 An SSE message is comprised of fields separated by newlines, with the entire event terminated by a double newline (`\n\n`). 
 
 Standard format for a token event:
-```
+```yaml
 event: message
 data: Hello
 
 ```
 
 If the token contains multi-line text, each line must be prefixed with `data: `:
-```
+```yaml
 event: message
 data: Line 1
 data: Line 2

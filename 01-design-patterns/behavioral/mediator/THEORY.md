@@ -33,7 +33,7 @@ buttonA.onClick(() -> mediator.notify(this, "clicked"));
 
 ## 🏗️ Structure
 
-```
+```text
          Without Mediator              With Mediator
          
     [A]──────[B]                  [A]     [B]

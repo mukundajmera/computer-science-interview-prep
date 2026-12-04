@@ -43,7 +43,7 @@ Design a conversation memory store that manages chat history for LLM-based appli
 
 ## Sample Interactions
 
-```
+```text
 1. Create a new conversation "conv-1"
 2. Add system message: "You are a helpful assistant."
 3. Add user message: "What is caching?"

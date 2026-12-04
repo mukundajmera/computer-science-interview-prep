@@ -230,7 +230,7 @@ erDiagram
 
 ## Class Diagram
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │                         HOTEL RESERVATION SYSTEM                             │
 └─────────────────────────────────────────────────────────────────────────────┘
@@ -416,7 +416,7 @@ erDiagram
 ## Sequence Diagrams
 
 ### Make Reservation Flow
-```
+```text
 Guest       Hotel         Room        Inventory     Reservation
   │           │            │              │              │
   │ search    │            │              │              │
@@ -440,7 +440,7 @@ Guest       Hotel         Room        Inventory     Reservation
 ```
 
 ### Check-in Flow
-```
+```text
 Guest       Hotel       Reservation     Room
   │           │              │            │
   │ check-in  │              │            │
@@ -515,7 +515,7 @@ public Reservation makeReservation(Guest guest, Room room,
 ## Error Handling
 
 ### Exception Hierarchy
-```
+```text
 HotelException (base)
 ├── RoomException
 │   ├── RoomNotAvailableException

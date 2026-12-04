@@ -31,7 +31,7 @@ Extract nouns from the problem statement:
 
 ## Step 2: Define Relationships
 
-```
+```text
 Retriever (1) ──produces──> (n) RetrievalResult
 HybridRetriever (1) ──composes──> (2) Retriever  (dense + sparse)
 Ranker (1) ──orders──> (n) RetrievalResult
@@ -239,7 +239,7 @@ RankedResultSet (1) ──contains──> (n) RetrievalResult
 
 ## Code Organization
 
-```
+```text
 retriever-ranker/
 ├── PROBLEM.md                  # Requirements and constraints
 ├── APPROACH.md                 # This design walkthrough

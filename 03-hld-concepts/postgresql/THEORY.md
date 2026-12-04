@@ -22,7 +22,7 @@ Using `EXPLAIN ANALYZE` allows you to see both the planned execution and the act
 EXPLAIN ANALYZE SELECT * FROM users WHERE status = 'active';
 ```
 **Sample Plan:**
-```
+```text
 Seq Scan on users  (cost=0.00..10.00 rows=100 width=50) (actual time=0.012..0.050 rows=100 loops=1)
   Filter: (status = 'active'::text)
   Rows Removed by Filter: 900

@@ -41,7 +41,7 @@ Design a social networking connection system similar to LinkedIn that allows use
 
 ## Sample Interactions
 
-```
+```text
 1. Alice sends connection request to Bob
 2. Bob receives notification of pending request
 3. Bob accepts the connection request

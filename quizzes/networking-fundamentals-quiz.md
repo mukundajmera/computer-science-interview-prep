@@ -1,6 +1,6 @@
 # Networking Fundamentals Quiz
 
-27 questions focused on networking fundamentals, progressing from core concepts to applied trade-offs.
+28 questions focused on networking fundamentals, progressing from core concepts to applied trade-offs.
 
 Time: 35 minutes
 Difficulty: Medium-Hard

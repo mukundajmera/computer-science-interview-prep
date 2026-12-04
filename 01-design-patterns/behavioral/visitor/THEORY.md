@@ -39,7 +39,7 @@ class AreaCalculatorVisitor implements ShapeVisitor { ... }  // New!
 
 ## 🏗️ Double Dispatch Mechanism
 
-```
+```text
 ┌────────────────────────────────────────────────────────────┐
 │                                                            │
 │  1. Client calls:         element.accept(visitor)          │

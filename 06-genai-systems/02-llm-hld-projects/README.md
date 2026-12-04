@@ -23,7 +23,7 @@ Full system design case studies for LLM-powered applications. Each project follo
 
 Each project follows this layout:
 
-```
+```text
 <system-name>/
 ├── PROBLEM.md            # Problem statement and scope
 ├── APPROACH.md           # How to approach the design

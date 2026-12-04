@@ -21,7 +21,7 @@ A structured framework for tackling Low-Level Design interview problems.
 - What's the expected scale (users, transactions)?
 
 #### Example Questions to Ask:
-```
+```text
 - "Should the parking lot support multiple floors?"
 - "Do we need to handle different payment methods?"
 - "Should the system support multiple elevators?"
@@ -34,7 +34,7 @@ A structured framework for tackling Low-Level Design interview problems.
 
 **Find the nouns in the problem statement:**
 
-```
+```text
 Problem: "Design a parking lot system where vehicles can park in spots.
 The lot has multiple floors and different spot sizes for different vehicles."
 
@@ -64,7 +64,7 @@ Entities identified:
 | **Is-A** (Inheritance) | Type hierarchy | Car IS-A Vehicle |
 
 **Draw a simple diagram:**
-```
+```text
 ParkingLot
 ├── Floor (1..n)
 │   └── ParkingSpot (1..n)
@@ -203,7 +203,7 @@ Design a parking lot system with multiple floors, different spot sizes, and auto
 - Quick spot lookup
 
 ### Step 2: Entities
-```
+```text
 - ParkingLot
 - Floor
 - ParkingSpot (Small, Medium, Large)
@@ -213,7 +213,7 @@ Design a parking lot system with multiple floors, different spot sizes, and auto
 ```
 
 ### Step 3: Relationships
-```
+```text
 ParkingLot (1) ─────contains───── (n) Floor
 Floor (1) ─────contains───── (n) ParkingSpot
 ParkingSpot (1) ─────holds───── (0..1) Vehicle

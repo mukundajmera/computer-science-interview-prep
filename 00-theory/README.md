@@ -124,7 +124,7 @@ This section covers the foundational concepts every software engineer should mas
 
 For beginners, we recommend this sequence:
 
-```
+```text
 1. Complexity Analysis (understand how to analyze code)
    ↓
 2. OOP Principles (foundation for all design)

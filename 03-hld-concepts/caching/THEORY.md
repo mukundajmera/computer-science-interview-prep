@@ -88,7 +88,7 @@ Score out of `35`. A strong interview answer usually reaches `29+` because it ti
 For a concrete implementation of caching patterns, see [Redis](../redis/) which provides:
 
 **Key features for caching:**
-```
+```text
 ├─ In-memory data structures (strings, hashes, lists, sets)
 ├─ TTL (time-to-live) for automatic expiration
 ├─ LRU/LFU eviction policies

@@ -59,7 +59,7 @@ A step-by-step thought process for designing a multi-tenant LLM chat platform.
 
 ### Traffic
 
-```
+```text
 Tenants: 500 (growing to 1,000)
 Users per tenant: 200 avg → 100,000 total
 DAU: 20,000 (20%)
@@ -72,7 +72,7 @@ Concurrent conversations: ~10,000 at peak
 
 ### Token Math
 
-```
+```text
 Per message:
 - Input: ~100 tokens (user) + ~200 tokens (system prompt) + ~500 tokens (history) = ~800 tokens
 - Output: ~300 tokens
@@ -94,7 +94,7 @@ By tier (70% Basic, 25% Pro, 5% Enterprise):
 
 Pricing note (audited 2026-06-14): the dollar values below are historical interview-arithmetic examples, not current vendor pricing. Refresh them against provider pricing pages before quoting exact costs.
 
-```
+```text
 Basic tier (GPT-4o-mini):
   Input: 168M × $0.15/1M = $25.20/day
   Output: 63M × $0.60/1M = $37.80/day
@@ -115,7 +115,7 @@ Grand total: ~$17,640/month
 
 ### Storage
 
-```
+```text
 Conversations: 300K msgs/day × 2 KB = 600 MB/day → 18 GB/month
 Tenant configs: ~500 tenants × 10 KB = 5 MB
 Usage logs: 300K events/day × 500 bytes = 150 MB/day → 4.5 GB/month
@@ -129,7 +129,7 @@ Total: ~25 GB/month growth
 
 ### Endpoint 1: Chat Completion (Streaming)
 
-```
+```text
 POST /api/v1/chat/completions
 
 Headers:
@@ -157,7 +157,7 @@ Errors:
 
 ### Endpoint 2: Admin — Tenant Configuration
 
-```
+```text
 PUT /api/v1/admin/tenants/{tenantId}/config
 
 Headers:
@@ -191,7 +191,7 @@ Response:
 
 ### Endpoint 3: Admin — Usage Report
 
-```
+```text
 GET /api/v1/admin/tenants/{tenantId}/usage?period=2024-01
 
 Response:
@@ -215,7 +215,7 @@ Response:
 
 ### Endpoint 4: Conversation History
 
-```
+```text
 GET /api/v1/conversations/{conversationId}
 
 Headers:
@@ -259,7 +259,7 @@ Response:
 ### Schema
 
 **tenants**
-```
+```text
 {
     id:                 uuid (PK)
     name:               string
@@ -279,7 +279,7 @@ Indexes: slug (unique), status, plan
 ```
 
 **tenant_users**
-```
+```text
 {
     id:                 uuid (PK)
     tenant_id:          uuid (FK → tenants)  -- RLS key
@@ -294,7 +294,7 @@ RLS Policy: WHERE tenant_id = current_setting('app.tenant_id')
 ```
 
 **conversations**
-```
+```text
 {
     id:                 uuid (PK)
     tenant_id:          uuid (FK → tenants)  -- RLS key
@@ -310,7 +310,7 @@ RLS Policy: WHERE tenant_id = current_setting('app.tenant_id')
 ```
 
 **messages**
-```
+```text
 {
     id:                 uuid (PK)
     conversation_id:    uuid (FK → conversations)
@@ -329,7 +329,7 @@ Partitioned by: created_at (monthly)
 ```
 
 **usage_records**
-```
+```text
 {
     id:                 uuid (PK)
     tenant_id:          uuid (FK → tenants)
@@ -501,7 +501,7 @@ Pricing note (audited 2026-06-14): model names and dollar values here are exampl
 | Enterprise | Custom routing | Variable | Variable | Tenant-chosen, BYOK support |
 
 **Routing Logic:**
-```
+```text
 1. Resolve tenant plan tier from cached config
 2. Map tier → model
 3. Apply any tenant-specific model overrides (Enterprise)
@@ -511,7 +511,7 @@ Pricing note (audited 2026-06-14): model names and dollar values here are exampl
 
 ### 6.2 Per-Tenant System Prompt Management
 
-```
+```text
 Prompt Assembly Order:
 1. Platform-level safety preamble (immutable, all tenants)
 2. Tenant system prompt (configurable by admin)
@@ -538,7 +538,7 @@ Example:
 
 **Safety Architecture:**
 
-```
+```text
 ┌──────────────────────────────────────────┐
 │         Per-Tenant Safety Policy          │
 │                                          │
@@ -561,7 +561,7 @@ Example:
 ```
 
 **Policy Engine:**
-```
+```text
 1. Load tenant safety policy from cache
 2. Apply platform-level checks (always on):
    - Toxicity classifier
@@ -616,7 +616,7 @@ Example:
 ### 7.1 Tenant Isolation
 
 **Data Isolation:**
-```
+```text
 Layer 1: API Gateway enforces X-Tenant-ID header
 Layer 2: Application sets PostgreSQL RLS context per request
 Layer 3: Every query filtered by tenant_id automatically
@@ -625,7 +625,7 @@ Layer 5: S3 paths prefixed by tenant_id
 ```
 
 **Resource Isolation:**
-```
+```text
 Per-tenant rate limits:
 - API rate: 100 requests/minute (configurable per plan)
 - Token budget: daily and monthly limits
@@ -648,7 +648,7 @@ Noisy neighbor prevention:
 
 ### 7.3 Scaling Strategy
 
-```
+```text
 API Gateway: Auto-scaling on request rate
 Chat Service: Horizontal pods, stateless (state in Redis/PG)
 PostgreSQL: Read replicas for query path, primary for writes

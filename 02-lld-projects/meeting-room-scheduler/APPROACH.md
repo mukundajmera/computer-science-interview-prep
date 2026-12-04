@@ -8,7 +8,7 @@
 
 ## Interval Overlap Mathematics
 To detect if two intervals `[start1, end1)` and `[start2, end2)` overlap, we check:
-```
+```text
 start1 < end2 && start2 < end1
 ```
 If true, the intervals overlap.

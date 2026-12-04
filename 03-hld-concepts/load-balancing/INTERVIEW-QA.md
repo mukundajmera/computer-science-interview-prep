@@ -105,7 +105,7 @@
 **A**: Multiple strategies for LB redundancy:
 
 **1. Active-Passive (Failover)**
-```
+```text
 ┌─────────────┐    Heartbeat    ┌─────────────┐
 │  Primary    │◄───────────────►│  Secondary  │
 │     LB      │                 │     LB      │
@@ -142,7 +142,7 @@
 - Each LB manages a subset of traffic
 
 **2. Layer 4 in front of Layer 7**
-```
+```text
                ┌─────────────┐
                │   DNS       │
                └──────┬──────┘
@@ -172,7 +172,7 @@
 **A**: **Options for SSL handling:**
 
 **1. SSL Termination at LB (most common)**
-```
+```text
 Client ──HTTPS──► LB ──HTTP──► Backend
 ```
 - LB handles encryption/decryption
@@ -181,7 +181,7 @@ Client ──HTTPS──► LB ──HTTP──► Backend
 - Cons: Traffic unencrypted internally
 
 **2. SSL Passthrough**
-```
+```text
 Client ──HTTPS──► LB ──HTTPS──► Backend
 ```
 - LB forwards encrypted traffic
@@ -190,7 +190,7 @@ Client ──HTTPS──► LB ──HTTPS──► Backend
 - Cons: No content inspection, backends need certs
 
 **3. SSL Re-encryption**
-```
+```text
 Client ──HTTPS──► LB ──HTTPS──► Backend
                  (decrypt/re-encrypt)
 ```
@@ -205,7 +205,7 @@ Client ──HTTPS──► LB ──HTTPS──► Backend
 
 **A**: **Rolling deployment with load balancer:**
 
-```
+```text
 Phase 1: Remove server from LB pool
 ┌──────┐     ┌──────┐     ┌──────┐
 │  S1  │     │  S2  │     │  S3  │
@@ -245,7 +245,7 @@ Phase 3: Repeat for all servers
 **A**:
 
 **Server-side (Traditional)**
-```
+```text
 Client → Load Balancer → Backend Server
 ```
 - LB is a separate infrastructure component
@@ -253,7 +253,7 @@ Client → Load Balancer → Backend Server
 - Centralized control
 
 **Client-side**
-```
+```text
 Client → (client discovers servers) → Backend Server
 ```
 - Client knows all available servers
@@ -277,7 +277,7 @@ Client → (client discovers servers) → Backend Server
 
 **A**: **Global Server Load Balancing (GSLB)**
 
-```
+```text
                        ┌─────────────────────┐
                        │     DNS Server      │
                        │   (Geo-aware)       │
@@ -315,7 +315,7 @@ Client → (client discovers servers) → Backend Server
 **A**: **Consistent hashing** minimizes redistribution when servers change.
 
 **Traditional hashing problem:**
-```
+```text
 server = hash(request) % num_servers
 
 If num_servers changes from 3 to 4:
@@ -324,7 +324,7 @@ If num_servers changes from 3 to 4:
 ```
 
 **Consistent hashing solution:**
-```
+```text
               0/360°
                │
         ┌──────┴──────┐
@@ -339,7 +339,7 @@ user1 → clockwise → S2
 ```
 
 **Virtual nodes** improve distribution:
-```
+```text
 S1 at positions: 30°, 120°, 240°
 S2 at positions: 60°, 180°, 300°
 S3 at positions: 90°, 210°, 330°
@@ -362,13 +362,13 @@ S3 at positions: 90°, 210°, 330°
 **Solutions:**
 
 **1. Sticky sessions (connection affinity)**
-```
+```text
 Initial HTTP upgrade → Load Balancer → Server A
 WebSocket traffic    → always to Server A
 ```
 
 **2. Pub/sub for cross-server messaging**
-```
+```text
 ┌────────┐     ┌────────┐     ┌────────┐
 │ User A │     │ User B │     │ User C │
 └───┬────┘     └───┬────┘     └───┬────┘

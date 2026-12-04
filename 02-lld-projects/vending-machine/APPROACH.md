@@ -27,7 +27,7 @@ Extract nouns from the problem statement:
 
 ## Step 2: Define Relationships
 
-```
+```text
 VendingMachine (1) ──contains──> (n) Slot
 Slot (1) ──holds──> (n) Product (same type)
 VendingMachine (1) ──has──> (1) Inventory
@@ -204,7 +204,7 @@ Transaction (1) ──for──> (0..1) Product
 
 ## Code Organization
 
-```
+```text
 vending-machine/
 ├── java/
 │   ├── v1-basic/

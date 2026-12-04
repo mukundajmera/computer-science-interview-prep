@@ -8,7 +8,7 @@ The foundation of reliable database transactions. Essential knowledge for any sy
 
 ACID is a set of properties that guarantee database transactions are processed reliably.
 
-```
+```text
 ┌────────────────────────────────────────────────────────┐
 │                    TRANSACTION                         │
 │  BEGIN                                                 │
@@ -36,14 +36,14 @@ COMMIT;
 ```
 
 **Without Atomicity:**
-```
+```text
 Step 1: Debit $100 from Account A ✓
 Step 2: System crash! ❌
 Result: Money disappeared! Account A lost $100, Account B never received it.
 ```
 
 **With Atomicity:**
-```
+```text
 Step 1: Debit $100 from Account A
 Step 2: System crash! ❌
 Result: Entire transaction rolled back. Account A still has original balance.
@@ -94,7 +94,7 @@ Consistency in ACID ≠ Consistency in CAP theorem
 
 ### The Problem
 
-```
+```text
 Transaction A                Transaction B
 ─────────────                ─────────────
 Read balance: $100
@@ -119,7 +119,7 @@ Actual: $70 (Transaction B's update lost!)
 
 ### Trade-off
 
-```
+```text
 Higher Isolation ◀──────────────────▶ Higher Performance
 (More locking)                        (Less locking)
 ```
@@ -132,7 +132,7 @@ Higher Isolation ◀──────────────────▶ Hi
 
 ### How It Works
 
-```
+```text
 1. Transaction commits
 2. Data written to non-volatile storage (disk)
 3. System crash
@@ -236,7 +236,7 @@ On crash, the database replays the transaction log to recover committed transact
 
 ## 📋 Quick Reference
 
-```
+```text
 ┌──────────────────────────────────────────────────────┐
 │  ATOMICITY     │  All or nothing                    │
 ├──────────────────────────────────────────────────────┤

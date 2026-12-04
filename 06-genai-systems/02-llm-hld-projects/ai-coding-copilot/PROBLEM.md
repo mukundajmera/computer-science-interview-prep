@@ -84,7 +84,7 @@ Typical interview variants:
 
 ## Sample Interactions
 
-```
+```text
 1. Inline Completion (ghost text):
    Trigger: User types "def calculate_"
    Context: Current file, cursor position, imports

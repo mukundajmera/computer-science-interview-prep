@@ -8,7 +8,7 @@ Understanding replication is essential for designing highly available, fault-tol
 
 > **Replication is the practice of maintaining synchronized copies of the same data across multiple physical machines to guarantee high availability, survive hardware faults, and scale read throughput.**
 
-```
+```text
 ┌─────────────────────────────────────────────────────────┐
 │                   PRIMARY (Leader)                      │
 │                    Handles writes                       │
@@ -35,7 +35,7 @@ Understanding replication is essential for designing highly available, fault-tol
 * The Primary commits writes to its local storage/Write-Ahead Log (WAL) and streams changes to one or more Replicas (Followers).
 * Read requests can be served by any Replica to scale read throughput horizontally.
 
-```
+```text
                     ┌──────────┐
     Writes ─────────▶│ Primary  │
                     └────┬─────┘
@@ -55,7 +55,7 @@ Understanding replication is essential for designing highly available, fault-tol
 * Multiple nodes in different datacenters or cloud regions act as leaders, accepting concurrent writes.
 * Leaders asynchronously stream mutations to each other.
 
-```
+```text
          ┌──────────┐    Cross-DC Sync   ┌──────────┐
 Writes ──▶│ Primary 1│◀──────────────────▶│ Primary 2│◀── Writes
          └────┬─────┘                     └────┬─────┘

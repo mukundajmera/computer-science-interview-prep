@@ -25,7 +25,7 @@ Extract nouns from the problem statement:
 
 ## Step 2: Define Relationships
 
-```
+```text
 Game (1) ──uses──> (1) Board
 Game (1) ──has──> (n) Player
 Game (1) ──uses──> (1) Dice
@@ -190,7 +190,7 @@ Game (1) ──records──> (n) Move
 
 ## Code Organization
 
-```
+```text
 snake-and-ladder/
 ├── java/
 │   ├── v1-basic/

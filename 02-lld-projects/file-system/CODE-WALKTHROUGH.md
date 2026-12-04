@@ -8,7 +8,7 @@ In-memory file system with directory hierarchy.
 
 ## Core Design
 
-```
+```text
 FileSystem
     │
     └── Directory (root)

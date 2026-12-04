@@ -58,7 +58,7 @@ A strong-answer outline for a 40-minute Notification Service system design inter
 
 ### Traffic
 
-```
+```text
 Daily volume:    100M notifications/day
 Per second:      100M / 86,400 ≈ 1,150 notifications/sec (average)
 Peak (3–5×):     ~5,000 notifications/sec (Black Friday, incident alerts)
@@ -71,7 +71,7 @@ Channel breakdown (typical):
 
 ### Storage (1-year horizon)
 
-```
+```text
 Notification records:
   Per record:    ~500 bytes (id, user_id, channel, status, template_id, payload ref, timestamps)
   Daily:         100M × 500B = 50 GB/day
@@ -87,7 +87,7 @@ Templates:
 
 ### Queue Sizing
 
-```
+```text
 At peak 5,000/sec, if consumers lag by 60 seconds:
   Queue depth = 5,000 × 60 = 300K messages buffered
   At ~500 bytes each = 150 MB — well within Kafka/SQS capacity
@@ -98,7 +98,7 @@ Kafka partition count:
 
 ### Provider Capacity
 
-```
+```text
 Email (SendGrid):    ~1,000/sec per connection → need 3 connections at peak
 SMS (Twilio):        ~200/sec per connection → need 3 connections at peak
 Push (APNS/FCM):     ~10,000/sec batch → single connection sufficient
@@ -124,7 +124,7 @@ Push (APNS/FCM):     ~10,000/sec batch → single connection sufficient
 
 ### Data Model
 
-```
+```text
 Table: notifications
 ─────────────────────────────────────────────────────
 id               UUID         (Partition Key)
@@ -169,7 +169,7 @@ updated_at       TIMESTAMP
 
 ### High-Level Architecture
 
-```
+```text
                           ┌──────────────────────────────────────────────────────┐
                           │                   Notification Service               │
                           │                                                      │
@@ -220,7 +220,7 @@ updated_at       TIMESTAMP
 
 **Design: Priority-partitioned Kafka topics with per-channel consumer groups.**
 
-```
+```text
 Topic: notifications.critical    (10 partitions)
 Topic: notifications.high        (10 partitions)
 Topic: notifications.normal      (10 partitions)
@@ -250,7 +250,7 @@ Consumer groups per channel:
 
 **At-least-once mechanism:**
 
-```
+```text
 1. Kafka consumer reads message (auto-commit OFF)
 2. Worker processes message: render template → send to provider
 3. Provider returns ACK (HTTP 200/202)
@@ -264,7 +264,7 @@ If worker crashes between step 3 and 4:
 
 **Deduplication for effectively-once:**
 
-```
+```text
 Before step 2, check Redis dedup store:
   Key:   dedup:{notification_id}:{channel}
   TTL:   24 hours
@@ -307,7 +307,7 @@ Before step 2, check Redis dedup store:
 
 **Design: Token bucket rate limiter per provider, per channel.**
 
-```
+```text
 Provider rate limits (configured):
   SendGrid:     1,000 emails/sec
   Amazon SES:   500 emails/sec  (secondary)
@@ -329,7 +329,7 @@ Worker flow:
 
 **Multi-provider failover:**
 
-```
+```text
 Email delivery attempt:
   1. Try SendGrid (primary) → check rate limit bucket
      → If tokens available → send → done

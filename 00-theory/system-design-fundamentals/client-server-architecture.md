@@ -69,7 +69,7 @@ sequenceDiagram
 
 ### Typical 3-Tier Architecture
 
-```
+```text
 ┌─────────────────────────────────────────────────────────┐
 │                  PRESENTATION TIER                       │
 │              (Client - Browser/Mobile App)               │
@@ -90,7 +90,7 @@ sequenceDiagram
 
 ### N-Tier Architecture (Microservices Era)
 
-```
+```text
 Client → Load Balancer → API Gateway → Service A → Database A
                                     → Service B → Database B
                                     → Service C → Cache
@@ -168,7 +168,7 @@ def fetch_data(url: str) -> str:
 
 ### 2. Publish-Subscribe (Asynchronous)
 
-```
+```text
 Client → Message Queue → Consumer Services
 ```
 
@@ -176,7 +176,7 @@ Client → Message Queue → Consumer Services
 
 ### 3. Long Polling
 
-```
+```yaml
 Client: "Any updates?"
 Server: *waits until update available*
 Server: "Here's an update!"
@@ -187,7 +187,7 @@ Client: "Any updates?" (repeat)
 
 ### 4. WebSockets (Bidirectional)
 
-```
+```text
 Client ←→ Server (persistent connection)
 ```
 

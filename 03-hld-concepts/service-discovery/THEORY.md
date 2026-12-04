@@ -17,7 +17,7 @@ Service discovery is the process of automatically detecting and tracking the net
 - Client chooses instance (load balancing)
 - Examples: Netflix Eureka, Consul
 
-```
+```text
 ┌────────┐     Query      ┌──────────┐
 │ Client │ ─────────────▶ │ Registry │
 └────┬───┘                └──────────┘
@@ -34,7 +34,7 @@ Service discovery is the process of automatically detecting and tracking the net
 - Client calls load balancer
 - Examples: Kubernetes, AWS ELB
 
-```
+```text
 ┌────────┐     Call       ┌──────────────┐     Query      ┌──────────┐
 │ Client │ ─────────────▶ │Load Balancer │ ─────────────▶ │ Registry │
 └────────┘                └──────┬───────┘                └──────────┘

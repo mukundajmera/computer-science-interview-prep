@@ -16,7 +16,7 @@ From the problem statement, we identify:
 
 ## Step 2: Define Relationships
 
-```
+```text
 Rider ────────> Trip <──────── Driver
                  │                │
                  │                │
@@ -64,7 +64,7 @@ For service coordination:
 ## Step 4: Design Classes
 
 ### 4.1 Location
-```
+```text
 Attributes:
 - latitude: double
 - longitude: double
@@ -75,7 +75,7 @@ Methods:
 ```
 
 ### 4.2 Vehicle
-```
+```text
 Attributes:
 - id: String
 - type: VehicleType (CAR, AUTO, BIKE)
@@ -87,7 +87,7 @@ Methods:
 ```
 
 ### 4.3 Rider
-```
+```text
 Attributes:
 - id: String
 - name: String
@@ -103,7 +103,7 @@ Methods:
 ```
 
 ### 4.4 Driver
-```
+```text
 Attributes:
 - id: String
 - name: String
@@ -123,7 +123,7 @@ Methods:
 ```
 
 ### 4.5 Trip
-```
+```text
 Attributes:
 - id: String
 - rider: Rider
@@ -146,7 +146,7 @@ Methods:
 ```
 
 ### 4.6 Fare
-```
+```text
 Attributes:
 - baseFare: double
 - distanceRate: double
@@ -161,19 +161,19 @@ Methods:
 ```
 
 ### 4.7 MatchingStrategy (Interface)
-```
+```text
 Methods:
 - findDriver(Location, VehicleType, List<Driver>): Driver
 ```
 
 ### 4.8 PricingStrategy (Interface)
-```
+```text
 Methods:
 - calculateFare(distance, duration, vehicleType): Fare
 ```
 
 ### 4.9 RideSharingService
-```
+```text
 Attributes:
 - riders: Map<String, Rider>
 - drivers: Map<String, Driver>

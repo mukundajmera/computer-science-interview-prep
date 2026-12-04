@@ -29,7 +29,7 @@ Core concepts and trade-offs for designing LLM-powered systems. Each topic build
 
 ## 🧭 Suggested Learning Order
 
-```
+```text
 1. RAG Architecture           → Foundation for most GenAI systems
 2. LLM-Oriented System Design → Mapping classical SD steps to LLM apps
 3. Prompting, Tools & Agents  → Prompt engineering and agentic patterns

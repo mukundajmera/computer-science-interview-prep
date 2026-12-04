@@ -197,7 +197,7 @@ Recommendation ranking practice: [Video Recommendations](./04-hld-projects/video
 
 Follow this structured approach using [HOW-TO-APPROACH.md](./02-lld-projects/HOW-TO-APPROACH.md):
 
-```
+```text
 1. Read the Problem (5 min)
    ├── Understand requirements
    ├── Note key entities
@@ -229,7 +229,7 @@ Follow this structured approach using [HOW-TO-APPROACH.md](./02-lld-projects/HOW
 
 Use the interview framework from [DESIGN-TEMPLATE.md](./04-hld-projects/DESIGN-TEMPLATE.md):
 
-```
+```text
 1. Requirements (5-10 min)
    ├── Functional: What should it do?
    ├── Non-functional: Scale, latency, availability
@@ -273,7 +273,7 @@ Use the interview framework from [DESIGN-TEMPLATE.md](./04-hld-projects/DESIGN-T
 
 Follow the Theory → Implementation → Application flow:
 
-```
+```text
 1. Understand the Pattern (10 min)
    ├── Problem it solves
    ├── When to use

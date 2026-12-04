@@ -54,7 +54,7 @@ Design a ride-sharing system similar to Uber or Ola that allows riders to reques
 
 ## Sample Interactions
 
-```
+```text
 === Ride Sharing Demo ===
 
 1. Driver Registration:

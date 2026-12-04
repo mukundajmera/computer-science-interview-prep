@@ -43,7 +43,7 @@ Design a safety filter and policy engine that evaluates text content against con
 
 ## Sample Interactions
 
-```
+```text
 1. Configure engine with filters:
    - KeywordFilter (blocked words: "hack", "exploit")
    - PIIFilter (email, phone, SSN patterns)

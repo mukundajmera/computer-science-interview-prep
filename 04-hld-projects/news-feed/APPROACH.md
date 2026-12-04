@@ -20,7 +20,7 @@
 
 ### Traffic Calculations
 
-```
+```text
 Posts per second: 400M / 86400 = ~4,600 posts/sec
 Feed reads per second: 2B / 86400 = ~23,000 reads/sec
 Peak (3x): ~70,000 feed reads/sec
@@ -28,7 +28,7 @@ Peak (3x): ~70,000 feed reads/sec
 
 ### Storage Calculations
 
-```
+```text
 Per Post: ~1 KB
 Daily posts: 400M * 1 KB = 400 GB/day
 Yearly: ~146 TB
@@ -41,14 +41,14 @@ Total feed cache: 200M users * 8 KB = 1.6 TB
 ## 3. API Design
 
 ### Create Post
-```
+```text
 POST /api/v1/posts
 Request: { "content": "Hello world!", "mediaIds": [] }
 Response: { "postId": "post123", "createdAt": "..." }
 ```
 
 ### Get Home Feed
-```
+```text
 GET /api/v1/feed?cursor={cursor}&limit=20
 Response: { 
   "posts": [...], 
@@ -58,7 +58,7 @@ Response: {
 ```
 
 ### Follow/Unfollow
-```
+```text
 POST /api/v1/follow
 Request: { "targetUserId": "user456" }
 ```
@@ -68,7 +68,7 @@ Request: { "targetUserId": "user456" }
 ## 4. Data Model
 
 ### Posts Table
-```
+```text
 posts {
   post_id:     uuid (PK)
   user_id:     uuid (FK)
@@ -81,7 +81,7 @@ posts {
 ```
 
 ### User Follows Table
-```
+```text
 user_follows {
   follower_id:  uuid (PK)
   followee_id:  uuid (PK)
@@ -90,7 +90,7 @@ user_follows {
 ```
 
 ### User Feed Cache (Redis)
-```
+```text
 feed:{user_id} -> Sorted Set of post_ids (score = timestamp)
 ```
 
@@ -121,7 +121,7 @@ feed:{user_id} -> Sorted Set of post_ids (score = timestamp)
 
 ### 6.1 Feed Ranking
 
-```
+```text
 Score = base_time_score + engagement_boost + relationship_boost
 
 Where:
@@ -132,7 +132,7 @@ Where:
 
 ### 6.2 Cache Strategy
 
-```
+```text
 Feed Cache (Redis Sorted Set):
 - Key: feed:{user_id}
 - Value: post_ids with timestamp scores
@@ -147,7 +147,7 @@ Post Cache (Redis Hash):
 
 ### 6.3 Handling Celebrities
 
-```
+```text
 Celebrity Detection:
 - Users with > 10K followers
 - Skip fan-out on write

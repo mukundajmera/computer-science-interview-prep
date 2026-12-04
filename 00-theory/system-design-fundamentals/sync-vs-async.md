@@ -12,7 +12,7 @@ Understanding when to use sync vs async patterns is essential for building scala
 
 > **Caller waits for the response before continuing.**
 
-```
+```text
 Client ──Request──▶ Server
           │
     (waiting...)
@@ -62,7 +62,7 @@ def get_order(order_id: str) -> dict:
 
 > **Caller doesn't wait; continues immediately.**
 
-```
+```text
 Client ──Message──▶ Queue ──▶ Consumer
    │                            │
 (continues                (processes later)
@@ -169,7 +169,7 @@ sequenceDiagram
 
 ### Hybrid - Common Pattern
 
-```
+```text
 ┌────────────────────────────────────────────────────────┐
 │                    User Request                        │
 └────────────────────────┬───────────────────────────────┘
@@ -366,7 +366,7 @@ For most cases, eventual consistency + good monitoring is sufficient."
 
 ## 📋 Decision Framework
 
-```
+```text
 Need immediate response? ──────────────────▶ Sync
 Long-running operation? ───────────────────▶ Async
 Traffic spikes expected? ──────────────────▶ Async (buffer)

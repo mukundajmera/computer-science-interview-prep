@@ -39,7 +39,7 @@ chain.handle(request); // Each handler decides if it can handle
 
 ## 🏗️ Structure
 
-```
+```text
 ┌────────────────────────────────────────────────────────────┐
 │                                                            │
 │  Request → [Handler1] → [Handler2] → [Handler3] → null    │

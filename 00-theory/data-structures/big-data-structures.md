@@ -20,7 +20,7 @@ This guide covers probabilistic and space-efficient data structures essential fo
 
 A **Bloom filter** is a space-efficient probabilistic data structure that tests whether an element is a member of a set. It can produce **false positives** but never false negatives.
 
-```
+```text
 Question: "Is X in the set?"
 Bloom Filter answers:
 ✓ "Definitely not" (100% accurate)
@@ -29,7 +29,7 @@ Bloom Filter answers:
 
 ### How it works
 
-```
+```text
 Initialize: Bit array of m bits (all 0)
           [0, 0, 0, 0, 0, 0, 0, 0]
 
@@ -72,7 +72,7 @@ Formula: `P ≈ (1 - e^(-kn/m))^k`
 ### Use Cases
 
 **1. Database Read Optimization**
-```
+```text
 Client asks for missing key
 ├─ Hash Set: O(1) memory lookup, but needs 10GB RAM
 ├─ Disk DB: O(log n) disk seek, slow
@@ -80,7 +80,7 @@ Client asks for missing key
 ```
 
 **2. Content Delivery Networks (CDNs)**
-```
+```text
 Akamai's one-hit wonder problem:
 ├─ Web objects accessed only once pollute cache
 └─ Bloom filter remembers seen objects. Only cache on second hit.
@@ -88,14 +88,14 @@ Saves ~75% of disk reads.
 ```
 
 **3. Malicious URL Checking**
-```
+```text
 Browser needs to check if URL is malicious (list is huge):
 ├─ Local Bloom Filter quickly says "probably safe" (no network call)
 └─ If "maybe unsafe", do expensive API call to verify
 ```
 
 **4. Crawler Loop Prevention**
-```
+```text
 Has web crawler seen this URL before?
 ├─ Bloom Filter fits billions of URLs in MBs
 └─ False positive just means skipping a valid URL (acceptable)
@@ -139,7 +139,7 @@ flowchart LR
 
 **Count-Min Sketch** is a probabilistic data structure for estimating the frequency of events in a data stream. It overestimates sometimes, but never underestimates.
 
-```
+```text
 Question: "How many times did X happen?"
 Count-Min Sketch answers:
 ✓ "At least 0" (never under-counts)
@@ -148,7 +148,7 @@ Count-Min Sketch answers:
 
 ### How it works
 
-```
+```text
 Initialize: 2D array of counters (d rows, w columns)
             Hash function per row (h1, h2, ..., hd)
 
@@ -174,7 +174,7 @@ Return the MINIMUM value found.
 ### Use Cases
 
 **1. Heavy Hitters (Top K)**
-```
+```text
 Find top trending hashtags on Twitter:
 ├─ Keep min-heap of size K
 ├─ Stream incoming tags through Count-Min Sketch
@@ -182,7 +182,7 @@ Find top trending hashtags on Twitter:
 ```
 
 **2. Network Traffic Analysis**
-```
+```text
 Detecting DDoS (Top IP addresses):
 ├─ Stream millions of packets/sec
 ├─ Count-Min Sketch estimates freq of each IP
@@ -202,7 +202,7 @@ Detecting DDoS (Top IP addresses):
 
 **HyperLogLog** (HLL) estimates the cardinality (number of distinct elements) in a massive dataset using very little memory.
 
-```
+```text
 Question: "How many UNIQUE users visited today?"
 Hash Set: 1 billion IDs = 8 GB memory
 HyperLogLog: 1 billion IDs = 12 KB memory (with ~2% error)
@@ -240,7 +240,7 @@ HyperLogLog uses multiple buckets for accuracy:
 ### Use Cases
 
 **1. Unique Visitor Counting**
-```
+```text
 Track daily active users (DAU):
 ├─ Add user_id to HyperLogLog
 └─ Estimate distinct count (vs storing all IDs)
@@ -250,7 +250,7 @@ HashSet: 1 billion users = ~8 GB
 ```
 
 **2. Database Cardinality Estimation**
-```
+```sql
 SELECT COUNT(DISTINCT user_id) FROM events;
 
 Instead of exact count:
@@ -259,7 +259,7 @@ Instead of exact count:
 ```
 
 **3. A/B Test Metrics**
-```
+```text
 Unique users in experiment group:
 ├─ HyperLogLog per variant
 └─ Merge across servers for total
@@ -268,7 +268,7 @@ Handles millions of experiments with constant memory
 ```
 
 **4. Ad Impression Reach**
-```
+```text
 How many unique users saw this ad?
 ├─ HyperLogLog at each ad server
 └─ Merge for campaign reach estimate
@@ -289,14 +289,14 @@ How many unique users saw this ad?
 
 **LSM Trees** are write-optimized data structures that buffer writes in memory and periodically flush to disk in sorted runs. Designed for write-heavy workloads.
 
-```
+```text
 Traditional B-tree:     Random disk writes (slow)
 LSM Tree:               Sequential writes → Sort later (fast)
 ```
 
 ### How it works
 
-```
+```text
 Write Path:
 1. Write → MemTable (in-memory sorted structure)
 2. MemTable full → Flush to SSTable (Sorted String Table) on disk
@@ -338,7 +338,7 @@ Read Path:
 ### Use Cases
 
 **1. Write-Heavy Databases**
-```
+```text
 Time-series data, logs, events:
 ├─ Append-only workload
 ├─ LSM Tree: Sequential writes (100K writes/sec)
@@ -348,7 +348,7 @@ Used by: InfluxDB, Prometheus
 ```
 
 **2. NoSQL Databases**
-```
+```text
 Cassandra, HBase, RocksDB:
 ├─ High write throughput
 ├─ Acceptable read latency
@@ -356,7 +356,7 @@ Cassandra, HBase, RocksDB:
 ```
 
 **3. Key-Value Stores**
-```
+```text
 RocksDB (Facebook), LevelDB (Google):
 ├─ Embedded KV store
 ├─ Powers Chrome's IndexedDB
@@ -399,7 +399,7 @@ graph TD
 
 A **Skip List** is a probabilistic alternative to balanced trees. It uses multiple levels of linked lists with express lanes for fast search.
 
-```
+```text
 Level 3: 1 ──────────────────────────────────→ 9
 Level 2: 1 ─────────→ 4 ──────────→ 7 ───────→ 9
 Level 1: 1 ──→ 2 ──→ 4 ──→ 5 ──→ 7 ──→ 8 ──→ 9
@@ -415,7 +415,7 @@ Search for 7:
 ### How it works
 
 **Insertion**:
-```
+```text
 1. Insert at Level 0 (base level)
 2. Flip coin:
    ├─ Heads → Promote to Level 1 (50% chance)
@@ -439,7 +439,7 @@ Expected height: log₂(n)
 ### Use Cases
 
 **1. In-Memory Sorted Maps**
-```
+```text
 Redis Sorted Sets (ZSET):
 ├─ Skip list for score-based ordering
 ├─ ZADD, ZRANGE, ZRANK operations
@@ -447,7 +447,7 @@ Redis Sorted Sets (ZSET):
 ```
 
 **2. Concurrent Data Structures**
-```
+```text
 Skip lists are easier to lock than trees:
 ├─ Lock-free implementations possible
 ├─ Better for multi-threaded access
@@ -455,7 +455,7 @@ Skip lists are easier to lock than trees:
 ```
 
 **3. Database Indexing**
-```
+```text
 Alternative to B-trees:
 ├─ Simpler implementation
 ├─ Good cache performance
@@ -479,7 +479,7 @@ See detailed coverage at [Consistent Hashing](../../03-hld-concepts/consistent-h
 
 **Consistent hashing** minimizes key remapping when nodes are added/removed in distributed systems.
 
-```
+```text
 Traditional hashing:
 server = hash(key) % num_servers
 Problem: Adding/removing server remaps ~75% of keys

@@ -164,7 +164,7 @@ flowchart TD
 
 ### 1. Distributed Data Management
 
-```
+```text
 Order Service: "Create order"
 Payment Service: "Charge failed"
 Order Service: "Need to rollback!" 
@@ -174,14 +174,14 @@ Order Service: "Need to rollback!"
 
 ### 2. Service Discovery
 
-```
+```text
 Service A: "Where is Service B?"
 → Solution: Service registry (Consul, Eureka)
 ```
 
 ### 3. Network Latency
 
-```
+```text
 Monolith: function call ~nanoseconds
 Microservices: network call ~milliseconds
 
@@ -190,7 +190,7 @@ Microservices: network call ~milliseconds
 
 ### 4. Debugging Complexity
 
-```
+```text
 User complaint: "Order failed"
 Which of 20 services caused it?
 

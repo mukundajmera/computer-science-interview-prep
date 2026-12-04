@@ -124,7 +124,7 @@ Clients connect via two channels:
 
 #### Message Service
 Core service handling message lifecycle:
-```
+```text
 Responsibilities:
 - Validate and persist messages
 - Generate message IDs (TIMEUUID)
@@ -134,7 +134,7 @@ Responsibilities:
 
 #### Conversation Service
 Manages conversations and participants:
-```
+```text
 Responsibilities:
 - Create 1:1 and group conversations
 - Manage group membership
@@ -144,7 +144,7 @@ Responsibilities:
 
 #### Presence Service
 Tracks online/offline status:
-```
+```text
 Responsibilities:
 - Update status on connect/disconnect
 - Publish presence changes
@@ -155,7 +155,7 @@ Responsibilities:
 ### 4. Storage Layer
 
 #### Cassandra (Messages)
-```
+```text
 Optimized for:
 - High write throughput
 - Time-series data
@@ -167,7 +167,7 @@ Schema:
 ```
 
 #### Redis (Session/Presence)
-```
+```text
 Data stored:
 - User sessions: user_id → [device_ids, ws_server]
 - Presence: user_id → {status, last_seen}
@@ -176,7 +176,7 @@ Data stored:
 ```
 
 #### PostgreSQL (Metadata)
-```
+```text
 Relational data:
 - Users, Groups, Conversations
 - Group membership with roles
@@ -296,7 +296,7 @@ sequenceDiagram
 
 ### WebSocket Connection Manager
 
-```
+```text
 Features:
 - Maintain ~100K connections per server
 - Connection registry in Redis
@@ -312,7 +312,7 @@ Scaling:
 
 ### Message ID Generation
 
-```
+```text
 TIMEUUID Structure:
 ┌──────────────────┬───────────────┬──────────────┐
 │ Timestamp (48b)  │ Node ID (16b) │ Sequence (8b)│
@@ -327,7 +327,7 @@ Benefits:
 
 ### Read Receipts Implementation
 
-```
+```text
 Flow:
 1. Recipient opens conversation
 2. Client sends read_ack for last message
@@ -373,7 +373,7 @@ Optimization:
 ## Observability
 
 ### Key Metrics
-```
+```text
 Business Metrics:
 - Messages sent/delivered/read per minute
 - Active conversations per hour
@@ -387,7 +387,7 @@ Technical Metrics:
 ```
 
 ### Alerting Thresholds
-```
+```text
 Critical:
 - Message delivery latency > 5s
 - Queue depth > 1M
@@ -400,7 +400,7 @@ Warning:
 ```
 
 ### Distributed Tracing
-```
+```text
 Trace spans:
 1. client_send → ws_receive
 2. ws_receive → message_service
@@ -415,7 +415,7 @@ Trace spans:
 ## Caching Strategy
 
 ### Cache Layers
-```
+```text
 L1: Client-side cache (messages, contacts)
 L2: Redis (sessions, presence, hot conversations)
 L3: Cassandra (persistent storage)
@@ -427,7 +427,7 @@ Cache Policies:
 ```
 
 ### Cache Invalidation
-```
+```text
 Event-based invalidation:
 - New message → Invalidate conversation cache
 - User update → Invalidate user cache
@@ -656,7 +656,7 @@ erDiagram
 
 ### Integration Points
 
-```
+```text
 Existing Chat Pipeline:
   Send Message → Message Service → Queue → Delivery Worker → Recipient
 

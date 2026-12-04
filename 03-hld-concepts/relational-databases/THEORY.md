@@ -286,7 +286,7 @@ To handle high concurrency (e.g., thousands of connections), a connection pooler
 
 ### Write-Ahead Logging (WAL)
 
-```
+```text
 Application Write → WAL Buffer → WAL Disk → Data Pages → Checkpoint
                                     │
                                     └─→ Replication Standby
@@ -468,7 +468,7 @@ CREATE TABLE users_1 PARTITION OF users FOR VALUES WITH (MODULUS 4, REMAINDER 1)
 ## Replication
 
 ### Streaming Replication (Physical)
-```
+```text
 Primary Server                  Standby Server(s)
 ┌──────────────┐               ┌──────────────┐
 │  PostgreSQL  │──────WAL─────→│  PostgreSQL  │ (Read-only)

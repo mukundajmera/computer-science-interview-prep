@@ -138,7 +138,7 @@ erDiagram
 
 ## Class Diagram
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────────────┐
 │                         LRUCache<K, V>                              │
 ├─────────────────────────────────────────────────────────────────────┤
@@ -219,7 +219,7 @@ Extended Version (v2):
 ## Algorithm Details
 
 ### Get Operation
-```
+```text
 get(key):
     1. Check if key exists in HashMap
     2. If not found: return null (cache miss)
@@ -232,7 +232,7 @@ get(key):
 ```
 
 ### Put Operation
-```
+```text
 put(key, value):
     1. Check if key exists in HashMap
     2. If exists (update):
@@ -251,7 +251,7 @@ put(key, value):
 ```
 
 ### Eviction
-```
+```text
 evict():
     1. Remove last node from linked list (tail.prev)
     2. Remove corresponding entry from HashMap
@@ -335,7 +335,7 @@ evict():
 - Simplifies code significantly
 
 **Example**:
-```
+```java
 Without sentinels:
 if (head == null) { head = newNode; tail = newNode; }
 else { newNode.next = head; head.prev = newNode; head = newNode; }

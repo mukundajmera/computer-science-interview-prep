@@ -10,7 +10,7 @@ This deep dive covers the three dominant access control paradigms: Role-Based Ac
 
 Role-Based Access Control (RBAC) maps access rights to roles rather than directly to individual users. Users are assigned one or more roles, and permissions to perform actions on resources are assigned to roles.
 
-```
+```text
 +-------+       +-------+       +------------+       +----------+
 | User  | ----> | Role  | ----> | Permission | ----> | Resource |
 +-------+       +-------+       +------------+       +----------+
@@ -37,7 +37,7 @@ While RBAC is simple to implement and fast to evaluate (often cached as a bitmas
 
 Attribute-Based Access Control (ABAC) evaluates boolean policies that dynamically inspect attributes of the subject, resource, action, and environment at the moment of request execution.
 
-```
+```text
 Decision = Evaluate(PolicySet, {
     Subject:     { id, department, title, clearance, tenant_id },
     Resource:    { id, owner_id, classification, status, tenant_id },
@@ -173,7 +173,7 @@ relation {
 
 In distributed systems with multi-datacenter replication, read replicas lag behind primary writes. This causes the **New Enemy Problem** (causal reverse order / ACL race condition):
 
-```
+```text
 Time T1: Alice removes Bob from access to confidential document X (ACL mutation in Spanner DC-1).
 Time T2: Alice posts top-secret message M into document X (Storage mutation in Spanner DC-1).
 Time T3: Alice calls Bob on the phone: "Haha, you cannot read my secret document anymore!".

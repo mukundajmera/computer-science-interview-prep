@@ -19,7 +19,7 @@ From the problem statement, we identify these core entities (nouns):
 
 ## Step 2: Define Relationships
 
-```
+```text
 User (1) ──────────────── (N) Cart
                               │
 Cart (1) ──────────────── (N) CartItem ──── (1) Product

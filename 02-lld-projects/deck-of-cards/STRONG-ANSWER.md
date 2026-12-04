@@ -42,7 +42,8 @@ def stand(self, player: Player): pass
 def double_down(self, player: Player): pass
 def play_dealer_turn(self): pass
 def settle_bets(self): pass
-```"
+```
+"
 
 ## 3. Correctness & Complexity
 **Say:** "The most critical logic in Blackjack is Ace evaluation. In `BlackjackHand.getScore()`, I count the sum of all cards assuming Aces are 11. If the sum exceeds 21, I decrement the score by 10 for each Ace until the score is $\le 21$ or no Aces remain. This executes in O(N) time where N is the number of cards in the hand (typically bounded).
@@ -161,7 +162,8 @@ def double_bet(self):
          raise ValueError("Insufficient balance to double down.")
     self._balance -= self._current_bet
     self._current_bet *= 2
-```"
+```
+"
 
 ## 6. Version-Specific Feature Deltas
 **Say:** "Compared to v1 of our basic card simulator, the v2 extended release focuses heavily on game state orchestration. Version-specific feature deltas include the transition from a stateless `Deck` to a fully state-managed `BlackjackGame` with strict `GameState` enforcement, thread-safe `doubleDown` mechanics, dealer 'soft 17' logic, and detailed settlement rules. Focused tests strictly target this version (e.g., `test_soft_17_detection` and `test_soft_to_hard_conversion` in Python, and `testSoft17Detection` in Java), rather than silently importing v1 tests. This ensures our acceptance criteria for version-specific feature deltas are verifiably met."

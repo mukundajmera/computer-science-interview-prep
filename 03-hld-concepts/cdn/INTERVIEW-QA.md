@@ -64,7 +64,7 @@
 **Q**: Explain common Cache-Control directives.
 
 **A**:
-```
+```text
 public              # CDN can cache
 private             # Browser only, not CDN
 max-age=3600        # Cache for 1 hour
@@ -84,7 +84,7 @@ stale-while-revalidate=60  # Serve stale while fetching
 **A**: **Four strategies**:
 
 1. **Versioned URLs** (preferred):
-   ```
+   ```text
    /images/avatar.v2.jpg
    /images/avatar.jpg?v=abc123
    ```
@@ -97,7 +97,7 @@ stale-while-revalidate=60  # Serve stale while fetching
    Takes 5-30 seconds globally
 
 3. **Short TTL** for frequently changing content:
-   ```
+   ```yaml
    Cache-Control: max-age=60
    ```
 
@@ -122,7 +122,7 @@ stale-while-revalidate=60  # Serve stale while fetching
 4. **Origin shield**: Single point fetches from origin, other edges fetch from shield
 5. **Probabilistic early expiration**: Some requests refresh before actual expiry
 
-```
+```text
 Stampede:
 Edge 1 ─┐
 Edge 2 ─┼──▶ Origin (overwhelmed)
@@ -147,7 +147,7 @@ Edge 3 ─┘
 4. **Private cache only**: `Cache-Control: private` for browser caching
 
 **Example** (E-commerce):
-```
+```text
 Cached at CDN:     Product page HTML, images, CSS
 Fetched via AJAX:  User's cart count, recommendations
 ```
@@ -159,7 +159,7 @@ Fetched via AJAX:  User's cart count, recommendations
 
 **A**: **Origin shield** is an intermediate caching layer between edge nodes and origin.
 
-```
+```text
 Without Shield:                   With Shield:
 Edge (NYC) ──┐                   Edge (NYC) ──┐
 Edge (LA)  ──┼──▶ Origin         Edge (LA)  ──┼──▶ Shield ──▶ Origin
@@ -206,7 +206,7 @@ for region in regions:
 **A**: 
 
 **Components**:
-```
+```text
                     ┌──────────────────┐
                     │   Control Plane  │
                     │  ┌────────────┐  │
@@ -259,7 +259,7 @@ for region in regions:
 5. **Circuit breakers**: Stop sending traffic to unhealthy nodes
 
 **Cascading failure prevention**:
-```
+```text
 Normal:    Edge ─── 1000 RPS ──▶ Origin
 
 Edge fails: 
@@ -305,7 +305,7 @@ With protection:
 **A**: **Key optimizations**:
 
 1. **Adaptive bitrate**: Cache multiple quality versions
-   ```
+   ```text
    /video/abc/720p/segment-001.ts
    /video/abc/1080p/segment-001.ts
    /video/abc/4k/segment-001.ts

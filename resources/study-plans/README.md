@@ -20,7 +20,7 @@ Choose the plan that fits your timeline and goals.
 
 ## 📋 How to Choose
 
-```
+```text
 Time until interview?
 ├── < 1 week → 1-Week Crash Course
 │   - Focus on essential patterns and common systems

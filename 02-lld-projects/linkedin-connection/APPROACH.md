@@ -24,7 +24,7 @@ Extract nouns from the problem statement:
 
 ## Step 2: Define Relationships
 
-```
+```text
 User (1) ──has──> (n) Connection
 User (1) ──sends──> (n) ConnectionRequest
 User (1) ──receives──> (n) ConnectionRequest
@@ -207,7 +207,7 @@ Endorsement (1) ──from──> (1) User (endorser)
 
 ## Code Organization
 
-```
+```text
 linkedin-connection/
 ├── java/
 │   ├── v1-basic/

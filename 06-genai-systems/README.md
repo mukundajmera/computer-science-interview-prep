@@ -34,7 +34,7 @@ This section bridges the gap between classical distributed systems knowledge (co
 
 ## 📂 Section Structure
 
-```
+```text
 06-genai-systems/
 ├── 📚 00-concepts/              # GenAI-specific concepts & patterns
 │   └── (RAG, vector DBs, LLM safety, evaluation, model routing, …)
@@ -84,7 +84,7 @@ Go straight to **[02-llm-hld-projects](./02-llm-hld-projects/)** and pick the sy
 
 ### Suggested Learning Flow
 
-```
+```text
 03-hld-concepts/            → Classical distributed systems foundations
       ↓
 GENAI-SD-FRAMEWORK.md       → Learn the 6-step GenAI interview framework

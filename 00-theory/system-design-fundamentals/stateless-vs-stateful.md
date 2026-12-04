@@ -14,7 +14,7 @@ Imagine ordering food at two different types of restaurants.
 
 > **A stateless service doesn't retain any information between requests. Each request is independent.**
 
-```
+```text
 Request 1 → Server A → Response 1
 Request 2 → Server B → Response 2  (Any server can handle any request)
 Request 3 → Server C → Response 3
@@ -83,7 +83,7 @@ class OrderHandler(http.server.BaseHTTPRequestHandler):
 
 > **A stateful service maintains information about client sessions or data across requests.**
 
-```
+```text
 Request 1 → Server A → (saves state)
 Request 2 → Server A → (uses saved state)  ← Must go to same server!
 Request 3 → Server A → (uses saved state)
@@ -361,7 +361,7 @@ The approach depends on how critical the state is and cost of rebuilding."
 
 ## 📋 Decision Framework
 
-```
+```text
 Can state be externalized?
 ├── Yes (most web apps) ────────▶ Go Stateless
 └── No (WebSocket, games) ──────▶ Stateful with:

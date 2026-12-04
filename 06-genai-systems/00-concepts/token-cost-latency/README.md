@@ -24,7 +24,7 @@
 
 LLMs don't process characters or words — they process **tokens**. Most modern models use **Byte-Pair Encoding (BPE)** to split text into subword units.
 
-```
+```text
   Input: "Tokenization is fundamental"
 
   BPE Tokenization:
@@ -64,7 +64,7 @@ Pricing note (audited 2026-06-14): the dollar values below are historical interv
 *Self-hosted costs are approximate GPU-hour equivalents, not per-token pricing.*
 
 **Cost formula**:
-```
+```text
   Request cost = (input_tokens × input_price) + (output_tokens × output_price)
 
   Example: GPT-4o, 2000 input tokens, 500 output tokens
@@ -80,7 +80,7 @@ Pricing note (audited 2026-06-14): the dollar values below are historical interv
 
 LLM latency is **not a single number** — it decomposes into distinct phases that each require different optimization strategies.
 
-```
+```text
   ┌──────────────────────────────────────────────────────────┐
   │                    Total Latency                         │
   │                                                          │
@@ -101,7 +101,7 @@ LLM latency is **not a single number** — it decomposes into distinct phases th
 | **Network Latency** | Client ↔ API round-trip | 10–200 ms | Edge deployment, regional endpoints |
 
 **Worked example**:
-```
+```text
   Model: GPT-4o
   Input tokens: 2000
   Output tokens: 500
@@ -122,14 +122,14 @@ LLM latency is **not a single number** — it decomposes into distinct phases th
 A structured approach to forecasting LLM costs for a feature or system.
 
 **Step 1: Estimate traffic**
-```
+```text
   Daily active users (DAU):        10,000
   Queries per user per day:        5
   Total daily requests:            50,000
 ```
 
 **Step 2: Profile token usage**
-```
+```text
   Average system prompt:           800 tokens
   Average user message:            100 tokens
   Average conversation context:    600 tokens (multi-turn)
@@ -138,7 +138,7 @@ A structured approach to forecasting LLM costs for a feature or system.
 ```
 
 **Step 3: Calculate daily cost**
-```
+```text
   Model: GPT-4o-mini ($0.15/1M input, $0.60/1M output)
 
   Daily input tokens:  50,000 × 1,500 = 75M tokens
@@ -150,7 +150,7 @@ A structured approach to forecasting LLM costs for a feature or system.
 ```
 
 **Step 4: Model comparison**
-```
+```text
   Same traffic with GPT-4o:
   = (75M × $2.50/1M) + (20M × $10.00/1M)
   = $187.50 + $200.00
@@ -173,7 +173,7 @@ A structured approach to forecasting LLM costs for a feature or system.
 | **Fine-tuning** | Shorter prompts (no few-shot) | Can improve for narrow domains | High |
 
 **Prompt compression example**:
-```
+```text
   Before (180 tokens):
   "You are a helpful customer support assistant for Acme Corp.
    You should always be polite and professional. When answering
@@ -192,7 +192,7 @@ A structured approach to forecasting LLM costs for a feature or system.
 
 Every GenAI system design involves balancing three competing constraints.
 
-```
+```text
               Quality
                /\
               /  \

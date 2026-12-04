@@ -226,7 +226,7 @@ erDiagram
 
 ## Class Diagram
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │                              ATM SYSTEM                                      │
 └─────────────────────────────────────────────────────────────────────────────┘
@@ -409,7 +409,7 @@ erDiagram
 ## Sequence Diagrams
 
 ### Withdrawal Flow
-```
+```text
 User        ATM         State       Account     CashDispenser
  │           │            │            │              │
  │ insertCard│            │            │              │
@@ -466,7 +466,7 @@ User        ATM         State       Account     CashDispenser
 ## Error Handling
 
 ### Exception Hierarchy
-```
+```text
 ATMException (base)
 ├── AuthenticationException
 │   ├── InvalidPinException

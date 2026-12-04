@@ -12,7 +12,7 @@ Imagine HTTP as the standardized grammar used to write a business letter, while 
 
 > **HyperText Transfer Protocol (HTTP) is an application-layer request-response protocol running over reliable transport (TCP or QUIC/UDP) for exchanging hypermedia and data payloads.**
 
-```
+```text
 Client (Browser / App)                    Server (API Gateway)
      │                                           │
      │──────── HTTP Request ────────────────────▶│
@@ -28,7 +28,7 @@ Client (Browser / App)                    Server (API Gateway)
 
 ## 🔧 HTTP Request Structure
 
-```
+```text
 ┌──────────────────────────────────────────────────┐
 │ GET /api/v1/users?status=active HTTP/1.1        │  ← Request Line (Method, URI, Protocol)
 ├──────────────────────────────────────────────────┤

@@ -63,7 +63,7 @@ Doc-versus-code gap: the clarifying answer on group bookings says they are added
 
 ## Sample Interactions
 
-```
+```text
 === Welcome to Grand Hotel ===
 
 Guest: Search for available rooms

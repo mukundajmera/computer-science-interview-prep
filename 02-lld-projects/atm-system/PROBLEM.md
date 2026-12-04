@@ -58,7 +58,7 @@ The users are bank customers at a machine who want a balance, cash, a deposit, a
 
 ## Sample Interactions
 
-```
+```text
 === Welcome to ATM ===
 Please insert your card...
 Card inserted: XXXX-XXXX-XXXX-1234

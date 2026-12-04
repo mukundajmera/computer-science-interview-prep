@@ -23,7 +23,7 @@ Extract nouns from the problem statement:
 
 ## Step 2: Define Relationships
 
-```
+```text
 LRUCache (1) ──contains──> (1) HashMap<K, CacheNode>
 LRUCache (1) ──contains──> (1) DoublyLinkedList
 DoublyLinkedList (1) ──contains──> (n) CacheNode
@@ -180,7 +180,7 @@ Using sentinel nodes simplifies edge cases:
 
 ## Code Organization
 
-```
+```text
 lru-cache/
 ├── java/
 │   ├── v1-basic/

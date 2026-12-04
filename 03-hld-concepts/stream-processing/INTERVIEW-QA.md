@@ -28,7 +28,7 @@
 - **Processing time**: When system processes event
 
 **Example**:
-```
+```text
 Mobile app generates click (event time: 10:00:00)
 Network delay...
 Server receives click (processing time: 10:00:05)
@@ -47,7 +47,7 @@ Processing-time processing: Uses 10:00:05 (incorrect results)
 
 **A**: Watermarks signal progress in event time, indicating "all events up to time T have arrived."
 
-```
+```text
 Stream: Event(t=1) → Event(t=3) → Event(t=2) → Watermark(4)
                                     ↑ Out of order
 
@@ -65,19 +65,19 @@ Watermark(4) means: "All events with timestamp ≤ 4 have arrived"
 
 **A**:
 **Tumbling windows** (non-overlapping):
-```
+```text
 [0-5) [5-10) [10-15)
 Count events per 5-second window
 ```
 
 **Sliding windows** (overlapping):
-```
+```text
 [0-10) [5-15) [10-20)
 10-second window, 5-second slide
 ```
 
 **Session windows** (gap-based):
-```
+```text
 Events: E1 E2 ─── E3 E4 ── E5
         [Session 1] [Session 2]
 Gap = 2 seconds
@@ -94,7 +94,7 @@ Gap = 2 seconds
 
 **A**: **Asynchronous Barrier Snapshotting (Chandy-Lamport algorithm)**
 
-```
+```text
 1. JobManager injects checkpoint barrier into stream
 2. Operators snapshot state when barrier passes
 3. State saved to distributed storage (HDFS/S3)

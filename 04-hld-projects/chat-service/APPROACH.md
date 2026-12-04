@@ -58,7 +58,7 @@
 
 ### REST APIs
 
-```
+```text
 POST /api/v1/messages
 - Create and send a new message
 - Request: { conversationId, content, type, replyToId? }
@@ -89,7 +89,7 @@ PUT /api/v1/conversations/{conversationId}/participants
 
 ### WebSocket Events
 
-```
+```text
 Client → Server:
 - connect: { userId, deviceId, authToken }
 - send_message: { conversationId, content, clientMsgId }
@@ -147,14 +147,14 @@ CREATE TABLE user_conversations (
 ```
 
 ### Message Status (Redis)
-```
+```yaml
 Key: msg:{messageId}:status
 Value: { sent: [], delivered: [], read: [] }
 TTL: 7 days
 ```
 
 ### User Presence (Redis)
-```
+```yaml
 Key: presence:{userId}
 Value: { status: online|offline, lastSeen: timestamp, deviceIds: [] }
 TTL: 5 minutes (refresh on heartbeat)
@@ -176,7 +176,7 @@ TTL: 5 minutes (refresh on heartbeat)
 
 ### Logical Components
 
-```
+```text
 ┌─────────────┐     ┌─────────────────┐     ┌──────────────────┐
 │   Clients   │────▶│   API Gateway   │────▶│  WebSocket LB    │
 └─────────────┘     └─────────────────┘     └──────────────────┘
@@ -245,7 +245,7 @@ TTL: 5 minutes (refresh on heartbeat)
 - Server detects concurrent edits
 - Useful for edit/delete operations
 
-```
+```text
 Message ID Structure:
 | Timestamp (48 bits) | Node ID (16 bits) | Sequence (16 bits) |
 |---------------------|-------------------|---------------------|
@@ -273,7 +273,7 @@ Message ID Structure:
    - Sync cursor for history
 
 **Retry Strategy**:
-```
+```text
 Attempt 1: Immediate push
 Attempt 2: 1 second delay
 Attempt 3: 5 second delay
@@ -301,7 +301,7 @@ Attempt 4: Move to offline queue
    - Message Service publishes to topic
    - Correct Connection Manager receives and delivers
 
-```
+```text
 ┌─────────────┐     ┌─────────────┐     ┌─────────────┐
 │  Conn Mgr 1 │     │  Conn Mgr 2 │     │  Conn Mgr N │
 │ (Users A-H) │     │ (Users I-P) │     │ (Users Q-Z) │

@@ -19,7 +19,7 @@ A vector database is a specialized database designed to store and search high-di
 | **Use Cases** | CRUD operations, transactions | Semantic search, recommendations, RAG |
 
 **Example:**
-```
+```text
 Traditional: SELECT * FROM products WHERE id = 123
 Vector DB: Find 5 products most similar to "wireless headphones"
            → Embeds query → Finds nearest vectors → Returns similar products
@@ -32,7 +32,7 @@ Vector DB: Find 5 products most similar to "wireless headphones"
 **Answer:**
 
 **1. Cosine Similarity**
-```
+```text
 Formula: cos(θ) = (A · B) / (||A|| × ||B||)
 Range: [-1, 1] where 1 = identical, 0 = orthogonal
 
@@ -45,7 +45,7 @@ Example: Semantic text search, document similarity
 ```
 
 **2. Euclidean Distance (L2)**
-```
+```text
 Formula: √Σ(ai - bi)²
 Range: [0, ∞) where 0 = identical
 
@@ -59,7 +59,7 @@ Example: Face recognition, image similarity
 ```
 
 **3. Dot Product**
-```
+```text
 Formula: Σ(ai × bi)
 Range: (-∞, +∞)
 
@@ -125,7 +125,7 @@ def ann_search(query, index, k=5):
 **Answer:**
 
 **HNSW Structure:**
-```
+```text
 Layer 2 (sparse):    A ───────────────── D
                      │                    │
 Layer 1 (medium):    A ──── B ──── C ──── D ──── E
@@ -177,7 +177,7 @@ Logarithmic hops through layers → O(log n) search
 **Answer:**
 
 **IVF Characteristics:**
-```
+```text
 1. Cluster vectors into N partitions (centroids via k-means)
 2. Build inverted index: partition → list of vectors
 
@@ -225,7 +225,7 @@ Some systems use IVF for coarse partitioning, then HNSW within each partition fo
 **Product Quantization** compresses vectors by splitting them into sub-vectors and quantizing each independently.
 
 **How it works:**
-```
+```text
 Original vector (768 dimensions):
 [0.12, 0.87, -0.34, ..., 0.56]  (768 × 4 bytes = 3072 bytes)
 
@@ -240,7 +240,7 @@ Compression: 3072 bytes → 8 bytes (384× reduction!)
 ```
 
 **Distance computation:**
-```
+```text
 Instead of full vector distance:
 1. Look up sub-vector centroids from codebooks
 2. Compute distance on compressed representation
@@ -281,7 +281,7 @@ Instead of full vector distance:
 **Answer:**
 
 **High-level architecture:**
-```
+```text
 ┌─────────────────────────────────────────────────────────┐
 │                    Vector Database                      │
 ├─────────────────────────────────────────────────────────┤
@@ -315,7 +315,7 @@ Instead of full vector distance:
 **Key design decisions:**
 
 **1. Indexing Strategy**
-```
+```text
 Options:
 ├─ HNSW: High recall, medium memory, real-time inserts
 ├─ IVF: Scalable, lower memory, batch-friendly
@@ -325,7 +325,7 @@ Choice: Start with HNSW for versatility
 ```
 
 **2. Storage**
-```
+```text
 In-memory vs Disk:
 ├─ In-memory: Fast, limited by RAM
 ├─ Disk (SSD): Higher latency, unlimited scale
@@ -335,7 +335,7 @@ Choice: Memory-mapped files (mmap) for balance
 ```
 
 **3. Metadata Filtering**
-```
+```text
 Pre-filter:
 ├─ Apply filters before ANN search
 ├─ Smaller search space → faster
@@ -350,7 +350,7 @@ Choice: Hybrid - filter if selective enough, else post-filter
 ```
 
 **4. Distributed Architecture**
-```
+```text
 Sharding:
 ├─ Shard by vector ID (consistent hashing)
 ├─ Each shard has own index
@@ -363,7 +363,7 @@ Replication:
 ```
 
 **5. Consistency Model**
-```
+```text
 Eventual consistency:
 ├─ Async replication
 ├─ Higher throughput
@@ -473,7 +473,7 @@ def search_hybrid(query_vector, filters, k=10):
 **Step-by-step debugging:**
 
 **1. Instrument and measure:**
-```
+```text
 Break down query into stages:
 ├─ API parsing: ~1ms
 ├─ Metadata filtering: ~50ms
@@ -560,7 +560,7 @@ reranked = exact_search(query, candidates, k=10)  # Slow but small set
 ```
 
 **4. Monitoring and alerting:**
-```
+```text
 Metrics to track:
 ├─ p50, p95, p99 latency
 ├─ QPS (queries per second)
@@ -584,7 +584,7 @@ Alert on:
 **Answer:**
 
 **Requirements gathering:**
-```
+```text
 Scale:
 ├─ 1M DAU → ~10M queries/day → 120 QPS average, 600 QPS peak
 ├─ 10M documents → ~1B chunks (100 chunks/doc) → 1B vectors
@@ -602,7 +602,7 @@ Durability:
 
 **Architecture:**
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────────┐
 │                        Client Layer                             │
 │  ├─ API Gateway (rate limiting, auth)                           │
@@ -635,7 +635,7 @@ Metadata DB (PostgreSQL or DynamoDB):
 **Key design decisions:**
 
 **1. Sharding strategy:**
-```
+```text
 Shard by tenant ID (multi-tenant) or document ID:
 ├─ 5 shards × 200M vectors each
 ├─ Each shard fits in memory (200M × 6 KB = 1.2 TB with overhead)
@@ -648,7 +648,7 @@ Replication:
 ```
 
 **2. Index choice:**
-```
+```text
 HNSW:
 ├─ 1B vectors → 5 shards × 200M each → 200M per index (manageable)
 ├─ Memory: ~3 TB per shard (vector data + HNSW graph)
@@ -660,7 +660,7 @@ Alternative (if memory-constrained):
 ```
 
 **3. Caching:**
-```
+```text
 L1: Query embedding cache (Redis)
 ├─ Cache user queries → embeddings
 ├─ Avoid re-embedding popular queries (100ms saved)
@@ -677,7 +677,7 @@ L3: Document cache (Redis)
 ```
 
 **4. Write path:**
-```
+```text
 Document ingestion:
 1. User uploads document → S3
 2. Async worker: Chunk → Embed → Write to vector DB
@@ -691,7 +691,7 @@ Write throughput:
 ```
 
 **5. Read path:**
-```
+```text
 Query flow:
 1. User query → Query Node (load balanced)
 2. Embed query (cache hit or call embedding API)
@@ -712,7 +712,7 @@ Latency breakdown:
 ```
 
 **6. Monitoring and alerting:**
-```
+```text
 Metrics:
 ├─ Query latency (p50, p95, p99)
 ├─ Recall @ 10 (offline eval on golden set)
@@ -727,7 +727,7 @@ Alerts:
 ```
 
 **7. Disaster recovery:**
-```
+```text
 Backup:
 ├─ Daily snapshot of each shard → S3
 ├─ Metadata DB: Continuous backup (point-in-time recovery)
@@ -739,7 +739,7 @@ Recovery:
 ```
 
 **Cost estimate:**
-```
+```text
 Infrastructure:
 ├─ 5 shards × 3 replicas = 15 nodes
 ├─ Each node: 256 GB RAM, 2 TB SSD, 32 cores
@@ -774,7 +774,7 @@ Total: ~$51K/month
 **Hybrid search** combines traditional keyword search (BM25) with semantic vector search for better relevance.
 
 **Architecture:**
-```
+```text
 Query: "best laptop for programming"
 
 ┌─────────────────────────────────────────────────┐
@@ -1014,7 +1014,7 @@ def delete_vector(vector_id):
 **Scaling strategies:**
 
 **4. Partitioning for high write throughput:**
-```
+```text
 Shard by time or tenant:
 ├─ Shard 1: Documents from 2024-01 (immutable, frozen index)
 ├─ Shard 2: Documents from 2024-02 (immutable)
@@ -1047,7 +1047,7 @@ def insert_vector(vector, metadata):
 ```
 
 **Production example (Weaviate):**
-```
+```text
 Write path:
 1. WAL append (durable)
 2. In-memory HNSW insert (fast)

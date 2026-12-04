@@ -25,7 +25,7 @@ Extract nouns from the problem statement:
 
 ## Step 2: Define Relationships
 
-```
+```text
 Library (1) ──contains──> (n) Book
 Book (1) ──has──> (n) BookCopy
 Library (1) ──has──> (n) Member

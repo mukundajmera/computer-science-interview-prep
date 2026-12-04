@@ -13,7 +13,7 @@ From the problem statement, the key nouns/entities are:
 
 ## Step 2: Define Relationships
 
-```
+```text
 Game (1) -----> (1) Board
 Game (1) -----> (2) Player
 Player (1) -----> (1) Mark
@@ -54,19 +54,19 @@ Move (n) -----> (1) Cell
 ## Step 4: Design Classes
 
 ### 4.1 Mark (Enum)
-```
+```yaml
 Responsibilities: Define player symbols
 Values: X, O, EMPTY
 ```
 
 ### 4.2 GameState (Enum)
-```
+```yaml
 Responsibilities: Define game states
 Values: NOT_STARTED, IN_PROGRESS, X_WON, O_WON, DRAW
 ```
 
 ### 4.3 Position
-```
+```yaml
 Responsibilities: Represent board coordinates
 Attributes:
   - row: int
@@ -76,7 +76,7 @@ Methods:
 ```
 
 ### 4.4 Board
-```
+```yaml
 Responsibilities: Manage game grid
 Attributes:
   - size: int
@@ -93,7 +93,7 @@ Methods:
 ```
 
 ### 4.5 Player (Abstract)
-```
+```yaml
 Responsibilities: Represent game participant
 Attributes:
   - name: String
@@ -104,14 +104,14 @@ Methods:
 ```
 
 ### 4.6 HumanPlayer extends Player
-```
+```yaml
 Responsibilities: Get move from user input
 Methods:
   - makeMove(board): Position (from console/UI)
 ```
 
 ### 4.7 AIPlayer extends Player (v2+)
-```
+```yaml
 Responsibilities: Calculate optimal move
 Attributes:
   - strategy: AIStrategy
@@ -120,7 +120,7 @@ Methods:
 ```
 
 ### 4.8 Move
-```
+```yaml
 Responsibilities: Encapsulate a game move
 Attributes:
   - position: Position
@@ -129,7 +129,7 @@ Attributes:
 ```
 
 ### 4.9 WinChecker
-```
+```yaml
 Responsibilities: Detect win conditions
 Methods:
   - checkWin(board, lastMove): boolean
@@ -139,7 +139,7 @@ Methods:
 ```
 
 ### 4.10 Game
-```
+```yaml
 Responsibilities: Orchestrate game flow
 Attributes:
   - board: Board

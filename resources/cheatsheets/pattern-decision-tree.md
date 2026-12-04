@@ -6,7 +6,7 @@ A guide to help you choose the right design pattern for your problem.
 
 ## 🌳 Master Decision Tree
 
-```
+```text
 What's your primary concern?
 │
 ├── Object Creation is Complex
@@ -25,7 +25,7 @@ What's your primary concern?
 
 **Question: How do I create objects?**
 
-```
+```text
 Need to control object creation?
 │
 ├── Need exactly ONE instance?
@@ -72,7 +72,7 @@ Need to control object creation?
 
 **Question: How do I compose objects?**
 
-```
+```text
 Need to compose or structure objects?
 │
 ├── Need to make INCOMPATIBLE interfaces work together?
@@ -137,7 +137,7 @@ Need to compose or structure objects?
 
 **Question: How do objects communicate?**
 
-```
+```text
 Need to define object communication?
 │
 ├── Need to NOTIFY multiple objects of state changes?

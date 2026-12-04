@@ -30,7 +30,7 @@ Elasticsearch is a distributed, RESTful search and analytics engine built on Apa
 
 The fundamental data structure powering Elasticsearch:
 
-```
+```text
 Documents:
 Doc 1: "The quick brown fox"
 Doc 2: "The lazy dog"
@@ -54,7 +54,7 @@ Search "quick brown":
 ```
 
 **Text analysis pipeline**:
-```
+```text
 Input: "The Quick BROWN fox!"
     ↓ Tokenization
 ["The", "Quick", "BROWN", "fox", "!"]
@@ -69,7 +69,7 @@ Input: "The Quick BROWN fox!"
 
 ### 2. Architecture
 
-```
+```text
 Elasticsearch Cluster
 ├── Node 1 (Master-eligible, Data)
 │   ├── Index: products
@@ -95,7 +95,7 @@ Elasticsearch Cluster
 
 ### 3. Sharding and Replication
 
-```
+```text
 Index: products (3 primary shards, 1 replica)
 
 Node 1          Node 2          Node 3
@@ -118,7 +118,7 @@ Write to doc 500:
 
 ### Indexing (Write Path)
 
-```
+```text
 Client → POST /products/_doc/123
     ↓
 Coordinating Node
@@ -136,7 +136,7 @@ Acknowledge to client (after quorum)
 
 ### Search (Read Path)
 
-```
+```text
 Client → GET /products/_search?q=laptop
     ↓
 Coordinating Node
@@ -158,7 +158,7 @@ Coordinating Node
 
 ### Relevance Scoring (BM25)
 
-```
+```text
 Score = IDF(term) × TF(term, doc) × Field-Length-Norm
 
 IDF (Inverse Document Frequency):
@@ -175,7 +175,7 @@ Field-Length-Norm:
 ```
 
 **Example**:
-```
+```text
 Query: "machine learning"
 
 Doc 1: "Machine learning is a subset of AI. Machine learning..."
@@ -310,7 +310,7 @@ Aggregations enable analytics on search results:
 ```
 
 Result:
-```
+```yaml
 Electronics: avg_price $450 (1200 items)
 Clothing: avg_price $35 (800 items)
 Books: avg_price $15 (2000 items)

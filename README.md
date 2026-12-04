@@ -60,7 +60,7 @@ A comprehensive, structured approach to mastering system design interviews. From
 
 ## 📂 Repository Structure
 
-```
+```text
 system-design-interview-prep/
 ├── 📚 00-theory/              # Fundamentals (OOP, DB, Networks, Complexity)
 │   ├── oop-principles/        # SOLID, DRY, KISS, Composition
@@ -310,7 +310,7 @@ Track your preparation by checking off completed items:
 
 ### 1. Learning Mode (Building Foundation)
 Perfect for building a strong base from scratch:
-```
+```text
 00-theory/          → Understand fundamentals
       ↓
 01-design-patterns/ → Learn reusable solutions

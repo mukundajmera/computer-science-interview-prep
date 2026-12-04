@@ -42,7 +42,7 @@ Design an online shopping cart system that handles product management, cart oper
 
 ## Sample Interactions
 
-```
+```text
 1. User browses Electronics category
 2. User adds "Laptop" ($999.99) x 1 to cart
 3. User adds "Mouse" ($29.99) x 2 to cart
@@ -100,7 +100,7 @@ Design an online shopping cart system that handles product management, cart oper
 
 ## Checkout Flow
 
-```
+```text
          ┌─────────────┐
          │   Browse    │
          │  Products   │

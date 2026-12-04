@@ -214,7 +214,7 @@ erDiagram
 
 ## Class Diagram
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────────────┐
 │                            Library                                   │
 │                         <<Singleton>>                                │
@@ -285,7 +285,7 @@ erDiagram
 ## Enumerations
 
 ### CopyStatus
-```
+```text
 CopyStatus {
     AVAILABLE,
     BORROWED,
@@ -296,7 +296,7 @@ CopyStatus {
 ```
 
 ### BookCategory
-```
+```text
 BookCategory {
     FICTION,
     NON_FICTION,
@@ -310,7 +310,7 @@ BookCategory {
 ```
 
 ### MemberType
-```
+```text
 MemberType {
     STUDENT,    // 3 books, 14 days
     TEACHER,    // 5 books, 30 days

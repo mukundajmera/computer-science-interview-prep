@@ -63,21 +63,21 @@ After generating the `.tsv` files with the script, you can easily import them in
 ## ⚙️ Recommended Settings
 
 ### New Cards Per Day
-```
+```yaml
 Beginner:     10-15 cards/day
 Intermediate: 20-25 cards/day
 Advanced:     30-40 cards/day
 ```
 
 ### Interval Settings (Options > New Cards)
-```
+```text
 Learning steps:     1m 10m 1d   (1 minute, 10 minutes, 1 day)
 Graduating interval: 3 days
 Easy interval:      7 days
 ```
 
 ### Review Settings (Options > Reviews)
-```
+```text
 Maximum reviews/day: 100-200
 Easy bonus:         150%
 Interval modifier:  100%
@@ -130,7 +130,7 @@ Interval modifier:  100%
 
 Organize your cards with these tags:
 
-```
+```text
 #design-patterns
   #creational
   #structural

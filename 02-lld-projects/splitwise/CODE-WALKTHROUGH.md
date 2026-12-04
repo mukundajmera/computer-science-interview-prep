@@ -8,7 +8,7 @@ Expense splitting app - common interview question for fintech roles.
 
 ## File Structure
 
-```
+```bash
 java/v1-basic/
 ├── User.java           # User entity
 ├── Expense.java        # Expense with split logic
@@ -38,7 +38,7 @@ python/v1-basic/
 
 ### Balance Calculation
 
-```
+```text
 User A pays $100 for A, B, C (equal split)
 - A paid: $100
 - A owes: $33.33 (their share)

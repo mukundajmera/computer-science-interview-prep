@@ -8,7 +8,7 @@ Classic State Pattern interview question. Demonstrates finite state machine desi
 
 ## File Structure
 
-```
+```bash
 java/v1-basic/
 ├── VendingMachineState.java  # State Pattern - all states
 ├── VendingMachine.java       # Context class
@@ -19,7 +19,7 @@ java/v1-basic/
 └── VendingMachineDemo.java   # Demo entry point
 ```
 
-```
+```bash
 python/v1-basic/
 ├── vending_machine_state.py  # State classes
 ├── vending_machine.py        # Context + demo
@@ -34,7 +34,7 @@ python/v1-basic/
 
 ### State Diagram
 
-```
+```text
 ┌─────────────┐   insertCoin    ┌─────────────────┐
 │    IDLE     │ ──────────────→ │  HAS_MONEY      │
 └─────────────┘                 └────────┬────────┘

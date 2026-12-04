@@ -6,7 +6,7 @@ A quick-reference guide for GenAI system design interviews. Follow this 5-step f
 
 ## 🎯 The 5-Step GenAI Design Flow
 
-```
+```text
 Step 1: Clarify Use Case ──→ Step 2: Estimate Token Budgets ──→ Step 3: Sketch Architecture
                                                                           │
 Step 5: Trade-offs & Safety ←── Step 4: Deep Dive RAG/Routing ←──────────┘
@@ -44,7 +44,7 @@ Step 5: Trade-offs & Safety ←── Step 4: Deep Dive RAG/Routing ←───
 
 ### Token Budget Template
 
-```
+```text
 Context Window (e.g., 128K tokens):
 ├── System Prompt:          ~200–500 tokens
 ├── Retrieved Context:      ~2,000–8,000 tokens
@@ -66,7 +66,7 @@ Pricing note (audited 2026-06-14): use these dollar values for interview arithme
 
 ### Quick Cost Formula
 
-```
+```text
 Daily Cost = (requests/day) × (avg_input_tokens × input_price + avg_output_tokens × output_price)
 
 Example: 1M requests/day, 1000 input + 300 output tokens, medium model
@@ -91,7 +91,7 @@ Example: 1M requests/day, 1000 input + 300 output tokens, medium model
 
 ### Universal GenAI Architecture Pattern
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────────┐
 │                        Client Layer                              │
 │         (Web App / Mobile / IDE Plugin / API)                    │
@@ -131,7 +131,7 @@ Example: 1M requests/day, 1000 input + 300 output tokens, medium model
 
 ### Ingestion Pipeline (for RAG systems)
 
-```
+```text
 Source Documents → Chunker → Embedder → Vector DB
                      │
                      └→ Metadata Indexer → Metadata Store
@@ -158,7 +158,7 @@ Source Documents → Chunker → Embedder → Vector DB
 
 ### RAG Pipeline Deep Dive
 
-```
+```text
 Query → Embed → Retrieve (Top-K) → Rerank → Build Prompt → Generate → Filter → Stream
          │          │                  │
          │     ┌────┴────┐        ┌────┴────┐
@@ -175,7 +175,7 @@ Query → Embed → Retrieve (Top-K) → Rerank → Build Prompt → Generate �
 
 ### Retrieval Strategy Decision Tree
 
-```
+```text
 What kind of queries?
 ├── Keyword-heavy → Sparse retrieval (BM25/Elasticsearch)
 ├── Semantic/conceptual → Dense retrieval (vector search)
@@ -185,7 +185,7 @@ What kind of queries?
 
 ### Model Routing Decision Tree
 
-```
+```text
 Query complexity?
 ├── Simple (FAQ, classification) → Small model (fast, cheap)
 ├── Standard (summarization, QA) → Medium model (balanced)

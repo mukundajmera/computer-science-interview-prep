@@ -445,7 +445,7 @@ erDiagram
 
 ### Integration Points
 
-```
+```text
 Existing File Storage Pipeline:
   Upload → Chunk → Deduplicate → Store → Sync → Download
 

@@ -86,7 +86,7 @@ Use this template as a framework for practicing **GenAI system design interviews
 
 ### Endpoint 1: Chat Completion
 
-```
+```text
 POST /api/v1/chat/completions
 
 Request:
@@ -108,7 +108,7 @@ Errors: 400 Bad Request · 429 Token Budget Exceeded · 503 Model Unavailable
 
 ### Endpoint 2: Document Ingestion (for RAG)
 
-```
+```text
 POST /api/v1/documents/ingest
 
 Request:  { "source": "url|file|text", "content": "...", "metadata": {} }
@@ -117,7 +117,7 @@ Response: { "document_id": "uuid", "chunks_created": 42, "status": "indexed" }
 
 ### Endpoint 3: ___
 
-```
+```text
 [METHOD] /api/v1/resource
 Request:  { }
 Response: { }
@@ -133,7 +133,7 @@ Response: { }
 ### Schema Design
 
 **conversations**
-```
+```text
 {
     id: uuid (PK), user_id: uuid (FK), model: string,
     system_prompt: text, created_at: timestamp, updated_at: timestamp
@@ -142,7 +142,7 @@ Indexes: id (primary), user_id (history lookups)
 ```
 
 **messages**
-```
+```text
 {
     id: uuid (PK), conversation_id: uuid (FK),
     role: enum(system, user, assistant, tool), content: text,
@@ -152,7 +152,7 @@ Indexes: id (primary), conversation_id (thread retrieval)
 ```
 
 **documents**
-```
+```text
 {
     id: uuid (PK), title: string, source_url: string,
     content_type: string, size_bytes: int,
@@ -162,7 +162,7 @@ Indexes: id (primary), uploaded_by, created_at
 ```
 
 **document_chunks (Vector Store)**
-```
+```text
 {
     chunk_id: uuid (PK), document_id: uuid (FK → documents),
     content: text, embedding: vector(1536),
@@ -172,7 +172,7 @@ Indexes: chunk_id (primary), embedding (HNSW), document_id
 ```
 
 ### Relationships
-```
+```text
 conversations (1) ── (n) messages    documents (1) ── (n) document_chunks
 users         (1) ── (n) conversations
 ```
@@ -181,7 +181,7 @@ users         (1) ── (n) conversations
 
 ## 5. 🏗️ High-Level Architecture
 
-```
+```text
 ┌──────────────────────────────────────────┐
 │              Clients                     │
 └──────────────────┬───────────────────────┘
@@ -248,7 +248,7 @@ users         (1) ── (n) conversations
 > See also: [Prompting, Tools & Agents](../00-concepts/prompting-tools-agents/)
 
 **Context Window Allocation:**
-```
+```text
 ┌─────────────────────────────────────────────┐
 │           Context Window (___ tokens)        │
 ├─────────────┬──────────┬─────────┬──────────┤
@@ -265,7 +265,7 @@ users         (1) ── (n) conversations
 | Output (max_tokens) | ___ | Capped per response |
 
 **Cost-per-Query:**
-```
+```text
 Cost = (input_tokens/1K × input_price) + (output_tokens/1K × output_price)
 Example: 2000 in × $0.005/1K + 500 out × $0.015/1K = $0.0175/query
 ```
@@ -305,7 +305,7 @@ Example: 2000 in × $0.005/1K + 500 out × $0.015/1K = $0.0175/query
 | ___ | Fallback / local | ___ tokens | $___/$___ | ___ ms |
 
 **Routing Strategy:**
-```
+```text
 User Query → Classify Intent → Simple? → Model B (fast/cheap)
                               → Complex? → Model A (powerful)
                               → Fail/Timeout → Model C (fallback)
@@ -365,7 +365,7 @@ User Query → Classify Intent → Simple? → Model B (fast/cheap)
 | Safety filter triggers | Pipeline logs | Rate > ___% |
 
 **Feedback Loop:**
-```
+```text
 User ──query──▶ System ──response──▶ User
   │                │                    │ (thumbs up/down, flag)
   └───────────────▶│◀───────────────────┘

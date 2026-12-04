@@ -20,7 +20,7 @@ Tests whether you can design for extreme traffic spikes without overselling, whi
 - **Pre-warming infrastructure:** 30 minutes before the sale, scale API servers to 10×, warm Redis caches, open database connection pools, and increase rate limits on the checkout path.
 - **Countdown + stagger:** Show a countdown timer. At T=0, stagger user access by adding a random delay (0–2 sec) per client to avoid a thundering herd on the exact millisecond.
 
-```
+```text
 User → CDN (static page) → Queue Service (admission control)
                                   ↓ (admitted)
                            Inventory Token (Redis DECR)
@@ -49,7 +49,7 @@ Probes your understanding of data pipelines, ML integration, and how to serve re
   - Home page: "Recommended for you" (personalized, refreshed daily).
   - Cart page: "You might also need" (real-time, based on current cart).
 
-```
+```text
 User Events → Kafka → Data Lake → Spark (offline models) → Recommendation DB
                     → Flink (real-time features) → Feature Store ↗
                                                                     ↘
@@ -124,7 +124,7 @@ Tests whether you can design a distributed inventory system that optimizes for s
 - **Inventory synchronization:** Each warehouse's inventory is the source of truth for its own stock. A central Inventory Service aggregates views. Updates propagate via events (warehouse stock change → Kafka → central index update).
 - **Rebalancing:** Offline analytics identify products with high demand in regions where stock is low. Trigger warehouse-to-warehouse transfers to preposition inventory closer to demand.
 
-```
+```text
 Product Page → Inventory Aggregator (cached, eventually consistent)
 Checkout → Warehouse Selector → Reserve at optimal warehouse (strong consistency)
                                → Fallback to next warehouse on failure
@@ -145,7 +145,7 @@ Tests whether you think beyond the happy path. Returns involve reverse logistics
 - **Return request:** User initiates a return via `POST /api/v1/orders/{id}/returns` with reason and item list. The system validates the return window (e.g., 30 days from delivery) and return policy per seller/category.
 - **Return state machine:**
 
-```
+```text
 REQUESTED → APPROVED → ITEM_SHIPPED_BACK → ITEM_RECEIVED → INSPECTED → REFUNDED
                ↓                                               ↓
            REJECTED                                     PARTIAL_REFUND

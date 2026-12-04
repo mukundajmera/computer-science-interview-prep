@@ -457,7 +457,7 @@ class Bird:
 
 ## 📋 Interview Decision Framework
 
-```
+```text
 Need to share functionality?
 ├── Is there a genuine IS-A taxonomy that will NEVER change?
 │   ├── Is the subclass 100% substitutable for the base (LSP)?

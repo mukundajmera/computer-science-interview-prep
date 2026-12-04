@@ -59,7 +59,7 @@ Say: "Before drawing boxes, I want a rough token and latency budget because RAG 
 
 Say: "There are two separate pipelines: ingestion builds a permission-aware index, while query time retrieves, reranks, constructs a bounded prompt, and validates the answer."
 
-```
+```text
 ┌──────────────┐
 │    Users     │
 └──────┬───────┘
@@ -132,7 +132,7 @@ Say: "The most important GenAI choices are chunking, hybrid retrieval, reranking
 - More accurate than embedding similarity alone but slower — apply only to top-K candidates.
 
 ### Prompt Construction
-```
+```text
 System: You are a helpful assistant that answers questions based on the provided
 context. If the context doesn't contain the answer, say "I don't know."
 Always cite your sources using [Source: doc_title, page X].

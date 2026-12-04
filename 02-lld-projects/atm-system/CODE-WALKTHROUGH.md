@@ -8,7 +8,7 @@ Transaction processing with state machine and security.
 
 ## State Machine
 
-```
+```text
 ┌─────────────┐
 │    IDLE     │ ←─────────────────────┐
 └──────┬──────┘                       │

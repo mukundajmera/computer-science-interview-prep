@@ -303,7 +303,7 @@ The Core Concepts 06-09 integration is now implemented across learning, practice
 
 ### Learning Path
 
-```
+```text
 00-theory/genai-fundamentals/           → "What every SD person needs to know about LLMs"
         ↓
 06-genai-systems/00-concepts/           → 12 concept deep-dives (RAG, vector DBs, routing, safety, evaluation, cost, patterns, …)
@@ -377,7 +377,7 @@ case-studies/github-copilot/
 
 ### New Files (sorted by section)
 
-```
+```text
 # 00-theory (4 new files)
 00-theory/system-design-fundamentals/cap-theorem.md
 00-theory/system-design-fundamentals/back-of-envelope.md

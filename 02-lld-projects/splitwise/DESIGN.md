@@ -199,7 +199,7 @@ erDiagram
 
 ## Class Diagram
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────────────┐
 │                        ExpenseManager                               │
 ├─────────────────────────────────────────────────────────────────────┤
@@ -257,19 +257,19 @@ erDiagram
 ## Split Calculation
 
 ### Equal Split
-```
+```text
 amount = totalAmount / numberOfParticipants
 // Handle rounding: give extra cents to first participant
 ```
 
 ### Exact Split
-```
+```text
 // User specifies exact amount
 // Validation: sum of splits == totalAmount
 ```
 
 ### Percentage Split
-```
+```text
 amount = totalAmount * (percentage / 100)
 // Validation: sum of percentages == 100
 ```
@@ -278,7 +278,7 @@ amount = totalAmount * (percentage / 100)
 
 ## Balance Calculation Algorithm
 
-```
+```python
 For each expense:
     payer = expense.getPaidBy()
     for each split in expense.getSplits():
@@ -296,7 +296,7 @@ For each expense:
 
 ## Debt Simplification Algorithm (v3)
 
-```
+```text
 simplifyDebts():
     1. Calculate net balance for each user
        netBalance[user] = (money owed to user) - (money user owes)

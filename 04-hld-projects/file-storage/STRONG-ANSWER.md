@@ -56,7 +56,7 @@ A strong-answer outline for a 40-minute File Storage system design interview. Ea
 
 ### Traffic
 
-```
+```text
 Users:         500M registered, 100M DAU
 Daily uploads: 1 billion files/day
 Upload rate:   1B / 86,400 ≈ 11,500 files/sec (peak ~35,000/sec)
@@ -64,7 +64,7 @@ Upload rate:   1B / 86,400 ≈ 11,500 files/sec (peak ~35,000/sec)
 
 ### Storage
 
-```
+```text
 Total files:     500M users × 1,000 files = 500 billion files
 Average size:    1 MB per file
 Raw storage:     500B × 1 MB = 500 PB
@@ -74,7 +74,7 @@ Metadata:        500B files × 1 KB = 500 TB
 
 ### Bandwidth
 
-```
+```text
 Upload ingress:  11,500 files/sec × 1 MB = 11.5 GB/s
 With dedup:      ~7 GB/s (40% of chunks already exist)
 Download egress: Assume 2× upload ≈ 23 GB/s
@@ -82,7 +82,7 @@ Download egress: Assume 2× upload ≈ 23 GB/s
 
 ### Chunks
 
-```
+```text
 Chunk size:      4 MB
 Avg file:        1 MB → 1 chunk (most files fit in a single chunk)
 Max file (10 GB): 10 GB / 4 MB = 2,500 chunks
@@ -91,7 +91,7 @@ Total blocks:    ~500B (with dedup, far fewer unique blocks)
 
 ### Cache
 
-```
+```text
 Active users' hot metadata: 100M users × 50 hot files × 200 B ≈ 1 TB
 Redis cluster: 10–20 nodes at ~64 GB each
 ```
@@ -116,7 +116,7 @@ Redis cluster: 10–20 nodes at ~64 GB each
 
 ### Data Model
 
-```
+```text
 Table: files                            Table: blocks
 ───────────────────────────────         ─────────────────────────────
 file_id       UUID (PK)                 block_id      UUID (PK)
@@ -147,7 +147,7 @@ created_at    TIMESTAMP
 
 ### High-Level Architecture
 
-```
+```text
 Clients (Desktop / Mobile / Web)
     │
     ├─ Upload: chunks via pre-signed URLs ─────────────────→ S3 Block Store
@@ -214,7 +214,7 @@ Storage Layer:
 
 **Upload flow in detail:**
 
-```
+```text
 1. Client: split file into 4 MB chunks
 2. Client: SHA-256 each chunk → [hash_0, hash_1, ..., hash_N]
 3. Client → Server: POST /upload-session {filename, size, hashes[]}
@@ -231,7 +231,7 @@ Storage Layer:
 
 **How it works:**
 
-```
+```text
 Block Storage (content-addressed):
     S3 key = SHA-256 hash of block content
     e.g., s3://blocks/a1b2c3d4e5f6...
@@ -255,7 +255,7 @@ Dedup check at upload time:
 
 **Sync protocol:**
 
-```
+```text
 Each device maintains:
     sync_cursor: last event sequence number seen
 
@@ -268,7 +268,7 @@ Reconnection:
 **Real-time push:** For online devices, the server pushes events via WebSocket immediately — no need to poll.
 
 **Conflict detection:**
-```
+```text
 Device A (offline): edits report.docx (base: v3) → pushes v3→v4
     Server: accepts, current_version now 4 ✓
 
@@ -292,7 +292,7 @@ Device B (offline): edits report.docx (base: v3) → pushes v3→v4
 **The challenge:** 500 billion file records × 1 KB = 500 TB of metadata. This far exceeds a single PostgreSQL instance.
 
 **Sharding strategy:**
-```
+```text
 Shard key: user_id
     shard_id = hash(user_id) % num_shards
 

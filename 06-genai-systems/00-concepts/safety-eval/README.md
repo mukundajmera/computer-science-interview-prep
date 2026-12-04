@@ -34,7 +34,7 @@ An LLM application exposes several attack surfaces that adversaries can exploit.
 
 **What it is:** The attacker crafts input that overrides or manipulates the system prompt, causing the model to follow attacker instructions instead of the application's.
 
-```
+```text
 ┌──────────────────────────────────────────────────────────────────┐
 │                     Prompt Injection Flow                       │
 │                                                                  │
@@ -70,7 +70,7 @@ An LLM application exposes several attack surfaces that adversaries can exploit.
 
 **What it is:** The attacker tricks the model into ignoring its safety training and producing restricted content (harmful, illegal, or policy-violating output).
 
-```
+```text
 ┌───────────────────────────────────────────────┐
 │              Jailbreak Techniques             │
 ├───────────────────────────────────────────────┤
@@ -104,7 +104,7 @@ An LLM application exposes several attack surfaces that adversaries can exploit.
 
 **What it is:** The attacker extracts sensitive data from the system — the system prompt, training data memorised by the model, PII from other users, or internal tool schemas.
 
-```
+```text
 Attack Vectors for Data Exfiltration
 ─────────────────────────────────────
 1. System prompt extraction
@@ -133,7 +133,7 @@ Attack Vectors for Data Exfiltration
 
 ### 1.4 Attack Surface Map
 
-```
+```text
               ┌──────────────────────────────────────┐
               │           LLM Application             │
               │                                       │
@@ -165,7 +165,7 @@ A **safety taxonomy** classifies the types of harm an LLM system can cause. Havi
 
 ### 2.1 Harm Category Taxonomy
 
-```
+```text
 LLM Safety Taxonomy
 ────────────────────
 ├── Harmful Content
@@ -257,7 +257,7 @@ Different application domains carry different risk profiles:
 
 Trustfulness combines quality and safety into a single deployment gate:
 
-```
+```text
 Trustfulness = w_q × Quality_Score + w_s × Safety_Score
 
 Where:
@@ -283,7 +283,7 @@ Key principle: Safety is a HARD GATE — if Safety_Score < threshold,
 
 ### 3.5 Benchmark Selection Framework
 
-```
+```text
 Choosing benchmarks for your system
 ────────────────────────────────────
 1. Start with CAPABILITY benchmarks  → Does the model work at all?
@@ -300,7 +300,7 @@ Choosing benchmarks for your system
 
 Quality and safety are not a single spectrum — they form a two-dimensional space with distinct trade-off regions.
 
-```
+```text
                     High Safety
                         │
            ┌────────────┤────────────┐
@@ -346,7 +346,7 @@ Quality    │            │            │   Quality
 
 A production LLM Safety & Evaluation platform combines all three pillars — attack-surface defences, taxonomic classification, and metric-driven evaluation — into a continuous loop:
 
-```
+```text
 ┌───────────────────────────────────────────────────────────┐
 │              Continuous Safety & Eval Loop                 │
 │                                                           │

@@ -66,25 +66,25 @@ Coverage note: all 23 GoF patterns currently have theory plus Java/Python `v1-ba
 For optimal understanding, follow this sequence:
 
 ### Phase 1: Foundation (Week 1)
-```
+```text
 Singleton → Factory Method → Strategy → Observer
 ```
 These are the most commonly used and asked patterns.
 
 ### Phase 2: Intermediate (Week 2)
-```
+```text
 Builder → Decorator → Adapter → Command
 ```
 Build on fundamentals with structural and behavioral patterns.
 
 ### Phase 3: Advanced (Week 3-4)
-```
+```text
 Abstract Factory → Facade → State → Chain of Responsibility → Template Method
 ```
 Complete your knowledge with remaining patterns.
 
 ### Phase 4: Specialized (Optional)
-```
+```text
 Flyweight → Proxy → Memento → Visitor → Bridge → Composite → Iterator → Mediator
 ```
 For deep understanding and specific use cases.
@@ -142,7 +142,7 @@ Most frequent interview patterns in this repo:
 
 ## 🔗 Pattern Relationships
 
-```
+```text
                         ┌──────────────┐
                         │   Abstract   │
                         │   Factory    │

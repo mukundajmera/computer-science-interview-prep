@@ -20,7 +20,7 @@
 
 ### Storage Calculations
 
-```
+```text
 Total files: 500M users * 1000 files = 500 billion files
 Total storage: 500B * 1 MB = 500 PB
 Daily uploads: 1 billion files/day
@@ -29,7 +29,7 @@ Upload throughput: 1B / 86400 = ~11,500 files/sec
 
 ### Metadata Size
 
-```
+```text
 Per file metadata: ~1 KB
 Total metadata: 500B * 1 KB = 500 TB
 ```
@@ -39,7 +39,7 @@ Total metadata: 500B * 1 KB = 500 TB
 ## 3. API Design
 
 ### Upload File
-```
+```text
 POST /api/v1/files/upload
 Headers: Content-Type: multipart/form-data
 Body: file data + metadata
@@ -47,14 +47,14 @@ Response: { fileId, uploadUrl, chunks: [...] }
 ```
 
 ### Chunked Upload
-```
+```text
 POST /api/v1/files/{fileId}/chunks/{chunkNum}
 Body: chunk data
 Response: { status, uploaded: 5/10 }
 ```
 
 ### Download File
-```
+```text
 GET /api/v1/files/{fileId}/download
 Response: Redirect to CDN URL or stream content
 ```
@@ -63,7 +63,7 @@ Response: Redirect to CDN URL or stream content
 
 ## 4. High-Level Architecture
 
-```
+```text
 Client -> API Gateway -> File Service -> Metadata DB
                       -> Block Service -> Object Storage (S3)
                       -> Sync Service -> Change Queue
@@ -83,7 +83,7 @@ Client -> API Gateway -> File Service -> Metadata DB
 
 ### 5.1 Chunked Upload
 
-```
+```text
 Chunk Size: 4 MB
 Process:
 1. Client requests upload session
@@ -94,7 +94,7 @@ Process:
 
 ### 5.2 Deduplication
 
-```
+```yaml
 Strategy: Content-based hashing
 - Calculate SHA-256 of each block
 - Store only unique blocks
@@ -104,7 +104,7 @@ Savings: 30-50% storage reduction
 
 ### 5.3 CDN Integration
 
-```
+```text
 Download flow:
 1. Client requests file download
 2. Generate signed CDN URL

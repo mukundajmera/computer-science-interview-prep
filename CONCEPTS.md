@@ -67,7 +67,7 @@ A comprehensive quick reference cheatsheet for all major concepts covered in thi
 
 ### 🎯 Pattern Quick Decision
 
-```
+```text
 Need to create objects?
 ├── Exactly one instance? → Singleton
 ├── Without specifying class? → Factory Method
@@ -110,7 +110,7 @@ Need objects to communicate?
 
 ### When to Use Which Approach
 
-```
+```text
 LLD Questions typically include:
 ├── "Design a [specific application]"
 ├── Class-level design focus
@@ -245,7 +245,7 @@ For tries, `L` is key length. For Merkle trees, search means validating a leaf o
 
 ### 🎯 Component Quick Decision
 
-```
+```text
 Need to reduce latency?
 └── Caching (Redis), CDN
 
@@ -276,7 +276,7 @@ Need to store large files?
 
 ### Choosing a Database
 
-```
+```text
 Need to store data?
 ├── Structured data with relationships?
 │   ├── Need ACID transactions? → SQL (PostgreSQL, MySQL)
@@ -291,7 +291,7 @@ Need to store data?
 
 ### Choosing a Caching Strategy
 
-```
+```text
 Need caching?
 ├── What to cache?
 │   ├── Database queries → Query result cache
@@ -309,7 +309,7 @@ Need caching?
 
 ### Choosing Communication Pattern
 
-```
+```text
 Services need to communicate?
 ├── Synchronous needed?
 │   ├── Request-Response → REST API, gRPC
@@ -424,7 +424,7 @@ Reference:
 
 ### Quick Math
 
-```
+```text
 1 million requests/day ≈ 12 QPS
 1 billion requests/day ≈ 12,000 QPS
 
@@ -564,7 +564,7 @@ Twelve GenAI concepts are now indexed here, including model generalization.
 
 ### 🎯 GenAI Quick Decision
 
-```
+```text
 Designing an LLM-powered system?
 ├── Need domain-specific knowledge?
 │   ├── Corpus changes frequently? → RAG

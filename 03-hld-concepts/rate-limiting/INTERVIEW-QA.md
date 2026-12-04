@@ -41,7 +41,7 @@
 **A**: The boundary problem allows 2x the intended rate at window boundaries.
 
 **Problem:**
-```
+```text
 Window 1 (0-60s)    Window 2 (60-120s)
         │                 │
     [─────────]       [─────────]
@@ -69,7 +69,7 @@ Result: 200 requests in 2 seconds!
 - **Token count**: Current tokens in bucket
 
 **Example: 10 tokens/second, capacity 50**
-```
+```text
 Initial:    50 tokens (full)
 Request 1:  49 tokens (allowed)
 ...
@@ -129,7 +129,7 @@ Content-Type: application/json
 **A**: Use a centralized store with atomic operations.
 
 **Architecture:**
-```
+```text
 ┌──────────┐   ┌──────────┐   ┌──────────┐
 │ Server A │   │ Server B │   │ Server C │
 └────┬─────┘   └────┬─────┘   └────┬─────┘
@@ -234,7 +234,7 @@ def throttled_request(request):
 
 **A**: Rate limiting can be applied at multiple layers:
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────┐
 │                         CDN Edge                             │
 │            (Cloudflare, Akamai - DDoS protection)           │
@@ -267,7 +267,7 @@ def throttled_request(request):
 **A**: Several strategies depending on consistency requirements:
 
 **1. Local + Global (Hybrid)**
-```
+```text
 ┌─────────────────────────────────────────────────────────────┐
 │                     User: 1000 req/min global                │
 │                                                              │
@@ -306,7 +306,7 @@ def throttled_request(request):
 
 **Design:**
 
-```
+```text
                     ┌─────────────────────────────────┐
                     │        Edge Rate Limiter        │
                     │     (Cloudflare, per-IP)        │

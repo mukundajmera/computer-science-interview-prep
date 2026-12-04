@@ -47,7 +47,7 @@ Metrics are fundamentally **time-series data** - measurements indexed by timesta
 ### Popular Time-Series Databases
 
 **1. Prometheus**
-```
+```text
 Architecture:
 ├─ Pull-based metric collection (scraping)
 ├─ Local time-series database
@@ -62,7 +62,7 @@ rate(http_requests_total[5m])  # Requests per second over 5 minutes
 ```
 
 **2. InfluxDB**
-```
+```text
 Architecture:
 ├─ Push-based (write via HTTP/UDP)
 ├─ Time-series database with SQL-like query language
@@ -79,7 +79,7 @@ GROUP BY time(10m)
 ```
 
 **3. TimescaleDB**
-```
+```text
 Architecture:
 ├─ PostgreSQL extension
 ├─ Automatic time-based partitioning (hypertables)
@@ -107,7 +107,7 @@ GROUP BY bucket;
 - **APM (Application Performance Monitoring)**: Latency, throughput
 
 **Example monitoring stack:**
-```
+```text
 Application → Prometheus (metrics) → Grafana (visualization)
            → Loki (logs)
            → Jaeger (traces)
@@ -141,7 +141,7 @@ Prometheus uses a time-series database for metrics; Loki and Jaeger use speciali
 ### Time-Series Optimization Techniques
 
 **1. Compression**
-```
+```text
 Gorilla compression (Facebook):
 - Delta-of-deltas encoding
 - XOR-based value compression
@@ -153,7 +153,7 @@ Values: 100.5, 100.7, 100.9 → XOR differences
 ```
 
 **2. Downsampling**
-```
+```text
 Raw metrics (1-second resolution):
 ├─ Keep for 7 days
 └─ After 7 days → Downsample to 1-minute averages
@@ -169,7 +169,7 @@ Saves 99%+ storage while preserving trends
 ```
 
 **3. Partitioning**
-```
+```text
 TimescaleDB hypertables:
 ├─ Automatic time-based partitioning
 ├─ Query planner skips irrelevant partitions
@@ -301,7 +301,7 @@ Observability in LLM-powered systems extends the three pillars with GenAI-specif
 
 In a classical service you trace an HTTP request across microservices. In an LLM system you also trace the **prompt lifecycle** — from user input through safety filters, retrieval, model inference, output filtering, and evaluation scoring.
 
-```
+```text
 trace_id: abc-123
 ├── span: api_gateway.receive_request
 ├── span: safety_filter.input_check
@@ -345,7 +345,7 @@ Example alert: *"Fallback rate from gpt-4o to gpt-4o-mini exceeded 10% in the la
 
 A safety dashboard extends the standard four-golden-signals dashboard with LLM-specific panels:
 
-```
+```text
 ┌──────────────────────────────────────────────────────────┐
 │  LLM Safety Dashboard (24h rolling)                      │
 ├──────────────────────────────────────────────────────────┤

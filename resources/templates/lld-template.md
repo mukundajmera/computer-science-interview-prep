@@ -50,7 +50,7 @@ Use this template to practice Low-Level Design problems.
 
 ### Entity Relationships
 
-```
+```text
 Entity1 (1) ─────── (n) Entity2
         └── relationship type
 
@@ -170,7 +170,7 @@ public interface InterfaceName {
 
 *Draw or describe the class diagram*
 
-```
+```text
 ┌─────────────────┐
 │    ClassName    │
 ├─────────────────┤

@@ -19,7 +19,7 @@ A step-by-step thought process for designing the expense sharing system.
 
 ## Step 2: Define Relationships
 
-```
+```text
 ExpenseManager (1) ──manages──> (n) User
 ExpenseManager (1) ──manages──> (n) Expense
 Expense (1) ──paid by──> (1) User

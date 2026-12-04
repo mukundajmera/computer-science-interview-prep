@@ -16,7 +16,7 @@ From the problem statement, we identify these main entities:
 
 ## Step 2: Define Relationships
 
-```
+```text
 ATM "1" *-- "1" CardReader : contains
 ATM "1" *-- "1" CashDispenser : contains
 ATM "1" -- "0..1" Session : current_session
@@ -39,7 +39,7 @@ The ATM transitions between states:
 - **AuthenticatedState**: User authenticated, can perform transactions
 - **TransactionState**: Processing a transaction
 
-```
+```text
 IdleState -> HasCardState -> AuthenticatedState
                   |                   |
                   v                   v

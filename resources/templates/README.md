@@ -157,7 +157,7 @@ Audit notes:
 
 ## 🔄 Practice Workflow
 
-```
+```text
 1. Choose a problem from repo
    ├── LLD: [02-lld-projects/](../../02-lld-projects/)
    └── HLD: [04-hld-projects/](../../04-hld-projects/)

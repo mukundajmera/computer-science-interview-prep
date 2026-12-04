@@ -12,7 +12,7 @@ Real-time bidirectional communication between client and server. Essential for c
 
 ### HTTP vs WebSocket Protocol Contrast
 
-```
+```text
 HTTP (Half-duplex / Request-Response):
 Client ──HTTP Request──▶ Server
 Client ◀─HTTP Response── Server

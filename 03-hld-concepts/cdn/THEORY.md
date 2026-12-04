@@ -35,7 +35,7 @@ A CDN is a geographically distributed network of proxy servers that cache and se
 
 ## How it works
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────────┐
 │                        CDN Architecture                          │
 └─────────────────────────────────────────────────────────────────┘
@@ -144,12 +144,12 @@ CDNs use two primary methods to route a user to the nearest edge:
 ## Cache Invalidation Strategies
 
 ### 1. Time-Based (TTL)
-```
+```yaml
 Cache-Control: max-age=3600  # Expires in 1 hour
 ```
 
 ### 2. Versioned URLs
-```
+```text
 /static/app.v1.2.3.js       # Change URL on update
 /static/app.js?v=abc123     # Query string version
 ```
@@ -161,7 +161,7 @@ curl -X POST https://cdn.example.com/purge \
 ```
 
 ### 4. Soft Purge (Stale-While-Revalidate)
-```
+```yaml
 Cache-Control: max-age=60, stale-while-revalidate=3600
 ```
 

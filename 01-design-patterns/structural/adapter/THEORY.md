@@ -6,7 +6,7 @@ You have an existing class with useful functionality, but its interface doesn't 
 
 ### Example Scenario
 
-```
+```text
 Your Application uses:          Third-Party Library provides:
 ┌─────────────────────┐         ┌─────────────────────┐
 │ interface MediaPlayer│         │ class VLCPlayer     │

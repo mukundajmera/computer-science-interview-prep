@@ -30,7 +30,7 @@
 
 **A**: Inverted index maps terms to documents (opposite of document → terms):
 
-```
+```text
 Documents:
 1: "quick brown fox"
 2: "lazy brown dog"
@@ -58,7 +58,7 @@ Query "brown dog" → [2] (intersection of brown ∩ dog)
 - **Shards**: Horizontal partitions of an index
 - **Replicas**: Copies of shards for high availability
 
-```
+```text
 Index with 3 primary shards, 1 replica:
 
 Node 1: P0, R1
@@ -272,7 +272,7 @@ JOIN categories c ON p.category_id = c.id
 ```
 
 2. **Dual-write during migration**:
-```
+```text
 App → SQL (primary)
    → ES (secondary)
 
@@ -282,7 +282,7 @@ Eventually deprecate SQL for search
 ```
 
 3. **Use Logstash or custom ETL**:
-```
+```text
 Logstash JDBC input → Elasticsearch output
 ```
 

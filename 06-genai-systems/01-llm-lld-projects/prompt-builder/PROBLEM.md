@@ -41,7 +41,7 @@ Design a prompt assembly system that constructs LLM prompts from multiple input 
 
 ## Sample Interactions
 
-```
+```text
 1. Caller creates a PromptBuilder with a 4096-token budget
 2. Caller sets system instruction: "You are a helpful coding assistant."
 3. Caller adds context snippets retrieved from a vector database

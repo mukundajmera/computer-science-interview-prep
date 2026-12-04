@@ -64,7 +64,7 @@ classDiagram
 
 ## 🏗️ Structure
 
-```
+```text
       ┌────────────────┐           ┌────────────────┐
       │  Abstraction   │──────────▶│ Implementation │
       │ ──────────────│           │   (Interface)  │

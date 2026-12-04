@@ -54,7 +54,7 @@ A capacity below 1 is rejected in the v1 code, by `ValueError` in Python and by 
 
 ## Sample Interactions
 
-```
+```java
 LRUCache cache = new LRUCache(3);
 
 cache.put("a", 1);  // cache: [a=1]
@@ -103,7 +103,7 @@ The LRU Cache requires two data structures working together:
 1. **HashMap**: O(1) key lookup
 2. **Doubly Linked List**: O(1) order maintenance
 
-```
+```text
 HashMap<Key, Node>  +  DoublyLinkedList
      ↓                      ↓
    O(1) lookup         O(1) move to front

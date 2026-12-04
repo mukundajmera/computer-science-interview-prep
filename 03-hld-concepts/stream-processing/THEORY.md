@@ -28,7 +28,7 @@ Apache Flink is a distributed stream processing framework for stateful computati
 
 ### 1. Streams vs Batch
 
-```
+```text
 Unbounded Stream (infinite):
 Event 1 → Event 2 → Event 3 → Event 4 → Event 5 → ...
 [No end, continuous processing]
@@ -42,7 +42,7 @@ Event 1 → Event 2 → Event 3 → Event 4 [END]
 
 ### 2. Event Time vs Processing Time
 
-```
+```text
 Event Time: When event actually occurred
 Processing Time: When event is processed by system
 
@@ -60,7 +60,7 @@ Event time processing handles:
 
 Watermarks signal progress in event time:
 
-```
+```text
 Stream with timestamps:
 Event 1 (t=1) → Event 2 (t=3) → Event 3 (t=2) → Event 4 (t=5)
                                     ↑ Out of order
@@ -70,7 +70,7 @@ Watermark(4) → "All events with t ≤ 4 have arrived"
 ```
 
 **Late data handling**:
-```
+```text
 Window [0-5) with watermark tolerance of 2 seconds
 - Event (t=4) arrives → included in window
 - Event (t=3) arrives late → still included (within tolerance)
@@ -81,7 +81,7 @@ Window [0-5) with watermark tolerance of 2 seconds
 
 Flink maintains state across events:
 
-```
+```text
 Stateless:
 Event 1 → Process → Output 1
 Event 2 → Process → Output 2
@@ -103,7 +103,7 @@ Event 3 (value=10) → sum = 18 → output: 18
 
 ## Architecture
 
-```
+```text
 Flink Cluster
 ├── JobManager (Master)
 │   ├── Schedules tasks
@@ -121,7 +121,7 @@ Flink Cluster
 ```
 
 **Task distribution**:
-```
+```text
 Application DAG:
 Source → Map → KeyBy → Window → Aggregate → Sink
   ↓
@@ -139,14 +139,14 @@ TM4: KeyBy-2, Window-2
 ### 1. Windowing
 
 **Tumbling Windows** (non-overlapping):
-```
+```text
 Time: 0  1  2  3  4  5  6  7  8  9
       [Window 1][Window 2][Window 3]
       Events in each window processed separately
 ```
 
 **Sliding Windows** (overlapping):
-```
+```text
 Time: 0  1  2  3  4  5  6  7  8
       [Window 1]
          [Window 2]
@@ -155,7 +155,7 @@ Time: 0  1  2  3  4  5  6  7  8
 ```
 
 **Session Windows** (gap-based):
-```
+```text
 Events: E1 E2 ─── E3 E4 ── E5 ─────── E6 E7
         [Session 1] [Session 2] [Session 3]
         Gap timeout = 2 seconds
@@ -233,7 +233,7 @@ public class BufferedSink implements CheckpointedFunction {
 
 ### 3. Checkpointing (Fault Tolerance)
 
-```
+```text
 Normal Processing:
 Source → Map → KeyBy → Window → Sink
   ↓
@@ -254,7 +254,7 @@ Continue processing (exactly-once guaranteed)
 ```
 
 **Asynchronous Barrier Snapshotting**:
-```
+```text
 Checkpoint Barrier flows through stream:
 
 Source [Checkpoint 5 barrier] → Event A → Event B → ...

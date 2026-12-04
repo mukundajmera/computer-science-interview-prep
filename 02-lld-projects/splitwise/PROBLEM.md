@@ -44,7 +44,7 @@ Design an expense sharing application (like Splitwise) that allows users to add 
 
 ## Sample Interactions
 
-```
+```text
 1. Add users: Alice, Bob, Charlie
 2. Alice pays $300 for dinner (split equally)
    - Bob owes Alice $100

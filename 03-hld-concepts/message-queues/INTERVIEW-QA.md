@@ -74,7 +74,7 @@ Types:
 **A**: A DLQ is a queue that stores messages that fail processing repeatedly.
 
 Flow:
-```
+```text
 Main Queue → Consumer → Fails
             ↓ (retry 1)
          → Consumer → Fails
@@ -167,7 +167,7 @@ Benefits & Redrive Requirements:
 - Use partition key (e.g., user_id)
 - Related messages go to same partition
 
-```
+```text
 user_123's messages → Partition 0 → Consumer 1 (ordered)
 user_456's messages → Partition 1 → Consumer 2 (ordered)
 ```
@@ -284,7 +284,7 @@ We achieve **"effectively-once"** processing through at-least-once delivery + id
 
 **A**: Event sourcing stores state changes as a sequence of events:
 
-```
+```text
 User Events:
 1. UserCreated {id: 123, email: "a@b.com"}
 2. EmailChanged {id: 123, email: "new@b.com"}
@@ -304,7 +304,7 @@ Current State = replay(all events)
 - Event-driven integration
 
 **Pattern**:
-```
+```text
 Command → Aggregate → Events → Kafka → Projections
                                     → Notifications
                                     → Analytics

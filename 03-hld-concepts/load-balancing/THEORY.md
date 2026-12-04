@@ -22,7 +22,7 @@ Load balancing is a technique that distributes incoming network traffic across m
 
 ### 1. By OSI Layer
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────┐
 │                   Layer 7 (Application)                      │
 │        HTTP/HTTPS, content-based routing                     │
@@ -46,7 +46,7 @@ Load balancing is a technique that distributes incoming network traffic across m
 ### 2. Load Balancing Algorithms
 
 #### Round Robin
-```
+```text
 Request 1 → Server A
 Request 2 → Server B
 Request 3 → Server C
@@ -56,7 +56,7 @@ Request 4 → Server A  (cycle repeats)
 **Cons**: Ignores server capacity and current load
 
 #### Weighted Round Robin
-```
+```text
 Weights: A=5, B=3, C=2
 Requests 1-5 → Server A
 Requests 6-8 → Server B
@@ -66,7 +66,7 @@ Requests 9-10 → Server C
 **Cons**: Static weights, doesn't adapt to load
 
 #### Least Connections
-```
+```text
 Server A: 10 active connections
 Server B: 5 active connections
 Server C: 15 active connections
@@ -77,7 +77,7 @@ Next request → Server B (fewest connections)
 **Cons**: Doesn't account for request duration
 
 #### Least Response Time
-```
+```text
 Server A: avg 50ms response
 Server B: avg 30ms response
 Server C: avg 80ms response
@@ -88,7 +88,7 @@ Next request → Server B (fastest)
 **Cons**: Requires response time tracking
 
 #### IP Hash
-```
+```text
 hash(client_ip) % num_servers = server_index
 
 IP 1.2.3.4 → always Server A
@@ -98,7 +98,7 @@ IP 5.6.7.8 → always Server B
 **Cons**: Uneven distribution if IPs cluster
 
 #### Consistent Hashing
-```
+```text
           0
          /|\
        /  |  \
@@ -115,7 +115,7 @@ IP 5.6.7.8 → always Server B
 
 ### Basic Architecture
 
-```
+```text
                     ┌───────────────────────────┐
                     │         Clients           │
                     └─────────────┬─────────────┘
@@ -143,7 +143,7 @@ IP 5.6.7.8 → always Server B
 
 ### Health Checks
 
-```
+```text
 Load Balancer                    Server
       │                             │
       │───── Health Check ─────────►│
@@ -166,7 +166,7 @@ Load Balancer                    Server
 
 ### Session Persistence (Sticky Sessions)
 
-```
+```text
 ┌────────────────────────────────────────────────────────────┐
 │                Methods for Session Persistence              │
 ├────────────────────────────────────────────────────────────┤

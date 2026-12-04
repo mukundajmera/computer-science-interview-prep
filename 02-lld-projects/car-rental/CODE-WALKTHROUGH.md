@@ -19,7 +19,7 @@ Fleet management with booking and availability tracking.
 
 ## Booking Flow
 
-```
+```text
 1. Search (dates, location, type)
 2. Check availability
 3. Reserve vehicle

@@ -30,7 +30,7 @@ Design a restaurant management system that handles table reservations, order man
 
 ## Order States
 
-```
+```text
 Placed → Preparing → Ready → Served → Billed → Completed
 ```
 
@@ -38,7 +38,7 @@ Placed → Preparing → Ready → Served → Billed → Completed
 
 ## Sample Interactions
 
-```
+```text
 1. Customer reserves table for 4 at 7 PM
 2. Host confirms reservation and assigns table
 3. Server takes order (2 appetizers, 4 mains)

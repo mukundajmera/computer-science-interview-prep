@@ -35,7 +35,7 @@ A prompt is the **full input** sent to the LLM. Modern chat APIs structure it as
 
 Provide example input/output pairs so the model learns the expected format **without fine-tuning**.
 
-```
+```text
 ┌─────────────────────────────────────────────┐
 │  system: "Classify sentiment as POS or NEG" │
 ├─────────────────────────────────────────────┤
@@ -56,7 +56,7 @@ Provide example input/output pairs so the model learns the expected format **wit
 
 Instruct the model to **show intermediate reasoning** before the final answer. This dramatically improves accuracy on math, logic, and multi-hop questions.
 
-```
+```text
 ┌───────────────────────────────────────┐
 │ user: "If a train travels 60 mph for  │
 │        2.5 hours, how far does it go?"│
@@ -79,7 +79,7 @@ Function calling lets the model **output structured requests** that your applica
 
 You register tools as JSON schemas alongside the prompt:
 
-```
+```text
 ┌─────────────────────────────────────────────┐
 │  Tool: get_weather                          │
 │  ┌────────────────────────────────────────┐ │
@@ -96,7 +96,7 @@ The model **never executes the tool itself**—it emits a structured call, and y
 
 #### Invocation Flow
 
-```
+```text
 ┌──────────┐  1. Prompt + tools  ┌───────────┐
 │  Client   │ ─────────────────► │    LLM    │
 └──────────┘                     └─────┬─────┘
@@ -139,7 +139,7 @@ When multiple tools are available, the system must **route** the model's intent 
 
 ReAct interleaves **thinking** and **acting** in a loop. The model reasons about what to do, executes a tool, observes the result, and repeats.
 
-```
+```text
 ┌─────────────────────────────────────────────────┐
 │                  Agent Loop                      │
 │                                                  │
@@ -181,7 +181,7 @@ Max-iteration guards and timeout limits prevent infinite loops. Tool results are
 | **Interleaved (ReAct)** | Plan one step, execute, observe, re-plan | Adaptive; handles errors | Harder to predict total cost/time |
 | **Hybrid** | High-level plan + interleaved sub-steps | Balances predictability and adaptability | More complex orchestration |
 
-```
+```text
 Plan-Then-Execute:
 ┌────────┐   ┌────────┐   ┌────────┐   ┌────────┐
 │ Plan   │──►│ Step 1 │──►│ Step 2 │──►│ Step 3 │
@@ -203,7 +203,7 @@ An idempotent tool produces the **same result** when called multiple times with 
 
 #### Why It Matters
 
-```
+```text
 Agent retry scenario:
 ┌───────┐    call_1     ┌──────────┐
 │ Agent │──────────────►│  Tool    │──► Creates order #123
@@ -236,7 +236,7 @@ With idempotent tool:
 
 ### End-to-End Agent Request Flow
 
-```
+```text
 ┌────────┐    ┌───────────┐    ┌─────────┐    ┌──────────────┐
 │  User  │───►│  Gateway  │───►│ Prompt  │───►│     LLM      │
 │        │    │ / Router  │    │ Builder │    │              │

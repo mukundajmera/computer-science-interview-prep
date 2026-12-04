@@ -148,7 +148,7 @@ sequenceDiagram
 
 The Tool Gateway provides a unified, safe interface between the agent and external APIs.
 
-```
+```text
 ┌─────────────────────────────────────────────────────┐
 │                  Tool Gateway                        │
 │                                                     │
@@ -171,7 +171,7 @@ The Tool Gateway provides a unified, safe interface between the agent and extern
 
 ### 3. Durable Execution Model
 
-```
+```text
 Inspired by Temporal/Step Functions:
 
 1. Every step execution is checkpointed to PostgreSQL
@@ -194,7 +194,7 @@ Checkpoint schema (per step):
 
 ### 4. Human-in-the-Loop Approval
 
-```
+```text
 Approval flow:
 1. Executor encounters step marked requires_approval
 2. Save preview (tool name, parameters, action description)
@@ -214,7 +214,7 @@ Default: auto-reject after timeout
 
 ### 5. Planning Prompt
 
-```
+```text
 System: You are a task planner. Given a user's instruction, decompose it
 into a series of steps using available tools. For each step, specify:
 - action: human-readable description

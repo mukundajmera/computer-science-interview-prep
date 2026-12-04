@@ -28,7 +28,7 @@ This catalog provides a reference for system design interviews and production ar
 
 **Solution**: Retrieve relevant documents at query time and inject them into the prompt context.
 
-```
+```text
   ┌───────┐    ┌───────────┐    ┌──────────┐    ┌─────┐    ┌──────────┐
   │ Query │───►│ Retriever │───►│ Context  │───►│ LLM │───►│ Response │
   │       │    │ (vector   │    │ Assembly │    │     │    │ + Sources│
@@ -50,7 +50,7 @@ This catalog provides a reference for system design interviews and production ar
 
 **Solution**: Wrap the LLM in a loop where it plans the next action, executes it (via tools), observes the result, and decides whether to continue or terminate.
 
-```
+```text
   ┌─────────────────────────────────────────┐
   │              Agent Loop                 │
   │                                         │
@@ -91,7 +91,7 @@ This catalog provides a reference for system design interviews and production ar
 
 **Solution**: Instruct the model to reason step-by-step before producing a final answer. The intermediate reasoning improves accuracy by forcing the model to show its work.
 
-```
+```text
   ┌────────┐    ┌──────────────────────────┐    ┌────────┐
   │ Query  │───►│ "Think step by step..."  │───►│ Answer │
   │        │    │                          │    │        │
@@ -121,7 +121,7 @@ This catalog provides a reference for system design interviews and production ar
 
 **Solution**: Wrap the LLM in a "sandwich" of safety checks — filter the input before it reaches the model and filter the output before it reaches the user.
 
-```
+```text
   ┌───────┐    ┌────────────┐    ┌─────┐    ┌─────────────┐    ┌──────────┐
   │ User  │───►│ Pre-filter │───►│ LLM │───►│ Post-filter │───►│ Response │
   │ Input │    │            │    │     │    │             │    │          │
@@ -154,7 +154,7 @@ This catalog provides a reference for system design interviews and production ar
 
 **Solution**: Classify incoming requests and route them to the most appropriate model based on complexity, cost, or domain.
 
-```
+```text
   ┌───────┐    ┌────────────┐
   │ Query │───►│ Classifier │
   └───────┘    └──────┬─────┘
@@ -187,7 +187,7 @@ This catalog provides a reference for system design interviews and production ar
 
 **Solution**: The LLM generates a draft or recommendation; a human reviews, edits, and approves before the output is finalized.
 
-```
+```text
   ┌───────┐    ┌─────┐    ┌────────────┐    ┌────────┐    ┌──────────┐
   │ Input │───►│ LLM │───►│ Draft +    │───►│ Human  │───►│ Approved │
   │       │    │     │    │ Confidence │    │ Review │    │ Output   │
@@ -221,7 +221,7 @@ This catalog provides a reference for system design interviews and production ar
 
 **Solution**: Continuously collect signals from production usage (thumbs up/down, human edits, task success rates) and use them to improve the system through fine-tuning, prompt updates, or retrieval index improvements.
 
-```
+```text
   ┌───────────────────────────────────────────────────┐
   │                Feedback Loop                      │
   │                                                   │
@@ -261,7 +261,7 @@ This catalog provides a reference for system design interviews and production ar
 
 Real production systems compose multiple patterns. Here is a common composition for an enterprise assistant:
 
-```
+```text
   ┌──────────────────────────────────────────────────────────────┐
   │                  Enterprise AI Assistant                     │
   │                                                              │

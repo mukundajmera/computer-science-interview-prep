@@ -43,7 +43,7 @@ Design a vending machine system that handles product selection, payment processi
 
 ## Sample Interactions
 
-```
+```text
 1. User approaches machine
 2. Machine displays available products with prices
 3. User inserts $5 note
@@ -89,7 +89,7 @@ Design a vending machine system that handles product selection, payment processi
 
 ## State Machine
 
-```
+```text
           [IDLE] ──────────────────────────────────────┐
              │                                          │
              │ insertMoney()                            │ cancelTransaction()

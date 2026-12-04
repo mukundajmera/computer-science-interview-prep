@@ -27,7 +27,7 @@
 ## 2. Back-of-the-Envelope Estimation
 
 ### Traffic Calculations
-```
+```text
 DAU: 50 million
 Average sessions/user/day: 3
 Average actions/session: 20
@@ -39,7 +39,7 @@ Flash sale peak: 500,000 RPS
 ```
 
 ### Order Volume
-```
+```text
 Orders per day: 10 million
 Orders per second (avg): 115 OPS
 Peak OPS (10x): 1,150 OPS
@@ -47,7 +47,7 @@ Flash sale peak: 50,000 OPS
 ```
 
 ### Storage Calculations
-```
+```text
 Products: 100M × 10KB = 1 TB
 Users: 200M × 2KB = 400 GB
 Orders: 10M/day × 5KB × 365 = 18 TB/year
@@ -56,7 +56,7 @@ Cart data: 50M × 5 items × 500B = 125 GB (active)
 ```
 
 ### Database Requirements
-```
+```text
 Product reads: 100,000 RPS (cacheable)
 Inventory writes: 50,000 OPS (peak)
 Order writes: 50,000 OPS (peak)
@@ -68,7 +68,7 @@ Search queries: 10,000 QPS
 ## 3. API Design
 
 ### Product APIs
-```
+```text
 GET /api/v1/products/{product_id}
 Response:
 {
@@ -100,7 +100,7 @@ Response:
 ```
 
 ### Cart APIs
-```
+```text
 GET /api/v1/cart
 Response:
 {
@@ -135,7 +135,7 @@ DELETE /api/v1/cart/items/{product_id}
 ```
 
 ### Order APIs
-```
+```text
 POST /api/v1/orders
 Request:
 {
@@ -168,7 +168,7 @@ GET /api/v1/orders?user_id={user_id}&page=1
 ```
 
 ### Inventory APIs (Internal)
-```
+```text
 POST /api/v1/inventory/reserve
 Request:
 {
@@ -253,7 +253,7 @@ CREATE TABLE inventory_reservations (
 ```
 
 ### Shopping Cart (Redis + PostgreSQL backup)
-```
+```text
 Redis Hash: cart:{user_id}
   product_123 -> {"quantity": 2, "added_at": "..."}
   product_456 -> {"quantity": 1, "added_at": "..."}
@@ -325,12 +325,12 @@ CREATE TABLE order_items (
 - **Circuit Breaker**: Payment provider resilience
 
 ### Read Path
-```
+```text
 Client → CDN (static) → API Gateway → Product Service → Cache → DB/Search
 ```
 
 ### Write Path (Order)
-```
+```text
 Client → API Gateway → Order Service 
     → Inventory Service (reserve)
     → Payment Service (charge)
@@ -348,7 +348,7 @@ Client → API Gateway → Order Service
 
 **Solution**: Two-phase reservation with optimistic locking
 
-```
+```text
 Phase 1: Reserve
 1. SELECT available_quantity, version FROM inventory WHERE product_id = ?
 2. Check: available_quantity >= requested_quantity
@@ -375,7 +375,7 @@ Phase 2: Commit or Release
 
 **Solution**: Orchestrated saga with compensating transactions
 
-```
+```text
 Order Saga Steps:
 1. Create Order (pending)
 2. Reserve Inventory → fail: Cancel Order
@@ -391,7 +391,7 @@ Compensation Actions:
 ```
 
 **Implementation**:
-```
+```text
 Order Service (Saga Orchestrator)
     ↓ ReserveInventoryCommand
 Inventory Service
@@ -414,7 +414,7 @@ Order Service
 
 **Solution**: CQRS with Elasticsearch as read model
 
-```
+```text
 Write Path:
 Product Service → PostgreSQL → CDC (Debezium) → Kafka → ES Indexer → Elasticsearch
 

@@ -157,7 +157,7 @@ sequenceDiagram
 
 #### Processing Rates
 
-```
+```text
 Single worker: ~100 documents/hour (parsing + chunking + embedding)
 Target: 1,000 documents/hour → 10 workers
 Auto-scale workers based on queue depth
@@ -231,7 +231,7 @@ sequenceDiagram
 
 #### Hybrid Retrieval Detail
 
-```
+```text
 ┌─────────────────────────────────────────────────┐
 │                 User Query                       │
 │        "What was Q3 revenue growth?"            │
@@ -282,7 +282,7 @@ Pricing note (audited 2026-06-14): model names and dollar values here are exampl
 | Reranking | Cohere Rerank v3 | $0.10/query | — | 150ms | 400ms |
 
 **Query Complexity Router:**
-```
+```text
 Simple (→ GPT-4o-mini):
 - Single-fact lookups ("What is X?")
 - Yes/no questions
@@ -299,7 +299,7 @@ Complex (→ GPT-4o):
 
 #### Input Safety
 
-```
+```text
 1. Prompt Injection Detection
    - Pattern matching: "ignore previous instructions", "system prompt"
    - ML classifier trained on injection examples
@@ -317,7 +317,7 @@ Complex (→ GPT-4o):
 
 #### Output Safety
 
-```
+```text
 1. Groundedness Check
    - Verify each claim maps to a retrieved chunk
    - If ungrounded claim detected → replace with "Based on available documents..."
@@ -353,7 +353,7 @@ Complex (→ GPT-4o):
 
 #### Feedback Loop
 
-```
+```text
 User feedback (👍/👎) → QA review queue → Pattern analysis →
 → Chunking improvements OR retrieval tuning OR prompt changes →
 → A/B test → Deploy if improved on golden set
@@ -363,7 +363,7 @@ User feedback (👍/👎) → QA review queue → Pattern analysis →
 
 #### Semantic Cache
 
-```
+```text
 Implementation:
 1. Embed incoming query → 1536-dim vector
 2. Search Redis (vector similarity) for cached queries
@@ -384,7 +384,7 @@ Invalidation:
 
 #### Session Cache
 
-```
+```text
 Conversation context in Redis:
 - Key: conversation:{conv_id}
 - Value: last 10 messages (trimmed to 4K tokens)

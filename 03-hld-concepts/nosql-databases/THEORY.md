@@ -354,7 +354,7 @@ DynamoDB Streams provides a time-ordered sequence of item-level modifications (i
 ### 1. Data Model
 
 #### Key-Value Store
-```
+```text
 Table: Users
 ┌───────────────────┬─────────────────────────┐
 │ Partition Key     │ Attributes              │
@@ -366,7 +366,7 @@ Table: Users
 ```
 
 #### Key-Value with Sort Key
-```
+```text
 Table: UserPosts
 ┌─────────────────┬──────────────────┬────────────────────┐
 │ Partition Key   │ Sort Key         │ Attributes         │
@@ -386,7 +386,7 @@ Table: UserPosts
 
 ### 2. Partition Management
 
-```
+```text
 DynamoDB automatically partitions data:
 
 Hash(Partition Key) → Determines partition
@@ -404,7 +404,7 @@ Hash(Partition Key) → Determines partition
 - Maximum throughput: 3,000 RCU or 1,000 WCU
 
 **Hot partition problem**:
-```
+```text
 Bad partition key: "category"
 ├── Electronics: 80% of traffic → Single partition overloaded
 ├── Books: 15% of traffic
@@ -419,7 +419,7 @@ Good partition key: "user_id"
 ### 3. Capacity Modes
 
 #### On-Demand Mode
-```
+```text
 Pay per request, automatic scaling
 
 Pricing:
@@ -433,7 +433,7 @@ Best for:
 ```
 
 #### Provisioned Mode
-```
+```text
 Specify RCU/WCU, optional auto-scaling
 
 Pricing:
@@ -485,7 +485,7 @@ response = client.transact_get_items(
 
 ### Write Path
 
-```
+```text
 Client Write Request
         ↓
     API Gateway
@@ -509,7 +509,7 @@ Write committed (durability guaranteed)
 
 ### Read Path
 
-```
+```text
 Client Read Request
         ↓
     API Gateway
@@ -526,7 +526,7 @@ Read from any replica    Read from leader only
 ### Indexing
 
 #### Local Secondary Index (LSI)
-```
+```text
 Same partition key, different sort key
 
 Base Table:
@@ -543,7 +543,7 @@ Limitations:
 ```
 
 #### Global Secondary Index (GSI)
-```
+```text
 Different partition key and/or sort key
 
 Base Table:
@@ -578,7 +578,7 @@ response = table.query(
 
 ### 1. DynamoDB Streams
 
-```
+```text
 DynamoDB Table (writes)
         ↓
     Stream (ordered log of changes)
@@ -603,7 +603,7 @@ Lambda Function (processes stream)
 
 ### 2. Global Tables (Multi-Region)
 
-```
+```text
 us-east-1             eu-west-1             ap-south-1
     │                     │                     │
     ├─────────────────────┼─────────────────────┤
@@ -786,7 +786,7 @@ table.put_item(
 ### Cost Analysis (Approximate)
 
 **On-Demand pricing (us-east-1)**:
-```
+```yaml
 Writes: $1.25 per million writes (1KB)
 Reads:  $0.25 per million reads (4KB, eventually consistent)
 
@@ -797,7 +797,7 @@ Cost: (7 × $0.25) + (3 × $1.25) = $1.75 + $3.75 = $5.50/month
 ```
 
 **Provisioned pricing**:
-```
+```text
 WCU: $0.00065 per hour per WCU
 RCU: $0.00013 per hour per RCU
 

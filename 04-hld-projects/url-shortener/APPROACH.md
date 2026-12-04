@@ -38,7 +38,7 @@ A step-by-step thought process for designing the URL shortening system.
 
 ### Traffic Calculations
 
-```
+```text
 Write Operations (URL Creation):
 - 100M URLs/month
 - = 100M / (30 * 24 * 3600) = ~40 URLs/second
@@ -54,7 +54,7 @@ Read/Write Ratio: 100:1 (read-heavy)
 
 ### Storage Calculations
 
-```
+```text
 Per URL Entry:
 - Short URL (7 chars): 7 bytes
 - Long URL (avg 100 chars): 100 bytes
@@ -74,7 +74,7 @@ With indexes and overhead: ~3-5 TB total
 
 ### Bandwidth Calculations
 
-```
+```text
 Incoming (Writes):
 - 40 URLs/sec * 200 bytes (request) = 8 KB/s
 
@@ -88,7 +88,7 @@ Cache bandwidth (reads from cache):
 
 ### Memory for Caching
 
-```
+```text
 Hot URLs (20% of URLs, 80% of traffic - Pareto):
 - 20% of 6B URLs = 1.2 billion URLs
 - Too many! Cache only recent/hot ones
@@ -105,7 +105,7 @@ Realistic cache:
 
 ### Endpoint 1: Create Short URL
 
-```
+```text
 POST /api/v1/urls
 
 Request:
@@ -132,7 +132,7 @@ Errors:
 
 ### Endpoint 2: Redirect to Original URL
 
-```
+```text
 GET /{shortCode}
 
 Response (301 Moved Permanently):
@@ -145,7 +145,7 @@ Errors:
 
 ### Endpoint 3: Get URL Analytics
 
-```
+```text
 GET /api/v1/urls/{shortCode}/stats
 
 Response:
@@ -164,7 +164,7 @@ Errors:
 
 ### Endpoint 4: Delete URL
 
-```
+```text
 DELETE /api/v1/urls/{shortCode}
 
 Response (204 No Content)
@@ -201,7 +201,7 @@ Errors:
 
 ### Primary Table: urls
 
-```
+```text
 {
     short_code:     string (PK)     -- "abc1234"
     long_url:       string          -- "https://example.com/..."
@@ -221,7 +221,7 @@ Indexes:
 
 ### Caching Layer
 
-```
+```text
 Redis Cache Structure:
 - Key: short_code
 - Value: long_url
@@ -244,7 +244,7 @@ Example:
 
 ### Logical Components
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────┐
 │                        Clients                              │
 │              (Web Browsers, Mobile Apps, APIs)              │
@@ -302,7 +302,7 @@ Example:
 
 ### Read Path (Redirect)
 
-```
+```text
 1. Client requests GET /abc1234
 2. CDN checks if redirect is cached → if yes, return 301
 3. Request hits Load Balancer → routes to API server
@@ -317,7 +317,7 @@ Example:
 
 ### Write Path (Create URL)
 
-```
+```text
 1. Client sends POST /api/v1/urls with long URL
 2. API server validates URL format
 3. (Optional) Check if long URL already shortened
@@ -334,7 +334,7 @@ Example:
 ### 6.1 ID Generation Strategies
 
 **Option A: Counter-Based (Centralized)**
-```
+```text
 - Use auto-increment counter
 - Convert counter to base62
 - Pros: Guaranteed unique, compact
@@ -342,7 +342,7 @@ Example:
 ```
 
 **Option B: Hash-Based (MD5/SHA)**
-```
+```text
 - Hash(longUrl + timestamp + random)
 - Take first 7 characters
 - Pros: Distributed, no coordination
@@ -350,7 +350,7 @@ Example:
 ```
 
 **Option C: Pre-Generated Keys (Recommended)**
-```
+```text
 - Key Generation Service (KGS)
 - Pre-generate millions of unique 7-char codes
 - Store in database (used/unused tables)
@@ -366,7 +366,7 @@ Example:
 ### 6.2 Caching Strategy
 
 **Cache-Aside Pattern (Lazy Loading)**
-```
+```text
 Read:
 1. Check cache for key
 2. If miss, read from DB
@@ -379,7 +379,7 @@ Write:
 ```
 
 **Cache Configuration**
-```
+```text
 - Cache: Redis Cluster
 - Eviction: LRU (Least Recently Used)
 - TTL: 24 hours for general URLs
@@ -388,7 +388,7 @@ Write:
 ```
 
 **Handling Hot Keys**
-```
+```text
 Problem: Viral URLs get millions of requests
 Solutions:
 1. Replicate hot keys across cache nodes
@@ -399,7 +399,7 @@ Solutions:
 ### 6.3 Database Sharding
 
 **Sharding by short_code (Hash-based)**
-```
+```text
 shard_id = hash(short_code) % num_shards
 
 Benefits:
@@ -413,7 +413,7 @@ Drawbacks:
 ```
 
 **Replication**
-```
+```text
 - Each shard has 3 replicas
 - 1 primary + 2 secondaries
 - Read from secondaries (eventual consistency OK)
@@ -436,7 +436,7 @@ Drawbacks:
 
 ### Scaling Strategy
 
-```
+```text
 Level 1 (100 QPS):
 - Single server, single DB, Redis cache
 - Handles basic load
@@ -460,7 +460,7 @@ Level 3 (100K+ QPS):
 ### v1 → v2 → v3 Narrative
 
 **v1-basic: MVP (Week 1)**
-```
+```yaml
 - Single API server
 - Single database
 - Simple counter-based ID generation
@@ -471,7 +471,7 @@ Handles: ~100 redirects/second
 ```
 
 **v2-scaled: Production Ready (Month 1)**
-```
+```yaml
 - Multiple API servers + Load Balancer
 - Redis cache layer
 - Key Generation Service (KGS)
@@ -483,7 +483,7 @@ Handles: ~10,000 redirects/second
 ```
 
 **v3-distributed: Planet Scale (Month 6)**
-```
+```yaml
 - Multi-region deployment
 - Global CDN (CloudFlare, CloudFront)
 - Sharded database across regions

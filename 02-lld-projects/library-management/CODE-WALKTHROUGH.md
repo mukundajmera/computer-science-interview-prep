@@ -8,7 +8,7 @@ CRUD operations with borrowing logic. Tests entity relationships.
 
 ## File Structure
 
-```
+```bash
 java/v1-basic/
 ├── Book.java           # Book entity
 ├── Member.java         # Library member

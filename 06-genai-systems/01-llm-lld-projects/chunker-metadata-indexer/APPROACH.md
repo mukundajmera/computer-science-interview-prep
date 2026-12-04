@@ -27,7 +27,7 @@ Extract nouns from the problem statement:
 
 ## Step 2: Define Relationships
 
-```
+```text
 Document (1) ──split by──> (n) Chunk
 ChunkingStrategy (1) ──used by──> (1) DocumentChunker
 DocumentChunker (1) ──produces──> (n) Chunk
@@ -229,7 +229,7 @@ IndexEntry (1) ──wraps──> (1) Chunk + embedding
 
 ## Code Organization
 
-```
+```text
 chunker-metadata-indexer/
 ├── PROBLEM.md                  # Requirements and constraints
 ├── APPROACH.md                 # This design walkthrough

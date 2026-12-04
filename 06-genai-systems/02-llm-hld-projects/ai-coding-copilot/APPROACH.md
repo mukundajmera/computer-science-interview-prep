@@ -84,7 +84,7 @@ For both formats, use a repeatable loop:
 
 ### Traffic
 
-```
+```text
 DAU: 500,000 developers
 Active coding hours: 6 hours/day
 
@@ -105,7 +105,7 @@ Total peak: ~2,275 QPS
 
 ### Token Math
 
-```
+```text
 Inline completions (per request):
 - Input: ~2,000 tokens (prefix + suffix context)
 - Output: ~20 tokens (short completion)
@@ -125,7 +125,7 @@ Total daily: 135B input + 3.7B output tokens
 
 Pricing note (audited 2026-06-14): the dollar values below are historical interview-arithmetic examples, not current vendor pricing. Refresh them against provider pricing pages before quoting exact costs.
 
-```
+```text
 Inline (fast model — GPT-4o-mini or Codestral):
   Input: 120B × $0.15/1M = $18,000/day
   Output: 1.2B × $0.60/1M = $720/day
@@ -149,7 +149,7 @@ Cost optimization with client-side caching:
 
 ### Storage
 
-```
+```text
 Telemetry: 65M events/day × 200 bytes = 13 GB/day → 390 GB/month
 Chat history: 5M msgs/day × 3 KB = 15 GB/day → 450 GB/month
 Context index: (if enabled) 100 GB per large org
@@ -162,7 +162,7 @@ Total: ~850 GB/month growth
 
 ### Endpoint 1: Inline Completion
 
-```
+```text
 POST /api/v1/completions
 
 Headers:
@@ -202,7 +202,7 @@ Errors:
 
 ### Endpoint 2: Chat
 
-```
+```text
 POST /api/v1/chat
 
 Headers:
@@ -230,7 +230,7 @@ Latency target: < 1s first token
 
 ### Endpoint 3: Feedback
 
-```
+```text
 POST /api/v1/feedback
 
 Request:
@@ -246,7 +246,7 @@ Response: 204 No Content (fire-and-forget)
 
 ### Endpoint 4: Context Sync
 
-```
+```text
 POST /api/v1/context/sync
 
 Request:
@@ -284,7 +284,7 @@ Purpose: Keep server-side context warm for better suggestions
 ### Key Tables
 
 **users**
-```
+```text
 {
     id:                 uuid (PK)
     org_id:             uuid (FK, nullable)
@@ -297,7 +297,7 @@ Purpose: Keep server-side context warm for better suggestions
 ```
 
 **completion_events** (ClickHouse — high-volume telemetry)
-```
+```text
 {
     event_id:           uuid
     user_id:            uuid
@@ -315,7 +315,7 @@ Partitioned by: toYYYYMM(timestamp)
 ```
 
 **chat_messages**
-```
+```text
 {
     id:                 uuid (PK)
     conversation_id:    uuid
@@ -409,7 +409,7 @@ flowchart TB
 The system splits into two distinct paths optimized for different requirements:
 
 **Fast Path (Inline Completions):**
-```
+```text
 Latency budget: 300ms total
 - IDE debounce + network: 100ms
 - Context ranking: 20ms
@@ -423,7 +423,7 @@ Optimization: Smallest/fastest model, minimal post-processing,
 ```
 
 **Rich Path (Chat):**
-```
+```text
 Latency budget: 1s first token
 - Network: 50ms
 - Context building: 50ms
@@ -465,7 +465,7 @@ The most critical aspect of a coding copilot is what context to include in the p
 
 #### Fill-in-the-Middle (FIM)
 
-```
+```text
 Traditional (left-to-right):
   Prompt: "def add(a, b):\n    "
   Output: "return a + b"
@@ -481,7 +481,7 @@ the model sees what comes AFTER the cursor, not just before.
 
 #### Context Budget Allocation
 
-```
+```text
 Total budget: 4,000 tokens (inline) / 16,000 tokens (chat)
 
 Inline allocation:
@@ -504,7 +504,7 @@ Chat allocation:
 
 #### Context Ranking Algorithm
 
-```
+```text
 For each candidate context chunk, score:
   relevance_score = (
       0.4 × import_graph_distance(chunk, cursor_file)
@@ -526,7 +526,7 @@ Select top-k chunks that fit within token budget.
 | Output validation | Post-generation | Syntax check for generated language |
 
 **License Compliance:**
-```
+```text
 1. Generate completion
 2. Check against Bloom filter of copyrighted code (< 1ms)
 3. If potential match → exact check against database
@@ -547,7 +547,7 @@ Select top-k chunks that fit within token budget.
 | Keystrokes saved/hour | Telemetry | > 500 | Headline metric |
 
 **A/B Testing Framework:**
-```
+```text
 - Route 5% of users to experimental model/prompt
 - Compare acceptance rate, persistence rate, keystrokes saved
 - Minimum 7-day test period for statistical significance
@@ -566,7 +566,7 @@ Select top-k chunks that fit within token budget.
 | On-device small model | $0 cost for simple completions | Limited capability, device resources |
 
 **Debouncing Strategy (30-50ms trailing-edge):**
-```
+```text
 IDE Extension:
 1. User types character
 2. Start 30-50ms timer (reset on next keystroke)
@@ -585,7 +585,7 @@ while still collapsing fast multi-character typing bursts.
 
 ### 7.1 Scaling Strategy
 
-```
+```text
 Inline completion service:
 - Stateless → auto-scale on QPS (target: 2,000 QPS/pod)
 - Deploy in multiple regions (US, EU, Asia) for latency
@@ -610,7 +610,7 @@ Model inference:
 | KV-cache | Model's attention cache for session | Session | N/A |
 
 **Client-Side LRU Prefix Tree Cache:**
-```
+```text
 Instead of a remote Redis cache for exact prefix+suffix matches
 (which has a <2% hit rate and adds a 10-15ms network hop penalty),
 we use an in-IDE local client-side LRU prefix tree.
@@ -622,7 +622,7 @@ immediately suggest 'ulate()' without a network round-trip.
 
 ### 7.3 IDE Extension Architecture
 
-```
+```text
 ┌─────────────────────────────────────────────┐
 │              IDE Extension                   │
 │                                             │

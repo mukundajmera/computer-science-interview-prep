@@ -352,7 +352,7 @@ flowchart TD
 
 ## Error Hierarchy
 
-```
+```text
 ProviderError (base, retryable flag)
 ├── RateLimitError (retryable=True)
 ├── ProviderTimeoutError (retryable=True)

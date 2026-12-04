@@ -24,7 +24,7 @@ You cannot simply bolt an LLM onto a classical architecture — you need a purpo
 
 ## The 6-Step Framework
 
-```
+```text
 ┌──────────────────────────────────────────────────────────┐
 │  Step 1  Clarify Use Case & LLM Role             5 min  │
 │  Step 2  Estimate Tokens, Costs & Latency        5 min  │
@@ -82,7 +82,7 @@ Ask these _before_ designing:
 
 #### Token Volume Estimation
 
-```
+```text
 Tokens per request = system_prompt + context_docs + user_query + output_tokens
 
 Example:
@@ -110,7 +110,7 @@ _*Self-hosted cost is approximate GPU amortization._
 
 #### Monthly Cost Estimation Formula
 
-```
+```text
 Monthly Cost = (requests/day) × 30
              × [(input_tokens × input_price) + (output_tokens × output_price)]
              + embedding_costs + infrastructure_overhead
@@ -126,7 +126,7 @@ Example (Enterprise Q&A):
 
 #### Latency Waterfall
 
-```
+```text
 Total Latency = Network + Preprocessing + Inference + Postprocessing
 
   Network RTT:          ~50ms
@@ -149,7 +149,7 @@ Total Latency = Network + Preprocessing + Inference + Postprocessing
 
 #### Decision Tree: Which Pattern Do You Need?
 
-```
+```text
 Does the LLM need external knowledge?
 ├── YES → Does the knowledge change frequently?
 │         ├── YES → RAG (Retrieval-Augmented Generation)
@@ -169,7 +169,7 @@ Is real-time response critical?
 
 #### High-Level Component Diagram Template
 
-```
+```text
 ┌─────────┐     ┌─────────────┐     ┌──────────────┐
 │  Client  │────▶│ API Gateway │────▶│ Orchestrator │
 └─────────┘     │ (Auth, Rate │     │  (LangChain/ │
@@ -205,7 +205,7 @@ Is real-time response critical?
 
 #### Data Flow for RAG Pattern
 
-```
+```text
 User Query
     │
     ▼
@@ -248,7 +248,7 @@ Response to user (with source references)
 
 #### Prompt Engineering
 
-```
+```text
 ┌─ System Prompt ─────────────────────────────────────────┐
 │ You are an expert assistant for {company}.              │
 │ Answer ONLY from the provided context.                  │
@@ -275,7 +275,7 @@ Response to user (with source references)
 
 #### Model Selection & Routing
 
-```
+```text
 Incoming Request
     │
     ▼
@@ -319,7 +319,7 @@ Default → GPT-4o-mini
 
 #### Guardrail Architecture
 
-```
+```text
 User Input
     │
     ▼
@@ -394,7 +394,7 @@ User Input
 
 #### Observability Stack
 
-```
+```text
 ┌──────────────────────────────────────────────────┐
 │                 Observability Layer               │
 │                                                  │
@@ -444,7 +444,7 @@ User Input
 
 ### Step 2 — Estimate
 
-```
+```text
 Per-request token budget:
   System prompt:       300 tokens
   Retrieved context: 1,500 tokens  (5 chunks × 300 tokens)
@@ -466,7 +466,7 @@ Total monthly: ~$420
 
 ### Step 3 — Architecture
 
-```
+```text
 Employee (Browser/Slack)
     │
     ▼

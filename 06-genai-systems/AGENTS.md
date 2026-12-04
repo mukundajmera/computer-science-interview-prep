@@ -92,7 +92,7 @@ This section documents how to leverage Copilot (or other AI coding agents) to ma
 
 ### Generating New LLD Projects
 1. **Prompt template** – ask the agent to scaffold a new LLD project:
-   ```
+   ```text
    Create a new GenAI LLD project "<project-name>" under
    06-genai-systems/01-llm-lld-projects/<project-name>/ with:
    - PROBLEM.md (requirements, constraints, interview context)
@@ -112,7 +112,7 @@ This section documents how to leverage Copilot (or other AI coding agents) to ma
 
 ### Generating New HLD Projects
 1. **Prompt template** – ask the agent to scaffold a new HLD project:
-   ```
+   ```text
    Create a new GenAI HLD project "<project-name>" under
    06-genai-systems/02-llm-hld-projects/<project-name>/ with:
    - PROBLEM.md, DESIGN.md, APPROACH.md

@@ -177,7 +177,7 @@ erDiagram
 
 ## Class Diagram
 
-```
+```text
 ┌────────────────────────────────────────────────────────────────────────────┐
 │                            VendingMachine                                   │
 ├────────────────────────────────────────────────────────────────────────────┤
@@ -236,7 +236,7 @@ erDiagram
 
 ## State Diagram
 
-```
+```text
                     ┌──────────────┐
                     │              │
         ┌──────────►│  IDLE STATE  │◄──────────┐
@@ -279,7 +279,7 @@ erDiagram
 ## Enumerations
 
 ### Coin
-```
+```text
 Coin {
     PENNY(0.01),
     NICKEL(0.05),
@@ -291,7 +291,7 @@ Coin {
 ```
 
 ### ProductCategory (v2)
-```
+```text
 ProductCategory {
     SNACK,
     BEVERAGE,

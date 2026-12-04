@@ -6,7 +6,7 @@ A guide to selecting the right components for your system design.
 
 ## 🎯 Quick Selection Guide
 
-```
+```text
 What problem are you solving?
 │
 ├── Need to reduce LATENCY? ────────────────→ Caching, CDN

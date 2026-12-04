@@ -78,7 +78,7 @@ classDiagram
 
 ## 🏗️ Structure
 
-```
+```text
 ┌─────────────────┐
 │    Component    │◄──────────────────────────┐
 │   (Interface)   │                           │

@@ -43,7 +43,7 @@ Every classical system design step has an LLM-specific counterpart:
 
 Tokens are the fundamental unit of LLM capacity, cost, and latency.
 
-```
+```text
 ┌──────────────────── Context Window (e.g., 128K tokens) ──────────────────┐
 │                                                                           │
 │  ┌──────────────┐  ┌──────────────┐  ┌───────────┐  ┌────────────────┐  │
@@ -57,7 +57,7 @@ Tokens are the fundamental unit of LLM capacity, cost, and latency.
 
 **Cost estimation formula**:
 
-```
+```text
 Monthly cost = (requests/day) × 30 × (tokens/request) × (price/token)
 
 Example — customer support chatbot:
@@ -72,7 +72,7 @@ Example — customer support chatbot:
 
 The context window is the hard memory limit of an LLM. Everything the model "knows" for a given request must fit inside it.
 
-```
+```text
 ┌─────────────────────────────────────────────┐
 │            Context Window Budget             │
 ├─────────────────────────────────────────────┤
@@ -104,7 +104,7 @@ The context window is the hard memory limit of an LLM. Everything the model "kno
 
 The **Key-Value (KV) cache** stores intermediate attention computations so repeated prefixes are not recomputed on every token generation.
 
-```
+```text
 Without KV Cache:                    With KV Cache:
 ┌─────────────────────┐              ┌─────────────────────┐
 │ Token 1 → compute   │              │ Token 1 → compute   │
@@ -124,7 +124,7 @@ Without KV Cache:                    With KV Cache:
 
 ### 5. Serving Architecture Patterns
 
-```
+```text
 Pattern A: Single Model                Pattern B: Model Cascade
 ┌────────┐    ┌──────────┐            ┌────────┐    ┌────────────┐
 │ Client │───►│ GPT-4o   │            │ Client │───►│ Small Model│
@@ -167,7 +167,7 @@ Pattern C: Router
 | **GPU utilization** | Low (waiting on user) | High (continuous processing) |
 | **Error handling** | Retry immediately | Retry queue, dead-letter |
 
-```
+```text
 Real-Time Path:                      Batch Path:
 ┌──────┐  ┌─────────┐  ┌───────┐    ┌───────┐  ┌───────────┐  ┌────────┐
 │ User │─►│ Gateway │─►│ Model │    │ Queue │─►│ Batch     │─►│ Output │
@@ -180,7 +180,7 @@ Real-Time Path:                      Batch Path:
 
 ### End-to-End LLM Request Flow
 
-```
+```text
 ┌────────┐     ┌───────────┐     ┌──────────────┐     ┌──────────────┐
 │ Client │────►│ API       │────►│ Prompt       │────►│ Context      │
 │        │     │ Gateway   │     │ Builder      │     │ Assembly     │

@@ -61,7 +61,7 @@ classDiagram
 
 ## 🏗️ Structure
 
-```
+```text
 ┌─────────────────┐
 │     Client      │
 └────────┬────────┘

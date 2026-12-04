@@ -24,7 +24,7 @@ Extract nouns from the problem statement:
 
 ## Step 2: Define Relationships
 
-```
+```text
 FileSystem (1) ──manages──> (1) Directory (root)
 Directory (1) ──contains──> (n) FileSystemEntry
 FileSystemEntry <|── File
@@ -219,7 +219,7 @@ FileSystemEntry (1) ──has──> (1) Permission (v3)
 
 ## Code Organization
 
-```
+```text
 file-system/
 ├── java/
 │   ├── v1-basic/

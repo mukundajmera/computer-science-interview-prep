@@ -8,7 +8,7 @@ Matching riders with drivers and trip management.
 
 ## Core Flow
 
-```
+```text
 Request Ride → Match Driver → Driver Accepts → Pickup → Trip → Drop → Payment
 ```
 

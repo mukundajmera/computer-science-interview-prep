@@ -26,7 +26,7 @@ Extract nouns from the problem statement:
 
 ## Step 2: Define Relationships
 
-```
+```text
 PromptTemplate (1) ──contains──> (n) TemplateVariable
 PromptBuilder (1) ──assembles──> (n) PromptSection
 PromptBuilder (1) ──uses──> (1) TokenBudget
@@ -211,7 +211,7 @@ PromptSection (1) ──optionally uses──> (1) PromptTemplate
 
 ## Code Organization
 
-```
+```text
 prompt-builder/
 ├── PROBLEM.md                  # Requirements and constraints
 ├── APPROACH.md                 # This design walkthrough

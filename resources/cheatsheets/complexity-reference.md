@@ -281,7 +281,7 @@ Quick reference for Big-O complexity of common operations.
 
 ## 📋 Complexity Comparison
 
-```
+```text
 O(1) < O(log n) < O(n) < O(n log n) < O(n²) < O(2ⁿ) < O(n!)
 
 For n = 1,000:

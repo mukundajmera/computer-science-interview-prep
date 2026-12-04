@@ -824,7 +824,7 @@ Which pattern would you use?
 
 Mark your answers:
 
-```
+```text
 Section 1: Pattern Identification
 1.  [  ]    6.  [  ]    11. [  ]
 2.  [  ]    7.  [  ]    12. [  ]

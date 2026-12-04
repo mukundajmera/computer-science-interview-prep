@@ -62,7 +62,7 @@ Alice asks a question with tags "java", "jvm", "gc", "memory", "tuning" and trie
 
 ## Sample Interactions
 
-```
+```text
 1. Alice asks question about "Java memory management"
 2. Bob answers the question with detailed explanation
 3. Charlie upvotes Bob's answer (+10 rep for Bob)

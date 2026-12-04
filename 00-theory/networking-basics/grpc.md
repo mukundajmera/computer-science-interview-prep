@@ -10,7 +10,7 @@ A high-performance RPC framework. Understanding gRPC helps in designing efficien
 
 ### REST vs gRPC
 
-```
+```text
 REST:                              gRPC:
 ┌────────────────────────┐        ┌────────────────────────┐
 │ JSON over HTTP/1.1     │        │ Protobuf over HTTP/2   │
@@ -77,7 +77,7 @@ System.out.println(user.getName());
 
 ### 1. Unary RPC (Request-Response)
 
-```
+```text
 Client ──Request──▶ Server
 Client ◀─Response── Server
 ```
@@ -88,7 +88,7 @@ rpc GetUser(GetUserRequest) returns (User);
 
 ### 2. Server Streaming
 
-```
+```text
 Client ──Request──▶ Server
 Client ◀─Response1─ Server
 Client ◀─Response2─ Server
@@ -101,7 +101,7 @@ rpc ListUsers(ListRequest) returns (stream User);
 
 ### 3. Client Streaming
 
-```
+```text
 Client ──Request1──▶ Server
 Client ──Request2──▶ Server
 Client ──Request3──▶ Server
@@ -114,7 +114,7 @@ rpc UploadLogs(stream LogEntry) returns (UploadResult);
 
 ### 4. Bidirectional Streaming
 
-```
+```text
 Client ◀───────────────────▶ Server
        (Both send streams)
 ```
@@ -144,7 +144,7 @@ rpc Chat(stream Message) returns (stream Message);
 
 ### ✅ Good Fit
 
-```
+```text
 ├── Microservices internal communication
 ├── Low-latency requirements
 ├── Polyglot environments (many languages)
@@ -155,7 +155,7 @@ rpc Chat(stream Message) returns (stream Message);
 
 ### ❌ Not Ideal
 
-```
+```text
 ├── Public APIs (browser compatibility)
 ├── Simple CRUD applications
 ├── Team new to RPC concepts
@@ -167,7 +167,7 @@ rpc Chat(stream Message) returns (stream Message);
 
 ## 🏗️ gRPC in Microservices
 
-```
+```text
 ┌─────────────────────────────────────────────────────────┐
 │                    API Gateway                          │
 │              (REST for external clients)                │

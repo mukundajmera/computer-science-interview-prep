@@ -196,7 +196,7 @@ erDiagram
 
 ## Class Diagram
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────────────────┐
 │                          NetworkService                                  │
 │                           <<Singleton>>                                  │
@@ -292,7 +292,7 @@ erDiagram
 ## Enumerations
 
 ### RequestStatus
-```
+```text
 RequestStatus {
     PENDING,
     ACCEPTED,

@@ -420,7 +420,7 @@ erDiagram
 
 ### Integration Points
 
-```
+```text
 Existing News Feed Pipeline:
   Create Post → Fan-out → Feed Cache → Render Feed
 

@@ -41,7 +41,7 @@ Design a document ingestion pipeline that splits raw text into retrieval-friendl
 
 ## Sample Interactions
 
-```
+```text
 1. Caller creates a Document(text="...", source="report.pdf")
 2. Caller selects a ChunkingStrategy (e.g., FixedSizeChunker(chunk_size=200, overlap=50))
 3. DocumentChunker.chunk(document) → List[Chunk]

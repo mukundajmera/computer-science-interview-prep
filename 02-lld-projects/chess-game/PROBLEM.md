@@ -42,7 +42,7 @@ Design a two-player chess game that handles all standard chess rules including p
 
 ## Sample Interactions
 
-```
+```text
 1. Game starts with initial board setup
 2. White player selects piece at e2
 3. System shows valid moves for pawn (e3, e4)

@@ -43,7 +43,7 @@ Behavioral patterns are concerned with algorithms and the assignment of responsi
 
 ## 🔗 Pattern Relationships
 
-```
+```text
 Strategy ←→ State (both encapsulate behavior, different intent)
 Command ←→ Memento (often used together for undo)
 Observer ←→ Mediator (different coupling approaches)
@@ -53,7 +53,7 @@ Chain of Responsibility ←→ Decorator (similar structure, different intent)
 
 ## 📊 Selection Guide
 
-```
+```text
 Need interchangeable algorithms? → Strategy
 Need event notification? → Observer
 Need undo/redo? → Command + Memento
