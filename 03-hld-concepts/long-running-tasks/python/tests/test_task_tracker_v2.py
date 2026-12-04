@@ -18,6 +18,19 @@ TaskStatus = _module.TaskStatus
 TaskContext = _module.TaskContext
 
 
+class SpyLock:
+    def __init__(self):
+        self.entered = 0
+        self.exited = 0
+
+    def __enter__(self):
+        self.entered += 1
+
+    def __exit__(self, *exc):
+        self.exited += 1
+        return False
+
+
 class Clock:
     def __init__(self, now=1000.0):
         self.now = now
@@ -242,6 +255,40 @@ class TestTrackerV2(unittest.TestCase):
             self.t.submit_task(lambda ctx: "x", max_retries=-1)
         self.assertEqual("max_retries must be >= 0", str(caught.exception))
         self.assertEqual({}, self.t.tasks)
+
+    def test_a_non_runtime_failure_is_retried_and_then_recorded(self):
+        def bad(ctx):
+            raise ValueError("v")
+        _, info = self.run_task(bad, max_retries=1)
+        self.assertEqual((TaskStatus.FAILED, 2, "v"), (info.status, info.attempts, info.error))
+
+    def test_status_values(self):
+        self.assertEqual(("QUEUED", "RUNNING", "COMPLETED", "FAILED", "CANCELLED"),
+                         (TaskStatus.QUEUED.value, TaskStatus.RUNNING.value, TaskStatus.COMPLETED.value,
+                          TaskStatus.FAILED.value, TaskStatus.CANCELLED.value))
+
+    def test_every_lock_use_is_entered_and_released(self):
+        spy = SpyLock()
+        self.t._lock = spy
+        task_id, _ = self.run_task(lambda ctx: "out")
+        # submit: register task, register thread; worker: start, finish, cleanup; plus the info read in run_task
+        self.assertEqual((6, 6), (spy.entered, spy.exited))
+        self.t.get_task_info(task_id)
+        self.assertEqual((7, 7), (spy.entered, spy.exited))
+        self.t.cancel_task(task_id)
+        self.assertEqual((8, 8), (spy.entered, spy.exited))
+        self.t.shutdown()
+        self.assertEqual((9, 9), (spy.entered, spy.exited))
+
+    def test_the_failure_path_also_holds_the_lock(self):
+        spy = SpyLock()
+        self.t._lock = spy
+
+        def bad(ctx):
+            raise ValueError("v")
+        self.run_task(bad)
+        # submit: 2, worker: start, record failure, cleanup; plus the info read in run_task
+        self.assertEqual((6, 6), (spy.entered, spy.exited))
 
 
 if __name__ == "__main__":
