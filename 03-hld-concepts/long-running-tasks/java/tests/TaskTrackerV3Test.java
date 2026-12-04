@@ -375,4 +375,15 @@ public class TaskTrackerV3Test {
             real.shutdown();
         }
     }
+
+    @Test
+    public void twoArgSubmitDoesNotRetryAFailingAction() throws Exception {
+        CountDownLatch done = new CountDownLatch(1);
+        String id = t.submitTask(ctx -> { throw new RuntimeException("once"); }, info -> done.countDown());
+        await(done);
+        TaskInfo info = t.getTaskInfo(id);
+        assertEquals(TaskStatus.FAILED, info.getStatus());
+        assertEquals(1, info.getAttempts());
+        assertEquals("once", info.getError());
+    }
 }
