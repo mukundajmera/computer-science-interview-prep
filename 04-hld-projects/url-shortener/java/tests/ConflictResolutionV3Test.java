@@ -91,6 +91,19 @@ class ConflictResolutionV3Test {
     }
 
     @Test
+    void testZeroEntriesDoNotCountAsHappenedAfter() {
+        Map<String, Long> zero = new HashMap<>();
+        zero.put("a", 0L);
+        VectorClock zeroClock = new VectorClock(zero);
+        VectorClock empty = new VectorClock();
+
+        // a node at 0 is the same as a missing node: neither clock is before the other
+        assertFalse(empty.happenedBefore(zeroClock));
+        assertFalse(zeroClock.happenedBefore(empty));
+        assertTrue(empty.isConcurrent(zeroClock));
+    }
+
+    @Test
     void testIsConcurrentOnlyWhenNeitherOrders() {
         VectorClock a = clock("a", 1);
         VectorClock b = clock("b", 1);

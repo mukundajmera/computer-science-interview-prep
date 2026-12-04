@@ -39,11 +39,32 @@ class CachedUrlShorteningServiceV2Test {
         }
     }
 
-    /** Test-only queue that always fails to publish. */
+    /** Test-only queue that always fails to publish, with a configurable exception. */
     static class FailingQueue implements MessageQueue {
+        final RuntimeException error;
+
+        FailingQueue() {
+            this(new IllegalStateException("queue down"));
+        }
+
+        FailingQueue(RuntimeException error) {
+            this.error = error;
+        }
+
         @Override
         public void publishClickEvent(ClickEvent event) {
-            throw new IllegalStateException("queue down");
+            throw error;
+        }
+    }
+
+    /** Test-only cache that records the ttl of every put. */
+    static class RecordingCache extends InMemoryUrlCache {
+        final List<Integer> ttls = new ArrayList<>();
+
+        @Override
+        public void put(String shortCode, String longUrl, int ttlSeconds) {
+            ttls.add(ttlSeconds);
+            super.put(shortCode, longUrl, ttlSeconds);
         }
     }
 
@@ -174,12 +195,31 @@ class CachedUrlShorteningServiceV2Test {
         InMemoryUrlRepository repo = new InMemoryUrlRepository();
         InMemoryUrlCache cache = new InMemoryUrlCache();
         repo.save(new UrlEntity("stored1", "https://example.com/s", null, null, false));
-        CachedUrlShorteningService svc = service(repo, new SequenceGenerator("x"), cache, new InMemoryMessageQueue());
+        InMemoryMessageQueue queue = new InMemoryMessageQueue();
+        CachedUrlShorteningService svc = service(repo, new SequenceGenerator("x"), cache, queue);
 
         assertFalse(cache.exists("stored1"));
         assertEquals(Optional.of("https://example.com/s"), svc.getOriginalUrl("stored1"));
         assertTrue(cache.exists("stored1"));
+        // the repository-hit path publishes a click event too
+        List<ClickEvent> events = queue.drain();
+        assertEquals(1, events.size());
+        assertEquals("stored1", events.get(0).getShortCode());
+        // a miss publishes nothing
         assertEquals(Optional.empty(), svc.getOriginalUrl("missing"));
+        assertEquals(0, queue.drain().size());
+    }
+
+    @Test
+    void testCacheTtlIsOneDayOnCreateAndOnRepositoryFill() {
+        InMemoryUrlRepository repo = new InMemoryUrlRepository();
+        RecordingCache cache = new RecordingCache();
+        CachedUrlShorteningService svc = service(repo, new SequenceGenerator("abc1234"), cache, new InMemoryMessageQueue());
+        svc.createShortUrl(new CreateUrlRequest("https://example.com/a"));
+        repo.save(new UrlEntity("stored1", "https://example.com/s", null, null, false));
+        svc.getOriginalUrl("stored1");
+
+        assertEquals(Arrays.asList(86400, 86400), cache.ttls);
     }
 
     @Test
@@ -205,6 +245,11 @@ class CachedUrlShorteningServiceV2Test {
 
         assertEquals(Optional.of("https://example.com/q"), svc.getOriginalUrl("q000001"));
         assertEquals(Optional.of("https://example.com/q"), svc.getOriginalUrl("q000001"));
+
+        // a different exception type from the queue is swallowed as well
+        CachedUrlShorteningService other = service(repo, new SequenceGenerator("x"), new InMemoryUrlCache(),
+                new FailingQueue(new UnsupportedOperationException("other")));
+        assertEquals(Optional.of("https://example.com/q"), other.getOriginalUrl("q000001"));
     }
 
     @Test

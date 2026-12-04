@@ -156,6 +156,22 @@ class GlobalLoadBalancerV3Test {
     }
 
     @Test
+    void testSuccessResetsTheConsecutiveFailureCount() {
+        RegionHealth h = new RegionHealth("us");
+
+        h.recordFailure();
+        h.recordFailure();
+        h.recordSuccess(1.0);
+        h.recordFailure();
+
+        // fail, fail, success, fail: the counter restarted, so one failure only degrades
+        assertEquals(RegionStatus.DEGRADED, h.getStatus());
+        h.recordFailure();
+        h.recordFailure();
+        assertEquals(RegionStatus.UNHEALTHY, h.getStatus());
+    }
+
+    @Test
     void testUpdateHealthRecordsLatencyOrFailure() {
         GeographicLoadBalancer lb = balancer();
 

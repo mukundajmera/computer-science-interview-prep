@@ -34,6 +34,7 @@ class DistributedUrlServiceV3Test {
         final AtomicInteger replicateCalls = new AtomicInteger();
         boolean failReads = false;
         int created = 0;
+        long clicks;
 
         FakeRegion(String region) {
             this.region = region;
@@ -62,7 +63,7 @@ class DistributedUrlServiceV3Test {
             if (url == null) {
                 return Optional.empty();
             }
-            return Optional.of(new UrlStats(shortCode, url, 7L, Instant.now(), null));
+            return Optional.of(new UrlStats(shortCode, url, clicks, Instant.now(), null));
         }
 
         @Override
@@ -87,6 +88,7 @@ class DistributedUrlServiceV3Test {
         final Map<String, String> local = new HashMap<>();
         final Map<String, String> global = new HashMap<>();
         final List<String> invalidated = new ArrayList<>();
+        final List<Integer> ttls = new ArrayList<>();
 
         @Override
         public Optional<String> getLocal(String shortCode) {
@@ -112,6 +114,7 @@ class DistributedUrlServiceV3Test {
 
         @Override
         public void put(String shortCode, String longUrl, int ttlSeconds) {
+            ttls.add(ttlSeconds);
             global.put(shortCode, longUrl);
         }
 
@@ -165,6 +168,7 @@ class DistributedUrlServiceV3Test {
         assertEquals("http://short.ly/us-code1", r.getShortUrl());
         assertEquals("https://example.com/a", us.urls.get("us-code1"));
         assertEquals("https://example.com/a", cache.global.get("us-code1"));
+        assertEquals(Arrays.asList(86400), cache.ttls);
         long deadline = System.currentTimeMillis() + 3000;
         while ((eu.replicateCalls.get() < 1 || ap.replicateCalls.get() < 1) && System.currentTimeMillis() < deadline) {
             Thread.sleep(10);
@@ -189,6 +193,7 @@ class DistributedUrlServiceV3Test {
         assertEquals(Optional.of("https://example.com/owner"), svc.getOriginalUrl("key1"));
         assertEquals(1, owner.getCalls.get());
         assertEquals("https://example.com/owner", cache.global.get("key1"));
+        assertEquals(Arrays.asList(86400), cache.ttls);
 
         // now served from the global cache without touching the region
         assertEquals(Optional.of("https://example.com/owner"), svc.getOriginalUrl("key1"));
@@ -238,11 +243,22 @@ class DistributedUrlServiceV3Test {
         FakeRegion us = new FakeRegion("us");
         FakeRegion eu = new FakeRegion("eu");
         MultiRegionUrlService svc = build("eu", regions(us, eu), new FakeCache());
-        String dataRegion = svc.getDataRegion("s1");
-        (dataRegion.equals("us") ? us : eu).urls.put("s1", "https://example.com/s");
+        us.clicks = 7L;
+        eu.clicks = 9L;
+        // pick a key whose data region is "us", so it differs from the current region "eu"
+        String key = null;
+        for (int i = 0; i < 1000 && key == null; i++) {
+            if (svc.getDataRegion("s" + i).equals("us")) {
+                key = "s" + i;
+            }
+        }
+        assertNotNull(key);
+        us.urls.put(key, "https://example.com/s");
+        eu.urls.put(key, "https://example.com/s");
 
         assertEquals("eu", svc.getCurrentRegion());
-        assertEquals(7L, svc.getStats("s1").get().getClickCount());
+        // stats come from the data region (us), not from the current region (eu)
+        assertEquals(7L, svc.getStats(key).get().getClickCount());
         assertEquals(Optional.empty(), svc.getStats("missing"));
     }
 
@@ -341,11 +357,30 @@ class DistributedUrlServiceV3Test {
     }
 
     @Test
+    void testServiceStopsCallingTheDataRegionAfterFiveFailures() {
+        FakeRegion us = new FakeRegion("us");
+        FakeRegion eu = new FakeRegion("eu");
+        MultiRegionUrlService svc = build("us", regions(us, eu), new FakeCache());
+        String dataRegion = svc.getDataRegion("brk");
+        FakeRegion owner = dataRegion.equals("us") ? us : eu;
+        FakeRegion other = dataRegion.equals("us") ? eu : us;
+        owner.failReads = true;
+        other.urls.put("brk", "https://example.com/replica");
+
+        for (int i = 0; i < 8; i++) {
+            assertEquals(Optional.of("https://example.com/replica"), svc.getOriginalUrl("brk"));
+        }
+
+        // the service-level breaker opens at 5 consecutive failures: calls 6 to 8 skip the data region
+        assertEquals(5, owner.getCalls.get());
+    }
+
+    @Test
     void testCircuitBreakerClosesAgainAfterResetTime() throws Exception {
-        SimpleCircuitBreaker breaker = new SimpleCircuitBreaker(1, 20);
+        SimpleCircuitBreaker breaker = new SimpleCircuitBreaker(1, 150);
         breaker.recordFailure();
         assertTrue(breaker.isOpen());
-        Thread.sleep(60);
+        Thread.sleep(500);
         assertFalse(breaker.isOpen());
     }
 
@@ -378,7 +413,11 @@ class DistributedUrlServiceV3Test {
         assertEquals(1L, s.getMisses());
         assertEquals(2L, s.getEvictions());
         assertEquals(0.75, s.getHitRatio(), 0.0001);
-        assertEquals(0.0, new CacheStats(0, 0, 5).getHitRatio(), 0.0);
+        double idle = new CacheStats(0, 0, 5).getHitRatio();
+        assertFalse(Double.isNaN(idle));
+        assertTrue(idle == 0.0);
+        assertTrue(new CacheStats(1, 0, 0).getHitRatio() == 1.0);
+        assertTrue(new CacheStats(0, 1, 0).getHitRatio() == 0.0);
         assertEquals(1.0, new CacheStats(4, 0, 0).getHitRatio(), 0.0);
     }
 

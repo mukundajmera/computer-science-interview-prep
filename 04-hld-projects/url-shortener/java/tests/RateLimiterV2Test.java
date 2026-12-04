@@ -58,6 +58,21 @@ class RateLimiterV2Test {
     }
 
     @Test
+    void testTokenBucketRefillMathUsesSecondsAndTruncatesPartialTokens() {
+        // 1 token per second, capacity 5: drain the bucket, then wait about 0.55 s
+        TokenBucketRateLimiter limiter = new TokenBucketRateLimiter(5, 1);
+        for (int i = 0; i < 5; i++) {
+            assertTrue(limiter.allowRequest("k"));
+        }
+        sleep(550);
+
+        // roughly 0.55 of a token has come back: not enough to allow a request,
+        // and the partial token is truncated, not rounded up
+        assertEquals(0, limiter.getRemainingTokens("k"));
+        assertFalse(limiter.allowRequest("k"));
+    }
+
+    @Test
     void testSlidingWindowAllowsMaxRequestsThenDenies() {
         SlidingWindowRateLimiter limiter = new SlidingWindowRateLimiter(2, 60000);
         assertEquals(2, limiter.getRemainingTokens("u"));
@@ -72,10 +87,10 @@ class RateLimiterV2Test {
 
     @Test
     void testSlidingWindowForgetsRequestsOutsideTheWindow() {
-        SlidingWindowRateLimiter limiter = new SlidingWindowRateLimiter(1, 40);
+        SlidingWindowRateLimiter limiter = new SlidingWindowRateLimiter(1, 300);
         assertTrue(limiter.allowRequest("u"));
         assertFalse(limiter.allowRequest("u"));
-        sleep(80);
+        sleep(600);
         assertEquals(1, limiter.getRemainingTokens("u"));
         assertTrue(limiter.allowRequest("u"));
     }
