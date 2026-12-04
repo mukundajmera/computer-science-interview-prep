@@ -13,7 +13,7 @@
 | SITE-04 | Build-time syntax highlighting (leaves `mermaid` blocks untouched) | D3 | SITE-02 | ✅ |
 | SITE-05 | Mermaid rendering in pages (lazy, themed, source fallback) | D3 | SITE-02, SITE-04 | ✅ |
 | SITE-06 | Full-text search with Pagefind and a Ctrl/Cmd+K dialog | D3 | SITE-02 | 🔜 |
-| SITE-07 | Mobile pass at 360, 390 and 768 px | none | SITE-03 | 🔜 |
+| SITE-07 | Mobile pass at 360, 390 and 768 px | none | SITE-03 | ✅ |
 | SITE-08 | Progress export/import and section percentages | none | none | ✅ |
 | SITE-09 | SEO and sharing: sitemap, robots, page metadata, 404 | SITE_URL only for a custom domain | SITE-01 | ✅ |
 | SITE-10 | Re-baseline the size budget after the features land; drop the embedded search list | none | SITE-01 to SITE-09 | 🔜 |
@@ -69,6 +69,7 @@ Status markers: ✅ complete, 🔜 not started, ⏸️ deferred until a decision
 
 ### SITE-07 Mobile pass
 - Fix horizontal overflow, tap targets under 44 px, and nav/contents reachability at 360, 390 and 768 px. Add a contract test next to the existing accessibility contract test.
+- Shipped: `src/app/globals.css` clips horizontal overflow on `html, body` and ensures `.prose table` and `.prose pre` scroll inside `overflow-x: auto` containers; `AppShell.tsx` clips horizontal overflow on `<main>` and wraps header controls cleanly; `MobileNav.tsx`, `SectionNav.tsx`, `SearchBox.tsx`, `ThemeToggle.tsx`, `Breadcrumb.tsx`, and `AppShell.tsx` enforce 44 px minimum tap targets (`min-h-11` / `min-w-11` / `h-11`); `MobileNav.tsx` includes `/progress`, `/flashcards`, and `/resources` inside the mobile drawer; `tests/site-mobile-contract.test.mjs` verifies the layout contract.
 
 ### SITE-08 Progress export/import
 - Export and import the progress JSON as a file, validated against the versioned schema. Show percent complete on section cards. Still `localStorage` only.

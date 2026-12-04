@@ -86,6 +86,8 @@ Because ids are derived from heading text, renaming a Markdown heading changes
 its anchor. `tests/site-reading-layout.test.mjs` checks the contract in source
 and, when `out/` exists, that every contents link resolves inside the same page.
 
+- **Mobile layout (SITE-07):** `html, body` (`globals.css`) and `<main>` (`AppShell.tsx`) use `overflow-x: clip` / `overflow-x-clip` with `min-w-0` on flex children so 360/390/768 px viewports never scroll sideways; `.prose table`, `.table-scroll`, and `.prose pre` own `overflow-x: auto` scrollbars. Interactive `<button>`, `<Link>`, and `<a>` elements in `src/components/layout/` keep at least a 44 px tap target (`min-h-11` / `min-w-11`), and `MobileNav.tsx` exposes `/progress`, `/flashcards`, and `/resources` inside the drawer below `sm`. `tests/site-mobile-contract.test.mjs` enforces this source contract.
+
 ## When to Update the Portal
 
 | Content event | Portal action required |

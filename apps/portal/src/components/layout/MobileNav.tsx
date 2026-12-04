@@ -1,5 +1,6 @@
 "use client";
 import { useState, useEffect, useRef } from "react";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { SectionNav } from "./SectionNav";
 import type { PortalSectionSummary } from "@/content/section-summaries";
@@ -54,10 +55,11 @@ export function MobileNav({ sections }: { sections: PortalSectionSummary[] }) {
   return (
     <>
       <button
+        type="button"
         aria-expanded={isOpen}
         aria-controls="mobile-drawer"
         aria-label="Toggle navigation"
-        className="md:hidden p-2 -ml-2 rounded-md hover:bg-gray-100"
+        className="md:hidden inline-flex min-h-11 min-w-11 items-center justify-center p-2 -ml-2 rounded-md hover:bg-surface"
         onClick={() => setIsOpen(!isOpen)}
       >
         <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -75,18 +77,43 @@ export function MobileNav({ sections }: { sections: PortalSectionSummary[] }) {
           <div
             id="mobile-drawer"
             ref={drawerRef}
-            className="fixed inset-y-0 left-0 z-40 w-64 bg-white shadow-xl overflow-y-auto"
+            className="fixed inset-y-0 left-0 z-40 w-64 max-w-[85vw] bg-background border-r border-border shadow-xl overflow-y-auto"
           >
-            <div className="p-4 border-b flex justify-between items-center">
+            <div className="p-4 border-b border-border flex justify-between items-center">
               <span className="font-bold">Menu</span>
-              <button onClick={() => setIsOpen(false)} aria-label="Close navigation" className="p-2 -mr-2 rounded-md hover:bg-gray-100">
+              <button
+                type="button"
+                onClick={() => setIsOpen(false)}
+                aria-label="Close navigation"
+                className="inline-flex min-h-11 min-w-11 items-center justify-center p-2 -mr-2 rounded-md hover:bg-surface"
+              >
                 <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
                 </svg>
               </button>
             </div>
-            <div className="p-4">
+            <div className="p-4 space-y-4">
               <SectionNav sections={sections} />
+              <nav aria-label="Utility links" className="border-t border-border pt-4 flex flex-col gap-1">
+                <Link
+                  href="/progress"
+                  className="flex min-h-11 items-center rounded-lg px-3 py-2 text-sm font-medium text-muted hover:bg-surface hover:text-foreground"
+                >
+                  Progress
+                </Link>
+                <Link
+                  href="/flashcards"
+                  className="flex min-h-11 items-center rounded-lg px-3 py-2 text-sm font-medium text-muted hover:bg-surface hover:text-foreground"
+                >
+                  Flashcards
+                </Link>
+                <Link
+                  href="/resources"
+                  className="flex min-h-11 items-center rounded-lg px-3 py-2 text-sm font-medium text-muted hover:bg-surface hover:text-foreground"
+                >
+                  Resources
+                </Link>
+              </nav>
             </div>
           </div>
         </div>

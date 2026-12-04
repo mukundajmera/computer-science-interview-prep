@@ -22,6 +22,11 @@
   --accent-foreground: #030712;
 }
 
+html,
+body {
+  overflow-x: clip;
+}
+
 body {
   @apply antialiased;
   background-color: var(--background);
@@ -71,8 +76,14 @@ body {
   color: var(--accent);
 }
 
-/* Wide tables scroll inside their own box (SITE-03). The wrapper owns the
-   scrollbar so a long table never widens the reading column. */
+/* Wide tables and code blocks scroll inside their own box (SITE-03 / SITE-07).
+   The container owns the scrollbar so wide content never widens the page. */
+.prose table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
 .table-scroll {
   max-width: 100%;
   margin: 1.75rem 0;
@@ -93,9 +104,11 @@ body {
    (--shiki-light / --shiki-dark) so colors follow the .dark class with zero
    client JS. */
 .prose pre {
+  max-width: 100%;
   overflow-x: auto;
 }
 .prose figure[data-rehype-pretty-code-figure] {
+  max-width: 100%;
   margin: 1.5rem 0;
 }
 .prose pre[data-theme*=" "] {
