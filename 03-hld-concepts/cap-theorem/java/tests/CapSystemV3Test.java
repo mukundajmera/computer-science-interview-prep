@@ -103,7 +103,7 @@ public class CapSystemV3Test {
         assertThrows(IllegalArgumentException.class,
                 () -> make(100, overrides(" ", CapSystem.Mode.CP), CapSystem.Mode.AP));
         CapSystem system = make(100);
-        for (String operation : new String[] {"", "  ", null}) {
+        for (String operation : new String[] {"", "   ", "\t\n", "\u00a0", "\u2003", String.valueOf((char) 0x85), null}) {
             assertThrows(IllegalArgumentException.class, () -> system.read(operation));
             assertThrows(IllegalArgumentException.class, () -> system.modeFor(operation));
         }

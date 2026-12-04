@@ -42,7 +42,7 @@ class TestCapSystemV2(unittest.TestCase):
 
     def test_blank_or_non_string_operations_are_rejected(self):
         system = CapSystem(AP)
-        for operation in ("", "   ", None, 5):
+        for operation in ("", "   ", "\t\n", "\u00a0", "\u2003", "\u0085", None, 5):
             with self.assertRaises(ValueError):
                 system.mode_for(operation)
             with self.assertRaises(ValueError):

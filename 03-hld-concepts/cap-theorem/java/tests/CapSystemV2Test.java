@@ -47,7 +47,7 @@ public class CapSystemV2Test {
     @Test
     void blankOperationsAreRejected() {
         CapSystem system = new CapSystem(CapSystem.Mode.AP, null);
-        for (String operation : new String[] {"", "   ", null}) {
+        for (String operation : new String[] {"", "   ", "\t\n", "\u00a0", "\u2003", String.valueOf((char) 0x85), null}) {
             assertThrows(IllegalArgumentException.class, () -> system.modeFor(operation));
             assertThrows(IllegalArgumentException.class, () -> system.read(operation, true));
         }

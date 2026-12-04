@@ -94,7 +94,7 @@ class TestCapSystemV3(unittest.TestCase):
         with self.assertRaises(ValueError):
             CapSystem(AP, {"charge_card": "CP"})
         system, _ = make()
-        for operation in ("", "  ", None):
+        for operation in ("", "  ", "\t\n", "\u00a0", "\u2003", "\u0085", None):
             with self.assertRaises(ValueError):
                 system.read(operation)
             with self.assertRaises(ValueError):

@@ -28,8 +28,20 @@ public class CapSystem {
         }
     }
 
+    // Blank means empty or only whitespace, like Python's str.isspace(): that includes non-breaking
+    // and other Unicode spaces and U+0085, which Character.isWhitespace misses.
+    private static boolean isBlank(String text) {
+        for (int i = 0; i < text.length(); i++) {
+            char c = text.charAt(i);
+            if (!Character.isWhitespace(c) && !Character.isSpaceChar(c) && c != 0x85) {
+                return false;
+            }
+        }
+        return true;
+    }
+
     private static void checkOperation(String operation) {
-        if (operation == null || operation.trim().isEmpty()) {
+        if (operation == null || isBlank(operation)) {
             throw new IllegalArgumentException("operation must be a non-blank string");
         }
     }
