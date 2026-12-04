@@ -469,6 +469,30 @@ class TestFairQueueV3(unittest.TestCase):
         self.assertEqual(2, self.server.acquire("r", "a", 5, wait=True))
         self.assertEqual(1, self.server.queue_length("r"))
 
+    def test_expired_holder_cannot_jump_ahead_of_a_queued_waiter(self):
+        clock = FakeClock()
+        server = LockServer(clock=clock, queue_timeout=10)
+        server.acquire("r", "a", 5)
+        server.acquire("r", "b", 5, wait=True)
+        clock.now += 6
+        self.assertIsNone(server.acquire("r", "a", 5))
+        self.assertIsNone(server.acquire("r", "a", 5, wait=True))
+        self.assertEqual(2, server.acquire("r", "b", 5, wait=True))
+
+    def test_the_head_is_removed_from_the_queue_when_it_takes_the_lock(self):
+        server = LockServer(clock=self.clock, queue_timeout=10)
+        first = server.acquire("r", "a", 5)
+        server.acquire("r", "b", 5, wait=True)
+        server.acquire("r", "c", 5, wait=True)
+        self.clock.now += 6
+        token = server.acquire("r", "b", 5, wait=True)
+        self.assertEqual(first + 1, token)
+        self.assertEqual(1, server.queue_length("r"))
+        self.assertIsNone(server.acquire("r", "c", 5, wait=True))
+        self.assertIs(True, server.release("r", "b", token))
+        self.assertEqual(token + 1, server.acquire("r", "c", 5, wait=True))
+        self.assertEqual(0, server.queue_length("r"))
+
     def test_queues_are_per_lock(self):
         self.server.acquire("r", "b", 5, wait=True)
         self.assertEqual(2, self.server.acquire("other", "c", 5, wait=True))
@@ -544,6 +568,33 @@ class TestClientQueueV3(unittest.TestCase):
         waiter = DistributedLock(server, "r", ttl=5, heartbeat_interval=60)
         self.assertIsNone(waiter.acquire(blocking=True, timeout=0))
         self.assertEqual(0, server.queue_length("r"))
+
+    def test_blocking_clients_wait_in_the_server_queue_in_order(self):
+        server = LockServer(queue_timeout=10)
+        holder = server.acquire("r", "holder", 60)
+        first = DistributedLock(server, "r", ttl=5, heartbeat_interval=60)
+        second = DistributedLock(server, "r", ttl=5, heartbeat_interval=60)
+        results = {}
+        a = threading.Thread(target=lambda: results.update(a=first.acquire(blocking=True, timeout=2.0)))
+        b = threading.Thread(target=lambda: results.update(b=second.acquire(blocking=True, timeout=1.2)))
+        a.start()
+        self._wait_for_queue(server, 1)
+        b.start()
+        self._wait_for_queue(server, 2)
+        self.assertIs(True, server.release("r", "holder", holder))
+        a.join(3)
+        b.join(3)
+        self.assertEqual(2, results["a"])
+        self.assertIsNone(results["b"])
+        self.assertEqual(0, server.queue_length("r"))
+        first.release()
+
+    @staticmethod
+    def _wait_for_queue(server, expected):
+        deadline = time.time() + 2
+        while time.time() < deadline and server.queue_length("r") != expected:
+            time.sleep(0.02)
+        assert server.queue_length("r") == expected, server.queue_length("r")
 
     def test_nonblocking_client_never_queues(self):
         server = LockServer(clock=FakeClock(), queue_timeout=10)

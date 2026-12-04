@@ -705,4 +705,75 @@ public class DistributedLockV3Test {
         assertTrue(callFromAnotherThread(() -> s.acquire("r", "c", 5000, true)));
         assertTrue(callFromAnotherThread(() -> s.cancel("r", "zz")));
     }
+
+    @Test
+    @DisplayName("an expired holder cannot jump ahead of a queued waiter")
+    void expiredHolderCannotJump() {
+        clock = new FakeClock();
+        DistributedLock.LockServer s = new DistributedLock.LockServer(clock, 10_000);
+        s.acquire("r", "a", 5000);
+        s.acquire("r", "b", 5000, true);
+        clock.now += 6000;
+        assertNull(s.acquire("r", "a", 5000));
+        assertNull(s.acquire("r", "a", 5000, true));
+        assertEquals(tok(2), s.acquire("r", "b", 5000, true));
+    }
+
+    @Test
+    @DisplayName("both constructors default the queue timeout to five seconds")
+    void defaultTimeoutBothConstructors() throws Exception {
+        java.lang.reflect.Field f = DistributedLock.LockServer.class.getDeclaredField("queueTimeoutMillis");
+        f.setAccessible(true);
+        assertEquals(5000L, f.getLong(new DistributedLock.LockServer()));
+        assertEquals(5000L, f.getLong(new DistributedLock.LockServer(new FakeClock())));
+        assertEquals(1234L, f.getLong(new DistributedLock.LockServer(new FakeClock(), 1234)));
+    }
+
+    private static void waitForQueue(DistributedLock.LockServer s, int expected) {
+        for (int i = 0; i < 100 && s.queueLength("r") != expected; i++) {
+            sleep(20);
+        }
+        assertEquals(expected, s.queueLength("r"));
+    }
+
+    @Test
+    @DisplayName("blocking clients wait in the server queue in order")
+    void blockingClientsQueueInOrder() throws Exception {
+        DistributedLock.LockServer s = new DistributedLock.LockServer(System::currentTimeMillis, 10_000);
+        long holder = s.acquire("r", "holder", 60000);
+        DistributedLock first = new DistributedLock(s, "r", 5000, 60000);
+        DistributedLock second = new DistributedLock(s, "r", 5000, 60000);
+        Long[] results = new Long[2];
+        Thread a = new Thread(() -> results[0] = first.acquire(true, 2000L));
+        Thread b = new Thread(() -> results[1] = second.acquire(true, 1200L));
+        a.start();
+        waitForQueue(s, 1);
+        b.start();
+        waitForQueue(s, 2);
+        assertTrue(s.release("r", "holder", holder));
+        a.join(3000);
+        b.join(3000);
+        assertEquals(tok(2), results[0]);
+        assertNull(results[1]);
+        assertEquals(0, s.queueLength("r"));
+        first.release();
+    }
+
+    @Test
+    @DisplayName("the head is removed from the queue when it takes the lock")
+    void headRemovedOnTake() {
+        clock = new FakeClock();
+        DistributedLock.LockServer s = new DistributedLock.LockServer(clock, 10_000);
+        long first = s.acquire("r", "a", 5000);
+        s.acquire("r", "b", 5000, true);
+        s.acquire("r", "c", 5000, true);
+        clock.now += 6000;
+        Long token = s.acquire("r", "b", 5000, true);
+        assertEquals(tok(first + 1), token);
+        assertEquals(1, s.queueLength("r"));
+        assertNull(s.acquire("r", "c", 5000, true));
+        assertTrue(s.release("r", "b", token));
+        assertEquals(tok(token + 1), s.acquire("r", "c", 5000, true));
+        assertEquals(0, s.queueLength("r"));
+    }
 }
