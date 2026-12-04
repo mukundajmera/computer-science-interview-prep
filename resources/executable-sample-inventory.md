@@ -182,7 +182,13 @@ Status meanings:
 | `03-hld-concepts/flink/python/v3-optimized/stream_job_skeleton.py` | tested | Same-language test suite present. |
 | `03-hld-concepts/idempotency/java/v1-simple/Demo.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/idempotency/java/v1-simple/IdempotencyKeyManager.java` | tested | Same-language test suite present. |
+| `03-hld-concepts/idempotency/java/v2-extended/Demo.java` | tested | Same-language test suite present. |
+| `03-hld-concepts/idempotency/java/v2-extended/IdempotencyKeyManager.java` | tested | Same-language test suite present. |
+| `03-hld-concepts/idempotency/java/v3-optimized/Demo.java` | tested | Same-language test suite present. |
+| `03-hld-concepts/idempotency/java/v3-optimized/IdempotencyKeyManager.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/idempotency/python/v1-simple/idempotency_key_manager.py` | tested | Same-language test suite present. |
+| `03-hld-concepts/idempotency/python/v2-extended/idempotency_key_manager.py` | tested | Same-language test suite present. |
+| `03-hld-concepts/idempotency/python/v3-optimized/idempotency_key_manager.py` | tested | Same-language test suite present. |
 | `03-hld-concepts/kafka/java/v1-simple/SimpleProducerConsumer.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/kafka/java/v2-realistic/PartitionedLog.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/kafka/java/v3-production/ReplicatedLog.java` | tested | Same-language test suite present. |
