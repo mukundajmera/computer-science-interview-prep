@@ -6,7 +6,7 @@ Applies to the Next.js learning portal under `apps/portal/`.
 ## Tech Stack
 - **Framework:** Next.js 14 (App Router), TypeScript 5, React 18.
 - **Styling:** Tailwind CSS 3, `@tailwindcss/typography` for prose rendering.
-- **Markdown pipeline:** `unified` → `remark-parse` → `remark-gfm` → `remark-rehype` → `rehype-sanitize` → `rehype-stringify`, with `gray-matter` for frontmatter.
+- **Markdown pipeline:** `unified` → `remark-parse` → `remark-gfm` → `remark-rehype` → `rehype-pretty-code` (`shiki` dual themes `github-light` / `github-dark`, skipping `mermaid` blocks) → `rehype-sanitize` (extended schema preserving highlighted `figure`/`pre`/`code`/`span` attributes) → `rehype-stringify`, with `gray-matter` for frontmatter.
 - **No backend:** Content is read from the repository's Markdown files at build time; progress tracking uses browser `localStorage`.
 
 ## Directory Layout

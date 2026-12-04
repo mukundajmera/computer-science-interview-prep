@@ -1,9 +1,11 @@
 import fs from "fs";
 import matter from "gray-matter";
 import remarkGfm from "remark-gfm";
-import rehypeSanitize from "rehype-sanitize";
+import rehypePrettyCode from "rehype-pretty-code";
+import rehypeSanitize, { defaultSchema } from "rehype-sanitize";
+import type { Options as SanitizeSchema } from "rehype-sanitize";
 import { unified } from "unified";
-import type { Element, Root, RootContent } from "hast";
+import type { Element, Properties, Root, RootContent } from "hast";
 import type { Plugin } from "unified";
 import remarkParse from "remark-parse";
 import remarkRehype from "remark-rehype";
@@ -97,6 +99,77 @@ export function listMarkdownFiles(
     .sort();
 }
 
+const HIGHLIGHT_THEMES = {
+  light: "github-light",
+  dark: "github-dark",
+} as const;
+
+const HIGHLIGHT_SANITIZE_SCHEMA: SanitizeSchema = {
+  ...defaultSchema,
+  tagNames: [
+    ...(defaultSchema.tagNames ?? []),
+    "figure",
+    "figcaption",
+    "mark",
+  ],
+  attributes: {
+    ...defaultSchema.attributes,
+    figure: [...(defaultSchema.attributes?.figure ?? []), "data*"],
+    figcaption: [...(defaultSchema.attributes?.figcaption ?? []), "data*"],
+    div: [...(defaultSchema.attributes?.div ?? []), "data*"],
+    pre: [...(defaultSchema.attributes?.pre ?? []), "data*", "style"],
+    code: [...(defaultSchema.attributes?.code ?? []), "data*", "style"],
+    span: [...(defaultSchema.attributes?.span ?? []), "data*", "style"],
+    mark: [...(defaultSchema.attributes?.mark ?? []), "data*"],
+  },
+};
+
+const preservedMermaidClasses = new WeakMap<Element, Properties["className"]>();
+
+function visitElements(node: Root | RootContent, visitor: (element: Element) => void) {
+  if (isElement(node)) {
+    visitor(node);
+  }
+  if ("children" in node) {
+    for (const child of node.children) {
+      visitElements(child, visitor);
+    }
+  }
+}
+
+function rehypeSkipMermaidBefore(): Plugin<[], Root> {
+  return function attachSkipMermaidBefore() {
+    return function transform(tree: Root) {
+      visitElements(tree, (element) => {
+        if (element.tagName !== "pre" || element.children.length !== 1) return;
+        const code = element.children[0];
+        if (!isElement(code) || code.tagName !== "code") return;
+        const className = code.properties?.className;
+        if (Array.isArray(className) && className.includes("language-mermaid")) {
+          preservedMermaidClasses.set(code, className);
+          code.properties.className = undefined;
+        }
+      });
+    };
+  };
+}
+
+function rehypeRestoreMermaidAfter(): Plugin<[], Root> {
+  return function attachRestoreMermaidAfter() {
+    return function transform(tree: Root) {
+      visitElements(tree, (element) => {
+        if (element.tagName !== "code") return;
+        const saved = preservedMermaidClasses.get(element);
+        if (saved !== undefined) {
+          element.properties = element.properties ?? {};
+          element.properties.className = saved;
+          preservedMermaidClasses.delete(element);
+        }
+      });
+    };
+  };
+}
+
 /** Parse markdown to sanitized HTML string.
  *  Uses rehype-sanitize to prevent XSS — critical because the output
  *  is rendered downstream via dangerouslySetInnerHTML. */
@@ -115,7 +188,10 @@ export async function renderMarkdown(
   }
 
   const result = await processor
-    .use(rehypeSanitize)
+    .use(rehypeSkipMermaidBefore())
+    .use(rehypePrettyCode, { theme: HIGHLIGHT_THEMES })
+    .use(rehypeRestoreMermaidAfter())
+    .use(rehypeSanitize, HIGHLIGHT_SANITIZE_SCHEMA)
     .use(rehypeStringify)
     .process(md);
   return { html: result.toString(), frontmatter: data };
