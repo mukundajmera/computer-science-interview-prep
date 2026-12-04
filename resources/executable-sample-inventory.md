@@ -277,6 +277,9 @@ Status meanings:
 | `03-hld-concepts/mysql/java/v1-simple/Demo.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/mysql/java/v1-simple/InnoDBEngineSimulator.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/mysql/python/v1-simple/innodb_engine_simulator.py` | tested | Same-language test suite present. |
+| `03-hld-concepts/mysql/java/v2-extended/Demo.java` | tested | Same-language test suite present. |
+| `03-hld-concepts/mysql/java/v2-extended/InnoDBEngineSimulator.java` | tested | Same-language test suite present. |
+| `03-hld-concepts/mysql/python/v2-extended/innodb_engine_simulator.py` | tested | Same-language test suite present. |
 | `03-hld-concepts/network-protocol-evolution/java/src/main/java/network/Frame.java` | illustrative-only | No same-language test suite present. |
 | `03-hld-concepts/network-protocol-evolution/java/src/main/java/network/ProtocolMultiplexer.java` | illustrative-only | No same-language test suite present. |
 | `03-hld-concepts/network-protocol-evolution/java/src/test/java/network/ProtocolMultiplexerTest.java` | illustrative-only | No same-language test suite present. |
