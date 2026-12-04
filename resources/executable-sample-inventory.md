@@ -162,8 +162,12 @@ Status meanings:
 | `03-hld-concepts/dns/python/v3-optimized/dns_resolver.py` | tested | Same-language test suite present. |
 | `03-hld-concepts/dynamodb/java/v1-simple/DynamoAccessPatterns.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/dynamodb/java/v1-simple/SimpleDynamoTable.java` | tested | Same-language test suite present. |
+| `03-hld-concepts/dynamodb/java/v2-extended/SimpleDynamoTable.java` | tested | Same-language test suite present. |
+| `03-hld-concepts/dynamodb/java/v3-optimized/SimpleDynamoTable.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/dynamodb/python/v1-simple/dynamo_access_patterns.py` | tested | Same-language test suite present. |
 | `03-hld-concepts/dynamodb/python/v1-simple/simple_dynamo_table.py` | tested | Same-language test suite present. |
+| `03-hld-concepts/dynamodb/python/v2-extended/simple_dynamo_table.py` | tested | Same-language test suite present. |
+| `03-hld-concepts/dynamodb/python/v3-optimized/simple_dynamo_table.py` | tested | Same-language test suite present. |
 | `03-hld-concepts/elasticsearch/java/v1-simple/SimpleElasticsearchClient.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/elasticsearch/python/v1-simple/simple_elasticsearch_client.py` | tested | Same-language test suite present. |
 | `03-hld-concepts/flink/java/v1-simple/StreamJobSkeleton.java` | tested | Same-language test suite present. |
