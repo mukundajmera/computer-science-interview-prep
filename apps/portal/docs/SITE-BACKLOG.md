@@ -12,7 +12,7 @@
 | SITE-03 | Reading layout: line length, type scale, on-page contents, heading anchors, previous/next | none | SITE-02 | ✅ |
 | SITE-04 | Build-time syntax highlighting (leaves `mermaid` blocks untouched) | D3 | SITE-02 | ✅ |
 | SITE-05 | Mermaid rendering in pages (lazy, themed, source fallback) | D3 | SITE-02, SITE-04 | ✅ |
-| SITE-06 | Full-text search with Pagefind and a Ctrl/Cmd+K dialog | D3 | SITE-02 | 🔜 |
+| SITE-06 | Full-text search with Pagefind and a Ctrl/Cmd+K dialog | D3 | SITE-02 | ✅ |
 | SITE-07 | Mobile pass at 360, 390 and 768 px | none | SITE-03 | ✅ |
 | SITE-08 | Progress export/import and section percentages | none | none | ✅ |
 | SITE-09 | SEO and sharing: sitemap, robots, page metadata, 404 | SITE_URL only for a custom domain | SITE-01 | ✅ |
@@ -66,6 +66,7 @@ Status markers: ✅ complete, 🔜 not started, ⏸️ deferred until a decision
 - The client loads the index from the base path (`<basePath>/pagefind/`) with an import webpack leaves alone; test under the default base path and at the root.
 - Mark the article with `data-pagefind-body` so nav and footer text is not indexed.
 - Ctrl/Cmd+K dialog with snippets and keyboard navigation. Keep the title search only as a fallback loaded when the index is missing (for example in `next dev`), so its route list is no longer embedded in every page.
+- Shipped: `package.json` `postbuild` runs `pagefind --site out`, `scripts/check-static-export.mjs` ignores `out/pagefind/` and excludes `/pagefind/` assets from the per-route JS budget, `MarkdownRenderer` (`src/components/content/MarkdownRenderer.tsx`) marks `<article data-pagefind-body>`, `src/app/layout.tsx` sets `data-base-path` and passes `searchEntries={[]}`, and `SearchBox` (`src/components/layout/SearchBox.tsx`) provides a focus-trapped Ctrl/Cmd+K dialog backed by `search-keys.ts` (`getSearchKeyAction` / `moveActiveResultIndex`) that dynamically loads `${basePath}/pagefind/pagefind.js` with `webpackIgnore: true` and falls back lazily to `/sitemap.xml` / section title search when the Pagefind index is absent. Tests live in `tests/site-search.test.mjs`.
 
 ### SITE-07 Mobile pass
 - Fix horizontal overflow, tap targets under 44 px, and nav/contents reachability at 360, 390 and 768 px. Add a contract test next to the existing accessibility contract test.
