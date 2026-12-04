@@ -433,6 +433,9 @@ class TestEngine(unittest.TestCase):
         self.assertEqual(["x"], ids(self.engine.find("u", {"f": {"$in": ["b"]}})))
         self.assertEqual(1, self.coll().last_scanned)
 
+    def test_last_scanned_starts_at_zero(self):
+        self.assertEqual(0, self.coll().last_scanned)
+
     def test_last_scanned_counts_candidates_not_matches(self):
         self.engine.create_index("u", "age")
         self.assertEqual([], self.engine.find("u", {"age": {"$in": [99]}}))

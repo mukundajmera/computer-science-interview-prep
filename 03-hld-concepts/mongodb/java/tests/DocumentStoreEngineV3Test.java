@@ -609,6 +609,11 @@ public class DocumentStoreEngineV3Test {
     }
 
     @Test
+    public void lastScannedStartsAtZero() {
+        assertEquals(0, users.getLastScanned());
+    }
+
+    @Test
     public void lastScannedCountsCandidatesNotMatches() {
         engine.createIndex("u", "age");
         assertEquals("", find(doc("age", doc("$in", Arrays.asList(99)))));
