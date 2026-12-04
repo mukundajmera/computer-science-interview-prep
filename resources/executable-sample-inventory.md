@@ -17,8 +17,12 @@ Status meanings:
 | `03-hld-concepts/api-design/java/v1-simple/Demo.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/api-design/java/v1-simple/IdempotencyStore.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/api-design/java/v1-simple/VersionedBookingApi.java` | tested | Same-language test suite present. |
+| `03-hld-concepts/api-design/java/v2-extended/VersionedBookingApi.java` | tested | Same-language test suite present. |
+| `03-hld-concepts/api-design/java/v3-optimized/VersionedBookingApi.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/api-design/python/v1-simple/idempotency_store.py` | tested | Same-language test suite present. |
 | `03-hld-concepts/api-design/python/v1-simple/versioned_booking_api.py` | tested | Same-language test suite present. |
+| `03-hld-concepts/api-design/python/v2-extended/versioned_booking_api.py` | tested | Same-language test suite present. |
+| `03-hld-concepts/api-design/python/v3-optimized/versioned_booking_api.py` | tested | Same-language test suite present. |
 | `03-hld-concepts/api-gateway/java/v1-simple/SimpleGateway.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/api-gateway/java/v2/GatewayV2.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/api-gateway/java/v3/GatewayV3.java` | tested | Same-language test suite present. |
