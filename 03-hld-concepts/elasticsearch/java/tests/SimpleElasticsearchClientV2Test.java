@@ -129,4 +129,21 @@ public class SimpleElasticsearchClientV2Test {
         assertEquals(2, client.searchRanked("cache").size());
         assertEquals("cache cache", client.searchRanked("cache").get(0).body);
     }
+
+    @Test
+    public void equalScoresStayInIndexOrderWhateverOrderTheQueryWordsAreMet() {
+        add("0", "x", "alpha");
+        add("1", "x", "beta");
+        add("2", "x", "gamma");
+        assertEquals(Arrays.asList("0", "1", "2"), ids(client.searchRanked("gamma beta alpha")));
+        assertEquals(Arrays.asList("0", "1", "2"), ids(client.searchRanked("beta gamma alpha")));
+    }
+
+    @Test
+    public void punctuationAloneIsNotAWord() {
+        client.index(new Document("1", "!Hi", "x", null));
+        assertTrue(client.searchRanked("!").isEmpty());
+        assertTrue(client.searchRanked("").isEmpty());
+        assertEquals(Arrays.asList("hi"), SimpleElasticsearchClient.tokenize("!Hi"));
+    }
 }

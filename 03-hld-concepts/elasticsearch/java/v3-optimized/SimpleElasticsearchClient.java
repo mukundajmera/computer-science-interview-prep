@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -103,7 +104,7 @@ public class SimpleElasticsearchClient {
      * order the documents were indexed in.
      */
     public List<Document> searchRanked(String query) {
-        Map<Integer, Integer> scores = new HashMap<>();
+        Map<Integer, Integer> scores = new LinkedHashMap<>();
         for (String term : distinctTerms(query)) {
             Map<Integer, Integer> posting = postings.get(term);
             if (posting != null) {
