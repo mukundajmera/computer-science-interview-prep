@@ -46,7 +46,7 @@ class TestUploaderV3(unittest.TestCase):
         self.assertEqual([1], self.u.get_missing_chunks(sid))
         self.u.upload_chunk(sid, 1, PART1)
         self.assertEqual([], self.u.get_missing_chunks(sid))
-        self.assertTrue(self.u.complete_session(sid))
+        self.assertIs(True, self.u.complete_session(sid))
         self.assertEqual(FULL, self.u.get_blob("b"))
         self.assertNotIn(sid, self.u.sessions)
 
@@ -54,13 +54,13 @@ class TestUploaderV3(unittest.TestCase):
         sid = self.start()
         self.u.upload_chunk(sid, 1, PART1)
         self.u.upload_chunk(sid, 0, PART0)
-        self.assertTrue(self.u.complete_session(sid))
+        self.assertIs(True, self.u.complete_session(sid))
         self.assertEqual(FULL, self.u.get_blob("b"))
 
     def test_incomplete_session_does_not_complete(self):
         sid = self.start()
         self.u.upload_chunk(sid, 0, PART0)
-        self.assertFalse(self.u.complete_session(sid))
+        self.assertIs(False, self.u.complete_session(sid))
         self.assertIsNone(self.u.get_blob("b"))
         self.assertIn(sid, self.u.sessions)
 
@@ -182,7 +182,7 @@ class TestUploaderV3(unittest.TestCase):
         self.clock.now = 1180.0
         self.u.upload_chunk(sid, 1, PART1)
         self.clock.now = 1270.0
-        self.assertTrue(self.u.complete_session(sid))
+        self.assertIs(True, self.u.complete_session(sid))
 
     def test_a_rejected_chunk_does_not_restart_the_idle_clock(self):
         sid = self.start()
