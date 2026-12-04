@@ -49,6 +49,10 @@ public final class ConsistentHashShardRouterV3Test {
     private static void routingIsDeterministicAndConsistent() {
         ConsistentHashShardRouter router = makeRouter(1);
         String first = router.getShardForKey("user-123");
+        // Hardcoded expectation pins the md5-based hash itself: with the
+        // test config (3 shards x 100 vnodes) "user-123" routes to shard-c
+        // (byte-identical to the python pin).
+        check("shard-c".equals(first), "user-123 should route to shard-c, got " + first);
         check(first.equals(router.getShardForKey("user-123")), "routing should be consistent");
         // A freshly built identical router agrees (md5, no per-process salt).
         check(first.equals(makeRouter(1).getShardForKey("user-123")),
