@@ -43,8 +43,10 @@ def test_range_query_outside_the_data_is_empty():
     assert CompressedSeries().range_query(0, 1000) == []
 
 def test_every_delta_of_delta_tier_round_trips():
-    # One dod per encoding tier: 7-bit (100), 9-bit (200, -300),
-    # 12-bit (500, -500, 3000, -3000) and 32-bit (100000, -100000).
+    # Tier mapping (encoder windows): 9-bit (100, -100, 200),
+    # 12-bit (-300, 500, -500), 32-bit (3000, -3000, 100000, -100000).
+    # No nonzero dod lands in the 7-bit window (-63..64); dod 0 uses the
+    # 1-bit fast path and is covered by test_equal_deltas_round_trip.
     for d in (100, -100, 200, -300, 500, -500, 3000, -3000, 100000, -100000):
         c = GorillaCompressor()
         for t in (1000, 1015, 1030 + d):
