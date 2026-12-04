@@ -53,6 +53,10 @@ class TestPartitionerV2(unittest.TestCase):
         self.assertEqual(7, partitioner.route("hot"))
         self.assertFalse(partitioner.unpin("hot"))
         self.assertFalse(partitioner.unpin("never-pinned"))
+        partitioner.pin("zero", 0)
+        self.assertIs(True, partitioner.unpin("zero"))
+        self.assertIs(False, partitioner.unpin("zero"))
+        self.assertIs(False, partitioner.unpin("never-pinned"))
         self.assertEqual(0, partitioner.pinned_count())
 
     def test_an_empty_key_can_be_pinned(self):
@@ -90,6 +94,10 @@ class TestPartitionerV2(unittest.TestCase):
             partitioner.pin("k", 8)
         with self.assertRaisesRegex(ValueError, "partition_count must be > 0"):
             DataPartitioner(0)
+        with self.assertRaisesRegex(ValueError, "key must be a string"):
+            partitioner.hash_partition(None)
+        with self.assertRaisesRegex(ValueError, "key must be a string"):
+            partitioner.route(None)
 
     def test_range_partition_still_works(self):
         partitioner = DataPartitioner(3)

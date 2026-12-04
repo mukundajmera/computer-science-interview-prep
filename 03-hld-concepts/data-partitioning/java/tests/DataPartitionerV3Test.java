@@ -117,6 +117,7 @@ public class DataPartitionerV3Test {
         assertEquals("partition out of range", messageOf(() -> partitioner.pin("k", 8)));
         assertEquals("partition out of range", messageOf(() -> partitioner.pin("k", -1)));
         assertEquals("key must be a string", messageOf(() -> partitioner.route(null)));
+        assertEquals("key must be a string", messageOf(() -> partitioner.hashPartition(null)));
     }
 
     @Test
@@ -141,6 +142,8 @@ public class DataPartitionerV3Test {
         assertEquals(0, partitioner.rangePartition(0, List.of(new DataPartitioner.IntRange(0, 0))));
         assertEquals("ranges must not be empty", messageOf(() -> partitioner.rangePartition(1, List.of())));
         assertEquals("ranges must not be empty", messageOf(() -> partitioner.rangePartition(1, null)));
+        assertEquals("range boundaries are invalid", messageOf(() -> partitioner.rangePartition(1,
+            java.util.Arrays.asList(new DataPartitioner.IntRange(0, 5), null))));
         assertEquals("range boundaries are invalid",
             messageOf(() -> partitioner.rangePartition(3, List.of(new DataPartitioner.IntRange(5, 1)))));
         assertEquals("ranges must be ordered and non-overlapping", messageOf(() -> partitioner.rangePartition(50, List.of(
