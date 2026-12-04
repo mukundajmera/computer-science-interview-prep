@@ -32,6 +32,25 @@ public class CachedFeedServiceV2Test {
     }
 
     @Test
+    void testJustBelowCelebrityThresholdStillFansOut() throws InterruptedException {
+        // 9999 followers is one below CELEBRITY_THRESHOLD (10000): a regular
+        // user, so the post is pushed into every follower's cache on write.
+        for (int i = 0; i < 9998; i++) {
+            followRepository.addFollow("user_" + i, "userA");
+        }
+        feedService.follow("userB", "userA");
+        assertEquals(9999, followRepository.getFollowerCount("userA"));
+
+        feedService.createPost("userA", "Just below threshold");
+
+        long maxScore = System.currentTimeMillis() + 10000;
+        for (int i = 0; i < 100 && feedCache.getFeed("userB", maxScore, 10).size() != 1; i++) {
+            Thread.sleep(50);
+        }
+        assertEquals(1, feedCache.getFeed("userB", maxScore, 10).size());
+    }
+
+    @Test
     void testCelebrityThresholdBoundaryNoFanout() throws InterruptedException {
         // Exactly CELEBRITY_THRESHOLD (10000) followers counts as a celebrity:
         // no fan-out on write, the post is fetched dynamically on read. Kills

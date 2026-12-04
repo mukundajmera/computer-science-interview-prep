@@ -43,6 +43,23 @@ class TestCachedFeedService:
         feed_c = self.service.get_feed("userC", None, 10)
         assert len(feed_c) == 1
 
+    def test_just_below_celebrity_threshold_still_fans_out(self):
+        # 9999 followers is one below CELEBRITY_THRESHOLD (10000): a regular
+        # user, so the post is pushed into every follower's cache on write.
+        for i in range(9998):
+            self.follow_repo.add_follow(f"user_{i}", "userA")
+        self.service.follow("userB", "userA")
+        assert self.follow_repo.get_follower_count("userA") == 9999
+
+        self.service.create_post("userA", "Just below threshold")
+
+        max_score = datetime.utcnow().timestamp() * 1000 + 10000
+        for _ in range(100):
+            if len(self.feed_cache.get_feed("userB", max_score, 10)) == 1:
+                break
+            time.sleep(0.05)
+        assert len(self.feed_cache.get_feed("userB", max_score, 10)) == 1
+
     def test_celebrity_threshold_boundary_no_fanout(self):
         # Exactly CELEBRITY_THRESHOLD (10000) followers counts as a celebrity:
         # no fan-out on write, the post is fetched dynamically on read. Kills

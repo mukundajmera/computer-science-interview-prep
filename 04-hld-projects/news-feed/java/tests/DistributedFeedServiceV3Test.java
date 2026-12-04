@@ -43,6 +43,33 @@ public class DistributedFeedServiceV3Test {
     }
 
     @Test
+    void testJustBelowCelebrityThresholdFansOutToAllFollowers() throws InterruptedException {
+        // 9999 followers is one below CELEBRITY_THRESHOLD (10000): a regular
+        // user, so every follower's cache receives the post (not just 1000).
+        for (int i = 0; i < 9999; i++) {
+            followRepository.addFollow("user_" + i, "userA");
+        }
+
+        feedService.createPost("userA", "Just below threshold");
+
+        long maxScore = System.currentTimeMillis() + 10000;
+        int cachedCount = 0;
+        for (int attempt = 0; attempt < 100; attempt++) {
+            cachedCount = 0;
+            for (int i = 0; i < 9999; i++) {
+                if (!feedCache.getFeed("user_" + i, maxScore, 10).isEmpty()) {
+                    cachedCount++;
+                }
+            }
+            if (cachedCount == 9999) {
+                break;
+            }
+            Thread.sleep(50);
+        }
+        assertEquals(9999, cachedCount);
+    }
+
+    @Test
     void testCelebrityThresholdBoundaryHybridFanout() throws InterruptedException {
         // Exactly CELEBRITY_THRESHOLD (10000) followers counts as a celebrity:
         // the post is pushed only to the first 1000 followers (the super-fan
