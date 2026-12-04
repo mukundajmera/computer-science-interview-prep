@@ -352,4 +352,21 @@ public class DynamoDbV3Test {
         assertTrue(t.queryGsi("byc", "x").isEmpty());
         assertTrue(t.queryGsi("byd", "z").isEmpty());
     }
+
+    @Test
+    public void eachIndexReadsItsOwnStore() {
+        t.defineGsi("byc", "c", null);
+        t.putItem("p", "1", m("c", "x", "d", "z"));
+        t.defineGsi("byd", "d", null);
+        assertEquals(Arrays.asList("p/1"), keys(t.queryGsi("byd", "z")));
+        assertTrue(t.queryGsi("byc", "x").isEmpty());
+    }
+
+    @Test
+    public void redefiningAnIndexPicksUpPendingWritesFromTheBaseTable() {
+        t.defineGsi("g", "c", null);
+        t.putItem("p", "1", m("c", "x"));
+        t.defineGsi("g", "c", null);
+        assertEquals(Arrays.asList("p/1"), keys(t.queryGsi("g", "x")));
+    }
 }

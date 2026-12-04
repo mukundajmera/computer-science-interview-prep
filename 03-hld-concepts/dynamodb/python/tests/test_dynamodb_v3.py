@@ -72,6 +72,19 @@ class TestTableV3(unittest.TestCase):
         self.assertEqual([], self.t.query_gsi("byc", "x"))
         self.assertEqual([], self.t.query_gsi("byd", "z"))
 
+    def test_each_index_reads_its_own_store(self):
+        self.t.define_gsi("byc", "c")
+        self.t.put_item("p", "1", {"c": "x", "d": "z"})
+        self.t.define_gsi("byd", "d")
+        self.assertEqual([("p", "1")], self.keys(self.t.query_gsi("byd", "z")))
+        self.assertEqual([], self.t.query_gsi("byc", "x"))
+
+    def test_redefining_an_index_picks_up_pending_writes_from_the_base_table(self):
+        self.t.define_gsi("g", "c")
+        self.t.put_item("p", "1", {"c": "x"})
+        self.t.define_gsi("g", "c")
+        self.assertEqual([("p", "1")], self.keys(self.t.query_gsi("g", "x")))
+
     def keys(self, items):
         return [(i.partition_key, i.sort_key) for i in items]
 
