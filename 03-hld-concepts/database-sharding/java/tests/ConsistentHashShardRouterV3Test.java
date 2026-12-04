@@ -42,6 +42,7 @@ public final class ConsistentHashShardRouterV3Test {
         emptyRingErrorsAndReplicationList();
         replicationWritesToDistinctShardsAndReadsFailOver();
         removeShardReturnsItsDataAndMovesMinimum();
+        underReplicatedRingStillTerminates();
         System.out.println("ConsistentHashShardRouterV3Test passed");
     }
 
@@ -106,6 +107,18 @@ public final class ConsistentHashShardRouterV3Test {
         check("k".equals(router.get("k").get("k")), "read should fail over past the unhealthy replica");
         check(!router.getShardsForReplication("k").contains(replicas.get(0)),
                 "unhealthy shard should be skipped for replication");
+    }
+
+    private static void underReplicatedRingStillTerminates() {
+        // Java-only: with replicationFactor 3, 3 shards and 1 unhealthy, the
+        // ring walk cannot fill the factor but must still terminate (the
+        // wrap-guard break) and return the 2 healthy replicas. Python's walk
+        // has no such guard and would hang, so this is not mirrored there.
+        ConsistentHashShardRouter router = makeRouter(3);
+        router.markShardUnhealthy("shard-b");
+        List<String> replicas = router.getShardsForReplication("key-x");
+        check(replicas.size() == 2, "should return the 2 healthy replicas, got " + replicas);
+        check(!replicas.contains("shard-b"), "unhealthy shard should be skipped");
     }
 
     private static void removeShardReturnsItsDataAndMovesMinimum() {

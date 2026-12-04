@@ -30,10 +30,23 @@ class TestConsistentHashShardRouterV3(unittest.TestCase):
         router = make_router()
         # md5-based hashing: same key, same shard, every process.
         first = router.get_shard_for_key("user-123")
-        self.assertIn(first, ("shard-a", "shard-b", "shard-c"))
+        # Hardcoded expectation pins the md5-based hash itself: with the
+        # test config (3 shards x 100 vnodes) "user-123" routes to shard-c.
+        self.assertEqual(first, "shard-c")
         self.assertEqual(router.get_shard_for_key("user-123"), first)
         # A freshly built identical router agrees (no per-process randomness).
         self.assertEqual(make_router().get_shard_for_key("user-123"), first)
+
+    def test_key_past_last_vnode_wraps_to_first_ring_entry(self):
+        router = make_router()
+        # "probe-1999" hashes to 4291547884, past the highest vnode position
+        # (4290391824) in this config, so routing must wrap to the ring's
+        # first entry (shard-c). Deleting the wrap dies with IndexError.
+        self.assertEqual(router._hash("probe-1999"), 4291547884)
+        self.assertGreater(router._hash("probe-1999"), max(router.ring.keys()))
+        first_entry = router.ring[min(router.ring.keys())]
+        self.assertEqual(first_entry.shard_id, "shard-c")
+        self.assertEqual(router.get_shard_for_key("probe-1999"), "shard-c")
 
     def test_add_duplicate_and_remove_unknown_raise(self):
         router = make_router()
