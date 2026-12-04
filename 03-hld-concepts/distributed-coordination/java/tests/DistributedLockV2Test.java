@@ -331,47 +331,52 @@ public class DistributedLockV2Test {
         lock.release();
     }
 
-    private static long heartbeatThreads() {
-        long n = 0;
+    private static java.util.Set<Thread> heartbeatThreads() {
+        java.util.Set<Thread> found = new java.util.HashSet<>();
         for (Thread t : Thread.getAllStackTraces().keySet()) {
             if (t.isAlive() && t.isDaemon() && t.getName().startsWith("Thread-")) {
-                n++;
+                found.add(t);
             }
         }
-        return n;
+        return found;
     }
 
-    private static boolean waitForHeartbeatThreads(long expected) {
-        for (int i = 0; i < 50; i++) {
-            if (heartbeatThreads() == expected) {
+    /** Waits up to 10 seconds for the number of live heartbeat threads that were not in {@code before}. */
+    private static boolean waitForNewThreads(java.util.Set<Thread> before, int expected) {
+        for (int i = 0; i < 100; i++) {
+            java.util.Set<Thread> now = heartbeatThreads();
+            now.removeAll(before);
+            if (now.size() == expected) {
                 return true;
             }
-            sleep(50);
+            sleep(100);
         }
-        return heartbeatThreads() == expected;
+        java.util.Set<Thread> now = heartbeatThreads();
+        now.removeAll(before);
+        return now.size() == expected;
     }
 
     @Test
     @DisplayName("release stops the heartbeat thread")
     void releaseStopsHeartbeatThread() {
-        long before = heartbeatThreads();
+        java.util.Set<Thread> before = heartbeatThreads();
         DistributedLock lock = new DistributedLock(new DistributedLock.LockServer(), "r", 5000, 100);
         lock.acquire(false, null);
-        assertTrue(waitForHeartbeatThreads(before + 1), "threads " + heartbeatThreads());
+        assertTrue(waitForNewThreads(before, 1));
         assertTrue(lock.release());
-        assertTrue(waitForHeartbeatThreads(before), "threads " + heartbeatThreads());
+        assertTrue(waitForNewThreads(before, 0));
     }
 
     @Test
     @DisplayName("a reacquire stops the previous heartbeat thread")
     void reacquireStopsPreviousThread() {
-        long before = heartbeatThreads();
+        java.util.Set<Thread> before = heartbeatThreads();
         DistributedLock lock = new DistributedLock(new DistributedLock.LockServer(), "r", 5000, 100);
         lock.acquire(false, null);
         lock.acquire(false, null);
-        assertTrue(waitForHeartbeatThreads(before + 1), "threads " + heartbeatThreads());
+        assertTrue(waitForNewThreads(before, 1));
         lock.release();
-        assertTrue(waitForHeartbeatThreads(before), "threads " + heartbeatThreads());
+        assertTrue(waitForNewThreads(before, 0));
     }
 
     @Test
@@ -413,5 +418,20 @@ public class DistributedLockV2Test {
         assertTrue(getTokenFromAnotherThread(lock));
         assertFalse(lock.release());
         assertTrue(getTokenFromAnotherThread(lock));
+    }
+
+    @Test
+    @DisplayName("FencedStore methods are synchronized")
+    void fencedStoreSynchronized() throws Exception {
+        for (String name : new String[] {"write", "read", "highestToken"}) {
+            boolean found = false;
+            for (java.lang.reflect.Method m : DistributedLock.FencedStore.class.getDeclaredMethods()) {
+                if (m.getName().equals(name)) {
+                    found = true;
+                    assertTrue(java.lang.reflect.Modifier.isSynchronized(m.getModifiers()), name);
+                }
+            }
+            assertTrue(found, name);
+        }
     }
 }

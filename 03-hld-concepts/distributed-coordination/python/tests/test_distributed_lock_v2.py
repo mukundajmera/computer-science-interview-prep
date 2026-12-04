@@ -176,6 +176,76 @@ class CountingServer(LockServer):
         return super().acquire(lock_name, client_id, ttl)
 
 
+class SpyLock:
+    """Wraps a real lock and counts how many times it is entered."""
+
+    def __init__(self, inner):
+        self._inner = inner
+        self.entries = 0
+
+    def __enter__(self):
+        self.entries += 1
+        return self._inner.__enter__()
+
+    def __exit__(self, *exc):
+        return self._inner.__exit__(*exc)
+
+
+class RenewCountingServer(LockServer):
+    def __init__(self):
+        super().__init__()
+        self.renew_calls = 0
+
+    def renew(self, lock_name, client_id, ttl, token):
+        self.renew_calls += 1
+        return super().renew(lock_name, client_id, ttl, token)
+
+
+class TestLocksAreUsedV2(unittest.TestCase):
+    """Each shared-state method must run under its lock. A spy lock counts the entries."""
+
+    def test_fenced_store_methods_take_the_lock(self):
+        store = FencedStore()
+        spy = SpyLock(store._lock)
+        store._lock = spy
+        store.write("k", 1, "v")
+        self.assertEqual(1, spy.entries)
+        store.read("k")
+        self.assertEqual(2, spy.entries)
+        store.highest_token("k")
+        self.assertEqual(3, spy.entries)
+
+    def test_lock_server_methods_take_the_lock(self):
+        server = LockServer()
+        spy = SpyLock(server._lock)
+        server._lock = spy
+        token = server.acquire("r", "a", 5)
+        self.assertEqual(1, spy.entries)
+        server.renew("r", "a", 5, token)
+        self.assertEqual(2, spy.entries)
+        server.release("r", "a", token)
+        self.assertEqual(3, spy.entries)
+
+    def test_client_acquire_and_release_take_the_local_lock(self):
+        lock = DistributedLock(LockServer(), "r", ttl=5, heartbeat_interval=60)
+        spy = SpyLock(lock._lock)
+        lock._lock = spy
+        lock.acquire(blocking=False)
+        self.assertEqual(1, spy.entries)
+        lock.release()
+        self.assertEqual(2, spy.entries)
+
+    def test_heartbeat_takes_the_local_lock_on_every_beat(self):
+        lock = DistributedLock(LockServer(), "r", ttl=5, heartbeat_interval=0.1)
+        spy = SpyLock(lock._lock)
+        lock._lock = spy
+        lock.acquire(blocking=False)
+        time.sleep(0.55)
+        beats = spy.entries - 1
+        lock.release()
+        self.assertGreaterEqual(beats, 3)
+
+
 class TestHeartbeatAndTimeoutV2(unittest.TestCase):
     """These use the real clock with short intervals, so they depend on thread scheduling."""
 
@@ -271,6 +341,43 @@ class TestHeartbeatAndTimeoutV2(unittest.TestCase):
         self.assertEqual(second, lock.token)
         lock.release()
 
+
+    def test_reacquire_after_release_keeps_the_heartbeat_running(self):
+        server = LockServer()
+        lock = DistributedLock(server, "r", ttl=0.4, heartbeat_interval=0.1)
+        lock.acquire(blocking=False)
+        lock.release()
+        token = lock.acquire(blocking=False)
+        time.sleep(1.0)
+        self.assertEqual(token, lock.token)
+        self.assertIsNone(server.acquire("r", "other", 5))
+        lock.release()
+
+    def test_release_stops_a_sleeping_heartbeat_before_it_returns(self):
+        server = LockServer()
+        lock = DistributedLock(server, "r", ttl=5, heartbeat_interval=60)
+        lock.acquire(blocking=False)
+        thread = lock._heartbeat_thread
+        self.assertIs(True, lock.release())
+        self.assertFalse(thread.is_alive())
+
+    def test_heartbeat_renews_about_every_interval(self):
+        server = RenewCountingServer()
+        lock = DistributedLock(server, "r", ttl=5, heartbeat_interval=0.1)
+        lock.acquire(blocking=False)
+        time.sleep(1.0)
+        lock.release()
+        self.assertGreaterEqual(server.renew_calls, 6)
+        self.assertLessEqual(server.renew_calls, 11)
+
+    def test_heartbeat_waits_the_whole_interval_between_renews(self):
+        server = RenewCountingServer()
+        lock = DistributedLock(server, "r", ttl=5, heartbeat_interval=0.3)
+        lock.acquire(blocking=False)
+        time.sleep(1.4)
+        lock.release()
+        self.assertGreaterEqual(server.renew_calls, 3)
+        self.assertLessEqual(server.renew_calls, 5)
 
 if __name__ == "__main__":
     unittest.main()
