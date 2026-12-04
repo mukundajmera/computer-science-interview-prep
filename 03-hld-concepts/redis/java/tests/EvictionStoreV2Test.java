@@ -3,7 +3,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import v2.EvictionStore;
 
-public class EvictionStoreTest {
+public class EvictionStoreV2Test {
     @Test
     public void testAllkeysLru() {
         EvictionStore store = new EvictionStore(2, "allkeys-lru");
