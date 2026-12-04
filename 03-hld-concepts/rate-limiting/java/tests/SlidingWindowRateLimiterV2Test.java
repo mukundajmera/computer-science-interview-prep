@@ -110,10 +110,12 @@ public class SlidingWindowRateLimiterV2Test {
             limiter.tryAcquire("u");
         }
         check(!limiter.tryAcquire("u").isAllowed(), "full before expiry");
-        ageWindow(limiter, "u", 25000); // both windows are over
+        ageWindow(limiter, "u", 15000); // next call slides once: previous holds 3
+        check(limiter.tryAcquire("u").isAllowed(), "allowed after one slide");
+        ageWindow(limiter, "u", 30000); // both windows are over now
         SlidingWindowRateLimiter.RateLimitResult fresh = limiter.tryAcquire("u");
         check(fresh.isAllowed(), "allowed after both windows expired");
-        checkEquals(2, fresh.getRemaining(), "full capacity again");
+        checkEquals(2, fresh.getRemaining(), "prevCount reset to 0, not 3");
     }
 
     private static void limitOfOneRejectsAtCountEqualToLimit() {

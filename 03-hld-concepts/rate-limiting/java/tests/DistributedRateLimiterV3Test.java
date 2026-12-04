@@ -86,12 +86,18 @@ public class DistributedRateLimiterV3Test {
     private static void usersAndTiersAreCountedSeparately() throws Exception {
         awaitMidWindow();
         DistributedRateLimiter limiter = newLimiter();
-        limiter.addTier(new DistributedRateLimiter.TierConfig("tiny", 1, 60, 0));
-        check(limiter.checkRateLimit("alice", "tiny").isAllowed(), "alice first");
-        check(!limiter.checkRateLimit("alice", "tiny").isAllowed(), "alice second");
-        check(limiter.checkRateLimit("bob", "tiny").isAllowed(), "bob has his own counter");
-        check(limiter.checkRateLimit("alice", "premium").isAllowed(),
-                "same user on another tier uses a different key");
+        // Both tiers allow five requests per window, so a user counter key
+        // that dropped the tier would reject alice's sixth request overall.
+        limiter.addTier(new DistributedRateLimiter.TierConfig("a", 5, 60, 0));
+        limiter.addTier(new DistributedRateLimiter.TierConfig("b", 5, 60, 0));
+        for (int i = 0; i < 3; i++) {
+            check(limiter.checkRateLimit("alice", "a").isAllowed(), "alice on a " + i);
+        }
+        check(limiter.checkRateLimit("bob", "a").isAllowed(), "bob has his own counter");
+        for (int i = 0; i < 3; i++) {
+            check(limiter.checkRateLimit("alice", "b").isAllowed(),
+                    "same user on another tier uses a different key " + i);
+        }
         limiter.shutdown();
     }
 
@@ -222,9 +228,13 @@ public class DistributedRateLimiterV3Test {
         DistributedRateLimiter.IncrementResult first = store.increment("k", 100);
         checkEquals(1L, first.count, "first increment");
         check(first.ttlMs > 0 && first.ttlMs <= 100, "ttl within the window: " + first.ttlMs);
-        checkEquals(2L, store.increment("k", 100).count, "second increment");
+        DistributedRateLimiter.IncrementResult second = store.increment("k", 100);
+        checkEquals(2L, second.count, "second increment");
+        check(second.ttlMs <= 100, "ttl never exceeds the window: " + second.ttlMs);
+        Thread.sleep(25); // ttl must shrink by roughly the elapsed time
+        check(store.increment("k", 100).ttlMs <= 80, "ttl decreases as the window ages");
         checkEquals(1L, store.increment("other", 100).count, "keys are independent");
-        checkEquals(2L, store.getCount("k"), "getCount");
+        checkEquals(3L, store.getCount("k"), "getCount");
         Thread.sleep(250); // well past the 100ms window
         checkEquals(1L, store.increment("k", 100).count, "expired key restarts at 1");
     }

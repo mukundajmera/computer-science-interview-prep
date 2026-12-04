@@ -95,10 +95,12 @@ class TestSlidingWindowRateLimiterV2(unittest.TestCase):
         for _ in range(3):
             limiter.try_acquire("u")
         self.assertFalse(limiter.try_acquire("u").allowed)
-        self.clock.advance(20)  # both windows are over
+        self.clock.advance(15)
+        self.assertTrue(limiter.try_acquire("u").allowed)  # slides once: prev=3
+        self.clock.advance(30)  # both windows are over
         fresh = limiter.try_acquire("u")
         self.assertTrue(fresh.allowed)
-        self.assertEqual(fresh.remaining, 2)
+        self.assertEqual(fresh.remaining, 2)  # prev_count reset to 0, not 3
 
     def test_limit_of_one_rejects_when_weighted_count_equals_limit(self):
         # The check is weighted_count < max, so a count equal to the limit

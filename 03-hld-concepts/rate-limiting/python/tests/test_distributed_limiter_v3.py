@@ -64,12 +64,16 @@ class TestDistributedRateLimiterV3(unittest.TestCase):
         self.assertEqual(decisions[0].retry_after_ms, 0)
 
     def test_users_and_tiers_are_counted_separately(self):
-        self.limiter.add_tier(TierConfig("tiny", 1, 60))
-        self.assertTrue(self.limiter.check_rate_limit("alice", "tiny").allowed)
-        self.assertFalse(self.limiter.check_rate_limit("alice", "tiny").allowed)
-        self.assertTrue(self.limiter.check_rate_limit("bob", "tiny").allowed)
+        # Both tiers allow five requests per window, so a user counter key
+        # that dropped the tier would reject alice's sixth request overall.
+        self.limiter.add_tier(TierConfig("a", 5, 60))
+        self.limiter.add_tier(TierConfig("b", 5, 60))
+        for _ in range(3):
+            self.assertTrue(self.limiter.check_rate_limit("alice", "a").allowed)
+        self.assertTrue(self.limiter.check_rate_limit("bob", "a").allowed)
         # Same user on another tier uses a different counter key.
-        self.assertTrue(self.limiter.check_rate_limit("alice", "premium").allowed)
+        for _ in range(3):
+            self.assertTrue(self.limiter.check_rate_limit("alice", "b").allowed)
 
     def test_default_tiers_carry_expected_limits(self):
         limits = {name: self.limiter.check_rate_limit("u", name).limit
