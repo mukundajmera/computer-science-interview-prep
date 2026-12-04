@@ -84,8 +84,14 @@ Status meanings:
 | `03-hld-concepts/contention-control/python/v2-realistic/contention_policy_coordinator.py` | tested | Same-language test suite present. |
 | `03-hld-concepts/contention-control/python/v3-production/distributed_contention_coordinator.py` | tested | Same-language test suite present. |
 | `03-hld-concepts/data-partitioning/java/v1-simple/DataPartitioner.java` | tested | Same-language test suite present. |
+| `03-hld-concepts/data-partitioning/java/v2-extended/DataPartitioner.java` | tested | Same-language test suite present. |
+| `03-hld-concepts/data-partitioning/java/v3-optimized/DataPartitioner.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/data-partitioning/java/v1-simple/Demo.java` | tested | Same-language test suite present. |
+| `03-hld-concepts/data-partitioning/java/v2-extended/Demo.java` | tested | Same-language test suite present. |
+| `03-hld-concepts/data-partitioning/java/v3-optimized/Demo.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/data-partitioning/python/v1-simple/partitioner.py` | tested | Same-language test suite present. |
+| `03-hld-concepts/data-partitioning/python/v2-extended/partitioner.py` | tested | Same-language test suite present. |
+| `03-hld-concepts/data-partitioning/python/v3-optimized/partitioner.py` | tested | Same-language test suite present. |
 | `03-hld-concepts/database-isolation-levels/java/src/main/java/com/sysdesign/databaseisolationlevels/MvccTransactionEngine.java` | illustrative-only | No same-language test suite present. |
 | `03-hld-concepts/database-isolation-levels/java/src/test/java/com/sysdesign/databaseisolationlevels/MvccTransactionEngineTest.java` | illustrative-only | No same-language test suite present. |
 | `03-hld-concepts/database-isolation-levels/python/mvcc/mvcc_transaction_engine.py` | tested | Same-language test suite present. |
