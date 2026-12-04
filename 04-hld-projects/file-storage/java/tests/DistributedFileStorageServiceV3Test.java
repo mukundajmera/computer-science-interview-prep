@@ -16,7 +16,11 @@ public class DistributedFileStorageServiceV3Test {
         String nearest = "us";
         String userRegion = "us";
         List<String> targets = new ArrayList<>();
-        public String determineRegion(String userId) { return userRegion; }
+        final List<String> determineRegionCalls = new ArrayList<>();
+        public String determineRegion(String userId) {
+            determineRegionCalls.add(userId);
+            return userRegion;
+        }
         public String getNearestRegion(String clientIp) { return nearest; }
         public List<String> getReplicationTargets(String primaryRegion) { return targets; }
     }
@@ -44,11 +48,12 @@ public class DistributedFileStorageServiceV3Test {
     static class FakeEventBus implements EventBus {
         final List<String> topics = new ArrayList<>();
         final List<FileEvent> events = new ArrayList<>();
+        final Map<String, EventHandler> handlers = new HashMap<>();
         public void publish(String topic, FileEvent event) {
             topics.add(topic);
             events.add(event);
         }
-        public void subscribe(String topic, EventHandler handler) {}
+        public void subscribe(String topic, EventHandler handler) { handlers.put(topic, handler); }
     }
 
     private static DistributedFileStorageService service(FakeGeoRouter geo, FakeReplicator repl,
@@ -129,15 +134,18 @@ public class DistributedFileStorageServiceV3Test {
         assertEquals(1, version.getVersionNumber());
         assertEquals(String.valueOf(java.util.Arrays.hashCode(content)), version.getChecksum());
         assertEquals(1, bus.events.size());
-        assertEquals(FileEvent.EventType.FILE_UPLOADED, bus.events.get(0).getType());
+        FileEvent event = bus.events.get(0);
+        assertEquals(FileEvent.EventType.FILE_UPLOADED, event.getType());
+        assertEquals("u1", event.getUserId());
+        assertEquals("us", event.getRegion());
         assertEquals(Arrays.asList("upload:u1:a.txt"), lock.released);
     }
 
     // 6. updateFile currently fetches the current version from a placeholder that
     //    returns null, so any update throws a NullPointerException before the
-    //    checksum check; the lock is still released (pinned current behavior;
-    //    the placeholder is a known gap; update this test when getCurrentVersion
-    //    is implemented).
+    //    checksum check; the lock is still released. The NPE is a known defect
+    //    (the placeholder getCurrentVersion returns null), pinned as current
+    //    behavior; update this test when getCurrentVersion is implemented.
     @Test
     public void updateFileThrowsOnPlaceholderVersionAndReleasesLock() {
         FakeLock lock = new FakeLock();
@@ -161,6 +169,7 @@ public class DistributedFileStorageServiceV3Test {
 
         ShareResult result = svc.shareFile("f1", "owner", "friend", SharePermission.VIEW);
 
+        assertEquals(Arrays.asList("friend"), geo.determineRegionCalls);
         assertEquals(Arrays.asList("meta:f1:us->eu", "blob:f1:us->eu"), repl.calls);
         assertEquals(1, bus.events.size());
         FileEvent event = bus.events.get(0);
@@ -240,5 +249,33 @@ public class DistributedFileStorageServiceV3Test {
             Thread.sleep(10);
         }
         assertEquals(Arrays.asList("blob:" + version.getFileId() + ":us->eu"), repl.calls);
+    }
+
+    // 12. MERGE_VERSIONS and MANUAL_RESOLUTION resolve to the first conflicting
+    //     version (pinned current behavior of both branches).
+    @Test
+    public void mergeAndManualResolutionReturnFirstVersion() {
+        ConflictResolver resolver = new ConflictResolver();
+        List<FileVersion> conflicts = Arrays.asList(version(1, 100L), version(2, 300L));
+        assertEquals(1, resolver.resolveConflict(conflicts,
+            ConflictResolver.ResolutionStrategy.MERGE_VERSIONS).getVersionNumber());
+        assertEquals(1, resolver.resolveConflict(conflicts,
+            ConflictResolver.ResolutionStrategy.MANUAL_RESOLUTION).getVersionNumber());
+    }
+
+    // 13. A remote FILE_UPLOADED event pulls the blob from the event's region into
+    //     the local region (the subscribed handler is invoked directly).
+    @Test
+    public void remoteFileUploadedEventPullsBlobFromSourceRegion() {
+        FakeReplicator repl = new FakeReplicator();
+        FakeEventBus bus = new FakeEventBus();
+        service(new FakeGeoRouter(), repl, new FakeLock(), bus);
+
+        EventHandler handler = bus.handlers.get("file-events");
+        assertTrue(handler != null);
+        handler.handle(new FileEvent(FileEvent.EventType.FILE_UPLOADED, "f9", "u2", "eu",
+            new HashMap<>()));
+
+        assertEquals(Arrays.asList("blob:f9:eu->us"), repl.calls);
     }
 }

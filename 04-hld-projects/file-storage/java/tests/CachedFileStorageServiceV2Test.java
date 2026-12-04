@@ -166,13 +166,15 @@ public class CachedFileStorageServiceV2Test {
         MapMetadataRepository repo = new MapMetadataRepository();
         MapCache cache = new MapCache();
         FakeChunkManager chunks = new FakeChunkManager();
-        chunks.status = new ChunkStatus("upload-1", Arrays.asList(1, 2), new ArrayList<>(), 1234L, 1234L);
+        chunks.status = new ChunkStatus("upload-1", Arrays.asList(1, 2), new ArrayList<>(), 1234L, 999L);
         CachedFileStorageService svc = service(repo, cache, new FakeCdn(), chunks);
 
         FileMetadataCache stored = svc.completeChunkedUpload("upload-1", "report.pdf", "u1", "folder-1");
 
         assertEquals(Arrays.asList("upload-1"), chunks.completed);
         assertEquals("report.pdf", stored.getFileName());
+        // Stored size must come from the upload's total size, not the uploaded size
+        // (they differ in the fake status on purpose).
         assertEquals(1234L, stored.getSize());
         assertEquals("application/pdf", stored.getContentType());
         assertSame(stored, repo.findById("upload-1"));
@@ -180,6 +182,9 @@ public class CachedFileStorageServiceV2Test {
         assertEquals(0, repo.replicaReads);
 
         assertEquals("image/jpeg", svc.completeChunkedUpload("upload-1", "photo.jpg", "u1", "folder-1").getContentType());
+        assertEquals("image/jpeg", svc.completeChunkedUpload("upload-1", "photo.jpeg", "u1", "folder-1").getContentType());
+        assertEquals("image/png", svc.completeChunkedUpload("upload-1", "image.png", "u1", "folder-1").getContentType());
+        assertEquals("video/mp4", svc.completeChunkedUpload("upload-1", "clip.mp4", "u1", "folder-1").getContentType());
         assertEquals("text/plain", svc.completeChunkedUpload("upload-1", "notes.txt", "u1", "folder-1").getContentType());
         FileMetadataCache unknownType = svc.completeChunkedUpload("upload-1", "archive.xyz", "u1", "folder-1");
         assertEquals("application/octet-stream", unknownType.getContentType());
@@ -218,6 +223,8 @@ public class CachedFileStorageServiceV2Test {
         assertEquals(Arrays.asList("f1:3600"), cdn.signed);
         assertTrue(response.getExpiresAt() >= before + 3600_000L
             && response.getExpiresAt() <= after + 3600_000L);
+        assertEquals("text/plain", response.getHeaders().get("Content-Type"));
+        assertEquals("attachment; filename=\"f.txt\"", response.getHeaders().get("Content-Disposition"));
     }
 
     // 9. listFiles reads from the read replica, not the primary.
