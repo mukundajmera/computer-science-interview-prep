@@ -44,16 +44,18 @@ public class SimpleDynamoTable {
 
     private final Map<String, Map<String, Item>> table = new HashMap<>();
     private final Map<String, GsiDefinition> indexes = new HashMap<>();
-    private final Map<String, Item> gsiItems = new HashMap<>();
+    private final Map<String, Map<String, Item>> gsiItems = new HashMap<>();
     private final java.util.ArrayDeque<Object[]> gsiPending = new java.util.ArrayDeque<>();
 
     public void defineGsi(String name, String partitionAttr, String sortAttr) {
         indexes.put(name, new GsiDefinition(name, partitionAttr, sortAttr));
+        Map<String, Item> applied = new HashMap<>();
         for (Map<String, Item> partition : table.values()) {
             for (Item item : partition.values()) {
-                gsiItems.putIfAbsent(gsiKey(item.partitionKey, item.sortKey), item);
+                applied.put(gsiKey(item.partitionKey, item.sortKey), item);
             }
         }
+        gsiItems.put(name, applied);
     }
 
     /** How many writes the index has not seen yet. */
@@ -67,10 +69,12 @@ public class SimpleDynamoTable {
         for (int i = 0; i < count; i++) {
             Object[] update = gsiPending.removeFirst();
             String key = (String) update[0];
-            if (update[1] == null) {
-                gsiItems.remove(key);
-            } else {
-                gsiItems.put(key, (Item) update[1]);
+            for (Map<String, Item> applied : gsiItems.values()) {
+                if (update[1] == null) {
+                    applied.remove(key);
+                } else {
+                    applied.put(key, (Item) update[1]);
+                }
             }
         }
         return count;
@@ -153,7 +157,7 @@ public class SimpleDynamoTable {
             return new ArrayList<>();
         }
         List<Item> results = new ArrayList<>();
-        for (Item item : gsiItems.values()) {
+        for (Item item : gsiItems.get(indexName).values()) {
             Object gsiPk = item.attributes.get(definition.partitionAttr);
             if (partitionValue.equals(gsiPk)) {
                 results.add(item);

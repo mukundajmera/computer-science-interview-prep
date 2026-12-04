@@ -29,6 +29,49 @@ class TestTableV3(unittest.TestCase):
         with self.assertRaises(Exception):
             definition.name = "h"
 
+    def test_sort_attribute_compares_as_text(self):
+        # Pinned as current behavior: the sort attribute is compared as a string, so 10 sorts before 9.
+        self.t.define_gsi("g", "u", "n")
+        self.t.put_item("p", "1", {"u": "a", "n": 9})
+        self.t.put_item("p", "2", {"u": "a", "n": 10})
+        self.t.apply_gsi_updates()
+        self.assertEqual([("p", "2"), ("p", "1")], self.keys(self.t.query_gsi("g", "a")))
+
+    def test_defining_a_second_index_leaves_the_first_index_unchanged(self):
+        self.t.define_gsi("byc", "c")
+        self.t.put_item("p", "1", {"c": "x"})
+        self.t.apply_gsi_updates()
+        self.t.put_item("p", "1", {"c": "y"})
+        self.t.define_gsi("byd", "d")
+        self.assertEqual([("p", "1")], self.keys(self.t.query_gsi("byc", "x")))
+        self.assertEqual([], self.t.query_gsi("byc", "y"))
+        self.assertEqual(1, self.t.pending_gsi_updates())
+
+    def test_a_new_index_starts_from_the_base_table(self):
+        self.t.put_item("p", "1", {"c": "y"})
+        self.t.define_gsi("byc", "c")
+        self.assertEqual([("p", "1")], self.keys(self.t.query_gsi("byc", "y")))
+
+    def test_redefining_an_index_rebuilds_it_from_the_base_table(self):
+        self.t.define_gsi("g", "c")
+        self.t.put_item("p", "1", {"c": "x", "d": "z"})
+        self.t.apply_gsi_updates()
+        self.t.define_gsi("g", "d")
+        self.assertEqual([], self.t.query_gsi("g", "x"))
+        self.assertEqual([("p", "1")], self.keys(self.t.query_gsi("g", "z")))
+
+    def test_every_index_receives_applied_updates(self):
+        self.t.define_gsi("byc", "c")
+        self.t.define_gsi("byd", "d")
+        self.t.put_item("p", "1", {"c": "x", "d": "z"})
+        self.t.apply_gsi_updates()
+        self.assertEqual(1, len(self.t.query_gsi("byc", "x")))
+        self.assertEqual(1, len(self.t.query_gsi("byd", "z")))
+        self.t.delete_item("p", "1")
+        self.t.apply_gsi_updates()
+        self.assertEqual([], self.t.query_gsi("byc", "x"))
+        self.assertEqual([], self.t.query_gsi("byd", "z"))
+
     def keys(self, items):
         return [(i.partition_key, i.sort_key) for i in items]
 

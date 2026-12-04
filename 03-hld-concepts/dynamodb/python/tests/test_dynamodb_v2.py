@@ -30,6 +30,14 @@ class TestTableV2(unittest.TestCase):
         with self.assertRaises(Exception):
             definition.name = "h"
 
+    def test_sort_attribute_compares_as_text(self):
+        # Pinned as current behavior: the sort attribute is compared as a string, so 10 sorts before 9.
+        self.t.define_gsi("g", "u", "n")
+        self.t.put_item("p", "1", {"u": "a", "n": 9})
+        self.t.put_item("p", "2", {"u": "a", "n": 10})
+
+        self.assertEqual([("p", "2"), ("p", "1")], self.keys(self.t.query_gsi("g", "a")))
+
     def keys(self, items):
         return [(i.partition_key, i.sort_key) for i in items]
 

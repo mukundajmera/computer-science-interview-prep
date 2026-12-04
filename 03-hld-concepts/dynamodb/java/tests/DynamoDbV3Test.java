@@ -299,4 +299,57 @@ public class DynamoDbV3Test {
         assertEquals(1, t.scan(5, 0).size());
         assertEquals(1, t.queryRange("p", "0", "9").size());
     }
+
+    @Test
+    public void sortAttributeComparesAsText() {
+        // Pinned as current behavior: the sort attribute is compared as a string, so 10 sorts before 9.
+        t.defineGsi("g", "u", "n");
+        t.putItem("p", "1", m("u", "a", "n", 9));
+        t.putItem("p", "2", m("u", "a", "n", 10));
+        t.applyGsiUpdates();
+        assertEquals(Arrays.asList("p/2", "p/1"), keys(t.queryGsi("g", "a")));
+    }
+
+    @Test
+    public void definingASecondIndexLeavesTheFirstIndexUnchanged() {
+        t.defineGsi("byc", "c", null);
+        t.putItem("p", "1", m("c", "x"));
+        t.applyGsiUpdates();
+        t.putItem("p", "1", m("c", "y"));
+        t.defineGsi("byd", "d", null);
+        assertEquals(Arrays.asList("p/1"), keys(t.queryGsi("byc", "x")));
+        assertTrue(t.queryGsi("byc", "y").isEmpty());
+        assertEquals(1, t.pendingGsiUpdates());
+    }
+
+    @Test
+    public void aNewIndexStartsFromTheBaseTable() {
+        t.putItem("p", "1", m("c", "y"));
+        t.defineGsi("byc", "c", null);
+        assertEquals(Arrays.asList("p/1"), keys(t.queryGsi("byc", "y")));
+    }
+
+    @Test
+    public void redefiningAnIndexRebuildsItFromTheBaseTable() {
+        t.defineGsi("g", "c", null);
+        t.putItem("p", "1", m("c", "x", "d", "z"));
+        t.applyGsiUpdates();
+        t.defineGsi("g", "d", null);
+        assertTrue(t.queryGsi("g", "x").isEmpty());
+        assertEquals(Arrays.asList("p/1"), keys(t.queryGsi("g", "z")));
+    }
+
+    @Test
+    public void everyIndexReceivesAppliedUpdates() {
+        t.defineGsi("byc", "c", null);
+        t.defineGsi("byd", "d", null);
+        t.putItem("p", "1", m("c", "x", "d", "z"));
+        t.applyGsiUpdates();
+        assertEquals(1, t.queryGsi("byc", "x").size());
+        assertEquals(1, t.queryGsi("byd", "z").size());
+        t.deleteItem("p", "1");
+        t.applyGsiUpdates();
+        assertTrue(t.queryGsi("byc", "x").isEmpty());
+        assertTrue(t.queryGsi("byd", "z").isEmpty());
+    }
 }

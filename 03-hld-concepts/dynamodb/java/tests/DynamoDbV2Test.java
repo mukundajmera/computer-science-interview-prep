@@ -175,4 +175,13 @@ public class DynamoDbV2Test {
         assertTrue(t.queryGsi("g", "u").isEmpty());
         assertEquals(Arrays.asList("p/1"), keys(t.queryGsi("g", "w")));
     }
+
+    @Test
+    public void sortAttributeComparesAsText() {
+        // Pinned as current behavior: the sort attribute is compared as a string, so 10 sorts before 9.
+        t.defineGsi("g", "u", "n");
+        t.putItem("p", "1", m("u", "a", "n", 9));
+        t.putItem("p", "2", m("u", "a", "n", 10));
+        assertEquals(Arrays.asList("p/2", "p/1"), keys(t.queryGsi("g", "a")));
+    }
 }

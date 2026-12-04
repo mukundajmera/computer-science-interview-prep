@@ -31,14 +31,16 @@ class SimpleDynamoTable:
     def __init__(self) -> None:
         self._table: Dict[str, Dict[str, Item]] = {}
         self._indexes: Dict[str, GsiDefinition] = {}
-        self._gsi_items: Dict[Tuple[str, str], Item] = {}
+        self._gsi_items: Dict[str, Dict[Tuple[str, str], Item]] = {}
         self._gsi_pending: List[Tuple[str, str, str, Optional[Item]]] = []
 
     def define_gsi(self, name: str, partition_attr: str, sort_attr: Optional[str] = None) -> None:
         self._indexes[name] = GsiDefinition(name=name, partition_attr=partition_attr, sort_attr=sort_attr)
+        applied: Dict[Tuple[str, str], Item] = {}
         for partition in self._table.values():
             for item in partition.values():
-                self._gsi_items.setdefault((item.partition_key, item.sort_key), item)
+                applied[(item.partition_key, item.sort_key)] = item
+        self._gsi_items[name] = applied
 
     def pending_gsi_updates(self) -> int:
         """How many writes the index has not seen yet."""
@@ -49,10 +51,11 @@ class SimpleDynamoTable:
         count = len(self._gsi_pending) if max_updates is None else min(max_updates, len(self._gsi_pending))
         for _ in range(count):
             _, partition_key, sort_key, item = self._gsi_pending.pop(0)
-            if item is None:
-                self._gsi_items.pop((partition_key, sort_key), None)
-            else:
-                self._gsi_items[(partition_key, sort_key)] = item
+            for applied in self._gsi_items.values():
+                if item is None:
+                    applied.pop((partition_key, sort_key), None)
+                else:
+                    applied[(partition_key, sort_key)] = item
         return count
 
     def put_item(self, partition_key: str, sort_key: str, attributes: Dict[str, Any]) -> None:
@@ -109,7 +112,7 @@ class SimpleDynamoTable:
             return []
 
         results: List[Item] = []
-        for item in self._gsi_items.values():
+        for item in self._gsi_items[index_name].values():
             if item.attributes.get(definition.partition_attr) == gsi_partition_value:
                 results.append(item)
 
