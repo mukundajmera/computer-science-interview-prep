@@ -302,4 +302,108 @@ class InnoDBEngineSimulatorV2Test {
         int reader = simulator.startTransaction("READ COMMITTED");
         assertEquals(data("val", "buffered"), simulator.read(reader, 1));
     }
+
+    @Test
+    void testReadCommittedTxReadsItsOwnUncommittedWrite() {
+        int writer = simulator.startTransaction("READ COMMITTED");
+        simulator.write(writer, 1, data("val", "mine"));
+        assertEquals(data("val", "mine"), simulator.read(writer, 1));
+        int other = simulator.startTransaction("READ COMMITTED");
+        assertNull(simulator.read(other, 1)); // another RC tx must not see the uncommitted write
+    }
+
+    @Test
+    void testRollbackMarksTheRestoredPageDirty() {
+        committed(1, data("val", 0));
+        simulator.flushDirtyPages();
+        int tx = simulator.startTransaction();
+        simulator.write(tx, 1, data("val", 9));
+        simulator.flushDirtyPages(); // the uncommitted value reaches disk in this simulator
+        simulator.rollback(tx);
+        assertTrue(simulator.bufferPool.dirtyPages.contains(1)); // restored row must be dirty so a flush persists it
+        simulator.flushDirtyPages();
+        assertEquals(data("val", 0), simulator.diskStorage.get(1).data);
+    }
+
+    @Test
+    void testReadMissLoadsThePageClean() {
+        committed(1, data("val", 0));
+        simulator.flushDirtyPages();
+        simulator.bufferPool.pages.remove(1); // force a buffer miss
+        int tx = simulator.startTransaction();
+        assertEquals(data("val", 0), simulator.read(tx, 1));
+        assertTrue(simulator.bufferPool.pages.containsKey(1));
+        assertFalse(simulator.bufferPool.dirtyPages.contains(1)); // a read must not dirty the page
+    }
+
+    @Test
+    void testStartTransactionRejectsNullIsolation() {
+        assertThrows(NullPointerException.class, () -> simulator.startTransaction(null));
+    }
+
+    @Test
+    void testInterruptedLockAcquireReturnsFalse() throws Exception {
+        int holder = simulator.startTransaction();
+        simulator.write(holder, 1, data("val", 1)); // holds the row lock
+        int waiter = simulator.startTransaction();
+        java.lang.reflect.Method acquire = InnoDBEngineSimulator.class.getDeclaredMethod("acquireLock", int.class, int.class, long.class);
+        acquire.setAccessible(true);
+        Thread.currentThread().interrupt();
+        try {
+            assertEquals(false, acquire.invoke(simulator, waiter, 1, 60000L)); // interrupted wait returns false at once
+        } finally {
+            Thread.interrupted(); // clear the interrupt flag for later tests
+        }
+    }
+
+    @Test
+    void testRCReadOfCommittedRowReturnsACopy() {
+        committed(1, data("val", 0));
+        int rc = simulator.startTransaction("READ COMMITTED");
+        Map<String, Object> result = simulator.read(rc, 1);
+        result.put("val", "mutated");
+        assertEquals(data("val", 0), simulator.read(rc, 1));
+    }
+
+    @Test
+    void testRCReadOfUndoVersionReturnsACopy() {
+        committed(1, data("val", 0));
+        int writer = simulator.startTransaction();
+        simulator.write(writer, 1, data("val", 1)); // uncommitted
+        int rc = simulator.startTransaction("READ COMMITTED");
+        Map<String, Object> result = simulator.read(rc, 1);
+        assertEquals(data("val", 0), result);
+        result.put("val", "mutated");
+        assertEquals(data("val", 0), simulator.read(rc, 1));
+    }
+
+    @Test
+    void testRRReadOfCommittedRowReturnsACopy() {
+        committed(1, data("val", 0));
+        int reader = simulator.startTransaction();
+        Map<String, Object> result = simulator.read(reader, 1);
+        result.put("val", "mutated");
+        assertEquals(data("val", 0), simulator.read(reader, 1));
+    }
+
+    @Test
+    void testRRReadOfUndoVersionReturnsACopy() {
+        committed(1, data("val", 0));
+        int reader = simulator.startTransaction();
+        int writer = simulator.startTransaction();
+        simulator.write(writer, 1, data("val", 1)); // younger, uncommitted
+        Map<String, Object> result = simulator.read(reader, 1);
+        assertEquals(data("val", 0), result);
+        result.put("val", "mutated");
+        assertEquals(data("val", 0), simulator.read(reader, 1));
+    }
+
+    @Test
+    void testWriteCopiesTheCallersMap() {
+        Map<String, Object> caller = data("val", 5);
+        int tx = simulator.startTransaction();
+        simulator.write(tx, 2, caller);
+        caller.put("val", 999); // mutating the caller's map must not change stored state
+        assertEquals(data("val", 5), simulator.read(tx, 2));
+    }
 }

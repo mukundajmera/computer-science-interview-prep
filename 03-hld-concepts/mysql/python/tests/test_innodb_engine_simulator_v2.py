@@ -251,3 +251,94 @@ def test_write_after_disk_read_miss_logs_undo():
     engine.rollback(writer)
     reader = engine.start_transaction("READ COMMITTED")
     assert engine.read(reader, 1) == {"val": 100}
+
+
+def test_read_committed_tx_reads_its_own_uncommitted_write():
+    engine = make_engine()
+    writer = engine.start_transaction("READ COMMITTED")
+    engine.write(writer, 1, {"val": "mine"})
+    assert engine.read(writer, 1) == {"val": "mine"}
+    other = engine.start_transaction("READ COMMITTED")
+    assert engine.read(other, 1) is None  # another RC tx must not see the uncommitted write
+
+
+def test_rollback_marks_the_restored_page_dirty():
+    engine = make_engine()
+    committed(engine, 1, {"val": 0})
+    engine.flush_dirty_pages()
+    tx = engine.start_transaction()
+    engine.write(tx, 1, {"val": 9})
+    engine.flush_dirty_pages()  # the uncommitted value reaches disk in this simulator
+    engine.rollback(tx)
+    assert 1 in engine.buffer_pool.dirty_pages  # restored row must be dirty so a flush persists it
+    engine.flush_dirty_pages()
+    assert engine.disk_storage[1].data == {"val": 0}
+
+
+def test_read_miss_loads_the_page_clean():
+    engine = make_engine()
+    committed(engine, 1, {"val": 0})
+    engine.flush_dirty_pages()
+    engine.buffer_pool.pages.pop(1)  # force a buffer miss
+    tx = engine.start_transaction()
+    assert engine.read(tx, 1) == {"val": 0}
+    assert 1 in engine.buffer_pool.pages
+    assert 1 not in engine.buffer_pool.dirty_pages  # a read must not dirty the page
+
+
+def test_start_transaction_rejects_none_isolation():
+    engine = make_engine()
+    with pytest.raises(ValueError):
+        engine.start_transaction(None)
+
+
+def test_rc_read_of_committed_row_returns_a_copy():
+    engine = make_engine()
+    committed(engine, 1, {"val": 0})
+    rc = engine.start_transaction("READ COMMITTED")
+    result = engine.read(rc, 1)
+    result["val"] = "mutated"
+    assert engine.read(rc, 1) == {"val": 0}
+
+
+def test_rc_read_of_undo_version_returns_a_copy():
+    engine = make_engine()
+    committed(engine, 1, {"val": 0})
+    writer = engine.start_transaction()
+    engine.write(writer, 1, {"val": 1})  # uncommitted
+    rc = engine.start_transaction("READ COMMITTED")
+    result = engine.read(rc, 1)
+    assert result == {"val": 0}
+    result["val"] = "mutated"
+    assert engine.read(rc, 1) == {"val": 0}
+
+
+def test_rr_read_of_committed_row_returns_a_copy():
+    engine = make_engine()
+    committed(engine, 1, {"val": 0})
+    reader = engine.start_transaction()
+    result = engine.read(reader, 1)
+    result["val"] = "mutated"
+    assert engine.read(reader, 1) == {"val": 0}
+
+
+def test_rr_read_of_undo_version_returns_a_copy():
+    engine = make_engine()
+    committed(engine, 1, {"val": 0})
+    reader = engine.start_transaction()
+    writer = engine.start_transaction()
+    engine.write(writer, 1, {"val": 1})  # younger, uncommitted
+    result = engine.read(reader, 1)
+    assert result == {"val": 0}
+    result["val"] = "mutated"
+    assert engine.read(reader, 1) == {"val": 0}
+
+
+def test_write_and_redo_copy_the_callers_dict():
+    engine = make_engine()
+    caller = {"val": 5}
+    tx = engine.start_transaction()
+    engine.write(tx, 2, caller)
+    caller["val"] = 999  # mutating the caller's dict must not change stored state
+    assert engine.read(tx, 2) == {"val": 5}
+    assert engine.redo_log.log_entries[-1]["data"] == {"val": 5}
