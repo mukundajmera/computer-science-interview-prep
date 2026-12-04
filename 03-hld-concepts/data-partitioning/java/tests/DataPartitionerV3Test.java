@@ -174,6 +174,20 @@ public class DataPartitionerV3Test {
     }
 
     @Test
+    @DisplayName("read partitions are sorted even when the sub-keys hash out of order")
+    void readsSortedOutOfOrder() {
+        DataPartitioner partitioner = new DataPartitioner(16);
+        partitioner.spread("k", 3);
+        assertEquals(14, partitioner.writePartition("k", 0));
+        assertEquals(8, partitioner.writePartition("k", 1));
+        assertEquals(2, partitioner.writePartition("k", 2));
+        assertEquals(Arrays.asList(2, 8, 14), partitioner.readPartitions("k"));
+        DataPartitioner wide = new DataPartitioner(20);
+        wide.spread("k", 3);
+        assertEquals(Arrays.asList(8, 10, 18), wide.readPartitions("k"));
+    }
+
+    @Test
     @DisplayName("a negative salt wraps around")
     void negativeSalt() {
         DataPartitioner partitioner = new DataPartitioner(8);

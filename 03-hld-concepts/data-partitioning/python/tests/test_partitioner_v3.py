@@ -133,6 +133,15 @@ class TestSaltingV3(unittest.TestCase):
         small.spread("hot", 4)
         self.assertEqual([1], small.read_partitions("hot"))
 
+    def test_read_partitions_are_sorted_even_when_the_sub_keys_hash_out_of_order(self):
+        partitioner = DataPartitioner(16)
+        partitioner.spread("k", 3)
+        self.assertEqual([14, 8, 2], [partitioner.write_partition("k", n) for n in range(3)])
+        self.assertEqual([2, 8, 14], partitioner.read_partitions("k"))
+        wide = DataPartitioner(20)
+        wide.spread("k", 3)
+        self.assertEqual([8, 10, 18], wide.read_partitions("k"))
+
     def test_a_negative_salt_wraps_around(self):
         partitioner = DataPartitioner(8)
         partitioner.spread("hot", 4)
