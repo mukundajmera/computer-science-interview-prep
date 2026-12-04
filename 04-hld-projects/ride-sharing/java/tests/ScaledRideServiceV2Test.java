@@ -4,7 +4,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import java.lang.reflect.*;
 
-public class TestScaledRideService {
+public class ScaledRideServiceV2Test {
 
     private Object createIndexer(double res) throws Exception {
         Class<?> clazz = Class.forName("ridesharing.v2.H3SpatialIndexer");

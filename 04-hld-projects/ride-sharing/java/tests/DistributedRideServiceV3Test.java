@@ -4,7 +4,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import java.lang.reflect.*;
 import java.util.*;
 
-public class TestDistributedRideService {
+public class DistributedRideServiceV3Test {
 
     static class MockGeoSearchIndex implements InvocationHandler {
         @Override
