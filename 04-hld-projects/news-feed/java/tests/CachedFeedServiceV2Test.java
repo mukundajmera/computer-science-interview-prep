@@ -7,7 +7,7 @@ import java.util.concurrent.TimeUnit;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-public class CachedFeedServiceTest {
+public class CachedFeedServiceV2Test {
 
     private InMemoryPostRepository postRepository;
     private InMemoryFollowRepository followRepository;
@@ -29,6 +29,27 @@ public class CachedFeedServiceTest {
         if (feedService != null) {
             feedService.shutdown();
         }
+    }
+
+    @Test
+    void testCelebrityThresholdBoundaryNoFanout() throws InterruptedException {
+        // Exactly CELEBRITY_THRESHOLD (10000) followers counts as a celebrity:
+        // no fan-out on write, the post is fetched dynamically on read. Kills
+        // boundary mutants of the threshold comparisons.
+        for (int i = 0; i < 9999; i++) {
+            followRepository.addFollow("user_" + i, "userA");
+        }
+        feedService.follow("userB", "userA");
+
+        Post post = feedService.createPost("userA", "Boundary celebrity post");
+        Thread.sleep(100);
+
+        List<String> cachedFeed = feedCache.getFeed("userB", System.currentTimeMillis() + 10000, 10);
+        assertEquals(0, cachedFeed.size());
+
+        List<Post> feed = feedService.getFeed("userB", null, 10);
+        assertEquals(1, feed.size());
+        assertEquals(post.getPostId(), feed.get(0).getPostId());
     }
 
     @Test

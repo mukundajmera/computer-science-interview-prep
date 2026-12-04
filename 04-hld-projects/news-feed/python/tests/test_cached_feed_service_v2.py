@@ -43,6 +43,24 @@ class TestCachedFeedService:
         feed_c = self.service.get_feed("userC", None, 10)
         assert len(feed_c) == 1
 
+    def test_celebrity_threshold_boundary_no_fanout(self):
+        # Exactly CELEBRITY_THRESHOLD (10000) followers counts as a celebrity:
+        # no fan-out on write, the post is fetched dynamically on read. Kills
+        # boundary mutants of the threshold comparisons.
+        for i in range(9999):
+            self.follow_repo.add_follow(f"user_{i}", "userA")
+        self.service.follow("userB", "userA")
+
+        post = self.service.create_post("userA", "Boundary celebrity post")
+        time.sleep(0.1)
+
+        cached_feed = self.feed_cache.get_feed("userB", datetime.utcnow().timestamp() * 1000 + 10000, 10)
+        assert len(cached_feed) == 0
+
+        feed = self.service.get_feed("userB", None, 10)
+        assert len(feed) == 1
+        assert feed[0].post_id == post.post_id
+
     def test_no_fanout_for_celebrity(self):
         # Make userA a celebrity
         for i in range(10001):

@@ -54,6 +54,28 @@ class TestDistributedFeedService:
         assert len(feed) == 1
         assert feed[0].post_id == post.post_id
 
+    def test_celebrity_threshold_boundary_limits_fanout_to_super_fans(self):
+        # Exactly CELEBRITY_THRESHOLD (10000) followers counts as a celebrity:
+        # fan-out goes only to the first 1000 followers (the super-fan limit),
+        # not to all 10000. Kills boundary mutants of the threshold comparisons.
+        for i in range(10000):
+            self.follow_repo.add_follow(f"user_{i}", "userA")
+
+        post = self.service.create_post("userA", "Boundary celeb post")
+        time.sleep(0.3)
+
+        max_score = datetime.utcnow().timestamp() * 1000 + 10000
+        uncached = [
+            f"user_{i}" for i in range(10000)
+            if not self.feed_cache.get_feed(f"user_{i}", max_score, 10)
+        ]
+        assert len(uncached) == 9000
+
+        # A follower outside the super-fans still sees the post, fetched on read.
+        feed = self.service.get_feed(uncached[0], None, 10)
+        assert len(feed) == 1
+        assert feed[0].post_id == post.post_id
+
     def test_feed_ranking(self):
         self.service.follow("userB", "userA")
         
