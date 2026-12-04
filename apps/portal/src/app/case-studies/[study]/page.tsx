@@ -1,11 +1,21 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { buildRegistry } from "@/content/registry";
 import { loadFile } from "@/content/loader";
 import { renderPortalMarkdown } from "@/content/portal-markdown";
 import { ContentArticlePage } from "@/components/content/ContentArticlePage";
+import {
+  articleDescriptionFromMarkdown,
+  buildArticleMetadata,
+} from "@/lib/article-metadata";
 
 interface Props {
   params: { study: string };
+}
+
+function findStudy(params: Props["params"]) {
+  const { caseStudies } = buildRegistry();
+  return caseStudies.find((s) => s.id === `case-study-${params.study}`);
 }
 
 export function generateStaticParams() {
@@ -15,11 +25,22 @@ export function generateStaticParams() {
   }));
 }
 
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const study = findStudy(params);
+  if (!study) return {};
+
+  return buildArticleMetadata({
+    title: study.title,
+    href: study.href,
+    description: await articleDescriptionFromMarkdown(
+      study.markdownFile,
+      study.href
+    ),
+  });
+}
+
 export default async function CaseStudyPage({ params }: Props) {
-  const { caseStudies } = buildRegistry();
-  const study = caseStudies.find(
-    (s) => s.id === `case-study-${params.study}`
-  );
+  const study = findStudy(params);
   if (!study) notFound();
 
   const raw = loadFile(study.markdownFile);

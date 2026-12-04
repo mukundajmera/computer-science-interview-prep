@@ -24,7 +24,9 @@ apps/portal/
 │   │   ├── case-studies/ # case-studies
 │   │   ├── progress/     # User progress dashboard
 │   │   ├── layout.tsx    # Root layout (nav, footer)
-│   │   └── page.tsx      # Home / landing page
+│   │   ├── page.tsx      # Home / landing page
+│   │   ├── sitemap.ts    # Metadata route → out/sitemap.xml
+│   │   └── robots.ts     # Metadata route → out/robots.txt
 │   ├── components/
 │   │   ├── layout/       # Navigation bar, sidebar, footer
 │   │   ├── content/      # Markdown rendering, topic page layout
@@ -35,6 +37,7 @@ apps/portal/
 │   │   ├── heading-anchors.ts # Heading ids, anchor links, contents list, table boxes
 │   │   └── types.ts      # TypeScript types for content objects
 │   └── lib/
+│       ├── article-metadata.ts # generateMetadata for the article routes
 │       ├── sections.ts   # Portal section navigation contract
 │       ├── progress-schema.ts # Versioned `sdp-progress` schema: validate, merge, export/import
 │       └── utils.ts      # Shared utility functions and compatibility exports
@@ -128,6 +131,40 @@ Use Node.js 20.x with the committed `package-lock.json`; CI and GitHub Pages wor
 - Deployment is disabled by default because the repository may not have Pages enabled (and is currently private).
 - **Treat opt-in as public publication.** A private source repository does not make the published Pages site private: it is public by default when the plan supports Pages. Private site visibility is limited to eligible GitHub Enterprise Cloud organizations and must be configured separately; a private source repo also requires an eligible GitHub plan.
 - Before enabling deployment, the repository owner must explicitly approve the intended audience, confirm that all exported Markdown/content is safe for that audience, verify plan eligibility and the site's visibility in GitHub settings, and enable GitHub Pages with **GitHub Actions** as the source. Then set repository variable `ENABLE_GITHUB_PAGES_DEPLOYMENT=true` to publish. Leave it unset/false for build-only validation. This variable gates this workflow only; it does not configure or privatize the Pages site.
+
+## SEO & Sharing
+- **One site URL.** `SITE_URL` (see `site-config.mjs`) is the only public origin used for
+  canonical links, sitemap entries and social tags. It defaults to
+  `https://mukundajmera.github.io/computer-science-interview-prep`; set the `SITE_URL`
+  environment variable to override it — a custom domain, and for a domain-root build
+  together with `GITHUB_PAGES_BASE_PATH=""`. With no `SITE_URL` the default follows
+  `GITHUB_PAGES_BASE_PATH`. A value without a scheme fails the build.
+- **Static files.** `src/app/sitemap.ts` and `src/app/robots.ts` are Next.js metadata
+  routes, so `next build` writes `out/sitemap.xml` and `out/robots.txt`. The sitemap is
+  derived from `route-manifest.ts` — the same public-route contract that search and the
+  export checks use — so a route missing from the manifest is missing from the sitemap.
+  `/start-here` is a client redirect and is deliberately not listed. Metadata routes are
+  always emitted statically, so no route segment config (`export const dynamic`) is used.
+- **Per-page metadata.** The root layout carries the site defaults (`metadataBase`, title,
+  description, Open Graph `siteName`, `twitter:card`, robots). Each of the 10 article routes
+  (`theory`, `patterns`, `coding`, `lld`, `hld-concepts`, `hld`, `genai/concepts`,
+  `genai/lld`, `genai/hld`, `case-studies`) exports a `generateMetadata` that looks up the
+  same registry item as the page and returns `buildArticleMetadata` from `src/lib/article-metadata.ts`:
+  title, description (first sentence of the item's Markdown via `articleDescriptionFromMarkdown`
+  → `buildMetaDescription`, capped at 160 characters), absolute canonical, and Open
+  Graph/Twitter tags. `ContentArticlePage` renders the body only — head tags written there are
+  hoisted **next to** the layout defaults and duplicate `description`, `og:title` and `og:url`,
+  which is why they must go through the metadata API. `not-found.tsx` keeps the 404 UI and adds
+  `noindex, follow`.
+- **Known gap.** Routes that are not article routes (home, section and grouping indexes,
+  `resources`, `quizzes`, `interview`, `reveal`, `progress`) inherit the layout defaults and
+  therefore still have no page-specific canonical URL. Closing it needs a `generateMetadata`
+  export in each of those page files (SITE-09 in
+  [`docs/SITE-BACKLOG.md`](docs/SITE-BACKLOG.md)).
+- **Validation.** `npm run test` checks the config and these source contracts; the
+  `out/`-based assertions in `tests/site-seo.test.mjs` self-skip until a build exists.
+- Do not add `robots` disallows for routes the sitemap lists — crawlable URLs and listed
+  URLs must stay identical.
 
 ## Stability Guarantees — What NOT to Touch
 - **Route paths** (`/theory`, `/patterns`, `/coding`, `/lld`, `/hld-concepts`, `/hld`, `/genai`, `/case-studies`, `/interview`, `/quizzes`, `/resources`, `/progress`) are stable; do not rename without coordinating with cross-links and bookmarks.

@@ -1,10 +1,26 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import type { HLDConcept } from "@/content/types";
 import { buildRegistry } from "@/content/registry";
 import { loadMarkdownSections } from "@/content/markdown-sections";
 import { ContentArticlePage } from "@/components/content/ContentArticlePage";
+import {
+  articleDescriptionFromMarkdown,
+  buildArticleMetadata,
+} from "@/lib/article-metadata";
 
 interface Props {
   params: { concept: string };
+}
+
+function findConcept(params: Props["params"]) {
+  const { hldConcepts } = buildRegistry();
+  return hldConcepts.find((c) => c.id === `hld-concept-${params.concept}`);
+}
+
+/** Description source: the first tab the page actually renders. */
+function leadDocPath(concept: HLDConcept) {
+  return concept.docs.theory ?? concept.docs.interviewQA;
 }
 
 export function generateStaticParams() {
@@ -14,11 +30,22 @@ export function generateStaticParams() {
   }));
 }
 
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const concept = findConcept(params);
+  if (!concept) return {};
+
+  return buildArticleMetadata({
+    title: concept.title,
+    href: concept.href,
+    description: await articleDescriptionFromMarkdown(
+      leadDocPath(concept),
+      concept.href
+    ),
+  });
+}
+
 export default async function HLDConceptPage({ params }: Props) {
-  const { hldConcepts } = buildRegistry();
-  const concept = hldConcepts.find(
-    (c) => c.id === `hld-concept-${params.concept}`
-  );
+  const concept = findConcept(params);
   if (!concept) notFound();
 
   const docEntries = [

@@ -1,11 +1,21 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { buildRegistry } from "@/content/registry";
 import { loadFile } from "@/content/loader";
 import { renderPortalMarkdown } from "@/content/portal-markdown";
 import { ContentArticlePage } from "@/components/content/ContentArticlePage";
+import {
+  articleDescriptionFromMarkdown,
+  buildArticleMetadata,
+} from "@/lib/article-metadata";
 
 interface Props {
   params: { concept: string };
+}
+
+function findConcept(params: Props["params"]) {
+  const { genaiConcepts } = buildRegistry();
+  return genaiConcepts.find((c) => c.id === `genai-concept-${params.concept}`);
 }
 
 export function generateStaticParams() {
@@ -15,11 +25,22 @@ export function generateStaticParams() {
   }));
 }
 
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const concept = findConcept(params);
+  if (!concept) return {};
+
+  return buildArticleMetadata({
+    title: concept.title,
+    href: concept.href,
+    description: await articleDescriptionFromMarkdown(
+      concept.markdownFile,
+      concept.href
+    ),
+  });
+}
+
 export default async function GenAIConceptPage({ params }: Props) {
-  const { genaiConcepts } = buildRegistry();
-  const concept = genaiConcepts.find(
-    (c) => c.id === `genai-concept-${params.concept}`
-  );
+  const concept = findConcept(params);
   if (!concept) notFound();
 
   const raw = loadFile(concept.markdownFile);

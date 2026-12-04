@@ -22,6 +22,11 @@ interface ContentArticlePageProps {
   moreTitle?: string;
 }
 
+/**
+ * Article body only. Head tags come from each route's `generateMetadata`
+ * (see `src/lib/article-metadata.ts`) — tags rendered here would be hoisted
+ * next to the root layout defaults instead of replacing them.
+ */
 function MarkdownSectionList({ sections }: { sections: MarkdownSection[] }) {
   return (
     <div className="space-y-8">

@@ -1,11 +1,25 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { buildRegistry } from "@/content/registry";
 import { loadFile } from "@/content/loader";
 import { renderPortalMarkdown } from "@/content/portal-markdown";
 import { ContentArticlePage } from "@/components/content/ContentArticlePage";
+import {
+  articleDescriptionFromMarkdown,
+  buildArticleMetadata,
+} from "@/lib/article-metadata";
 
 interface Props {
   params: { topicArea: string; article: string };
+}
+
+function findArticle(params: Props["params"]) {
+  const { theory } = buildRegistry();
+  return theory.find(
+    (a) =>
+      a.topicArea === params.topicArea &&
+      a.markdownFile.endsWith(`${params.article}.md`)
+  );
 }
 
 export function generateStaticParams() {
@@ -16,13 +30,22 @@ export function generateStaticParams() {
   }));
 }
 
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const article = findArticle(params);
+  if (!article) return {};
+
+  return buildArticleMetadata({
+    title: article.title,
+    href: article.href,
+    description: await articleDescriptionFromMarkdown(
+      article.markdownFile,
+      article.href
+    ),
+  });
+}
+
 export default async function TheoryArticlePage({ params }: Props) {
-  const { theory } = buildRegistry();
-  const article = theory.find(
-    (a) =>
-      a.topicArea === params.topicArea &&
-      a.markdownFile.endsWith(`${params.article}.md`)
-  );
+  const article = findArticle(params);
   if (!article) notFound();
 
   const raw = loadFile(article.markdownFile);

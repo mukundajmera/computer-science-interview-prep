@@ -1,5 +1,14 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { PORTAL_SECTIONS } from "@/lib/sections";
+import { SITE_TITLE } from "../../site-config.mjs";
+
+// The 404 page keeps its UI; it is a status page, so it stays out of the index
+// while its section links remain crawlable.
+export const metadata: Metadata = {
+  title: `Page not found | ${SITE_TITLE}`,
+  robots: { index: false, follow: true },
+};
 
 export default function NotFound() {
   return (
