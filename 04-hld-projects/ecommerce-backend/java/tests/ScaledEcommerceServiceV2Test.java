@@ -24,9 +24,16 @@ public class ScaledEcommerceServiceV2Test {
 
     static class FakeCache implements Cache<String, Product> {
         final Map<String, Product> map = new HashMap<>();
+        Duration lastTtl;
         public Product get(String key) { return map.get(key); }
-        public void put(String key, Product value, Duration ttl) { map.put(key, value); }
+        public void put(String key, Product value, Duration ttl) { map.put(key, value); lastTtl = ttl; }
         public void invalidate(String key) { map.remove(key); }
+    }
+
+    static class FixedSearchIndex implements SearchIndex {
+        final SearchResult result;
+        FixedSearchIndex(SearchResult result) { this.result = result; }
+        public SearchResult search(SearchRequest request) { return result; }
     }
 
     static class CountingProductRepository implements ProductRepository {
@@ -67,12 +74,23 @@ public class ScaledEcommerceServiceV2Test {
 
     static class RecordingPaymentService implements PaymentService {
         final List<String> log;
+        boolean succeed = true;
         RecordingPaymentService(List<String> log) { this.log = log; }
         public PaymentResult processPayment(String orderId, BigDecimal amount, String paymentMethodId) {
             log.add("pay:" + orderId + ":" + amount);
-            return new PaymentResult("pay-1", true, null);
+            return succeed
+                ? new PaymentResult("pay-1", true, null)
+                : new PaymentResult("pay-1", false, "declined");
         }
         public void refund(String orderId) { log.add("refund:" + orderId); }
+    }
+
+    private static Order order(String id, BigDecimal total) {
+        Order order = new Order();
+        order.setOrderId(id);
+        order.setItems(Arrays.asList(new OrderItem("p1", 1, total)));
+        order.setTotal(total);
+        return order;
     }
 
     // 1. Cache-aside read: a miss loads from the repository, populates the cache,
@@ -158,5 +176,121 @@ public class ScaledEcommerceServiceV2Test {
         // Compensation must refund the payment before releasing the inventory.
         assertEquals(Arrays.asList("pay:o1:10", "refund:o1", "release:res_o1"),
             log.subList(1, log.size()));
+    }
+
+    // 6. Cache entries are written with a 5-minute TTL (kills TTL mutants the fake
+    //    can observe through its put signature).
+    @Test
+    public void cacheEntriesAreWrittenWithFiveMinuteTtl() {
+        FakeCache cache = new FakeCache();
+        CountingProductRepository repo = new CountingProductRepository();
+        repo.data.put("p1", new PricedProduct(new BigDecimal("10")));
+        CachedProductService service = new CachedProductService(repo, cache, new NullSearchIndex());
+
+        service.getProduct("p1");
+        assertEquals(Duration.ofMinutes(5), cache.lastTtl);
+    }
+
+    // 7. invalidateCache evicts the entry so the next read reloads from the
+    //    repository (kills a no-op invalidate mutant).
+    @Test
+    public void invalidateCacheEvictsEntryAndNextReadReloads() {
+        FakeCache cache = new FakeCache();
+        CountingProductRepository repo = new CountingProductRepository();
+        repo.data.put("p1", new PricedProduct(new BigDecimal("10")));
+        CachedProductService service = new CachedProductService(repo, cache, new NullSearchIndex());
+
+        service.getProduct("p1");
+        service.invalidateCache("p1");
+        service.getProduct("p1");
+        assertEquals(2, repo.calls);
+    }
+
+    // 8. searchProducts returns whatever the search index returns (kills a
+    //    constant-null mutant of the delegation).
+    @Test
+    public void searchProductsDelegatesToIndex() {
+        SearchResult expected = new SearchResult();
+        CachedProductService service = new CachedProductService(
+            new CountingProductRepository(), new FakeCache(), new FixedSearchIndex(expected));
+        assertSame(expected, service.searchProducts(new SearchRequest()));
+    }
+
+    // 9. removeItem removes only that item and keeps the rest of the cart.
+    @Test
+    public void removeItemDeletesOnlyThatItem() {
+        FakeRedisClient redis = new FakeRedisClient();
+        SingleProductService products = new SingleProductService();
+        products.data.put("p1", new PricedProduct(new BigDecimal("10")));
+        products.data.put("p2", new PricedProduct(new BigDecimal("20")));
+        RedisCartService carts = new RedisCartService(redis, products);
+
+        carts.addItem("u1", "p1", 1);
+        carts.addItem("u1", "p2", 2);
+        carts.removeItem("u1", "p1");
+
+        Cart cart = carts.getCart("u1");
+        assertEquals(1, cart.getItems().size());
+        assertEquals("p2", cart.getItems().get(0).getProductId());
+        assertEquals(2, cart.getItems().get(0).getQuantity());
+    }
+
+    // 10. clearCart removes the whole cart.
+    @Test
+    public void clearCartRemovesWholeCart() {
+        FakeRedisClient redis = new FakeRedisClient();
+        SingleProductService products = new SingleProductService();
+        products.data.put("p1", new PricedProduct(new BigDecimal("10")));
+        RedisCartService carts = new RedisCartService(redis, products);
+
+        carts.addItem("u1", "p1", 1);
+        carts.clearCart("u1");
+        assertTrue(carts.getCart("u1").getItems().isEmpty());
+    }
+
+    // 11. Saga: compensate after only reserveInventory releases inventory and does
+    //    NOT refund (kills widening the refund gate to INVENTORY_RESERVED).
+    @Test
+    public void compensateAfterReserveOnlyReleasesInventoryWithoutRefund() {
+        List<String> log = new ArrayList<>();
+        RecordingInventoryService inventory = new RecordingInventoryService(log);
+        RecordingPaymentService payments = new RecordingPaymentService(log);
+        OrderSaga saga = new OrderSaga("s1", order("o1", new BigDecimal("10")), new Cart("u1"));
+
+        saga.reserveInventory(inventory);
+        saga.compensate(inventory, payments);
+
+        assertEquals(Arrays.asList("reserve:res_o1", "release:res_o1"), log);
+    }
+
+    // 12. Saga: compensate at STARTED (no steps executed) does nothing (kills
+    //     widening the release gate to always-fire).
+    @Test
+    public void compensateAtStartedDoesNothing() {
+        List<String> log = new ArrayList<>();
+        RecordingInventoryService inventory = new RecordingInventoryService(log);
+        RecordingPaymentService payments = new RecordingPaymentService(log);
+        OrderSaga saga = new OrderSaga("s1", order("o1", new BigDecimal("10")), new Cart("u1"));
+
+        saga.compensate(inventory, payments);
+        assertTrue(log.isEmpty());
+    }
+
+    // 13. Saga: a failed payment throws PaymentFailedException, and compensation
+    //     afterwards releases the inventory without refunding (payment never
+    //     succeeded). Kills mutants that ignore the failure flag.
+    @Test
+    public void failedPaymentThrowsAndCompensateReleasesWithoutRefund() {
+        List<String> log = new ArrayList<>();
+        RecordingInventoryService inventory = new RecordingInventoryService(log);
+        RecordingPaymentService payments = new RecordingPaymentService(log);
+        payments.succeed = false;
+        OrderSaga saga = new OrderSaga("s1", order("o1", new BigDecimal("10")), new Cart("u1"));
+
+        saga.reserveInventory(inventory);
+        assertThrows(PaymentFailedException.class, () -> saga.processPayment(payments));
+        saga.compensate(inventory, payments);
+
+        assertEquals(Arrays.asList("reserve:res_o1", "pay:o1:10", "release:res_o1"), log);
     }
 }
