@@ -54,7 +54,11 @@ Status meanings:
 | `03-hld-concepts/cap-theorem/python/v2-extended/cap_mode.py` | tested | Same-language test suite present. |
 | `03-hld-concepts/cap-theorem/python/v3-optimized/cap_mode.py` | tested | Same-language test suite present. |
 | `03-hld-concepts/cassandra/java/v1-simple/SimpleCassandraTable.java` | tested | Same-language test suite present. |
+| `03-hld-concepts/cassandra/java/v2-extended/SimpleCassandraTable.java` | tested | Same-language test suite present. |
+| `03-hld-concepts/cassandra/java/v3-optimized/SimpleCassandraTable.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/cassandra/python/v1-simple/simple_cassandra_table.py` | tested | Same-language test suite present. |
+| `03-hld-concepts/cassandra/python/v2-extended/simple_cassandra_table.py` | tested | Same-language test suite present. |
+| `03-hld-concepts/cassandra/python/v3-optimized/simple_cassandra_table.py` | tested | Same-language test suite present. |
 | `03-hld-concepts/cdn/java/v1-simple/SimpleDemo.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/cdn/java/v1-simple/SimpleProxyCache.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/cdn/java/v2-realistic/GeographicCDN.java` | tested | Same-language test suite present. |
