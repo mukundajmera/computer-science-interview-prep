@@ -190,6 +190,13 @@ public class DistributedLockV2Test {
     /** Counts acquire calls so the polling rate of a blocking client can be pinned. */
     private static class CountingServer extends DistributedLock.LockServer {
         int calls = 0;
+        int renewCalls = 0;
+
+        @Override
+        public boolean renew(String lockName, String clientId, long ttlMillis, long token) {
+            renewCalls++;
+            return super.renew(lockName, clientId, ttlMillis, token);
+        }
 
         @Override
         public Long acquire(String lockName, String clientId, long ttlMillis) {
@@ -433,5 +440,30 @@ public class DistributedLockV2Test {
             }
             assertTrue(found, name);
         }
+    }
+
+    @Test
+    @DisplayName("release after the lease was taken over returns false")
+    void releaseAfterTakeover() {
+        DistributedLock.LockServer server = new DistributedLock.LockServer();
+        DistributedLock lock = new DistributedLock(server, "r", 300, 60000);
+        lock.acquire(false, null);
+        sleep(500);
+        assertEquals(tok(2), server.acquire("r", "other", 5000));
+        assertFalse(lock.release());
+        assertNull(lock.getToken());
+    }
+
+    @Test
+    @DisplayName("the first heartbeat waits a whole interval")
+    void firstBeatWaitsAnInterval() {
+        CountingServer server = new CountingServer();
+        DistributedLock lock = new DistributedLock(server, "r", 5000, 600);
+        lock.acquire(false, null);
+        sleep(250);
+        assertEquals(0, server.renewCalls);
+        sleep(700);
+        assertTrue(server.renewCalls >= 1, "renews " + server.renewCalls);
+        lock.release();
     }
 }

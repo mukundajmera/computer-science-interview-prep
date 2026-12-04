@@ -379,5 +379,30 @@ class TestHeartbeatAndTimeoutV2(unittest.TestCase):
         self.assertGreaterEqual(server.renew_calls, 3)
         self.assertLessEqual(server.renew_calls, 5)
 
+    def test_release_after_the_lease_was_taken_over_returns_false(self):
+        server = LockServer()
+        lock = DistributedLock(server, "r", ttl=0.3, heartbeat_interval=60)
+        lock.acquire(blocking=False)
+        time.sleep(0.5)
+        self.assertEqual(2, server.acquire("r", "other", 5))
+        self.assertIs(False, lock.release())
+        self.assertIsNone(lock.token)
+
+    def test_release_without_a_token_does_nothing(self):
+        server = LockServer()
+        lock = DistributedLock(server, "r", ttl=5, heartbeat_interval=60)
+        self.assertIs(False, lock.release())
+        self.assertFalse(lock._stop_heartbeat.is_set())
+
+    def test_heartbeat_thread_exits_right_after_it_loses_the_lease(self):
+        server = LockServer()
+        lock = DistributedLock(server, "r", ttl=5, heartbeat_interval=1.0)
+        token = lock.acquire(blocking=False)
+        thread = lock._heartbeat_thread
+        server.release("r", lock.client_id, token)
+        time.sleep(1.3)
+        self.assertIsNone(lock.token)
+        self.assertFalse(thread.is_alive())
+
 if __name__ == "__main__":
     unittest.main()
