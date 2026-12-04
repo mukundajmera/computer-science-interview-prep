@@ -197,7 +197,13 @@ Status meanings:
 | `03-hld-concepts/kafka/python/v3-production/replicated_log.py` | tested | Same-language test suite present. |
 | `03-hld-concepts/large-blob-handling/java/v1-simple/ChunkedBlobUploader.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/large-blob-handling/java/v1-simple/Demo.java` | tested | Same-language test suite present. |
+| `03-hld-concepts/large-blob-handling/java/v2-extended/ChunkedBlobUploader.java` | tested | Same-language test suite present. |
+| `03-hld-concepts/large-blob-handling/java/v2-extended/Demo.java` | tested | Same-language test suite present. |
+| `03-hld-concepts/large-blob-handling/java/v3-optimized/ChunkedBlobUploader.java` | tested | Same-language test suite present. |
+| `03-hld-concepts/large-blob-handling/java/v3-optimized/Demo.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/large-blob-handling/python/v1-simple/chunked_blob_uploader.py` | tested | Same-language test suite present. |
+| `03-hld-concepts/large-blob-handling/python/v2-extended/chunked_blob_uploader.py` | tested | Same-language test suite present. |
+| `03-hld-concepts/large-blob-handling/python/v3-optimized/chunked_blob_uploader.py` | tested | Same-language test suite present. |
 | `03-hld-concepts/load-balancing/java/v1-simple/Demo.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/load-balancing/java/v1-simple/RoundRobinLoadBalancer.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/load-balancing/java/v2-realistic/Demo.java` | tested | Same-language test suite present. |
