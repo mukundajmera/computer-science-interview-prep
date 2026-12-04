@@ -69,7 +69,7 @@ export function ThemeToggle() {
       onClick={cycle}
       aria-label={`Theme: ${theme}. Activate to switch theme.`}
       title={`Theme: ${theme}`}
-      className="rounded p-1.5 text-base leading-none hover:bg-surface"
+      className="inline-flex min-h-11 min-w-11 items-center justify-center rounded p-1.5 text-base leading-none hover:bg-surface"
     >
       {ICONS[theme]}
     </button>

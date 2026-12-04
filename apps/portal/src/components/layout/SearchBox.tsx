@@ -44,7 +44,7 @@ export function SearchBox({ entries }: SearchBoxProps) {
         placeholder="Search topics, quizzes, projects..."
         aria-controls={hasSearchQuery ? listId : undefined}
         aria-describedby={statusId}
-        className="h-10 w-full rounded-lg border border-border bg-background px-3 text-sm text-foreground outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/25"
+        className="h-11 w-full rounded-lg border border-border bg-background px-3 text-sm text-foreground outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/25"
       />
       <p id={statusId} className="sr-only" aria-live="polite">
         {resultStatus}
@@ -59,7 +59,7 @@ export function SearchBox({ entries }: SearchBoxProps) {
               <Link
                 href={result.href}
                 onClick={() => setQuery("")}
-                className="block px-4 py-3 text-sm hover:bg-surface"
+                className="block min-h-11 px-4 py-3 text-sm hover:bg-surface"
               >
                 <span className="font-medium text-foreground">{result.title}</span>
                 <span className="ml-2 text-xs text-muted">{result.section}</span>

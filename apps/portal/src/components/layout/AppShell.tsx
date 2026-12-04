@@ -29,17 +29,17 @@ export function AppShell({
           <Link
             href="/"
             aria-label="System Design Prep home"
-            className="flex min-w-fit items-center gap-2 font-bold"
+            className="flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-2 font-bold"
           >
             🎯 <span className="hidden sm:inline">System Design Prep</span>
           </Link>
-          <div className="min-w-0 flex-1 flex justify-end gap-4 items-center">
-            <Link href="/progress" className="hidden sm:inline text-sm font-medium text-muted hover:text-foreground">Progress</Link>
-            <Link href="/flashcards" className="hidden sm:inline text-sm font-medium text-muted hover:text-foreground">Flashcards</Link>
-            <Link href="/resources" className="hidden sm:inline text-sm font-medium text-muted hover:text-foreground">Resources</Link>
+          <div className="min-w-0 flex-1 flex flex-wrap justify-end gap-2 sm:gap-3 items-center">
+            <Link href="/progress" className="hidden sm:inline-flex min-h-11 items-center px-2 text-sm font-medium text-muted hover:text-foreground">Progress</Link>
+            <Link href="/flashcards" className="hidden sm:inline-flex min-h-11 items-center px-2 text-sm font-medium text-muted hover:text-foreground">Flashcards</Link>
+            <Link href="/resources" className="hidden sm:inline-flex min-h-11 items-center px-2 text-sm font-medium text-muted hover:text-foreground">Resources</Link>
             <ThemeToggle />
             <ProgressBadge totalItems={totalItems} />
-            <div className="w-full max-w-xs ml-4">
+            <div className="min-w-0 flex-1 max-w-xs sm:ml-1">
               <SearchBox entries={searchEntries} />
             </div>
           </div>
@@ -51,7 +51,7 @@ export function AppShell({
           <SectionNav sections={sections} />
         </aside>
 
-        <main className="min-w-0 flex-1 px-4 sm:px-6 py-4">
+        <main className="min-w-0 flex-1 overflow-x-clip px-4 sm:px-6 py-4">
           <Breadcrumb routeHrefs={routeHrefs} />
           <div className="mt-4 prose-table:block prose-table:overflow-x-auto sm:prose-pre:max-w-none prose-pre:max-w-[calc(100vw-2rem)]">
             {children}
