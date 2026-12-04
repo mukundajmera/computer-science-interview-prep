@@ -94,6 +94,10 @@ class TestRealtimeUpdateCoordinatorV3(unittest.TestCase):
         self.coordinator.publish("news", "m3", 3)
         self.coordinator.resume_from("c1", 1, "news")
         self.assertEqual(self.push.delivered, [("c1", "m2"), ("c1", "m3")])
+        # Replayed offsets are recorded as delivered: duplicates are skipped.
+        self.coordinator.publish("news", "m3-again", 3)
+        self.coordinator.publish("news", "m2-again", 2)
+        self.assertEqual(self.push.delivered, [("c1", "m2"), ("c1", "m3")])
         # The resumed connection is subscribed and continues from offset 3.
         self.coordinator.publish("news", "m4", 4)
         self.assertEqual(self.push.delivered[-1], ("c1", "m4"))

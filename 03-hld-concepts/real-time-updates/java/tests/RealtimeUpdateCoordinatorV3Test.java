@@ -96,6 +96,10 @@ public final class RealtimeUpdateCoordinatorV3Test {
         coordinator.publish("news", "m3", 3);
         coordinator.resumeFrom("c1", 1, "news");
         checkList(Arrays.asList("c1:m2", "c1:m3"), push.delivered, "replay");
+        // Replayed offsets are recorded as delivered: duplicates are skipped.
+        coordinator.publish("news", "m3-again", 3);
+        coordinator.publish("news", "m2-again", 2);
+        checkList(Arrays.asList("c1:m2", "c1:m3"), push.delivered, "duplicates skipped");
         // The resumed connection is subscribed and continues from offset 3.
         coordinator.publish("news", "m4", 4);
         checkList(Arrays.asList("c1:m2", "c1:m3", "c1:m4"), push.delivered, "after resume");
