@@ -55,9 +55,9 @@ public class DistributedCacheClusterServiceV3Test {
     }
 
     @Test
-    public void testEmptyArgumentsArePassedThroughUnchecked() {
-        // Pinned as current behavior: the interface does no validation, so
-        // empty identifiers are recorded as-is.
+    public void testRecordingFakePassesArgumentsThrough() {
+        // Documents call usage of the recording fake: arguments are stored
+        // exactly as given (including empty strings).
         RecordingClusterService cluster = new RecordingClusterService();
         cluster.handleNodeFailure("");
         cluster.mitigateHotKey("");

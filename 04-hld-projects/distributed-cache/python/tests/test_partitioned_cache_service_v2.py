@@ -5,6 +5,7 @@ and the frozen RingSnapshot value type, not a concrete cache. These tests pin
 the contract through a recording fake and pin RingSnapshot's immutability.
 """
 
+import inspect
 import sys
 import os
 from dataclasses import FrozenInstanceError
@@ -62,12 +63,31 @@ def test_rebalance_range_records_range_and_target():
     assert cache.rebalanced == [("0-100", "node-2")]
 
 
-def test_protocol_declares_the_full_surface():
-    # Pinned as current behavior: the v2 protocols declare these members
-    # (removing one from the protocol is a contract break).
-    for name in ("resolve_node_for_key", "replicate_write", "rebalance_range"):
-        assert callable(getattr(PartitionedCacheService, name, None)), name
-    assert callable(getattr(MembershipService, "current_ring", None))
+def _surface(cls):
+    return {name for name, value in vars(cls).items()
+            if callable(value) and not name.startswith("_")}
+
+
+def test_protocols_declare_exactly_the_expected_surface():
+    # Pins the protocol surface itself: adding or removing a member breaks
+    # the contract these tests exercise.
+    assert _surface(PartitionedCacheService) == {
+        "resolve_node_for_key", "replicate_write", "rebalance_range"}
+    assert _surface(MembershipService) == {"current_ring"}
+
+
+def test_protocol_signatures():
+    # Pins the declared parameter lists of the v2 protocol methods.
+    assert list(inspect.signature(
+        PartitionedCacheService.resolve_node_for_key).parameters) == ["self", "key"]
+    sig = inspect.signature(PartitionedCacheService.replicate_write)
+    assert list(sig.parameters) == ["self", "key", "value", "ttl_seconds"]
+    assert sig.parameters["key"].annotation is str
+    assert sig.parameters["ttl_seconds"].annotation is int
+    assert list(inspect.signature(
+        PartitionedCacheService.rebalance_range).parameters) == ["self", "token_range", "target_node_id"]
+    assert list(inspect.signature(
+        MembershipService.current_ring).parameters) == ["self"]
 
 
 def test_ring_snapshot_is_frozen():

@@ -2,14 +2,16 @@ import dcache.v2.PartitionedCacheService;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.lang.reflect.Field;
+import java.lang.reflect.Modifier;
 import java.util.ArrayList;
 import java.util.List;
 
 /**
  * Tests for the v2-scaled PartitionedCacheService contract. The v2 track
  * defines the interface, not a concrete cache, so these tests pin the
- * contract through a recording fake. (MembershipService and RingSnapshot are
- * package-private in dcache.v2, so they are not reachable from this package.)
+ * contract through a recording fake. MembershipService and RingSnapshot are
+ * package-private in dcache.v2, so their surfaces are pinned reflectively.
  */
 public class PartitionedCacheServiceV2Test {
 
@@ -56,10 +58,31 @@ public class PartitionedCacheServiceV2Test {
     }
 
     @Test
-    public void testEmptyKeyIsPassedThroughUnchecked() {
-        // Pinned as current behavior: the interface does no validation, so an
-        // empty key routes by its (zero) length like any other key.
+    public void testRecordingFakeRoutesByKeyLength() {
+        // Documents call usage of the recording fake: routing depends only on
+        // key length, so an empty key routes to "node-0".
         RecordingPartitionedCache cache = new RecordingPartitionedCache();
         assertEquals("node-0", cache.resolveNodeForKey(""));
+    }
+
+    @Test
+    public void testMembershipServiceDeclaresOnlyCurrentRing() throws Exception {
+        // Pins the package-private MembershipService surface reflectively:
+        // exactly one method, currentRing, returning RingSnapshot.
+        Class<?> membership = Class.forName("dcache.v2.MembershipService");
+        assertEquals(1, membership.getDeclaredMethods().length);
+        assertEquals("currentRing", membership.getDeclaredMethods()[0].getName());
+    }
+
+    @Test
+    public void testRingSnapshotIsAnImmutableValue() throws Exception {
+        // Pins the package-private RingSnapshot shape: a final class whose
+        // fields are all final.
+        Class<?> snapshot = Class.forName("dcache.v2.RingSnapshot");
+        assertTrue(Modifier.isFinal(snapshot.getModifiers()));
+        assertTrue(snapshot.getDeclaredFields().length >= 2);
+        for (Field field : snapshot.getDeclaredFields()) {
+            assertTrue(Modifier.isFinal(field.getModifiers()), field.getName());
+        }
     }
 }

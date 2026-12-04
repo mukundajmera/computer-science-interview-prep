@@ -4,6 +4,7 @@ The v3 track defines the DistributedCacheClusterService protocol, not a
 concrete cluster. These tests pin the contract through a recording fake.
 """
 
+import inspect
 import sys
 import os
 
@@ -46,16 +47,27 @@ def test_mitigate_hot_key_records_the_key():
     assert cluster.mitigated_keys == ["hot_key_1"]
 
 
-def test_protocol_declares_the_full_surface():
-    # Pinned as current behavior: the v3 protocol declares these members
-    # (removing one from the protocol is a contract break).
-    for name in ("handle_node_failure", "promote_replica", "mitigate_hot_key"):
-        assert callable(getattr(DistributedCacheClusterService, name, None)), name
+def test_protocol_declares_exactly_the_expected_surface():
+    # Pins the protocol surface itself: adding or removing a member breaks
+    # the contract these tests exercise.
+    assert {name for name, value in vars(DistributedCacheClusterService).items()
+            if callable(value) and not name.startswith("_")} == {
+        "handle_node_failure", "promote_replica", "mitigate_hot_key"}
 
 
-def test_empty_arguments_are_passed_through_unchecked():
-    # Pinned as current behavior: the protocol does no validation, so empty
-    # identifiers are recorded as-is.
+def test_protocol_signatures():
+    # Pins the declared parameter lists of the v3 protocol methods.
+    assert list(inspect.signature(
+        DistributedCacheClusterService.handle_node_failure).parameters) == ["self", "node_id"]
+    assert list(inspect.signature(
+        DistributedCacheClusterService.promote_replica).parameters) == ["self", "key_range"]
+    assert list(inspect.signature(
+        DistributedCacheClusterService.mitigate_hot_key).parameters) == ["self", "key"]
+
+
+def test_recording_fake_passes_arguments_through():
+    # Documents call usage of the recording fake: arguments are stored
+    # exactly as given (including empty strings).
     cluster = RecordingClusterService()
     cluster.handle_node_failure("")
     cluster.mitigate_hot_key("")
