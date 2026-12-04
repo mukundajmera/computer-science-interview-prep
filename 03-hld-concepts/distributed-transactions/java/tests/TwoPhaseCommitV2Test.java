@@ -257,4 +257,40 @@ public class TwoPhaseCommitV2Test {
         assertFalse(saga.execute());
         assertEquals(wal("a.execute", "b.execute", "a.compensate"), log);
     }
+
+    @Test
+    public void stateIsRunningWhileExecutingAndCompensatingWhileRollingBack() {
+        final List<String> seen = new ArrayList<String>();
+        final SagaOrchestrator[] holder = new SagaOrchestrator[1];
+        SagaStep probe = new SagaStep() {
+            public boolean execute() { seen.add("execute:" + holder[0].getState()); return true; }
+            public boolean compensate() { seen.add("compensate:" + holder[0].getState()); return true; }
+        };
+        SagaStep fail = new SagaStep() {
+            public boolean execute() { seen.add("fail:" + holder[0].getState()); return false; }
+            public boolean compensate() { return true; }
+        };
+        holder[0] = new SagaOrchestrator(Arrays.asList(probe, fail));
+        assertFalse(holder[0].execute());
+        assertEquals(wal("execute:RUNNING", "fail:RUNNING", "compensate:COMPENSATING"), seen);
+        assertEquals("COMPENSATED", holder[0].getState());
+    }
+
+    @Test
+    public void stateIsCompensatingWhileRollingBackAfterAStepException() {
+        final List<String> seen = new ArrayList<String>();
+        final SagaOrchestrator[] holder = new SagaOrchestrator[1];
+        SagaStep probe = new SagaStep() {
+            public boolean execute() { return true; }
+            public boolean compensate() { seen.add(holder[0].getState()); return true; }
+        };
+        SagaStep boom = new SagaStep() {
+            public boolean execute() { throw new RuntimeException("boom"); }
+            public boolean compensate() { return true; }
+        };
+        holder[0] = new SagaOrchestrator(Arrays.asList(probe, boom));
+        assertFalse(holder[0].execute());
+        assertEquals(wal("COMPENSATING"), seen);
+        assertEquals("COMPENSATED", holder[0].getState());
+    }
 }

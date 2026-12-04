@@ -85,7 +85,7 @@ class TestTwoPhaseCommitV2(unittest.TestCase):
 
     def test_a_prepare_exception_aborts_the_prepared_participants(self):
         log = []
-        c = TwoPhaseCommitCoordinator([Scripted("a", log), Scripted("b", log, prepare=(ValueError("x"),))])
+        c = TwoPhaseCommitCoordinator([Scripted("a", log), Scripted("b", log, prepare=(RuntimeError("x"),))])
         self.assertIs(False, c.execute_transaction())
         self.assertEqual(["a.prepare", "b.prepare", "a.abort"], log)
         self.assertEqual(["TX_START", "PREPARE_OK", "PREPARE_ERR", "ABORT_START",
@@ -239,6 +239,68 @@ class TestSagaV2(unittest.TestCase):
         self.assertIs(False, saga.execute())
         self.assertEqual(["a.execute"], log)
         self.assertEqual("COMPENSATED", saga.state)
+
+    def test_state_is_running_while_executing_and_compensating_while_rolling_back(self):
+        seen = []
+
+        class Probe(SagaStep):
+            def execute(inner):
+                seen.append(("execute", saga.state))
+                return True
+
+            def compensate(inner):
+                seen.append(("compensate", saga.state))
+                return True
+
+        class Fail(SagaStep):
+            def execute(inner):
+                seen.append(("fail", saga.state))
+                return False
+
+            def compensate(inner):
+                return True
+
+        saga = SagaOrchestrator([Probe(), Fail()])
+        self.assertIs(False, saga.execute())
+        self.assertEqual([("execute", "RUNNING"), ("fail", "RUNNING"), ("compensate", "COMPENSATING")], seen)
+        self.assertEqual("COMPENSATED", saga.state)
+
+    def test_state_is_compensating_while_rolling_back_after_a_step_exception(self):
+        seen = []
+
+        class Probe(SagaStep):
+            def execute(inner):
+                return True
+
+            def compensate(inner):
+                seen.append(saga.state)
+                return True
+
+        class Boom(SagaStep):
+            def execute(inner):
+                raise RuntimeError("x")
+
+        saga = SagaOrchestrator([Probe(), Boom()])
+        self.assertIs(False, saga.execute())
+        self.assertEqual(["COMPENSATING"], seen)
+        self.assertEqual("COMPENSATED", saga.state)
+
+    def test_any_exception_type_is_handled_in_every_phase(self):
+        log = []
+        c = TwoPhaseCommitCoordinator([Scripted("a", log, abort=(ValueError("x"),)),
+                                       Scripted("b", log, prepare=(False,))])
+        self.assertIs(False, c.execute_transaction())
+        self.assertIn("ABORT_ERR", c.wal)
+        flaky = Scripted("c", [], commit=(ValueError("x"), True))
+        c = TwoPhaseCommitCoordinator([flaky])
+        self.assertIs(True, c.execute_transaction())
+        self.assertEqual(2, flaky.calls["commit"])
+        log = []
+        saga = SagaOrchestrator([Step("a", log, compensate=ValueError("x")),
+                                 Step("b", log, execute=ValueError("x"))])
+        self.assertIs(False, saga.execute())
+        self.assertEqual("COMPENSATED", saga.state)
+        self.assertEqual(["a.execute", "b.execute", "a.compensate"], log)
 
 
 if __name__ == "__main__":
