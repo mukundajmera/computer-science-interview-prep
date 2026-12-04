@@ -28,7 +28,7 @@ class Solution:
 | `root = [1,2,3]` | `[2,3,1]` |
 | `root = []` | `[]` |
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

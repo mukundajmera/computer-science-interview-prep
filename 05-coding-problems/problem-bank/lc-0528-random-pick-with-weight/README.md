@@ -20,7 +20,7 @@ Design a picker that returns an index randomly with probability proportional to 
 - Binary search maps a sampled point to its owning range.
 - Generated tests validate deterministic invariants and single-choice cases rather than statistical distribution.
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 ### Tier 1: Expanded bag
 

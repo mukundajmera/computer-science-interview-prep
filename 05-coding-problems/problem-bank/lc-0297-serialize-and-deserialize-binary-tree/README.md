@@ -21,7 +21,7 @@ Design a codec that converts a binary tree into a string and reconstructs the sa
 - The codec format is internal to the implementation as long as serialize and deserialize agree.
 - Negative and multi-digit values must not collide with separators.
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 ### Tier 1: Recursive preorder codec
 

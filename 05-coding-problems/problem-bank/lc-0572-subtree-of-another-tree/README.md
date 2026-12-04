@@ -27,7 +27,7 @@ class Solution:
 - `single node match`
 - `same values different shape`
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

@@ -27,7 +27,7 @@ class Solution:
 - `single node`
 - `line of five`
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

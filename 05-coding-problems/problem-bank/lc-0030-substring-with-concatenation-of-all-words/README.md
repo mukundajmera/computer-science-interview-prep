@@ -30,7 +30,7 @@ class Solution:
 | `redblublured` | `["red", "blu"]` | `[0, 6]` |
 | `aaaaaa` | `["aa", "aa"]` | `[0, 1, 2]` |
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

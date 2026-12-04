@@ -26,7 +26,7 @@ class Solution:
 - `distances grow from corner zeroes`
 - `one row matrix`
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

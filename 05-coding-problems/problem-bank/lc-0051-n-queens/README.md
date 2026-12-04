@@ -27,7 +27,7 @@ class Solution:
 - `three queens impossible`
 - `four queens two boards`
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

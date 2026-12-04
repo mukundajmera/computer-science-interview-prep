@@ -26,7 +26,7 @@ class Solution:
 | --- | --- |
 | `candidates = [3,4,5], target = 9` | `[[3,3,3],[4,5]]` |
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

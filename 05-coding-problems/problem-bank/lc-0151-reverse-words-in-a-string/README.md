@@ -30,7 +30,7 @@ class Solution:
 | `  data   structures  matter ` | `matter structures data` |
 | `practice` | `practice` |
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

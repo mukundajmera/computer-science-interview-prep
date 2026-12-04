@@ -18,7 +18,7 @@ Split a digit string into all valid four-part IPv4-style addresses.
 - Each part must be between 0 and 255.
 - A multi-digit part cannot start with zero.
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 ### Tier 1: Enumerate split lengths
 

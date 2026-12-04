@@ -18,7 +18,7 @@ Determine whether the row strings read the same as the column strings wherever c
 - Rows can have different lengths.
 - Every existing row character must have a matching column character, and missing counterparts make the square invalid.
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 ### Tier 1: Build columns
 

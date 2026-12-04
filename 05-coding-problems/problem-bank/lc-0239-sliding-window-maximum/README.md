@@ -28,7 +28,7 @@ class Solution:
 - `whole array window`
 - `duplicates in queue`
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

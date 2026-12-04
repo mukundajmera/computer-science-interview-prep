@@ -19,7 +19,7 @@ Design a moving-average calculator that returns the average of the last at most 
 - Before the window is full, average over all seen values.
 - After the window is full, remove the oldest value on each insert.
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 ### Tier 1: List window sum
 

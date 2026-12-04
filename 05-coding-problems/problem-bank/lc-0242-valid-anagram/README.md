@@ -27,7 +27,7 @@ class Solution:
 | `"binary"` | `"brainy"` | `true` | Same six characters. |
 | `"mentor"` | `"remote"` | `false` | Same length, but different counts. |
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

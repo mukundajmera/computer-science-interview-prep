@@ -27,7 +27,7 @@ class Solution:
 | `4` | `5` | Recurrence combines ways to reach `3` and `2`. |
 | `7` | `21` | The count follows a Fibonacci-style progression. |
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

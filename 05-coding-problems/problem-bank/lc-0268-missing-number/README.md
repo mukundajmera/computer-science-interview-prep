@@ -28,7 +28,7 @@ class Solution:
 - `zero missing`
 - `one missing`
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

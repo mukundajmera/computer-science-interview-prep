@@ -26,7 +26,7 @@ class Solution:
 | --- | --- |
 | `["arc","car","rat","tar","star"]` | `[["arc","car"],["rat","tar"],["star"]]` |
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

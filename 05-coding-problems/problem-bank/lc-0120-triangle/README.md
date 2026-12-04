@@ -26,7 +26,7 @@ class Solution:
 | --- | --- |
 | `[[5],[1,6],[4,2,7]]` | `8` |
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

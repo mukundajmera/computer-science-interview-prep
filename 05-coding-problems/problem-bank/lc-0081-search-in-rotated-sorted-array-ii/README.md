@@ -18,7 +18,7 @@ Return whether a target exists in a sorted array that was rotated and may contai
 - Duplicates can hide which side is sorted; shrinking equal ends is the fallback.
 - The worst case degrades to linear time when many equal values block binary-search decisions.
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 ### Tier 1: Linear scan
 

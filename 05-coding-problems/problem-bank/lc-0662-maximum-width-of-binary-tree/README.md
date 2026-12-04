@@ -28,7 +28,7 @@ class Solution:
 - `left chain`
 - `outer grandchildren`
 - `deep sparse outer nodes`
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

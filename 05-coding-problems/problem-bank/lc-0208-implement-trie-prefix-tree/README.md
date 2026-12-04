@@ -33,7 +33,7 @@ class Trie:
 | --- | --- |
 | `Trie(), insert("orbit"), search("orbit"), search("orb"), startsWith("orb")` | `null, null, true, false, true` |
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

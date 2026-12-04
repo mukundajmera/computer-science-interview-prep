@@ -18,7 +18,7 @@ Create an `n x n` matrix filled with values from `1` through `n^2` in clockwise 
 - The fill starts in the top-left corner and moves right first.
 - A cell should be written exactly once.
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 ### Tier 1: Direction walk
 

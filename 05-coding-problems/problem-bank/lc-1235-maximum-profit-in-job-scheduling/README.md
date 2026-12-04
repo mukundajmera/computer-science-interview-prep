@@ -31,7 +31,7 @@ class Solution:
 - `unsorted input chain`
 - `duplicate start longer is better`
 - `duplicate compatible boundary`
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

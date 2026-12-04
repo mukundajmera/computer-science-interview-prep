@@ -27,7 +27,7 @@ class Solution:
 | `s = "catsanddog"`, `wordDict = ["cat","cats","and","sand","dog"]` | `["cats and dog","cat sand dog"]` |
 | `s = "catsandog"`, `wordDict = ["cats","dog","sand","and","cat"]` | `[]` |
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

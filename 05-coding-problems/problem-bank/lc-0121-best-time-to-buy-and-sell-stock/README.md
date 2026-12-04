@@ -30,7 +30,7 @@ class Solution:
 | `[8, 2, 4, 1, 9, 3]` | `8` | Buy at `1`, sell at `9`. |
 | `[9, 7, 4, 3]` | `0` | Prices never recover after an earlier day. |
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

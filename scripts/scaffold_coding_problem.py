@@ -116,7 +116,7 @@ def readme_template(canonical_id: str, primary: dict[str, Any]) -> str:
             "",
             "TODO: Write a repo-authored summary without copying external statements.",
             "",
-            "## Solution Ladder",
+            "## Solution Ladder and Complexity",
             "",
             "TODO: Add one to five Java/Python solution tiers from brute force to best practical approach.",
             "",

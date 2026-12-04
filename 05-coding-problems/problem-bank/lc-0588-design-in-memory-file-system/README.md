@@ -20,7 +20,7 @@ Design an in-memory file system supporting directory listing, directory creation
 - Listing a file returns just that file name.
 - Directory listings are sorted lexicographically.
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 ### Tier 1: Path map
 

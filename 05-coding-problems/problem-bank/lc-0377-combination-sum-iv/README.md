@@ -28,7 +28,7 @@ class Solution:
 - `single number repeats`
 - `order matters with gaps`
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

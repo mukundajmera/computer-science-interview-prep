@@ -28,7 +28,7 @@ class Solution:
 - `sign without digits`
 - `stops before letters`
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

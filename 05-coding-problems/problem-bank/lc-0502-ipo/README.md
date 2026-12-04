@@ -26,7 +26,7 @@ class Solution:
 | --- | --- |
 | `k = 2, w = 1, profits = [2, 4, 3], capital = [0, 2, 1]` | `8` |
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

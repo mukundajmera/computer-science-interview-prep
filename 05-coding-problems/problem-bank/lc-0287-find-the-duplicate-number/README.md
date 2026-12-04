@@ -28,7 +28,7 @@ class Solution:
 - `same duplicate repeated many times`
 - `duplicate is largest value`
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

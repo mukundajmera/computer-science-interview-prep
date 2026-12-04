@@ -30,7 +30,7 @@ class Solution:
 | `[10, 5, 6, 7, 20]` | `3` | Run `5, 6, 7`. |
 | `[-2, -1, 0, 4]` | `3` | Negative values are handled normally. |
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

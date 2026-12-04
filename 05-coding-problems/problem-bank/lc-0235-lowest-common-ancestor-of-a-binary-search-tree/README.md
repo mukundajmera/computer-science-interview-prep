@@ -26,7 +26,7 @@ class Solution:
 - `one target is ancestor`
 - `targets split below left child`
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

@@ -27,7 +27,7 @@ class Solution:
 - `all equal bars`
 - `single bar`
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

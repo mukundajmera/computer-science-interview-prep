@@ -14,7 +14,7 @@
         "explanation": "All stream values are retained in sorted order."
       },
       "javaPath": "java/solution-1-sorted-array-list/Solution.java",
-      "pythonPath": "python/solution-1-sorted-list/solution.py"
+      "pythonPath": "python/solution-1-sorted-array-list/solution.py"
     },
     {
       "id": "solution-2-two-heaps",

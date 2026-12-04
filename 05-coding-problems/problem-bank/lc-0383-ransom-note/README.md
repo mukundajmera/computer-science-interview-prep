@@ -27,7 +27,7 @@ class Solution:
 | `"moon"` | `"onomatopoeia"` | `true` |
 | `"balloon"` | `"balon"` | `false` |
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

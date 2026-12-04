@@ -28,7 +28,7 @@ class Solution:
 - `shared prefix order`
 - `long shared prefix`
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

@@ -18,7 +18,7 @@ Generate every structurally unique binary search tree that stores values from 1 
 - Choosing each value as root splits the remaining values into independent left and right ranges.
 - The driver compares returned trees as an unordered list of level-order tree encodings.
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 ### Tier 1: Recursive range product
 

@@ -26,7 +26,7 @@ class Solution:
 | --- | --- |
 | `head = [1, 2, 3, 4, 5, 6], k = 3` | `[3, 2, 1, 6, 5, 4]` |
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

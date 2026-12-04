@@ -26,7 +26,7 @@ class Solution:
 - `same name disconnected`
 - `bridge account arrives late`
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

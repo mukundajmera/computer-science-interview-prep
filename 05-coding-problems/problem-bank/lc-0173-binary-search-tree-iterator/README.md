@@ -30,7 +30,7 @@ class BSTIterator:
 | --- | --- |
 | `BSTIterator([8,4,12,2,6,10,14]), hasNext(), next(), next(), hasNext()` | `null, true, 2, 4, true` |
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

@@ -28,7 +28,7 @@ class Solution:
 - `maximum has no successor`
 - `single node has no successor`
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

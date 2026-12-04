@@ -30,7 +30,7 @@ class Solution:
 | `XLII` | `42` |
 | `CDXLIV` | `444` |
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

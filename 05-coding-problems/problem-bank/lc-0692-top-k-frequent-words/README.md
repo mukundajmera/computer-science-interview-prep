@@ -27,7 +27,7 @@ class Solution:
 - `all words tied`
 - `bounded heap tie eviction`
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

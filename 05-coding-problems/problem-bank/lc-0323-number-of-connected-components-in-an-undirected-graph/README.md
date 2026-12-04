@@ -28,7 +28,7 @@ class Solution:
 - `cycle still one component`
 - `mixed isolated and connected`
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

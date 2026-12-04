@@ -28,7 +28,7 @@ class Solution:
 - `single repeated character`
 - `all unique characters`
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

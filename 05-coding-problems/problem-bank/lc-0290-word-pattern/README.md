@@ -30,7 +30,7 @@ class Solution:
 | `abba` | `red blue blue red` | `true` |
 | `ab` | `red red` | `false` |
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

@@ -32,7 +32,7 @@ class Solution:
 - `duplicate blocks middle gap`
 - `full prefix out of order`
 - `large noise with prefix`
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

@@ -33,7 +33,7 @@ Fixtures use 1-based adjacency lists. Row `i` lists the neighbors of node `i + 1
 | `[[2],[1,3,4],[2,4],[2,3]]` | `[[2],[1,3,4],[2,4],[2,3]]` |
 | `[]` | `[]` |
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

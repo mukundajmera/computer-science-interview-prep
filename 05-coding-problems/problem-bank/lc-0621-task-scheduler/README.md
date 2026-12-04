@@ -19,7 +19,7 @@ Given task labels and a cooldown, compute the minimum number of time slots neede
 - Idle time is needed only when the most frequent tasks leave unavoidable gaps.
 - When many other tasks fill the gaps, the answer is just the number of tasks.
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 ### Tier 1: Heap cycle simulation
 

@@ -30,7 +30,7 @@ class Solution:
 | `["system", "synthesis", "syntax"]` | `"sy"` | All strings begin with the same two letters. |
 | `["alpha", "beta", "gamma"]` | `""` | No first-character match across all strings. |
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

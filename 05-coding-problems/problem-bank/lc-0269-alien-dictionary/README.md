@@ -27,7 +27,7 @@ class Solution:
 - `invalid prefix order`
 - `cycle is impossible`
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

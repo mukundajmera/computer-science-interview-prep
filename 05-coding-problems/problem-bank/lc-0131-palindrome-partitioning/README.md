@@ -27,7 +27,7 @@ class Solution:
 | `s = "aab"` | `[["a","a","b"],["aa","b"]]` |
 | `s = "a"` | `[["a"]]` |
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

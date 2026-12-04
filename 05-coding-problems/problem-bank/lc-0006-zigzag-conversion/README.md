@@ -30,7 +30,7 @@ class Solution:
 | `ABCDEFGHIJK` | `4` | `AGBFHCEIKDJ` |
 | `SYSTEM` | `2` | `SSEYTM` |
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

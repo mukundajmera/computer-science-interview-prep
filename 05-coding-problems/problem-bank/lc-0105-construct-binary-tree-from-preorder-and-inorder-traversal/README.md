@@ -26,7 +26,7 @@ class Solution:
 | --- | --- |
 | `preorder = [8, 4, 2, 6, 12, 10, 14], inorder = [2, 4, 6, 8, 10, 12, 14]` | `[8, 4, 12, 2, 6, 10, 14]` |
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

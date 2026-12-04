@@ -27,7 +27,7 @@ class Solution:
 - `isolated fresh oranges remain`
 - `fresh orange without source`
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

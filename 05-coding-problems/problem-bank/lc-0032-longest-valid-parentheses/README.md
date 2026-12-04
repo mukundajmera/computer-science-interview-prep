@@ -31,7 +31,7 @@ class Solution:
 - `valid suffix after invalid prefix`
 - `nested run between invalid ends`
 - `long nested prefix before extra close`
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

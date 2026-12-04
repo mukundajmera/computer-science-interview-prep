@@ -25,7 +25,7 @@
       "java/solution-1-timestamped-scan/Solution.java",
       "java/solution-2-linked-hash-map/Solution.java",
       "python/solution-1-timestamped-scan/solution.py",
-      "python/solution-2-ordered-dict/solution.py"
+      "python/solution-2-linked-hash-map/solution.py"
     ],
     "verdict": "no-source-statement-or-example-copying-detected"
   },

@@ -26,7 +26,7 @@ class Solution:
 | --- | --- |
 | `n = 29` | `4` |
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

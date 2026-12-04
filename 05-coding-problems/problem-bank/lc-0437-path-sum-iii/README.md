@@ -27,7 +27,7 @@ class Solution:
 - `single matching node`
 - `empty tree`
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

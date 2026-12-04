@@ -33,7 +33,7 @@ class RandomizedSet:
 | --- | --- |
 | `RandomizedSet(), insert(10), insert(20), insert(10), getRandom(), remove(10), getRandom()` | `null, true, true, false, one of {10,20}, true, 20` |
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

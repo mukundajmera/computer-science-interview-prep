@@ -26,7 +26,7 @@ class Solution:
 | --- | --- |
 | `nums1 = [1,4,9], nums2 = [2,6]` | `4.0` |
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

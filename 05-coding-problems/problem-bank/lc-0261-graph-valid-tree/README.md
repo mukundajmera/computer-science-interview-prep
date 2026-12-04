@@ -28,7 +28,7 @@ class Solution:
 - `single node`
 - `too many edges`
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

@@ -24,7 +24,7 @@
       "solutions.json",
       "java/solution-1-sorted-array-list/Solution.java",
       "java/solution-2-two-heaps/Solution.java",
-      "python/solution-1-sorted-list/solution.py",
+      "python/solution-1-sorted-array-list/solution.py",
       "python/solution-2-two-heaps/solution.py"
     ],
     "verdict": "no-source-statement-or-example-copying-detected"

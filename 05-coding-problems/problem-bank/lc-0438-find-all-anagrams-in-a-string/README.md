@@ -28,7 +28,7 @@ class Solution:
 - `repeated letters`
 - `all windows match`
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

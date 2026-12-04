@@ -30,7 +30,7 @@ class WordDictionary:
 | --- | --- |
 | `WordDictionary(), addWord("stone"), addWord("stove"), search("sto.e"), search("snow")` | `null, null, null, true, false` |
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

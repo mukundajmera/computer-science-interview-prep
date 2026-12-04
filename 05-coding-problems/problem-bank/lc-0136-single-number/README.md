@@ -26,7 +26,7 @@ class Solution:
 | --- | --- |
 | `nums = [9, 4, 9]` | `4` |
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

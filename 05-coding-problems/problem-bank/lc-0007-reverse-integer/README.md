@@ -29,7 +29,7 @@ class Solution:
 - `negative boundary valid`
 - `negative overflow`
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

@@ -26,7 +26,7 @@ class Solution:
 | --- | --- |
 | `lists = [[-4,1,9], null, [-3,2], [0,6,7]]` | `[-4,-3,0,1,2,6,7,9]` |
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

@@ -33,7 +33,7 @@ The driver represents input trees as level-order arrays and expected results as 
 | `[7]` | `[[7]]` |
 | `[]` | `[]` |
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

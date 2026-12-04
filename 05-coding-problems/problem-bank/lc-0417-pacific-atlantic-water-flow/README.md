@@ -27,7 +27,7 @@ class Solution:
 - `one row`
 - `flat plateau`
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

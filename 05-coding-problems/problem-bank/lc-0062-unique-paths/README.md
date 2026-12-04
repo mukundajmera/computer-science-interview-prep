@@ -26,7 +26,7 @@ class Solution:
 - `single row`
 - `square grid`
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

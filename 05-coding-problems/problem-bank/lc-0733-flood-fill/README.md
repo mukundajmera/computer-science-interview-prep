@@ -26,7 +26,7 @@ class Solution:
 - `same color is a no-op`
 - `fills right-side component`
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

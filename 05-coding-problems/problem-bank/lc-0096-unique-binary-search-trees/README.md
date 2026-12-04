@@ -18,7 +18,7 @@ Count how many structurally unique binary search trees can be formed with values
 - Choosing a root splits the count into left and right subtree sizes.
 - The result is the nth Catalan number.
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 ### Tier 1: Memoized Catalan recursion
 

@@ -30,7 +30,7 @@ class Solution:
 | `[3, -2, 5, -1]` | `6` | The best segment is `[3, -2, 5]`. |
 | `[-4, -2, -7]` | `-2` | A one-element segment can be best. |
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

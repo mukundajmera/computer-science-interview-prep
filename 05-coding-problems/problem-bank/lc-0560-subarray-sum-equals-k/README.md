@@ -28,7 +28,7 @@ class Solution:
 - `all zeroes`
 - `negative target mix`
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

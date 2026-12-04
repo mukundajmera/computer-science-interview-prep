@@ -27,7 +27,7 @@ class Solution:
 | `rowIndex = 3` | `[1,3,3,1]` |
 | `rowIndex = 0` | `[1]` |
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

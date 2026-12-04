@@ -27,7 +27,7 @@ class Solution:
 | `"lamp"` | `"la-m-p"` | `true` |
 | `"stone"` | `"sotne"` | `false` |
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

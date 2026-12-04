@@ -27,7 +27,7 @@ class Solution:
 - `single node`
 - `two nodes unchanged`
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

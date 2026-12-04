@@ -28,7 +28,7 @@ class Solution:
 - `single element miss`
 - `negative values`
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

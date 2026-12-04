@@ -33,7 +33,7 @@ Expected values are nested quad-tree objects with explicit children.
 | `[[0,0],[0,0]]` | one false leaf |
 | `[[1,1,0,0],[1,1,0,0],[1,0,0,0],[0,0,0,0]]` | root split, with a nested split in the bottom-left quadrant |
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

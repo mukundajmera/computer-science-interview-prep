@@ -18,7 +18,7 @@ Determine whether the characters of a string can be rearranged to form a palindr
 - At most one character may have an odd count.
 - Parity tracking is enough; exact counts are not required.
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 ### Tier 1: Frequency count
 

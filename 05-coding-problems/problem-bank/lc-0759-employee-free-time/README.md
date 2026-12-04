@@ -19,7 +19,7 @@ Given each employee's sorted busy intervals, return finite intervals when every 
 - Merging all busy intervals reveals gaps where no employee is busy.
 - A heap can stream the next earliest interval without flattening every list first.
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 ### Tier 1: Flatten and merge
 

@@ -28,7 +28,7 @@ class Solution:
 - `single day`
 - `late warmer for many days`
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

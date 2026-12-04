@@ -26,7 +26,7 @@ class Solution:
 | --- | --- |
 | `left = 12, right = 15` | `12` |
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

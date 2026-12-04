@@ -18,7 +18,7 @@ Apply left and right cyclic string shifts and return the final string.
 - Only the net shift matters.
 - Left shifts and right shifts cancel each other modulo string length.
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 ### Tier 1: Simulate each shift
 

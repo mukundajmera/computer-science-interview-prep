@@ -27,7 +27,7 @@ class Solution:
 | `"Level-X-level!"` | `true` | Punctuation and case do not affect the comparison. |
 | `"system design"` | `false` | The cleaned text is not symmetric. |
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

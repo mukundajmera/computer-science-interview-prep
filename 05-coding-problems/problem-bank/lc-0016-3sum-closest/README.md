@@ -28,7 +28,7 @@ class Solution:
 - `negative and positive exact`
 - `closest not exact`
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 | Tier | Strategy | Time | Space |
 |---:|---|---|---|

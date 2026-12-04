@@ -19,7 +19,7 @@ Check whether an entire text string matches a pattern where `.` matches one char
 - `x*` can either be skipped or consume one matching character and stay on the same pattern token.
 - Empty text can still match a pattern made only of starred tokens.
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 ### Tier 1: Recursive memoization
 

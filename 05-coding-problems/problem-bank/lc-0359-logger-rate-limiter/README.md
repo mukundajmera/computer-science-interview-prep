@@ -19,7 +19,7 @@ Design a logger that allows a message to print only if the same message has not 
 - Different messages are tracked independently.
 - A message becomes printable again at exactly last printed timestamp plus ten.
 
-## Solution Ladder
+## Solution Ladder and Complexity
 
 ### Tier 1: History scan
 
