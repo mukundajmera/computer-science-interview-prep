@@ -25,8 +25,7 @@ public class DurableWorkflowOrchestratorV3Test {
         assertEquals("wf-A", orch.start("idem-1", "wf-A"));
         assertEquals("wf-B", orch.start("idem-2", "wf-B"));
         // A freshly started workflow resumes at checkpoint 0 (the explicit
-        // init in start() is behaviorally equivalent to the resume default;
-        // see findings F498).
+        // init in start() is behaviorally equivalent to the resume default).
         final long[] seen = {-1L};
         orch.resume("wf-B", (wfId, checkpoint) -> seen[0] = checkpoint);
         assertEquals(0L, seen[0]);

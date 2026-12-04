@@ -22,7 +22,7 @@ def test_distinct_keys_start_distinct_workflows():
     assert orch.start("idem-1", "wf-A") == "wf-A"
     assert orch.start("idem-2", "wf-B") == "wf-B"
     # A freshly started workflow resumes at checkpoint 0 (the explicit init
-    # in start() is behaviorally equivalent to the resume default; F498).
+    # in start() is behaviorally equivalent to the resume default).
     seen = []
     orch.resume("wf-B", lambda wf_id, cp: seen.append((wf_id, cp)))
     assert seen == [("wf-B", 0)]

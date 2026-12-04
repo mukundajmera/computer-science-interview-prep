@@ -4,7 +4,7 @@ import static org.junit.jupiter.api.Assertions.*;
 /**
  * Tests for the v2-realistic WorkflowStateMachine: lifecycle transitions,
  * overwrite semantics on re-create, and the unknown-id lookup. Renamed from
- * the single-version WorkflowOrchestratorTest (Rule 5b); the original
+ * the single-version WorkflowOrchestratorTest; the original
  * create -> running assertions are kept in testCreateThenRunning.
  */
 public class WorkflowStateMachineV2Test {
