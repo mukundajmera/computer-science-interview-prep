@@ -160,3 +160,45 @@ def test_a_retry_with_none_event_and_user_returns_the_first_booking():
     assert api.post_v1_events_event_id_bookings(None, None, "k-1") is first
     with pytest.raises(IdempotencyConflictError):
         api.post_v1_events_event_id_bookings("e-1", None, "k-1")
+
+
+class SpyLock(object):
+    """Counts how often the API takes its lock."""
+    def __init__(self):
+        self.entered = 0
+
+    def __enter__(self):
+        self.entered += 1
+        return self
+
+    def __exit__(self, *exc_info):
+        return False
+
+
+def test_every_public_method_takes_the_lock():
+    api = VersionedBookingApi()
+    for call in (
+        lambda: api.post_v1_events_event_id_bookings("e-1", "u-1", "k-1"),
+        lambda: api.get_v1_bookings_cursor(None, 1),
+    ):
+        api._lock = SpyLock()
+        call()
+        assert api._lock.entered == 1
+
+
+@pytest.mark.parametrize("cursor", [5, b"YWZ0ZXI6Mg", 1.5, ["YWZ0ZXI6Mg"]])
+def test_a_cursor_that_is_not_a_string_is_rejected_as_invalid(cursor):
+    with pytest.raises(InvalidCursorError):
+        decode_cursor(cursor)
+    with pytest.raises(InvalidCursorError):
+        make_api(2).get_v1_bookings_cursor(cursor, 1)
+
+
+def test_the_error_messages_are_set():
+    with pytest.raises(InvalidCursorError) as bad_cursor:
+        decode_cursor("2")
+    assert str(bad_cursor.value) == "cursor is not valid"
+    api = make_api(1)
+    with pytest.raises(IdempotencyConflictError) as conflict:
+        api.post_v1_events_event_id_bookings("e-9", "u-1", "k-1")
+    assert "k-1" in str(conflict.value)

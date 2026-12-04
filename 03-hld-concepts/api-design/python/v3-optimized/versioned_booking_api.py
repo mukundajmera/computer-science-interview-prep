@@ -39,6 +39,8 @@ def encode_cursor(last_sequence: int) -> str:
 
 
 def decode_cursor(cursor: str) -> int:
+    if not isinstance(cursor, str):
+        raise InvalidCursorError("cursor is not valid")
     try:
         padded = cursor + "=" * (-len(cursor) % 4)
         text = base64.b64decode(padded.encode("ascii"), altchars=b"-_", validate=True).decode("ascii")

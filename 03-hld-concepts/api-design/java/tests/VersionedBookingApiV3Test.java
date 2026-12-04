@@ -1,5 +1,6 @@
 import org.junit.jupiter.api.Test;
 
+import java.lang.reflect.Modifier;
 import java.util.List;
 import java.util.Map;
 
@@ -8,6 +9,7 @@ import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /** Tests for the v3-optimized booking API: opaque keyset cursor pagination. */
 public class VersionedBookingApiV3Test {
@@ -187,5 +189,25 @@ public class VersionedBookingApiV3Test {
                 () -> api.postV1EventsEventIdBookings("e-1", null, "k-1"));
         assertThrows(VersionedBookingApi.IdempotencyConflictException.class,
                 () -> api.postV1EventsEventIdBookings(null, "u-1", "k-1"));
+    }
+
+    @Test
+    public void testEveryPublicMethodIsSynchronized() throws Exception {
+        assertTrue(Modifier.isSynchronized(VersionedBookingApi.class.getMethod(
+                "postV1EventsEventIdBookings", String.class, String.class, String.class).getModifiers()));
+        assertTrue(Modifier.isSynchronized(VersionedBookingApi.class.getMethod(
+                "getV1BookingsCursor", String.class, int.class).getModifiers()));
+    }
+
+    @Test
+    public void testTheErrorMessagesAreSet() {
+        VersionedBookingApi.InvalidCursorException badCursor = assertThrows(
+                VersionedBookingApi.InvalidCursorException.class, () -> VersionedBookingApi.decodeCursor("2"));
+        assertEquals("cursor is not valid", badCursor.getMessage());
+        VersionedBookingApi api = makeApi(1);
+        VersionedBookingApi.IdempotencyConflictException conflict = assertThrows(
+                VersionedBookingApi.IdempotencyConflictException.class,
+                () -> api.postV1EventsEventIdBookings("e-9", "u-1", "k-1"));
+        assertTrue(conflict.getMessage().contains("k-1"));
     }
 }

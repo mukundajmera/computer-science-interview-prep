@@ -104,3 +104,27 @@ def test_a_retry_with_none_event_and_user_returns_the_first_booking(api):
         api.post_v1_events_event_id_bookings("e-1", None, "k-1")
     with pytest.raises(IdempotencyConflictError):
         api.post_v1_events_event_id_bookings(None, "u-1", "k-1")
+
+
+class SpyLock(object):
+    """Counts how often the API takes its lock."""
+    def __init__(self):
+        self.entered = 0
+
+    def __enter__(self):
+        self.entered += 1
+        return self
+
+    def __exit__(self, *exc_info):
+        return False
+
+
+def test_every_public_method_takes_the_lock(api):
+    for call in (
+        lambda: api.post_v1_events_event_id_bookings("e-1", "u-1", "k-1"),
+        lambda: api.get_v1_bookings_offset(0, 1),
+        lambda: api.get_v1_bookings_cursor(None, 1),
+    ):
+        api._lock = SpyLock()
+        call()
+        assert api._lock.entered == 1

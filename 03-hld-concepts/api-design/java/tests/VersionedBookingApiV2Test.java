@@ -1,6 +1,7 @@
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.lang.reflect.Modifier;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -151,5 +152,15 @@ public class VersionedBookingApiV2Test {
         api.postV1EventsEventIdBookings("e-2", "u-2", "k-2");
         assertThrows(VersionedBookingApi.IdempotencyConflictException.class,
                 () -> api.postV1EventsEventIdBookings(null, "u-2", "k-2"));
+    }
+
+    @Test
+    public void testEveryPublicMethodIsSynchronized() throws Exception {
+        assertTrue(Modifier.isSynchronized(VersionedBookingApi.class.getMethod(
+                "postV1EventsEventIdBookings", String.class, String.class, String.class).getModifiers()));
+        assertTrue(Modifier.isSynchronized(VersionedBookingApi.class.getMethod(
+                "getV1BookingsOffset", int.class, int.class).getModifiers()));
+        assertTrue(Modifier.isSynchronized(VersionedBookingApi.class.getMethod(
+                "getV1BookingsCursor", String.class, int.class).getModifiers()));
     }
 }
