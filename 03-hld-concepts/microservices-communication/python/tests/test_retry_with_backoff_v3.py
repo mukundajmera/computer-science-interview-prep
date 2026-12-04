@@ -52,6 +52,38 @@ def test_max_retries_one_means_single_attempt():
     assert len(attempts) == 1
 
 
+def test_jitter_applies_before_the_cap(monkeypatch):
+    # random() == 1.0 with jitter_factor 0.5: raw sleep 10 + 5 = 15, capped 12.
+    monkeypatch.setattr("random.random", lambda: 1.0)
+    sleeps = []
+    monkeypatch.setattr(time, "sleep", lambda s: sleeps.append(s))
+    retry = RetryWithBackoff(max_retries=2, initial_delay_ms=10,
+                             multiplier=2.0, max_delay_ms=12, jitter_factor=0.5)
+
+    def always_fail():
+        raise ValueError("nope")
+
+    with pytest.raises(RuntimeError):
+        retry.execute(always_fail)
+    assert sleeps == [0.012]
+
+
+def test_zero_jitter_factor_still_uses_plain_delay(monkeypatch):
+    # random() == 0.0: no jitter, sleep is exactly the delay when under cap.
+    monkeypatch.setattr("random.random", lambda: 0.0)
+    sleeps = []
+    monkeypatch.setattr(time, "sleep", lambda s: sleeps.append(s))
+    retry = RetryWithBackoff(max_retries=2, initial_delay_ms=10,
+                             multiplier=2.0, max_delay_ms=5000, jitter_factor=0.5)
+
+    def always_fail():
+        raise ValueError("nope")
+
+    with pytest.raises(RuntimeError):
+        retry.execute(always_fail)
+    assert sleeps == [0.010]
+
+
 def test_exponential_schedule_with_cap_and_no_sleep_after_final_attempt(monkeypatch):
     sleeps = []
     monkeypatch.setattr(time, "sleep", lambda s: sleeps.append(s))
