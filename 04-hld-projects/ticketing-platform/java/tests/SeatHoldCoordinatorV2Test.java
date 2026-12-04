@@ -22,6 +22,7 @@ class SeatHoldCoordinatorV2Test {
     static class FakeLockStore implements SeatHoldCoordinator.LockStore {
         final Map<String, String> owners = new HashMap<>();
         final List<String> unlocks = new ArrayList<>();
+        final Map<String, Instant> expiries = new HashMap<>();
 
         @Override
         public boolean tryLockSeat(String eventId, String seatId, String holdId, Instant expiresAt) {
@@ -30,6 +31,7 @@ class SeatHoldCoordinatorV2Test {
                 return false;
             }
             owners.put(key, holdId);
+            expiries.put(key, expiresAt);
             return true;
         }
 
@@ -52,6 +54,7 @@ class SeatHoldCoordinatorV2Test {
         final Map<String, SeatHoldCoordinator.HoldToken> tokens = new HashMap<>();
         final List<String> expired = new ArrayList<>();
         boolean failOnSave = false;
+        SeatHoldCoordinator.HoldToken replacement = null;
 
         @Override
         public SeatHoldCoordinator.HoldToken save(SeatHoldCoordinator.HoldToken token) {
@@ -59,7 +62,7 @@ class SeatHoldCoordinatorV2Test {
                 throw new IllegalStateException("ledger down");
             }
             tokens.put(token.getHoldId(), token);
-            return token;
+            return replacement != null ? replacement : token;
         }
 
         @Override
@@ -91,8 +94,21 @@ class SeatHoldCoordinatorV2Test {
         assertEquals(token.getHoldId(), locks.currentOwner("evt1", "A1").get());
         assertEquals(token.getHoldId(), locks.currentOwner("evt1", "A2").get());
         assertSame(token, ledger.tokens.get(token.getHoldId()));
+        assertEquals(token.getExpiresAt(), locks.expiries.get("evt1/A1"));
+        assertEquals(token.getExpiresAt(), locks.expiries.get("evt1/A2"));
         assertFalse(token.getExpiresAt().isBefore(before.plusSeconds(300)));
         assertFalse(token.getExpiresAt().isAfter(after.plusSeconds(300)));
+    }
+
+    @Test
+    void testReserveReturnsWhateverTheLedgerSaveReturns() {
+        FakeLedger ledger = new FakeLedger();
+        ledger.replacement = new SeatHoldCoordinator.HoldToken("ledger-id", "evt1", "u1", Arrays.asList("A1"), Instant.now());
+        SeatHoldCoordinator coordinator = new SeatHoldCoordinator(new FakeLockStore(), ledger);
+
+        SeatHoldCoordinator.HoldToken returned = coordinator.reserveSeats("u1", "evt1", Arrays.asList("A1"), 60);
+
+        assertSame(ledger.replacement, returned);
     }
 
     @Test
