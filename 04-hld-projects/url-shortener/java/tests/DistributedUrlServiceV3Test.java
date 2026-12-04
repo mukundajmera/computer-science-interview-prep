@@ -418,7 +418,28 @@ class DistributedUrlServiceV3Test {
         assertTrue(idle == 0.0);
         assertTrue(new CacheStats(1, 0, 0).getHitRatio() == 1.0);
         assertTrue(new CacheStats(0, 1, 0).getHitRatio() == 0.0);
+        assertEquals(0.25, new CacheStats(1, 3, 0).getHitRatio(), 0.0001);
         assertEquals(1.0, new CacheStats(4, 0, 0).getHitRatio(), 0.0);
+    }
+
+    @Test
+    void testExecutionResultFactories() {
+        ExecutionResult ok = ExecutionResult.success("cp-1");
+        assertTrue(ok.isSuccess());
+        assertEquals("cp-1", ok.getCheckpointId());
+        assertNull(ok.getErrorMessage());
+        assertFalse(ok.isRetryable());
+
+        ExecutionResult retry = ExecutionResult.failure("cp-2", "timeout", true);
+        assertFalse(retry.isSuccess());
+        assertEquals("cp-2", retry.getCheckpointId());
+        assertEquals("timeout", retry.getErrorMessage());
+        assertTrue(retry.isRetryable());
+
+        ExecutionResult fatal = ExecutionResult.failure("cp-3", "bad input", false);
+        assertFalse(fatal.isSuccess());
+        assertFalse(fatal.isRetryable());
+        assertEquals("bad input", fatal.getErrorMessage());
     }
 
     /** Cheap shape pins for the v3 interfaces: plain interfaces with exactly these operations. */

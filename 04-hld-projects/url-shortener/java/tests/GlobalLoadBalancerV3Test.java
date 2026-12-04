@@ -236,6 +236,37 @@ class GlobalLoadBalancerV3Test {
         assertFalse(t.isAlive());
     }
 
+    @Test
+    void testHealthCheckServiceMarksARegionUnhealthyWhenItsCheckThrows() throws Exception {
+        // test-only balancer whose health update throws for one region
+        GeographicLoadBalancer lb = new GeographicLoadBalancer(new HashMap<String, List<String>>(),
+                set("us", "eu")) {
+            @Override
+            public void updateHealth(String region, double latencyMs, boolean success) {
+                if (region.equals("us")) {
+                    throw new IllegalStateException("probe failed");
+                }
+                super.updateHealth(region, latencyMs, success);
+            }
+        };
+        Map<String, String> endpoints = new HashMap<>();
+        endpoints.put("us", "http://us/health");
+        endpoints.put("eu", "http://eu/health");
+        HealthCheckService service = new HealthCheckService(lb, endpoints, 5);
+        Thread t = new Thread(service);
+        t.start();
+        long deadline = System.currentTimeMillis() + 3000;
+        while (lb.getHealthyRegions().contains("us") && System.currentTimeMillis() < deadline) {
+            Thread.sleep(10);
+        }
+        service.stop();
+        t.join(2000);
+
+        assertFalse(lb.getHealthyRegions().contains("us"));
+        assertTrue(lb.getHealthyRegions().contains("eu"));
+        assertFalse(t.isAlive());
+    }
+
     /** Cheap shape pin for GlobalLoadBalancer: plain interface with exactly these operations. */
     @Test
     void testGlobalLoadBalancerInterfaceShape() {
