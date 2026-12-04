@@ -7,7 +7,7 @@ import java.lang.reflect.Field;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-public class CachedAvailabilityServiceTest {
+public class CachedAvailabilityServiceV2Test {
 
     static class InMemoryAvailabilityCache implements CachedAvailabilityService.AvailabilityCache {
         private final Map<String, List<String>> cache = new HashMap<>();

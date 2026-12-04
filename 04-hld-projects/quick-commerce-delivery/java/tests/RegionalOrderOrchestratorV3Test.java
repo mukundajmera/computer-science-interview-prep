@@ -6,7 +6,7 @@ import java.lang.reflect.Field;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-public class RegionalOrderOrchestratorTest {
+public class RegionalOrderOrchestratorV3Test {
 
     static class InMemoryRegionRouter implements RegionalOrderOrchestrator.RegionRouter {
         private final Map<String, String> regionMap = new HashMap<>();
