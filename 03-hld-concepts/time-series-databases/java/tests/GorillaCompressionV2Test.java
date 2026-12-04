@@ -43,8 +43,10 @@ public class GorillaCompressionV2Test {
 
     @Test
     public void testEveryDeltaOfDeltaTierRoundTrips() {
-        // One dod per encoding tier: 7-bit (100), 9-bit (200, -300),
-        // 12-bit (500, -500, 3000, -3000) and 32-bit (100000, -100000).
+        // Tier mapping (encoder windows): 9-bit (100, -100, 200),
+        // 12-bit (-300, 500, -500), 32-bit (3000, -3000, 100000, -100000).
+        // No nonzero dod lands in the 7-bit window (-63..64); dod 0 uses the
+        // 1-bit fast path and is covered by testEqualDeltasRoundTrip.
         long[] ds = {100, -100, 200, -300, 500, -500, 3000, -3000, 100000, -100000};
         for (long d : ds) {
             List<Long> res = roundTrip(new long[]{1000, 1015, 1030 + d});
