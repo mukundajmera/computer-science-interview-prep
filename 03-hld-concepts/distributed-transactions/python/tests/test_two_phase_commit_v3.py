@@ -411,6 +411,28 @@ class TestRecoveryV3(unittest.TestCase):
         self.assertEqual("ABORTED", c.recover(["TX_START", "ABORT_START", "TX_ABORTED"]))
         self.assertEqual([], log)
 
+    def test_committed_wins_over_aborted_in_either_order(self):
+        for tail in (["TX_COMMITTED", "TX_ABORTED"], ["TX_ABORTED", "TX_COMMITTED"]):
+            with self.subTest(tail=tail):
+                log = []
+                c = self._coordinator(log)
+                self.assertEqual("COMMITTED", c.recover(["TX_START"] + tail))
+                self.assertEqual([], log)
+
+    def test_an_inconsistent_tail_after_commit_start_is_retried_and_can_commit(self):
+        log = []
+        c = self._coordinator(log)
+        done = ["TX_START", "COMMIT_START", "COMMIT_OK", "COMMIT_ERR", "TX_INCONSISTENT"]
+        self.assertEqual("COMMITTED", c.recover(done))
+        self.assertEqual(["a.commit", "b.commit"], log)
+        self.assertEqual(done + ["COMMIT_OK", "COMMIT_OK", "TX_COMMITTED"], c.wal)
+
+    def test_presumed_abort_aborts_every_participant_not_only_prepared_ones(self):
+        log = []
+        c = TwoPhaseCommitCoordinator([Scripted("a", log), Scripted("b", log), Scripted("c", log)])
+        self.assertEqual("ABORTED", c.recover(["TX_START", "PREPARE_OK", "PREPARE_NO"]))
+        self.assertEqual(["a.abort", "b.abort", "c.abort"], log)
+
 
 if __name__ == "__main__":
     unittest.main()

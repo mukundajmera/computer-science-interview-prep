@@ -414,4 +414,35 @@ public class TwoPhaseCommitV3Test {
         assertEquals("ABORTED", c.recover(wal("TX_START", "ABORT_START", "TX_ABORTED")));
         assertTrue(log.isEmpty());
     }
+
+    @Test
+    public void committedWinsOverAbortedInEitherOrder() {
+        String[][] tails = {{"TX_COMMITTED", "TX_ABORTED"}, {"TX_ABORTED", "TX_COMMITTED"}};
+        for (String[] tail : tails) {
+            List<String> log = new ArrayList<String>();
+            TwoPhaseCommitCoordinator c = recoverer(log, "T", "T");
+            assertEquals("COMMITTED", c.recover(wal("TX_START", tail[0], tail[1])));
+            assertTrue(log.isEmpty());
+        }
+    }
+
+    @Test
+    public void anInconsistentTailAfterCommitStartIsRetriedAndCanCommit() {
+        List<String> log = new ArrayList<String>();
+        TwoPhaseCommitCoordinator c = recoverer(log, "T", "T");
+        List<String> done = wal("TX_START", "COMMIT_START", "COMMIT_OK", "COMMIT_ERR", "TX_INCONSISTENT");
+        assertEquals("COMMITTED", c.recover(done));
+        assertEquals(wal("a.commit", "b.commit"), log);
+        assertEquals(wal("TX_START", "COMMIT_START", "COMMIT_OK", "COMMIT_ERR", "TX_INCONSISTENT",
+            "COMMIT_OK", "COMMIT_OK", "TX_COMMITTED"), c.getWal());
+    }
+
+    @Test
+    public void presumedAbortAbortsEveryParticipantNotOnlyPreparedOnes() {
+        List<String> log = new ArrayList<String>();
+        TwoPhaseCommitCoordinator c = new TwoPhaseCommitCoordinator(list(
+            Scripted.ok("a", log), Scripted.ok("b", log), Scripted.ok("c", log)), 1000);
+        assertEquals("ABORTED", c.recover(wal("TX_START", "PREPARE_OK", "PREPARE_NO")));
+        assertEquals(wal("a.abort", "b.abort", "c.abort"), log);
+    }
 }
