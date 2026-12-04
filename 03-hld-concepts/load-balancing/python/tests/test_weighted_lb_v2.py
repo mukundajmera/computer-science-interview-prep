@@ -73,6 +73,27 @@ class TestWeightedLoadBalancerV2(unittest.TestCase):
         self.assertEqual(self.lb.get_healthy_server_count(), 2)
         self.assertEqual(self.lb.get_next_server(), "a")
 
+    def test_recovery_requires_consecutive_successes(self):
+        # healthy_threshold=2: an interleaved up/down/up sequence must NOT
+        # recover, because each failure resets the success streak.
+        state = {"up": False}
+        self.lb = make_lb(checker=lambda addr: state["up"], unhealthy_threshold=2,
+                          healthy_threshold=2)
+        self.lb._perform_health_checks()
+        self.lb._perform_health_checks()  # both servers unhealthy
+        self.assertEqual(self.lb.get_healthy_server_count(), 0)
+        for _ in range(2):  # up, down, then up, down again
+            state["up"] = True
+            self.lb._perform_health_checks()
+            state["up"] = False
+            self.lb._perform_health_checks()
+            self.assertEqual(self.lb.get_healthy_server_count(), 0)
+        # Two truly consecutive successes do recover.
+        state["up"] = True
+        self.lb._perform_health_checks()
+        self.lb._perform_health_checks()
+        self.assertEqual(self.lb.get_healthy_server_count(), 2)
+
     def test_checker_exception_counts_as_failure(self):
         def boom(addr):
             raise RuntimeError("check failed")

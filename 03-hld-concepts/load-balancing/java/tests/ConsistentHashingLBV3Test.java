@@ -29,18 +29,50 @@ public final class ConsistentHashingLBV3Test {
 
     public static void main(String[] args) {
         stickyRoutingIsDeterministic();
+        wraparoundRoutesToFirstRingEntry();
         failoverPastUnhealthyServer();
         removalMovesOnlyVictimKeys();
         failureThresholdMarksUnhealthyAndMetricsCount();
+        connectionEndedFreesLeastConnectionsPick();
         roundRobinAndLeastConnections();
         System.out.println("ConsistentHashingLBV3Test passed");
+    }
+
+    private static void wraparoundRoutesToFirstRingEntry() {
+        ConsistentHashingLB lb = makeLb();
+        try {
+            // "probe-261" hashes past the highest vnode hash in this 3x100
+            // config, so routing wraps to the first ring entry (server-a,
+            // verified against the live ring). Pins the ceilingEntry == null
+            // fallback in getServerForKey.
+            check("server-a".equals(lb.getServerForKey("probe-261")),
+                    "probe-261 should wrap to server-a");
+        } finally {
+            lb.shutdown();
+        }
+    }
+
+    private static void connectionEndedFreesLeastConnectionsPick() {
+        ConsistentHashingLB lb = makeLb();
+        try {
+            lb.setAlgorithm(ConsistentHashingLB.Algorithm.LEAST_CONNECTIONS);
+            lb.connectionStarted("server-a");
+            lb.connectionStarted("server-b");
+            lb.connectionStarted("server-c");
+            lb.connectionEnded("server-c");
+            // server-c is the unique minimum (0 vs 1, 1), so the pick is
+            // order-independent; a no-op connectionEnded leaves a tie.
+            check("server-c".equals(lb.getServer()),
+                    "after ending c's connection, c should be the least-loaded pick");
+        } finally {
+            lb.shutdown();
+        }
     }
 
     private static void stickyRoutingIsDeterministic() {
         ConsistentHashingLB lb = makeLb();
         try {
             String first = lb.getServerForKey("user-123");
-            // server-b placeholder replaced after measuring the ring.
             check("server-b".equals(first),
                     "user-123 should route to server-b, got " + first);
             check(first.equals(lb.getServerForKey("user-123")), "routing should be consistent");

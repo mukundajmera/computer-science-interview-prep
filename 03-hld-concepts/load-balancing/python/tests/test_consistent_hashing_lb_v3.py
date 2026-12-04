@@ -55,6 +55,15 @@ class TestConsistentHashingLBV3(unittest.TestCase):
         self.lb._servers["server-c"].mark_unhealthy()
         self.assertIsNone(self.lb.get_server_for_key("user-123"))
 
+    def test_wraparound_routes_to_first_ring_entry(self):
+        self.lb = make_lb()
+        # "probe-261" hashes to md5 4286765186, past the highest vnode hash
+        # (4278111896) in this 3x100 config, so routing wraps to the first
+        # ring entry. Pins the idx -> 0 wraparound in get_server_for_key.
+        self.assertEqual(self.lb._hash("probe-261"), 4286765186)
+        self.assertEqual(self.lb._ring_hashes[-1], 4278111896)
+        self.assertEqual(self.lb.get_server_for_key("probe-261"), "server-a")
+
     def test_empty_ring_and_removal_semantics(self):
         self.lb = ConsistentHashingLB(virtual_nodes_per_server=10,
                                       config=HealthCheckConfig(interval_ms=3600000))
@@ -82,7 +91,7 @@ class TestConsistentHashingLBV3(unittest.TestCase):
 
     def test_failure_threshold_marks_unhealthy_and_metrics_count(self):
         self.lb = make_lb()
-        self.lb.record_failure("server-a", )
+        self.lb.record_failure("server-a")
         self.lb.record_failure("server-a")
         self.assertTrue(self.lb._servers["server-a"].healthy)
         self.lb.record_failure("server-a")  # third consecutive: threshold 3
