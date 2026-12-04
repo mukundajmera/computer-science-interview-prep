@@ -27,7 +27,7 @@ class TestPartitionerV2(unittest.TestCase):
 
     def test_a_pinned_key_routes_to_its_partition_and_others_do_not(self):
         partitioner = DataPartitioner(8)
-        partitioner.pin("hot", 2)
+        self.assertIsNone(partitioner.pin("hot", 2))
         self.assertEqual(2, partitioner.route("hot"))
         self.assertEqual(7, partitioner.hash_partition("hot"))
         self.assertEqual(6, partitioner.route("user-123"))

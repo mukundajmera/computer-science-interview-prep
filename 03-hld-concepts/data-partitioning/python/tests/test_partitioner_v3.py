@@ -29,7 +29,7 @@ class TestPinningRulesOnV3(unittest.TestCase):
 
     def test_a_pinned_key_routes_to_its_partition_and_others_do_not(self):
         partitioner = DataPartitioner(8)
-        partitioner.pin("hot", 2)
+        self.assertIsNone(partitioner.pin("hot", 2))
         self.assertEqual(2, partitioner.route("hot"))
         self.assertEqual(7, partitioner.hash_partition("hot"))
         self.assertEqual(6, partitioner.route("user-123"))
@@ -127,7 +127,7 @@ class TestPinningRulesOnV3(unittest.TestCase):
 class TestSaltingV3(unittest.TestCase):
     def test_a_hot_key_spreads_its_writes_over_the_salted_sub_keys(self):
         partitioner = DataPartitioner(8)
-        partitioner.spread("hot", 4)
+        self.assertIsNone(partitioner.spread("hot", 4))
         self.assertEqual([5, 3, 1, 7, 5, 3], [partitioner.write_partition("hot", n) for n in range(6)])
         self.assertEqual(1, partitioner.hot_key_count())
 
@@ -175,9 +175,9 @@ class TestSaltingV3(unittest.TestCase):
     def test_unspread_returns_a_key_to_normal_routing(self):
         partitioner = DataPartitioner(8)
         partitioner.spread("hot", 4)
-        self.assertTrue(partitioner.unspread("hot"))
-        self.assertFalse(partitioner.unspread("hot"))
-        self.assertFalse(partitioner.unspread("never-spread"))
+        self.assertIs(True, partitioner.unspread("hot"))
+        self.assertIs(False, partitioner.unspread("hot"))
+        self.assertIs(False, partitioner.unspread("never-spread"))
         self.assertEqual(7, partitioner.write_partition("hot", 1))
         self.assertEqual([7], partitioner.read_partitions("hot"))
         self.assertEqual(0, partitioner.hot_key_count())
