@@ -225,7 +225,11 @@ Status meanings:
 | `03-hld-concepts/long-running-tasks/python/v2-extended/task_tracker.py` | tested | Same-language test suite present. |
 | `03-hld-concepts/long-running-tasks/python/v3-optimized/task_tracker.py` | tested | Same-language test suite present. |
 | `03-hld-concepts/message-queue-evolution/java/v1-basic/MessageQueueEvolutionSimulator.java` | tested | Same-language test suite present. |
+| `03-hld-concepts/message-queue-evolution/java/v2-extended/MessageQueueEvolutionSimulator.java` | tested | Same-language test suite present. |
+| `03-hld-concepts/message-queue-evolution/java/v3-optimized/MessageQueueEvolutionSimulator.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/message-queue-evolution/python/v1-basic/simulator.py` | tested | Same-language test suite present. |
+| `03-hld-concepts/message-queue-evolution/python/v2-extended/simulator.py` | tested | Same-language test suite present. |
+| `03-hld-concepts/message-queue-evolution/python/v3-optimized/simulator.py` | tested | Same-language test suite present. |
 | `03-hld-concepts/message-queues/java/v1-simple/SimpleQueue.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/message-queues/java/v2-realistic/PubSubQueue.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/message-queues/java/v3-production/DurableQueue.java` | tested | Same-language test suite present. |
