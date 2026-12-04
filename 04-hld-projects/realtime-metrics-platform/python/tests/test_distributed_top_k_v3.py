@@ -54,3 +54,48 @@ def test_replay_window():
     
     service.replay_window("win3", "tokenXYZ")
     assert service.replay_triggered
+
+
+# --- Contract pins for the real Protocol in v3-distributed ------------------
+# The tests above exercise a fake defined in this file. The tests below pin the
+# Protocol that the module actually declares, and check that the fake matches it.
+
+import inspect
+from typing import List
+
+
+def _protocol_methods(proto):
+    return sorted(
+        name for name, member in vars(proto).items()
+        if callable(member) and not name.startswith("_")
+    )
+
+
+def _param_names(func):
+    return list(inspect.signature(func).parameters)
+
+
+def test_protocol_declares_ingest_top_k_and_replay_window():
+    assert _protocol_methods(DistributedTopKService) == [
+        "ingest_view", "replay_window", "top_k"]
+
+
+def test_protocol_signatures_pin_v3_additions():
+    ingest = DistributedTopKService.ingest_view
+    top_k = DistributedTopKService.top_k
+    replay = DistributedTopKService.replay_window
+    assert _param_names(ingest) == ["self", "video_id", "timestamp_ms", "partition_key"]
+    assert _param_names(top_k) == ["self", "window_key", "k", "region"]
+    assert _param_names(replay) == ["self", "window_key", "replay_token"]
+    assert ingest.__annotations__ == {
+        "video_id": str, "timestamp_ms": int, "partition_key": str, "return": None}
+    assert top_k.__annotations__ == {
+        "window_key": str, "k": int, "region": str, "return": List[str]}
+    assert replay.__annotations__ == {
+        "window_key": str, "replay_token": str, "return": None}
+
+
+def test_fake_in_this_file_matches_the_protocol_parameter_names():
+    for name in ("ingest_view", "top_k", "replay_window"):
+        assert _param_names(getattr(InMemoryDistributedTopKService, name)) == \
+            _param_names(getattr(DistributedTopKService, name)), name
