@@ -627,6 +627,17 @@ public class DocumentStoreEngineV3Test {
     }
 
     @Test
+    public void inMatchesEqualButNotIdenticalValues() {
+        // Equality, not identity: $in must match values that are equals() but not the same object.
+        engine.insert("u", doc("name", "Extra", "f", new String("x"), "n", 1000));
+        assertEquals("4", find(doc("f", doc("$in", Arrays.asList(new String("x"))))));
+        assertEquals("4", find(doc("n", doc("$in", Arrays.asList(Integer.valueOf(1000))))));
+        engine.createIndex("u", "f");
+        assertEquals("4", find(doc("f", doc("$in", Arrays.asList(new String("x"))))));
+        assertEquals(1, users.getLastScanned());
+    }
+
+    @Test
     public void lastScannedStartsAtZero() {
         assertEquals(0, users.getLastScanned());
     }
