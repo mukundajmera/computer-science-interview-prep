@@ -346,4 +346,21 @@ public class MessageQueueEvolutionSimulatorV3Test {
         expectFailure(() -> sim.pollKafkaBatch("nope", 0, "g", 0), "max_messages must be >= 1");
         assertEquals("m0", sim.consumeKafka("t", 0, "g").msg);
     }
+
+    @Test
+    public void aHugeLimitReturnsTheRemainderWithoutOverflow() {
+        fill(4);
+        assertEquals("0:m0", texts(sim.pollKafkaBatch("t", 0, "g", 1)));
+        assertEquals("1:m1 2:m2 3:m3", texts(sim.pollKafkaBatch("t", 0, "g", Integer.MAX_VALUE)));
+        assertNull(sim.consumeKafka("t", 0, "g"));
+    }
+
+    @Test
+    public void aLimitExactlyAtTheLogSizeTakesEverything() {
+        fill(4);
+        assertEquals("0:m0 1:m1 2:m2 3:m3", texts(sim.pollKafkaBatch("t", 0, "g", 4)));
+        assertNull(sim.consumeKafka("t", 0, "g"));
+        assertEquals("0:m0 1:m1 2:m2", texts(sim.pollKafkaBatch("t", 0, "g2", 3)));
+        assertEquals("m3", sim.consumeKafka("t", 0, "g2").msg);
+    }
 }

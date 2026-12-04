@@ -193,7 +193,7 @@ public class MessageQueueEvolutionSimulator {
         String offsetKey = consumerGroup + "_" + topic + "_" + partition;
         int start = consumerOffsets.getOrDefault(offsetKey, 0);
         List<KafkaMessage> log = topics.get(topic).get(partition);
-        int end = Math.min(log.size(), start + maxMessages);
+        int end = (int) Math.min((long) log.size(), (long) start + maxMessages);
         List<KafkaMessage> batch = new ArrayList<>();
         for (int i = start; i < end; i++) {
             batch.add(log.get(i));

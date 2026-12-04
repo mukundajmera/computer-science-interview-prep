@@ -100,6 +100,8 @@ class TestSimulatorV2(unittest.TestCase):
             with self.assertRaises(ValueError) as ctx:
                 call()
             self.assertEqual("Topic/Partition not found", str(ctx.exception))
+        # a failed call must not create the unknown topic as a side effect
+        self.assertEqual(["t"], list(self.sim.topics))
 
     def test_consume_without_commit_repeats_and_commit_advances(self):
         self.sim.create_topic_partitions("t", 1)
@@ -213,6 +215,7 @@ class TestSimulatorV2(unittest.TestCase):
                 call()
             self.assertEqual(text, str(ctx.exception))
         self.assertEqual([[], [], []], self.sim.topics["t"])
+        self.assertEqual(["t", "empty"], list(self.sim.topics))
 
 
 if __name__ == "__main__":

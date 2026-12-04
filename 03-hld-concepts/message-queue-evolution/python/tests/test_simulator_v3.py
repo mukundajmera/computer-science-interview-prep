@@ -100,6 +100,8 @@ class TestSimulatorV3(unittest.TestCase):
             with self.assertRaises(ValueError) as ctx:
                 call()
             self.assertEqual("Topic/Partition not found", str(ctx.exception))
+        # a failed call must not create the unknown topic as a side effect
+        self.assertEqual(["t"], list(self.sim.topics))
 
     def test_consume_without_commit_repeats_and_commit_advances(self):
         self.sim.create_topic_partitions("t", 1)
@@ -213,6 +215,7 @@ class TestSimulatorV3(unittest.TestCase):
                 call()
             self.assertEqual(text, str(ctx.exception))
         self.assertEqual([[], [], []], self.sim.topics["t"])
+        self.assertEqual(["t", "empty"], list(self.sim.topics))
 
     # --- v3: batch polling ---
     def fill(self, count=5):
@@ -271,6 +274,20 @@ class TestSimulatorV3(unittest.TestCase):
                 call()
             self.assertEqual(text, str(ctx.exception))
         self.assertEqual(0, self.sim.consumer_offsets["g_t_0"])
+        self.assertEqual(["t"], list(self.sim.topics))
+
+    def test_a_huge_limit_returns_the_remainder(self):
+        self.fill(4)
+        self.assertEqual(["m0"], [m["msg"] for m in self.sim.poll_kafka_batch("t", 0, "g", 1)])
+        self.assertEqual(["m1", "m2", "m3"], [m["msg"] for m in self.sim.poll_kafka_batch("t", 0, "g", 2 ** 31 - 1)])
+        self.assertIsNone(self.sim.consume_kafka("t", 0, "g"))
+
+    def test_a_limit_exactly_at_the_log_size_takes_everything(self):
+        self.fill(4)
+        self.assertEqual(4, len(self.sim.poll_kafka_batch("t", 0, "g", 4)))
+        self.assertIsNone(self.sim.consume_kafka("t", 0, "g"))
+        self.assertEqual(3, len(self.sim.poll_kafka_batch("t", 0, "g2", 3)))
+        self.assertEqual("m3", self.sim.consume_kafka("t", 0, "g2")["msg"])
 
 
 if __name__ == "__main__":
