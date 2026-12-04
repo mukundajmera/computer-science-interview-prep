@@ -28,9 +28,13 @@ body {
   color: var(--foreground);
 }
 
-/* Prose follows the theme tokens */
+/* Prose follows the theme tokens.
+   Reading measure (SITE-03): 17 px body on a 1.7 line grid. The column width
+   itself comes from `max-w-[70ch]` on MarkdownRenderer. */
 .prose {
   color: var(--foreground);
+  font-size: 1.0625rem;
+  line-height: 1.7;
 }
 .prose :where(h1, h2, h3, h4, strong, th):not(:where([class])) {
   color: var(--foreground);
@@ -50,4 +54,37 @@ body {
 }
 .prose :where(thead, tr, blockquote, hr):not(:where([class])) {
   border-color: var(--border);
+}
+
+/* Heading anchor links (SITE-03). The element carries a class, so the
+   class-excluding prose rules above deliberately leave it unstyled. Muted keeps
+   the marker above 4.5:1 in both themes. */
+.prose .heading-anchor {
+  margin-left: 0.35rem;
+  color: var(--muted);
+  font-weight: 400;
+  font-size: 0.85em;
+  text-decoration: none;
+}
+.prose .heading-anchor:hover,
+.prose .heading-anchor:focus-visible {
+  color: var(--accent);
+}
+
+/* Wide tables scroll inside their own box (SITE-03). The wrapper owns the
+   scrollbar so a long table never widens the reading column. */
+.table-scroll {
+  max-width: 100%;
+  margin: 1.75rem 0;
+  padding: 0.25rem 0.75rem;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  -webkit-overflow-scrolling: touch;
+}
+.table-scroll > table {
+  display: table;
+  width: max-content;
+  min-width: 100%;
+  margin: 0;
 }

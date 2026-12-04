@@ -85,6 +85,15 @@ filesystem** and **reachable through the portal UI**.
   `HOW-TO-APPROACH.md`, `DESIGN-TEMPLATE.md`) are **not** scanned by the
   registry — only subdirectories and their contents are discovered. See the
   [Mismatch Log](#mismatch-log) for specific files affected.
+- **Article reading layout is generated, not authored.** Every route rendered by
+  `ContentArticlePage` gets heading anchor ids, an on-page contents rail (shown
+  from the `lg` breakpoint when a page has three or more `##`/`###` headings),
+  previous/next links in registry order, and a scrolling box around Markdown
+  tables. Writers add nothing to the Markdown: ids come from the heading text,
+  and duplicate heading text within one page is suffixed (`-1`, `-2`). Only the
+  article sections rendered through `ContentArticlePage` get the pass —
+  `/quizzes`, `/interview`, `/reveal/*` and `/resources/*` bodies keep plain
+  headings.
 
 ---
 
