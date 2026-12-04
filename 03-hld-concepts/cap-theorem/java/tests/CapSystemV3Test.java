@@ -120,7 +120,7 @@ public class CapSystemV3Test {
     }
 
     @Test
-    void theShortConstructorUsesTheWallClockAndAFiveSecondBound() throws Exception {
+    void theShortConstructorUsesARunningClockAndAFiveSecondBound() throws Exception {
         CapSystem system = new CapSystem(CapSystem.Mode.AP, null);
         assertEquals(5000, system.maxStalenessMs());
         system.startPartition();
@@ -146,5 +146,17 @@ public class CapSystemV3Test {
         map.put("read_feed", CapSystem.Mode.CP);
         assertEquals(CapSystem.Mode.CP, system.modeFor("charge_card"));
         assertEquals(CapSystem.Mode.AP, system.modeFor("read_feed"));
+    }
+
+    @Test
+    void aClockThatStepsBackwardsCountsAsNoTimePassed() {
+        CapSystem system = make(100);
+        system.startPartition();
+        now[0] -= 500;
+        assertEquals(0, system.stalenessMs());
+        assertEquals("STALE_OK", system.read("read_feed"));
+        now[0] += 700;
+        assertEquals(200, system.stalenessMs());
+        assertEquals("REJECTED_STALENESS_EXCEEDED", system.read("read_feed"));
     }
 }

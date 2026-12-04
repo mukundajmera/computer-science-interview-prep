@@ -20,7 +20,7 @@ class CapDecision:
     mode: str  # CP or AP
 
     def __post_init__(self) -> None:
-        if self.mode not in {"CP", "AP"}:
+        if self.mode not in ("CP", "AP"):  # a tuple, so an unhashable mode raises ValueError too
             raise ValueError("mode must be CP or AP")
 
 
@@ -29,8 +29,9 @@ def _check_operation(operation: str) -> None:
         raise ValueError("operation must be a non-blank string")
 
 
-def _wall_clock_ms() -> int:
-    return int(time.time() * 1000)
+def _monotonic_ms() -> int:
+    # Monotonic, so a wall-clock adjustment cannot make the staleness jump or go negative.
+    return int(time.monotonic() * 1000)
 
 
 class CapSystem:
@@ -39,10 +40,12 @@ class CapSystem:
         default: CapDecision,
         overrides: Optional[Dict[str, CapDecision]] = None,
         max_staleness_ms: int = 5000,
-        clock: Callable[[], int] = _wall_clock_ms,
+        clock: Callable[[], int] = _monotonic_ms,
     ):
         if not isinstance(default, CapDecision):
             raise ValueError("default must be a CapDecision")
+        if isinstance(max_staleness_ms, bool) or not isinstance(max_staleness_ms, int):
+            raise ValueError("max_staleness_ms must be an int")
         if max_staleness_ms < 0:
             raise ValueError("max_staleness_ms must not be negative")
         copied = {}  # type: Dict[str, CapDecision]
@@ -76,7 +79,8 @@ class CapSystem:
     def staleness_ms(self) -> int:
         if self._partition_started_at is None:
             return 0
-        return self._clock() - self._partition_started_at
+        # A clock that steps backwards counts as no time passed, never as negative staleness.
+        return max(0, self._clock() - self._partition_started_at)
 
     def mode_for(self, operation: str) -> str:
         _check_operation(operation)

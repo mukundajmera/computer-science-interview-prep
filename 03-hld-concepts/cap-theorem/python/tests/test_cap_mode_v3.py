@@ -108,7 +108,7 @@ class TestCapSystemV3(unittest.TestCase):
         self.assertEqual(system.mode_for("read_feed"), "AP")
         self.assertEqual(system.mode_for("other"), "CP")
 
-    def test_the_default_clock_is_the_wall_clock_and_the_default_bound_is_5000(self):
+    def test_the_default_clock_is_a_running_clock_and_the_default_bound_is_5000(self):
         system = CapSystem(AP)
         self.assertEqual(system.max_staleness_ms, 5000)
         system.start_partition()
@@ -130,6 +130,29 @@ class TestCapSystemV3(unittest.TestCase):
         overrides["read_feed"] = CP
         self.assertEqual(system.mode_for("charge_card"), "CP")
         self.assertEqual(system.mode_for("read_feed"), "AP")
+
+    def test_a_bad_mode_is_rejected(self):
+        for mode in ("CA", "cp", "", None, 1, ["CP"]):
+            with self.assertRaises(ValueError):
+                CapDecision(mode)
+
+    def test_the_staleness_bound_is_stored_and_must_be_a_non_negative_int(self):
+        clock = FakeClock()
+        self.assertEqual(CapSystem(AP, None, 250, clock).max_staleness_ms, 250)
+        self.assertEqual(CapSystem(AP, None, 0, clock).max_staleness_ms, 0)
+        for bound in (True, False, 1.5, "100", None, -1):
+            with self.assertRaises(ValueError):
+                CapSystem(AP, None, bound, clock)
+
+    def test_a_clock_that_steps_backwards_counts_as_no_time_passed(self):
+        system, clock = make(max_staleness_ms=100)
+        system.start_partition()
+        clock.now -= 500
+        self.assertEqual(system.staleness_ms(), 0)
+        self.assertEqual(system.read("read_feed"), "STALE_OK")
+        clock.now += 700
+        self.assertEqual(system.staleness_ms(), 200)
+        self.assertEqual(system.read("read_feed"), "REJECTED_STALENESS_EXCEEDED")
 
 
 if __name__ == '__main__':

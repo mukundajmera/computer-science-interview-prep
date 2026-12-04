@@ -17,7 +17,7 @@ class CapDecision:
     mode: str  # CP or AP
 
     def __post_init__(self) -> None:
-        if self.mode not in {"CP", "AP"}:
+        if self.mode not in ("CP", "AP"):  # a tuple, so an unhashable mode raises ValueError too
             raise ValueError("mode must be CP or AP")
 
 

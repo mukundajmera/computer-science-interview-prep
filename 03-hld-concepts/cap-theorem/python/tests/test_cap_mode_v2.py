@@ -55,8 +55,9 @@ class TestCapSystemV2(unittest.TestCase):
             CapSystem(AP, {"charge_card": "CP"})
         with self.assertRaises(ValueError):
             CapSystem(AP, {" ": CP})
-        with self.assertRaises(ValueError):
-            CapDecision("CA")
+        for mode in ("CA", "cp", "", None, 1, ["CP"]):
+            with self.assertRaises(ValueError):
+                CapDecision(mode)
 
     def test_changing_the_callers_dict_afterwards_changes_nothing(self):
         overrides = {"charge_card": CP}

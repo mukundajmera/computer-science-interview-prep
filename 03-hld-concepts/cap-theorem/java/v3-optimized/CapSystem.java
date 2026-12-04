@@ -42,7 +42,12 @@ public class CapSystem {
     }
 
     public CapSystem(Mode defaultMode, Map<String, Mode> overrides) {
-        this(defaultMode, overrides, 5000, System::currentTimeMillis);
+        this(defaultMode, overrides, 5000, CapSystem::monotonicMillis);
+    }
+
+    // Monotonic, so a wall-clock adjustment cannot make the staleness jump or go negative.
+    private static long monotonicMillis() {
+        return System.nanoTime() / 1_000_000L;
     }
 
     private static void checkOperation(String operation) {
@@ -71,7 +76,7 @@ public class CapSystem {
     }
 
     public synchronized long stalenessMs() {
-        return partitionStartedAt == null ? 0 : clock.getAsLong() - partitionStartedAt;
+        return partitionStartedAt == null ? 0 : Math.max(0L, clock.getAsLong() - partitionStartedAt);
     }
 
     public Mode modeFor(String operation) {
