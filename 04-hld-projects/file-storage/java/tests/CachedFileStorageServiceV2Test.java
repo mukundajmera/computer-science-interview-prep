@@ -32,20 +32,30 @@ public class CachedFileStorageServiceV2Test {
             return metadata;
         }
         public FileMetadataCache findById(String fileId) { return data.get(fileId); }
-        public List<FileMetadataCache> findByFolderId(String folderId) { return new ArrayList<>(); }
+        int primaryListReads = 0;
+        int replicaListReads = 0;
+        public List<FileMetadataCache> findByFolderId(String folderId) {
+            primaryListReads++;
+            return new ArrayList<>();
+        }
         public void delete(String fileId) { data.remove(fileId); }
         public FileMetadataCache findByIdFromReplica(String fileId) {
             replicaReads++;
             return data.get(fileId);
         }
         public List<FileMetadataCache> findByFolderIdFromReplica(String folderId) {
+            replicaListReads++;
             return new ArrayList<>();
         }
     }
 
     static class FakeCdn implements CDNService {
         final List<String> invalidated = new ArrayList<>();
-        public String getSignedUrl(String fileId, long expirySeconds) { return "url:" + fileId; }
+        final List<String> signed = new ArrayList<>();
+        public String getSignedUrl(String fileId, long expirySeconds) {
+            signed.add(fileId + ":" + expirySeconds);
+            return "cdn:" + fileId;
+        }
         public void invalidateCache(String fileId) { invalidated.add(fileId); }
         public void warmCache(String fileId, String objectStorageUrl) {}
     }
@@ -53,12 +63,16 @@ public class CachedFileStorageServiceV2Test {
     static class FakeChunkManager implements ChunkManager {
         int lastChunkSize = -1;
         ChunkStatus status;
+        final List<String> completed = new ArrayList<>();
+        final List<String> uploadedChunks = new ArrayList<>();
         public String initiateChunkedUpload(String fileId, long totalSize, int chunkSize) {
             lastChunkSize = chunkSize;
             return "upload-1";
         }
-        public void uploadChunk(String uploadId, int chunkNumber, byte[] data) {}
-        public void completeChunkedUpload(String uploadId) {}
+        public void uploadChunk(String uploadId, int chunkNumber, byte[] data) {
+            uploadedChunks.add(uploadId + ":" + chunkNumber + ":" + data.length);
+        }
+        public void completeChunkedUpload(String uploadId) { completed.add(uploadId); }
         public void abortChunkedUpload(String uploadId) {}
         public ChunkStatus getUploadStatus(String uploadId) { return status; }
     }
@@ -90,7 +104,7 @@ public class CachedFileStorageServiceV2Test {
     }
 
     // 2. Edge: a replica null (unknown file) is never written to the cache (no
-    //    negative caching , the containsKey assertion pins the write side), so
+    //    negative caching; the containsKey assertion pins the write side), so
     //    every lookup re-reads the replica.
     @Test
     public void missingMetadataIsNotCachedAndLookupRepeatsReplicaRead() {
@@ -157,12 +171,16 @@ public class CachedFileStorageServiceV2Test {
 
         FileMetadataCache stored = svc.completeChunkedUpload("upload-1", "report.pdf", "u1", "folder-1");
 
+        assertEquals(Arrays.asList("upload-1"), chunks.completed);
+        assertEquals("report.pdf", stored.getFileName());
         assertEquals(1234L, stored.getSize());
         assertEquals("application/pdf", stored.getContentType());
         assertSame(stored, repo.findById("upload-1"));
         assertTrue(cache.exists("upload-1"));
         assertEquals(0, repo.replicaReads);
 
+        assertEquals("image/jpeg", svc.completeChunkedUpload("upload-1", "photo.jpg", "u1", "folder-1").getContentType());
+        assertEquals("text/plain", svc.completeChunkedUpload("upload-1", "notes.txt", "u1", "folder-1").getContentType());
         FileMetadataCache unknownType = svc.completeChunkedUpload("upload-1", "archive.xyz", "u1", "folder-1");
         assertEquals("application/octet-stream", unknownType.getContentType());
     }
@@ -180,5 +198,51 @@ public class CachedFileStorageServiceV2Test {
 
         svc.initiateChunkedUpload(new ChunkedUploadRequest("a.bin", 100L, "application/octet-stream", 1024, "u1", null));
         assertEquals(1024, chunks.lastChunkSize);
+    }
+
+    // 8. A successful download URL comes from the CDN service with the 1-hour
+    //    expiry, is flagged as a CDN URL, and expires about an hour out.
+    @Test
+    public void downloadUrlUsesCdnSignedUrlWithOneHourExpiry() {
+        MapMetadataRepository repo = new MapMetadataRepository();
+        repo.data.put("f1", meta("f1", 10));
+        FakeCdn cdn = new FakeCdn();
+        CachedFileStorageService svc = service(repo, new MapCache(), cdn, new FakeChunkManager());
+
+        long before = System.currentTimeMillis();
+        DownloadResponse response = svc.getDownloadUrl("f1");
+        long after = System.currentTimeMillis();
+
+        assertEquals("cdn:f1", response.getDownloadUrl());
+        assertTrue(response.isCdnUrl());
+        assertEquals(Arrays.asList("f1:3600"), cdn.signed);
+        assertTrue(response.getExpiresAt() >= before + 3600_000L
+            && response.getExpiresAt() <= after + 3600_000L);
+    }
+
+    // 9. listFiles reads from the read replica, not the primary.
+    @Test
+    public void listFilesReadsFromReplica() {
+        MapMetadataRepository repo = new MapMetadataRepository();
+        CachedFileStorageService svc = service(repo, new MapCache(), new FakeCdn(), new FakeChunkManager());
+
+        svc.listFiles("folder-1");
+        assertEquals(1, repo.replicaListReads);
+        assertEquals(0, repo.primaryListReads);
+    }
+
+    // 10. getUploadProgress returns exactly what the chunk manager reports, and
+    //     uploadChunk delegates to the manager.
+    @Test
+    public void uploadProgressAndUploadChunkDelegateToManager() {
+        FakeChunkManager chunks = new FakeChunkManager();
+        chunks.status = new ChunkStatus("upload-1", Arrays.asList(1), Arrays.asList(2), 200L, 100L);
+        CachedFileStorageService svc =
+            service(new MapMetadataRepository(), new MapCache(), new FakeCdn(), chunks);
+
+        assertSame(chunks.status, svc.getUploadProgress("upload-1"));
+
+        svc.uploadChunk("upload-1", 2, new byte[50]);
+        assertEquals(Arrays.asList("upload-1:2:50"), chunks.uploadedChunks);
     }
 }

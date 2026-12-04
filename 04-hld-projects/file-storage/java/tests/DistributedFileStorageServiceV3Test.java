@@ -15,9 +15,10 @@ public class DistributedFileStorageServiceV3Test {
     static class FakeGeoRouter implements GeoRouter {
         String nearest = "us";
         String userRegion = "us";
+        List<String> targets = new ArrayList<>();
         public String determineRegion(String userId) { return userRegion; }
         public String getNearestRegion(String clientIp) { return nearest; }
-        public List<String> getReplicationTargets(String primaryRegion) { return new ArrayList<>(); }
+        public List<String> getReplicationTargets(String primaryRegion) { return targets; }
     }
 
     static class FakeReplicator implements CrossRegionReplicator {
@@ -134,8 +135,9 @@ public class DistributedFileStorageServiceV3Test {
 
     // 6. updateFile currently fetches the current version from a placeholder that
     //    returns null, so any update throws a NullPointerException before the
-    //    checksum check; the lock is still released (pinned current behavior ,
-    //    the placeholder is a known gap, no production change allowed).
+    //    checksum check; the lock is still released (pinned current behavior;
+    //    the placeholder is a known gap; update this test when getCurrentVersion
+    //    is implemented).
     @Test
     public void updateFileThrowsOnPlaceholderVersionAndReleasesLock() {
         FakeLock lock = new FakeLock();
@@ -160,7 +162,14 @@ public class DistributedFileStorageServiceV3Test {
         ShareResult result = svc.shareFile("f1", "owner", "friend", SharePermission.VIEW);
 
         assertEquals(Arrays.asList("meta:f1:us->eu", "blob:f1:us->eu"), repl.calls);
-        assertEquals(FileEvent.EventType.FILE_SHARED, bus.events.get(0).getType());
+        assertEquals(1, bus.events.size());
+        FileEvent event = bus.events.get(0);
+        assertEquals(FileEvent.EventType.FILE_SHARED, event.getType());
+        assertEquals("f1", event.getFileId());
+        assertEquals("owner", event.getUserId());
+        assertEquals("us", event.getRegion());
+        assertEquals("friend", event.getMetadata().get("targetUser"));
+        assertEquals("VIEW", event.getMetadata().get("permission"));
         assertEquals("friend", result.getSharedWith());
     }
 
@@ -192,5 +201,44 @@ public class DistributedFileStorageServiceV3Test {
 
         repl.status = null;
         assertEquals("us", svc.downloadFile("f1", "1.2.3.4").getRegion());
+    }
+
+    // 10. downloadFile serves from the nearest region when the file is fully
+    //     replicated there.
+    @Test
+    public void downloadServesFromNearestRegionWhenReplicated() {
+        FakeGeoRouter geo = new FakeGeoRouter();
+        geo.nearest = "eu";
+        FakeReplicator repl = new FakeReplicator();
+        Map<String, ReplicationStatus.Status> both = new HashMap<>();
+        both.put("us", ReplicationStatus.Status.COMPLETED);
+        both.put("eu", ReplicationStatus.Status.COMPLETED);
+        repl.status = new ReplicationStatus("f1", both);
+        DistributedFileStorageService svc = service(geo, repl, new FakeLock(), new FakeEventBus());
+
+        DownloadResult result = svc.downloadFile("f1", "1.2.3.4");
+        assertEquals("eu", result.getRegion());
+        assertTrue(result.getDownloadUrl().contains("eu.storage.example.com"));
+    }
+
+    // 11. uploadFile triggers async replication to every target the geo router
+    //     returns (the fake replicator records the calls; polled briefly because
+    //     replication runs on a background thread).
+    @Test
+    public void uploadFileTriggersAsyncReplicationToTargets() throws Exception {
+        FakeGeoRouter geo = new FakeGeoRouter();
+        geo.targets = Arrays.asList("eu");
+        FakeReplicator repl = new FakeReplicator();
+        FakeLock lock = new FakeLock();
+        DistributedFileStorageService svc =
+            service(geo, repl, lock, new FakeEventBus());
+
+        FileVersion version = svc.uploadFile("u1", "a.txt", new byte[]{1}, null);
+
+        long deadline = System.currentTimeMillis() + 5000;
+        while (repl.calls.isEmpty() && System.currentTimeMillis() < deadline) {
+            Thread.sleep(10);
+        }
+        assertEquals(Arrays.asList("blob:" + version.getFileId() + ":us->eu"), repl.calls);
     }
 }
