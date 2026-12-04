@@ -119,4 +119,187 @@ class InnoDBEngineSimulatorV2Test {
         int reader = simulator.startTransaction("READ COMMITTED");
         assertEquals(data("val", 100), simulator.read(reader, 1));
     }
+
+    @Test
+    void testRowAndPoolDefaults() {
+        InnoDBEngineSimulator.Row row = new InnoDBEngineSimulator.Row(7, data("a", 1));
+        assertEquals(0, row.transactionId);
+        assertFalse(row.deleted);
+        assertEquals(10, new InnoDBEngineSimulator.BufferPool(10).capacity);
+        assertEquals(100, simulator.bufferPool.capacity);
+    }
+
+    @Test
+    void testTransactionIdsCountUpFromOne() {
+        assertEquals(1, simulator.startTransaction());
+        assertEquals(2, simulator.startTransaction());
+    }
+
+    @Test
+    void testBufferPoolGetCountsAsAUse() {
+        InnoDBEngineSimulator.BufferPool pool = new InnoDBEngineSimulator.BufferPool(2);
+        pool.put(1, new InnoDBEngineSimulator.Row(1, data()), false);
+        pool.put(2, new InnoDBEngineSimulator.Row(2, data()), false);
+        pool.get(1); // 1 is now the most recently used
+        pool.put(3, new InnoDBEngineSimulator.Row(3, data()), false);
+        assertTrue(pool.pages.containsKey(1) && pool.pages.containsKey(3));
+        assertFalse(pool.pages.containsKey(2));
+        assertNull(pool.get(99));
+    }
+
+    @Test
+    void testBufferPoolRewritingAKeyCountsAsAUse() {
+        InnoDBEngineSimulator.BufferPool pool = new InnoDBEngineSimulator.BufferPool(2);
+        pool.put(1, new InnoDBEngineSimulator.Row(1, data()), false);
+        pool.put(2, new InnoDBEngineSimulator.Row(2, data()), false);
+        pool.put(1, new InnoDBEngineSimulator.Row(1, data("v", 9)), true);
+        pool.put(3, new InnoDBEngineSimulator.Row(3, data()), false);
+        assertFalse(pool.pages.containsKey(2));
+        assertTrue(pool.pages.containsKey(1));
+    }
+
+    @Test
+    void testEvictedPagesLeaveTheDirtySet() {
+        InnoDBEngineSimulator.BufferPool pool = new InnoDBEngineSimulator.BufferPool(2);
+        pool.put(1, new InnoDBEngineSimulator.Row(1, data()), true);
+        pool.put(2, new InnoDBEngineSimulator.Row(2, data()), true);
+        pool.put(3, new InnoDBEngineSimulator.Row(3, data()), true); // evicts 1
+        assertFalse(pool.dirtyPages.contains(1));
+    }
+
+    @Test
+    void testWriteReturnsTrueAndLogsRedo() {
+        int tx = simulator.startTransaction();
+        assertTrue(simulator.write(tx, 1, data("val", 1)));
+        assertEquals(1, simulator.redoLog.logEntries.size());
+        Map<String, Object> entry = simulator.redoLog.logEntries.get(0);
+        assertEquals(tx, entry.get("tx_id"));
+        assertEquals("WRITE", entry.get("operation"));
+        assertEquals(1, entry.get("primary_key"));
+        assertEquals(data("val", 1), entry.get("data"));
+        assertTrue(entry.containsKey("timestamp"));
+    }
+
+    @Test
+    void testReadsFallBackToDiskAndCacheThePage() {
+        committed(1, data("val", 100));
+        simulator.flushDirtyPages();
+        simulator.bufferPool = new InnoDBEngineSimulator.BufferPool(1);
+        committed(2, data("val", 2)); // fills the pool, evicting 1
+        assertFalse(simulator.bufferPool.pages.containsKey(1));
+        int reader = simulator.startTransaction("READ COMMITTED");
+        assertEquals(data("val", 100), simulator.read(reader, 1));
+        assertTrue(simulator.bufferPool.pages.containsKey(1)); // read pulls it back from disk
+    }
+
+    @Test
+    void testUncommittedInsertIsInvisibleToBothLevels() {
+        int writer = simulator.startTransaction();
+        simulator.write(writer, 9, data("val", 1));
+        int rc = simulator.startTransaction("READ COMMITTED");
+        int rr = simulator.startTransaction("REPEATABLE READ");
+        assertNull(simulator.read(rc, 9));
+        assertNull(simulator.read(rr, 9));
+    }
+
+    @Test
+    void testRrReaderSeesItsOwnCommittedVersionUnderAnUncommittedWriter() {
+        int readerTx = simulator.startTransaction();
+        simulator.write(readerTx, 1, data("val", "mine"));
+        simulator.commit(readerTx);
+        int writer = simulator.startTransaction();
+        simulator.write(writer, 1, data("val", "theirs"));
+        assertEquals(data("val", "mine"), simulator.read(readerTx, 1)); // boundary: old version tx == reader tx
+    }
+
+    @Test
+    void testRrReaderSnapshotIgnoresAYoungerCommittedVersion() {
+        committed(1, data("val", "v1"));
+        int reader = simulator.startTransaction("REPEATABLE READ");
+        int writer = simulator.startTransaction();
+        simulator.write(writer, 1, data("val", "v2"));
+        simulator.write(writer, 1, data("val", "v3"));
+        simulator.commit(writer);
+        assertEquals(data("val", "v1"), simulator.read(reader, 1));
+    }
+
+    @Test
+    void testRollbackReleasesLocksMarksInactiveAndLogs() {
+        committed(1, data("val", 100));
+        int tx = simulator.startTransaction();
+        simulator.write(tx, 1, data("val", 200));
+        simulator.rollback(tx);
+        assertFalse(simulator.activeTransactions.contains(tx));
+        assertEquals("ROLLBACK_RESTORE", simulator.redoLog.logEntries.get(simulator.redoLog.logEntries.size() - 1).get("operation"));
+        int other = simulator.startTransaction();
+        assertTrue(simulator.write(other, 1, data("val", 300))); // lock was released, no timeout
+    }
+
+    @Test
+    void testATransactionRelocksItsOwnRow() {
+        int tx = simulator.startTransaction();
+        simulator.write(tx, 1, data("val", 1));
+        assertTrue(simulator.write(tx, 1, data("val", 2))); // re-entrant, no deadlock
+    }
+
+    @Test
+    void testLockConflictTimesOutWithADeadlockError() {
+        int tx1 = simulator.startTransaction();
+        simulator.write(tx1, 1, data("val", 1));
+        int tx2 = simulator.startTransaction();
+        long start = System.currentTimeMillis();
+        Exception e = assertThrows(Exception.class, () -> simulator.write(tx2, 1, data("val", 2)));
+        assertEquals("Deadlock detected or lock timeout", e.getMessage());
+        assertTrue(System.currentTimeMillis() - start >= 900); // a real ~1s timeout, not an early failure
+    }
+
+    @Test
+    void testWriteAfterDiskReadMissLogsUndo() {
+        committed(1, data("val", 100));
+        simulator.flushDirtyPages();
+        simulator.bufferPool = new InnoDBEngineSimulator.BufferPool(1);
+        committed(2, data("val", 2)); // evicts 1 from the pool
+        int writer = simulator.startTransaction();
+        simulator.write(writer, 1, data("val", 200)); // old version comes from disk
+        simulator.rollback(writer);
+        int reader = simulator.startTransaction("READ COMMITTED");
+        assertEquals(data("val", 100), simulator.read(reader, 1));
+    }
+
+    @Test
+    void testEveryLockIsReleased() {
+        final java.util.concurrent.atomic.AtomicInteger lockCount = new java.util.concurrent.atomic.AtomicInteger();
+        final java.util.concurrent.atomic.AtomicInteger unlockCount = new java.util.concurrent.atomic.AtomicInteger();
+        class CountingLock extends java.util.concurrent.locks.ReentrantLock {
+            public void lock() { lockCount.incrementAndGet(); super.lock(); }
+            public void unlock() { unlockCount.incrementAndGet(); super.unlock(); }
+        }
+        simulator.bufferPool.lock = new CountingLock();
+        simulator.redoLog.lock = new CountingLock();
+        simulator.undoLog.lock = new CountingLock();
+        simulator.lockMutex = new CountingLock();
+        int tx = simulator.startTransaction();
+        simulator.write(tx, 1, data("val", 1));
+        simulator.write(tx, 1, data("val", 2)); // second write records an undo entry
+        simulator.read(tx, 1);
+        simulator.commit(tx);
+        simulator.flushDirtyPages();
+        int tx2 = simulator.startTransaction();
+        simulator.write(tx2, 1, data("val", 3));
+        simulator.rollback(tx2); // reads back old versions from the undo log
+        assertTrue(lockCount.get() > 0);
+        assertEquals(lockCount.get(), unlockCount.get()); // every acquire is released
+    }
+
+    @Test
+    void testWriteUndoPrefersTheBufferedVersionOverDisk() {
+        committed(1, data("val", "disk"));
+        simulator.flushDirtyPages();
+        int writer = simulator.startTransaction();
+        simulator.write(writer, 1, data("val", "buffered"));
+        simulator.write(writer, 1, data("val", "newest"));
+        simulator.rollback(writer); // restores the latest undo entry first-to-last, so the buffered version wins (inherited v1 behavior)
+        int reader = simulator.startTransaction("READ COMMITTED");
+        assertEquals(data("val", "buffered"), simulator.read(reader, 1));
+    }
 }

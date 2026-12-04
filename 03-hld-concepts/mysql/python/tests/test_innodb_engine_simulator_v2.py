@@ -5,6 +5,7 @@ import os
 import sys
 
 import pytest
+import time
 
 _PATH = os.path.join(os.path.dirname(__file__), "..", "v2-extended", "innodb_engine_simulator.py")
 _spec = importlib.util.spec_from_file_location("innodb_engine_simulator_v2", _PATH)
@@ -112,5 +113,141 @@ def test_rollback_restores_the_previous_version():
     tx = engine.start_transaction()
     engine.write(tx, 1, {"val": 200})
     engine.rollback(tx)
+    reader = engine.start_transaction("READ COMMITTED")
+    assert engine.read(reader, 1) == {"val": 100}
+
+
+def test_row_and_pool_defaults():
+    row = _module.Row(7, {"a": 1})
+    assert row.transaction_id == 0
+    assert row.deleted is False
+    assert _module.BufferPool().capacity == 10
+    assert make_engine().buffer_pool.capacity == 100
+
+
+def test_transaction_ids_count_up_from_one():
+    engine = make_engine()
+    assert (engine.start_transaction(), engine.start_transaction()) == (1, 2)
+
+
+def test_buffer_pool_get_counts_as_a_use():
+    pool = _module.BufferPool(2)
+    pool.put(1, _module.Row(1, {}), is_dirty=False)
+    pool.put(2, _module.Row(2, {}), is_dirty=False)
+    pool.get(1)  # 1 is now the most recently used
+    pool.put(3, _module.Row(3, {}), is_dirty=False)
+    assert 1 in pool.pages and 3 in pool.pages and 2 not in pool.pages
+    assert pool.get(99) is None
+
+
+def test_buffer_pool_rewriting_a_key_counts_as_a_use():
+    pool = _module.BufferPool(2)
+    pool.put(1, _module.Row(1, {}), is_dirty=False)
+    pool.put(2, _module.Row(2, {}), is_dirty=False)
+    pool.put(1, _module.Row(1, {"v": 9}), is_dirty=True)
+    pool.put(3, _module.Row(3, {}), is_dirty=False)
+    assert 2 not in pool.pages and 1 in pool.pages
+
+
+def test_evicted_pages_leave_the_dirty_set():
+    pool = _module.BufferPool(2)
+    pool.put(1, _module.Row(1, {}), is_dirty=True)
+    pool.put(2, _module.Row(2, {}), is_dirty=True)
+    pool.put(3, _module.Row(3, {}), is_dirty=True)  # evicts 1
+    assert 1 not in pool.dirty_pages
+
+
+def test_write_returns_true_and_logs_redo():
+    engine = make_engine()
+    tx = engine.start_transaction()
+    assert engine.write(tx, 1, {"val": 1}) is True
+    assert len(engine.redo_log.log_entries) == 1
+    entry = engine.redo_log.log_entries[0]
+    assert entry["tx_id"] == tx
+    assert entry["operation"] == "WRITE"
+    assert entry["primary_key"] == 1
+    assert entry["data"] == {"val": 1}
+
+
+def test_reads_fall_back_to_disk_and_cache_the_page():
+    engine = make_engine()
+    committed(engine, 1, {"val": 100})
+    engine.flush_dirty_pages()
+    engine.buffer_pool = _module.BufferPool(1)
+    committed(engine, 2, {"val": 2})  # fills the pool, evicting 1
+    assert 1 not in engine.buffer_pool.pages
+    reader = engine.start_transaction("READ COMMITTED")
+    assert engine.read(reader, 1) == {"val": 100}
+    assert 1 in engine.buffer_pool.pages
+
+
+def test_uncommitted_insert_is_invisible_to_both_levels():
+    engine = make_engine()
+    writer = engine.start_transaction()
+    engine.write(writer, 9, {"val": 1})
+    assert engine.read(engine.start_transaction("READ COMMITTED"), 9) is None
+    assert engine.read(engine.start_transaction("REPEATABLE READ"), 9) is None
+
+
+def test_rr_reader_sees_its_own_committed_version_under_an_uncommitted_writer():
+    engine = make_engine()
+    reader_tx = engine.start_transaction()
+    engine.write(reader_tx, 1, {"val": "mine"})
+    engine.commit(reader_tx)
+    writer = engine.start_transaction()
+    engine.write(writer, 1, {"val": "theirs"})
+    assert engine.read(reader_tx, 1) == {"val": "mine"}  # boundary: old version tx == reader tx
+
+
+def test_rr_reader_snapshot_ignores_a_younger_committed_version():
+    engine = make_engine()
+    committed(engine, 1, {"val": "v1"})
+    reader = engine.start_transaction("REPEATABLE READ")
+    writer = engine.start_transaction()
+    engine.write(writer, 1, {"val": "v2"})
+    engine.write(writer, 1, {"val": "v3"})
+    engine.commit(writer)
+    assert engine.read(reader, 1) == {"val": "v1"}
+
+
+def test_rollback_releases_locks_marks_inactive_and_logs():
+    engine = make_engine()
+    committed(engine, 1, {"val": 100})
+    tx = engine.start_transaction()
+    engine.write(tx, 1, {"val": 200})
+    engine.rollback(tx)
+    assert tx not in engine.active_transactions
+    assert engine.redo_log.log_entries[-1]["operation"] == "ROLLBACK_RESTORE"
+    other = engine.start_transaction()
+    assert engine.write(other, 1, {"val": 300}) is True  # lock was released, no timeout
+
+
+def test_a_transaction_relocks_its_own_row():
+    engine = make_engine()
+    tx = engine.start_transaction()
+    engine.write(tx, 1, {"val": 1})
+    assert engine.write(tx, 1, {"val": 2}) is True  # re-entrant, no deadlock
+
+
+def test_lock_conflict_times_out_with_a_deadlock_error():
+    engine = make_engine()
+    tx1 = engine.start_transaction()
+    engine.write(tx1, 1, {"val": 1})
+    tx2 = engine.start_transaction()
+    start = time.time()
+    with pytest.raises(Exception, match="Deadlock detected or lock timeout"):
+        engine.write(tx2, 1, {"val": 2})
+    assert time.time() - start >= 0.9  # a real ~1s timeout, not an early failure
+
+
+def test_write_after_disk_read_miss_logs_undo():
+    engine = make_engine()
+    committed(engine, 1, {"val": 100})
+    engine.flush_dirty_pages()
+    engine.buffer_pool = _module.BufferPool(1)
+    committed(engine, 2, {"val": 2})  # evicts 1 from the pool
+    writer = engine.start_transaction()
+    engine.write(writer, 1, {"val": 200})  # old version comes from disk
+    engine.rollback(writer)
     reader = engine.start_transaction("READ COMMITTED")
     assert engine.read(reader, 1) == {"val": 100}
