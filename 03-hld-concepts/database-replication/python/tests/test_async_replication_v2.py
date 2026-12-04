@@ -40,7 +40,7 @@ class TestAsyncReplicationV2(unittest.TestCase):
         self.assertIsNone(self.db.read_consistent("never-written"))
 
     def test_first_eventual_read_uses_second_replica(self):
-        # Current behaviour: the round-robin index is incremented before the
+        # Pinned as current behavior: the round-robin index is incremented before the
         # replica is picked, so the first read hits replicas[1], not
         # replicas[0]. (Java v2 picks replica-0 first; see findings log.)
         self.db = AsyncReplication(replica_count=2, replication_delay_ms=1500)
