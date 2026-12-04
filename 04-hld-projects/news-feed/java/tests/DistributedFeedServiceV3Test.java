@@ -45,20 +45,36 @@ public class DistributedFeedServiceV3Test {
     @Test
     void testCelebrityThresholdBoundaryHybridFanout() throws InterruptedException {
         // Exactly CELEBRITY_THRESHOLD (10000) followers counts as a celebrity:
-        // fan-out goes to super-fans only (user_0 has no engagement, so its
-        // cache stays empty) and the post is fetched on read. Kills boundary
-        // mutants of the threshold comparisons.
+        // the post is pushed only to the first 1000 followers (the super-fan
+        // limit; getTopEngagedFollowers has no engagement data and takes the
+        // first 1000 of a HashSet, so which users get it is not asserted) and
+        // everyone else gets it on read. Kills boundary mutants of the
+        // threshold comparisons and of the super-fan limit.
         for (int i = 0; i < 10000; i++) {
             followRepository.addFollow("user_" + i, "userA");
         }
 
         Post post = feedService.createPost("userA", "Boundary celeb post");
-        Thread.sleep(100);
+        Thread.sleep(300);
 
-        List<String> cachedFeed = feedCache.getFeed("user_0", System.currentTimeMillis() + 10000, 10);
-        assertEquals(0, cachedFeed.size());
+        long maxScore = System.currentTimeMillis() + 10000;
+        int cachedCount = 0;
+        String uncachedUser = null;
+        for (int i = 0; i < 10000; i++) {
+            String userId = "user_" + i;
+            if (feedCache.getFeed(userId, maxScore, 10).isEmpty()) {
+                if (uncachedUser == null) {
+                    uncachedUser = userId;
+                }
+            } else {
+                cachedCount++;
+            }
+        }
+        assertEquals(1000, cachedCount);
+        assertNotNull(uncachedUser);
 
-        List<Post> feed = feedService.getFeed("user_0", null, 10);
+        // A follower outside the pushed set still sees the post, fetched on read.
+        List<Post> feed = feedService.getFeed(uncachedUser, null, 10);
         assertEquals(1, feed.size());
         assertEquals(post.getPostId(), feed.get(0).getPostId());
     }

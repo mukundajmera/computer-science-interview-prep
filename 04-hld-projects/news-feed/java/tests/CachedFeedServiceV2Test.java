@@ -53,6 +53,26 @@ public class CachedFeedServiceV2Test {
     }
 
     @Test
+    void testCelebrityPostAlreadyInCacheIsNotDuplicatedInFeed() throws InterruptedException {
+        // The celebrity posts before userB follows. follow() copies the author's
+        // recent posts into userB's cache, and getFeed also fetches celebrity
+        // posts dynamically, so the same post id is seen from both sources.
+        for (int i = 0; i < 10000; i++) {
+            followRepository.addFollow("user_" + i, "userA");
+        }
+        Post post = feedService.createPost("userA", "Celebrity post");
+        Thread.sleep(100);
+        feedService.follow("userB", "userA");
+
+        List<String> cachedFeed = feedCache.getFeed("userB", System.currentTimeMillis() + 10000, 10);
+        assertEquals(1, cachedFeed.size());
+
+        List<Post> feed = feedService.getFeed("userB", null, 10);
+        assertEquals(1, feed.size());
+        assertEquals(post.getPostId(), feed.get(0).getPostId());
+    }
+
+    @Test
     void testFanoutForRegularUser() throws InterruptedException {
         feedService.follow("userB", "userA");
         feedService.follow("userC", "userA");
