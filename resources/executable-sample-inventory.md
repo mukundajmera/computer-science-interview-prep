@@ -46,7 +46,13 @@ Status meanings:
 | `03-hld-concepts/caching/python/v4-xfetch/xfetch_cache.py` | tested | Same-language test suite present. |
 | `03-hld-concepts/cap-theorem/java/v1-simple/CapSystem.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/cap-theorem/java/v1-simple/Demo.java` | tested | Same-language test suite present. |
+| `03-hld-concepts/cap-theorem/java/v2-extended/CapSystem.java` | tested | Same-language test suite present. |
+| `03-hld-concepts/cap-theorem/java/v2-extended/Demo.java` | tested | Same-language test suite present. |
+| `03-hld-concepts/cap-theorem/java/v3-optimized/CapSystem.java` | tested | Same-language test suite present. |
+| `03-hld-concepts/cap-theorem/java/v3-optimized/Demo.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/cap-theorem/python/v1-simple/cap_mode.py` | tested | Same-language test suite present. |
+| `03-hld-concepts/cap-theorem/python/v2-extended/cap_mode.py` | tested | Same-language test suite present. |
+| `03-hld-concepts/cap-theorem/python/v3-optimized/cap_mode.py` | tested | Same-language test suite present. |
 | `03-hld-concepts/cassandra/java/v1-simple/SimpleCassandraTable.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/cassandra/python/v1-simple/simple_cassandra_table.py` | tested | Same-language test suite present. |
 | `03-hld-concepts/cdn/java/v1-simple/SimpleDemo.java` | tested | Same-language test suite present. |
