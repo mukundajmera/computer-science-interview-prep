@@ -3,6 +3,7 @@ The module is loaded under its own name so these tests never exercise another ve
 import importlib.util
 import os
 import sys
+import time
 import unittest
 
 _PATH = os.path.join(os.path.dirname(__file__), "..", "v3-optimized", "dns_resolver.py")
@@ -154,6 +155,7 @@ class TestResolverV3(unittest.TestCase):
 
     def test_the_real_clock_is_the_default(self):
         r = DnsResolver({"a.com": ["1.1.1.1"]})
+        self.assertIs(time.time, r._clock)
         self.assertEqual("1.1.1.1", r.resolve("a.com", ttl_seconds=60))
         self.assertIsNone(r.resolve("zzz.com"))
 

@@ -138,9 +138,18 @@ public class DnsResolverV3Test {
     }
 
     @Test
-    public void defaultNegativeTtlIsThirtySeconds() {
+    public void defaultConstructorUsesThirtySecondNegativeTtlAndTheRealClock() throws Exception {
         records.put("a.com", Arrays.asList("1.1.1.1"));
         DnsResolver r = new DnsResolver(records);
+        java.lang.reflect.Field ttl = DnsResolver.class.getDeclaredField("negativeTtlMillis");
+        ttl.setAccessible(true);
+        assertEquals(30000L, ttl.getLong(r));
+        java.lang.reflect.Field clock = DnsResolver.class.getDeclaredField("clock");
+        clock.setAccessible(true);
+        long before = System.currentTimeMillis();
+        long read = ((java.util.function.LongSupplier) clock.get(r)).getAsLong();
+        long after = System.currentTimeMillis();
+        assertTrue(read >= before && read <= after, "default clock is the wall clock");
         assertNull(r.resolve("x.com", 1000));
         assertNull(r.resolve("x.com", 1000));
         assertEquals(1, records.count("x.com"));
