@@ -8,7 +8,7 @@
 | ID | Item | Needs decision | Depends on | Status |
 |----|------|----------------|------------|--------|
 | SITE-01 | Deploy readiness: test the root-path build, fix stale workflow text, owner runbook, link check and size budget | D2 to go live | none | ✅ |
-| SITE-02 | Theme: design tokens, class-based dark mode, toggle, no theme flash; fixes the white-body dark-text bug | none | SITE-01 | 🔜 |
+| SITE-02 | Theme: design tokens, class-based dark mode, toggle, no theme flash; fixes the white-body dark-text bug | none | SITE-01 | ✅ |
 | SITE-03 | Reading layout: line length, type scale, on-page contents, heading anchors, previous/next | none | SITE-02 | ✅ |
 | SITE-04 | Build-time syntax highlighting (leaves `mermaid` blocks untouched) | D3 | SITE-02 | ✅ |
 | SITE-05 | Mermaid rendering in pages (lazy, themed, source fallback) | D3 | SITE-02, SITE-04 | ✅ |
@@ -16,7 +16,7 @@
 | SITE-07 | Mobile pass at 360, 390 and 768 px | none | SITE-03 | ✅ |
 | SITE-08 | Progress export/import and section percentages | none | none | ✅ |
 | SITE-09 | SEO and sharing: sitemap, robots, page metadata, 404 | SITE_URL only for a custom domain | SITE-01 | ✅ |
-| SITE-10 | Re-baseline the size budget after the features land; drop the embedded search list | none | SITE-01 to SITE-09 | 🔜 |
+| SITE-10 | Re-baseline the size budget after the features land; drop the embedded search list | none | SITE-01 to SITE-09 | ✅ |
 | SITE-11 | Login runbook for a separate private site (no workflow in this repository) | D1, D4, D6 | SITE-01 | ✅ |
 | SITE-12 | Progress sync behind login (deferred, backend needed) | D4 | SITE-08, SITE-11 | ⏸️ deferred |
 
