@@ -4,6 +4,7 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 import java.util.ArrayList;
+import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
@@ -26,7 +27,7 @@ public class DistributedFileStorageServiceV3Test {
     }
 
     static class FakeReplicator implements CrossRegionReplicator {
-        final List<String> calls = new ArrayList<>();
+        final List<String> calls = new CopyOnWriteArrayList<>();
         ReplicationStatus status;
         public void replicateMetadata(String fileId, String sourceRegion, String targetRegion) {
             calls.add("meta:" + fileId + ":" + sourceRegion + "->" + targetRegion);
@@ -252,7 +253,9 @@ public class DistributedFileStorageServiceV3Test {
     }
 
     // 12. MERGE_VERSIONS and MANUAL_RESOLUTION resolve to the first conflicting
-    //     version (pinned current behavior of both branches).
+    //     version. Both helpers are stubs whose comments say the latest version
+    //     becomes primary while returning the first; pinned as current behavior,
+    //     update when implemented.
     @Test
     public void mergeAndManualResolutionReturnFirstVersion() {
         ConflictResolver resolver = new ConflictResolver();
@@ -277,5 +280,19 @@ public class DistributedFileStorageServiceV3Test {
             new HashMap<>()));
 
         assertEquals(Arrays.asList("blob:f9:eu->us"), repl.calls);
+    }
+
+    // 14. A same-region event is ignored by the remote-event handler (kills a
+    //     mutant that drops the region guard).
+    @Test
+    public void sameRegionEventTriggersNoReplication() {
+        FakeReplicator repl = new FakeReplicator();
+        FakeEventBus bus = new FakeEventBus();
+        service(new FakeGeoRouter(), repl, new FakeLock(), bus);
+
+        bus.handlers.get("file-events").handle(
+            new FileEvent(FileEvent.EventType.FILE_UPLOADED, "f9", "u2", "us", new HashMap<>()));
+
+        assertTrue(repl.calls.isEmpty());
     }
 }
