@@ -410,6 +410,27 @@ class TestEngine(unittest.TestCase):
         self.assertEqual(["1"], ids(self.engine.find("u", {"tags": {"$in": [["a", "b"]]}})))
         self.assertEqual(3, self.coll().last_scanned)
 
+    def test_in_with_an_unhashable_item_falls_back_but_keeps_other_indexed_conditions(self):
+        # An unhashable $in item skips only that field's index; other indexed conditions still narrow the scan, and nothing raises.
+        self.engine.create_index("u", "a")
+        self.engine.create_index("u", "b")
+        self.engine.insert("u", {"a": 1, "b": [1]})
+        self.engine.insert("u", {"a": 1, "b": 2})
+        self.engine.insert("u", {"a": 2, "b": 2})
+        self.assertEqual(["4", "5"], ids(self.engine.find("u", {"a": 1, "b": {"$in": [[1], 2]}})))
+        self.assertEqual(2, self.coll().last_scanned)
+
+    def test_in_serves_falsy_values_from_the_index(self):
+        # 0, "" and False are falsy but valid index keys; $in over them is still index-served.
+        self.engine.create_index("u", "n")
+        self.engine.insert("u", {"n": 0})
+        self.engine.insert("u", {"n": ""})
+        self.engine.insert("u", {"n": 1})
+        self.assertEqual(["4", "5"], ids(self.engine.find("u", {"n": {"$in": [0, ""]}})))
+        self.assertEqual(2, self.coll().last_scanned)
+        self.assertEqual(["4"], ids(self.engine.find("u", {"n": {"$in": [False]}})))
+        self.assertEqual(1, self.coll().last_scanned)
+
     def test_in_with_a_non_collection_value_matches_nothing(self):
         self.engine.create_index("u", "age")
         self.assertEqual([], self.engine.find("u", {"age": {"$in": 25}}))

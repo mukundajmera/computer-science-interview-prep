@@ -119,15 +119,24 @@ public class DocumentStoreEngine {
                                     candidateIds = intersect(candidateIds, indexedIds);
                                 } else if (operatorMap.containsKey("$in")) {
                                     Object inVal = operatorMap.get("$in");
-                                    if (inVal instanceof java.util.Collection && !((java.util.Collection<?>) inVal).contains(null)) {
-                                        Set<String> indexedIds = new HashSet<>();
+                                    if (inVal instanceof java.util.Collection) {
+                                        boolean hasNull = false;
                                         for (Object val : (java.util.Collection<?>) inVal) {
-                                            Set<String> ids = indexes.get(field).get(val);
-                                            if (ids != null) {
-                                                indexedIds.addAll(ids);
+                                            if (val == null) {
+                                                hasNull = true;
+                                                break;
                                             }
                                         }
-                                        candidateIds = intersect(candidateIds, indexedIds);
+                                        if (!hasNull) {
+                                            Set<String> indexedIds = new HashSet<>();
+                                            for (Object val : (java.util.Collection<?>) inVal) {
+                                                Set<String> ids = indexes.get(field).get(val);
+                                                if (ids != null) {
+                                                    indexedIds.addAll(ids);
+                                                }
+                                            }
+                                            candidateIds = intersect(candidateIds, indexedIds);
+                                        }
                                     }
                                 }
                             } else {
@@ -196,7 +205,14 @@ public class DocumentStoreEngine {
                                 break;
                             case "$in":
                                 if (opVal instanceof java.util.Collection) {
-                                    if (!((java.util.Collection<?>) opVal).contains(docValue)) return false;
+                                    boolean inFound = false;
+                                    for (Object inItem : (java.util.Collection<?>) opVal) {
+                                        if (Objects.equals(inItem, docValue)) {
+                                            inFound = true;
+                                            break;
+                                        }
+                                    }
+                                    if (!inFound) return false;
                                 } else {
                                     return false;
                                 }

@@ -568,6 +568,24 @@ public class DocumentStoreEngineV3Test {
     }
 
     @Test
+    public void inWorksWithImmutableCollections() {
+        // List.of / Set.of throw on contains(null); the index path must not call contains on them.
+        engine.createIndex("u", "age");
+        assertEquals("1,3", find(doc("age", doc("$in", java.util.List.of(25, 35)))));
+        assertEquals(2, users.getLastScanned());
+        assertEquals("2", find(doc("age", doc("$in", java.util.Set.of(30)))));
+        assertEquals(1, users.getLastScanned());
+    }
+
+    @Test
+    public void inWithAnImmutableCollectionAndAMissingFieldDoesNotThrow() {
+        // No index here: matching a document that lacks the field must not call contains(null) on an immutable collection.
+        engine.insert("u", doc("name", "NoAge"));
+        assertEquals("1,3", find(doc("age", doc("$in", java.util.List.of(25, 35)))));
+        assertEquals(4, users.getLastScanned());
+    }
+
+    @Test
     public void inWithANullItemSkipsTheIndex() {
         // null is never an index key, but a missing field matches $in [..., null] in a scan.
         engine.createIndex("u", "age");
