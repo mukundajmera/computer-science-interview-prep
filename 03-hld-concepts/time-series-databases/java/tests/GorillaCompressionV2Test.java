@@ -42,6 +42,17 @@ public class GorillaCompressionV2Test {
     }
 
     @Test
+    public void testEveryDeltaOfDeltaTierRoundTrips() {
+        // One dod per encoding tier: 7-bit (100), 9-bit (200, -300),
+        // 12-bit (500, -500, 3000, -3000) and 32-bit (100000, -100000).
+        long[] ds = {100, -100, 200, -300, 500, -500, 3000, -3000, 100000, -100000};
+        for (long d : ds) {
+            List<Long> res = roundTrip(new long[]{1000, 1015, 1030 + d});
+            assertEquals(List.of(1000L, 1015L, 1030 + d), res, "dod " + d);
+        }
+    }
+
+    @Test
     public void testSingleAndZeroTimestamps() {
         // Edge: a single timestamp round trips through the 64-bit header only.
         List<Long> res = roundTrip(new long[]{42});

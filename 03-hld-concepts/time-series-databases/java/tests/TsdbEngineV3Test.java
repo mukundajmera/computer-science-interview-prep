@@ -26,6 +26,30 @@ public class TsdbEngineV3Test {
         assertEquals(300, res.get(1).ts);
         // Edge: an unknown metric queries empty.
         assertTrue(db.rangeQuery("unknown", 0, 1000).isEmpty());
+        // Pinned as current behavior: rangeQuery is inclusive on both ends.
+        assertEquals(2, db.rangeQuery("cpu", 200, 300).size());
+        assertEquals(1, db.rangeQuery("cpu", 100, 100).size());
+    }
+
+    @Test
+    public void testRangeQueryOnAnUnknownMetricCreatesNoSeries() {
+        TsdbEngine db = new TsdbEngine(2);
+        db.insert("cpu", 100, 1.0);
+        assertTrue(db.rangeQuery("unknown", 0, 1000).isEmpty());
+        db.insert("mem", 100, 1.0); // still room if the query added nothing
+        assertEquals(1, db.rangeQuery("mem", 0, 1000).size());
+    }
+
+    @Test
+    public void testEqualTimestampWriteIsAccepted() {
+        // Pinned as current behavior: only strictly older writes are
+        // rejected, so a duplicate timestamp appends.
+        TsdbEngine db = new TsdbEngine(1000);
+        db.insert("cpu", 100, 1.0);
+        db.insert("cpu", 100, 2.0);
+        assertEquals(2, db.rangeQuery("cpu", 0, 1000).size());
+        assertEquals(1.0, db.rangeQuery("cpu", 0, 1000).get(0).value);
+        assertEquals(2.0, db.rangeQuery("cpu", 0, 1000).get(1).value);
     }
 
     @Test
@@ -79,5 +103,14 @@ public class TsdbEngineV3Test {
         db.insert("edge", 150, 1.0);
         db.applyRetention(150);
         assertEquals(1, db.rangeQuery("edge", 0, 1000).size());
+    }
+
+    @Test
+    public void testRetentionRemovesAnEmptiedSeriesSoItsSlotFreesUp() {
+        TsdbEngine db = new TsdbEngine(1);
+        db.insert("old", 50, 1.0);
+        db.applyRetention(150); // empties and removes "old"
+        db.insert("new", 200, 2.0); // must not hit the cardinality limit
+        assertEquals(1, db.rangeQuery("new", 0, 1000).size());
     }
 }

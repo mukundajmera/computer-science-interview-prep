@@ -41,3 +41,13 @@ def test_range_query_outside_the_data_is_empty():
         series.add(t)
     assert series.range_query(200, 300) == []
     assert CompressedSeries().range_query(0, 1000) == []
+
+def test_every_delta_of_delta_tier_round_trips():
+    # One dod per encoding tier: 7-bit (100), 9-bit (200, -300),
+    # 12-bit (500, -500, 3000, -3000) and 32-bit (100000, -100000).
+    for d in (100, -100, 200, -300, 500, -500, 3000, -3000, 100000, -100000):
+        c = GorillaCompressor()
+        for t in (1000, 1015, 1030 + d):
+            c.add_timestamp(t)
+        res = GorillaDecompressor(c.writer.bits).read_timestamp(3)
+        assert res == [1000, 1015, 1030 + d], "dod %d" % d

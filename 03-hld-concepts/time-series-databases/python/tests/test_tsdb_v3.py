@@ -58,3 +58,36 @@ def test_out_of_order_write_is_rejected():
     db.insert("cpu", 100, 1.0)
     with pytest.raises(ValueError, match="Out of order write"):
         db.insert("cpu", 50, 2.0)
+
+def test_range_query_includes_points_exactly_at_the_bounds():
+    # Pinned as current behavior: range_query is inclusive on both ends.
+    db = TSDBEngine()
+    for ts in (100, 200, 300):
+        db.insert("cpu", ts, float(ts))
+    assert db.range_query("cpu", 200, 300) == [(200, 200.0), (300, 300.0)]
+    assert db.range_query("cpu", 100, 100) == [(100, 100.0)]
+
+
+def test_equal_timestamp_write_is_accepted():
+    # Pinned as current behavior: only strictly older writes are rejected,
+    # so a duplicate timestamp appends.
+    db = TSDBEngine()
+    db.insert("cpu", 100, 1.0)
+    db.insert("cpu", 100, 2.0)
+    assert db.range_query("cpu", 0, 1000) == [(100, 1.0), (100, 2.0)]
+
+
+def test_retention_removes_an_emptied_series_so_its_slot_frees_up():
+    db = TSDBEngine(max_series=1)
+    db.insert("old", 50, 1.0)
+    db.apply_retention(150)  # empties and removes "old"
+    db.insert("new", 200, 2.0)  # must not hit the cardinality limit
+    assert db.range_query("new", 0, 1000) == [(200, 2.0)]
+
+
+def test_range_query_on_an_unknown_metric_creates_no_series():
+    db = TSDBEngine(max_series=2)
+    db.insert("cpu", 100, 1.0)
+    assert db.range_query("unknown", 0, 1000) == []  # must not register it
+    db.insert("mem", 100, 1.0)  # still room if the query added nothing
+    assert db.range_query("mem", 0, 1000) == [(100, 1.0)]
