@@ -53,20 +53,41 @@ class FakeServiceV3:
 def test_idempotency_store_contract_signature():
     # The v3 file declares Protocols only, so the contract surface is pinned
     # via inspect; behavior pins below apply to the reference fake.
+    claim = inspect.signature(DistributedIdempotencyStore.claim)
     assert _params(DistributedIdempotencyStore.claim) == ["self", "key", "ttl_ms"]
+    assert claim.parameters["key"].annotation == str
+    assert claim.parameters["ttl_ms"].annotation == int
+    assert claim.return_annotation == bool
 
 
 def test_service_v3_contract_signatures():
+    create = inspect.signature(DistributedLiveCommentsStreamService.create)
     assert _params(DistributedLiveCommentsStreamService.create) == ["self", "owner_id", "payload", "region"]
+    assert create.parameters["owner_id"].annotation == str
+    assert create.parameters["payload"].annotation == str
+    assert create.parameters["region"].annotation == str
+    assert create.return_annotation == str
+
+    mutate = inspect.signature(DistributedLiveCommentsStreamService.mutate_with_replay_token)
     assert _params(DistributedLiveCommentsStreamService.mutate_with_replay_token) == [
         "self", "object_id", "mutation_payload", "idempotency_key", "replay_token"]
+    assert mutate.parameters["object_id"].annotation == str
+    assert mutate.parameters["mutation_payload"].annotation == str
+    assert mutate.parameters["idempotency_key"].annotation == str
+    assert mutate.parameters["replay_token"].annotation == str
+    assert mutate.return_annotation is None or mutate.return_annotation == type(None)
+
+    read = inspect.signature(DistributedLiveCommentsStreamService.read_region_view)
     assert _params(DistributedLiveCommentsStreamService.read_region_view) == ["self", "region", "limit"]
+    assert read.parameters["region"].annotation == str
+    assert read.parameters["limit"].annotation == int
+    assert read.return_annotation == List[str]
 
 
 def test_reference_fake_round_trip():
-    # A reference implementation driven through the contract: creates land in
-    # their region's view, a fresh idempotency key updates the view, a replayed
-    # key is dropped by the claim.
+    # Exercises the in-file fake only (creates land in their region's view, a
+    # fresh idempotency key updates it, a replayed key is dropped); the
+    # production-facing pins are the signature assertions above.
     service = FakeServiceV3()
     obj_id = service.create("user1", "Hello", "US-EAST")
     service.create("user2", "Bonjour", "EU-WEST")
@@ -79,6 +100,8 @@ def test_reference_fake_round_trip():
     assert len(service.read_region_view("EU-WEST", 10)) == 1
 
 
-def test_read_region_view_of_empty_region_is_empty():
+def test_fake_read_region_view_of_empty_region_is_empty():
+    # Exercises the in-file fake only; the production-facing pins are the
+    # signature assertions above.
     service = FakeServiceV3()
     assert service.read_region_view("AP-SOUTH", 10) == []

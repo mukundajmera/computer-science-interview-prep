@@ -52,21 +52,43 @@ class FakeServiceV2:
 def test_projection_store_contract_signatures():
     # The v2 file declares Protocols only, so the contract surface is pinned
     # via inspect; behavior pins below apply to the reference fake.
+    upsert = inspect.signature(ProjectionStore.upsert_projection)
     assert _params(ProjectionStore.upsert_projection) == ["self", "object_id", "snapshot"]
+    assert upsert.parameters["object_id"].annotation == str
+    assert upsert.parameters["snapshot"].annotation == str
+    assert upsert.return_annotation is None or upsert.return_annotation == type(None)
+
+    recent = inspect.signature(ProjectionStore.recent)
     assert _params(ProjectionStore.recent) == ["self", "limit"]
+    assert recent.parameters["limit"].annotation == int
+    assert recent.return_annotation == List[str]
 
 
 def test_service_v2_contract_signatures():
+    create = inspect.signature(LiveCommentsStreamServiceV2.create)
     assert _params(LiveCommentsStreamServiceV2.create) == ["self", "owner_id", "payload"]
+    assert create.parameters["owner_id"].annotation == str
+    assert create.parameters["payload"].annotation == str
+    assert create.return_annotation == str
+
+    publish = inspect.signature(LiveCommentsStreamServiceV2.publish_mutation)
     assert _params(LiveCommentsStreamServiceV2.publish_mutation) == [
         "self", "object_id", "mutation_payload", "idempotency_key"]
+    assert publish.parameters["object_id"].annotation == str
+    assert publish.parameters["mutation_payload"].annotation == str
+    assert publish.parameters["idempotency_key"].annotation == str
+    assert publish.return_annotation is None or publish.return_annotation == type(None)
+
+    read = inspect.signature(LiveCommentsStreamServiceV2.read_recent)
     assert _params(LiveCommentsStreamServiceV2.read_recent) == ["self", "limit"]
+    assert read.parameters["limit"].annotation == int
+    assert read.return_annotation == List[str]
 
 
 def test_reference_fake_round_trip():
-    # A reference implementation driven through the contract: create projects a
-    # snapshot, a fresh idempotency key updates the projection, a duplicate is
-    # dropped.
+    # Exercises the in-file fake only (create projects a snapshot, a fresh
+    # idempotency key updates it, a duplicate is dropped); the production-facing
+    # pins are the signature assertions above.
     service = FakeServiceV2()
     obj_id = service.create("user1", "Hello")
     service.publish_mutation(obj_id, " (updated)", "key-1")
@@ -77,7 +99,9 @@ def test_reference_fake_round_trip():
     assert recent[-1] == "Hello (updated)"
 
 
-def test_read_recent_limit_beyond_size_returns_all():
+def test_fake_read_recent_limit_beyond_size_returns_all():
+    # Exercises the in-file fake only; the production-facing pins are the
+    # signature assertions above.
     service = FakeServiceV2()
     service.create("user1", "a")
     service.create("user1", "b")
