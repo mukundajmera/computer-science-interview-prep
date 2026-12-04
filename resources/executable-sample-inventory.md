@@ -169,7 +169,11 @@ Status meanings:
 | `03-hld-concepts/dynamodb/python/v2-extended/simple_dynamo_table.py` | tested | Same-language test suite present. |
 | `03-hld-concepts/dynamodb/python/v3-optimized/simple_dynamo_table.py` | tested | Same-language test suite present. |
 | `03-hld-concepts/elasticsearch/java/v1-simple/SimpleElasticsearchClient.java` | tested | Same-language test suite present. |
+| `03-hld-concepts/elasticsearch/java/v2-extended/SimpleElasticsearchClient.java` | tested | Same-language test suite present. |
+| `03-hld-concepts/elasticsearch/java/v3-optimized/SimpleElasticsearchClient.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/elasticsearch/python/v1-simple/simple_elasticsearch_client.py` | tested | Same-language test suite present. |
+| `03-hld-concepts/elasticsearch/python/v2-extended/simple_elasticsearch_client.py` | tested | Same-language test suite present. |
+| `03-hld-concepts/elasticsearch/python/v3-optimized/simple_elasticsearch_client.py` | tested | Same-language test suite present. |
 | `03-hld-concepts/flink/java/v1-simple/StreamJobSkeleton.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/flink/python/v1-simple/stream_job_skeleton.py` | tested | Same-language test suite present. |
 | `03-hld-concepts/idempotency/java/v1-simple/Demo.java` | tested | Same-language test suite present. |
