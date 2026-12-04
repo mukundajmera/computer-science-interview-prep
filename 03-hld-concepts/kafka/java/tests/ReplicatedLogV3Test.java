@@ -7,6 +7,9 @@ import java.util.Collections;
 /**
  * Tests for the v3-production replicated partition: min-ISR enforcement,
  * the acks=all high watermark, and leader failover within the ISR.
+ * Note: this unit elects the first entry of a HashSet iterator (arbitrary
+ * order), not a highest-offset replica, and exposes no read path; the tests
+ * pin only what the code actually does.
  */
 public class ReplicatedLogV3Test {
 
@@ -27,7 +30,30 @@ public class ReplicatedLogV3Test {
     }
 
     @Test
+    public void failingFollowerKeepsLeader() {
+        // Failing a follower must not trigger an election; this guards the
+        // leaderId == nodeId check inside failNode.
+        ReplicatedPartition p = partition(); // leader 1, followers [2,3]
+        p.failNode(2);
+        assertEquals(Integer.valueOf(1), p.leaderId,
+                "failing follower 2 should leave leader 1 alone");
+        assertFalse(p.isr.contains(2));
+        // Same pin with a leader that is not the smallest ISR member: an
+        // unguarded electLeader() would switch to the HashSet iterator's
+        // first entry (1), which is exactly the drop-the-guard mutant.
+        ReplicatedPartition q = new ReplicatedPartition(0, 3, Arrays.asList(1, 2));
+        q.failNode(1);
+        assertEquals(Integer.valueOf(3), q.leaderId,
+                "failing follower 1 should leave leader 3 alone");
+    }
+
+    @Test
     public void highWatermarkAdvancesOnlyWithAcksAll() throws Exception {
+        // Pinned as current behavior: highWatermark here is a counter of
+        // acks=all appends, not a log position (it can drift from log.size()
+        // once acks!=all appends are interleaved). Real Kafka advances the HW
+        // to a log offset only after ISR replication; this unit's model does
+        // not (finding F468).
         ReplicatedPartition p = partition();
         p.append("a", "1", 1);
         assertEquals(0, p.highWatermark, "acks=1 should not advance the high watermark");
