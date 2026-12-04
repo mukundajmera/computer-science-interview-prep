@@ -119,7 +119,10 @@ Status meanings:
 | `03-hld-concepts/distributed-consensus-raft/python/raft_cluster_simulator.py` | tested | Same-language test suite present. |
 | `03-hld-concepts/distributed-coordination/java/v1-simple/Demo.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/distributed-coordination/java/v1-simple/DistributedLock.java` | tested | Same-language test suite present. |
+| `03-hld-concepts/distributed-coordination/java/v2-extended/Demo.java` | tested | Same-language test suite present. |
+| `03-hld-concepts/distributed-coordination/java/v2-extended/DistributedLock.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/distributed-coordination/python/v1-simple/distributed_lock.py` | tested | Same-language test suite present. |
+| `03-hld-concepts/distributed-coordination/python/v2-extended/distributed_lock.py` | tested | Same-language test suite present. |
 | `03-hld-concepts/distributed-rate-limiting-scale/java/src/RedisSimulator.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/distributed-rate-limiting-scale/java/src/Tier1DistributedRateLimiter.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/distributed-rate-limiting-scale/python/implementation/rate_limiter.py` | tested | Same-language test suite present. |
