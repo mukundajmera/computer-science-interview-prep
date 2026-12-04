@@ -139,20 +139,22 @@ class DistributedNotificationServiceV3Test {
         GlobalLoadBalancer lb = balancer();
         DistributedNotificationService service =
             new DistributedNotificationService("us-east-1", regions, lb);
+        try {
+            SendNotificationResponse first = service.send(request("alice"), "eu");
+            assertEquals("eu-west-1-n1", first.getNotificationId());
+            assertEquals(Arrays.asList("alice"), eu.sentUserIds);
+            assertTrue(us.sentUserIds.isEmpty());
 
-        SendNotificationResponse first = service.send(request("alice"), "eu");
-        assertEquals("eu-west-1-n1", first.getNotificationId());
-        assertEquals(Arrays.asList("alice"), eu.sentUserIds);
-        assertTrue(us.sentUserIds.isEmpty());
-
-        for (int i = 0; i < 3; i++) {
-            lb.updateHealth("eu-west-1", false);
+            for (int i = 0; i < 3; i++) {
+                lb.updateHealth("eu-west-1", false);
+            }
+            SendNotificationResponse second = service.send(request("bob"), "eu");
+            assertEquals("us-east-1-n1", second.getNotificationId());
+            assertEquals(Arrays.asList("bob"), us.sentUserIds);
+            assertEquals(1, eu.sentUserIds.size());
+        } finally {
+            closeReplicator(service);
         }
-        SendNotificationResponse second = service.send(request("bob"), "eu");
-        assertEquals("us-east-1-n1", second.getNotificationId());
-        assertEquals(Arrays.asList("bob"), us.sentUserIds);
-        assertEquals(1, eu.sentUserIds.size());
-        closeReplicator(service);
     }
 
     @Test
@@ -166,14 +168,16 @@ class DistributedNotificationServiceV3Test {
         regions.put("eu-west-1", remote);
         DistributedNotificationService service =
             new DistributedNotificationService("us-east-1", regions, balancer());
+        try {
+            Optional<Notification> found = service.getStatus(n.getNotificationId());
 
-        Optional<Notification> found = service.getStatus(n.getNotificationId());
-
-        assertTrue(found.isPresent());
-        assertSame(n, found.get());
-        assertEquals(1, local.statusCalls);
-        assertEquals(0, remote.statusCalls);
-        closeReplicator(service);
+            assertTrue(found.isPresent());
+            assertSame(n, found.get());
+            assertEquals(1, local.statusCalls);
+            assertEquals(0, remote.statusCalls);
+        } finally {
+            closeReplicator(service);
+        }
     }
 
     @Test
@@ -187,15 +191,17 @@ class DistributedNotificationServiceV3Test {
         regions.put("eu-west-1", remote);
         DistributedNotificationService service =
             new DistributedNotificationService("us-east-1", regions, balancer());
+        try {
+            assertSame(n, service.getStatus(n.getNotificationId()).get());
+            assertEquals(1, local.statusCalls);
+            assertEquals(1, remote.statusCalls);
 
-        assertSame(n, service.getStatus(n.getNotificationId()).get());
-        assertEquals(1, local.statusCalls);
-        assertEquals(1, remote.statusCalls);
-
-        assertFalse(service.getStatus("no-such-id").isPresent());
-        assertEquals(2, local.statusCalls);
-        assertEquals(2, remote.statusCalls);
-        closeReplicator(service);
+            assertFalse(service.getStatus("no-such-id").isPresent());
+            assertEquals(2, local.statusCalls);
+            assertEquals(2, remote.statusCalls);
+        } finally {
+            closeReplicator(service);
+        }
     }
 
     /** NotificationService double for bulk tests: fails for one user id. */

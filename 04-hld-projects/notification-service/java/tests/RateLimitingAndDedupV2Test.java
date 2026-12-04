@@ -37,6 +37,28 @@ class RateLimitingAndDedupV2Test {
     }
 
     @Test
+    void testRefillNeverRaisesTokensAboveCapacity() throws Exception {
+        ProviderRateLimiter limiter = new ProviderRateLimiter();
+        limiter.configure("capped", 2);
+        Field bucketsField = ProviderRateLimiter.class.getDeclaredField("buckets");
+        bucketsField.setAccessible(true);
+        Object bucket = ((Map<?, ?>) bucketsField.get(limiter)).get("capped");
+        Field lastRefill = bucket.getClass().getDeclaredField("lastRefill");
+        lastRefill.setAccessible(true);
+        Field tokens = bucket.getClass().getDeclaredField("tokens");
+        tokens.setAccessible(true);
+
+        // Bucket is full; pretend the last refill was 100 seconds ago.
+        lastRefill.setLong(bucket, System.currentTimeMillis() - 100000L);
+        assertTrue(limiter.allowRequest("capped"));
+
+        // Capacity 2, one token consumed: refill is capped, so about 1 is left, not ~200.
+        assertTrue(tokens.getDouble(bucket) <= 1.5);
+        assertTrue(limiter.allowRequest("capped"));
+        assertFalse(limiter.allowRequest("capped"));
+    }
+
+    @Test
     void testWaitForSlotReturnsOnceTokenIsAvailable() throws InterruptedException {
         ProviderRateLimiter limiter = new ProviderRateLimiter();
         limiter.configure("fast", 20);

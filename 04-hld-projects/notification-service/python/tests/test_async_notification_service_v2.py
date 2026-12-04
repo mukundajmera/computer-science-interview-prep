@@ -274,6 +274,20 @@ class TestProviderRateLimiter:
         time.sleep(0.7)
         assert limiter.allow_request("sendgrid") is True
 
+    def test_refill_never_raises_tokens_above_capacity(self):
+        limiter = ProviderRateLimiter()
+        limiter.configure("capped", 2)
+        bucket = limiter._buckets["capped"]
+
+        # Bucket is full; pretend the last refill was 100 seconds ago.
+        bucket.last_refill = time.time() - 100
+        assert limiter.allow_request("capped") is True
+
+        # Capacity 2, one token consumed: refill is capped, so about 1 is left, not ~200.
+        assert bucket.tokens <= 1.5
+        assert limiter.allow_request("capped") is True
+        assert limiter.allow_request("capped") is False
+
     def test_reconfigure_resets_the_bucket(self):
         limiter = ProviderRateLimiter()
         limiter.configure("sendgrid", 1)

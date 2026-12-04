@@ -18,7 +18,7 @@ def _fresh_module():
 
 
 def test_module_currently_fails_to_import_without_enum():
-    # Current behavior: the module uses Enum (DeliveryMode, ContentionPolicy)
+    # Pinned as current behavior: the module uses Enum (DeliveryMode, ContentionPolicy)
     # but never imports it, so a plain import raises NameError. The tests below
     # load the module with Enum pre-seeded to exercise the rest of it. When the
     # missing import is fixed in production, this test should be updated.
