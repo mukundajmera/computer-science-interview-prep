@@ -1,0 +1,180 @@
+"""Tests for the v2 idempotency key manager: retry after failure.
+The module is loaded under its own name so these tests never exercise another version."""
+import hashlib
+import importlib.util
+import os
+import sys
+import time
+import unittest
+
+_PATH = os.path.join(os.path.dirname(__file__), "..", "v2-extended", "idempotency_key_manager.py")
+_spec = importlib.util.spec_from_file_location("idempotency_key_manager_v2", _PATH)
+_module = importlib.util.module_from_spec(_spec)
+sys.modules[_spec.name] = _module
+_spec.loader.exec_module(_module)
+IdempotencyKeyManager = _module.IdempotencyKeyManager
+Record = _module.Record
+Status = _module.Status
+ConflictException = _module.ConflictException
+InProgressException = _module.InProgressException
+
+
+class Clock:
+    def __init__(self, now=1000.0):
+        self.now = now
+
+    def __call__(self):
+        return self.now
+
+
+class SpyLock:
+    def __init__(self):
+        self.entered = 0
+        self.exited = 0
+
+    def __enter__(self):
+        self.entered += 1
+
+    def __exit__(self, *exc):
+        self.exited += 1
+        return False
+
+
+class TestManagerV2(unittest.TestCase):
+    def setUp(self):
+        self.clock = Clock()
+        self.m = IdempotencyKeyManager(10.0, self.clock)
+
+    def test_a_new_key_starts_an_in_progress_record(self):
+        record = self.m.begin_request("k", "p")
+        self.assertEqual(("k", Status.IN_PROGRESS, None, 1, 1010.0), (record.key, record.status, record.response,
+                                                                       record.attempts, record.expires_at))
+        self.assertEqual(hashlib.sha256(b"p").hexdigest(), record.payload_hash)
+        self.assertIs(record, self.m.store["k"])
+
+    def test_known_payload_hash(self):
+        self.assertEqual("ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+                         self.m.begin_request("k", "abc").payload_hash)
+
+    def test_a_none_payload_hashes_to_an_empty_string(self):
+        self.assertEqual("", self.m.begin_request("k", None).payload_hash)
+        with self.assertRaises(InProgressException):
+            self.m.begin_request("k", None)
+
+    def test_completing_a_request_makes_later_calls_replay_it(self):
+        first = self.m.begin_request("k", "p")
+        self.m.complete_request("k", "resp")
+        again = self.m.begin_request("k", "p")
+        self.assertIs(first, again)
+        self.assertEqual((Status.COMPLETED, "resp", 1), (again.status, again.response, again.attempts))
+        self.assertIs(first, self.m.begin_request("k", "p"))
+
+    def test_a_different_payload_conflicts_whatever_the_status(self):
+        self.m.begin_request("a", "p")
+        self.m.begin_request("b", "p")
+        self.m.complete_request("b", "r")
+        self.m.begin_request("c", "p")
+        self.m.fail_request("c")
+        for key in ("a", "b", "c"):
+            with self.assertRaises(ConflictException) as caught:
+                self.m.begin_request(key, "other")
+            self.assertIs(ConflictException, type(caught.exception))
+            self.assertEqual("Payload mismatch for idempotency key", str(caught.exception))
+        self.assertEqual(Status.FAILED, self.m.store["c"].status)
+        self.assertEqual(1, self.m.store["c"].attempts)
+
+    def test_the_same_payload_while_in_progress_is_rejected(self):
+        self.m.begin_request("k", "p")
+        with self.assertRaises(InProgressException) as caught:
+            self.m.begin_request("k", "p")
+        self.assertIs(InProgressException, type(caught.exception))
+        self.assertEqual("Request is already in progress", str(caught.exception))
+
+    def test_a_failed_request_can_be_retried_as_a_new_attempt(self):
+        first = self.m.begin_request("k", "p")
+        self.m.fail_request("k")
+        self.assertEqual(Status.FAILED, first.status)
+        self.clock.now = 1004.0
+        retry = self.m.begin_request("k", "p")
+        self.assertIsNot(first, retry)
+        self.assertEqual((Status.IN_PROGRESS, None, 2, 1014.0), (retry.status, retry.response, retry.attempts,
+                                                                  retry.expires_at))
+        self.assertIs(retry, self.m.store["k"])
+        self.assertEqual(Status.FAILED, first.status)
+
+    def test_each_failure_adds_an_attempt_and_a_success_ends_the_retries(self):
+        for expected in (1, 2, 3):
+            record = self.m.begin_request("k", "p")
+            self.assertEqual(expected, record.attempts)
+            self.m.fail_request("k")
+        record = self.m.begin_request("k", "p")
+        self.assertEqual(4, record.attempts)
+        self.m.complete_request("k", "ok")
+        replay = self.m.begin_request("k", "p")
+        self.assertEqual((Status.COMPLETED, "ok", 4), (replay.status, replay.response, replay.attempts))
+
+    def test_a_record_is_live_until_strictly_after_its_expiry(self):
+        self.m.begin_request("k", "p")
+        self.clock.now = 1010.0
+        with self.assertRaises(InProgressException):
+            self.m.begin_request("k", "p")
+        self.clock.now = 1010.5
+        fresh = self.m.begin_request("k", "other")
+        self.assertEqual((Status.IN_PROGRESS, 1, 1020.5), (fresh.status, fresh.attempts, fresh.expires_at))
+
+    def test_an_expired_failed_record_restarts_at_attempt_one(self):
+        self.m.begin_request("k", "p")
+        self.m.fail_request("k")
+        self.m.begin_request("k", "p")
+        self.m.fail_request("k")
+        self.clock.now = 1011.0
+        self.assertEqual(1, self.m.begin_request("k", "p").attempts)
+
+    def test_cleanup_removes_only_records_past_their_expiry(self):
+        self.m.begin_request("old", "p")
+        self.clock.now = 1005.0
+        self.m.begin_request("mid", "p")
+        self.clock.now = 1010.0
+        self.m.cleanup()
+        self.assertEqual({"old", "mid"}, set(self.m.store))
+        self.clock.now = 1010.5
+        self.m.cleanup()
+        self.assertEqual({"mid"}, set(self.m.store))
+
+    def test_complete_and_fail_ignore_unknown_keys(self):
+        self.m.complete_request("nope", "r")
+        self.m.fail_request("nope")
+        self.assertEqual({}, self.m.store)
+
+    def test_complete_and_fail_touch_only_their_own_key(self):
+        a = self.m.begin_request("a", "p")
+        b = self.m.begin_request("b", "p")
+        self.m.complete_request("a", "r")
+        self.assertEqual((Status.COMPLETED, Status.IN_PROGRESS), (a.status, b.status))
+        self.m.fail_request("b")
+        self.assertEqual((Status.COMPLETED, Status.FAILED, None), (a.status, b.status, b.response))
+
+    def test_every_public_method_holds_the_lock_once_and_releases_it(self):
+        spy = SpyLock()
+        self.m.lock = spy
+        self.m.begin_request("k", "p")
+        self.assertEqual((1, 1), (spy.entered, spy.exited))
+        self.m.complete_request("k", "r")
+        self.assertEqual((2, 2), (spy.entered, spy.exited))
+        self.m.fail_request("k")
+        self.assertEqual((3, 3), (spy.entered, spy.exited))
+        self.m.cleanup()
+        self.assertEqual((4, 4), (spy.entered, spy.exited))
+        with self.assertRaises(ConflictException):
+            self.m.begin_request("k", "other")
+        self.assertEqual((5, 5), (spy.entered, spy.exited))
+
+    def test_defaults(self):
+        self.assertIs(time.time, IdempotencyKeyManager(1.0)._clock)
+        record = Record("k", "h", 5.0)
+        self.assertEqual((1, Status.IN_PROGRESS, None), (record.attempts, record.status, record.response))
+        self.assertEqual(10.0, self.m.ttl_seconds)
+
+
+if __name__ == "__main__":
+    unittest.main()
