@@ -38,11 +38,11 @@ The build, the export check and the static preview server all read the same vari
 
 ## 5. Size budget
 
-Each exported page's referenced `_next` JavaScript chunks are summed, and the route fails when its total exceeds **530,000 bytes**. The budget is the measured worst route on the 2026-11-28 baseline build plus 15 percent headroom, rounded up to the next 1,000 bytes: 460,186 bytes (`progress/index.html`, the heaviest of 777 routes) times 1.15 is 529,214, so 530,000. SITE-10 re-baselines this number after the theme, reading-layout and search work lands, so treat 530,000 as a tripwire against regressions, not a target.
+Each exported page's referenced `_next` JavaScript chunks are summed, and the route fails when its total exceeds **530,000 bytes**. The budget is the measured worst route on the 2026-11-28 baseline build plus 15 percent headroom, rounded up to the next 1,000 bytes: 460,186 bytes (`progress/index.html`, the heaviest of 777 routes) times 1.15 is 529,214, so 530,000. SITE-10 (2026-12-04) re-measured after the theme, reading-layout, highlighting, Mermaid, mobile and search work landed: the heaviest route is now 498,716 bytes (`progress/index.html`), still 6 percent under 530,000, so the absolute budget stays as a tripwire against regressions, not a target. Mermaid (about 1.5 MB) loads only on pages with a diagram and Pagefind loads only when search opens, so neither counts toward any route's first-load total.
 
 ### Per-route baseline
 
-`scripts/route-js-baseline.json` records each route's first-load JavaScript (779 routes, recorded 2026-11-30; heaviest: `progress/index.html` at 467,200 bytes). After the absolute budget above, `check:export` also fails when any route's total is more than **15 percent over its recorded baseline**, and the failure names the route, the measured bytes, the baseline and the limit. Routes too new to have a baseline entry are still gated by the absolute budget.
+`scripts/route-js-baseline.json` records each route's first-load JavaScript (784 routes, re-recorded 2026-12-04 for SITE-10; heaviest: `progress/index.html` at 498,716 bytes; median 484,852 bytes, up from 453,078). After the absolute budget above, `check:export` also fails when any route's total is more than **15 percent over its recorded baseline**, and the failure names the route, the measured bytes, the baseline and the limit. Routes too new to have a baseline entry are still gated by the absolute budget.
 
 Re-baselining is always deliberate, never automatic. After a change that intentionally makes pages heavier:
 
@@ -69,6 +69,21 @@ find apps/portal/out/_next -name '*.js' -exec du -b {} + | sort -rn | head -1
 | Heaviest per-route JavaScript total | 460,186 bytes (`progress/index.html`) |
 
 Both base-path modes were verified from this checkout: the default build and `GITHUB_PAGES_BASE_PATH=""` each build cleanly and pass `check:export`.
+
+## 6a. Re-baseline after SITE-03 to SITE-09 (2026-12-04, SITE-10)
+
+Same commands as section 6, plus `npx pagefind --site out` (the `postbuild` step) and `npm --prefix apps/portal run check:export -- --rebaseline`.
+
+| Metric | 2026-11-28 | 2026-12-04 |
+|---|---|---|
+| Exported pages (`index.html` files in `out/`) | 777 | 785 |
+| Total `out/` size | 328,669,470 bytes (317 MB) | 171,431,612 bytes (164 MB), including 8,223,719 bytes of `out/pagefind/` |
+| Largest single JavaScript chunk | 172,834 bytes | 1,489,718 bytes (the lazily loaded Mermaid chunk, not part of any first load) |
+| Heaviest per-route JavaScript total | 460,186 bytes (`progress/index.html`) | 498,716 bytes (`progress/index.html`) |
+| Median per-route JavaScript total | 453,078 bytes | 484,852 bytes |
+| Routes in `route-js-baseline.json` | 779 | 784 |
+
+The per-route limit is each recorded baseline plus 15 percent (`JS_BASELINE_SLACK_PERCENT`). The search title list is no longer embedded in exported pages: pages carry only the route hrefs the breadcrumbs need, and search reads the Pagefind index. The total `out/` size roughly halved for that reason.
 
 ## 7. Rollback
 
