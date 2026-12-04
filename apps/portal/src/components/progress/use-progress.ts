@@ -3,33 +3,34 @@
 import { useEffect, useState, useCallback, useMemo } from "react";
 import {
   emptyProgressState,
-  mergeProgressStates,
+  importProgressFile,
   normalizeProgressState,
   parseProgressExportFile,
-  parseProgressState,
+  readProgressFromStorage,
+  writeProgressToStorage,
   STORAGE_KEY,
   type ParseProgressExportResult,
   type ProgressState,
+  type ProgressStorage,
 } from "../../lib/progress-schema";
 
-function loadProgress(knownIds?: readonly string[]): ProgressState {
-  if (typeof window === "undefined") return emptyProgressState();
+/** `window.localStorage` itself throws when site data is blocked, so the handle
+ *  is acquired defensively and every later read/write stays wrapped too. */
+function currentStorage(): ProgressStorage | null {
+  if (typeof window === "undefined") return null;
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    return parseProgressState(raw, { knownIds });
+    return window.localStorage;
   } catch {
-    console.warn("sdp-progress: corrupt data in localStorage, resetting");
+    return null;
   }
-  return emptyProgressState();
+}
+
+function loadProgress(knownIds?: readonly string[]): ProgressState {
+  return readProgressFromStorage(currentStorage(), { knownIds });
 }
 
 function saveProgress(state: ProgressState) {
-  if (typeof window === "undefined") return;
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-  } catch {
-    console.warn("sdp-progress: storage failure, unable to save");
-  }
+  writeProgressToStorage(currentStorage(), state);
 }
 
 export function useProgress(knownIds?: readonly string[]) {
@@ -90,14 +91,20 @@ export function useProgress(knownIds?: readonly string[]) {
 
   const importProgress = useCallback(
     (rawJson: string, mode: "merge" | "replace"): ParseProgressExportResult => {
-      const parsed = parseProgressExportFile(rawJson, normalizeOptions);
-      if (!parsed.ok) return parsed;
-      const next =
-        mode === "merge" ? mergeProgressStates(progress, parsed.state) : parsed.state;
-      const normalized = normalizeProgressState(next, normalizeOptions);
-      setProgress(normalized);
-      saveProgress(normalized);
-      return { ok: true, state: normalized };
+      const storage = currentStorage();
+      if (!storage) {
+        return {
+          ok: false,
+          error:
+            "This browser is blocking local storage, so progress cannot be imported.",
+        };
+      }
+      const result = importProgressFile(rawJson, progress, mode, {
+        storage,
+        ...normalizeOptions,
+      });
+      if (result.ok) setProgress(result.state);
+      return result;
     },
     [normalizeOptions, progress]
   );

@@ -36,6 +36,7 @@ apps/portal/
 │   │   └── types.ts      # TypeScript types for content objects
 │   └── lib/
 │       ├── sections.ts   # Portal section navigation contract
+│       ├── progress-schema.ts # Versioned `sdp-progress` schema: validate, merge, export/import
 │       └── utils.ts      # Shared utility functions and compatibility exports
 ├── package.json
 ├── next.config.mjs
@@ -141,6 +142,13 @@ Use Node.js 20.x with the committed `package-lock.json`; CI and GitHub Pages wor
 - Keep the `sdp-progress` localStorage key stable; migrate the stored value in place.
 - Before any folder/slug/registry ID rename, add an entry to the progress alias map, preserve unknown IDs as legacy progress, and verify migration idempotency with `npm run test`.
 - `/progress` must exclude unmapped legacy IDs from completion counts while still surfacing them for manual cleanup or future alias recovery.
+
+## Progress Export/Import (SITE-08)
+- Export downloads the whole `sdp-progress` state as `cs-prep-progress-YYYY-MM-DD.json` (UTC day). Build the name with `progressExportFileName()` and the body with `serializeProgressExport()` — both pure functions in `src/lib/progress-schema.ts`, so `tests/progress-export-import.test.mjs` can assert the export/import round trip without a browser.
+- Import is validated against the versioned schema by `parseProgressExportFile` (corrupt JSON, missing version, unknown version, wrong field types, empty file). `importProgressFile` returns before writing on any rejection, so a bad file can never blank stored progress. Do not add a write path that runs ahead of that validation.
+- Merge vs replace is the learner's choice, and replace is confirmed twice. Merging keeps the newer timestamp per id and unions spaced-repetition reviews.
+- All progress storage access goes through `readProgressFromStorage` / `writeProgressToStorage`, which are try/catch wrapped; `window.localStorage` is acquired defensively in `use-progress.ts` because touching it throws when site data is blocked. Progress stays `localStorage`-only — server sync is deferred to SITE-12.
+- Section completion percentages come from `CATEGORY_TO_SECTION_LABEL` in `src/lib/sections.ts`, rendered by `SectionProgressBadge` through `SectionCard`; do not keep a second copy of that category map inside a component.
 
 ## Gotchas
 - The portal's `next.config.mjs` may reference paths outside `apps/portal/` to read repo Markdown; do not move or rename top-level content directories without updating the config.
