@@ -257,6 +257,9 @@ Status meanings:
 | `03-hld-concepts/mongodb/java/v2-extended/DocumentStoreEngine.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/mongodb/python/v1-simple/document_store_engine.py` | tested | Same-language test suite present. |
 | `03-hld-concepts/mongodb/python/v2-extended/document_store_engine.py` | tested | Same-language test suite present. |
+| `03-hld-concepts/mongodb/java/v3-optimized/Demo.java` | tested | Same-language test suite present. |
+| `03-hld-concepts/mongodb/java/v3-optimized/DocumentStoreEngine.java` | tested | Same-language test suite present. |
+| `03-hld-concepts/mongodb/python/v3-optimized/document_store_engine.py` | tested | Same-language test suite present. |
 | `03-hld-concepts/monitoring-observability/java/v1-simple/SimpleMetrics.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/monitoring-observability/java/v2-realistic/TimeSeriesMetrics.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/monitoring-observability/java/v3-production/AlertWindowEvaluator.java` | tested | Same-language test suite present. |
