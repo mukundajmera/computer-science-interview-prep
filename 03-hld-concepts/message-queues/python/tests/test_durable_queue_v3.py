@@ -57,6 +57,25 @@ class TestDurableQueueV3(unittest.TestCase):
             self.assertEqual(reopened.consume("g", 0).payload, "m1")
             # A fresh group still starts at offset 0 after restart.
             self.assertEqual(reopened.consume("other", 0).payload, "m0")
+            # The next-offset counter is recovered too: no offset reuse.
+            part_id, off = reopened.produce("k", "m2")
+            self.assertEqual(off, 2)
+
+    def test_idempotent_consumer_dedups_replay(self):
+        with tempfile.TemporaryDirectory() as d:
+            q = DurableQueue(d, num_partitions=1)
+            q.produce("k", "good")
+            calls = []
+            wrapper = IdempotentConsumerWrapper(q, "g", max_retries=2)
+            self.assertTrue(wrapper.consume_and_process(0, lambda p: calls.append(p)))
+            self.assertEqual(calls, ["good"])
+            self.assertEqual(q.consumer_offsets["g"][0], 1)
+            # Replay the same offset: the processor must NOT run again, and
+            # the wrapper re-commits past the duplicate.
+            q.consumer_offsets["g"][0] = 0
+            self.assertTrue(wrapper.consume_and_process(0, lambda p: calls.append(p)))
+            self.assertEqual(calls, ["good"])
+            self.assertEqual(q.consumer_offsets["g"][0], 1)
 
     def test_idempotent_consumer_skips_duplicates_and_dlqs_poison(self):
         with tempfile.TemporaryDirectory() as d:

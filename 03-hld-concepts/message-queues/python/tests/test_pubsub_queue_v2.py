@@ -30,20 +30,20 @@ class TestPubSubQueueV2(unittest.TestCase):
 
     def test_visibility_timeout_redelivers_unacked_message(self):
         q = PubSubQueue()
-        q.subscribe("t", "g", visibility_timeout_sec=0.05)
+        q.subscribe("t", "g", visibility_timeout_sec=0.2)
         q.publish("t", "m")
         first = q.pull("t", "g")
         self.assertEqual(first.delivery_count, 1)
         # Still invisible: no immediate redelivery.
         self.assertIsNone(q.pull("t", "g"))
-        time.sleep(0.08)
+        time.sleep(0.3)
         again = q.pull("t", "g")
         self.assertIsNotNone(again)
         self.assertEqual(again.id, first.id)
         self.assertEqual(again.delivery_count, 2)
         self.assertTrue(q.ack("t", "g", again.id))
         self.assertFalse(q.ack("t", "g", again.id))  # already gone from in-flight
-        time.sleep(0.08)
+        time.sleep(0.3)
         self.assertIsNone(q.pull("t", "g"))  # acked: no redelivery
 
     def test_max_deliveries_sends_to_dlq_without_final_delivery(self):
@@ -51,15 +51,15 @@ class TestPubSubQueueV2(unittest.TestCase):
         # and on reaching max_deliveries the message is DLQ'd and pull returns
         # None - so with the default of 3 a message is handed out only twice.
         q = PubSubQueue()
-        q.subscribe("t", "g", visibility_timeout_sec=0.02)
+        q.subscribe("t", "g", visibility_timeout_sec=0.1)
         q.publish("t", "poison")
         first = q.pull("t", "g")
         self.assertIsNotNone(first)
-        time.sleep(0.05)
+        time.sleep(0.15)
         second = q.pull("t", "g")
         self.assertIsNotNone(second)
         self.assertEqual(second.delivery_count, 2)
-        time.sleep(0.05)
+        time.sleep(0.15)
         self.assertIsNone(q.pull("t", "g"))  # third pull DLQs it sight-unseen
         dlq = q.get_dlq("t", "g")
         self.assertEqual(len(dlq), 1)
