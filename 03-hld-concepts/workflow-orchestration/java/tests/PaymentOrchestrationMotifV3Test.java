@@ -33,4 +33,15 @@ public class PaymentOrchestrationMotifV3Test {
         PaymentOrchestrationMotif payment = new PaymentOrchestrationMotif();
         assertFalse(payment.shouldCompensate("PENDING"));
     }
+
+    @Test
+    public void testOnlyExactFailedMatches() {
+        // Pinned as current behavior: equalsIgnoreCase("FAILED") accepts only
+        // case variants of the exact string "FAILED" - near-misses do not
+        // compensate (the python motif behaves the same via status.upper()).
+        PaymentOrchestrationMotif payment = new PaymentOrchestrationMotif();
+        assertFalse(payment.shouldCompensate("FAILED_RETRY"));
+        assertFalse(payment.shouldCompensate("NOT_FAILED"));
+        assertFalse(payment.shouldCompensate("FAIL"));
+    }
 }

@@ -20,13 +20,29 @@ public class DurableWorkflowOrchestratorV3Test {
     }
 
     @Test
-    public void testDistinctKeysStartDistinctWorkflowsAtCheckpointZero() {
+    public void testDistinctKeysStartDistinctWorkflows() {
         DurableWorkflowOrchestrator orch = new DurableWorkflowOrchestrator();
         assertEquals("wf-A", orch.start("idem-1", "wf-A"));
         assertEquals("wf-B", orch.start("idem-2", "wf-B"));
+        // A freshly started workflow resumes at checkpoint 0 (the explicit
+        // init in start() is behaviorally equivalent to the resume default;
+        // see findings F498).
         final long[] seen = {-1L};
         orch.resume("wf-B", (wfId, checkpoint) -> seen[0] = checkpoint);
         assertEquals(0L, seen[0]);
+    }
+
+    @Test
+    public void testDuplicateStartKeepsTheStoredCheckpoint() {
+        // Pinned as current behavior: a duplicate start() returns the first
+        // workflow id without touching its stored checkpoint.
+        DurableWorkflowOrchestrator orch = new DurableWorkflowOrchestrator();
+        orch.start("idem-1", "wf-A");
+        orch.checkpoint("wf-A", 5L);
+        assertEquals("wf-A", orch.start("idem-1", "wf-B"));
+        final long[] seen = {-1L};
+        orch.resume("wf-A", (wfId, checkpoint) -> seen[0] = checkpoint);
+        assertEquals(5L, seen[0]);
     }
 
     @Test
