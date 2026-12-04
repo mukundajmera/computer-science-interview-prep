@@ -332,6 +332,26 @@ class TestEngine(unittest.TestCase):
         self.assertEqual(2, self.engine.delete("u", {"name": {"$in": ["NoAge", "NullAge"]}}))
         self.assertEqual({25: {"1"}, 30: {"2"}, 35: {"3"}}, self.coll().indexes["age"])
 
+    def test_delete_drops_falsy_indexed_values_from_the_index(self):
+        # 0, False and "" are falsy but still indexed, whether the index is built before or after the insert;
+        # deleting the only document with such a value must drop the key.
+        self.engine.insert("u", {"m": 0})
+        self.engine.create_index("u", "m")
+        self.assertEqual({0: {"4"}}, self.coll().indexes["m"])
+        self.engine.create_index("u", "n")
+        self.engine.create_index("u", "b")
+        self.engine.create_index("u", "s")
+        self.engine.insert("u", {"n": 0, "b": False, "s": ""})
+        self.assertEqual({0: {"5"}}, self.coll().indexes["n"])
+        self.assertEqual({False: {"5"}}, self.coll().indexes["b"])
+        self.assertEqual({"": {"5"}}, self.coll().indexes["s"])
+        self.assertEqual(1, self.engine.delete("u", {"n": 0}))
+        self.assertEqual({}, self.coll().indexes["n"])
+        self.assertEqual({}, self.coll().indexes["b"])
+        self.assertEqual({}, self.coll().indexes["s"])
+        self.assertEqual(1, self.engine.delete("u", {"m": 0}))
+        self.assertEqual({}, self.coll().indexes["m"])
+
     def test_deleted_ids_are_not_reused_and_the_collection_is_created_on_demand(self):
         self.engine.delete("u", {})
         self.assertEqual("4", self.engine.insert("u", {"x": 1}))
