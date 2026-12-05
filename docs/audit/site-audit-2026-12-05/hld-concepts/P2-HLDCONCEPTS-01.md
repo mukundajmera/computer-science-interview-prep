@@ -4,7 +4,7 @@
 - Round: Phase 2 (Instinct AI)
 - Date: 2026-12-06
 - Phase 1 report: `docs/audit/site-audit-2026-12-05/hld-concepts/P1-HLDCONCEPTS-01.md`
-- Live site reachable: yes. Fetched `/hld-concepts/cap-theorem/` on 2026-12-06; the page loads with the title "Cap Theorem". All other evidence is from `main` source (commit 33493654). Crawl counters such as `h1_count`, `level_badge_count` and `level_badges_shown` were not re-measured; the underlying mechanisms were confirmed in source.
+- Live site reachable: yes. Fetched `/hld-concepts/cap-theorem/` on 2026-12-06; the page loads with the title "Cap Theorem". All other evidence is from `main` source (commit 6fd19776). Crawl counters such as `h1_count`, `level_badge_count` and `level_badges_shown` were not re-measured; the underlying mechanisms were confirmed in source.
 
 ## Finding check
 
