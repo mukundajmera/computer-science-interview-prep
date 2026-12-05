@@ -12,7 +12,8 @@ bound ``?`` value, an existing WHERE condition is wrapped in
 parentheses, and the predicate goes before any top-level GROUP BY,
 HAVING, ORDER BY or LIMIT. It fails closed
 with SafetyError on SQL it cannot scope safely: comments, query
-placeholders (?, :name, $n) and anything with a second SELECT keyword
+placeholders (?, :name, $n, $name, @name), backtick or bracket quoting,
+unclosed quotes and anything with a second SELECT keyword
 (UNION, INTERSECT, EXCEPT, subqueries, CTEs). SandboxExecutor takes the params.
 
 This is NOT a security boundary against adversarial SQL. The guard is
@@ -190,7 +191,12 @@ _WHERE_RE = re.compile(r"^where\b", re.IGNORECASE)
 
 
 def _mask_quoted(sql: str) -> str:
-    """Same-length copy of ``sql`` with the text inside '...' and "..." blanked."""
+    """
+    Same-length copy of ``sql`` with the text inside '...' and "..." blanked.
+    Fails closed on a backtick or square bracket outside a string (other
+    identifier quoting this scanner does not understand) and on an unclosed
+    quote.
+    """
     out = []
     quote = ""
     for char in sql:
@@ -201,9 +207,13 @@ def _mask_quoted(sql: str) -> str:
             else:
                 out.append(" ")
         else:
+            if char in ("`", "[", "]"):
+                raise SafetyError("backtick and bracket quoting are not allowed")
             if char in ("'", '"'):
                 quote = char
             out.append(char)
+    if quote:
+        raise SafetyError("unbalanced quote")
     return "".join(out)
 
 
@@ -214,7 +224,7 @@ def _reject_unscopable(masked: str) -> None:
     """Fails closed on SQL the predicate cannot be added to safely."""
     if re.search(r"--|/\*", masked):
         raise SafetyError("SQL comments are not allowed")
-    if re.search(r"\?|:[a-z_]|\$[0-9]", masked, re.IGNORECASE):
+    if re.search(r"\?|:[a-z_]|[$@][a-z_0-9]", masked, re.IGNORECASE):
         raise SafetyError("query parameters are not allowed")
     if len(_SELECT_RE.findall(masked)) != 1:
         raise SafetyError("only a single SELECT is allowed")
@@ -248,6 +258,14 @@ def _top_level_positions(masked: str) -> Tuple[Optional[int], Optional[int]]:
     return where_start, tail_start
 
 
+def _checked(final_sql: str) -> str:
+    """Last check on the rewritten SQL: one placeholder, no comment marker."""
+    masked = _mask_quoted(final_sql)
+    if masked.count("?") != 1 or re.search(r"--|/\*", masked):
+        raise SafetyError("rewritten SQL is not scoped to exactly one tenant parameter")
+    return final_sql
+
+
 def enforce_row_level_security(sql: str, tenant_id: str) -> Tuple[str, Tuple[str, ...]]:
     """
     Adds the tenant predicate (DESIGN 6) as a bound parameter. Returns
@@ -263,10 +281,10 @@ def enforce_row_level_security(sql: str, tenant_id: str) -> Tuple[str, Tuple[str
     head = stripped if tail_start is None else stripped[:tail_start].rstrip()
     tail = "" if tail_start is None else " " + stripped[tail_start:]
     if where_start is None:
-        return "%s WHERE tenant_id = ?%s" % (head, tail), (tenant_id,)
+        return _checked("%s WHERE tenant_id = ?%s" % (head, tail)), (tenant_id,)
     condition = head[where_start + len("where"):].strip()
     prefix = head[:where_start].rstrip()
-    return "%s WHERE (%s) AND tenant_id = ?%s" % (prefix, condition, tail), (tenant_id,)
+    return _checked("%s WHERE (%s) AND tenant_id = ?%s" % (prefix, condition, tail)), (tenant_id,)
 
 
 class SandboxExecutor:

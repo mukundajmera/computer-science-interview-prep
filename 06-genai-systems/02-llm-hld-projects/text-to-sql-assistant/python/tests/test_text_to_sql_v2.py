@@ -129,6 +129,54 @@ class TestBoundRlsV2(unittest.TestCase):
             self.assertEqual(([], None), (result.rows, result.sql))
             self.assertEqual("only a single SELECT is allowed", result.error)
 
+    def test_backtick_and_bracket_quoting_and_unbalanced_quotes_are_refused(self):
+        repros = ("SELECT order_id, tenant_id AS `x'` , ? AS y FROM orders -- '",
+                  "SELECT order_id, tenant_id AS [x'] , ? AS y FROM orders -- '",
+                  "SELECT total AS `a'b`, ? FROM orders -- '",
+                  "SELECT `total` FROM orders", "SELECT [total] FROM orders",
+                  "SELECT total] FROM orders")
+        for sql in repros:
+            with self.assertRaises(tq.SafetyError) as ctx:
+                tq.enforce_row_level_security(sql, "acme")
+            self.assertEqual("backtick and bracket quoting are not allowed", str(ctx.exception), sql)
+            result = service_for(sql).ask("order total", "acme")
+            self.assertEqual(([], None), (result.rows, result.sql), sql)
+            self.assertEqual("backtick and bracket quoting are not allowed", result.error)
+        for sql in ("SELECT total FROM orders WHERE status = 'open", 'SELECT total FROM orders WHERE status = "open'):
+            with self.assertRaises(tq.SafetyError) as ctx:
+                tq.enforce_row_level_security(sql, "acme")
+            self.assertEqual("unbalanced quote", str(ctx.exception))
+
+    def test_named_placeholders_with_at_and_dollar_are_refused(self):
+        for sql in ("SELECT @x FROM orders", "SELECT $x FROM orders", "SELECT @1 FROM orders",
+                    "SELECT total FROM orders WHERE status = @s", "SELECT $_a FROM orders",
+                    "SELECT $9 FROM orders", "SELECT @_ FROM orders", "SELECT @0 FROM orders"):
+            with self.assertRaises(tq.SafetyError) as ctx:
+                tq.enforce_row_level_security(sql, "acme")
+            self.assertEqual("query parameters are not allowed", str(ctx.exception), sql)
+
+    def test_legitimate_queries_still_pass(self):
+        cases = [
+            ("SELECT total FROM orders WHERE status = 'x'", "SELECT total FROM orders WHERE (status = 'x') AND tenant_id = ?"),
+            ("SELECT total FROM orders WHERE status = 'it''s'", "SELECT total FROM orders WHERE (status = 'it''s') AND tenant_id = ?"),
+            ("SELECT total FROM orders WHERE status = '--' OR status = '?'", "SELECT total FROM orders WHERE (status = '--' OR status = '?') AND tenant_id = ?"),
+            ("SELECT total FROM orders WHERE status = '$1:a @b select [x] `y`'", "SELECT total FROM orders WHERE (status = '$1:a @b select [x] `y`') AND tenant_id = ?"),
+            ("SELECT total FROM orders ORDER\nBY total;", "SELECT total FROM orders WHERE tenant_id = ? ORDER\nBY total"),
+            ("SELECT total FROM orders WHERE a = 1 OR b = 2;", "SELECT total FROM orders WHERE (a = 1 OR b = 2) AND tenant_id = ?"),
+            ('SELECT "total" FROM orders', 'SELECT "total" FROM orders WHERE tenant_id = ?'),
+        ]
+        for sql, expected in cases:
+            self.assertEqual((expected, ("acme",)), tq.enforce_row_level_security(sql, "acme"), sql)
+
+    def test_the_rewritten_sql_is_checked_for_one_parameter_and_no_comment(self):
+        self.assertEqual("SELECT 1 WHERE tenant_id = ?", tq._checked("SELECT 1 WHERE tenant_id = ?"))
+        self.assertEqual("SELECT '?' WHERE tenant_id = ?", tq._checked("SELECT '?' WHERE tenant_id = ?"))
+        for bad in ("SELECT 1", "SELECT ? WHERE tenant_id = ?", "SELECT 1 WHERE tenant_id = ? --",
+                    "SELECT 1 /* x */ WHERE tenant_id = ?"):
+            with self.assertRaises(tq.SafetyError) as ctx:
+                tq._checked(bad)
+            self.assertEqual("rewritten SQL is not scoped to exactly one tenant parameter", str(ctx.exception), bad)
+
     def test_a_statement_with_no_select_is_refused(self):
         with self.assertRaises(tq.SafetyError) as ctx:
             tq.enforce_row_level_security("DELETE FROM orders", "acme")
