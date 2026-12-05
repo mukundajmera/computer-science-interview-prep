@@ -47,6 +47,15 @@ NoSQL (Not Only SQL) databases are non-relational data stores designed for speci
 | **DynamoDB** | Key-Value/Document | ✅ Complete | AWS managed, partition keys, global tables |
 | [MongoDB](../mongodb/THEORY.md) | Document | ✅ Complete | Document model, aggregation pipeline, replica sets, sharding |
 
+### Code versions
+
+The LSM key store in `java/` and `python/` has one folder per version, and each compiles and runs on its own. Tests for v2 are `LsmKeyStoreV2Test` in Java and `test_lsm_key_store_v2.py` in Python.
+
+| Version | Folder | What it adds |
+|---------|--------|--------------|
+| v1 | `v1-simple` | A write-ahead log, a sorted memtable, flush to SSTables with a Bloom filter, reads from newest to oldest, range scan, and tombstone deletes. |
+| v2 | `v2-extended` | Compaction: `compact()` merges every SSTable into one, keeps the newest value of each key, drops tombstones and shadowed values, and deletes the old files. |
+
 ## CAP Theorem Positioning
 
 ```text
