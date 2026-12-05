@@ -115,5 +115,25 @@ class TestBoundedOrchestratorV3(unittest.TestCase):
             o.recordRubricObservation(s, dim, score)
         self.assertEqual(o.sessionSummary(s)["rubric_average"], 4.33)
 
+    def test_verification_event_detail_and_default_limit(self) -> None:
+        o = v3.BoundedInterviewOrchestrator()
+        self.assertEqual(o.max_events, 100)
+        s = o.startSession("d", v3.InterviewFormat.STRUCTURED)
+        o.recordVerificationEvent(s, "ran tests")
+        self.assertEqual([(e.event_type, e.detail) for e in s.events], [("verification_event", "ran tests")])
+        for n in range(100):
+            o.recordAiAction(s, "p%d" % n)
+        self.assertEqual((s.events_total, len(s.events), s.events_dropped), (101, 100, 1))
+        self.assertEqual(s.events[0].detail, "p0")
+
+    def test_rescoring_replaces_the_stored_score(self) -> None:
+        o, s = self.make()
+        o.recordRubricObservation(s, Dim.APPROACH, 4)
+        o.recordRubricObservation(s, Dim.APPROACH, 2)
+        self.assertEqual(s.scores[Dim.APPROACH], 2)
+        self.assertEqual(s.score_sum, 2)
+        self.assertEqual(o.sessionSummary(s)["rubric_average"], 2.0)
+
+
 if __name__ == "__main__":
     unittest.main()

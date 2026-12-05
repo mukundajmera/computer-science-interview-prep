@@ -100,5 +100,24 @@ class TestGuardedOrchestratorV2(unittest.TestCase):
             self.o.recordRubricObservation(self.s, dim, score)
         self.assertEqual(self.o.sessionSummary(self.s)["rubric_average"], 4.33)
 
+    def test_verify_summary_lists_both_exits_in_table_order(self) -> None:
+        self.o.transitionPhase(self.s, Phase.IMPLEMENT)
+        self.o.transitionPhase(self.s, Phase.VERIFY)
+        self.assertEqual(self.o.allowedNext(self.s), ["implement", "optimize"])
+        self.assertEqual(self.o.sessionSummary(self.s)["allowed_next"], ["implement", "optimize"])
+
+    def test_event_types_and_details_are_exact(self) -> None:
+        self.o.transitionPhase(self.s, Phase.IMPLEMENT)
+        self.o.recordAiAction(self.s, "skeleton")
+        self.o.recordVerificationEvent(self.s, "ran tests")
+        self.assertEqual(
+            [(e.event_type, e.detail) for e in self.s.events],
+            [("phase_transition", "implement"), ("ai_action", "skeleton"), ("verification_event", "ran tests")],
+        )
+
+    def test_empty_session_average_is_zero(self) -> None:
+        self.assertEqual(self.o.sessionSummary(self.s)["rubric_average"], 0.0)
+
+
 if __name__ == "__main__":
     unittest.main()
