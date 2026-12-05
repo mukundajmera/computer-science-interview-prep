@@ -264,3 +264,30 @@ def test_compacted_table_file_is_valid_json(store):
     store.compact()
     with open(store.sstables[0].filename) as f:
         assert json.load(f)[0] == ["a", "A2"]
+
+
+def test_compact_writes_a_sorted_table(tmp_path):
+    s = LsmKeyStore(memtable_threshold=2, data_dir=str(tmp_path / "sorted"))
+    s.put("b", "1")
+    s.put("d", "2")  # table0: b, d
+    s.put("a", "3")
+    s.put("c", "4")  # table1: a, c; insertion order into compact's merged dict is b, d, a, c
+    s.compact()
+    assert [k for k, v in s.sstables[0].read_from_disk()] == ["a", "b", "c", "d"]
+    assert s.scan("a", "z") == [("a", "3"), ("b", "1"), ("c", "4"), ("d", "2")]
+
+
+def test_flush_writes_entries_in_sorted_order(tmp_path):
+    s = LsmKeyStore(memtable_threshold=3, data_dir=str(tmp_path / "flush"))
+    s.put("d", "1")
+    s.put("b", "2")
+    s.put("a", "3")
+    assert [k for k, v in s.sstables[0].read_from_disk()] == ["a", "b", "d"]
+
+
+def test_scan_sorts_table_and_memtable_keys(store):
+    store.put("d", "1")
+    store.put("e", "2")
+    store.put("f", "3")  # flushed
+    store.put("a", "4")  # stays in the memtable and sorts before every table key
+    assert store.scan("a", "z") == [("a", "4"), ("d", "1"), ("e", "2"), ("f", "3")]

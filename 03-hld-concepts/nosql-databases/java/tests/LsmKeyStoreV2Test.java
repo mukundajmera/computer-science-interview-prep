@@ -310,6 +310,52 @@ public class LsmKeyStoreV2Test {
         assertEquals(Collections.emptyList(), tableFiles());
     }
 
+    @Test
+    public void testBloomFalsePositiveInNewerTableDoesNotHideOlderValue() throws Exception {
+        // Find a key that collides in the bloom filter of a fixed three-key table.
+        String probe = null;
+        cleanUpDir(Paths.get(TEST_DIR));
+        LsmKeyStore probeStore = new LsmKeyStore(3, TEST_DIR);
+        probeStore.put("n1", "x");
+        probeStore.put("n2", "x");
+        probeStore.put("n3", "x"); // flush: the future newer table's contents
+        Object newerTable = latestTable(probeStore);
+        for (int i = 0; i < 100000; i++) {
+            String candidate = "probe" + i;
+            if (mightContain(newerTable, candidate)) {
+                probe = candidate;
+                break;
+            }
+        }
+        assertNotNull(probe);
+
+        // Rebuild: the older table holds the probe key, the newer table collides on it.
+        cleanUpDir(Paths.get(TEST_DIR));
+        store = new LsmKeyStore(3, TEST_DIR);
+        store.put(probe, "old-value");
+        store.put("o1", "x");
+        store.put("o2", "x"); // flush: older table containing the probe key
+        store.put("n1", "x");
+        store.put("n2", "x");
+        store.put("n3", "x"); // flush: newer table, same bloom as probed above
+        assertEquals("old-value", store.get(probe));
+    }
+
+    private Object latestTable(LsmKeyStore s) throws Exception {
+        Field field = LsmKeyStore.class.getDeclaredField("ssTables");
+        field.setAccessible(true);
+        return ((List<?>) field.get(s)).get(0);
+    }
+
+    private boolean mightContain(Object table, String key) throws Exception {
+        Field bloomField = table.getClass().getDeclaredField("bloomFilter");
+        bloomField.setAccessible(true);
+        Object bloom = bloomField.get(table);
+        java.lang.reflect.Method method = bloom.getClass().getDeclaredMethod("mightContain", String.class);
+        method.setAccessible(true);
+        return (Boolean) method.invoke(bloom, key);
+    }
+
     private int sstCount(LsmKeyStore s) throws Exception {
         Field field = LsmKeyStore.class.getDeclaredField("ssTables");
         field.setAccessible(true);
