@@ -4,11 +4,11 @@
 - Round: Phase 2 (Instinct AI)
 - Date: 2026-12-06
 - Phase 1 report: `docs/audit/site-audit-2026-12-05/case-studies/P1-CASESTUDIES-03.md`
-- Live site reachable: not checked. Phase 2 is a repo-only pass; all evidence below is from `main` source (commit 787a6536). Eleven flagged external URLs were fetched once each from outside the repo on 2026-12-06 (results noted per finding); no interactive browser or viewport measurement was used.
+- Live site reachable: not checked. Phase 2 is a repo-only pass; all evidence below is from `main` source (commit 05a9be00). Eleven flagged external URLs were fetched once each from outside the repo on 2026-12-06 (results noted per finding); no interactive browser or viewport measurement was used.
 
 ## Finding check
 
-Verdict tally: 11 CONFIRMED, 1 CONFIRMED on cause with exact counts CANNOT TELL (F03), 1 CANNOT TELL (F05). 13 findings in all.
+Verdict tally: 10 CONFIRMED, 1 CONFIRMED on cause with exact counts CANNOT TELL (F03), 2 CANNOT TELL (F05, F07). 13 findings in all.
 
 | ID | Verdict | Evidence |
 |---|---|---|
@@ -18,7 +18,7 @@ Verdict tally: 11 CONFIRMED, 1 CONFIRMED on cause with exact counts CANNOT TELL 
 | P1-CASESTUDIES-03-F04 | CONFIRMED | Fetched 2026-12-06: `https://www.infoq.com/articles/twitter-heron/` (line 416) and `https://techcrunch.com/2010/09/07/justin-bieber-twitter/` (line 426) were both not found. |
 | P1-CASESTUDIES-03-F05 | CANNOT TELL | `https://blog.twitter.com/engineering` (line 413) and `https://blog.twitter.com/engineering/en_us/a/2014/building-a-distributed-log-for-twitter` (line 434) were not retrievable by the fetcher on 2026-12-06 (source unavailable, distinct from a plain not-found). Whether they load in an interactive browser or have moved to `blog.x.com` was not checked. |
 | P1-CASESTUDIES-03-F06 | CONFIRMED | Fetched 2026-12-06, all 5 not found: `eng.uber.com/h3/` (line 435), `eng.uber.com/schemaless-part-one/` (436), `eng.uber.com/tech-talks-uber-dispatch-system/` (437), `eng.uber.com/intro-to-ringpop/` (438), `infoq.com/presentations/uber-real-time-market-platform/` (439). |
-| P1-CASESTUDIES-03-F07 | CONFIRMED | `https://www.uber.com/en-AU/blog/schemaless-part-one-design/` (line 449) was not found when fetched on 2026-12-06. An interactive browser check was not done, so a WAF false-positive is not ruled out. |
+| P1-CASESTUDIES-03-F07 | CANNOT TELL | `https://www.uber.com/en-AU/blog/schemaless-part-one-design/` (line 449): Phase 1 recorded HTTP 406 (which can come from automated-client blocking) and this pass's fetcher reported not found. The two results differ and neither is a human-browser check, so the link is not shown to be dead. |
 | P1-CASESTUDIES-03-F08 | CONFIRMED | `case-studies/twitter-timeline/README.md` line 415 and `case-studies/whatsapp-messaging/README.md` lines 407-410 link article/talk citations to publisher homepages only (`highscalability.com`, `wired.com`, `erlang-factory.com`, `engineering.fb.com`). |
 | P1-CASESTUDIES-03-F09 | CONFIRMED | `https://youtube-eng.googleblog.com/2015/01/youtube-now-defaults-to-html5-video.html` (`case-studies/youtube-video/README.md` line 464) was not found when fetched on 2026-12-06. |
 | P1-CASESTUDIES-03-F10 | CONFIRMED | `case-studies/youtube-video/README.md` line 473 references `` `04-hld-projects/realtime-metrics-platform/` `` and `` `02-lld-projects/youtube-top-k/` `` as unlinked inline code; both directories exist in the repo. |
@@ -30,7 +30,7 @@ Verdict tally: 11 CONFIRMED, 1 CONFIRMED on cause with exact counts CANNOT TELL 
 
 | ID | Page | Check (1-7) | Severity | Evidence | Recommended fix |
 |---|---|---|---|---|---|
-| P2-CASESTUDIES-03-N01 | `/case-studies/twitter-timeline/`, `/case-studies/whatsapp-messaging/`, `/case-studies/uber-realtime/` | 7 | P2 | Raw URLs used as their own link text at `twitter-timeline/README.md` lines 426 and 434, `whatsapp-messaging/README.md` lines 472 and 480, and `uber-realtime/README.md` line 449. Reads as filler and may worsen mobile overflow of the kind flagged in F03. | Give each link descriptive text, matching the Sources list style. |
+| P2-CASESTUDIES-03-N01 | `/case-studies/twitter-timeline/`, `/case-studies/whatsapp-messaging/`, `/case-studies/uber-realtime/` | 7 | P2 | Raw URLs used as their own link text at `twitter-timeline/README.md` lines 426 and 434, `whatsapp-messaging/README.md` lines 472 and 480, and `uber-realtime/README.md` line 449. Lines 426, 434, 472 and 480 repeat the F03 pattern; only `uber-realtime/README.md` line 449 is new here. Reads as filler and may worsen mobile overflow. | Give each link descriptive text, matching the Sources list style. |
 
 ## Still failing
 
