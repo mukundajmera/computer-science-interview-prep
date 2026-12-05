@@ -126,6 +126,14 @@ class TestResumeFromCheckpointV2(unittest.TestCase):
         pipeline.run_next()
         self.assertEqual(plan, [3])
 
+    def test_the_backend_starts_at_step_zero_by_default(self):
+        calls = []
+        facts = ft.FakeTrainingBackend().train(config(steps=3), DATASET, checkpoint=calls.append)
+        self.assertEqual(calls, [0, 1, 2])
+        self.assertEqual(facts["examples"], 2)
+        import inspect
+        self.assertEqual(inspect.signature(ft.TrainingBackend.train).parameters["start_step"].default, 0)
+
 
 if __name__ == "__main__":
     unittest.main()

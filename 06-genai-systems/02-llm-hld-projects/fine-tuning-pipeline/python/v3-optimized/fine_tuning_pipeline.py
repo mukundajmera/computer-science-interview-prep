@@ -3,7 +3,7 @@ LoRA Fine-Tuning Pipeline - v3-optimized: fair per-tenant scheduling.
 
 The smallest in-memory version of the pipeline in DESIGN.md:
 
-    raw data -> curation -> scheduler (FIFO) -> training
+    raw data -> curation -> scheduler (tenant round-robin) -> training
              -> checkpointing -> eval gate -> registry (hot-swap)
              -> rollback on failure
 
@@ -201,7 +201,7 @@ class FineTuningPipeline:
     """
     Control plane: curate -> schedule -> run jobs through the state
     machine, with checkpointing, an eval gate, registration, hot-swap
-    and GPU-hour costing. FIFO scheduler, one job at a time.
+    and GPU-hour costing. Tenant round-robin scheduler, one job at a time.
     """
 
     def __init__(self, backend: TrainingBackend, harness: EvalHarness,
@@ -249,7 +249,7 @@ class FineTuningPipeline:
 
     def run_next(self) -> Job:
         """
-        Runs the oldest queued job through Training -> Evaluating ->
+        Runs the next job in tenant round-robin order through Training -> Evaluating ->
         Registered. Any stage error transitions the job to Failed with
         the error recorded; a failed eval gate leaves the tenant's
         active adapter untouched (implicit rollback).
@@ -286,7 +286,7 @@ class FineTuningPipeline:
         return job
 
     def run_all(self) -> List[Job]:
-        """Drains the queue FIFO; returns the jobs in run order."""
+        """Drains the queue in tenant round-robin order; returns the jobs in run order."""
         ran = []
         while self._queue:
             ran.append(self.run_next())
