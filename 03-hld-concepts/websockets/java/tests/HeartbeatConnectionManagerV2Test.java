@@ -114,4 +114,34 @@ public class HeartbeatConnectionManagerV2Test {
         }
         assertEquals(List.of("Alpha", "Q", "a10", "a2", "b9", "k", "mid", "yy", "zeta"), m.evictStale(10));
     }
+
+    @Test
+    public void connectedCountCountsClientsNotRooms() {
+        HeartbeatConnectionManager m = new HeartbeatConnectionManager(10);
+        m.connect("r", "u1", 0);
+        m.connect("r", "u2", 0);
+        assertEquals(2, m.connectedCount());
+        HeartbeatConnectionManager m2 = new HeartbeatConnectionManager(10);
+        m2.connect("a", "u1", 0);
+        m2.connect("b", "u1", 0);
+        assertEquals(1, m2.connectedCount());
+    }
+
+    @Test
+    public void timeoutOfOneIsAccepted() {
+        HeartbeatConnectionManager m = new HeartbeatConnectionManager(1);
+        m.connect("r", "u1", 5);
+        assertEquals(List.of(), m.evictStale(5));
+        assertEquals(List.of("u1"), m.evictStale(6));
+    }
+
+    @Test
+    public void knownBehaviorConnectWithAnOlderTimeMovesLastSeenBackwards() {
+        // Unlike heartbeat(), connect() assigns the time it is given.
+        HeartbeatConnectionManager m = new HeartbeatConnectionManager(10);
+        m.connect("r", "u1", 50);
+        m.connect("r", "u1", 0);
+        assertEquals(List.of(), m.evictStale(9));
+        assertEquals(List.of("u1"), m.evictStale(10));
+    }
 }

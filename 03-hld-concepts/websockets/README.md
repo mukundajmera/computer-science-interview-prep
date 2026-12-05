@@ -12,6 +12,8 @@ The room code in `java/` and `python/` has one folder per version, and each comp
 | v2 | `v2-extended` | Heartbeats. Each client has a last-seen time, a pong refreshes it, and `evict_stale` drops clients idle for the timeout from every room. |
 | v3 | `v3-optimized` | Replay for reconnects. Each room numbers its messages and keeps a bounded history, so a client that reconnects with its last sequence gets what it missed, or a gap flag if the history already dropped some. |
 
+`connect` assigns the time it is given, so a connect with an older time moves a client's last-seen time backwards. Only `heartbeat` keeps the later of two times.
+
 ## Run
 
 ```bash

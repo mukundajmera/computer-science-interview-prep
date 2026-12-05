@@ -99,3 +99,30 @@ def test_disconnect_of_an_unknown_room_or_client_changes_nothing():
     m.disconnect("other", "u1")
     assert m.broadcast_targets("r") == ["u1"]
     assert m.connected_count() == 1
+
+
+def test_connected_count_counts_clients_not_rooms():
+    m = Manager(timeout=10)
+    m.connect("r", "u1", now=0)
+    m.connect("r", "u2", now=0)
+    assert m.connected_count() == 2
+    m2 = Manager(timeout=10)
+    m2.connect("a", "u1", now=0)
+    m2.connect("b", "u1", now=0)
+    assert m2.connected_count() == 1
+
+
+def test_timeout_of_one_is_accepted():
+    m = Manager(timeout=1)
+    m.connect("r", "u1", now=5)
+    assert m.evict_stale(now=5) == []
+    assert m.evict_stale(now=6) == ["u1"]
+
+
+def test_known_behavior_connect_with_an_older_time_moves_last_seen_backwards():
+    # Unlike heartbeat(), connect() assigns the time it is given.
+    m = Manager(timeout=10)
+    m.connect("r", "u1", now=50)
+    m.connect("r", "u1", now=0)
+    assert m.evict_stale(now=9) == []
+    assert m.evict_stale(now=10) == ["u1"]

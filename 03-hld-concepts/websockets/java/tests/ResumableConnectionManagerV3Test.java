@@ -99,4 +99,12 @@ public class ResumableConnectionManagerV3Test {
         assertResume(m.connect("r", "u1", 1), false, 2, "b");
         assertResume(m.connect("r", "u2", 0), true, 2, "b");
     }
+
+    @Test
+    public void neverPublishedRoomRejectsAnyPositiveLastSeq() {
+        ResumableConnectionManager m = new ResumableConnectionManager(3);
+        Exception e = assertThrows(IllegalArgumentException.class, () -> m.connect("fresh", "u1", 1));
+        assertEquals("last_seq must be between 0 and the latest sequence of the room", e.getMessage());
+        assertEquals(List.of(), m.broadcastTargets("fresh"));
+    }
 }

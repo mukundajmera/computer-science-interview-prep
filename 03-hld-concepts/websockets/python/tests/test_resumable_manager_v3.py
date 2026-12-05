@@ -84,3 +84,10 @@ def test_history_limit_one_keeps_only_the_latest():
     m.publish("r", "b")
     assert m.connect("r", "u1", last_seq=1) == Resume([(2, "b")], False)
     assert m.connect("r", "u2", last_seq=0) == Resume([(2, "b")], True)
+
+
+def test_never_published_room_rejects_any_positive_last_seq():
+    m = Manager(history_limit=3)
+    with pytest.raises(ValueError, match="last_seq must be between 0 and the latest sequence of the room"):
+        m.connect("fresh", "u1", last_seq=1)
+    assert m.broadcast_targets("fresh") == []
