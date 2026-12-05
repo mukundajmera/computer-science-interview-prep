@@ -475,3 +475,15 @@ def test_second_recover_after_mutating_the_recovered_row_is_unchanged():
     engine.recover()
     assert engine.disk_storage[1].data == {"v": 1}
     assert engine.redo_log.log_entries[0]["data"] == {"v": 1}
+
+
+def test_recover_replays_every_write_of_a_multi_write_transaction_in_order():
+    engine = make_engine()
+    tx = engine.start_transaction()
+    engine.write(tx, 1, {"val": "a"})
+    engine.write(tx, 2, {"val": "b"})
+    engine.write(tx, 1, {"val": "c"})
+    engine.commit(tx)
+    engine.recover()
+    assert engine.disk_storage[1].data == {"val": "c"}
+    assert engine.disk_storage[2].data == {"val": "b"}

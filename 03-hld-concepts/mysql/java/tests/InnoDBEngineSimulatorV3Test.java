@@ -535,4 +535,16 @@ class InnoDBEngineSimulatorV3Test {
         simulator.commit(999); // never started
         assertTrue(simulator.redoLog.logEntries.isEmpty());
     }
+
+    @Test
+    void testRecoverReplaysEveryWriteOfAMultiWriteTransactionInOrder() {
+        int tx = simulator.startTransaction();
+        simulator.write(tx, 1, data("val", "a"));
+        simulator.write(tx, 2, data("val", "b"));
+        simulator.write(tx, 1, data("val", "c"));
+        simulator.commit(tx);
+        simulator.recover();
+        assertEquals(data("val", "c"), simulator.diskStorage.get(1).data);
+        assertEquals(data("val", "b"), simulator.diskStorage.get(2).data);
+    }
 }
