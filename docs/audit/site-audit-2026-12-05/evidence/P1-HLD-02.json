@@ -1,0 +1,516 @@
+{
+ "task": "P1-HLD-02",
+ "method": "Playwright Chromium rendered crawl of the live site on 2026-12-05 from the owner's Linux laptop. Waited for network idle and for Mermaid code blocks to render (max 8 s). Desktop 1280x900, then 390x844 for overflow. External links checked with HEAD then GET, 2 requests per second per host, one attempt. 403/429 from external hosts may be bot blocking, not dead links.",
+ "pages": [
+  {
+   "path": "/hld/content-delivery-network/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld/content-delivery-network/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Content Delivery Network",
+   "h1": [
+    "Content Delivery Network",
+    "Content Delivery Network (CDN) System#",
+    "Content Delivery Network (CDN) System Design#",
+    "CDN System Approach#",
+    "CDN HLD Interview Rubric#",
+    "CDN HLD Interview Pitfalls#",
+    "CDN HLD Interview Follow-Ups#",
+    "CDN Alternative Architectures#",
+    "Content Delivery Network - Strong Answer#"
+   ],
+   "h1_count": 9,
+   "words_in_main": 6073,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Collaborative Doc Editor",
+    "Next article: Content Moderation"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [
+    "Requirements and Constraints#",
+    "1. 📝 Requirements and Constraints#",
+    "2. 🔌 API / System Interface#",
+    "4. 🗄️ Core Entities and Data Model#",
+    "5. 🏗️ High-Level Architecture#",
+    "6. 🔍 Deep Dives#",
+    "Beginner vs Staff#",
+    "Beginner vs Staff#",
+    "Beginner vs Staff#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 214,
+    "github_repo": 2,
+    "external": 0
+   },
+   "github_link_samples": [
+    "CAPACITY.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/04-hld-projects/content-delivery-network/CAPACITY.md",
+    "Capacity Estimation -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/04-hld-projects/content-delivery-network/CAPACITY.md"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld/content-moderation-platform/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld/content-moderation-platform/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Content Moderation Platform",
+   "h1": [
+    "Content Moderation Platform",
+    "Content Moderation Platform#",
+    "Content Moderation Platform — High-Level Design#",
+    "Content Moderation Platform — Approach#",
+    "Content Moderation Platform — Scoring Rubric#",
+    "Content Moderation Platform — Common Pitfalls#",
+    "Content Moderation Platform — Follow-Ups#",
+    "Content Moderation Platform — Comparison#",
+    "Content Moderation Platform — Strong Answer Outline#"
+   ],
+   "h1_count": 9,
+   "words_in_main": 4886,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Content Moderation",
+    "Next article: Digital Wallet"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 1,
+   "headings_with_no_body": [
+    "Requirements and Constraints#",
+    "6) Deep Dives#",
+    "Beginner vs Staff#",
+    "Beginner vs Staff#",
+    "Beginner vs Staff#",
+    "Beginner vs Staff#",
+    "Beginner vs Staff#",
+    "Beginner vs Staff#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 179,
+    "github_repo": 2,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Architecture Diagram -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/04-hld-projects/content-moderation-platform/diagrams/architecture.mmd",
+    "architecture.mmd -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/04-hld-projects/content-moderation-platform/diagrams/architecture.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld/content-moderation/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld/content-moderation/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Content Moderation",
+   "h1": [
+    "Content Moderation",
+    "Content Moderation#",
+    "Content Moderation — Design#",
+    "Design Approach for Content Moderation#",
+    "Content Moderation — Interview Scoring Rubric#",
+    "Content Moderation — Common Interview Pitfalls#",
+    "Content Moderation — Follow-Up Questions#",
+    "Content Moderation — Comparison Notes#",
+    "Content Moderation — Strong Answer Outline (Time-Boxed)#"
+   ],
+   "h1_count": 9,
+   "words_in_main": 7919,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Content Delivery Network",
+    "Next article: Content Moderation Platform"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 1,
+   "headings_with_no_body": [
+    "Requirements and Constraints#",
+    "1. 📝 Requirements and Constraints#",
+    "2. 📊 Back-of-Envelope Estimation (Only What Changes Design)#",
+    "3. 🔌 API / System Interface#",
+    "4. 🗄️ Core Entities and Data Model#",
+    "5. 🏗️ High-Level Architecture#",
+    "6. 🔍 Deep Dives#",
+    "Beginner vs Staff#",
+    "Dimension Signals (1 / 3 / 5)#",
+    "Beginner vs Staff#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 268,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld/digital-wallet/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld/digital-wallet/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Digital Wallet",
+   "h1": [
+    "Digital Wallet",
+    "Digital Wallet & Transactional Ledger - Problem Statement#",
+    "Digital Wallet & Transactional Ledger - System Design#",
+    "Digital Wallet & Transactional Ledger - Approach#",
+    "Digital Wallet & Transactional Ledger - Interview Scoring Rubric#",
+    "Digital Wallet & Transactional Ledger - Common Pitfalls#",
+    "Digital Wallet & Transactional Ledger - Follow-Up Questions#",
+    "Digital Wallet & Transactional Ledger - Comparison#",
+    "Digital Wallet & Transactional Ledger - Strong Answer#"
+   ],
+   "h1_count": 9,
+   "words_in_main": 5290,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Content Moderation Platform",
+    "Next article: Distributed Cache"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 1,
+   "headings_with_no_body": [
+    "1. 📝 Requirements and Constraints#",
+    "2. 📊 Back-of-Envelope Estimation (Only What Changes Design)#",
+    "3. 🔌 API / System Interface#",
+    "4. 🗄️ Core Entities and Data Model#",
+    "6. 🔍 Deep Dives#",
+    "Beginner vs Staff#",
+    "Beginner vs Staff#",
+    "Beginner vs Staff#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 177,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Architecture Diagram -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/04-hld-projects/digital-wallet/diagrams/architecture.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld/distributed-cache/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld/distributed-cache/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Distributed Cache",
+   "h1": [
+    "Distributed Cache",
+    "Distributed Cache System#",
+    "📋 HLD Design: Distributed Cache#",
+    "Distributed Cache — Interview Approach#",
+    "Distributed Cache — Interview Scoring Rubric#",
+    "Distributed Cache — Common Interview Pitfalls#",
+    "Distributed Cache — Follow-Up Questions#",
+    "Distributed Cache — Comparison#",
+    "Distributed Cache — Strong Interview Answer (45 Minutes)#"
+   ],
+   "h1_count": 9,
+   "words_in_main": 7866,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Digital Wallet",
+    "Next article: Distributed Cloud Storage S3"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 1,
+   "headings_with_no_body": [
+    "Requirements and Constraints#",
+    "High-Level Design Outline#",
+    "1. 📝 Requirements and Constraints#",
+    "2. 📊 Back-of-Envelope Estimation (Only What Changes Design)#",
+    "3. 🔌 API / System Interface#",
+    "4. 🗄️ Core Entities and Data Model#",
+    "5. 🏗️ High-Level Architecture#",
+    "6. 🔍 Deep Dives#",
+    "Dimension Signals (1 / 3 / 5)#",
+    "Beginner vs Staff#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 254,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld/distributed-cloud-storage-s3/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld/distributed-cloud-storage-s3/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Distributed Cloud Storage S3",
+   "h1": [
+    "Distributed Cloud Storage S3",
+    "Problem Statement: Distributed Cloud Storage (S3)#",
+    "📋 HLD Design: Distributed Cloud Storage (S3)#",
+    "Approach: Distributed Cloud Storage (S3)#",
+    "Grading Rubric: Distributed Cloud Storage (S3)#",
+    "Distributed Cloud Storage (S3) - Common Pitfalls#",
+    "Follow-Up Questions: Distributed Cloud Storage (S3)#",
+    "Distributed Cloud Storage (S3) - Comparison#",
+    "Strong Answer: Distributed Cloud Storage (S3)#"
+   ],
+   "h1_count": 9,
+   "words_in_main": 6707,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Distributed Cache",
+    "Next article: Distributed Email Service"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 1,
+   "headings_with_no_body": [
+    "1. 📝 Requirements and Constraints#",
+    "2. 📊 Back-of-Envelope Estimation (Only What Changes Design)#",
+    "3. 🔌 API / System Interface#",
+    "4. 🗄️ Core Entities and Data Model#",
+    "5. 🏗️ High-Level Architecture#",
+    "6. 🔍 Deep Dives#",
+    "Beginner vs Staff#",
+    "Beginner vs Staff#",
+    "Beginner vs Staff#",
+    "Mid Level#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 252,
+    "github_repo": 2,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Architecture Diagram (Mermaid source) -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/04-hld-projects/distributed-cloud-storage-s3/diagrams/architecture.mmd",
+    "Sequence Diagram (Mermaid source) -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/04-hld-projects/distributed-cloud-storage-s3/diagrams/sequence.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld/distributed-email-service/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld/distributed-email-service/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Distributed Email Service",
+   "h1": [
+    "Distributed Email Service",
+    "Distributed Email Service (Gmail)#",
+    "📋 HLD Design Template: Distributed Email Service (Gmail)#",
+    "Distributed Email Service - Approach#",
+    "Distributed Email Service - Interview Scoring Rubric#",
+    "Distributed Email Service - Common Pitfalls#",
+    "Distributed Email Service - Follow-Up Questions#",
+    "Distributed Email Service - Comparison#",
+    "Distributed Email Service - Strong Answer Script#"
+   ],
+   "h1_count": 9,
+   "words_in_main": 5522,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Distributed Cloud Storage S3",
+    "Next article: Distributed Lock"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 1,
+   "headings_with_no_body": [
+    "Requirements and Constraints#",
+    "High-Level Design Outline#",
+    "1. 📝 Requirements and Constraints#",
+    "2. 📊 Back-of-Envelope Estimation#",
+    "3. 🔌 API / System Interface#",
+    "4. 🗄️ Core Entities and Data Model#",
+    "6. 🔍 Deep Dives#",
+    "Beginner vs Staff#",
+    "Follow-up questions#",
+    "Variants and extensions#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 204,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld/distributed-lock/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld/distributed-lock/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Distributed Lock",
+   "h1": [
+    "Distributed Lock",
+    "Distributed Lock Problem#",
+    "Distributed Lock — High-Level Design#",
+    "Approach#",
+    "Rubric#",
+    "Pitfalls#",
+    "Follow-ups#",
+    "Comparison#",
+    "Strong Answer#"
+   ],
+   "h1_count": 9,
+   "words_in_main": 14097,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Distributed Email Service",
+    "Next article: Distributed Object Storage"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 3,
+   "headings_with_no_body": [
+    "Requirements and Constraints#",
+    "2. 📊 Back-of-Envelope Estimation#",
+    "3. 🔌 API / System Interface#",
+    "4. 🗄️ Core Entities and Data Model#",
+    "6. 🛑 Failure Modes and Recovery Handling#",
+    "7. 🔍 Deep Dives#",
+    "Step 5: Deep Dives (23–35 min)#",
+    "Step 6: Failure Modes, Client Partition Behavior, Observability & Wrap-Up (35–40 min)#",
+    "Mid-level questions#",
+    "Senior-level questions#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 341,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  }
+ ]
+}

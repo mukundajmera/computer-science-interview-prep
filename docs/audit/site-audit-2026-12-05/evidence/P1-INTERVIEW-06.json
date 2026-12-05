@@ -1,0 +1,580 @@
+{
+ "task": "P1-INTERVIEW-06",
+ "method": "Playwright Chromium rendered crawl of the live site on 2026-12-05 from the owner's Linux laptop. Waited for network idle and for Mermaid code blocks to render (max 8 s). Desktop 1280x900, then 390x844 for overflow. External links checked with HEAD then GET, 2 requests per second per host, one attempt. 403/429 from external hosts may be bot blocking, not dead links.",
+ "pages": [
+  {
+   "path": "/interview/lld/job-scheduler/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/interview/lld/job-scheduler/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "Job Scheduler"
+   ],
+   "h1_count": 1,
+   "words_in_main": 92,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "Requirements Clarification"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 2,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/interview/lld/key-value-store-lsm/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/interview/lld/key-value-store-lsm/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "Key Value Store Lsm"
+   ],
+   "h1_count": 1,
+   "words_in_main": 96,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "Requirements Clarification"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 2,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/interview/lld/library-management/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/interview/lld/library-management/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "Library Management"
+   ],
+   "h1_count": 1,
+   "words_in_main": 92,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "Requirements Clarification"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 2,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/interview/lld/linkedin-connection/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/interview/lld/linkedin-connection/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "Linkedin Connection"
+   ],
+   "h1_count": 1,
+   "words_in_main": 92,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "Requirements Clarification"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 2,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/interview/lld/live-comments/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/interview/lld/live-comments/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "Live Comments"
+   ],
+   "h1_count": 1,
+   "words_in_main": 92,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "Requirements Clarification"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 2,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/interview/lld/logging-framework/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/interview/lld/logging-framework/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "Logging Framework"
+   ],
+   "h1_count": 1,
+   "words_in_main": 92,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "Requirements Clarification"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 2,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/interview/lld/lru-cache/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/interview/lld/lru-cache/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "Lru Cache"
+   ],
+   "h1_count": 1,
+   "words_in_main": 92,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "Requirements Clarification"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 2,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/interview/lld/meeting-room-scheduler/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/interview/lld/meeting-room-scheduler/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "Meeting Room Scheduler"
+   ],
+   "h1_count": 1,
+   "words_in_main": 94,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "Requirements Clarification"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 2,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/interview/lld/message-queue/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/interview/lld/message-queue/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "Message Queue"
+   ],
+   "h1_count": 1,
+   "words_in_main": 92,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "Requirements Clarification"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 2,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/interview/lld/movie-ticket-booking/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/interview/lld/movie-ticket-booking/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "Movie Ticket Booking"
+   ],
+   "h1_count": 1,
+   "words_in_main": 94,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "Requirements Clarification"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 2,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/interview/lld/multi-policy-cache/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/interview/lld/multi-policy-cache/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "Multi Policy Cache"
+   ],
+   "h1_count": 1,
+   "words_in_main": 94,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "Requirements Clarification"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 2,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/interview/lld/notification-service/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/interview/lld/notification-service/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "Notification Service"
+   ],
+   "h1_count": 1,
+   "words_in_main": 92,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "Requirements Clarification"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 2,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/interview/lld/online-auction/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/interview/lld/online-auction/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "Online Auction"
+   ],
+   "h1_count": 1,
+   "words_in_main": 92,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "Requirements Clarification"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 2,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/interview/lld/online-code-judge/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/interview/lld/online-code-judge/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "Online Code Judge"
+   ],
+   "h1_count": 1,
+   "words_in_main": 94,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "Requirements Clarification"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 2,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  }
+ ]
+}

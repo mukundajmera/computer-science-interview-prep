@@ -1,0 +1,431 @@
+{
+ "task": "P1-HLDCONCEPTS-03",
+ "method": "Playwright Chromium rendered crawl of the live site on 2026-12-05 from the owner's Linux laptop. Waited for network idle and for Mermaid code blocks to render (max 8 s). Desktop 1280x900, then 390x844 for overflow. External links checked with HEAD then GET, 2 requests per second per host, one attempt. 403/429 from external hosts may be bot blocking, not dead links.",
+ "pages": [
+  {
+   "path": "/hld-concepts/distributed-coordination/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld-concepts/distributed-coordination/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Distributed Coordination",
+   "h1": [
+    "Distributed Coordination",
+    "Distributed Coordination (ZooKeeper)#",
+    "Interview Questions: Distributed Coordination (ZooKeeper)#"
+   ],
+   "h1_count": 3,
+   "words_in_main": 3096,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Distributed Consensus Raft",
+    "Next article: Distributed Rate Limiting Scale"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "Core Concepts#",
+    "Use Cases#",
+    "Real-world examples#",
+    "Common Problems and Solutions#",
+    "ZooKeeper Overview#",
+    "Types/Approaches#",
+    "How it works#",
+    "Basic Questions#",
+    "Intermediate Questions#",
+    "Advanced Questions#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 130,
+    "github_repo": 1,
+    "external": 1
+   },
+   "github_link_samples": [
+    "Coordination service roles -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/distributed-coordination/diagrams/coordination-service-roles.mmd"
+   ],
+   "broken_or_blocked_links": [
+    {
+     "text": "Apache ZooKeeper documentation",
+     "href": "https://zookeeper.apache.org/doc/current/zookeeperProgrammers.html",
+     "status": 404
+    }
+   ]
+  },
+  {
+   "path": "/hld-concepts/distributed-rate-limiting-scale/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld-concepts/distributed-rate-limiting-scale/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Distributed Rate Limiting Scale",
+   "h1": [
+    "Distributed Rate Limiting Scale",
+    "Distributed Rate Limiting at Scale#",
+    "Distributed Rate Limiting at Scale - Interview Q&A#"
+   ],
+   "h1_count": 3,
+   "words_in_main": 2286,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Distributed Coordination",
+    "Next article: Distributed Transactions"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "Algorithm Comparison#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 54,
+    "github_repo": 2,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Sliding-window counter -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/distributed-rate-limiting-scale/sliding-window-counter.mmd",
+    "Local memory batching -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/distributed-rate-limiting-scale/local-memory-batching.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld-concepts/distributed-transactions-saga-outbox/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld-concepts/distributed-transactions-saga-outbox/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Distributed Transactions Saga Outbox",
+   "h1": [
+    "Distributed Transactions Saga Outbox",
+    "Distributed Transactions: SAGA and Transactional Outbox#",
+    "Distributed Transactions: Interview Q&A#"
+   ],
+   "h1_count": 3,
+   "words_in_main": 2296,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Distributed Transactions",
+    "Next article: Distributed Unique Id"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 44,
+    "github_repo": 2,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Orchestrated saga state machine -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/distributed-transactions-saga-outbox/diagrams/saga-orchestration-fsm.mmd",
+    "Transactional outbox with CDC -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/distributed-transactions-saga-outbox/diagrams/transactional-outbox-cdc.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld-concepts/distributed-transactions/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld-concepts/distributed-transactions/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Distributed Transactions",
+   "h1": [
+    "Distributed Transactions",
+    "Distributed Transactions#",
+    "Distributed Transactions Interview Q&A#"
+   ],
+   "h1_count": 3,
+   "words_in_main": 3639,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Distributed Rate Limiting Scale",
+    "Next article: Distributed Transactions Saga Outbox"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "Basic Questions#",
+    "Intermediate Questions#",
+    "Advanced Questions#",
+    "Domain Drills#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 136,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Saga with compensation -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/distributed-transactions/diagrams/saga-with-compensation.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld-concepts/distributed-unique-id/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld-concepts/distributed-unique-id/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Distributed Unique Id",
+   "h1": [
+    "Distributed Unique Id",
+    "Distributed Unique ID Generator (Snowflake ID)#",
+    "Distributed Unique ID - Interview Q&A#"
+   ],
+   "h1_count": 3,
+   "words_in_main": 2565,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Distributed Transactions Saga Outbox",
+    "Next article: Dns"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "5. Scoring Rubric#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 53,
+    "github_repo": 2,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Snowflake Bit Layout Diagram -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/distributed-unique-id/diagrams/snowflake-bit-layout.mmd",
+    "Snowflake bit layout -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/distributed-unique-id/diagrams/snowflake-bit-layout.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld-concepts/dns/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld-concepts/dns/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Dns",
+   "h1": [
+    "Dns",
+    "DNS#",
+    "Interview Questions: DNS#"
+   ],
+   "h1_count": 3,
+   "words_in_main": 960,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Distributed Unique Id",
+    "Next article: Dynamodb"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "Core questions#",
+    "Scenario questions#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 76,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Recursive resolution with caching -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/dns/diagrams/recursive-resolution-caching.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld-concepts/dynamodb/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld-concepts/dynamodb/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Dynamodb",
+   "h1": [
+    "Dynamodb",
+    "DynamoDB: Deep Dive and Architecture#",
+    "Interview Questions: DynamoDB#"
+   ],
+   "h1_count": 3,
+   "words_in_main": 3678,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Dns",
+    "Next article: Elasticsearch"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "Basic Questions#",
+    "Intermediate Questions#",
+    "Advanced Questions#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 61,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Key routing and replication -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/dynamodb/diagrams/key-routing-and-replication.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld-concepts/elasticsearch/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld-concepts/elasticsearch/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Elasticsearch",
+   "h1": [
+    "Elasticsearch",
+    "Elasticsearch#",
+    "Interview Questions: Elasticsearch#"
+   ],
+   "h1_count": 3,
+   "words_in_main": 1908,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Dynamodb",
+    "Next article: Flink"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "Basic Questions#",
+    "Intermediate Questions#",
+    "Advanced Questions#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 63,
+    "github_repo": 2,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Indexing write path -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/elasticsearch/diagrams/indexing-write-path.mmd",
+    "Search scatter-gather -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/elasticsearch/diagrams/search-scatter-gather.mmd"
+   ],
+   "broken_or_blocked_links": []
+  }
+ ]
+}

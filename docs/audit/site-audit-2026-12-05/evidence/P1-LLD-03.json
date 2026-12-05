@@ -1,0 +1,467 @@
+{
+ "task": "P1-LLD-03",
+ "method": "Playwright Chromium rendered crawl of the live site on 2026-12-05 from the owner's Linux laptop. Waited for network idle and for Mermaid code blocks to render (max 8 s). Desktop 1280x900, then 390x844 for overflow. External links checked with HEAD then GET, 2 requests per second per host, one attempt. 403/429 from external hosts may be bot blocking, not dead links.",
+ "pages": [
+  {
+   "path": "/lld/event-bus-pubsub-broker/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/lld/event-bus-pubsub-broker/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Event Bus Pubsub Broker",
+   "h1": [
+    "Event Bus Pubsub Broker",
+    "Problem Statement: Event Bus / Pub-Sub Broker (Kafka Lite)#",
+    "Design: Event Bus / Pub-Sub Broker (Kafka Lite)#",
+    "Approach: Event Bus / Pub-Sub Broker#",
+    "Code Walkthrough: Event Bus / Pub-Sub Broker#",
+    "Grading Rubric: Event Bus / Pub-Sub Broker#",
+    "Common Pitfalls: Event Bus / Pub-Sub Broker#",
+    "Follow-Up Questions: Event Bus / Pub-Sub Broker#"
+   ],
+   "h1_count": 8,
+   "words_in_main": 4012,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Elevator System",
+    "Next article: File System"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "Architectural Patterns Used#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 1
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 132,
+    "github_repo": 4,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Publish and delivery flow -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/02-lld-projects/event-bus-pubsub-broker/diagrams/publish-and-delivery-flow.mmd",
+    "Java -> https://github.com/mukundajmera/computer-science-interview-prep/tree/main/02-lld-projects/event-bus-pubsub-broker/java/v1-basic",
+    "Python -> https://github.com/mukundajmera/computer-science-interview-prep/tree/main/02-lld-projects/event-bus-pubsub-broker/python/v1-basic",
+    "Strong answer -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/02-lld-projects/event-bus-pubsub-broker/STRONG-ANSWER.md"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/lld/file-system/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/lld/file-system/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "File System",
+   "h1": [
+    "File System",
+    "File System#",
+    "Design for File System#",
+    "Design Approach for File System#",
+    "Code Walkthrough: File System#",
+    "File System — Interview Scoring Rubric#",
+    "File System — Common Pitfalls#",
+    "File System — Follow-Up Questions#"
+   ],
+   "h1_count": 8,
+   "words_in_main": 4834,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Event Bus Pubsub Broker",
+    "Next article: Finite State Machine"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [
+    "Core Classes#",
+    "Key Design Decisions#",
+    "Complexity Analysis#",
+    "Thread Safety (v3)#",
+    "Step 3: Choose Design Patterns#",
+    "Step 4: Design Classes#",
+    "Step 5: Handle Edge Cases#",
+    "Step 6: Optimization Opportunities#",
+    "Step 7: Version Progression#",
+    "Interview Questions#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 227,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Strong answer -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/02-lld-projects/file-system/STRONG-ANSWER.md"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/lld/finite-state-machine/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/lld/finite-state-machine/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Finite State Machine",
+   "h1": [
+    "Finite State Machine",
+    "Finite State Machine - Problem Statement#",
+    "Finite State Machine - Design#",
+    "Finite State Machine - Approach#",
+    "Finite State Machine - Code Walkthrough#",
+    "Finite State Machine - Interview Scoring Rubric#",
+    "Finite State Machine - Common Pitfalls#",
+    "Finite State Machine - Follow-Up Questions#"
+   ],
+   "h1_count": 8,
+   "words_in_main": 3120,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: File System",
+    "Next article: Food Delivery Platform"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 1
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 122,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/lld/food-delivery-platform/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/lld/food-delivery-platform/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Food Delivery Platform",
+   "h1": [
+    "Food Delivery Platform",
+    "Food Delivery Platform#",
+    "Design: Food Delivery Platform#",
+    "Approach: Food Delivery Platform#",
+    "Code Walkthrough: Food Delivery Platform#",
+    "Interview Rubric: Food Delivery Platform#",
+    "Pitfalls: Food Delivery Platform#",
+    "Follow-Ups: Food Delivery Platform#"
+   ],
+   "h1_count": 8,
+   "words_in_main": 3730,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Finite State Machine",
+    "Next article: Food Delivery System"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 1,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 5
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 129,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Strong answer -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/02-lld-projects/food-delivery-platform/STRONG-ANSWER.md"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/lld/food-delivery-system/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/lld/food-delivery-system/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Food Delivery System",
+   "h1": [
+    "Food Delivery System",
+    "Food Delivery System (e.g., DoorDash, UberEats, Zomato)#",
+    "Food Delivery System Design#",
+    "Approach to Food Delivery System Design#",
+    "Code Walkthrough: Food Delivery System#",
+    "Evaluation Rubric: Food Delivery System#",
+    "Common Pitfalls: Food Delivery System LLD#",
+    "Follow-up Questions: Food Delivery System#"
+   ],
+   "h1_count": 8,
+   "words_in_main": 3261,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Food Delivery Platform",
+    "Next article: Hotel Management System"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [
+    "3. Design Patterns Applied#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 110,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Strong answer -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/02-lld-projects/food-delivery-system/STRONG-ANSWER.md"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/lld/hotel-management-system/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/lld/hotel-management-system/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Hotel Management System",
+   "h1": [
+    "Hotel Management System",
+    "Hotel Management System#",
+    "Design#",
+    "Approach#",
+    "Code Walkthrough#",
+    "Rubric#",
+    "Pitfalls#",
+    "Follow-Ups#"
+   ],
+   "h1_count": 8,
+   "words_in_main": 4129,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Food Delivery System",
+    "Next article: Hotel Reservation"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 1,
+   "headings_with_no_body": [
+    "Versions & Iterations#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 123,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Strong answer -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/02-lld-projects/hotel-management-system/STRONG-ANSWER.md"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/lld/hotel-reservation/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/lld/hotel-reservation/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Hotel Reservation",
+   "h1": [
+    "Hotel Reservation",
+    "Hotel Reservation System#",
+    "Design for Hotel Reservation System#",
+    "Design Approach for Hotel Reservation System#",
+    "Code Walkthrough: Hotel Reservation#",
+    "Hotel Reservation System — Interview Scoring Rubric#",
+    "Hotel Reservation System — Common Interview Pitfalls#",
+    "Hotel Reservation System — Follow-Up Questions#"
+   ],
+   "h1_count": 8,
+   "words_in_main": 4542,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Hotel Management System",
+    "Next article: In Memory Event Bus"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [
+    "Core Classes#",
+    "Key Design Decisions#",
+    "Sequence Diagrams#",
+    "Complexity Analysis#",
+    "Concurrency Considerations (v3)#",
+    "Error Handling#",
+    "Step 3: Choose Design Patterns#",
+    "Step 4: Design Classes#",
+    "Step 5: Handle Edge Cases#",
+    "Step 6: Optimization Opportunities#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 1
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 241,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Strong answer -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/02-lld-projects/hotel-reservation/STRONG-ANSWER.md"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/lld/in-memory-event-bus/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/lld/in-memory-event-bus/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "In Memory Event Bus",
+   "h1": [
+    "In Memory Event Bus",
+    "In-Memory Event Bus - Problem Statement#",
+    "In-Memory Event Bus - Design#",
+    "In-Memory Event Bus - Approach#",
+    "In-Memory Event Bus - Code Walkthrough#",
+    "In-Memory Event Bus - Interview Scoring Rubric#",
+    "In-Memory Event Bus — Common Interview Pitfalls#",
+    "In-Memory Event Bus — Follow-Up Questions#"
+   ],
+   "h1_count": 8,
+   "words_in_main": 4908,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Hotel Reservation",
+    "Next article: Instagram Core"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [
+    "Core (L4)#",
+    "Intermediate (L5)#",
+    "Advanced / Staff (L6+)#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 175,
+    "github_repo": 5,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Strong answer -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/02-lld-projects/in-memory-event-bus/STRONG-ANSWER.md",
+    "STRONG-ANSWER -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/02-lld-projects/in-memory-event-bus/STRONG-ANSWER.md",
+    "STRONG-ANSWER -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/02-lld-projects/in-memory-event-bus/STRONG-ANSWER.md",
+    "STRONG-ANSWER -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/02-lld-projects/in-memory-event-bus/STRONG-ANSWER.md",
+    "STRONG-ANSWER -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/02-lld-projects/in-memory-event-bus/STRONG-ANSWER.md"
+   ],
+   "broken_or_blocked_links": []
+  }
+ ]
+}

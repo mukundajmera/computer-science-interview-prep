@@ -1,0 +1,45 @@
+# P1-THEORY-04
+
+- Round A: Codex CLI (Linux laptop), fallback because the AGY CLI Gemini quota ran out
+- Round B: Phase 2 Instinct AI (pending)
+- Date: 2026-12-05
+- Evidence: `docs/audit/site-audit-2026-12-05/evidence/P1-THEORY-04.json`
+
+## Findings
+
+| ID | Page | Check (1-7) | Severity | Evidence | Recommended fix |
+|---|---|---:|---|---|---|
+| P1-THEORY-04-F01 | `/theory/data-structures/ring-buffers-and-gorilla-compression/` | 1 | P1 | Evidence `h1_count: 2`; `ContentArticlePage.tsx:65-67` adds an H1 while the Markdown source starts with an H1 (`00-theory/data-structures/ring-buffers-and-gorilla-compression.md:1`). | Use the rendered article title as the only H1; demote or omit the source title when rendering. |
+| P1-THEORY-04-F02 | `/theory/data-structures/spatial-and-multidimensional-indexing/` | 1 | P1 | Evidence `h1_count: 2`; `ContentArticlePage.tsx:65-67` adds an H1 while source line 1 is also an H1. | Use the rendered article title as the only H1; demote or omit the source title when rendering. |
+| P1-THEORY-04-F03 | `/theory/database-concepts/acid-properties/` | 1 | P1 | Evidence `h1_count: 2`; `ContentArticlePage.tsx:65-67` adds an H1 while `00-theory/database-concepts/acid-properties.md:1` is an H1. | Use the rendered article title as the only H1; demote or omit the source title when rendering. |
+| P1-THEORY-04-F04 | `/theory/database-concepts/aries-recovery-algorithm/` | 1 | P1 | Evidence `h1_count: 2`; `ContentArticlePage.tsx:65-67` adds an H1 while source line 1 is also an H1. | Use the rendered article title as the only H1; demote or omit the source title when rendering. |
+| P1-THEORY-04-F05 | `/theory/database-concepts/b-plus-tree-indexing-and-latch-crabbing/` | 1 | P1 | Evidence `h1_count: 2`; `ContentArticlePage.tsx:65-67` adds an H1 while source line 1 is also an H1. | Use the rendered article title as the only H1; demote or omit the source title when rendering. |
+| P1-THEORY-04-F06 | `/theory/database-concepts/change-data-capture/` | 1 | P1 | Evidence `h1_count: 2`; `ContentArticlePage.tsx:65-67` adds an H1 while source line 1 is also an H1. | Use the rendered article title as the only H1; demote or omit the source title when rendering. |
+| P1-THEORY-04-F07 | `/theory/database-concepts/columnar-storage/` | 1 | P1 | Evidence `h1_count: 2`; `ContentArticlePage.tsx:65-67` adds an H1 while source line 1 is also an H1. | Use the rendered article title as the only H1; demote or omit the source title when rendering. |
+| P1-THEORY-04-F08 | `/theory/database-concepts/` | 1 | P1 | Evidence `title_tag: "System Design Prep"` while `h1: ["Database Concepts"]`. `apps/portal/src/app/theory/[topicArea]/page.tsx:22-27` renders this page with a `PageHeader` but defines no section-specific metadata. | Generate a section title/description for topic-area pages so the browser title reflects “Database Concepts.” |
+| P1-THEORY-04-F09 | `/theory/data-structures/ring-buffers-and-gorilla-compression/` | 4 | P1 | Evidence `level_badges_shown: ["beginner"]`; registry assigns every theory article `difficulty: "beginner"` (`apps/portal/src/content/registry.ts:168-185`). Source combines cache coherence/false sharing, CAS and acquire-release semantics, Disruptor consumer graphs, and Gorilla compression (`00-theory/data-structures/ring-buffers-and-gorilla-compression.md:54-61,87-116,120-171`). | Set this lesson to advanced: it assumes concurrency and systems knowledge and combines multiple production-level techniques. |
+| P1-THEORY-04-F10 | `/theory/data-structures/spatial-and-multidimensional-indexing/` | 4 | P1 | Evidence `level_badges_shown: ["beginner"]`; registry assigns every theory article beginner (`apps/portal/src/content/registry.ts:168-185`). The source compares Geohash, Quadtrees, R-trees, and S2, including boundary anomalies, splitting, spatial joins, and a design trade-off matrix (`00-theory/data-structures/spatial-and-multidimensional-indexing.md:23-43,58-72,95-109,111-160`). | Set to intermediate: this is a multi-approach interview comparison with trade-offs, not a one-idea introductory lesson. |
+| P1-THEORY-04-F11 | `/theory/database-concepts/aries-recovery-algorithm/` | 4 | P1 | Evidence `level_badges_shown: ["beginner"]`; registry currently hardcodes beginner for all theory pages (`apps/portal/src/content/registry.ts:168-185`). The lesson assumes WAL/LSNs, dirty-page and transaction tables, fuzzy checkpoints, and ARIES analysis/redo/undo (`00-theory/database-concepts/aries-recovery-algorithm.md:19-63`). | Set to advanced: recovery-state tables and redo/undo reasoning assume transaction-log and recovery knowledge. |
+| P1-THEORY-04-F12 | `/theory/database-concepts/b-plus-tree-indexing-and-latch-crabbing/` | 4 | P1 | Evidence `level_badges_shown: ["beginner"]`; registry currently hardcodes beginner for all theory pages (`apps/portal/src/content/registry.ts:168-185`). It covers page layout/fanout plus latch-vs-lock distinctions, latch crabbing, optimistic crabbing, and sibling deadlock risk (`00-theory/database-concepts/b-plus-tree-indexing-and-latch-crabbing.md:5-9,40-45,71-114`). | Set to advanced: concurrent index mutation and latch/deadlock protocols are senior-level follow-up material, not beginner basics. |
+| P1-THEORY-04-F13 | `/theory/database-concepts/change-data-capture/` | 4 | P1 | Evidence `level_badges_shown: ["beginner"]`; registry currently hardcodes beginner for all theory pages (`apps/portal/src/content/registry.ts:168-185`). It covers WAL/LSNs, schema history, outbox, backfill, replication-slot/WAL bloat, large-transaction memory, and operational safeguards (`00-theory/database-concepts/change-data-capture.md:45-58,86-113`). | Set to advanced: the material assumes database-log and distributed-pipeline knowledge and emphasizes production failure modes. |
+| P1-THEORY-04-F14 | `/theory/database-concepts/columnar-storage/` | 4 | P1 | Evidence `level_badges_shown: ["beginner"]`; registry currently hardcodes beginner for all theory pages (`apps/portal/src/content/registry.ts:168-185`). It combines row/column stores, compression, vectorized execution, late materialization, delta-store compaction, workload trade-offs, and failure modes (`00-theory/database-concepts/columnar-storage.md:9-61,79-97`). | Set to intermediate: the lesson compares multiple storage/execution mechanisms and their workload trade-offs. |
+| P1-THEORY-04-F15 | `/theory/data-structures/ring-buffers-and-gorilla-compression/` | 5 | P1 | Evidence shows ring buffer `level_badges_shown: ["beginner"]` immediately before spatial indexing (`prev_next_links` for ring points next to spatial; spatial has no next). Registry emits sorted files and `PrevNext.tsx:22-26,50-64` uses that order. The ring lesson's source spans Disruptor concurrency and Gorilla encoding (`00-theory/data-structures/ring-buffers-and-gorilla-compression.md:87-171`). | Put the intermediate spatial-indexing overview before the advanced ring-buffer/Gorilla lesson; keep ring/Gorilla after prerequisite concurrency and time-series basics if those lessons are available in the full sequence. |
+
+## Level proposals
+
+| Page | Level now | Proposed level | Reason |
+|---|---|---|---|
+| `/theory/data-structures/ring-buffers-and-gorilla-compression/` | beginner | advanced | Combines low-level concurrency/cache behavior, Disruptor sequencing, and a compression algorithm with production-oriented depth. |
+| `/theory/data-structures/spatial-and-multidimensional-indexing/` | beginner | intermediate | Compares several spatial indexing methods and their trade-offs for standard system-design use cases. |
+| `/theory/database-concepts/` | beginner (12 item badges) | beginner (index, no lesson level) | This is a concise navigation page, not a lesson; its badges classify the listed articles. |
+| `/theory/database-concepts/acid-properties/` | beginner | beginner | Defines core transaction properties and gives small examples before introducing trade-offs. |
+| `/theory/database-concepts/aries-recovery-algorithm/` | beginner | advanced | Requires log/recovery concepts and explains the three-pass recovery algorithm and checkpointing. |
+| `/theory/database-concepts/b-plus-tree-indexing-and-latch-crabbing/` | beginner | advanced | Combines index page internals with concurrent latch protocols and deadlock concerns. |
+| `/theory/database-concepts/change-data-capture/` | beginner | advanced | Assumes WAL/replication concepts and addresses production pipeline failure modes and operational controls. |
+| `/theory/database-concepts/columnar-storage/` | beginner | intermediate | Explains multiple storage and query execution techniques and compares workload trade-offs. |
+
+## Not checked
+
+- Round B's independent checks and Round C's spot check have not been run; they are pending per the task header.
+- No listed page was unreachable in the supplied live crawl (`http_status: 200`, `load_error: null` for all eight page records).
+- Link results are limited to the supplied crawl: the records show no GitHub or external links and empty `broken_or_blocked_links` arrays. I did not make a second independent browser pass or repeat the external link check.

@@ -1,0 +1,484 @@
+{
+ "task": "P1-REVEAL-07",
+ "method": "Playwright Chromium rendered crawl of the live site on 2026-12-05 from the owner's Linux laptop. Waited for network idle and for Mermaid code blocks to render (max 8 s). Desktop 1280x900, then 390x844 for overflow. External links checked with HEAD then GET, 2 requests per second per host, one attempt. 403/429 from external hosts may be bot blocking, not dead links.",
+ "pages": [
+  {
+   "path": "/reveal/solution/hld/collaborative-doc-editor/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/reveal/solution/hld/collaborative-doc-editor/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "🏆 Coach Answer: Collaborative Document Editor — HLD"
+   ],
+   "h1_count": 1,
+   "words_in_main": 187,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "Phase 1 — Requirements (5 min)"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 1,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/reveal/solution/hld/content-moderation-platform/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/reveal/solution/hld/content-moderation-platform/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "🏆 Coach Answer: Content Moderation Platform — HLD"
+   ],
+   "h1_count": 1,
+   "words_in_main": 232,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "Phase 1 — Requirements (6 min)"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 1,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/reveal/solution/hld/content-moderation/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/reveal/solution/hld/content-moderation/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "🏆 Coach Answer: Content Moderation — HLD"
+   ],
+   "h1_count": 1,
+   "words_in_main": 197,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 1,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/reveal/solution/hld/distributed-cache/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/reveal/solution/hld/distributed-cache/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "🏆 Coach Answer: Distributed Cache — HLD"
+   ],
+   "h1_count": 1,
+   "words_in_main": 180,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "Phase 1 — Requirements (5 min)"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 1,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/reveal/solution/hld/job-scheduler/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/reveal/solution/hld/job-scheduler/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "🏆 Coach Answer: Job Scheduler — HLD"
+   ],
+   "h1_count": 1,
+   "words_in_main": 93,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 1,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/reveal/solution/hld/live-comments/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/reveal/solution/hld/live-comments/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "🏆 Coach Answer: Live Comments — HLD"
+   ],
+   "h1_count": 1,
+   "words_in_main": 146,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 1,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/reveal/solution/hld/metrics-monitoring/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/reveal/solution/hld/metrics-monitoring/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "🏆 Coach Answer: Metrics Monitoring — HLD"
+   ],
+   "h1_count": 1,
+   "words_in_main": 93,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 1,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/reveal/solution/hld/news-feed/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/reveal/solution/hld/news-feed/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "🏆 Coach Answer: News Feed / Aggregated Feed — HLD"
+   ],
+   "h1_count": 1,
+   "words_in_main": 276,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "Phase 1 — Requirements (5 min)"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 1,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/reveal/solution/hld/online-auction/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/reveal/solution/hld/online-auction/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "🏆 Coach Answer: Online Auction — HLD"
+   ],
+   "h1_count": 1,
+   "words_in_main": 146,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 1,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/reveal/solution/hld/payment-system/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/reveal/solution/hld/payment-system/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "🏆 Coach Answer: Payment System — HLD"
+   ],
+   "h1_count": 1,
+   "words_in_main": 93,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 1,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/reveal/solution/hld/price-tracking-service/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/reveal/solution/hld/price-tracking-service/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "🏆 Coach Answer: Price Tracking Service — HLD"
+   ],
+   "h1_count": 1,
+   "words_in_main": 148,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 1,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/reveal/solution/hld/quick-commerce-delivery/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/reveal/solution/hld/quick-commerce-delivery/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "🏆 Coach Answer: Quick Commerce Delivery — HLD"
+   ],
+   "h1_count": 1,
+   "words_in_main": 259,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "Phase 1 — Requirements (5 min)"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 1,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  }
+ ]
+}

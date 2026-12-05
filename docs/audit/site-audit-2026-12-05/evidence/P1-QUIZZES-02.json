@@ -1,0 +1,407 @@
+{
+ "task": "P1-QUIZZES-02",
+ "method": "Playwright Chromium rendered crawl of the live site on 2026-12-05 from the owner's Linux laptop. Waited for network idle and for Mermaid code blocks to render (max 8 s). Desktop 1280x900, then 390x844 for overflow. External links checked with HEAD then GET, 2 requests per second per host, one attempt. 403/429 from external hosts may be bot blocking, not dead links.",
+ "pages": [
+  {
+   "path": "/quizzes/caching-strategies/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/quizzes/caching-strategies/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "📋 Caching Strategies Quiz"
+   ],
+   "h1_count": 1,
+   "words_in_main": 1160,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 2,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/quizzes/database-internals/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/quizzes/database-internals/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "📋 Database Internals Quiz"
+   ],
+   "h1_count": 1,
+   "words_in_main": 1550,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 2,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/quizzes/design-patterns/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/quizzes/design-patterns/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "📋 Design Patterns Quiz"
+   ],
+   "h1_count": 1,
+   "words_in_main": 2591,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [
+    "```java\npublic class DatabaseConnection {\n    private static DatabaseConnection instance;\n    privat",
+    "```java\npublic interface PaymentStrategy {\n    void pay(int amount);\n}\npublic class CreditCardPaymen",
+    "```java\npublic interface Coffee {\n    double getCost();\n    String getDescription();\n}\npublic class ",
+    "```java\npublic interface Subject {\n    void attach(Observer o);\n    void detach(Observer o);\n    voi",
+    "```java\npublic abstract class DocumentFactory {\n    public abstract Document createDocument();\n}\npub",
+    "```java\npublic class Computer {\n    private String cpu;\n    private String ram;\n    private String s",
+    "```java\npublic interface Command {\n    void execute();\n    void undo();\n}\npublic class LightOnComman",
+    "```java\npublic interface Handler {\n    void setNext(Handler handler);\n    void handle(Request reques",
+    "```java\npublic interface State {\n    void insertCoin(VendingMachine context);\n    void selectItem(Ve",
+    "```java\npublic class LegacyRectangle {\n    public void draw(int x1, int y1, int x2, int y2) { /* leg"
+   ],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 2,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/quizzes/distributed-storage-consensus/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/quizzes/distributed-storage-consensus/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "📋 Distributed Storage Consensus Quiz"
+   ],
+   "h1_count": 1,
+   "words_in_main": 1845,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 2,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/quizzes/distributed-systems-core/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/quizzes/distributed-systems-core/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "📋 Distributed Systems Core Quiz"
+   ],
+   "h1_count": 1,
+   "words_in_main": 2501,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 2,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/quizzes/dynamic-programming/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/quizzes/dynamic-programming/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "📋 Dynamic Programming Quiz"
+   ],
+   "h1_count": 1,
+   "words_in_main": 1085,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 2,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/quizzes/genai-system-design/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/quizzes/genai-system-design/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "📋 Genai System Design Quiz"
+   ],
+   "h1_count": 1,
+   "words_in_main": 1596,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 2,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/quizzes/graph-algorithms/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/quizzes/graph-algorithms/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "📋 Graph Algorithms Quiz"
+   ],
+   "h1_count": 1,
+   "words_in_main": 1058,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 2,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/quizzes/greedy/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/quizzes/greedy/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "📋 Greedy Quiz"
+   ],
+   "h1_count": 1,
+   "words_in_main": 1287,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 2,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/quizzes/heap-priority-queue/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/quizzes/heap-priority-queue/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "📋 Heap Priority Queue Quiz"
+   ],
+   "h1_count": 1,
+   "words_in_main": 1314,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 2,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  }
+ ]
+}

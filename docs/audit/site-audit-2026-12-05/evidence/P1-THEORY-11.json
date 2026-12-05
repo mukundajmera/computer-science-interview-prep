@@ -1,0 +1,388 @@
+{
+ "task": "P1-THEORY-11",
+ "method": "Playwright Chromium rendered crawl of the live site on 2026-12-05 from the owner's Linux laptop. Waited for network idle and for Mermaid code blocks to render (max 8 s). Desktop 1280x900, then 390x844 for overflow. External links checked with HEAD then GET, 2 requests per second per host, one attempt. 403/429 from external hosts may be bot blocking, not dead links.",
+ "pages": [
+  {
+   "path": "/theory/system-design-fundamentals/flp-impossibility/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/theory/system-design-fundamentals/flp-impossibility/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Flp Impossibility",
+   "h1": [
+    "Flp Impossibility",
+    "FLP Impossibility Result & Distributed Consensus Foundations#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 1050,
+   "level_badges_shown": [
+    "beginner"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Distributed Snapshots Chandy Lamport",
+    "Next article: Horizontal Vs Vertical Scaling"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 1,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 31,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/theory/system-design-fundamentals/horizontal-vs-vertical-scaling/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/theory/system-design-fundamentals/horizontal-vs-vertical-scaling/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Horizontal Vs Vertical Scaling",
+   "h1": [
+    "Horizontal Vs Vertical Scaling",
+    "Horizontal vs Vertical Scaling#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 958,
+   "level_badges_shown": [
+    "beginner"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Flp Impossibility",
+    "Next article: Lambda Vs Kappa Architecture"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 1,
+   "headings_with_no_body": [
+    "🏗️ Practical Implementation#",
+    "🎯 Interview Questions#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 45,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/theory/system-design-fundamentals/lambda-vs-kappa-architecture/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/theory/system-design-fundamentals/lambda-vs-kappa-architecture/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Lambda Vs Kappa Architecture",
+   "h1": [
+    "Lambda Vs Kappa Architecture",
+    "Lambda vs. Kappa Architecture#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 1534,
+   "level_badges_shown": [
+    "beginner"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Horizontal Vs Vertical Scaling",
+    "Next article: Memory Models And Cache Coherence"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 1,
+   "headings_with_no_body": [
+    "📚 Theory#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 33,
+    "github_repo": 2,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Watermarks & Event Time -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/stream-processing/watermarks-and-event-time.md",
+    "Exactly-Once Semantics -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/stream-processing/exactly-once-semantics.md"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/theory/system-design-fundamentals/memory-models-and-cache-coherence/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/theory/system-design-fundamentals/memory-models-and-cache-coherence/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Memory Models And Cache Coherence",
+   "h1": [
+    "Memory Models And Cache Coherence",
+    "Hardware Memory Models, Cache Coherence, and Non-Blocking Concurrency#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 1207,
+   "level_badges_shown": [
+    "beginner"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Lambda Vs Kappa Architecture",
+    "Next article: Monolith Vs Microservices"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [
+    "4. Code Parity: Cache Line Padding & Isolation#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 39,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/theory/system-design-fundamentals/monolith-vs-microservices/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/theory/system-design-fundamentals/monolith-vs-microservices/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Monolith Vs Microservices",
+   "h1": [
+    "Monolith Vs Microservices",
+    "Monolith vs Microservices#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 1212,
+   "level_badges_shown": [
+    "beginner"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Memory Models And Cache Coherence",
+    "Next article: Pacelc Theorem"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 4,
+   "headings_with_no_body": [
+    "🎯 When to Use Each#",
+    "🔴 Microservices Challenges#",
+    "🎯 Interview Questions#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 58,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/theory/system-design-fundamentals/pacelc-theorem/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/theory/system-design-fundamentals/pacelc-theorem/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Pacelc Theorem",
+   "h1": [
+    "Pacelc Theorem",
+    "PACELC Theorem#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 1320,
+   "level_badges_shown": [
+    "beginner"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Monolith Vs Microservices",
+    "Next article: Stateless Vs Stateful"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 29,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/theory/system-design-fundamentals/stateless-vs-stateful/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/theory/system-design-fundamentals/stateless-vs-stateful/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Stateless Vs Stateful",
+   "h1": [
+    "Stateless Vs Stateful",
+    "Stateless vs Stateful Services#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 1634,
+   "level_badges_shown": [
+    "beginner"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Pacelc Theorem",
+    "Next article: Sync Vs Async"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [
+    "🔧 Making Services Stateless#",
+    "🎯 Interview Questions#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 56,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/theory/system-design-fundamentals/sync-vs-async/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/theory/system-design-fundamentals/sync-vs-async/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Sync Vs Async",
+   "h1": [
+    "Sync Vs Async",
+    "Synchronous vs Asynchronous Communication#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 1390,
+   "level_badges_shown": [
+    "beginner"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Stateless Vs Stateful",
+    "Next article: System Design Interview Delivery Framework"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 1,
+   "headings_with_no_body": [
+    "Synchronous - Request-Response#",
+    "🎯 When to Use Each#",
+    "🔧 Implementation Patterns#",
+    "🎯 Interview Questions#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 56,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  }
+ ]
+}

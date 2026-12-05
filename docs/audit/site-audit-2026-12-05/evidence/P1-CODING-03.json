@@ -1,0 +1,432 @@
+{
+ "task": "P1-CODING-03",
+ "method": "Playwright Chromium rendered crawl of the live site on 2026-12-05 from the owner's Linux laptop. Waited for network idle and for Mermaid code blocks to render (max 8 s). Desktop 1280x900, then 390x844 for overflow. External links checked with HEAD then GET, 2 requests per second per host, one attempt. 403/429 from external hosts may be bot blocking, not dead links.",
+ "pages": [
+  {
+   "path": "/coding/16-matrices/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/coding/16-matrices/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "16 Matrices",
+   "h1": [
+    "16 Matrices",
+    "Pattern 16: Matrices#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 233,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: 15 Prefix Sum",
+    "Next article: 17 Union Find"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 1,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 11,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/coding/17-union-find/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/coding/17-union-find/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "17 Union Find",
+   "h1": [
+    "17 Union Find",
+    "Pattern 17: Union-Find (Disjoint Set)#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 167,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: 16 Matrices",
+    "Next article: Backtracking"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 1,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 7,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/coding/backtracking/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/coding/backtracking/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Backtracking",
+   "h1": [
+    "Backtracking",
+    "Backtracking Pattern Pack#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 708,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: 17 Union Find",
+    "Next article: Bfs Dfs"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 27,
+    "github_repo": 10,
+    "external": 0
+   },
+   "github_link_samples": [
+    "01-overview.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/05-coding-problems/backtracking/01-overview.md",
+    "02-subsets.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/05-coding-problems/backtracking/02-subsets.md",
+    "03-permutations.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/05-coding-problems/backtracking/03-permutations.md",
+    "04-combination-sum.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/05-coding-problems/backtracking/04-combination-sum.md",
+    "05-word-search.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/05-coding-problems/backtracking/05-word-search.md",
+    "06-palindrome-partitioning.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/05-coding-problems/backtracking/06-palindrome-partitioning.md",
+    "07-n-queens.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/05-coding-problems/backtracking/07-n-queens.md",
+    "08-sudoku-solver.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/05-coding-problems/backtracking/08-sudoku-solver.md",
+    "Backtracking Flashcards -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/flashcards/backtracking.md",
+    "Coach Answer: Coding Backtracking -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/solutions/coding-backtracking.md"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/coding/bfs-dfs/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/coding/bfs-dfs/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Bfs Dfs",
+   "h1": [
+    "Bfs Dfs",
+    "BFS / DFS Pattern Pack#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 741,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Backtracking",
+    "Next article: Binary Search"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 29,
+    "github_repo": 10,
+    "external": 0
+   },
+   "github_link_samples": [
+    "01-overview.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/05-coding-problems/bfs-dfs/01-overview.md",
+    "02-binary-tree-level-order-traversal.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/05-coding-problems/bfs-dfs/02-binary-tree-level-order-traversal.md",
+    "03-number-of-islands.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/05-coding-problems/bfs-dfs/03-number-of-islands.md",
+    "04-clone-graph.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/05-coding-problems/bfs-dfs/04-clone-graph.md",
+    "05-rotting-oranges.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/05-coding-problems/bfs-dfs/05-rotting-oranges.md",
+    "06-course-schedule.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/05-coding-problems/bfs-dfs/06-course-schedule.md",
+    "07-word-ladder.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/05-coding-problems/bfs-dfs/07-word-ladder.md",
+    "08-pacific-atlantic-water-flow.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/05-coding-problems/bfs-dfs/08-pacific-atlantic-water-flow.md",
+    "BFS/DFS Flashcards -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/flashcards/bfs-dfs.md",
+    "Coach Answer: Coding BFS/DFS -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/solutions/coding-bfs-dfs.md"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/coding/binary-search/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/coding/binary-search/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Binary Search",
+   "h1": [
+    "Binary Search",
+    "🔎 Binary Search Pattern Pack#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 483,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Bfs Dfs",
+    "Next article: Dynamic Programming"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 26,
+    "github_repo": 10,
+    "external": 0
+   },
+   "github_link_samples": [
+    "01-overview.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/05-coding-problems/binary-search/01-overview.md",
+    "02-classic-binary-search.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/05-coding-problems/binary-search/02-classic-binary-search.md",
+    "03-first-position-lower-bound.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/05-coding-problems/binary-search/03-first-position-lower-bound.md",
+    "04-search-insert-position.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/05-coding-problems/binary-search/04-search-insert-position.md",
+    "05-search-in-rotated-sorted-array.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/05-coding-problems/binary-search/05-search-in-rotated-sorted-array.md",
+    "06-find-minimum-in-rotated-sorted-array.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/05-coding-problems/binary-search/06-find-minimum-in-rotated-sorted-array.md",
+    "07-koko-eating-bananas.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/05-coding-problems/binary-search/07-koko-eating-bananas.md",
+    "08-search-a-2d-matrix.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/05-coding-problems/binary-search/08-search-a-2d-matrix.md",
+    "Binary Search Flashcards -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/flashcards/binary-search.md",
+    "Coach Answer: Coding Binary Search -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/solutions/coding-binary-search.md"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/coding/dynamic-programming/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/coding/dynamic-programming/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Dynamic Programming",
+   "h1": [
+    "Dynamic Programming",
+    "Dynamic Programming Pattern Pack#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 641,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Binary Search",
+    "Next article: Greedy"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 28,
+    "github_repo": 10,
+    "external": 0
+   },
+   "github_link_samples": [
+    "01-overview.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/05-coding-problems/dynamic-programming/01-overview.md",
+    "02-climbing-stairs.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/05-coding-problems/dynamic-programming/02-climbing-stairs.md",
+    "03-house-robber.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/05-coding-problems/dynamic-programming/03-house-robber.md",
+    "04-coin-change.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/05-coding-problems/dynamic-programming/04-coin-change.md",
+    "05-longest-increasing-subsequence.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/05-coding-problems/dynamic-programming/05-longest-increasing-subsequence.md",
+    "06-longest-common-subsequence.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/05-coding-problems/dynamic-programming/06-longest-common-subsequence.md",
+    "07-word-break.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/05-coding-problems/dynamic-programming/07-word-break.md",
+    "08-unique-paths.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/05-coding-problems/dynamic-programming/08-unique-paths.md",
+    "Dynamic Programming Flashcards -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/flashcards/dynamic-programming.md",
+    "Coach Answer: Coding Dynamic Programming -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/solutions/coding-dynamic-programming.md"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/coding/greedy/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/coding/greedy/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Greedy",
+   "h1": [
+    "Greedy",
+    "Greedy Pattern Pack#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 758,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Dynamic Programming",
+    "Next article: Heap Priority Queue"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 30,
+    "github_repo": 10,
+    "external": 0
+   },
+   "github_link_samples": [
+    "01-overview.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/05-coding-problems/greedy/01-overview.md",
+    "02-activity-selection.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/05-coding-problems/greedy/02-activity-selection.md",
+    "03-non-overlapping-intervals.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/05-coding-problems/greedy/03-non-overlapping-intervals.md",
+    "04-jump-game.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/05-coding-problems/greedy/04-jump-game.md",
+    "05-gas-station.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/05-coding-problems/greedy/05-gas-station.md",
+    "06-partition-labels.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/05-coding-problems/greedy/06-partition-labels.md",
+    "07-best-time-to-buy-sell-stock.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/05-coding-problems/greedy/07-best-time-to-buy-sell-stock.md",
+    "08-minimum-arrows-burst-balloons.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/05-coding-problems/greedy/08-minimum-arrows-burst-balloons.md",
+    "Greedy Flashcards -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/flashcards/greedy.md",
+    "Coach Answer: Coding Greedy -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/solutions/coding-greedy.md"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/coding/heap-priority-queue/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/coding/heap-priority-queue/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Heap Priority Queue",
+   "h1": [
+    "Heap Priority Queue",
+    "Heap / Priority Queue Pattern Pack#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 866,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Greedy",
+    "Next article: Sliding Window"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 30,
+    "github_repo": 10,
+    "external": 0
+   },
+   "github_link_samples": [
+    "01-overview.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/05-coding-problems/heap-priority-queue/01-overview.md",
+    "02-top-k-frequent-elements.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/05-coding-problems/heap-priority-queue/02-top-k-frequent-elements.md",
+    "03-kth-largest-element.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/05-coding-problems/heap-priority-queue/03-kth-largest-element.md",
+    "04-merge-k-sorted-lists.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/05-coding-problems/heap-priority-queue/04-merge-k-sorted-lists.md",
+    "05-find-median-from-data-stream.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/05-coding-problems/heap-priority-queue/05-find-median-from-data-stream.md",
+    "06-task-scheduler.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/05-coding-problems/heap-priority-queue/06-task-scheduler.md",
+    "07-reorganize-string.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/05-coding-problems/heap-priority-queue/07-reorganize-string.md",
+    "08-k-closest-points.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/05-coding-problems/heap-priority-queue/08-k-closest-points.md",
+    "Heap / Priority Queue Flashcards -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/flashcards/heap-priority-queue.md",
+    "Coach Answer: Coding Heap / Priority Queue -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/solutions/coding-heap-priority-queue.md"
+   ],
+   "broken_or_blocked_links": []
+  }
+ ]
+}

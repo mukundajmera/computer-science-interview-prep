@@ -1,0 +1,516 @@
+{
+ "task": "P1-HLD-05",
+ "method": "Playwright Chromium rendered crawl of the live site on 2026-12-05 from the owner's Linux laptop. Waited for network idle and for Mermaid code blocks to render (max 8 s). Desktop 1280x900, then 390x844 for overflow. External links checked with HEAD then GET, 2 requests per second per host, one attempt. 403/429 from external hosts may be bot blocking, not dead links.",
+ "pages": [
+  {
+   "path": "/hld/news-feed/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld/news-feed/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "News Feed",
+   "h1": [
+    "News Feed",
+    "News Feed / Timeline System#",
+    "News Feed System Design#",
+    "Design Approach for News Feed System#",
+    "News Feed — Interview Scoring Rubric#",
+    "News Feed - Common Interview Pitfalls#",
+    "News Feed - Follow-Up Questions#",
+    "News Feed — System Comparison#",
+    "News Feed - Strong Answer Outline (Time-Boxed)#"
+   ],
+   "h1_count": 9,
+   "words_in_main": 4845,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Nearby Friends",
+    "Next article: Notification Service"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 5,
+   "headings_with_no_body": [
+    "Requirements and Constraints#",
+    "High-Level Design Outline#",
+    "Requirements and Constraints#",
+    "Back-of-envelope Estimation#",
+    "API Contracts#",
+    "Data Model#",
+    "Sequence Diagrams#",
+    "Trade-offs#",
+    "1. Requirements Clarification#",
+    "2. Back-of-the-Envelope Estimation#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 327,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld/notification-service/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld/notification-service/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Notification Service",
+   "h1": [
+    "Notification Service",
+    "Notification Service#",
+    "Notification Service System Design#",
+    "Design Approach for Notification Service#",
+    "Notification Service — Interview Scoring Rubric#",
+    "Notification Service — Common Interview Pitfalls#",
+    "Notification Service — Follow-Up Questions#",
+    "Notification Service — System Comparison#",
+    "Notification Service — Model Answer (Time-Boxed)#"
+   ],
+   "h1_count": 9,
+   "words_in_main": 13207,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: News Feed",
+    "Next article: Online Auction"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 4,
+   "headings_with_no_body": [
+    "Requirements and Constraints#",
+    "Back-of-envelope Estimation#",
+    "API Contracts#",
+    "Data Model#",
+    "Detailed Architecture Sections#",
+    "Sequence Diagrams#",
+    "Trade-offs#",
+    "1. Requirements Clarification#",
+    "2. Back-of-the-Envelope Estimation#",
+    "3. API Design#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 1
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 450,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "diagrams/ -> https://github.com/mukundajmera/computer-science-interview-prep/tree/main/04-hld-projects/notification-service/diagrams"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld/online-auction/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld/online-auction/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Online Auction",
+   "h1": [
+    "Online Auction",
+    "Online Auction System#",
+    "Online Auction System - Design#",
+    "Online Auction System - Approach#",
+    "Online Auction System - Interview Scoring Rubric#",
+    "Online Auction System - Common Pitfalls#",
+    "Online Auction System — Follow-Up Questions#",
+    "Online Auction System - Design Option Comparison#",
+    "Online Auction System - Strong Answer#"
+   ],
+   "h1_count": 9,
+   "words_in_main": 5901,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Notification Service",
+    "Next article: Pastebin"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "Requirements and Constraints#",
+    "1. Requirements and constraints#",
+    "8. Observability, rollout, and rollback#",
+    "Beginner vs Staff#",
+    "Beginner vs Staff#",
+    "Mid-level questions#",
+    "Senior-level questions#",
+    "Staff-level questions#",
+    "Beginner vs Staff#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 191,
+    "github_repo": 2,
+    "external": 0
+   },
+   "github_link_samples": [
+    "solutions/hld-online-auction.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/solutions/hld-online-auction.md",
+    "Architecture Diagram -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/04-hld-projects/online-auction/diagrams/architecture.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld/pastebin/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld/pastebin/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Pastebin",
+   "h1": [
+    "Pastebin",
+    "Pastebin#",
+    "📋 Pastebin Design#",
+    "Pastebin — Approach & Framework#",
+    "Pastebin — Interview Scoring Rubric#",
+    "Pastebin - Common Pitfalls#",
+    "Pastebin - Follow-Up Questions#",
+    "Pastebin - Comparison#",
+    "Pastebin — Model Answer (Time-Boxed)#"
+   ],
+   "h1_count": 9,
+   "words_in_main": 4943,
+   "level_badges_shown": [
+    "beginner"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Online Auction",
+    "Next article: Payment System"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "Requirements and Constraints#",
+    "High-Level Design Outline#",
+    "1. 📝 Requirements and Constraints#",
+    "2. 📊 Back-of-Envelope Estimation (Only What Changes Design)#",
+    "3. 🔌 API / System Interface#",
+    "4. 🗄️ Core Entities and Data Model#",
+    "5. 🏗️ High-Level Architecture#",
+    "6. 🔍 Deep Dives (Pick 1-2)#",
+    "3. Key Design Decisions#",
+    "Performance Bands#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 244,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld/payment-system/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld/payment-system/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Payment System",
+   "h1": [
+    "Payment System",
+    "Payment System#",
+    "Payment System — Design#",
+    "Design Approach for Payment System#",
+    "Payment System — Interview Scoring Rubric#",
+    "Payment System — Common Pitfalls#",
+    "Payment System — Follow-Up Questions#",
+    "Payment System — Comparison Notes#",
+    "Payment System — Strong Answer Outline (Time-Boxed)#"
+   ],
+   "h1_count": 9,
+   "words_in_main": 5020,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Pastebin",
+    "Next article: Price Tracking Service"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "Requirements and constraints#",
+    "1. Requirements and Constraints#",
+    "7. Rollout, observability, and rollback#",
+    "Beginner vs Staff#",
+    "Beginner vs Staff#",
+    "Beginner vs Staff#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 1
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 163,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "architecture.mmd -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/04-hld-projects/payment-system/diagrams/architecture.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld/price-tracking-service/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld/price-tracking-service/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Price Tracking Service",
+   "h1": [
+    "Price Tracking Service",
+    "Price Tracking Service#",
+    "Price Tracking Service - Design#",
+    "Price Tracking Service - Approach#",
+    "Price Tracking Service - Interview Scoring Rubric#",
+    "Price Tracking Service - Common Pitfalls#",
+    "Price Tracking Service — Follow-Up Questions#",
+    "Price Tracking Service - Design Option Comparison#",
+    "Price Tracking Service - Strong Answer#"
+   ],
+   "h1_count": 9,
+   "words_in_main": 5915,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Payment System",
+    "Next article: Proximity Service Yelp"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "Requirements and Constraints#",
+    "1. Requirements and Constraints#",
+    "6. Critical paths#",
+    "7. Deep dives#",
+    "8. Rollout, observability, and rollback#",
+    "Beginner vs Staff#",
+    "Beginner vs Staff#",
+    "Mid-level questions#",
+    "Senior-level questions#",
+    "Staff-level questions#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 198,
+    "github_repo": 2,
+    "external": 0
+   },
+   "github_link_samples": [
+    "solutions/hld-price-tracking-service.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/solutions/hld-price-tracking-service.md",
+    "Architecture Diagram -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/04-hld-projects/price-tracking-service/diagrams/architecture.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld/proximity-service-yelp/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld/proximity-service-yelp/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Proximity Service Yelp",
+   "h1": [
+    "Proximity Service Yelp",
+    "Proximity Service - Problem Statement#",
+    "📋 Proximity Service - High Level Design#",
+    "Proximity Service - Approach & Trade-offs#",
+    "Proximity Service - Interview Scoring Rubric#",
+    "Proximity Service - Common Pitfalls#",
+    "Proximity Service - Follow-Up Questions#",
+    "Proximity Service - Comparison of Geospatial Indexing#",
+    "Proximity Service - Strong Answer Guide#"
+   ],
+   "h1_count": 9,
+   "words_in_main": 4979,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Price Tracking Service",
+    "Next article: Quick Commerce Delivery"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "1. 📝 Requirements and Constraints#",
+    "2. 📊 Back-of-Envelope Estimation (Only What Changes Design)#",
+    "3. 🔌 API / System Interface#",
+    "4. 🗄️ Core Entities and Data Model#",
+    "6. 🔍 Deep Dives#",
+    "Beginner vs Staff#",
+    "Beginner vs Staff#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 204,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Architecture Diagram (Mermaid source) -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/04-hld-projects/proximity-service-yelp/diagrams/architecture.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld/quick-commerce-delivery/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld/quick-commerce-delivery/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Quick Commerce Delivery",
+   "h1": [
+    "Quick Commerce Delivery",
+    "Quick Commerce Delivery Platform#",
+    "Quick Commerce Delivery - Design#",
+    "Quick Commerce Delivery - Approach#",
+    "Quick Commerce Delivery — Interview Scoring Rubric#",
+    "Quick Commerce Delivery — Common Interview Pitfalls#",
+    "Quick Commerce Delivery — Follow-Up Questions#",
+    "Quick Commerce Delivery — System Comparison#",
+    "Quick Commerce Delivery — Model Answer (Time-Boxed)#"
+   ],
+   "h1_count": 9,
+   "words_in_main": 5448,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Proximity Service Yelp",
+    "Next article: Realtime Gaming Leaderboard"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 1,
+   "headings_with_no_body": [
+    "Requirements and Constraints#",
+    "High-Level Design Outline#",
+    "1. 📝 Requirements and Constraints#",
+    "2. 📊 Back-of-Envelope Estimation#",
+    "3. 🔌 API / System Interface#",
+    "4. 🗄️ Core Entities and Data Model#",
+    "5. 🏗️ High-Level Architecture#",
+    "6. 🔍 Deep Dives#",
+    "4. Build Two Distinct Paths#",
+    "Beginner vs Staff#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 241,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "architecture.mmd -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/04-hld-projects/quick-commerce-delivery/diagrams/architecture.mmd"
+   ],
+   "broken_or_blocked_links": []
+  }
+ ]
+}

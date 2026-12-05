@@ -1,0 +1,342 @@
+{
+ "task": "P1-RESOURCES-06",
+ "method": "Playwright Chromium rendered crawl of the live site on 2026-12-05 from the owner's Linux laptop. Waited for network idle and for Mermaid code blocks to render (max 8 s). Desktop 1280x900, then 390x844 for overflow. External links checked with HEAD then GET, 2 requests per second per host, one attempt. 403/429 from external hosts may be bot blocking, not dead links.",
+ "pages": [
+  {
+   "path": "/resources/templates/lld-template/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/resources/templates/lld-template/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "Lld Template",
+    "📝 LLD Practice Template"
+   ],
+   "h1_count": 2,
+   "words_in_main": 357,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "1. 📝 Requirements Clarification",
+    "3. 🔗 Relationships",
+    "5. 📐 Class Design",
+    "7. ⚡ Optimizations",
+    "10. 🔄 Self-Review"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 3,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/resources/templates/practice-genai-hld/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/resources/templates/practice-genai-hld/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "Practice Genai Hld",
+    "🎯 GenAI HLD Interview Practice Template"
+   ],
+   "h1_count": 2,
+   "words_in_main": 626,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 6,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/resources/templates/practice-hld-core-concepts/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/resources/templates/practice-hld-core-concepts/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "Practice Hld Core Concepts",
+    "HLD Core Concepts Practice Template"
+   ],
+   "h1_count": 2,
+   "words_in_main": 389,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "Fill-in worksheet"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 8,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/resources/templates/practice-hld/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/resources/templates/practice-hld/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "Practice Hld",
+    "🎯 HLD Interview Practice Template"
+   ],
+   "h1_count": 2,
+   "words_in_main": 560,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 8,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/resources/templates/practice-lld/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/resources/templates/practice-lld/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "Practice Lld",
+    "🎯 LLD Interview Practice Template"
+   ],
+   "h1_count": 2,
+   "words_in_main": 528,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 8,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/resources/templates/practice-salary-negotiation/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/resources/templates/practice-salary-negotiation/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "Practice Salary Negotiation",
+    "🎯 Salary Negotiation Practice Template"
+   ],
+   "h1_count": 2,
+   "words_in_main": 459,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "✅ Self-Review Checklist"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 7,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Salary Negotiation Flashcards -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/flashcards/salary-negotiation.md"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/resources/templates/salary-negotiation-mock-scorecard/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/resources/templates/salary-negotiation-mock-scorecard/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "Salary Negotiation Mock Scorecard",
+    "🧾 Salary Negotiation Mock Scorecard"
+   ],
+   "h1_count": 2,
+   "words_in_main": 198,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "Debrief Notes"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 6,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Salary Negotiation Flashcards -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/flashcards/salary-negotiation.md"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/resources/templates/topic-review-rubric/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/resources/templates/topic-review-rubric/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "Topic Review Rubric",
+    "Topic Review Rubric"
+   ],
+   "h1_count": 2,
+   "words_in_main": 105,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 3,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  }
+ ]
+}

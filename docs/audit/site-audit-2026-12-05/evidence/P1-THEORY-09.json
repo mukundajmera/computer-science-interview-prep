@@ -1,0 +1,373 @@
+{
+ "task": "P1-THEORY-09",
+ "method": "Playwright Chromium rendered crawl of the live site on 2026-12-05 from the owner's Linux laptop. Waited for network idle and for Mermaid code blocks to render (max 8 s). Desktop 1280x900, then 390x844 for overflow. External links checked with HEAD then GET, 2 requests per second per host, one attempt. 403/429 from external hosts may be bot blocking, not dead links.",
+ "pages": [
+  {
+   "path": "/theory/oop-principles/encapsulation-abstraction/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/theory/oop-principles/encapsulation-abstraction/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Encapsulation Abstraction",
+   "h1": [
+    "Encapsulation Abstraction",
+    "Encapsulation & Abstraction#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 913,
+   "level_badges_shown": [
+    "beginner"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Dry Kiss Yagni",
+    "Next article: Solid Principles"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [
+    "📚 Standard Library Abstraction Examples#",
+    "🔒 Access Modifiers & Scoping Conventions#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 42,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/theory/oop-principles/solid-principles/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/theory/oop-principles/solid-principles/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Solid Principles",
+   "h1": [
+    "Solid Principles",
+    "SOLID Principles#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 1988,
+   "level_badges_shown": [
+    "beginner"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Encapsulation Abstraction"
+   ],
+   "has_previous": true,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 5,
+   "headings_with_no_body": [
+    "Interview Lens#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 70,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/theory/security-and-auth/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/theory/security-and-auth/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "Security And Auth"
+   ],
+   "h1_count": 1,
+   "words_in_main": 37,
+   "level_badges_shown": [
+    "beginner"
+   ],
+   "level_badge_count": 5,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 7,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/theory/security-and-auth/application-security-and-threat-modeling/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/theory/security-and-auth/application-security-and-threat-modeling/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Application Security And Threat Modeling",
+   "h1": [
+    "Application Security And Threat Modeling",
+    "Application Security, Threat Modeling & Defensive Engineering#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 1394,
+   "level_badges_shown": [
+    "beginner"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Next article: Authentication Sessions And Jwts"
+   ],
+   "has_previous": false,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 3,
+   "headings_with_no_body": [
+    "1. Threat Modeling Frameworks#",
+    "2. OWASP Top 10 Engineering Defenses#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 2
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 34,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/theory/security-and-auth/authentication-sessions-and-jwts/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/theory/security-and-auth/authentication-sessions-and-jwts/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Authentication Sessions And Jwts",
+   "h1": [
+    "Authentication Sessions And Jwts",
+    "User Authentication, Session State, and Tokens in Distributed Systems#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 1303,
+   "level_badges_shown": [
+    "beginner"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Application Security And Threat Modeling",
+    "Next article: Authorization Rbac Abac Rebac"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [
+    "5. Diagrams#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 34,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/theory/security-and-auth/authorization-rbac-abac-rebac/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/theory/security-and-auth/authorization-rbac-abac-rebac/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Authorization Rbac Abac Rebac",
+   "h1": [
+    "Authorization Rbac Abac Rebac",
+    "Authorization Architectures: RBAC, ABAC, and ReBAC (Google Zanzibar)#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 2240,
+   "level_badges_shown": [
+    "beginner"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Authentication Sessions And Jwts",
+    "Next article: Cryptography Tls And Password Hashing"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 3,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 36,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/theory/security-and-auth/cryptography-tls-and-password-hashing/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/theory/security-and-auth/cryptography-tls-and-password-hashing/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Cryptography Tls And Password Hashing",
+   "h1": [
+    "Cryptography Tls And Password Hashing",
+    "Practical Cryptography, Modern Transport Security, and Credential Storage#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 1004,
+   "level_badges_shown": [
+    "beginner"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Authorization Rbac Abac Rebac",
+    "Next article: Oauth2 And Oidc Protocols"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [
+    "4. Architectural Diagrams#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 36,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/theory/security-and-auth/oauth2-and-oidc-protocols/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/theory/security-and-auth/oauth2-and-oidc-protocols/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Oauth2 And Oidc Protocols",
+   "h1": [
+    "Oauth2 And Oidc Protocols",
+    "Delegated Authorization and Identity Protocols#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 1125,
+   "level_badges_shown": [
+    "beginner"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Cryptography Tls And Password Hashing"
+   ],
+   "has_previous": true,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [
+    "Diagrams#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 33,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  }
+ ]
+}

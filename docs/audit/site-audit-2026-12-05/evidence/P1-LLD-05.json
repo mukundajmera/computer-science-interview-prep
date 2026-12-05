@@ -1,0 +1,452 @@
+{
+ "task": "P1-LLD-05",
+ "method": "Playwright Chromium rendered crawl of the live site on 2026-12-05 from the owner's Linux laptop. Waited for network idle and for Mermaid code blocks to render (max 8 s). Desktop 1280x900, then 390x844 for overflow. External links checked with HEAD then GET, 2 requests per second per host, one attempt. 403/429 from external hosts may be bot blocking, not dead links.",
+ "pages": [
+  {
+   "path": "/lld/lru-cache/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/lld/lru-cache/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Lru Cache",
+   "h1": [
+    "Lru Cache",
+    "LRU Cache#",
+    "Design for LRU Cache#",
+    "Design Approach for LRU Cache#",
+    "Code Walkthrough: LRU Cache#",
+    "Lru Cache - Grading Rubric#",
+    "Lru Cache - Common Interview Pitfalls#",
+    "Lru Cache - Interview Follow-Ups#"
+   ],
+   "h1_count": 8,
+   "words_in_main": 7702,
+   "level_badges_shown": [
+    "beginner"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Logging Framework",
+    "Next article: Market Alert Engine"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [
+    "Algorithm Details#",
+    "Core Classes#",
+    "Key Design Decisions#",
+    "Complexity Analysis#",
+    "Thread Safety (v3)#",
+    "Step 3: Choose Design Patterns#",
+    "Step 4: Design Classes#",
+    "Step 5: Handle Edge Cases#",
+    "Step 6: Optimization Opportunities#",
+    "Step 7: Version Progression#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 238,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Strong answer -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/02-lld-projects/lru-cache/STRONG-ANSWER.md"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/lld/market-alert-engine/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/lld/market-alert-engine/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Market Alert Engine",
+   "h1": [
+    "Market Alert Engine",
+    "Market Alert Engine - Problem Statement#",
+    "Market Alert Engine - Design#",
+    "Market Alert Engine - Approach#",
+    "Market Alert Engine - Code Walkthrough#",
+    "Market Alert Engine - Interview Scoring Rubric#",
+    "Market Alert Engine - Common Pitfalls#",
+    "Market Alert Engine - Follow-Up Questions#"
+   ],
+   "h1_count": 8,
+   "words_in_main": 3860,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Lru Cache",
+    "Next article: Meeting Room Scheduler"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 1,
+   "headings_with_no_body": [
+    "Requirements#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 133,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/lld/meeting-room-scheduler/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/lld/meeting-room-scheduler/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Meeting Room Scheduler",
+   "h1": [
+    "Meeting Room Scheduler",
+    "Meeting Room Scheduler - Problem Statement#",
+    "Meeting Room Scheduler - Design#",
+    "Meeting Room Scheduler - Approach#",
+    "Meeting Room Scheduler - Code Walkthrough#",
+    "Meeting Room Scheduler - Interview Scoring Rubric#",
+    "Meeting Room Scheduler - Common Pitfalls#",
+    "Meeting Room Scheduler - Follow-Up Questions#"
+   ],
+   "h1_count": 8,
+   "words_in_main": 3620,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Market Alert Engine",
+    "Next article: Message Queue"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 127,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "STRONG-ANSWER.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/02-lld-projects/meeting-room-scheduler/STRONG-ANSWER.md"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/lld/message-queue/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/lld/message-queue/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Message Queue",
+   "h1": [
+    "Message Queue",
+    "In-Memory Message Queue - Problem Statement#",
+    "In-Memory Message Queue - Design#",
+    "In-Memory Message Queue - Approach#",
+    "Code Walkthrough: Distributed Message Queue#",
+    "In-Memory Message Queue - Interview Scoring Rubric#",
+    "In-Memory Message Queue - Common Pitfalls#",
+    "Follow-Ups for Distributed Message Queue#"
+   ],
+   "h1_count": 8,
+   "words_in_main": 4268,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Meeting Room Scheduler",
+    "Next article: Movie Ticket Booking"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 139,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/lld/movie-ticket-booking/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/lld/movie-ticket-booking/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Movie Ticket Booking",
+   "h1": [
+    "Movie Ticket Booking",
+    "Movie Ticket Booking System#",
+    "Design for Movie Ticket Booking System#",
+    "Design Approach for Movie Ticket Booking#",
+    "Code Walkthrough: Movie Ticket Booking#",
+    "Movie Ticket Booking - Interview Scoring Rubric#",
+    "Movie Ticket Booking - Common Pitfalls#",
+    "Movie Ticket Booking - Follow-Up Questions#"
+   ],
+   "h1_count": 8,
+   "words_in_main": 3706,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Message Queue",
+    "Next article: Multi Policy Cache"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [
+    "Requirements and constraints#",
+    "Core Classes#",
+    "Key Design Decisions#",
+    "Thread Safety (v3)#",
+    "Core Concepts#",
+    "Interview Questions#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 195,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/lld/multi-policy-cache/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/lld/multi-policy-cache/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Multi Policy Cache",
+   "h1": [
+    "Multi Policy Cache",
+    "In-Memory Multi-Policy Cache - Problem Statement#",
+    "In-Memory Multi-Policy Cache - Design#",
+    "In-Memory Multi-Policy Cache - Approach#",
+    "In-Memory Multi-Policy Cache - Code Walkthrough#",
+    "In-Memory Multi-Policy Cache - Interview Scoring Rubric#",
+    "In-Memory Multi-Policy Cache - Common Pitfalls#",
+    "In-Memory Multi-Policy Cache - Follow-Up Questions#"
+   ],
+   "h1_count": 8,
+   "words_in_main": 3961,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Movie Ticket Booking",
+    "Next article: Notification Service"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 1,
+   "headings_with_no_body": [
+    "Requirements#",
+    "Architecture & Components#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 127,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Cache and eviction strategies -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/02-lld-projects/multi-policy-cache/diagrams/cache-and-eviction-strategies.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/lld/notification-service/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/lld/notification-service/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Notification Service",
+   "h1": [
+    "Notification Service",
+    "Problem Statement#",
+    "Design#",
+    "Approach#",
+    "Code Walkthrough#",
+    "Notification Service — Interview Scoring Rubric#",
+    "Notification Service — Common Interview Pitfalls#",
+    "Notification Service — Follow-Up Questions#"
+   ],
+   "h1_count": 8,
+   "words_in_main": 4961,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Multi Policy Cache",
+    "Next article: Online Auction"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [
+    "Red Flags vs. Green Flags#",
+    "Core (L4)#",
+    "Intermediate (L5)#",
+    "Advanced / Staff (L6+)#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 4
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 164,
+    "github_repo": 3,
+    "external": 0
+   },
+   "github_link_samples": [
+    "STRONG-ANSWER -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/02-lld-projects/notification-service/STRONG-ANSWER.md",
+    "STRONG-ANSWER -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/02-lld-projects/notification-service/STRONG-ANSWER.md",
+    "STRONG-ANSWER -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/02-lld-projects/notification-service/STRONG-ANSWER.md"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/lld/online-auction/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/lld/online-auction/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Online Auction",
+   "h1": [
+    "Online Auction",
+    "Online Auction LLD#",
+    "Design Document: Online Auction#",
+    "Approach for Online Auction System#",
+    "Code Walkthrough: Online Auction#",
+    "Online Auction - Interview Scoring Rubric#",
+    "Online Auction - Common Pitfalls#",
+    "Online Auction - Follow-Up Questions#"
+   ],
+   "h1_count": 8,
+   "words_in_main": 4661,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Notification Service",
+    "Next article: Online Code Judge"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 122,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  }
+ ]
+}

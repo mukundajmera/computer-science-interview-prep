@@ -1,0 +1,517 @@
+{
+ "task": "P1-HLD-06",
+ "method": "Playwright Chromium rendered crawl of the live site on 2026-12-05 from the owner's Linux laptop. Waited for network idle and for Mermaid code blocks to render (max 8 s). Desktop 1280x900, then 390x844 for overflow. External links checked with HEAD then GET, 2 requests per second per host, one attempt. 403/429 from external hosts may be bot blocking, not dead links.",
+ "pages": [
+  {
+   "path": "/hld/realtime-gaming-leaderboard/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld/realtime-gaming-leaderboard/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Realtime Gaming Leaderboard",
+   "h1": [
+    "Realtime Gaming Leaderboard",
+    "Real-Time Gaming Leaderboard - Problem Statement#",
+    "Real-Time Gaming Leaderboard - High-Level Design#",
+    "Real-Time Gaming Leaderboard - Approach#",
+    "Real-Time Gaming Leaderboard - Interview Scoring Rubric#",
+    "Real-Time Gaming Leaderboard - Common Pitfalls#",
+    "Real-Time Gaming Leaderboard - Follow-Up Questions#",
+    "Real-Time Gaming Leaderboard - Comparison#",
+    "Real-Time Gaming Leaderboard - Strong Answer#"
+   ],
+   "h1_count": 9,
+   "words_in_main": 5000,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Quick Commerce Delivery",
+    "Next article: Realtime Metrics Platform"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "1. 📝 Requirements and Constraints#",
+    "2. 📊 Back-of-Envelope Estimation#",
+    "3. 🔌 API / System Interface#",
+    "4. 🗄️ Core Entities and Data Model#",
+    "6. 🔍 Deep Dives#",
+    "1. Relational Database vs. Redis Sorted Set#",
+    "2. Scale and Sizing Analysis#",
+    "Performance Bands#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 171,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Architecture Diagram (Mermaid source) -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/04-hld-projects/realtime-gaming-leaderboard/diagrams/architecture.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld/realtime-metrics-platform/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld/realtime-metrics-platform/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Realtime Metrics Platform",
+   "h1": [
+    "Realtime Metrics Platform",
+    "Real-Time Metrics Platform#",
+    "Real-Time Metrics Platform - Advanced Design#",
+    "Design Approach for Real-Time Metrics Platform#",
+    "Real-Time Metrics Platform — Interview Scoring Rubric#",
+    "Real-Time Metrics Platform — Common Pitfalls#",
+    "Real-Time Metrics Platform — Follow-Ups#",
+    "Real-Time Metrics Platform — Comparison#",
+    "Real-Time Metrics Platform - Strong Answer#"
+   ],
+   "h1_count": 9,
+   "words_in_main": 6497,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Realtime Gaming Leaderboard",
+    "Next article: Ride Sharing"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "Requirements and constraints#",
+    "1. Requirements and Constraints#",
+    "2. Back-of-Envelope Estimation#",
+    "3. API / System Interface#",
+    "4. Core Entities and Data Model#",
+    "6. Write, Read, Failure, and Recovery Paths#",
+    "7. Deep Dives#",
+    "8. Observability, Rollout, and Rollback#",
+    "Beginner vs Staff#",
+    "Beginner vs Staff#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 1
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 210,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "architecture.mmd -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/04-hld-projects/realtime-metrics-platform/diagrams/architecture.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld/ride-sharing/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld/ride-sharing/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Ride Sharing",
+   "h1": [
+    "Ride Sharing",
+    "Ride Sharing Backend System#",
+    "Ride Sharing — High-Level Design#",
+    "Ride Sharing — Interview Approach#",
+    "Ride Sharing — Interview Scoring Rubric#",
+    "Ride Sharing — Common Interview Pitfalls#",
+    "Ride Sharing — Follow-Up Questions#",
+    "Ride Sharing — Comparison#",
+    "Ride Sharing — Strong Interview Answer (45 Minutes)#"
+   ],
+   "h1_count": 9,
+   "words_in_main": 8589,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Realtime Metrics Platform",
+    "Next article: Search Autocomplete"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "Requirements and Constraints#",
+    "High-Level Design Outline#",
+    "1. 📝 Requirements and Constraints#",
+    "3. 🔌 API / System Interface#",
+    "4. 🗄️ Core Entities and Data Model#",
+    "5. 🏗️ High-Level Architecture#",
+    "6. 🔍 Deep Dives (Pick 1-2)#",
+    "Beginner vs Staff#",
+    "Dimension Signals (1 / 3 / 5)#",
+    "Beginner vs Staff#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 262,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld/search-autocomplete/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld/search-autocomplete/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Search Autocomplete",
+   "h1": [
+    "Search Autocomplete",
+    "Search Autocomplete - Problem Statement#",
+    "Search Autocomplete - High-Level Design#",
+    "Search Autocomplete - Approach#",
+    "Search Autocomplete - Interview Scoring Rubric#",
+    "Search Autocomplete - Common Pitfalls#",
+    "Search Autocomplete - Follow-Up Questions#",
+    "Search Autocomplete - Comparison#",
+    "Search Autocomplete - Strong Answer#"
+   ],
+   "h1_count": 9,
+   "words_in_main": 5357,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Ride Sharing",
+    "Next article: Social Graph Engine Tao"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "1. 📝 Requirements and Constraints#",
+    "2. 📊 Back-of-Envelope Estimation (Only What Changes Design)#",
+    "3. 🔌 API / System Interface#",
+    "4. 🗄️ Core Entities and Data Model#",
+    "6. 🔍 Deep Dives (Pick 1-2)#",
+    "4. Core Trade-offs#",
+    "Beginner vs Staff#",
+    "Beginner vs Staff#",
+    "Beginner vs Staff#",
+    "Beginner vs Staff#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 214,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld/social-graph-engine-tao/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld/social-graph-engine-tao/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Social Graph Engine Tao",
+   "h1": [
+    "Social Graph Engine Tao",
+    "Distributed Social Graph Engine (Meta TAO)#",
+    "Distributed Social Graph Engine - High-Level Design#",
+    "Distributed Social Graph Engine - Approach & Alternatives#",
+    "Distributed Social Graph Engine - Interview Scoring Rubric#",
+    "Distributed Social Graph Engine - Common Pitfalls#",
+    "Distributed Social Graph Engine - Follow-Up Questions#",
+    "Distributed Social Graph Engine - Comparison#",
+    "Distributed Social Graph Engine - Strong Candidate Response#"
+   ],
+   "h1_count": 9,
+   "words_in_main": 6617,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Search Autocomplete",
+    "Next article: Social Post Search"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "Requirements and Constraints#",
+    "High-Level Design Outline#",
+    "4. The Two-Tier Cache & Request Flow#",
+    "6. Back-of-Envelope Estimation#",
+    "7. API Design#",
+    "Deep Dives#",
+    "2. Approach 1: Generic Graph Database (e.g., Neo4j, JanusGraph)#",
+    "3. Approach 2: Memcached/Redis cluster in front of Sharded RDBMS (Look-aside)#",
+    "4. Selected Approach: Specialized Graph API with 2-Tier Cache (Meta TAO Architecture)#",
+    "Performance Bands#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 216,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "diagrams/architecture.mmd -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/04-hld-projects/social-graph-engine-tao/diagrams/architecture.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld/social-post-search/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld/social-post-search/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Social Post Search",
+   "h1": [
+    "Social Post Search",
+    "Social Post Search System#",
+    "Social Post Search System - Design#",
+    "Social Post Search System - Approach#",
+    "Social Post Search - Interview Scoring Rubric#",
+    "Social Post Search - Common Pitfalls#",
+    "Social Post Search System — Follow-Up Questions#",
+    "Social Post Search - Design Option Comparison#",
+    "Social Post Search System - Strong Answer#"
+   ],
+   "h1_count": 9,
+   "words_in_main": 5698,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Social Graph Engine Tao",
+    "Next article: Stock Exchange Matching Engine"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "Requirements and Constraints#",
+    "8. Deep Dives#",
+    "Beginner vs Staff#",
+    "Beginner vs Staff#",
+    "Mid-level questions#",
+    "Senior-level questions#",
+    "Staff-level questions#",
+    "Beginner vs Staff#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 183,
+    "github_repo": 2,
+    "external": 0
+   },
+   "github_link_samples": [
+    "solutions/hld-social-post-search.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/solutions/hld-social-post-search.md",
+    "Architecture Diagram -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/04-hld-projects/social-post-search/diagrams/architecture.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld/stock-exchange-matching-engine/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld/stock-exchange-matching-engine/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Stock Exchange Matching Engine",
+   "h1": [
+    "Stock Exchange Matching Engine",
+    "Stock Exchange Matching Engine#",
+    "Stock Exchange Matching Engine - High Level Design#",
+    "Approach: Stock Exchange Matching Engine#",
+    "Stock Exchange Matching Engine - Interview Scoring Rubric#",
+    "Stock Exchange Matching Engine - Common Pitfalls#",
+    "Stock Exchange Matching Engine - Follow-Up Questions#",
+    "Stock Exchange Matching Engine - Comparison#",
+    "Stock Exchange Matching Engine - Strong Answer#"
+   ],
+   "h1_count": 9,
+   "words_in_main": 6483,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Social Post Search",
+    "Next article: Ticketing Platform"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "Requirements and Constraints#",
+    "2. 📊 Back-of-Envelope Estimation#",
+    "3. 🔌 API / System Interface#",
+    "5. 🏗️ High-Level Architecture#",
+    "Architectural Patterns#",
+    "Beginner vs Staff#",
+    "Beginner vs Staff#",
+    "Beginner vs Staff#",
+    "Beginner vs Staff#",
+    "Beginner vs Staff#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 212,
+    "github_repo": 2,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Architecture -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/04-hld-projects/stock-exchange-matching-engine/diagrams/architecture.mmd",
+    "Sequence Flow -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/04-hld-projects/stock-exchange-matching-engine/diagrams/sequence.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld/ticketing-platform/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld/ticketing-platform/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Ticketing Platform",
+   "h1": [
+    "Ticketing Platform",
+    "Ticketing Platform System#",
+    "Ticketing Platform - Design#",
+    "Ticketing Platform - Approach#",
+    "Ticketing Platform — Interview Scoring Rubric#",
+    "Ticketing Platform — Common Interview Pitfalls#",
+    "Ticketing Platform — Follow-Up Questions#",
+    "Ticketing Platform — System Comparison#",
+    "Ticketing Platform — Model Answer (Time-Boxed)#"
+   ],
+   "h1_count": 9,
+   "words_in_main": 4956,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Stock Exchange Matching Engine",
+    "Next article: Tools"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 1,
+   "headings_with_no_body": [
+    "Requirements and Constraints#",
+    "High-Level Design Outline#",
+    "1. 📝 Requirements and Constraints#",
+    "2. 📊 Back-of-Envelope Estimation (Only What Changes Design)#",
+    "3. 🔌 API / System Interface#",
+    "4. 🗄️ Core Entities and Data Model#",
+    "5. 🏗️ High-Level Architecture#",
+    "6. 🔍 Deep Dives (Pick 1-2)#",
+    "Beginner vs Staff#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 219,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  }
+ ]
+}

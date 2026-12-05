@@ -1,0 +1,368 @@
+{
+ "task": "P1-THEORY-04",
+ "method": "Playwright Chromium rendered crawl of the live site on 2026-12-05 from the owner's Linux laptop. Waited for network idle and for Mermaid code blocks to render (max 8 s). Desktop 1280x900, then 390x844 for overflow. External links checked with HEAD then GET, 2 requests per second per host, one attempt. 403/429 from external hosts may be bot blocking, not dead links.",
+ "pages": [
+  {
+   "path": "/theory/data-structures/ring-buffers-and-gorilla-compression/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/theory/data-structures/ring-buffers-and-gorilla-compression/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Ring Buffers And Gorilla Compression",
+   "h1": [
+    "Ring Buffers And Gorilla Compression",
+    "High-Throughput Ring Buffers, LMAX Disruptor, and Gorilla Compression#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 1765,
+   "level_badges_shown": [
+    "beginner"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Inverted Indexes And Roaring Bitmaps",
+    "Next article: Spatial And Multidimensional Indexing"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 3,
+   "headings_with_no_body": [
+    "4. Code Parity Implementation: Gorilla Timestamp Compressor#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 1
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 30,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/theory/data-structures/spatial-and-multidimensional-indexing/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/theory/data-structures/spatial-and-multidimensional-indexing/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Spatial And Multidimensional Indexing",
+   "h1": [
+    "Spatial And Multidimensional Indexing",
+    "Spatial and Multidimensional Indexing#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 1430,
+   "level_badges_shown": [
+    "beginner"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Ring Buffers And Gorilla Compression"
+   ],
+   "has_previous": true,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 3,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 47,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/theory/database-concepts/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/theory/database-concepts/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "Database Concepts"
+   ],
+   "h1_count": 1,
+   "words_in_main": 50,
+   "level_badges_shown": [
+    "beginner"
+   ],
+   "level_badge_count": 12,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 14,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/theory/database-concepts/acid-properties/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/theory/database-concepts/acid-properties/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Acid Properties",
+   "h1": [
+    "Acid Properties",
+    "ACID Properties#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 901,
+   "level_badges_shown": [
+    "beginner"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Next article: Aries Recovery Algorithm"
+   ],
+   "has_previous": false,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "🎯 Interview Questions#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 51,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/theory/database-concepts/aries-recovery-algorithm/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/theory/database-concepts/aries-recovery-algorithm/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Aries Recovery Algorithm",
+   "h1": [
+    "Aries Recovery Algorithm",
+    "ARIES Recovery Algorithm#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 1261,
+   "level_badges_shown": [
+    "beginner"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Acid Properties",
+    "Next article: B Plus Tree Indexing And Latch Crabbing"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 24,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/theory/database-concepts/b-plus-tree-indexing-and-latch-crabbing/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/theory/database-concepts/b-plus-tree-indexing-and-latch-crabbing/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "B Plus Tree Indexing And Latch Crabbing",
+   "h1": [
+    "B Plus Tree Indexing And Latch Crabbing",
+    "B+ Tree Indexing and Latch Crabbing#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 1352,
+   "level_badges_shown": [
+    "beginner"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Aries Recovery Algorithm",
+    "Next article: Change Data Capture"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 32,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/theory/database-concepts/change-data-capture/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/theory/database-concepts/change-data-capture/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Change Data Capture",
+   "h1": [
+    "Change Data Capture",
+    "Change Data Capture (CDC)#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 1562,
+   "level_badges_shown": [
+    "beginner"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: B Plus Tree Indexing And Latch Crabbing",
+    "Next article: Columnar Storage"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 1,
+   "headings_with_no_body": [
+    "📚 Theory#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 38,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/theory/database-concepts/columnar-storage/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/theory/database-concepts/columnar-storage/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Columnar Storage",
+   "h1": [
+    "Columnar Storage",
+    "Columnar Storage#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 1506,
+   "level_badges_shown": [
+    "beginner"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Change Data Capture",
+    "Next article: Data Modeling"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 1,
+   "headings_with_no_body": [
+    "📚 Theory#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 34,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  }
+ ]
+}

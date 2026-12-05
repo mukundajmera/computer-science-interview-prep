@@ -1,0 +1,376 @@
+{
+ "task": "P1-THEORY-10",
+ "method": "Playwright Chromium rendered crawl of the live site on 2026-12-05 from the owner's Linux laptop. Waited for network idle and for Mermaid code blocks to render (max 8 s). Desktop 1280x900, then 390x844 for overflow. External links checked with HEAD then GET, 2 requests per second per host, one attempt. 403/429 from external hosts may be bot blocking, not dead links.",
+ "pages": [
+  {
+   "path": "/theory/system-design-fundamentals/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/theory/system-design-fundamentals/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "System Design Fundamentals"
+   ],
+   "h1_count": 1,
+   "words_in_main": 77,
+   "level_badges_shown": [
+    "beginner"
+   ],
+   "level_badge_count": 16,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 18,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/theory/system-design-fundamentals/back-of-envelope/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/theory/system-design-fundamentals/back-of-envelope/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Back Of Envelope",
+   "h1": [
+    "Back Of Envelope",
+    "Back-of-Envelope Estimation for System Design#",
+    "Back-of-Envelope Estimation#"
+   ],
+   "h1_count": 3,
+   "words_in_main": 654,
+   "level_badges_shown": [
+    "beginner"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Next article: Byzantine Fault Tolerance"
+   ],
+   "has_previous": false,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "📦 Capacity Planning Cheats#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 53,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/theory/system-design-fundamentals/byzantine-fault-tolerance/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/theory/system-design-fundamentals/byzantine-fault-tolerance/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Byzantine Fault Tolerance",
+   "h1": [
+    "Byzantine Fault Tolerance",
+    "Byzantine Fault Tolerance (BFT) vs Crash-Fault Tolerance (CFT)#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 1277,
+   "level_badges_shown": [
+    "beginner"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Back Of Envelope",
+    "Next article: Cap Theorem"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 36,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/theory/system-design-fundamentals/cap-theorem/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/theory/system-design-fundamentals/cap-theorem/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Cap Theorem",
+   "h1": [
+    "Cap Theorem",
+    "CAP Theorem & Consistency Trade-offs#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 2097,
+   "level_badges_shown": [
+    "beginner"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Byzantine Fault Tolerance",
+    "Next article: Client Server Architecture"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 1,
+   "headings_with_no_body": [
+    "Mini Scenarios#",
+    "Real-world Case Studies#",
+    "Interview Q&A#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 79,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/theory/system-design-fundamentals/client-server-architecture/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/theory/system-design-fundamentals/client-server-architecture/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Client Server Architecture",
+   "h1": [
+    "Client Server Architecture",
+    "Client-Server Architecture#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 1092,
+   "level_badges_shown": [
+    "beginner"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Cap Theorem",
+    "Next article: Concurrency In Lld"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 1,
+   "headings_with_no_body": [
+    "📖 Core Concept#",
+    "🏗️ Architecture Layers#",
+    "🔄 Communication Patterns#",
+    "🎯 Interview Questions#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 51,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/theory/system-design-fundamentals/concurrency-in-lld/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/theory/system-design-fundamentals/concurrency-in-lld/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Concurrency In Lld",
+   "h1": [
+    "Concurrency In Lld",
+    "Concurrency in LLD#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 592,
+   "level_badges_shown": [
+    "beginner"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Client Server Architecture",
+    "Next article: Concurrency Paradigms"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "Correctness vs Coordination vs Scarcity#",
+    "Requirements and constraints#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 40,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/theory/system-design-fundamentals/concurrency-paradigms/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/theory/system-design-fundamentals/concurrency-paradigms/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Concurrency Paradigms",
+   "h1": [
+    "Concurrency Paradigms",
+    "Concurrency Paradigms#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 798,
+   "level_badges_shown": [
+    "beginner"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Concurrency In Lld",
+    "Next article: Distributed Snapshots Chandy Lamport"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 36,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/theory/system-design-fundamentals/distributed-snapshots-chandy-lamport/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/theory/system-design-fundamentals/distributed-snapshots-chandy-lamport/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Distributed Snapshots Chandy Lamport",
+   "h1": [
+    "Distributed Snapshots Chandy Lamport",
+    "Chandy-Lamport Distributed Snapshot Protocol & Consistent Cuts#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 1103,
+   "level_badges_shown": [
+    "beginner"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Concurrency Paradigms",
+    "Next article: Flp Impossibility"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 1,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 31,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  }
+ ]
+}

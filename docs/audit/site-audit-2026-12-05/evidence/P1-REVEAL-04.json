@@ -1,0 +1,506 @@
+{
+ "task": "P1-REVEAL-04",
+ "method": "Playwright Chromium rendered crawl of the live site on 2026-12-05 from the owner's Linux laptop. Waited for network idle and for Mermaid code blocks to render (max 8 s). Desktop 1280x900, then 390x844 for overflow. External links checked with HEAD then GET, 2 requests per second per host, one attempt. 403/429 from external hosts may be bot blocking, not dead links.",
+ "pages": [
+  {
+   "path": "/reveal/quiz-answer/sharding-partitioning/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/reveal/quiz-answer/sharding-partitioning/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "Sharding and Partitioning Quiz - Answer Key"
+   ],
+   "h1_count": 1,
+   "words_in_main": 2252,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 1,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/reveal/quiz-answer/sliding-window/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/reveal/quiz-answer/sliding-window/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "🪟 Sliding Window Quiz - Answer Key"
+   ],
+   "h1_count": 1,
+   "words_in_main": 3096,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 1,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/reveal/quiz-answer/trie/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/reveal/quiz-answer/trie/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "Trie Quiz Answers"
+   ],
+   "h1_count": 1,
+   "words_in_main": 1768,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 1,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/reveal/quiz-answer/two-pointers/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/reveal/quiz-answer/two-pointers/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "🔁 Two Pointers Quiz - Answer Key"
+   ],
+   "h1_count": 1,
+   "words_in_main": 3046,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "Section 1: Pattern Recognition (8 questions)",
+    "Section 2: Invariants and Movement (10 questions)",
+    "Section 3: Complexity and Edge Cases (8 questions)",
+    "Section 4: System Design Adjacency (6 questions)"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 1,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/reveal/quiz-answer/union-find/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/reveal/quiz-answer/union-find/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "Union-Find Quiz Answers"
+   ],
+   "h1_count": 1,
+   "words_in_main": 1827,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 1,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/reveal/solution/behavioral/behavioral-big-three/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/reveal/solution/behavioral/behavioral-big-three/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "🎯 Behavioral Big Three"
+   ],
+   "h1_count": 1,
+   "words_in_main": 497,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "1) Tell Me About Yourself (TMAY)",
+    "2) Favorite Project",
+    "3) Conflict Story"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 1,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/reveal/solution/behavioral/behavioral-leadership-deep-dive/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/reveal/solution/behavioral/behavioral-leadership-deep-dive/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "🧭 Leadership Deep Dive (Behavioral)"
+   ],
+   "h1_count": 1,
+   "words_in_main": 352,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 1,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/reveal/solution/behavioral/behavioral-special-rounds/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/reveal/solution/behavioral/behavioral-special-rounds/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "🧪 Special Behavioral Rounds"
+   ],
+   "h1_count": 1,
+   "words_in_main": 319,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "1) Recruiter Screen",
+    "2) Cross-Functional Round",
+    "3) Leadership/Philosophy Round",
+    "4) Project Deep Dive / Retrospective",
+    "5) Follow-Up Round",
+    "6) Team Matching Conversation"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 1,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/reveal/solution/coding/backtracking-pack/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/reveal/solution/coding/backtracking-pack/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "Coach Answer: Coding Backtracking Pack"
+   ],
+   "h1_count": 1,
+   "words_in_main": 986,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "Phase 2 - Canonical Templates"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 3,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Backtracking Flashcards -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/flashcards/backtracking.md"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/reveal/solution/coding/bfs-dfs-pack/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/reveal/solution/coding/bfs-dfs-pack/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "Coach Answer: Coding BFS / DFS Pack"
+   ],
+   "h1_count": 1,
+   "words_in_main": 666,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "Phase 2 - Canonical Templates"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 5,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "BFS / DFS Flashcards -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/flashcards/bfs-dfs.md"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/reveal/solution/coding/binary-search-pack/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/reveal/solution/coding/binary-search-pack/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "🏆 Coach Answer: Coding Binary Search Pack"
+   ],
+   "h1_count": 1,
+   "words_in_main": 846,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "Phase 2 — Canonical Templates"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 5,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Binary Search Flashcards -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/flashcards/binary-search.md"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/reveal/solution/coding/dynamic-programming-pack/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/reveal/solution/coding/dynamic-programming-pack/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "Coach Answer: Coding Dynamic Programming Pack"
+   ],
+   "h1_count": 1,
+   "words_in_main": 647,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "Phase 2 - Canonical Templates"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 5,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Dynamic Programming Flashcards -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/flashcards/dynamic-programming.md"
+   ],
+   "broken_or_blocked_links": []
+  }
+ ]
+}

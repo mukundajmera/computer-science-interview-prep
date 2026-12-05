@@ -1,0 +1,403 @@
+{
+ "task": "P1-PATTERNS-03",
+ "method": "Playwright Chromium rendered crawl of the live site on 2026-12-05 from the owner's Linux laptop. Waited for network idle and for Mermaid code blocks to render (max 8 s). Desktop 1280x900, then 390x844 for overflow. External links checked with HEAD then GET, 2 requests per second per host, one attempt. 403/429 from external hosts may be bot blocking, not dead links.",
+ "pages": [
+  {
+   "path": "/patterns/creational/factory-method/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/patterns/creational/factory-method/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Factory Method",
+   "h1": [
+    "Factory Method",
+    "Factory Method Pattern - Theory & Interview Guide#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 895,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Builder",
+    "Next article: Prototype"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "🎤 Interview Q&A#",
+    "💻 Code Patterns#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 49,
+    "github_repo": 6,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Java -> https://github.com/mukundajmera/computer-science-interview-prep/tree/main/01-design-patterns/creational/factory-method/java/v1-basic",
+    "Python -> https://github.com/mukundajmera/computer-science-interview-prep/tree/main/01-design-patterns/creational/factory-method/python/v1-basic",
+    "Java -> https://github.com/mukundajmera/computer-science-interview-prep/tree/main/01-design-patterns/creational/factory-method/java/v2-variant",
+    "Python -> https://github.com/mukundajmera/computer-science-interview-prep/tree/main/01-design-patterns/creational/factory-method/python/v2-variant",
+    "Java -> https://github.com/mukundajmera/computer-science-interview-prep/tree/main/01-design-patterns/creational/factory-method/java/v3-advanced",
+    "Python -> https://github.com/mukundajmera/computer-science-interview-prep/tree/main/01-design-patterns/creational/factory-method/python/v3-advanced"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/patterns/creational/prototype/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/patterns/creational/prototype/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Prototype",
+   "h1": [
+    "Prototype",
+    "Prototype Pattern - Theory & Interview Guide#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 724,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Factory Method",
+    "Next article: Singleton"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "🎤 Interview Q&A#",
+    "💻 Code Patterns#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 45,
+    "github_repo": 2,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Java -> https://github.com/mukundajmera/computer-science-interview-prep/tree/main/01-design-patterns/creational/prototype/java/v1-basic",
+    "Python -> https://github.com/mukundajmera/computer-science-interview-prep/tree/main/01-design-patterns/creational/prototype/python/v1-basic"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/patterns/creational/singleton/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/patterns/creational/singleton/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Singleton",
+   "h1": [
+    "Singleton",
+    "Singleton Pattern - Theory & Interview Guide#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 913,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Prototype"
+   ],
+   "has_previous": true,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "🏗️ Implementation Variants#",
+    "🎤 Interview Q&A#",
+    "💻 Code Patterns#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 58,
+    "github_repo": 6,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Java -> https://github.com/mukundajmera/computer-science-interview-prep/tree/main/01-design-patterns/creational/singleton/java/v1-basic",
+    "Python -> https://github.com/mukundajmera/computer-science-interview-prep/tree/main/01-design-patterns/creational/singleton/python/v1-basic",
+    "Java -> https://github.com/mukundajmera/computer-science-interview-prep/tree/main/01-design-patterns/creational/singleton/java/v2-variant",
+    "Python -> https://github.com/mukundajmera/computer-science-interview-prep/tree/main/01-design-patterns/creational/singleton/python/v2-variant",
+    "Java -> https://github.com/mukundajmera/computer-science-interview-prep/tree/main/01-design-patterns/creational/singleton/java/v3-advanced",
+    "Python -> https://github.com/mukundajmera/computer-science-interview-prep/tree/main/01-design-patterns/creational/singleton/python/v3-advanced"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/patterns/structural/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/patterns/structural/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "Structural Patterns"
+   ],
+   "h1_count": 1,
+   "words_in_main": 21,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 7,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 9,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/patterns/structural/adapter/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/patterns/structural/adapter/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Adapter",
+   "h1": [
+    "Adapter",
+    "Adapter Pattern - Theory#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 515,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Next article: Bridge"
+   ],
+   "has_previous": false,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "🎯 Interview Questions#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 19,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/patterns/structural/bridge/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/patterns/structural/bridge/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Bridge",
+   "h1": [
+    "Bridge",
+    "Bridge Pattern - Theory#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 1554,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Adapter",
+    "Next article: Composite"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [
+    "🎤 Interview Q&A#",
+    "Junior Level#",
+    "Mid Level#",
+    "Senior Level#",
+    "Staff Level#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 47,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/patterns/structural/composite/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/patterns/structural/composite/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Composite",
+   "h1": [
+    "Composite",
+    "Composite Pattern - Theory#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 1806,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Bridge",
+    "Next article: Decorator"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [
+    "🎤 Interview Q&A#",
+    "Junior Level#",
+    "Mid Level#",
+    "Senior Level#",
+    "Staff Level#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 47,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/patterns/structural/decorator/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/patterns/structural/decorator/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Decorator",
+   "h1": [
+    "Decorator",
+    "Decorator Pattern - Theory#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 586,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Composite",
+    "Next article: Facade"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "🎯 Interview Questions#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 32,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  }
+ ]
+}

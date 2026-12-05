@@ -1,0 +1,431 @@
+{
+ "task": "P1-HLD-07",
+ "method": "Playwright Chromium rendered crawl of the live site on 2026-12-05 from the owner's Linux laptop. Waited for network idle and for Mermaid code blocks to render (max 8 s). Desktop 1280x900, then 390x844 for overflow. External links checked with HEAD then GET, 2 requests per second per host, one attempt. 403/429 from external hosts may be bot blocking, not dead links.",
+ "pages": [
+  {
+   "path": "/hld/tools/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld/tools/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Tools",
+   "h1": [
+    "Tools"
+   ],
+   "h1_count": 1,
+   "words_in_main": 20,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Ticketing Platform",
+    "Next article: Typeahead Autocomplete"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 4,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld/typeahead-autocomplete/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld/typeahead-autocomplete/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Typeahead Autocomplete",
+   "h1": [
+    "Typeahead Autocomplete",
+    "Problem Statement: Typeahead Autocomplete#",
+    "📋 HLD Design: Typeahead Autocomplete#",
+    "Approach: Typeahead Autocomplete#",
+    "Rubric: Typeahead Autocomplete#",
+    "Pitfalls: Typeahead Autocomplete#",
+    "Follow-Ups: Typeahead Autocomplete#",
+    "Comparison: Typeahead Autocomplete#",
+    "Strong Answer: Typeahead Autocomplete#"
+   ],
+   "h1_count": 9,
+   "words_in_main": 11213,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Tools",
+    "Next article: Unique Id Generator"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 3,
+   "headings_with_no_body": [
+    "1. 📝 Requirements and Constraints#",
+    "2. 📊 Back-of-Envelope Estimation (Only What Changes Design)#",
+    "3. 🔌 API / System Interface#",
+    "4. 🗄️ Core Entities and Data Model#",
+    "6. 🔍 Deep Dives (Pick 1-2)#",
+    "Phase 3: API Contract & Data Model (10–16 min)#",
+    "Mid-level questions#",
+    "Senior-level questions#",
+    "Staff-level questions#",
+    "1. Clarify (0–5 min)#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 305,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld/unique-id-generator/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld/unique-id-generator/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Unique Id Generator",
+   "h1": [
+    "Unique Id Generator",
+    "Unique ID Generator Problem#",
+    "📋 HLD Design: Unique ID Generator#",
+    "Approach#",
+    "Rubric#",
+    "Pitfalls#",
+    "Follow-ups#",
+    "Comparison#",
+    "Strong Answer#"
+   ],
+   "h1_count": 9,
+   "words_in_main": 10874,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Typeahead Autocomplete",
+    "Next article: Url Shortener"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 1,
+   "headings_with_no_body": [
+    "Scope and Requirements#",
+    "1. 📝 Requirements and Constraints#",
+    "2. 📊 Back-of-Envelope Estimation (Only What Changes Design)#",
+    "3. 🔌 API / System Interface#",
+    "4. 🗄️ Core Entities and Data Model#",
+    "Mid-level questions#",
+    "Senior-level questions#",
+    "Staff-level questions#",
+    "Deep-Dive Comparisons#",
+    "4. Data Model and Bit Layout (14–18 min)#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 2
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 272,
+    "github_repo": 4,
+    "external": 0
+   },
+   "github_link_samples": [
+    "java/ -> https://github.com/mukundajmera/computer-science-interview-prep/tree/main/04-hld-projects/unique-id-generator/java",
+    "python/ -> https://github.com/mukundajmera/computer-science-interview-prep/tree/main/04-hld-projects/unique-id-generator/python",
+    "java/ -> https://github.com/mukundajmera/computer-science-interview-prep/tree/main/04-hld-projects/unique-id-generator/java",
+    "python/ -> https://github.com/mukundajmera/computer-science-interview-prep/tree/main/04-hld-projects/unique-id-generator/python"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld/url-shortener/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld/url-shortener/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Url Shortener",
+   "h1": [
+    "Url Shortener",
+    "URL Shortener System#",
+    "URL Shortener System Design#",
+    "Design Approach for URL Shortener#",
+    "URL Shortener — Interview Scoring Rubric#",
+    "URL Shortener — Common Interview Pitfalls#",
+    "URL Shortener — Follow-Up Questions#",
+    "URL Shortener — System Comparison#",
+    "URL Shortener — Model Answer (Time-Boxed)#"
+   ],
+   "h1_count": 9,
+   "words_in_main": 10602,
+   "level_badges_shown": [
+    "beginner"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Unique Id Generator",
+    "Next article: Video Recommendations"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 4,
+   "headings_with_no_body": [
+    "Requirements and Constraints#",
+    "High-Level Design Outline#",
+    "Detailed Architecture Sections#",
+    "Sequence Diagrams#",
+    "Trade-offs#",
+    "Deep Dives#",
+    "Back-of-Envelope Estimation#",
+    "🐍 Python Ecosystem Notes#",
+    "1. Requirements Clarification#",
+    "2. Back-of-the-Envelope Estimation#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 460,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "diagrams/ -> https://github.com/mukundajmera/computer-science-interview-prep/tree/main/04-hld-projects/url-shortener/diagrams"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld/video-recommendations/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld/video-recommendations/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Video Recommendations",
+   "h1": [
+    "Video Recommendations",
+    "Video Recommendations#",
+    "Video Recommendations — Design#",
+    "Design Approach for Video Recommendations#",
+    "Video Recommendations — Interview Scoring Rubric#",
+    "Video Recommendations — Common Interview Pitfalls#",
+    "Video Recommendations — Follow-Up Questions#",
+    "Video Recommendations — Comparison Notes#",
+    "Video Recommendations — Strong Answer Outline (Time-Boxed)#"
+   ],
+   "h1_count": 9,
+   "words_in_main": 8351,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Url Shortener",
+    "Next article: Video Streaming"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "Requirements and Constraints#",
+    "1. 📝 Requirements and Constraints#",
+    "3. 🔌 API / System Interface#",
+    "4. 🗄️ Core Entities and Data Model#",
+    "5. 🏗️ High-Level Architecture#",
+    "6. 🔍 Deep Dives (Pick 1-2)#",
+    "Beginner vs Staff#",
+    "Dimension Signals (1 / 3 / 5)#",
+    "Beginner vs Staff#",
+    "Beginner vs Staff#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 2
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 258,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld/video-streaming/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld/video-streaming/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Video Streaming",
+   "h1": [
+    "Video Streaming",
+    "Video Streaming Platform#",
+    "Video Streaming — High-Level Design#",
+    "Video Streaming — Interview Approach#",
+    "Video Streaming — Interview Scoring Rubric#",
+    "Video Streaming — Common Interview Pitfalls#",
+    "Video Streaming — Follow-Up Questions#",
+    "Video Streaming — Comparison#",
+    "Video Streaming — Strong Interview Answer (45 Minutes)#"
+   ],
+   "h1_count": 9,
+   "words_in_main": 4336,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Video Recommendations",
+    "Next article: Web Crawler"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 1,
+   "headings_with_no_body": [
+    "Requirements and Constraints#",
+    "6) Deep Dives#",
+    "Beginner vs Staff#",
+    "Beginner vs Staff#",
+    "Beginner vs Staff#",
+    "Beginner vs Staff#",
+    "Beginner vs Staff#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 1
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 172,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld/web-crawler/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld/web-crawler/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Web Crawler",
+   "h1": [
+    "Web Crawler",
+    "Web Crawler#",
+    "📋 Web Crawler — Design#",
+    "Design Approach for Web Crawler#",
+    "Web Crawler — Interview Scoring Rubric#",
+    "Web Crawler — Common Pitfalls#",
+    "Web Crawler — Follow-Up Questions#",
+    "Web Crawler — Comparison Notes#",
+    "Web Crawler — Strong Answer Outline (Time-Boxed)#"
+   ],
+   "h1_count": 9,
+   "words_in_main": 9236,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Video Streaming"
+   ],
+   "has_previous": true,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "Requirements and constraints#",
+    "1. 📝 Requirements and Constraints#",
+    "2. 📊 Back-of-Envelope Estimation (Only What Changes Design)#",
+    "3. 🔌 API / System Interface#",
+    "4. 🗄️ Core Entities and Data Model#",
+    "5. 🏗️ High-Level Architecture#",
+    "6. 🔍 Deep Dives (Pick 1-2)#",
+    "11. 💥 Failure Histories & Normal Path Alternatives#",
+    "Beginner vs Staff#",
+    "Beginner vs Staff#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 258,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  }
+ ]
+}

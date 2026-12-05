@@ -1,0 +1,453 @@
+{
+ "task": "P1-LLD-04",
+ "method": "Playwright Chromium rendered crawl of the live site on 2026-12-05 from the owner's Linux laptop. Waited for network idle and for Mermaid code blocks to render (max 8 s). Desktop 1280x900, then 390x844 for overflow. External links checked with HEAD then GET, 2 requests per second per host, one attempt. 403/429 from external hosts may be bot blocking, not dead links.",
+ "pages": [
+  {
+   "path": "/lld/instagram-core/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/lld/instagram-core/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Instagram Core",
+   "h1": [
+    "Instagram Core",
+    "Instagram Core LLD#",
+    "Design Document: Instagram Core#",
+    "Approach for Instagram Core#",
+    "Code Walkthrough: Instagram Core#",
+    "Instagram Core - Interview Scoring Rubric#",
+    "Instagram Core - Common Pitfalls#",
+    "Instagram Core - Follow-Up Questions#"
+   ],
+   "h1_count": 8,
+   "words_in_main": 3486,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: In Memory Event Bus",
+    "Next article: Inventory Management"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 114,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/lld/inventory-management/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/lld/inventory-management/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Inventory Management",
+   "h1": [
+    "Inventory Management",
+    "Inventory Management System#",
+    "Inventory Management — Design#",
+    "Inventory Management — Interview Approach#",
+    "Inventory Management — Code Walkthrough#",
+    "Inventory Management — Interview Scoring Rubric#",
+    "Pitfalls in Inventory Management#",
+    "Inventory Management — Follow-Up Questions#"
+   ],
+   "h1_count": 8,
+   "words_in_main": 3282,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Instagram Core",
+    "Next article: Job Scheduler"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 1,
+   "headings_with_no_body": [
+    "API Contracts#",
+    "Score Anchors#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 1
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 159,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Strong answer -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/02-lld-projects/inventory-management/STRONG-ANSWER.md"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/lld/job-scheduler/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/lld/job-scheduler/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Job Scheduler",
+   "h1": [
+    "Job Scheduler",
+    "Job Scheduler#",
+    "Job Scheduler System Design#",
+    "Design Approach for Job Scheduler#",
+    "Code Walkthrough: Job Scheduler v1 (Basic)#",
+    "Job Scheduler - Interview Scoring Rubric#",
+    "Job Scheduler - Common Pitfalls#",
+    "Job Scheduler - Follow-Ups#"
+   ],
+   "h1_count": 8,
+   "words_in_main": 3760,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Inventory Management",
+    "Next article: Key Value Store Lsm"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [
+    "Requirements and constraints#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 171,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/lld/key-value-store-lsm/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/lld/key-value-store-lsm/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Key Value Store Lsm",
+   "h1": [
+    "Key Value Store Lsm",
+    "Problem: LSM-Tree Key-Value Store#",
+    "Design: LSM-Tree Key-Value Store#",
+    "Approach: LSM-Tree Key-Value Store#",
+    "Code Walkthrough#",
+    "Grading Rubric#",
+    "Common Pitfalls and Failure Traces#",
+    "Optional Staff Follow-Ups#"
+   ],
+   "h1_count": 8,
+   "words_in_main": 4188,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Job Scheduler",
+    "Next article: Library Management"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 129,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Strong answer -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/02-lld-projects/key-value-store-lsm/STRONG-ANSWER.md"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/lld/library-management/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/lld/library-management/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Library Management",
+   "h1": [
+    "Library Management",
+    "Library Management System#",
+    "Design for Library Management System#",
+    "Design Approach for Library Management System#",
+    "Code Walkthrough: Library Management#",
+    "Library Management - Grading Rubric#",
+    "Library Management - Common Interview Pitfalls#",
+    "Library Management - Interview Follow-Ups#"
+   ],
+   "h1_count": 8,
+   "words_in_main": 7544,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Key Value Store Lsm",
+    "Next article: Linkedin Connection"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [
+    "Enumerations#",
+    "Core Classes#",
+    "Key Design Decisions#",
+    "Complexity Analysis#",
+    "Thread Safety (v3)#",
+    "Step 3: Choose Design Patterns#",
+    "Step 4: Design Classes#",
+    "Step 5: Handle Edge Cases#",
+    "Step 6: Optimization Opportunities#",
+    "Step 7: Version Progression#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 1
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 227,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Strong answer -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/02-lld-projects/library-management/STRONG-ANSWER.md"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/lld/linkedin-connection/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/lld/linkedin-connection/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Linkedin Connection",
+   "h1": [
+    "Linkedin Connection",
+    "LinkedIn Connection System#",
+    "Design for LinkedIn Connection System#",
+    "Design Approach for LinkedIn Connection System#",
+    "Code Walkthrough: LinkedIn Connections#",
+    "Linkedin Connection - Grading Rubric#",
+    "Linkedin Connection - Common Interview Pitfalls#",
+    "Linkedin Connection - Interview Follow-Ups#"
+   ],
+   "h1_count": 8,
+   "words_in_main": 7397,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Library Management",
+    "Next article: Live Comments"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [
+    "Enumerations#",
+    "Core Classes#",
+    "Key Design Decisions#",
+    "Complexity Analysis#",
+    "Thread Safety (v3)#",
+    "Step 3: Choose Design Patterns#",
+    "Step 4: Design Classes#",
+    "Step 5: Handle Edge Cases#",
+    "Step 6: Optimization Opportunities#",
+    "Step 7: Version Progression#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 226,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Strong answer -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/02-lld-projects/linkedin-connection/STRONG-ANSWER.md"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/lld/live-comments/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/lld/live-comments/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Live Comments",
+   "h1": [
+    "Live Comments",
+    "Live Comments LLD#",
+    "Design Document: Live Comments#",
+    "Approach for Live Comments System#",
+    "Code Walkthrough: Live Comments#",
+    "Live Comments - Interview Scoring Rubric#",
+    "Live Comments - Common Pitfalls#",
+    "Live Comments - Follow-Up Questions#"
+   ],
+   "h1_count": 8,
+   "words_in_main": 4744,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Linkedin Connection",
+    "Next article: Logging Framework"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [
+    "Contract Implementations and Progression#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 116,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/lld/logging-framework/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/lld/logging-framework/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Logging Framework",
+   "h1": [
+    "Logging Framework",
+    "Logging Framework - Problem Statement#",
+    "Logging Framework - Design#",
+    "Logging Framework - Approach#",
+    "Logging Framework - Code Walkthrough#",
+    "Logging Framework - Interview Scoring Rubric#",
+    "Logging Framework - Common Pitfalls#",
+    "Logging Framework - Follow-Up Questions#"
+   ],
+   "h1_count": 8,
+   "words_in_main": 3840,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Live Comments",
+    "Next article: Lru Cache"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 134,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "STRONG-ANSWER.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/02-lld-projects/logging-framework/STRONG-ANSWER.md"
+   ],
+   "broken_or_blocked_links": []
+  }
+ ]
+}

@@ -1,0 +1,391 @@
+{
+ "task": "P1-PATTERNS-02",
+ "method": "Playwright Chromium rendered crawl of the live site on 2026-12-05 from the owner's Linux laptop. Waited for network idle and for Mermaid code blocks to render (max 8 s). Desktop 1280x900, then 390x844 for overflow. External links checked with HEAD then GET, 2 requests per second per host, one attempt. 403/429 from external hosts may be bot blocking, not dead links.",
+ "pages": [
+  {
+   "path": "/patterns/behavioral/observer/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/patterns/behavioral/observer/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Observer",
+   "h1": [
+    "Observer",
+    "Observer Pattern - Theory & Interview Guide#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 702,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Memento",
+    "Next article: State"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "🏗️ Push vs Pull Models#",
+    "🎤 Interview Q&A#",
+    "💻 Code Patterns#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 47,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/patterns/behavioral/state/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/patterns/behavioral/state/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "State",
+   "h1": [
+    "State",
+    "State Pattern - Theory & Interview Guide#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 269,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Observer",
+    "Next article: Strategy"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "🎤 Interview Q&A#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 21,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/patterns/behavioral/strategy/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/patterns/behavioral/strategy/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Strategy",
+   "h1": [
+    "Strategy",
+    "Strategy Pattern - Theory & Interview Guide#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 774,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: State",
+    "Next article: Template Method"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "🎤 Interview Q&A#",
+    "💻 Code Patterns#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 45,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/patterns/behavioral/template-method/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/patterns/behavioral/template-method/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Template Method",
+   "h1": [
+    "Template Method",
+    "Template Method Pattern - Theory & Interview Guide#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 679,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Strategy",
+    "Next article: Visitor"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "🎤 Interview Q&A#",
+    "💻 Code Patterns#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 35,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/patterns/behavioral/visitor/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/patterns/behavioral/visitor/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Visitor",
+   "h1": [
+    "Visitor",
+    "Visitor Pattern - Theory & Interview Guide#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 684,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Template Method"
+   ],
+   "has_previous": true,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "🎤 Interview Q&A#",
+    "💻 Code Patterns#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 38,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/patterns/creational/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/patterns/creational/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "Creational Patterns"
+   ],
+   "h1_count": 1,
+   "words_in_main": 19,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 5,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 7,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/patterns/creational/abstract-factory/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/patterns/creational/abstract-factory/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Abstract Factory",
+   "h1": [
+    "Abstract Factory",
+    "Abstract Factory Pattern - Theory & Interview Guide#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 630,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Next article: Builder"
+   ],
+   "has_previous": false,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "🎤 Interview Q&A#",
+    "💻 Code Patterns#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 38,
+    "github_repo": 2,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Java -> https://github.com/mukundajmera/computer-science-interview-prep/tree/main/01-design-patterns/creational/abstract-factory/java/v1-basic",
+    "Python -> https://github.com/mukundajmera/computer-science-interview-prep/tree/main/01-design-patterns/creational/abstract-factory/python/v1-basic"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/patterns/creational/builder/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/patterns/creational/builder/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Builder",
+   "h1": [
+    "Builder",
+    "Builder Pattern - Theory & Interview Guide#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 863,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Abstract Factory",
+    "Next article: Factory Method"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "🎤 Interview Q&A#",
+    "💻 Code Patterns#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 45,
+    "github_repo": 6,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Java -> https://github.com/mukundajmera/computer-science-interview-prep/tree/main/01-design-patterns/creational/builder/java/v1-basic",
+    "Python -> https://github.com/mukundajmera/computer-science-interview-prep/tree/main/01-design-patterns/creational/builder/python/v1-basic",
+    "Java -> https://github.com/mukundajmera/computer-science-interview-prep/tree/main/01-design-patterns/creational/builder/java/v2-variant",
+    "Python -> https://github.com/mukundajmera/computer-science-interview-prep/tree/main/01-design-patterns/creational/builder/python/v2-variant",
+    "Java -> https://github.com/mukundajmera/computer-science-interview-prep/tree/main/01-design-patterns/creational/builder/java/v3-advanced",
+    "Python -> https://github.com/mukundajmera/computer-science-interview-prep/tree/main/01-design-patterns/creational/builder/python/v3-advanced"
+   ],
+   "broken_or_blocked_links": []
+  }
+ ]
+}

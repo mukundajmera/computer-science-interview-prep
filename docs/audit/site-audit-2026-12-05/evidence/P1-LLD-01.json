@@ -1,0 +1,458 @@
+{
+ "task": "P1-LLD-01",
+ "method": "Playwright Chromium rendered crawl of the live site on 2026-12-05 from the owner's Linux laptop. Waited for network idle and for Mermaid code blocks to render (max 8 s). Desktop 1280x900, then 390x844 for overflow. External links checked with HEAD then GET, 2 requests per second per host, one attempt. 403/429 from external hosts may be bot blocking, not dead links.",
+ "pages": [
+  {
+   "path": "/lld/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/lld/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "🏗️ LLD Projects"
+   ],
+   "h1_count": 1,
+   "words_in_main": 230,
+   "level_badges_shown": [
+    "advanced",
+    "beginner",
+    "intermediate"
+   ],
+   "level_badge_count": 61,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 62,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/lld/ad-click-aggregator/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/lld/ad-click-aggregator/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Ad Click Aggregator",
+   "h1": [
+    "Ad Click Aggregator",
+    "Ad Click Aggregator#",
+    "Design Document: Ad Click Aggregator#",
+    "Approach for Ad Click Aggregator#",
+    "Code Walkthrough: Ad Click Aggregator#",
+    "Ad Click Aggregator — LLD Rubric#",
+    "Pitfalls in Ad Click Aggregator#",
+    "Follow-Ups for Ad Click Aggregator#"
+   ],
+   "h1_count": 8,
+   "words_in_main": 4502,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Next article: Amazon Locker"
+   ],
+   "has_previous": false,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [
+    "Requirements and constraints#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 115,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Strong answer -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/02-lld-projects/ad-click-aggregator/STRONG-ANSWER.md"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/lld/amazon-locker/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/lld/amazon-locker/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Amazon Locker",
+   "h1": [
+    "Amazon Locker",
+    "Amazon Locker#",
+    "Amazon Locker Design#",
+    "Approach for Amazon Locker System#",
+    "Amazon Locker Code Walkthrough#",
+    "Amazon Locker — Interview Scoring Rubric#",
+    "Amazon Locker — Common Interview Pitfalls#",
+    "Amazon Locker — Follow-Up Questions#"
+   ],
+   "h1_count": 8,
+   "words_in_main": 3418,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Ad Click Aggregator",
+    "Next article: Api Gateway"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 1,
+   "headings_with_no_body": [
+    "Requirements and constraints#",
+    "Key APIs#",
+    "Public APIs & Version Deltas#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 2
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 152,
+    "github_repo": 2,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Deposit pickup lifecycle -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/02-lld-projects/amazon-locker/diagrams/deposit-pickup-lifecycle.mmd",
+    "Strong answer -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/02-lld-projects/amazon-locker/STRONG-ANSWER.md"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/lld/api-gateway-middleware/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/lld/api-gateway-middleware/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Api Gateway Middleware",
+   "h1": [
+    "Api Gateway Middleware",
+    "Low-Level Design: API Gateway & Middleware Pipeline#",
+    "Design Document: API Gateway & Middleware Pipeline#",
+    "Approach: API Gateway & Middleware Pipeline#",
+    "Code Walkthrough: API Gateway & Middleware Pipeline#",
+    "Evaluation Rubric: API Gateway & Middleware Pipeline#",
+    "Common Pitfalls: API Gateway & Middleware#",
+    "Follow-Up Questions: API Gateway#"
+   ],
+   "h1_count": 8,
+   "words_in_main": 4416,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Api Gateway",
+    "Next article: Atm System"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "Running the Demo and Tests#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 1
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 131,
+    "github_repo": 2,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Filter chain request flow -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/02-lld-projects/api-gateway-middleware/diagrams/filter-chain-request-flow.mmd",
+    "Strong answer -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/02-lld-projects/api-gateway-middleware/STRONG-ANSWER.md"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/lld/api-gateway/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/lld/api-gateway/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Api Gateway",
+   "h1": [
+    "Api Gateway",
+    "Problem Statement: API Gateway#",
+    "Design: API Gateway#",
+    "Approach: API Gateway#",
+    "Code Walkthrough: API Gateway#",
+    "Grading Rubric: API Gateway#",
+    "Pitfalls: API Gateway#",
+    "Follow-Ups: API Gateway#"
+   ],
+   "h1_count": 8,
+   "words_in_main": 3893,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Amazon Locker",
+    "Next article: Api Gateway Middleware"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 1,
+   "headings_with_no_body": [
+    "Common Mistakes#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 108,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Strong answer -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/02-lld-projects/api-gateway/STRONG-ANSWER.md"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/lld/atm-system/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/lld/atm-system/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Atm System",
+   "h1": [
+    "Atm System",
+    "ATM System#",
+    "Design for ATM System#",
+    "Design Approach for ATM System#",
+    "Code Walkthrough: ATM System#",
+    "ATM System — Interview Scoring Rubric#",
+    "ATM System — Common Interview Pitfalls#",
+    "ATM System — Follow-Up Questions#"
+   ],
+   "h1_count": 8,
+   "words_in_main": 4323,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Api Gateway Middleware",
+    "Next article: Car Rental"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [
+    "Core Classes#",
+    "Key Design Decisions#",
+    "Sequence Diagrams#",
+    "Complexity Analysis#",
+    "Error Handling#",
+    "Concurrency Considerations (v3)#",
+    "Step 3: Choose Design Patterns#",
+    "Step 4: Design Classes#",
+    "Step 5: Handle Edge Cases#",
+    "Step 6: Optimization Opportunities#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 229,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Strong answer -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/02-lld-projects/atm-system/STRONG-ANSWER.md"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/lld/car-rental/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/lld/car-rental/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Car Rental",
+   "h1": [
+    "Car Rental",
+    "Car Rental System#",
+    "Design for Car Rental System#",
+    "Design Approach for Car Rental System#",
+    "Code Walkthrough: Car Rental#",
+    "Car Rental System — Interview Scoring Rubric#",
+    "Car Rental System — Common Interview Pitfalls#",
+    "Car Rental System — Follow-Up Questions#"
+   ],
+   "h1_count": 8,
+   "words_in_main": 3661,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Atm System",
+    "Next article: Chess Game"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [
+    "Core Classes#",
+    "Step 4: Design Classes#",
+    "Interview Questions#",
+    "1 to 5 Guidance#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 199,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Strong answer -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/02-lld-projects/car-rental/STRONG-ANSWER.md"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/lld/chess-game/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/lld/chess-game/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Chess Game",
+   "h1": [
+    "Chess Game",
+    "Chess Game#",
+    "Design for Chess Game#",
+    "Design Approach for Chess Game#",
+    "Code Walkthrough: Chess Game#",
+    "Chess Game — Interview Scoring Rubric#",
+    "Chess Game — Common Interview Pitfalls#",
+    "Chess Game — Follow-Up Questions#"
+   ],
+   "h1_count": 8,
+   "words_in_main": 4695,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Car Rental",
+    "Next article: Circuit Breaker"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [
+    "Piece Movement Rules#",
+    "Core Classes#",
+    "Key Design Decisions#",
+    "Complexity Analysis#",
+    "Step 3: Choose Design Patterns#",
+    "Step 4: Design Classes#",
+    "Step 5: Handle Edge Cases#",
+    "Step 6: Optimization Opportunities#",
+    "Step 7: Version Progression#",
+    "Interview Questions#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 229,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Strong answer -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/02-lld-projects/chess-game/STRONG-ANSWER.md"
+   ],
+   "broken_or_blocked_links": []
+  }
+ ]
+}

@@ -1,0 +1,497 @@
+{
+ "task": "P1-HLD-01",
+ "method": "Playwright Chromium rendered crawl of the live site on 2026-12-05 from the owner's Linux laptop. Waited for network idle and for Mermaid code blocks to render (max 8 s). Desktop 1280x900, then 390x844 for overflow. External links checked with HEAD then GET, 2 requests per second per host, one attempt. 403/429 from external hosts may be bot blocking, not dead links.",
+ "pages": [
+  {
+   "path": "/hld/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "🌐 HLD Projects"
+   ],
+   "h1_count": 1,
+   "words_in_main": 203,
+   "level_badges_shown": [
+    "advanced",
+    "beginner",
+    "intermediate"
+   ],
+   "level_badge_count": 53,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": true,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 54,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld/ad-click-aggregator/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld/ad-click-aggregator/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Ad Click Aggregator",
+   "h1": [
+    "Ad Click Aggregator",
+    "Ad Click Aggregator#",
+    "Ad Click Aggregator — Design#",
+    "Design Approach for Ad Click Aggregator#",
+    "Ad Click Aggregator — Interview Scoring Rubric#",
+    "Ad Click Aggregator — Common Pitfalls#",
+    "Ad Click Aggregator — Follow-Up Questions#",
+    "Ad Click Aggregator — Comparison Notes#",
+    "Ad Click Aggregator — Strong Answer Outline (Time-Boxed)#"
+   ],
+   "h1_count": 9,
+   "words_in_main": 8605,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Next article: Api Gateway"
+   ],
+   "has_previous": false,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 1,
+   "headings_with_no_body": [
+    "Requirements and constraints#",
+    "1. 📝 Requirements and Constraints#",
+    "2. 📊 Back-of-Envelope Estimation (Only What Changes Design)#",
+    "3. 🔌 API / System Interface#",
+    "4. 🗄️ Core Entities and Data Model#",
+    "5. 🏗️ High-Level Architecture#",
+    "6. 🔍 Deep Dives#",
+    "Beginner vs Staff#",
+    "Beginner vs Staff#",
+    "Beginner vs Staff#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 1
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 233,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld/api-gateway/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld/api-gateway/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Api Gateway",
+   "h1": [
+    "Api Gateway",
+    "API Gateway#",
+    "📋 API Gateway System Design#",
+    "API Gateway Architecture Approach#",
+    "API Gateway Rubric#",
+    "API Gateway Pitfalls#",
+    "API Gateway Follow-ups#",
+    "API Gateway Comparison#",
+    "API Gateway Strong Answer#"
+   ],
+   "h1_count": 9,
+   "words_in_main": 6067,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Ad Click Aggregator",
+    "Next article: Bot Detection"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 1,
+   "headings_with_no_body": [
+    "Requirements and Constraints#",
+    "1. 📝 Requirements and Constraints#",
+    "2. 📊 Back-of-Envelope Estimation#",
+    "3. 🔌 API / System Interface#",
+    "4. 🗄️ Core Entities and Data Model#",
+    "5. 🏗️ High-Level Architecture#",
+    "6. 🔍 Deep Dives#",
+    "Beginner vs Staff#",
+    "Beginner vs Staff#",
+    "Beginner vs Staff#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 218,
+    "github_repo": 4,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Architecture Diagram Source -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/04-hld-projects/api-gateway/diagrams/architecture.mmd",
+    "architecture.mmd -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/04-hld-projects/api-gateway/diagrams/architecture.mmd",
+    "architecture.mmd -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/04-hld-projects/api-gateway/diagrams/architecture.mmd",
+    "architecture.mmd -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/04-hld-projects/api-gateway/diagrams/architecture.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld/bot-detection-platform/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld/bot-detection-platform/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Bot Detection Platform",
+   "h1": [
+    "Bot Detection Platform",
+    "Bot Detection Platform#",
+    "Bot Detection Platform — High-Level Design#",
+    "Bot Detection Platform — Approach#",
+    "Bot Detection Platform — Scoring Rubric#",
+    "Bot Detection Platform — Common Pitfalls#",
+    "Bot Detection Platform — Follow-Ups#",
+    "Bot Detection Platform — Comparison#",
+    "Bot Detection Platform — Strong Answer Outline#"
+   ],
+   "h1_count": 9,
+   "words_in_main": 4887,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Bot Detection",
+    "Next article: Brokerage Platform"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 1,
+   "headings_with_no_body": [
+    "Requirements and Constraints#",
+    "6) Deep Dives#",
+    "Beginner vs Staff#",
+    "Beginner vs Staff#",
+    "Beginner vs Staff#",
+    "Beginner vs Staff#",
+    "Beginner vs Staff#",
+    "Beginner vs Staff#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 175,
+    "github_repo": 2,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Architecture Diagram -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/04-hld-projects/bot-detection-platform/diagrams/architecture.mmd",
+    "architecture.mmd -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/04-hld-projects/bot-detection-platform/diagrams/architecture.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld/bot-detection/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld/bot-detection/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Bot Detection",
+   "h1": [
+    "Bot Detection",
+    "Bot Detection#",
+    "Bot Detection — Design#",
+    "Design Approach for Bot Detection#",
+    "Bot Detection — Interview Scoring Rubric#",
+    "Bot Detection — Common Interview Pitfalls#",
+    "Bot Detection — Follow-Up Questions#",
+    "Bot Detection — Comparison Notes#",
+    "Bot Detection — Strong Answer Outline (Time-Boxed)#"
+   ],
+   "h1_count": 9,
+   "words_in_main": 9097,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Api Gateway",
+    "Next article: Bot Detection Platform"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 1,
+   "headings_with_no_body": [
+    "Requirements and Constraints#",
+    "1. Requirements and Constraints#",
+    "3. API / System Interface#",
+    "4. Core Entities and Data Model#",
+    "5. High-Level Architecture#",
+    "6. Deep Dives#",
+    "Beginner vs Staff#",
+    "Dimension Signals (1 / 3 / 5)#",
+    "Beginner vs Staff#",
+    "Beginner vs Staff#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 268,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld/brokerage-platform/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld/brokerage-platform/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Brokerage Platform",
+   "h1": [
+    "Brokerage Platform",
+    "Brokerage Trading Platform#",
+    "Brokerage Platform — High-Level Design#",
+    "Brokerage Platform — Interview Approach#",
+    "Brokerage Platform — Interview Scoring Rubric#",
+    "Brokerage Platform — Common Interview Pitfalls#",
+    "Brokerage Platform — Follow-Up Questions#",
+    "Brokerage Platform — Comparison#",
+    "Brokerage Platform — Strong Interview Answer (45 Minutes)#"
+   ],
+   "h1_count": 9,
+   "words_in_main": 6402,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Bot Detection Platform",
+    "Next article: Chat Service"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 1,
+   "headings_with_no_body": [
+    "Requirements and Constraints#",
+    "High-Level Design Outline#",
+    "1. 📝 Requirements and Constraints#",
+    "2. 📊 Back-of-Envelope Estimation (Only What Changes Design)#",
+    "3. 🔌 API / System Interface#",
+    "4. 🗄️ Core Entities and Data Model#",
+    "5. 🏗️ High-Level Architecture#",
+    "6. 🔍 Deep Dives (Pick 1-2)#",
+    "Dimension Signals (1 / 3 / 5)#",
+    "Beginner vs Staff#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 239,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld/chat-service/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld/chat-service/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Chat Service",
+   "h1": [
+    "Chat Service",
+    "Chat/Messaging Service System#",
+    "Chat/Messaging Service - Design#",
+    "Chat/Messaging Service - Approach#",
+    "Chat/Messaging Service - Interview Scoring Rubric#",
+    "Chat/Messaging Service - Common Interview Pitfalls#",
+    "Chat/Messaging Service - Follow-Up Questions#",
+    "Chat/Messaging Service — System Comparison#",
+    "Chat/Messaging Service - Strong Answer Outline (Time-Boxed)#"
+   ],
+   "h1_count": 9,
+   "words_in_main": 7468,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Brokerage Platform",
+    "Next article: Collaborative Doc Editor"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 5,
+   "headings_with_no_body": [
+    "Requirements and Constraints#",
+    "Back-of-envelope Estimation#",
+    "API Contracts#",
+    "Data Model#",
+    "Detailed Architecture#",
+    "Sequence Diagrams#",
+    "Component Details#",
+    "Trade-offs#",
+    "Observability#",
+    "Caching Strategy#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 363,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "case study -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/case-studies/whatsapp-messaging/README.md"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld/collaborative-doc-editor/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld/collaborative-doc-editor/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Collaborative Doc Editor",
+   "h1": [
+    "Collaborative Doc Editor",
+    "Collaborative Document Editor#",
+    "📋 Collaborative Document Editor — High-Level Design#",
+    "Collaborative Document Editor — Interview Approach#",
+    "Collaborative Document Editor — Interview Scoring Rubric#",
+    "Collaborative Document Editor — Common Interview Pitfalls#",
+    "Collaborative Document Editor — Follow-Up Questions#",
+    "Collaborative Document Editor — Comparison#",
+    "Collaborative Document Editor — Strong Interview Answer (45 Minutes)#"
+   ],
+   "h1_count": 9,
+   "words_in_main": 7023,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Chat Service",
+    "Next article: Content Delivery Network"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 1,
+   "headings_with_no_body": [
+    "Requirements and Constraints#",
+    "High-Level Design Outline#",
+    "1. 📝 Requirements and Constraints#",
+    "3. 🔌 API / System Interface#",
+    "4. 🗄️ Core Entities and Data Model#",
+    "5. 🏗️ High-Level Architecture#",
+    "6. 🔍 Deep Dives (Pick 1-2)#",
+    "Dimension Signals (1 / 3 / 5)#",
+    "Beginner vs Staff#",
+    "Beginner vs Staff#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 1
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 254,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  }
+ ]
+}

@@ -1,0 +1,502 @@
+{
+ "task": "P1-REVEAL-10",
+ "method": "Playwright Chromium rendered crawl of the live site on 2026-12-05 from the owner's Linux laptop. Waited for network idle and for Mermaid code blocks to render (max 8 s). Desktop 1280x900, then 390x844 for overflow. External links checked with HEAD then GET, 2 requests per second per host, one attempt. 403/429 from external hosts may be bot blocking, not dead links.",
+ "pages": [
+  {
+   "path": "/reveal/solution/lld/instagram-core/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/reveal/solution/lld/instagram-core/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "🏆 Coach Answer: Instagram Core — LLD"
+   ],
+   "h1_count": 1,
+   "words_in_main": 281,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "Phase 1 — Requirements Clarification"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 2
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 1,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Instagram Core Strong Answer -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/02-lld-projects/instagram-core/STRONG-ANSWER.md"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/reveal/solution/lld/inventory-management/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/reveal/solution/lld/inventory-management/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "🏆 Coach Answer: Inventory Management — LLD"
+   ],
+   "h1_count": 1,
+   "words_in_main": 151,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 1,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "STRONG-ANSWER.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/02-lld-projects/inventory-management/STRONG-ANSWER.md"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/reveal/solution/lld/job-scheduler/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/reveal/solution/lld/job-scheduler/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "LLD Solution: Job Scheduler"
+   ],
+   "h1_count": 1,
+   "words_in_main": 40,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 1,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Job Scheduler - Strong Answer -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/02-lld-projects/job-scheduler/STRONG-ANSWER.md"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/reveal/solution/lld/key-value-store-lsm/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/reveal/solution/lld/key-value-store-lsm/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "Solution: LSM-Tree Key-Value Store"
+   ],
+   "h1_count": 1,
+   "words_in_main": 200,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 1,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/reveal/solution/lld/library-management/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/reveal/solution/lld/library-management/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "🏆 Coach Answer: Library Management System — LLD"
+   ],
+   "h1_count": 1,
+   "words_in_main": 89,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 1,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Canonical Library Management Answer -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/02-lld-projects/library-management/STRONG-ANSWER.md"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/reveal/solution/lld/linkedin-connection/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/reveal/solution/lld/linkedin-connection/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "🏆 Coach Answer: Linkedin Connection — LLD"
+   ],
+   "h1_count": 1,
+   "words_in_main": 76,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 1,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Canonical LinkedIn Connection Answer -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/02-lld-projects/linkedin-connection/STRONG-ANSWER.md"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/reveal/solution/lld/live-comments/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/reveal/solution/lld/live-comments/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "Live Comments Interview Solution"
+   ],
+   "h1_count": 1,
+   "words_in_main": 52,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 1,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Strong Answer: Live Comments -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/02-lld-projects/live-comments/STRONG-ANSWER.md"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/reveal/solution/lld/logging-framework/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/reveal/solution/lld/logging-framework/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "🏆 Coach Answer: Logging Framework — LLD"
+   ],
+   "h1_count": 1,
+   "words_in_main": 775,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 1,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 1,
+    "github_repo": 3,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Canonical Logging Framework Answer -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/02-lld-projects/logging-framework/STRONG-ANSWER.md",
+    "Java Implementation -> https://github.com/mukundajmera/computer-science-interview-prep/tree/main/02-lld-projects/logging-framework/java",
+    "Python Implementation -> https://github.com/mukundajmera/computer-science-interview-prep/tree/main/02-lld-projects/logging-framework/python"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/reveal/solution/lld/lru-cache/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/reveal/solution/lld/lru-cache/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "🏆 Coach Answer: LRU Cache — LLD"
+   ],
+   "h1_count": 1,
+   "words_in_main": 150,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 1,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "LRU Cache - Strong Answer -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/02-lld-projects/lru-cache/STRONG-ANSWER.md"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/reveal/solution/lld/meeting-room-scheduler/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/reveal/solution/lld/meeting-room-scheduler/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "🏆 Coach Answer: Meeting Room Scheduler — LLD"
+   ],
+   "h1_count": 1,
+   "words_in_main": 749,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 1,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 1,
+    "github_repo": 3,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Canonical Meeting Room Scheduler Answer -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/02-lld-projects/meeting-room-scheduler/STRONG-ANSWER.md",
+    "Java Implementation -> https://github.com/mukundajmera/computer-science-interview-prep/tree/main/02-lld-projects/meeting-room-scheduler/java",
+    "Python Implementation -> https://github.com/mukundajmera/computer-science-interview-prep/tree/main/02-lld-projects/meeting-room-scheduler/python"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/reveal/solution/lld/message-queue/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/reveal/solution/lld/message-queue/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "🏆 Coach Answer: Message Queue — LLD"
+   ],
+   "h1_count": 1,
+   "words_in_main": 91,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 1,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Canonical Strong Answer -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/02-lld-projects/message-queue/STRONG-ANSWER.md"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/reveal/solution/lld/movie-ticket-booking/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/reveal/solution/lld/movie-ticket-booking/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "🏆 Coach Answer: Movie Ticket Booking — LLD"
+   ],
+   "h1_count": 1,
+   "words_in_main": 33,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 1,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "View the Canonical Strong Answer -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/02-lld-projects/movie-ticket-booking/STRONG-ANSWER.md"
+   ],
+   "broken_or_blocked_links": []
+  }
+ ]
+}

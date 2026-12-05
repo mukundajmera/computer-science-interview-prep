@@ -1,0 +1,368 @@
+{
+ "task": "P1-THEORY-07",
+ "method": "Playwright Chromium rendered crawl of the live site on 2026-12-05 from the owner's Linux laptop. Waited for network idle and for Mermaid code blocks to render (max 8 s). Desktop 1280x900, then 390x844 for overflow. External links checked with HEAD then GET, 2 requests per second per host, one attempt. 403/429 from external hosts may be bot blocking, not dead links.",
+ "pages": [
+  {
+   "path": "/theory/distributed-systems/quorum-consistency-and-anti-entropy/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/theory/distributed-systems/quorum-consistency-and-anti-entropy/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Quorum Consistency And Anti Entropy",
+   "h1": [
+    "Quorum Consistency And Anti Entropy",
+    "Quorum Consistency, Hinted Handoff, and Anti-Entropy#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 1658,
+   "level_badges_shown": [
+    "beginner"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Paxos Consensus Variants",
+    "Next article: Raft Consensus Protocol"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 4,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 31,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/theory/distributed-systems/raft-consensus-protocol/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/theory/distributed-systems/raft-consensus-protocol/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Raft Consensus Protocol",
+   "h1": [
+    "Raft Consensus Protocol",
+    "Raft Consensus Protocol#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 1388,
+   "level_badges_shown": [
+    "beginner"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Quorum Consistency And Anti Entropy",
+    "Next article: Swim Gossip Protocol"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 3,
+   "headings_with_no_body": [
+    "7. Diagrams#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 28,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/theory/distributed-systems/swim-gossip-protocol/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/theory/distributed-systems/swim-gossip-protocol/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Swim Gossip Protocol",
+   "h1": [
+    "Swim Gossip Protocol",
+    "SWIM Gossip Protocol: Structured Weakly-Consistent Infection-Style Group Membership#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 1306,
+   "level_badges_shown": [
+    "beginner"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Raft Consensus Protocol",
+    "Next article: Time Clocks And Ordering"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 32,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/theory/distributed-systems/time-clocks-and-ordering/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/theory/distributed-systems/time-clocks-and-ordering/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Time Clocks And Ordering",
+   "h1": [
+    "Time Clocks And Ordering",
+    "Time, Clocks, and Ordering in Distributed Systems#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 1378,
+   "level_badges_shown": [
+    "beginner"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Swim Gossip Protocol",
+    "Next article: Two Phase And Three Phase Commit"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 31,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/theory/distributed-systems/two-phase-and-three-phase-commit/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/theory/distributed-systems/two-phase-and-three-phase-commit/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Two Phase And Three Phase Commit",
+   "h1": [
+    "Two Phase And Three Phase Commit",
+    "Two-Phase and Three-Phase Commit Protocols#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 1607,
+   "level_badges_shown": [
+    "beginner"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Time Clocks And Ordering",
+    "Next article: Wal And Lsm Trees"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 34,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/theory/distributed-systems/wal-and-lsm-trees/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/theory/distributed-systems/wal-and-lsm-trees/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Wal And Lsm Trees",
+   "h1": [
+    "Wal And Lsm Trees",
+    "Write-Ahead Logs (WAL) and LSM-Trees#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 1309,
+   "level_badges_shown": [
+    "beginner"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Two Phase And Three Phase Commit"
+   ],
+   "has_previous": true,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 1,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 29,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/theory/networking-basics/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/theory/networking-basics/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "Networking Basics"
+   ],
+   "h1_count": 1,
+   "words_in_main": 28,
+   "level_badges_shown": [
+    "beginner"
+   ],
+   "level_badge_count": 6,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 8,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/theory/networking-basics/grpc/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/theory/networking-basics/grpc/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Grpc",
+   "h1": [
+    "Grpc",
+    "gRPC#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 880,
+   "level_badges_shown": [
+    "beginner"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Next article: Http Https"
+   ],
+   "has_previous": false,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "🔧 How gRPC Works#",
+    "🔄 Communication Patterns#",
+    "🎯 When to Use gRPC#",
+    "🔧 Implementation Example#",
+    "🎯 Interview Questions#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 53,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  }
+ ]
+}

@@ -1,0 +1,1018 @@
+rank,severity,theme,id,section,report,page,check
+1,P0,Math and LaTeX not rendered; corrupted escape characters,P1-GENAI-01-F35,genai,genai/P1-GENAI-01.md,`/genai/concepts/inference-serving/`,1 RENDERS
+2,P0,Math and LaTeX not rendered; corrupted escape characters,P1-GENAI-02-F02,genai,genai/P1-GENAI-02.md,`/genai/concepts/rope-positional-embedding/`,1
+3,P1,Several h1 headings on one article page,P1-CASESTUDIES-01-F06,case-studies,case-studies/P1-CASESTUDIES-01.md,`/case-studies/airbnb-search/`,1
+4,P1,Several h1 headings on one article page,P1-CASESTUDIES-01-F09,case-studies,case-studies/P1-CASESTUDIES-01.md,`/case-studies/amazon-orders/`,1
+5,P1,Several h1 headings on one article page,P1-CASESTUDIES-01-F14,case-studies,case-studies/P1-CASESTUDIES-01.md,`/case-studies/chatgpt-inference/`,1
+6,P1,Several h1 headings on one article page,P1-CASESTUDIES-01-F21,case-studies,case-studies/P1-CASESTUDIES-01.md,`/case-studies/discord-messaging-storage/`,1
+7,P1,Several h1 headings on one article page,P1-CASESTUDIES-01-F25,case-studies,case-studies/P1-CASESTUDIES-01.md,`/case-studies/github-copilot/`,1
+8,P1,Several h1 headings on one article page,P1-CASESTUDIES-01-F27,case-studies,case-studies/P1-CASESTUDIES-01.md,`/case-studies/google-spanner-truetime/`,1
+9,P1,Several h1 headings on one article page,P1-CASESTUDIES-02-F01,case-studies,case-studies/P1-CASESTUDIES-02.md,"All 8 pages (`/case-studies/instagram-feed/`, `/case-studies/linkedin-feed/`, `/case-studies/meta-memcache-tao/`, `/case-studies/netflix-streaming/`, `/case-studies/shopify-flash-sale/`, `/case-studie",1
+10,P1,Several h1 headings on one article page,P1-CASESTUDIES-03-F01,case-studies,case-studies/P1-CASESTUDIES-03.md,"All 4 pages (`/case-studies/twitter-timeline/`, `/case-studies/uber-realtime/`, `/case-studies/whatsapp-messaging/`, `/case-studies/youtube-video/`)",1
+11,P1,Several h1 headings on one article page,P1-CODING-01-F01,coding,coding/P1-CODING-01.md,`/coding/`,1 Renders
+12,P1,Several h1 headings on one article page,P1-CODING-02-F01,coding,coding/P1-CODING-02.md,"`/coding/08-dfs/`, `/coding/09-bfs/`, `/coding/10-backtracking/`, `/coding/11-graphs/`, `/coding/12-dynamic-programming/`, `/coding/13-greedy/`, `/coding/14-trie/`, `/coding/15-prefix-sum/`",1
+13,P1,Several h1 headings on one article page,P1-CODING-03-F01,coding,coding/P1-CODING-03.md,"`/coding/16-matrices/`, `/coding/17-union-find/`, `/coding/backtracking/`, `/coding/bfs-dfs/`, `/coding/binary-search/`, `/coding/dynamic-programming/`, `/coding/greedy/`, `/coding/heap-priority-queue",1 (RENDERS)
+14,P1,Several h1 headings on one article page,P1-GENAI-01-F07,genai,genai/P1-GENAI-01.md,`/genai/concepts/agents-mcp-memory/`,1 RENDERS
+15,P1,Several h1 headings on one article page,P1-GENAI-01-F12,genai,genai/P1-GENAI-01.md,`/genai/concepts/attention-variants-gqa-mqa/`,1 RENDERS
+16,P1,Several h1 headings on one article page,P1-GENAI-01-F18,genai,genai/P1-GENAI-01.md,`/genai/concepts/dpo-preference-optimization/`,1 RENDERS
+17,P1,Several h1 headings on one article page,P1-GENAI-01-F22,genai,genai/P1-GENAI-01.md,`/genai/concepts/fine-tuning-and-adaptation/`,1 RENDERS
+18,P1,Several h1 headings on one article page,P1-GENAI-01-F28,genai,genai/P1-GENAI-01.md,`/genai/concepts/genai-design-patterns/`,1 RENDERS
+19,P1,Several h1 headings on one article page,P1-GENAI-01-F34,genai,genai/P1-GENAI-01.md,`/genai/concepts/inference-serving/`,1 RENDERS
+20,P1,Several h1 headings on one article page,P1-GENAI-01-F40,genai,genai/P1-GENAI-01.md,`/genai/concepts/llm-evaluation/`,1 RENDERS
+21,P1,Several h1 headings on one article page,P1-GENAI-02-F01,genai,genai/P1-GENAI-02.md,All 8 pages in P1-GENAI-02,1
+22,P1,Several h1 headings on one article page,P1-GENAI-03-F01,genai,genai/P1-GENAI-03.md,`/genai/concepts/safety-eval/`,1
+23,P1,Several h1 headings on one article page,P1-GENAI-03-F02,genai,genai/P1-GENAI-03.md,`/genai/concepts/safety-governance/`,1
+24,P1,Several h1 headings on one article page,P1-GENAI-03-F03,genai,genai/P1-GENAI-03.md,`/genai/concepts/streaming-kv-cache/`,1
+25,P1,Several h1 headings on one article page,P1-GENAI-03-F04,genai,genai/P1-GENAI-03.md,`/genai/concepts/token-cost-latency/`,1
+26,P1,Several h1 headings on one article page,P1-GENAI-03-F05,genai,genai/P1-GENAI-03.md,`/genai/concepts/vector-databases/`,1
+27,P1,Several h1 headings on one article page,P1-GENAI-03-F06,genai,genai/P1-GENAI-03.md,`/genai/hld/agentic-workflow-orchestrator/`,1
+28,P1,Several h1 headings on one article page,P1-GENAI-03-F07,genai,genai/P1-GENAI-03.md,`/genai/hld/ai-coding-copilot/`,1
+29,P1,Several h1 headings on one article page,P1-GENAI-03-F08,genai,genai/P1-GENAI-03.md,`/genai/hld/ai-search-engine/`,1
+30,P1,Several h1 headings on one article page,P1-GENAI-05-F01,genai,genai/P1-GENAI-05.md,All eight pages in this task,1
+31,P1,Several h1 headings on one article page,P1-GENAI-06-F01,genai,genai/P1-GENAI-06.md,`/genai/lld/conversation-memory-store/`,1
+32,P1,Several h1 headings on one article page,P1-GENAI-06-F02,genai,genai/P1-GENAI-06.md,`/genai/lld/embedding-service/`,1
+33,P1,Several h1 headings on one article page,P1-GENAI-06-F03,genai,genai/P1-GENAI-06.md,`/genai/lld/evaluation-harness/`,1
+34,P1,Several h1 headings on one article page,P1-GENAI-06-F04,genai,genai/P1-GENAI-06.md,`/genai/lld/llm-request-orchestrator/`,1
+35,P1,Several h1 headings on one article page,P1-GENAI-06-F05,genai,genai/P1-GENAI-06.md,`/genai/lld/multi-agent-orchestrator/`,1
+36,P1,Several h1 headings on one article page,P1-GENAI-06-F06,genai,genai/P1-GENAI-06.md,`/genai/lld/prompt-builder/`,1
+37,P1,Several h1 headings on one article page,P1-GENAI-06-F07,genai,genai/P1-GENAI-06.md,`/genai/lld/retriever-ranker/`,1
+38,P1,Several h1 headings on one article page,P1-GENAI-06-F08,genai,genai/P1-GENAI-06.md,`/genai/lld/safety-filter-policy-engine/`,1
+39,P1,Several h1 headings on one article page,P1-GENAI-07-F01,genai,genai/P1-GENAI-07.md,All six listed pages,1
+40,P1,Several h1 headings on one article page,P1-HLD-01-F01,hld,hld/P1-HLD-01.md,`/hld/ad-click-aggregator/`,1
+41,P1,Several h1 headings on one article page,P1-HLD-01-F02,hld,hld/P1-HLD-01.md,`/hld/api-gateway/`,1
+42,P1,Several h1 headings on one article page,P1-HLD-01-F03,hld,hld/P1-HLD-01.md,`/hld/bot-detection-platform/`,1
+43,P1,Several h1 headings on one article page,P1-HLD-01-F04,hld,hld/P1-HLD-01.md,`/hld/bot-detection/`,1
+44,P1,Several h1 headings on one article page,P1-HLD-01-F05,hld,hld/P1-HLD-01.md,`/hld/brokerage-platform/`,1
+45,P1,Several h1 headings on one article page,P1-HLD-01-F06,hld,hld/P1-HLD-01.md,`/hld/chat-service/`,1
+46,P1,Several h1 headings on one article page,P1-HLD-01-F07,hld,hld/P1-HLD-01.md,`/hld/collaborative-doc-editor/`,1
+47,P1,Several h1 headings on one article page,P1-HLD-03-F01,hld,hld/P1-HLD-03.md,`/hld/distributed-object-storage/`,1
+48,P1,Several h1 headings on one article page,P1-HLD-03-F02,hld,hld/P1-HLD-03.md,`/hld/distributed-tracing-system/`,1
+49,P1,Several h1 headings on one article page,P1-HLD-03-F03,hld,hld/P1-HLD-03.md,`/hld/distributed-tracing/`,1
+50,P1,Several h1 headings on one article page,P1-HLD-03-F04,hld,hld/P1-HLD-03.md,`/hld/distributed-unique-id-snowflake/`,1
+51,P1,Several h1 headings on one article page,P1-HLD-03-F05,hld,hld/P1-HLD-03.md,`/hld/distributed-workflow-orchestrator/`,1
+52,P1,Several h1 headings on one article page,P1-HLD-03-F06,hld,hld/P1-HLD-03.md,`/hld/ecommerce-backend/`,1
+53,P1,Several h1 headings on one article page,P1-HLD-03-F07,hld,hld/P1-HLD-03.md,`/hld/file-storage/`,1
+54,P1,Several h1 headings on one article page,P1-HLD-03-F08,hld,hld/P1-HLD-03.md,`/hld/google-maps/`,1
+55,P1,Several h1 headings on one article page,P1-HLD-04-F01,hld,hld/P1-HLD-04.md,`/hld/job-scheduler/`,1
+56,P1,Several h1 headings on one article page,P1-HLD-04-F02,hld,hld/P1-HLD-04.md,`/hld/kafka-distributed-broker/`,1
+57,P1,Several h1 headings on one article page,P1-HLD-04-F03,hld,hld/P1-HLD-04.md,`/hld/key-value-store/`,1
+58,P1,Several h1 headings on one article page,P1-HLD-04-F04,hld,hld/P1-HLD-04.md,`/hld/live-comments/`,1
+59,P1,Several h1 headings on one article page,P1-HLD-04-F05,hld,hld/P1-HLD-04.md,`/hld/live-video-streaming-pipeline/`,1
+60,P1,Several h1 headings on one article page,P1-HLD-04-F06,hld,hld/P1-HLD-04.md,`/hld/metrics-monitoring/`,1
+61,P1,Several h1 headings on one article page,P1-HLD-04-F07,hld,hld/P1-HLD-04.md,`/hld/multi-region-active-active/`,1
+62,P1,Several h1 headings on one article page,P1-HLD-04-F08,hld,hld/P1-HLD-04.md,`/hld/nearby-friends/`,1
+63,P1,Several h1 headings on one article page,P1-HLD-05-F01,hld,hld/P1-HLD-05.md,All eight listed pages,1
+64,P1,Several h1 headings on one article page,P1-HLD-07-F02,hld,hld/P1-HLD-07.md,`/hld/typeahead-autocomplete/`,1
+65,P1,Several h1 headings on one article page,P1-HLD-07-F03,hld,hld/P1-HLD-07.md,`/hld/unique-id-generator/`,1
+66,P1,Several h1 headings on one article page,P1-HLD-07-F04,hld,hld/P1-HLD-07.md,`/hld/url-shortener/`,1
+67,P1,Several h1 headings on one article page,P1-HLD-07-F05,hld,hld/P1-HLD-07.md,`/hld/video-recommendations/`,1
+68,P1,Several h1 headings on one article page,P1-HLD-07-F06,hld,hld/P1-HLD-07.md,`/hld/video-streaming/`,1
+69,P1,Several h1 headings on one article page,P1-HLD-07-F07,hld,hld/P1-HLD-07.md,`/hld/web-crawler/`,1
+70,P1,Several h1 headings on one article page,P1-HLDCONCEPTS-01-F03,hld-concepts,hld-concepts/P1-HLDCONCEPTS-01.md,/hld-concepts/api-design/,1
+71,P1,Several h1 headings on one article page,P1-HLDCONCEPTS-01-F04,hld-concepts,hld-concepts/P1-HLDCONCEPTS-01.md,/hld-concepts/api-gateway/,1
+72,P1,Several h1 headings on one article page,P1-HLDCONCEPTS-01-F05,hld-concepts,hld-concepts/P1-HLDCONCEPTS-01.md,/hld-concepts/cache-invalidation-patterns/,1
+73,P1,Several h1 headings on one article page,P1-HLDCONCEPTS-01-F06,hld-concepts,hld-concepts/P1-HLDCONCEPTS-01.md,/hld-concepts/caching/,1
+74,P1,Several h1 headings on one article page,P1-HLDCONCEPTS-01-F07,hld-concepts,hld-concepts/P1-HLDCONCEPTS-01.md,/hld-concepts/cap-theorem/,1
+75,P1,Several h1 headings on one article page,P1-HLDCONCEPTS-01-F08,hld-concepts,hld-concepts/P1-HLDCONCEPTS-01.md,/hld-concepts/cassandra/,1
+76,P1,Several h1 headings on one article page,P1-HLDCONCEPTS-01-F09,hld-concepts,hld-concepts/P1-HLDCONCEPTS-01.md,/hld-concepts/cdn/,1
+77,P1,Several h1 headings on one article page,P1-HLDCONCEPTS-02-F01,hld-concepts,hld-concepts/P1-HLDCONCEPTS-02.md,All eight listed pages,1
+78,P1,Several h1 headings on one article page,P1-HLDCONCEPTS-04-F01,hld-concepts,hld-concepts/P1-HLDCONCEPTS-04.md,`/hld-concepts/flink/`,1
+79,P1,Several h1 headings on one article page,P1-HLDCONCEPTS-04-F02,hld-concepts,hld-concepts/P1-HLDCONCEPTS-04.md,`/hld-concepts/idempotency/`,1
+80,P1,Several h1 headings on one article page,P1-HLDCONCEPTS-04-F03,hld-concepts,hld-concepts/P1-HLDCONCEPTS-04.md,`/hld-concepts/kafka/`,1
+81,P1,Several h1 headings on one article page,P1-HLDCONCEPTS-04-F04,hld-concepts,hld-concepts/P1-HLDCONCEPTS-04.md,`/hld-concepts/large-blob-handling/`,1
+82,P1,Several h1 headings on one article page,P1-HLDCONCEPTS-04-F05,hld-concepts,hld-concepts/P1-HLDCONCEPTS-04.md,`/hld-concepts/load-balancing/`,1
+83,P1,Several h1 headings on one article page,P1-HLDCONCEPTS-04-F06,hld-concepts,hld-concepts/P1-HLDCONCEPTS-04.md,`/hld-concepts/logical-clocks-truetime/`,1
+84,P1,Several h1 headings on one article page,P1-HLDCONCEPTS-04-F07,hld-concepts,hld-concepts/P1-HLDCONCEPTS-04.md,`/hld-concepts/long-running-tasks/`,1
+85,P1,Several h1 headings on one article page,P1-HLDCONCEPTS-04-F08,hld-concepts,hld-concepts/P1-HLDCONCEPTS-04.md,`/hld-concepts/message-queue-evolution/`,1
+86,P1,Several h1 headings on one article page,P1-HLDCONCEPTS-05-F01,hld-concepts,hld-concepts/P1-HLDCONCEPTS-05.md,All eight pages in this task,1
+87,P1,Several h1 headings on one article page,P1-HLDCONCEPTS-08-F01,hld-concepts,hld-concepts/P1-HLDCONCEPTS-08.md,`/hld-concepts/sql-fundamentals/`,1
+88,P1,Several h1 headings on one article page,P1-HLDCONCEPTS-08-F02,hld-concepts,hld-concepts/P1-HLDCONCEPTS-08.md,`/hld-concepts/sql-vs-nosql/`,1
+89,P1,Several h1 headings on one article page,P1-HLDCONCEPTS-08-F03,hld-concepts,hld-concepts/P1-HLDCONCEPTS-08.md,`/hld-concepts/storage-engine-internals/`,1
+90,P1,Several h1 headings on one article page,P1-HLDCONCEPTS-08-F04,hld-concepts,hld-concepts/P1-HLDCONCEPTS-08.md,`/hld-concepts/stream-processing/`,1
+91,P1,Several h1 headings on one article page,P1-HLDCONCEPTS-08-F05,hld-concepts,hld-concepts/P1-HLDCONCEPTS-08.md,`/hld-concepts/time-series-databases/`,1
+92,P1,Several h1 headings on one article page,P1-HLDCONCEPTS-08-F06,hld-concepts,hld-concepts/P1-HLDCONCEPTS-08.md,`/hld-concepts/websockets/`,1
+93,P1,Several h1 headings on one article page,P1-HLDCONCEPTS-08-F07,hld-concepts,hld-concepts/P1-HLDCONCEPTS-08.md,`/hld-concepts/workflow-orchestration/`,1
+94,P1,Several h1 headings on one article page,P1-HLDCONCEPTS-08-F08,hld-concepts,hld-concepts/P1-HLDCONCEPTS-08.md,`/hld-concepts/write-scaling/`,1
+95,P1,Several h1 headings on one article page,P1-HLDCONCEPTS-09-F01,hld-concepts,hld-concepts/P1-HLDCONCEPTS-09.md,`/hld-concepts/zookeeper/`,1
+96,P1,Several h1 headings on one article page,P1-LLD-01-F04,lld,lld/P1-LLD-01.md,`/lld/ad-click-aggregator/`,1
+97,P1,Several h1 headings on one article page,P1-LLD-01-F07,lld,lld/P1-LLD-01.md,`/lld/amazon-locker/`,1
+98,P1,Several h1 headings on one article page,P1-LLD-01-F10,lld,lld/P1-LLD-01.md,`/lld/api-gateway-middleware/`,1
+99,P1,Several h1 headings on one article page,P1-LLD-01-F13,lld,lld/P1-LLD-01.md,`/lld/api-gateway/`,1
+100,P1,Several h1 headings on one article page,P1-LLD-01-F17,lld,lld/P1-LLD-01.md,`/lld/atm-system/`,1
+101,P1,Several h1 headings on one article page,P1-LLD-01-F20,lld,lld/P1-LLD-01.md,`/lld/car-rental/`,1
+102,P1,Several h1 headings on one article page,P1-LLD-01-F23,lld,lld/P1-LLD-01.md,`/lld/chess-game/`,1
+103,P1,Several h1 headings on one article page,P1-LLD-02-F01,lld,lld/P1-LLD-02.md,"All eight listed pages (`/lld/circuit-breaker-engine/`, `/lld/circuit-breaker/`, `/lld/connect-four/`, `/lld/deck-of-cards/`, `/lld/distributed-counter/`, `/lld/dynamic-config-feature-flag/`, `/lld/dy",1
+104,P1,Several h1 headings on one article page,P1-LLD-03-F01,lld,lld/P1-LLD-03.md,All eight pages in this task,1
+105,P1,Several h1 headings on one article page,P1-LLD-05-F01,lld,lld/P1-LLD-05.md,`/lld/lru-cache/`,1
+106,P1,Several h1 headings on one article page,P1-LLD-05-F02,lld,lld/P1-LLD-05.md,`/lld/market-alert-engine/`,1
+107,P1,Several h1 headings on one article page,P1-LLD-05-F03,lld,lld/P1-LLD-05.md,`/lld/meeting-room-scheduler/`,1
+108,P1,Several h1 headings on one article page,P1-LLD-05-F04,lld,lld/P1-LLD-05.md,`/lld/message-queue/`,1
+109,P1,Several h1 headings on one article page,P1-LLD-05-F05,lld,lld/P1-LLD-05.md,`/lld/movie-ticket-booking/`,1
+110,P1,Several h1 headings on one article page,P1-LLD-05-F06,lld,lld/P1-LLD-05.md,`/lld/multi-policy-cache/`,1
+111,P1,Several h1 headings on one article page,P1-LLD-05-F07,lld,lld/P1-LLD-05.md,`/lld/notification-service/`,1
+112,P1,Several h1 headings on one article page,P1-LLD-05-F08,lld,lld/P1-LLD-05.md,`/lld/online-auction/`,1
+113,P1,Several h1 headings on one article page,P1-LLD-07-F01,lld,lld/P1-LLD-07.md,All eight listed pages,1
+114,P1,Several h1 headings on one article page,P1-LLD-08-F01,lld,lld/P1-LLD-08.md,`/lld/tic-tac-toe/`,1
+115,P1,Several h1 headings on one article page,P1-LLD-08-F02,lld,lld/P1-LLD-08.md,`/lld/unix-vfs/`,1
+116,P1,Several h1 headings on one article page,P1-LLD-08-F03,lld,lld/P1-LLD-08.md,`/lld/vending-machine/`,1
+117,P1,Several h1 headings on one article page,P1-LLD-08-F04,lld,lld/P1-LLD-08.md,`/lld/web-crawler/`,1
+118,P1,Several h1 headings on one article page,P1-LLD-08-F05,lld,lld/P1-LLD-08.md,`/lld/webhook-dispatcher/`,1
+119,P1,Several h1 headings on one article page,P1-LLD-08-F06,lld,lld/P1-LLD-08.md,`/lld/youtube-top-k/`,1
+120,P1,Several h1 headings on one article page,P1-PATTERNS-01-F02,patterns,patterns/P1-PATTERNS-01.md,"`/patterns/behavioral/chain-of-responsibility/`, `/patterns/behavioral/command/`, `/patterns/behavioral/interpreter/`, `/patterns/behavioral/iterator/`, `/patterns/behavioral/mediator/`, `/patterns/be",1
+121,P1,Several h1 headings on one article page,P1-PATTERNS-03-F02,patterns,patterns/P1-PATTERNS-03.md,`/patterns/structural/`,1
+122,P1,Several h1 headings on one article page,P1-PATTERNS-04-F01,patterns,patterns/P1-PATTERNS-04.md,`/patterns/structural/facade/`,1
+123,P1,Several h1 headings on one article page,P1-PATTERNS-04-F02,patterns,patterns/P1-PATTERNS-04.md,`/patterns/structural/flyweight/`,1
+124,P1,Several h1 headings on one article page,P1-PATTERNS-04-F03,patterns,patterns/P1-PATTERNS-04.md,`/patterns/structural/proxy/`,1
+125,P1,Several h1 headings on one article page,P1-RESOURCES-01-F01,resources,resources/P1-RESOURCES-01.md,"`/resources/cheatsheets/complexity-reference/`, `/resources/cheatsheets/genai-system-design-one-pager/`, `/resources/cheatsheets/hld-components-map/`, `/resources/cheatsheets/pattern-decision-tree/`, ",1
+126,P1,Several h1 headings on one article page,P1-RESOURCES-02-F01,resources,resources/P1-RESOURCES-02.md,All 10 pages listed below,1
+127,P1,Several h1 headings on one article page,P1-RESOURCES-02-F02,resources,resources/P1-RESOURCES-02.md,All 10 pages listed below,1
+128,P1,Several h1 headings on one article page,P1-RESOURCES-03-F01,resources,resources/P1-RESOURCES-03.md,All nine `/resources/interview-tips/*/` detail pages,1
+129,P1,Several h1 headings on one article page,P1-RESOURCES-04-F01,resources,resources/P1-RESOURCES-04.md,All study-plan details and `/resources/templates/behavioral-story-template/` (9 detail pages; not `/resources/templates/`),1
+130,P1,Several h1 headings on one article page,P1-RESOURCES-05-F01,resources,resources/P1-RESOURCES-05.md,All ten pages in this task,1
+131,P1,Several h1 headings on one article page,P1-RESOURCES-06-F01,resources,resources/P1-RESOURCES-06.md,All 8 listed pages,1
+132,P1,Several h1 headings on one article page,P1-THEORY-01-F01,theory,theory/P1-THEORY-01.md,`/theory/big-data-structures/README/`,1
+133,P1,Several h1 headings on one article page,P1-THEORY-01-F02,theory,theory/P1-THEORY-01.md,`/theory/big-data-structures/merkle-tree/`,1
+134,P1,Several h1 headings on one article page,P1-THEORY-01-F03,theory,theory/P1-THEORY-01.md,`/theory/big-data-structures/trie/`,1
+135,P1,Several h1 headings on one article page,P1-THEORY-01-F04,theory,theory/P1-THEORY-01.md,`/theory/cheat-sheets/complexity-reference/`,1
+136,P1,Several h1 headings on one article page,P1-THEORY-01-F05,theory,theory/P1-THEORY-01.md,`/theory/cheat-sheets/design-tradeoffs/`,1
+137,P1,Several h1 headings on one article page,P1-THEORY-03-F01,theory,theory/P1-THEORY-03.md,`/theory/concurrency/lock-free-data-structures-and-aba/`,1
+138,P1,Several h1 headings on one article page,P1-THEORY-03-F02,theory,theory/P1-THEORY-03.md,`/theory/concurrency/ring-buffers/`,1
+139,P1,Several h1 headings on one article page,P1-THEORY-03-F03,theory,theory/P1-THEORY-03.md,`/theory/concurrency/synchronization-primitives-and-barriers/`,1
+140,P1,Several h1 headings on one article page,P1-THEORY-03-F04,theory,theory/P1-THEORY-03.md,`/theory/data-structures/advanced-hash-tables/`,1
+141,P1,Several h1 headings on one article page,P1-THEORY-03-F05,theory,theory/P1-THEORY-03.md,`/theory/data-structures/b-trees-and-b-plus-trees/`,1
+142,P1,Several h1 headings on one article page,P1-THEORY-03-F06,theory,theory/P1-THEORY-03.md,`/theory/data-structures/big-data-structures/`,1
+143,P1,Several h1 headings on one article page,P1-THEORY-03-F07,theory,theory/P1-THEORY-03.md,`/theory/data-structures/inverted-indexes-and-roaring-bitmaps/`,1
+144,P1,Several h1 headings on one article page,P1-THEORY-04-F01,theory,theory/P1-THEORY-04.md,`/theory/data-structures/ring-buffers-and-gorilla-compression/`,1
+145,P1,Several h1 headings on one article page,P1-THEORY-04-F02,theory,theory/P1-THEORY-04.md,`/theory/data-structures/spatial-and-multidimensional-indexing/`,1
+146,P1,Several h1 headings on one article page,P1-THEORY-04-F03,theory,theory/P1-THEORY-04.md,`/theory/database-concepts/acid-properties/`,1
+147,P1,Several h1 headings on one article page,P1-THEORY-04-F04,theory,theory/P1-THEORY-04.md,`/theory/database-concepts/aries-recovery-algorithm/`,1
+148,P1,Several h1 headings on one article page,P1-THEORY-04-F05,theory,theory/P1-THEORY-04.md,`/theory/database-concepts/b-plus-tree-indexing-and-latch-crabbing/`,1
+149,P1,Several h1 headings on one article page,P1-THEORY-04-F06,theory,theory/P1-THEORY-04.md,`/theory/database-concepts/change-data-capture/`,1
+150,P1,Several h1 headings on one article page,P1-THEORY-04-F07,theory,theory/P1-THEORY-04.md,`/theory/database-concepts/columnar-storage/`,1
+151,P1,Several h1 headings on one article page,P1-THEORY-04-F08,theory,theory/P1-THEORY-04.md,`/theory/database-concepts/`,1
+152,P1,Several h1 headings on one article page,P1-THEORY-05-F01,theory,theory/P1-THEORY-05.md,"`/theory/database-concepts/{data-modeling,database-normalization-theory,indexing,replication,rum-conjecture,sharding,sql-vs-nosql}/`",1
+153,P1,Several h1 headings on one article page,P1-THEORY-06-F01,theory,theory/P1-THEORY-06.md,All 8 listed pages,1
+154,P1,Several h1 headings on one article page,P1-THEORY-07-F01,theory,theory/P1-THEORY-07.md,All seven lesson pages (the six distributed-systems articles and `/theory/networking-basics/grpc/`),1
+155,P1,Several h1 headings on one article page,P1-THEORY-08-F01,theory,theory/P1-THEORY-08.md,"`/theory/networking-basics/http-https/`, `/theory/networking-basics/networking-essentials/`, `/theory/networking-basics/rest-api-design/`, `/theory/networking-basics/tcp-udp-and-congestion-control/`, ",1
+156,P1,Several h1 headings on one article page,P1-THEORY-08-F02,theory,theory/P1-THEORY-08.md,`/theory/oop-principles/`,1
+157,P1,Several h1 headings on one article page,P1-THEORY-09-F01,theory,theory/P1-THEORY-09.md,`/theory/oop-principles/encapsulation-abstraction/`; `/theory/oop-principles/solid-principles/`; all five `/theory/security-and-auth/` lesson pages,1
+158,P1,Several h1 headings on one article page,P1-THEORY-10-F01,theory,theory/P1-THEORY-10.md,"`/theory/system-design-fundamentals/back-of-envelope/`, `/theory/system-design-fundamentals/byzantine-fault-tolerance/`, `/theory/system-design-fundamentals/cap-theorem/`, `/theory/system-design-funda",1
+159,P1,Several h1 headings on one article page,P1-THEORY-11-F01,theory,theory/P1-THEORY-11.md,All eight pages in this task,1
+160,P1,Several h1 headings on one article page,P1-THEORY-12-F01,theory,theory/P1-THEORY-12.md,`/theory/system-design-fundamentals/system-design-interview-delivery-framework/`,1
+161,P1,Several h1 headings on one article page,P1-X06-F04,cross-cutting,cross-cutting/P1-X06.md,"430 routes with multiple H1s (examples: `/lld/payment-gateway-router/`, `/hld/ecommerce-backend/`, `/hld-concepts/kafka/`, `/patterns/structural/composite/`)",1
+162,P1,"Code, tests, model answers or diagrams sent to GitHub instead of shown on the page",P1-CASESTUDIES-01-F05,case-studies,case-studies/P1-CASESTUDIES-01.md,`/case-studies/`,7
+163,P1,"Code, tests, model answers or diagrams sent to GitHub instead of shown on the page",P1-CASESTUDIES-01-F15,case-studies,case-studies/P1-CASESTUDIES-01.md,`/case-studies/chatgpt-inference/`,5
+164,P1,"Code, tests, model answers or diagrams sent to GitHub instead of shown on the page",P1-CASESTUDIES-01-F17,case-studies,case-studies/P1-CASESTUDIES-01.md,`/case-studies/diagrams/`,2
+165,P1,"Code, tests, model answers or diagrams sent to GitHub instead of shown on the page",P1-CASESTUDIES-01-F23,case-studies,case-studies/P1-CASESTUDIES-01.md,`/case-studies/discord-messaging-storage/`,5
+166,P1,"Code, tests, model answers or diagrams sent to GitHub instead of shown on the page",P1-CASESTUDIES-01-F26,case-studies,case-studies/P1-CASESTUDIES-01.md,`/case-studies/github-copilot/`,5
+167,P1,"Code, tests, model answers or diagrams sent to GitHub instead of shown on the page",P1-CASESTUDIES-01-F30,case-studies,case-studies/P1-CASESTUDIES-01.md,`/case-studies/google-spanner-truetime/`,2
+168,P1,"Code, tests, model answers or diagrams sent to GitHub instead of shown on the page",P1-CASESTUDIES-01-F31,case-studies,case-studies/P1-CASESTUDIES-01.md,`/case-studies/google-spanner-truetime/`,5
+169,P1,"Code, tests, model answers or diagrams sent to GitHub instead of shown on the page",P1-CASESTUDIES-02-F04,case-studies,case-studies/P1-CASESTUDIES-02.md,`/case-studies/snowflake-data-warehouse/`,2
+170,P1,"Code, tests, model answers or diagrams sent to GitHub instead of shown on the page",P1-CASESTUDIES-02-F05,case-studies,case-studies/P1-CASESTUDIES-02.md,`/case-studies/stripe-ledger-engine/`,2
+171,P1,"Code, tests, model answers or diagrams sent to GitHub instead of shown on the page",P1-CASESTUDIES-02-F13,case-studies,case-studies/P1-CASESTUDIES-02.md,All 8 pages,5
+172,P1,"Code, tests, model answers or diagrams sent to GitHub instead of shown on the page",P1-CODING-01-F03,coding,coding/P1-CODING-01.md,`/coding/`,3 Links
+173,P1,"Code, tests, model answers or diagrams sent to GitHub instead of shown on the page",P1-CODING-01-F04,coding,coding/P1-CODING-01.md,`/coding/`,2 Complete
+174,P1,"Code, tests, model answers or diagrams sent to GitHub instead of shown on the page",P1-CODING-01-F13,coding,coding/P1-CODING-01.md,`/coding/02-sliding-window/`,2 Complete
+175,P1,"Code, tests, model answers or diagrams sent to GitHub instead of shown on the page",P1-CODING-03-F03,coding,coding/P1-CODING-03.md,`/coding/16-matrices/`,2 (COMPLETE)
+176,P1,"Code, tests, model answers or diagrams sent to GitHub instead of shown on the page",P1-CODING-03-F04,coding,coding/P1-CODING-03.md,`/coding/17-union-find/`,2 (COMPLETE)
+177,P1,"Code, tests, model answers or diagrams sent to GitHub instead of shown on the page",P1-CODING-03-F05,coding,coding/P1-CODING-03.md,`/coding/backtracking/`,2 (COMPLETE)
+178,P1,"Code, tests, model answers or diagrams sent to GitHub instead of shown on the page",P1-CODING-03-F06,coding,coding/P1-CODING-03.md,`/coding/bfs-dfs/`,2 (COMPLETE)
+179,P1,"Code, tests, model answers or diagrams sent to GitHub instead of shown on the page",P1-CODING-03-F07,coding,coding/P1-CODING-03.md,`/coding/binary-search/`,2 (COMPLETE)
+180,P1,"Code, tests, model answers or diagrams sent to GitHub instead of shown on the page",P1-CODING-03-F08,coding,coding/P1-CODING-03.md,`/coding/dynamic-programming/`,2 (COMPLETE)
+181,P1,"Code, tests, model answers or diagrams sent to GitHub instead of shown on the page",P1-CODING-03-F09,coding,coding/P1-CODING-03.md,`/coding/greedy/`,2 (COMPLETE)
+182,P1,"Code, tests, model answers or diagrams sent to GitHub instead of shown on the page",P1-CODING-03-F10,coding,coding/P1-CODING-03.md,`/coding/heap-priority-queue/`,2 (COMPLETE)
+183,P1,"Code, tests, model answers or diagrams sent to GitHub instead of shown on the page",P1-CODING-03-F11,coding,coding/P1-CODING-03.md,"`/coding/backtracking/`, `/coding/bfs-dfs/`, `/coding/binary-search/`, `/coding/dynamic-programming/`, `/coding/greedy/`, `/coding/heap-priority-queue/`",3 (LINKS)
+184,P1,"Code, tests, model answers or diagrams sent to GitHub instead of shown on the page",P1-CODING-03-F12,coding,coding/P1-CODING-03.md,"`/coding/backtracking/`, `/coding/bfs-dfs/`, `/coding/dynamic-programming/`, `/coding/greedy/`, `/coding/heap-priority-queue/`",3 (LINKS)
+185,P1,"Code, tests, model answers or diagrams sent to GitHub instead of shown on the page",P1-CODING-04-F05,coding,coding/P1-CODING-04.md,`/coding/sliding-window/`,2 (COMPLETE)
+186,P1,"Code, tests, model answers or diagrams sent to GitHub instead of shown on the page",P1-CODING-04-F06,coding,coding/P1-CODING-04.md,`/coding/trie/`,2 (COMPLETE)
+187,P1,"Code, tests, model answers or diagrams sent to GitHub instead of shown on the page",P1-CODING-04-F07,coding,coding/P1-CODING-04.md,`/coding/two-pointers/`,2 (COMPLETE)
+188,P1,"Code, tests, model answers or diagrams sent to GitHub instead of shown on the page",P1-CODING-04-F09,coding,coding/P1-CODING-04.md,`/coding/sliding-window/`,3 (LINKS)
+189,P1,"Code, tests, model answers or diagrams sent to GitHub instead of shown on the page",P1-CODING-04-F10,coding,coding/P1-CODING-04.md,`/coding/trie/`,3 (LINKS)
+190,P1,"Code, tests, model answers or diagrams sent to GitHub instead of shown on the page",P1-CODING-04-F11,coding,coding/P1-CODING-04.md,`/coding/two-pointers/`,3 (LINKS)
+191,P1,"Code, tests, model answers or diagrams sent to GitHub instead of shown on the page",P1-CODING-04-F12,coding,coding/P1-CODING-04.md,`/coding/union-find/`,3 (LINKS)
+192,P1,"Code, tests, model answers or diagrams sent to GitHub instead of shown on the page",P1-GENAI-01-F09,genai,genai/P1-GENAI-01.md,`/genai/concepts/agents-mcp-memory/`,3 LINKS
+193,P1,"Code, tests, model answers or diagrams sent to GitHub instead of shown on the page",P1-GENAI-01-F15,genai,genai/P1-GENAI-01.md,`/genai/concepts/attention-variants-gqa-mqa/`,3 LINKS
+194,P1,"Code, tests, model answers or diagrams sent to GitHub instead of shown on the page",P1-GENAI-01-F26,genai,genai/P1-GENAI-01.md,`/genai/concepts/fine-tuning-and-adaptation/`,3 LINKS
+195,P1,"Code, tests, model answers or diagrams sent to GitHub instead of shown on the page",P1-GENAI-01-F31,genai,genai/P1-GENAI-01.md,`/genai/concepts/genai-design-patterns/`,3 LINKS
+196,P1,"Code, tests, model answers or diagrams sent to GitHub instead of shown on the page",P1-GENAI-01-F38,genai,genai/P1-GENAI-01.md,`/genai/concepts/inference-serving/`,3 LINKS
+197,P1,"Code, tests, model answers or diagrams sent to GitHub instead of shown on the page",P1-GENAI-01-F43,genai,genai/P1-GENAI-01.md,`/genai/concepts/llm-evaluation/`,3 LINKS
+198,P1,"Code, tests, model answers or diagrams sent to GitHub instead of shown on the page",P1-GENAI-02-F08,genai,genai/P1-GENAI-02.md,`/genai/concepts/rag-architecture/`,2
+199,P1,"Code, tests, model answers or diagrams sent to GitHub instead of shown on the page",P1-GENAI-02-F09,genai,genai/P1-GENAI-02.md,All 8 pages in P1-GENAI-02,3
+200,P1,"Code, tests, model answers or diagrams sent to GitHub instead of shown on the page",P1-GENAI-03-F14,genai,genai/P1-GENAI-03.md,`/genai/hld/agentic-workflow-orchestrator/`,2
+201,P1,"Code, tests, model answers or diagrams sent to GitHub instead of shown on the page",P1-GENAI-03-F15,genai,genai/P1-GENAI-03.md,`/genai/hld/ai-coding-copilot/`,2
+202,P1,"Code, tests, model answers or diagrams sent to GitHub instead of shown on the page",P1-GENAI-03-F16,genai,genai/P1-GENAI-03.md,`/genai/hld/ai-search-engine/`,2
+203,P1,"Code, tests, model answers or diagrams sent to GitHub instead of shown on the page",P1-GENAI-05-F03,genai,genai/P1-GENAI-05.md,`/genai/hld/voice-assistant/`,2
+204,P1,"Code, tests, model answers or diagrams sent to GitHub instead of shown on the page",P1-HLD-02-F02,hld,hld/P1-HLD-02.md,`/hld/content-delivery-network/`,2
+205,P1,"Code, tests, model answers or diagrams sent to GitHub instead of shown on the page",P1-HLD-03-F09,hld,hld/P1-HLD-03.md,`/hld/distributed-tracing-system/`,2
+206,P1,"Code, tests, model answers or diagrams sent to GitHub instead of shown on the page",P1-HLDCONCEPTS-02-F02,hld-concepts,hld-concepts/P1-HLDCONCEPTS-02.md,`/hld-concepts/data-partitioning/`,2
+207,P1,"Code, tests, model answers or diagrams sent to GitHub instead of shown on the page",P1-HLDCONCEPTS-05-F03,hld-concepts,hld-concepts/P1-HLDCONCEPTS-05.md,`/hld-concepts/mlops/`,2
+208,P1,"Code, tests, model answers or diagrams sent to GitHub instead of shown on the page",P1-HLDCONCEPTS-06-F02,hld-concepts,hld-concepts/P1-HLDCONCEPTS-06.md,`/hld-concepts/network-protocol-evolution/`,2
+209,P1,"Code, tests, model answers or diagrams sent to GitHub instead of shown on the page",P1-HLDCONCEPTS-06-F03,hld-concepts,hld-concepts/P1-HLDCONCEPTS-06.md,`/hld-concepts/observability/`,2
+210,P1,"Code, tests, model answers or diagrams sent to GitHub instead of shown on the page",P1-HLDCONCEPTS-09-F02,hld-concepts,hld-concepts/P1-HLDCONCEPTS-09.md,`/hld-concepts/zookeeper/`,2
+211,P1,"Code, tests, model answers or diagrams sent to GitHub instead of shown on the page",P1-INTERVIEW-08-F01,interview,interview/P1-INTERVIEW-08.md,"`/interview/lld/text-editor/`, `/interview/lld/tic-tac-toe/`, `/interview/lld/unix-vfs/`, `/interview/lld/vending-machine/`, `/interview/lld/web-crawler/`, `/interview/lld/webhook-dispatcher/`, `/inte",2
+212,P1,"Code, tests, model answers or diagrams sent to GitHub instead of shown on the page",P1-LLD-01-F05,lld,lld/P1-LLD-01.md,`/lld/ad-click-aggregator/`,2
+213,P1,"Code, tests, model answers or diagrams sent to GitHub instead of shown on the page",P1-LLD-01-F08,lld,lld/P1-LLD-01.md,`/lld/amazon-locker/`,2
+214,P1,"Code, tests, model answers or diagrams sent to GitHub instead of shown on the page",P1-LLD-01-F11,lld,lld/P1-LLD-01.md,`/lld/api-gateway-middleware/`,2
+215,P1,"Code, tests, model answers or diagrams sent to GitHub instead of shown on the page",P1-LLD-01-F14,lld,lld/P1-LLD-01.md,`/lld/api-gateway/`,2
+216,P1,"Code, tests, model answers or diagrams sent to GitHub instead of shown on the page",P1-LLD-01-F18,lld,lld/P1-LLD-01.md,`/lld/atm-system/`,2
+217,P1,"Code, tests, model answers or diagrams sent to GitHub instead of shown on the page",P1-LLD-01-F21,lld,lld/P1-LLD-01.md,`/lld/car-rental/`,2
+218,P1,"Code, tests, model answers or diagrams sent to GitHub instead of shown on the page",P1-LLD-01-F24,lld,lld/P1-LLD-01.md,`/lld/chess-game/`,2
+219,P1,"Code, tests, model answers or diagrams sent to GitHub instead of shown on the page",P1-LLD-02-F02,lld,lld/P1-LLD-02.md,`/lld/circuit-breaker-engine/`,2
+220,P1,"Code, tests, model answers or diagrams sent to GitHub instead of shown on the page",P1-LLD-04-F01,lld,lld/P1-LLD-04.md,All eight pages in scope,2
+221,P1,"Code, tests, model answers or diagrams sent to GitHub instead of shown on the page",P1-LLD-08-F07,lld,lld/P1-LLD-08.md,`/lld/tic-tac-toe/`,2
+222,P1,"Code, tests, model answers or diagrams sent to GitHub instead of shown on the page",P1-PATTERNS-02-F11,patterns,patterns/P1-PATTERNS-02.md,`/patterns/creational/abstract-factory/`,2
+223,P1,"Code, tests, model answers or diagrams sent to GitHub instead of shown on the page",P1-PATTERNS-02-F12,patterns,patterns/P1-PATTERNS-02.md,`/patterns/creational/builder/`,2
+224,P1,"Code, tests, model answers or diagrams sent to GitHub instead of shown on the page",P1-RESOURCES-04-F03,resources,resources/P1-RESOURCES-04.md,`/resources/study-plans/system-design-in-a-hurry/`,2
+225,P1,"Code, tests, model answers or diagrams sent to GitHub instead of shown on the page",P1-REVEAL-08-F03,reveal,reveal/P1-REVEAL-08.md,`/reveal/solution/lld/ad-click-aggregator/`,2
+226,P1,"Code, tests, model answers or diagrams sent to GitHub instead of shown on the page",P1-REVEAL-08-F04,reveal,reveal/P1-REVEAL-08.md,`/reveal/solution/lld/amazon-locker/`,2
+227,P1,"Code, tests, model answers or diagrams sent to GitHub instead of shown on the page",P1-REVEAL-08-F05,reveal,reveal/P1-REVEAL-08.md,`/reveal/solution/lld/atm-system/`,2
+228,P1,"Code, tests, model answers or diagrams sent to GitHub instead of shown on the page",P1-REVEAL-09-F02,reveal,reveal/P1-REVEAL-09.md,`/reveal/solution/lld/car-rental/`,2
+229,P1,"Code, tests, model answers or diagrams sent to GitHub instead of shown on the page",P1-REVEAL-09-F03,reveal,reveal/P1-REVEAL-09.md,`/reveal/solution/lld/chess-game/`,2
+230,P1,"Code, tests, model answers or diagrams sent to GitHub instead of shown on the page",P1-REVEAL-09-F04,reveal,reveal/P1-REVEAL-09.md,`/reveal/solution/lld/deck-of-cards/`,2
+231,P1,"Code, tests, model answers or diagrams sent to GitHub instead of shown on the page",P1-REVEAL-09-F05,reveal,reveal/P1-REVEAL-09.md,`/reveal/solution/lld/elevator-system/`,2
+232,P1,"Code, tests, model answers or diagrams sent to GitHub instead of shown on the page",P1-REVEAL-09-F06,reveal,reveal/P1-REVEAL-09.md,`/reveal/solution/lld/file-system/`,2
+233,P1,"Code, tests, model answers or diagrams sent to GitHub instead of shown on the page",P1-REVEAL-09-F07,reveal,reveal/P1-REVEAL-09.md,`/reveal/solution/lld/finite-state-machine/`,2
+234,P1,"Code, tests, model answers or diagrams sent to GitHub instead of shown on the page",P1-REVEAL-09-F08,reveal,reveal/P1-REVEAL-09.md,`/reveal/solution/lld/hotel-reservation/`,2
+235,P1,"Code, tests, model answers or diagrams sent to GitHub instead of shown on the page",P1-REVEAL-09-F09,reveal,reveal/P1-REVEAL-09.md,`/reveal/solution/lld/connect-four/`,2
+236,P1,"Code, tests, model answers or diagrams sent to GitHub instead of shown on the page",P1-REVEAL-09-F10,reveal,reveal/P1-REVEAL-09.md,`/reveal/solution/lld/food-delivery-platform/`,2
+237,P1,"Code, tests, model answers or diagrams sent to GitHub instead of shown on the page",P1-REVEAL-09-F11,reveal,reveal/P1-REVEAL-09.md,`/reveal/solution/lld/hotel-management-system/`,2
+238,P1,"Code, tests, model answers or diagrams sent to GitHub instead of shown on the page",P1-REVEAL-10-F03,reveal,reveal/P1-REVEAL-10.md,"`/reveal/solution/lld/inventory-management/`, `/job-scheduler/`, `/library-management/`, `/linkedin-connection/`, `/live-comments/`, `/lru-cache/`, `/message-queue/`, `/movie-ticket-booking/` (each un",2
+239,P1,"Code, tests, model answers or diagrams sent to GitHub instead of shown on the page",P1-REVEAL-10-F04,reveal,reveal/P1-REVEAL-10.md,"`/reveal/solution/lld/instagram-core/`, `/logging-framework/`, `/meeting-room-scheduler/` (each under `/reveal/solution/lld/`)",2
+240,P1,"Code, tests, model answers or diagrams sent to GitHub instead of shown on the page",P1-REVEAL-11-F01,reveal,reveal/P1-REVEAL-11.md,"`/reveal/solution/lld/multi-policy-cache/`, `/online-auction/`, `/online-shopping-cart/`, `/parking-lot/`, `/payment-gateway-router/`, `/payment-system/`, `/price-tracking-service/`, `/rate-limiter/`,",2
+241,P1,"Code, tests, model answers or diagrams sent to GitHub instead of shown on the page",P1-REVEAL-12-F01,reveal,reveal/P1-REVEAL-12.md,"`/reveal/solution/lld/rideshare-matching-engine/`, `/snake-and-ladder/`, `/splitwise/`, `/task-planner/`, `/tic-tac-toe/`, `/vending-machine/`, `/web-crawler/`, `/webhook-dispatcher/`",2
+242,P1,"Code, tests, model answers or diagrams sent to GitHub instead of shown on the page",P1-REVEAL-12-F02,reveal,reveal/P1-REVEAL-12.md,"`/reveal/solution/lld/social-post-search/`, `/stack-overflow/`, `/text-editor/`, `/unix-vfs/`",2
+243,P1,"Code, tests, model answers or diagrams sent to GitHub instead of shown on the page",P1-REVEAL-13-F01,reveal,reveal/P1-REVEAL-13.md,`/reveal/solution/lld/youtube-top-k/`,2
+244,P1,"Code, tests, model answers or diagrams sent to GitHub instead of shown on the page",P1-REVEAL-13-F02,reveal,reveal/P1-REVEAL-13.md,`/reveal/solution/lld/youtube-top-k/`,4
+245,P1,"Code, tests, model answers or diagrams sent to GitHub instead of shown on the page",P1-X03-F02,cross-cutting,cross-cutting/P1-X03.md,"Reveal answers, e.g. `/reveal/quiz-answer/ai-coding-interview/` and `/reveal/solution/lld/live-comments/`","1, 3, 4 — breadcrumb, prev/next, deep-page return path"
+246,P1,"Code, tests, model answers or diagrams sent to GitHub instead of shown on the page",P1-X04-F01,cross-cutting,cross-cutting/P1-X04.md,"Design patterns (`/patterns/{behavioral,creational,structural}/*`)","5, 6"
+247,P1,"Code, tests, model answers or diagrams sent to GitHub instead of shown on the page",P1-X04-F03,cross-cutting,cross-cutting/P1-X04.md,LLD projects (`/lld/*`),"5, 6"
+248,P1,"Code, tests, model answers or diagrams sent to GitHub instead of shown on the page",P1-X04-F04,cross-cutting,cross-cutting/P1-X04.md,"LLD projects (`/lld/*`), model-answer documents",4
+249,P1,"Code, tests, model answers or diagrams sent to GitHub instead of shown on the page",P1-X04-F05,cross-cutting,cross-cutting/P1-X04.md,HLD projects (`/hld/*`),"5, 6"
+250,P1,"Code, tests, model answers or diagrams sent to GitHub instead of shown on the page",P1-X04-F06,cross-cutting,cross-cutting/P1-X04.md,GenAI LLD (`/genai/lld/*`),"5, 6"
+251,P1,"Code, tests, model answers or diagrams sent to GitHub instead of shown on the page",P1-X04-F07,cross-cutting,cross-cutting/P1-X04.md,GenAI HLD (`/genai/hld/*`),"5, 6"
+252,P1,"Code, tests, model answers or diagrams sent to GitHub instead of shown on the page",P1-X05-F02,cross-cutting,cross-cutting/P1-X05.md,`/start/`,2
+253,P1,Level hard-coded per section; label does not fit the content,P1-CASESTUDIES-01-F03,case-studies,case-studies/P1-CASESTUDIES-01.md,`/case-studies/`,4
+254,P1,Level hard-coded per section; label does not fit the content,P1-CASESTUDIES-01-F18,case-studies,case-studies/P1-CASESTUDIES-01.md,`/case-studies/diagrams/`,4
+255,P1,Level hard-coded per section; label does not fit the content,P1-CORE-01-F02,core,core/P1-CORE-01.md,`/`,5
+256,P1,Level hard-coded per section; label does not fit the content,P1-CORE-01-F11,core,core/P1-CORE-01.md,`/learning-paths/`,2
+257,P1,Level hard-coded per section; label does not fit the content,P1-CORE-01-F14,core,core/P1-CORE-01.md,`/learning-paths/`,2
+258,P1,Level hard-coded per section; label does not fit the content,P1-FLASHCARDS-01-F01,flashcards,flashcards/P1-FLASHCARDS-01.md,`/flashcards/`,4
+259,P1,Level hard-coded per section; label does not fit the content,P1-FLASHCARDS-01-F09,flashcards,flashcards/P1-FLASHCARDS-01.md,"`/flashcards/ai-coding-interview/`, `/flashcards/ai-coding-interviews/`, `/flashcards/applied-ml-system-design/`, `/flashcards/backtracking/`, `/flashcards/behavioral-interviews/`, `/flashcards/bfs-df",4
+260,P1,Level hard-coded per section; label does not fit the content,P1-FLASHCARDS-02-F07,flashcards,flashcards/P1-FLASHCARDS-02.md,"All 10 pages (`/flashcards/distributed-storage-consensus/`, `/flashcards/distributed-systems-core/`, `/flashcards/dynamic-programming/`, `/flashcards/genai-inference-serving/`, `/flashcards/genai-rag-",4 (Level)
+261,P1,Level hard-coded per section; label does not fit the content,P1-FLASHCARDS-02-F10,flashcards,flashcards/P1-FLASHCARDS-02.md,"All 10 pages (`/flashcards/distributed-storage-consensus/`, `/flashcards/distributed-systems-core/`, `/flashcards/dynamic-programming/`, `/flashcards/genai-inference-serving/`, `/flashcards/genai-rag-",6 (Navigation)
+262,P1,Level hard-coded per section; label does not fit the content,P1-FLASHCARDS-03-F07,flashcards,flashcards/P1-FLASHCARDS-03.md,"`/flashcards/infra-technologies/`, `/flashcards/lld-concepts/`, `/flashcards/lld-projects/`, `/flashcards/networking-and-protocols/`, `/flashcards/salary-negotiation/`, `/flashcards/sliding-window/`, ",4
+263,P1,Level hard-coded per section; label does not fit the content,P1-GENAI-01-F03,genai,genai/P1-GENAI-01.md,`/genai/`,4 LEVEL
+264,P1,Level hard-coded per section; label does not fit the content,P1-GENAI-01-F16,genai,genai/P1-GENAI-01.md,`/genai/concepts/attention-variants-gqa-mqa/`,4 LEVEL
+265,P1,Level hard-coded per section; label does not fit the content,P1-GENAI-01-F32,genai,genai/P1-GENAI-01.md,`/genai/concepts/genai-design-patterns/`,4 LEVEL
+266,P1,Level hard-coded per section; label does not fit the content,P1-GENAI-01-F44,genai,genai/P1-GENAI-01.md,`/genai/concepts/llm-evaluation/`,4 LEVEL
+267,P1,Level hard-coded per section; label does not fit the content,P1-GENAI-02-F11,genai,genai/P1-GENAI-02.md,"`ml-generalization`, `model-routing-orchestration`, `prompting-tools-agents`",4
+268,P1,Level hard-coded per section; label does not fit the content,P1-GENAI-03-F17,genai,genai/P1-GENAI-03.md,`/genai/concepts/token-cost-latency/`,4
+269,P1,Level hard-coded per section; label does not fit the content,P1-GENAI-04-F11,genai,genai/P1-GENAI-04.md,`/genai/hld/inference-serving-platform/`,5
+270,P1,Level hard-coded per section; label does not fit the content,P1-GENAI-04-F17,genai,genai/P1-GENAI-04.md,`/genai/hld/llm-evaluation-safety-platform/`,4
+271,P1,Level hard-coded per section; label does not fit the content,P1-GENAI-04-F18,genai,genai/P1-GENAI-04.md,`/genai/hld/llm-safety-eval-platform/`,4
+272,P1,Level hard-coded per section; label does not fit the content,P1-GENAI-07-F03,genai,genai/P1-GENAI-07.md,`/genai/lld/tool-router/`,4
+273,P1,Level hard-coded per section; label does not fit the content,P1-HLD-01-F10,hld,hld/P1-HLD-01.md,`/hld/api-gateway/`,4
+274,P1,Level hard-coded per section; label does not fit the content,P1-HLD-01-F11,hld,hld/P1-HLD-01.md,`/hld/bot-detection/`,4
+275,P1,Level hard-coded per section; label does not fit the content,P1-HLD-01-F12,hld,hld/P1-HLD-01.md,`/hld/chat-service/`,4
+276,P1,Level hard-coded per section; label does not fit the content,P1-HLD-02-F03,hld,hld/P1-HLD-02.md,`/hld/content-delivery-network/`,4
+277,P1,Level hard-coded per section; label does not fit the content,P1-HLD-02-F04,hld,hld/P1-HLD-02.md,`/hld/content-moderation/`,4
+278,P1,Level hard-coded per section; label does not fit the content,P1-HLD-02-F05,hld,hld/P1-HLD-02.md,`/hld/distributed-cache/`,4
+279,P1,Level hard-coded per section; label does not fit the content,P1-HLD-02-F06,hld,hld/P1-HLD-02.md,`/hld/distributed-email-service/`,4
+280,P1,Level hard-coded per section; label does not fit the content,P1-HLD-02-F07,hld,hld/P1-HLD-02.md,`/hld/distributed-lock/`,4
+281,P1,Level hard-coded per section; label does not fit the content,P1-HLD-05-F04,hld,hld/P1-HLD-05.md,`/hld/news-feed/`,4
+282,P1,Level hard-coded per section; label does not fit the content,P1-HLD-05-F05,hld,hld/P1-HLD-05.md,`/hld/notification-service/`,4
+283,P1,Level hard-coded per section; label does not fit the content,P1-HLD-05-F06,hld,hld/P1-HLD-05.md,`/hld/proximity-service-yelp/`,4
+284,P1,Level hard-coded per section; label does not fit the content,P1-HLD-05-F07,hld,hld/P1-HLD-05.md,`/hld/quick-commerce-delivery/`,4
+285,P1,Level hard-coded per section; label does not fit the content,P1-HLD-06-F11,hld,hld/P1-HLD-06.md,`/hld/realtime-gaming-leaderboard/`,4
+286,P1,Level hard-coded per section; label does not fit the content,P1-HLD-06-F12,hld,hld/P1-HLD-06.md,`/hld/realtime-metrics-platform/`,4
+287,P1,Level hard-coded per section; label does not fit the content,P1-HLD-06-F13,hld,hld/P1-HLD-06.md,`/hld/ride-sharing/`,4
+288,P1,Level hard-coded per section; label does not fit the content,P1-HLD-06-F14,hld,hld/P1-HLD-06.md,`/hld/social-graph-engine-tao/`,4
+289,P1,Level hard-coded per section; label does not fit the content,P1-HLD-06-F15,hld,hld/P1-HLD-06.md,`/hld/stock-exchange-matching-engine/`,4
+290,P1,Level hard-coded per section; label does not fit the content,P1-HLD-06-F16,hld,hld/P1-HLD-06.md,`/hld/ticketing-platform/`,4
+291,P1,Level hard-coded per section; label does not fit the content,P1-HLD-07-F01,hld,hld/P1-HLD-07.md,`/hld/tools/`,2
+292,P1,Level hard-coded per section; label does not fit the content,P1-HLD-07-F08,hld,hld/P1-HLD-07.md,`/hld/typeahead-autocomplete/`,4
+293,P1,Level hard-coded per section; label does not fit the content,P1-HLD-07-F09,hld,hld/P1-HLD-07.md,`/hld/unique-id-generator/`,4
+294,P1,Level hard-coded per section; label does not fit the content,P1-HLD-07-F11,hld,hld/P1-HLD-07.md,`/hld/video-recommendations/`,4
+295,P1,Level hard-coded per section; label does not fit the content,P1-HLD-07-F12,hld,hld/P1-HLD-07.md,`/hld/tools/`,4
+296,P1,Level hard-coded per section; label does not fit the content,P1-HLDCONCEPTS-01-F02,hld-concepts,hld-concepts/P1-HLDCONCEPTS-01.md,/hld-concepts/,4
+297,P1,Level hard-coded per section; label does not fit the content,P1-HLDCONCEPTS-01-F12,hld-concepts,hld-concepts/P1-HLDCONCEPTS-01.md,/hld-concepts/api-gateway/,4
+298,P1,Level hard-coded per section; label does not fit the content,P1-HLDCONCEPTS-01-F13,hld-concepts,hld-concepts/P1-HLDCONCEPTS-01.md,/hld-concepts/cache-invalidation-patterns/,4
+299,P1,Level hard-coded per section; label does not fit the content,P1-HLDCONCEPTS-01-F15,hld-concepts,hld-concepts/P1-HLDCONCEPTS-01.md,/hld-concepts/cdn/,4
+300,P1,Level hard-coded per section; label does not fit the content,P1-HLDCONCEPTS-03-F07,hld-concepts,hld-concepts/P1-HLDCONCEPTS-03.md,`/hld-concepts/distributed-coordination/`,4
+301,P1,Level hard-coded per section; label does not fit the content,P1-HLDCONCEPTS-03-F08,hld-concepts,hld-concepts/P1-HLDCONCEPTS-03.md,`/hld-concepts/distributed-rate-limiting-scale/`,4
+302,P1,Level hard-coded per section; label does not fit the content,P1-HLDCONCEPTS-03-F09,hld-concepts,hld-concepts/P1-HLDCONCEPTS-03.md,`/hld-concepts/distributed-transactions-saga-outbox/`,4
+303,P1,Level hard-coded per section; label does not fit the content,P1-HLDCONCEPTS-03-F10,hld-concepts,hld-concepts/P1-HLDCONCEPTS-03.md,`/hld-concepts/distributed-transactions/`,4
+304,P1,Level hard-coded per section; label does not fit the content,P1-HLDCONCEPTS-03-F11,hld-concepts,hld-concepts/P1-HLDCONCEPTS-03.md,`/hld-concepts/distributed-unique-id/`,4
+305,P1,Level hard-coded per section; label does not fit the content,P1-HLDCONCEPTS-03-F12,hld-concepts,hld-concepts/P1-HLDCONCEPTS-03.md,`/hld-concepts/dynamodb/`,4
+306,P1,Level hard-coded per section; label does not fit the content,P1-HLDCONCEPTS-03-F13,hld-concepts,hld-concepts/P1-HLDCONCEPTS-03.md,`/hld-concepts/elasticsearch/`,4
+307,P1,Level hard-coded per section; label does not fit the content,P1-HLDCONCEPTS-07-F09,hld-concepts,hld-concepts/P1-HLDCONCEPTS-07.md,`/hld-concepts/redis/`,4
+308,P1,Level hard-coded per section; label does not fit the content,P1-HLDCONCEPTS-07-F10,hld-concepts,hld-concepts/P1-HLDCONCEPTS-07.md,`/hld-concepts/relational-databases/`,4
+309,P1,Level hard-coded per section; label does not fit the content,P1-HLDCONCEPTS-07-F11,hld-concepts,hld-concepts/P1-HLDCONCEPTS-07.md,`/hld-concepts/resilience-patterns/`,4
+310,P1,Level hard-coded per section; label does not fit the content,P1-INTERVIEW-01-F03,interview,interview/P1-INTERVIEW-01.md,"`/interview/behavioral/behavioral-big-three/`, `/interview/behavioral/behavioral-leadership-deep-dive/`, `/interview/behavioral/behavioral-special-rounds/`, `/interview/coding/backtracking-pack/`, `/i",4
+311,P1,Level hard-coded per section; label does not fit the content,P1-INTERVIEW-01-F05,interview,interview/P1-INTERVIEW-01.md,`/interview/coding/dynamic-programming-pack/`,4
+312,P1,Level hard-coded per section; label does not fit the content,P1-INTERVIEW-02-F01,interview,interview/P1-INTERVIEW-02.md,All 14 pages listed below,4
+313,P1,Level hard-coded per section; label does not fit the content,P1-INTERVIEW-03-F02,interview,interview/P1-INTERVIEW-03.md,All 14 pages listed below,4
+314,P1,Level hard-coded per section; label does not fit the content,P1-INTERVIEW-04-F01,interview,interview/P1-INTERVIEW-04.md,All 14 task pages,4
+315,P1,Level hard-coded per section; label does not fit the content,P1-INTERVIEW-05-F01,interview,interview/P1-INTERVIEW-05.md,`/interview/lld/car-rental/`,4
+316,P1,Level hard-coded per section; label does not fit the content,P1-INTERVIEW-05-F02,interview,interview/P1-INTERVIEW-05.md,`/interview/lld/chess-game/`,4
+317,P1,Level hard-coded per section; label does not fit the content,P1-INTERVIEW-05-F03,interview,interview/P1-INTERVIEW-05.md,`/interview/lld/connect-four/`,4
+318,P1,Level hard-coded per section; label does not fit the content,P1-INTERVIEW-05-F04,interview,interview/P1-INTERVIEW-05.md,`/interview/lld/deck-of-cards/`,4
+319,P1,Level hard-coded per section; label does not fit the content,P1-INTERVIEW-05-F05,interview,interview/P1-INTERVIEW-05.md,`/interview/lld/distributed-counter/`,4
+320,P1,Level hard-coded per section; label does not fit the content,P1-INTERVIEW-05-F06,interview,interview/P1-INTERVIEW-05.md,`/interview/lld/dynamic-config-service/`,4
+321,P1,Level hard-coded per section; label does not fit the content,P1-INTERVIEW-05-F07,interview,interview/P1-INTERVIEW-05.md,`/interview/lld/elevator-system/`,4
+322,P1,Level hard-coded per section; label does not fit the content,P1-INTERVIEW-05-F08,interview,interview/P1-INTERVIEW-05.md,`/interview/lld/file-system/`,4
+323,P1,Level hard-coded per section; label does not fit the content,P1-INTERVIEW-05-F09,interview,interview/P1-INTERVIEW-05.md,`/interview/lld/finite-state-machine/`,4
+324,P1,Level hard-coded per section; label does not fit the content,P1-INTERVIEW-05-F10,interview,interview/P1-INTERVIEW-05.md,`/interview/lld/food-delivery-platform/`,4
+325,P1,Level hard-coded per section; label does not fit the content,P1-INTERVIEW-05-F11,interview,interview/P1-INTERVIEW-05.md,`/interview/lld/hotel-management-system/`,4
+326,P1,Level hard-coded per section; label does not fit the content,P1-INTERVIEW-05-F12,interview,interview/P1-INTERVIEW-05.md,`/interview/lld/hotel-reservation/`,4
+327,P1,Level hard-coded per section; label does not fit the content,P1-INTERVIEW-05-F13,interview,interview/P1-INTERVIEW-05.md,`/interview/lld/instagram-core/`,4
+328,P1,Level hard-coded per section; label does not fit the content,P1-INTERVIEW-05-F14,interview,interview/P1-INTERVIEW-05.md,`/interview/lld/inventory-management/`,4
+329,P1,Level hard-coded per section; label does not fit the content,P1-INTERVIEW-06-F03,interview,interview/P1-INTERVIEW-06.md,All 14 pages listed below,4
+330,P1,Level hard-coded per section; label does not fit the content,P1-INTERVIEW-07-F02,interview,interview/P1-INTERVIEW-07.md,All 14 listed pages,4
+331,P1,Level hard-coded per section; label does not fit the content,P1-INTERVIEW-08-F02,interview,interview/P1-INTERVIEW-08.md,All seven pages listed in F01,4
+332,P1,Level hard-coded per section; label does not fit the content,P1-LLD-01-F15,lld,lld/P1-LLD-01.md,`/lld/api-gateway/`,4
+333,P1,Level hard-coded per section; label does not fit the content,P1-LLD-02-F03,lld,lld/P1-LLD-02.md,`/lld/circuit-breaker/`,4
+334,P1,Level hard-coded per section; label does not fit the content,P1-LLD-02-F04,lld,lld/P1-LLD-02.md,`/lld/dynamic-config-service/`,4
+335,P1,Level hard-coded per section; label does not fit the content,P1-LLD-05-F09,lld,lld/P1-LLD-05.md,`/lld/lru-cache/`,4
+336,P1,Level hard-coded per section; label does not fit the content,P1-LLD-05-F10,lld,lld/P1-LLD-05.md,`/lld/notification-service/`,4
+337,P1,Level hard-coded per section; label does not fit the content,P1-LLD-05-F15,lld,lld/P1-LLD-05.md,`/lld/movie-ticket-booking/`,5
+338,P1,Level hard-coded per section; label does not fit the content,P1-LLD-06-F03,lld,lld/P1-LLD-06.md,`/lld/parking-lot/`,4
+339,P1,Level hard-coded per section; label does not fit the content,P1-LLD-07-F03,lld,lld/P1-LLD-07.md,/lld/rideshare-matching-engine/,4
+340,P1,Level hard-coded per section; label does not fit the content,P1-LLD-08-F08,lld,lld/P1-LLD-08.md,`/lld/tic-tac-toe/`,4
+341,P1,Level hard-coded per section; label does not fit the content,P1-LLD-08-F09,lld,lld/P1-LLD-08.md,`/lld/vending-machine/`,4
+342,P1,Level hard-coded per section; label does not fit the content,P1-PATTERNS-02-F10,patterns,patterns/P1-PATTERNS-02.md,`/patterns/creational/abstract-factory/`,4
+343,P1,Level hard-coded per section; label does not fit the content,P1-QUIZZES-01-F03,quizzes,quizzes/P1-QUIZZES-01.md,`/quizzes/bit-manipulation/`,4
+344,P1,Level hard-coded per section; label does not fit the content,P1-QUIZZES-02-F01,quizzes,quizzes/P1-QUIZZES-02.md,All ten pages in the task,4
+345,P1,Level hard-coded per section; label does not fit the content,P1-QUIZZES-02-F05,quizzes,quizzes/P1-QUIZZES-02.md,`/quizzes/graph-algorithms/`,4
+346,P1,Level hard-coded per section; label does not fit the content,P1-QUIZZES-03-F02,quizzes,quizzes/P1-QUIZZES-03.md,All 10 listed quiz pages,4
+347,P1,Level hard-coded per section; label does not fit the content,P1-QUIZZES-04-F02,quizzes,quizzes/P1-QUIZZES-04.md,All ten listed quiz pages,4
+348,P1,Level hard-coded per section; label does not fit the content,P1-QUIZZES-05-F01,quizzes,quizzes/P1-QUIZZES-05.md,`/quizzes/two-pointers/`,4
+349,P1,Level hard-coded per section; label does not fit the content,P1-RESOURCES-01-F02,resources,resources/P1-RESOURCES-01.md,All seven detail pages listed in F01,4
+350,P1,Level hard-coded per section; label does not fit the content,P1-RESOURCES-03-F03,resources,resources/P1-RESOURCES-03.md,All nine `/resources/interview-tips/*/` detail pages,4
+351,P1,Level hard-coded per section; label does not fit the content,P1-RESOURCES-06-F02,resources,resources/P1-RESOURCES-06.md,All 8 listed pages,4
+352,P1,Level hard-coded per section; label does not fit the content,P1-REVEAL-01-F01,reveal,reveal/P1-REVEAL-01.md,All 12 pages listed in the task,4
+353,P1,Level hard-coded per section; label does not fit the content,P1-REVEAL-02-F01,reveal,reveal/P1-REVEAL-02.md,All 12 task pages under `/reveal/quiz-answer/`,4
+354,P1,Level hard-coded per section; label does not fit the content,P1-REVEAL-03-F02,reveal,reveal/P1-REVEAL-03.md,All 12 listed answer pages,4
+355,P1,Level hard-coded per section; label does not fit the content,P1-REVEAL-04-F02,reveal,reveal/P1-REVEAL-04.md,All 12 pages in task,4
+356,P1,Level hard-coded per section; label does not fit the content,P1-REVEAL-06-F03,reveal,reveal/P1-REVEAL-06.md,"`/reveal/solution/hld/ad-click-aggregator/`, `/reveal/solution/hld/bot-detection-platform/`, `/reveal/solution/hld/bot-detection/`, `/reveal/solution/hld/brokerage-platform/`",2
+357,P1,Level hard-coded per section; label does not fit the content,P1-REVEAL-07-F02,reveal,reveal/P1-REVEAL-07.md,`/reveal/solution/hld/content-moderation/`,4
+358,P1,Level hard-coded per section; label does not fit the content,P1-REVEAL-10-F05,reveal,reveal/P1-REVEAL-10.md,"`/reveal/solution/lld/job-scheduler/`, `/key-value-store-lsm/`, `/live-comments/`, `/library-management/`",4
+359,P1,Level hard-coded per section; label does not fit the content,P1-REVEAL-11-F03,reveal,reveal/P1-REVEAL-11.md,"`/reveal/solution/lld/notification-service/`, `/online-auction/`, `/parking-lot/`, `/price-tracking-service/`",4
+360,P1,Level hard-coded per section; label does not fit the content,P1-REVEAL-12-F03,reveal,reveal/P1-REVEAL-12.md,All 12 listed pages,4
+361,P1,Level hard-coded per section; label does not fit the content,P1-THEORY-01-F06,theory,theory/P1-THEORY-01.md,`/theory/`,4
+362,P1,Level hard-coded per section; label does not fit the content,P1-THEORY-01-F07,theory,theory/P1-THEORY-01.md,`/theory/big-data-structures/`,4
+363,P1,Level hard-coded per section; label does not fit the content,P1-THEORY-01-F08,theory,theory/P1-THEORY-01.md,`/theory/cheat-sheets/`,4
+364,P1,Level hard-coded per section; label does not fit the content,P1-THEORY-01-F09,theory,theory/P1-THEORY-01.md,`/theory/big-data-structures/README/`,4
+365,P1,Level hard-coded per section; label does not fit the content,P1-THEORY-01-F10,theory,theory/P1-THEORY-01.md,`/theory/big-data-structures/merkle-tree/`,4
+366,P1,Level hard-coded per section; label does not fit the content,P1-THEORY-01-F11,theory,theory/P1-THEORY-01.md,`/theory/big-data-structures/trie/`,4
+367,P1,Level hard-coded per section; label does not fit the content,P1-THEORY-01-F12,theory,theory/P1-THEORY-01.md,`/theory/cheat-sheets/design-tradeoffs/`,4
+368,P1,Level hard-coded per section; label does not fit the content,P1-THEORY-02-F09,theory,theory/P1-THEORY-02.md,`/theory/cheat-sheets/interview-followups/`,4
+369,P1,Level hard-coded per section; label does not fit the content,P1-THEORY-02-F10,theory,theory/P1-THEORY-02.md,`/theory/cheat-sheets/lld-patterns-guide/`,4
+370,P1,Level hard-coded per section; label does not fit the content,P1-THEORY-02-F11,theory,theory/P1-THEORY-02.md,`/theory/cheat-sheets/performance-numbers/`,4
+371,P1,Level hard-coded per section; label does not fit the content,P1-THEORY-02-F12,theory,theory/P1-THEORY-02.md,`/theory/complexity-analysis/big-o-notation/`,4
+372,P1,Level hard-coded per section; label does not fit the content,P1-THEORY-02-F13,theory,theory/P1-THEORY-02.md,`/theory/complexity-analysis/common-complexities/`,4
+373,P1,Level hard-coded per section; label does not fit the content,P1-THEORY-02-F14,theory,theory/P1-THEORY-02.md,`/theory/concurrency/deadlock-theory-and-coffman-conditions/`,4
+374,P1,Level hard-coded per section; label does not fit the content,P1-THEORY-03-F08,theory,theory/P1-THEORY-03.md,All seven lesson pages in this task,4
+375,P1,Level hard-coded per section; label does not fit the content,P1-THEORY-03-F09,theory,theory/P1-THEORY-03.md,`/theory/data-structures/` (section index),4
+376,P1,Level hard-coded per section; label does not fit the content,P1-THEORY-04-F09,theory,theory/P1-THEORY-04.md,`/theory/data-structures/ring-buffers-and-gorilla-compression/`,4
+377,P1,Level hard-coded per section; label does not fit the content,P1-THEORY-04-F10,theory,theory/P1-THEORY-04.md,`/theory/data-structures/spatial-and-multidimensional-indexing/`,4
+378,P1,Level hard-coded per section; label does not fit the content,P1-THEORY-04-F11,theory,theory/P1-THEORY-04.md,`/theory/database-concepts/aries-recovery-algorithm/`,4
+379,P1,Level hard-coded per section; label does not fit the content,P1-THEORY-04-F12,theory,theory/P1-THEORY-04.md,`/theory/database-concepts/b-plus-tree-indexing-and-latch-crabbing/`,4
+380,P1,Level hard-coded per section; label does not fit the content,P1-THEORY-04-F13,theory,theory/P1-THEORY-04.md,`/theory/database-concepts/change-data-capture/`,4
+381,P1,Level hard-coded per section; label does not fit the content,P1-THEORY-04-F14,theory,theory/P1-THEORY-04.md,`/theory/database-concepts/columnar-storage/`,4
+382,P1,Level hard-coded per section; label does not fit the content,P1-THEORY-05-F03,theory,theory/P1-THEORY-05.md,Seven database-concepts articles; distributed-systems article badges shown on `/theory/distributed-systems/`,4
+383,P1,Level hard-coded per section; label does not fit the content,P1-THEORY-06-F03,theory,theory/P1-THEORY-06.md,`/theory/distributed-systems/atomic-commit-2pc-3pc/`,4
+384,P1,Level hard-coded per section; label does not fit the content,P1-THEORY-06-F04,theory,theory/P1-THEORY-06.md,`/theory/distributed-systems/crdt-conflict-free-replicated-data-types/`,4
+385,P1,Level hard-coded per section; label does not fit the content,P1-THEORY-06-F05,theory,theory/P1-THEORY-06.md,`/theory/distributed-systems/crdt-foundations/`,4
+386,P1,Level hard-coded per section; label does not fit the content,P1-THEORY-06-F06,theory,theory/P1-THEORY-06.md,`/theory/distributed-systems/kafka-storage-internals/`,4
+387,P1,Level hard-coded per section; label does not fit the content,P1-THEORY-06-F07,theory,theory/P1-THEORY-06.md,`/theory/distributed-systems/logical-time-and-vector-clocks/`,4
+388,P1,Level hard-coded per section; label does not fit the content,P1-THEORY-06-F08,theory,theory/P1-THEORY-06.md,`/theory/distributed-systems/paxos-consensus-family/`,4
+389,P1,Level hard-coded per section; label does not fit the content,P1-THEORY-06-F09,theory,theory/P1-THEORY-06.md,`/theory/distributed-systems/paxos-consensus-variants/`,4
+390,P1,Level hard-coded per section; label does not fit the content,P1-THEORY-07-F04,theory,theory/P1-THEORY-07.md,`/theory/distributed-systems/quorum-consistency-and-anti-entropy/`,4
+391,P1,Level hard-coded per section; label does not fit the content,P1-THEORY-07-F05,theory,theory/P1-THEORY-07.md,`/theory/distributed-systems/raft-consensus-protocol/`,4
+392,P1,Level hard-coded per section; label does not fit the content,P1-THEORY-07-F06,theory,theory/P1-THEORY-07.md,`/theory/distributed-systems/swim-gossip-protocol/`,4
+393,P1,Level hard-coded per section; label does not fit the content,P1-THEORY-07-F07,theory,theory/P1-THEORY-07.md,`/theory/distributed-systems/time-clocks-and-ordering/`,4
+394,P1,Level hard-coded per section; label does not fit the content,P1-THEORY-07-F08,theory,theory/P1-THEORY-07.md,`/theory/distributed-systems/two-phase-and-three-phase-commit/`,4
+395,P1,Level hard-coded per section; label does not fit the content,P1-THEORY-07-F09,theory,theory/P1-THEORY-07.md,`/theory/distributed-systems/wal-and-lsm-trees/`,4
+396,P1,Level hard-coded per section; label does not fit the content,P1-THEORY-09-F03,theory,theory/P1-THEORY-09.md,`/theory/oop-principles/solid-principles/`,4
+397,P1,Level hard-coded per section; label does not fit the content,P1-THEORY-09-F04,theory,theory/P1-THEORY-09.md,`/theory/security-and-auth/application-security-and-threat-modeling/`,4
+398,P1,Level hard-coded per section; label does not fit the content,P1-THEORY-09-F05,theory,theory/P1-THEORY-09.md,`/theory/security-and-auth/authentication-sessions-and-jwts/`,4
+399,P1,Level hard-coded per section; label does not fit the content,P1-THEORY-09-F06,theory,theory/P1-THEORY-09.md,`/theory/security-and-auth/authorization-rbac-abac-rebac/`,4
+400,P1,Level hard-coded per section; label does not fit the content,P1-THEORY-09-F07,theory,theory/P1-THEORY-09.md,`/theory/security-and-auth/cryptography-tls-and-password-hashing/`,4
+401,P1,Level hard-coded per section; label does not fit the content,P1-THEORY-10-F06,theory,theory/P1-THEORY-10.md,`/theory/system-design-fundamentals/`,4
+402,P1,Level hard-coded per section; label does not fit the content,P1-THEORY-10-F07,theory,theory/P1-THEORY-10.md,"`/theory/system-design-fundamentals/byzantine-fault-tolerance/`, `/theory/system-design-fundamentals/cap-theorem/`, `/theory/system-design-fundamentals/client-server-architecture/`, `/theory/system-de",4
+403,P1,Level hard-coded per section; label does not fit the content,P1-THEORY-11-F02,theory,theory/P1-THEORY-11.md,`/theory/system-design-fundamentals/sync-vs-async/`,1
+404,P1,Level hard-coded per section; label does not fit the content,P1-THEORY-11-F03,theory,theory/P1-THEORY-11.md,`/theory/system-design-fundamentals/flp-impossibility/`,4
+405,P1,Level hard-coded per section; label does not fit the content,P1-THEORY-11-F04,theory,theory/P1-THEORY-11.md,`/theory/system-design-fundamentals/horizontal-vs-vertical-scaling/`,4
+406,P1,Level hard-coded per section; label does not fit the content,P1-THEORY-11-F05,theory,theory/P1-THEORY-11.md,`/theory/system-design-fundamentals/lambda-vs-kappa-architecture/`,4
+407,P1,Level hard-coded per section; label does not fit the content,P1-THEORY-11-F06,theory,theory/P1-THEORY-11.md,`/theory/system-design-fundamentals/memory-models-and-cache-coherence/`,4
+408,P1,Level hard-coded per section; label does not fit the content,P1-THEORY-11-F07,theory,theory/P1-THEORY-11.md,`/theory/system-design-fundamentals/monolith-vs-microservices/`,4
+409,P1,Level hard-coded per section; label does not fit the content,P1-THEORY-11-F08,theory,theory/P1-THEORY-11.md,`/theory/system-design-fundamentals/pacelc-theorem/`,4
+410,P1,Level hard-coded per section; label does not fit the content,P1-THEORY-11-F09,theory,theory/P1-THEORY-11.md,`/theory/system-design-fundamentals/stateless-vs-stateful/`,4
+411,P1,Level hard-coded per section; label does not fit the content,P1-THEORY-11-F10,theory,theory/P1-THEORY-11.md,`/theory/system-design-fundamentals/sync-vs-async/`,4
+412,P1,Level hard-coded per section; label does not fit the content,P1-THEORY-12-F02,theory,theory/P1-THEORY-12.md,`/theory/system-design-fundamentals/system-design-interview-delivery-framework/`,4
+413,P1,Level hard-coded per section; label does not fit the content,P1-X01-F01,cross-cutting,cross-cutting/P1-X01.md,"`/theory/`, `/patterns/`, `/hld-concepts/`, `/genai/`, `/coding/`, `/case-studies/`","1, 2"
+414,P1,Level hard-coded per section; label does not fit the content,P1-X01-F05,cross-cutting,cross-cutting/P1-X01.md,"`/hld/tools/`, `/case-studies/diagrams/`, `/theory/big-data-structures/README/`",7
+415,P1,Level hard-coded per section; label does not fit the content,P1-X05-F10,cross-cutting,cross-cutting/P1-X05.md,`/quizzes/` and quiz pages,4
+416,P1,Level hard-coded per section; label does not fit the content,P1-X07-F06,cross-cutting,cross-cutting/P1-X07.md,`/genai/`,"3, 4, 5, 6"
+417,P1,Level hard-coded per section; label does not fit the content,P1-X07-F08,cross-cutting,cross-cutting/P1-X07.md,`/case-studies/`,"4, 5, 6"
+418,P1,Level hard-coded per section; label does not fit the content,P1-X07-F10,cross-cutting,cross-cutting/P1-X07.md,`/quizzes/`,"4, 5, 7"
+419,P1,Level hard-coded per section; label does not fit the content,P1-X07-F11,cross-cutting,cross-cutting/P1-X07.md,`/flashcards/`,"4, 5, 6, 7"
+420,P1,"Dead, blocked or wrong links",P1-CASESTUDIES-01-F11,case-studies,case-studies/P1-CASESTUDIES-01.md,`/case-studies/amazon-orders/`,3
+421,P1,"Dead, blocked or wrong links",P1-CASESTUDIES-02-F07,case-studies,case-studies/P1-CASESTUDIES-02.md,`/case-studies/instagram-feed/`,3
+422,P1,"Dead, blocked or wrong links",P1-CASESTUDIES-02-F08,case-studies,case-studies/P1-CASESTUDIES-02.md,`/case-studies/linkedin-feed/`,3
+423,P1,"Dead, blocked or wrong links",P1-CASESTUDIES-02-F09,case-studies,case-studies/P1-CASESTUDIES-02.md,`/case-studies/spotify-streaming/`,3
+424,P1,"Dead, blocked or wrong links",P1-CASESTUDIES-03-F04,case-studies,case-studies/P1-CASESTUDIES-03.md,`/case-studies/twitter-timeline/`,3
+425,P1,"Dead, blocked or wrong links",P1-CASESTUDIES-03-F06,case-studies,case-studies/P1-CASESTUDIES-03.md,`/case-studies/uber-realtime/`,3
+426,P1,"Dead, blocked or wrong links",P1-CASESTUDIES-03-F09,case-studies,case-studies/P1-CASESTUDIES-03.md,`/case-studies/youtube-video/`,3
+427,P1,"Dead, blocked or wrong links",P1-HLDCONCEPTS-03-F02,hld-concepts,hld-concepts/P1-HLDCONCEPTS-03.md,`/hld-concepts/distributed-coordination/`,3
+428,P1,"Dead, blocked or wrong links",P1-THEORY-03-F10,theory,theory/P1-THEORY-03.md,`/theory/concurrency/lock-free-data-structures-and-aba/`,5
+429,P1,"Dead, blocked or wrong links",P1-X02-F02,cross-cutting,cross-cutting/P1-X02.md,`/case-studies/amazon-orders/`,2
+430,P1,"Dead, blocked or wrong links",P1-X02-F03,cross-cutting,cross-cutting/P1-X02.md,`/case-studies/instagram-feed/`,2
+431,P1,"Dead, blocked or wrong links",P1-X02-F05,cross-cutting,cross-cutting/P1-X02.md,`/case-studies/linkedin-feed/`,2
+432,P1,"Dead, blocked or wrong links",P1-X02-F07,cross-cutting,cross-cutting/P1-X02.md,`/case-studies/spotify-streaming/`,2
+433,P1,"Dead, blocked or wrong links",P1-X02-F08,cross-cutting,cross-cutting/P1-X02.md,`/case-studies/twitter-timeline/`,2
+434,P1,"Dead, blocked or wrong links",P1-X02-F10,cross-cutting,cross-cutting/P1-X02.md,`/case-studies/uber-realtime/`,2
+435,P1,"Dead, blocked or wrong links",P1-X02-F12,cross-cutting,cross-cutting/P1-X02.md,`/case-studies/youtube-video/`,2
+436,P1,"Dead, blocked or wrong links",P1-X02-F13,cross-cutting,cross-cutting/P1-X02.md,`/hld-concepts/distributed-coordination/`,2
+437,P1,Math and LaTeX not rendered; corrupted escape characters,P1-CASESTUDIES-01-F28,case-studies,case-studies/P1-CASESTUDIES-01.md,`/case-studies/google-spanner-truetime/`,1
+438,P1,Math and LaTeX not rendered; corrupted escape characters,P1-CODING-01-F08,coding,coding/P1-CODING-01.md,`/coding/01-two-pointers/`,1 Renders
+439,P1,Math and LaTeX not rendered; corrupted escape characters,P1-CODING-02-F02,coding,coding/P1-CODING-02.md,`/coding/09-bfs/`,1
+440,P1,Math and LaTeX not rendered; corrupted escape characters,P1-CODING-02-F03,coding,coding/P1-CODING-02.md,`/coding/12-dynamic-programming/`,1
+441,P1,Math and LaTeX not rendered; corrupted escape characters,P1-CODING-02-F04,coding,coding/P1-CODING-02.md,`/coding/13-greedy/`,1
+442,P1,Math and LaTeX not rendered; corrupted escape characters,P1-CODING-04-F08,coding,coding/P1-CODING-04.md,`/coding/union-find/`,2 (COMPLETE)
+443,P1,Math and LaTeX not rendered; corrupted escape characters,P1-GENAI-01-F13,genai,genai/P1-GENAI-01.md,`/genai/concepts/attention-variants-gqa-mqa/`,1 RENDERS
+444,P1,Math and LaTeX not rendered; corrupted escape characters,P1-GENAI-01-F19,genai,genai/P1-GENAI-01.md,`/genai/concepts/dpo-preference-optimization/`,1 RENDERS
+445,P1,Math and LaTeX not rendered; corrupted escape characters,P1-GENAI-02-F03,genai,genai/P1-GENAI-02.md,`/genai/concepts/model-adaptation-lora/`,1
+446,P1,Diagrams not rendered or raw Markdown visible,P1-QUIZZES-02-F04,quizzes,quizzes/P1-QUIZZES-02.md,`/quizzes/design-patterns/`,1
+447,P1,Diagrams not rendered or raw Markdown visible,P1-QUIZZES-03-F01,quizzes,quizzes/P1-QUIZZES-03.md,`/quizzes/lld-projects/`,1
+448,P1,Diagrams not rendered or raw Markdown visible,P1-THEORY-06-F02,theory,theory/P1-THEORY-06.md,`/theory/distributed-systems/kafka-storage-internals/`,1
+449,P1,Diagrams not rendered or raw Markdown visible,P1-THEORY-07-F02,theory,theory/P1-THEORY-07.md,`/theory/distributed-systems/wal-and-lsm-trees/`,1
+450,P1,Diagrams not rendered or raw Markdown visible,P1-X04-F02,cross-cutting,cross-cutting/P1-X04.md,Patterns where both `THEORY.md` and `README.md` exist (e.g. `/patterns/behavioral/observer/`),"2, 7"
+451,P1,Diagrams not rendered or raw Markdown visible,P1-X06-F02,cross-cutting,cross-cutting/P1-X06.md,"`/theory/distributed-systems/kafka-storage-internals/`, `/theory/distributed-systems/wal-and-lsm-trees/`",3
+452,P1,Missing previous/next or back-to-section navigation,P1-CASESTUDIES-01-F16,case-studies,case-studies/P1-CASESTUDIES-01.md,`/case-studies/chatgpt-inference/`,6
+453,P1,Missing previous/next or back-to-section navigation,P1-CASESTUDIES-01-F19,case-studies,case-studies/P1-CASESTUDIES-01.md,`/case-studies/diagrams/`,6
+454,P1,Missing previous/next or back-to-section navigation,P1-CASESTUDIES-01-F20,case-studies,case-studies/P1-CASESTUDIES-01.md,`/case-studies/diagrams/`,7
+455,P1,Missing previous/next or back-to-section navigation,P1-CASESTUDIES-01-F24,case-studies,case-studies/P1-CASESTUDIES-01.md,`/case-studies/discord-messaging-storage/`,6
+456,P1,Missing previous/next or back-to-section navigation,P1-CORE-01-F17,core,core/P1-CORE-01.md,`/progress/`,6
+457,P1,Missing previous/next or back-to-section navigation,P1-FLASHCARDS-01-F10,flashcards,flashcards/P1-FLASHCARDS-01.md,"`/flashcards/ai-coding-interview/`, `/flashcards/ai-coding-interviews/`, `/flashcards/applied-ml-system-design/`, `/flashcards/backtracking/`, `/flashcards/behavioral-interviews/`, `/flashcards/bfs-df",6
+458,P1,Missing previous/next or back-to-section navigation,P1-FLASHCARDS-01-F12,flashcards,flashcards/P1-FLASHCARDS-01.md,"`/flashcards/ai-coding-interview/`, `/flashcards/ai-coding-interviews/`, `/flashcards/applied-ml-system-design/`, `/flashcards/backtracking/`, `/flashcards/behavioral-interviews/`, `/flashcards/bfs-df",6
+459,P1,Missing previous/next or back-to-section navigation,P1-FLASHCARDS-02-F02,flashcards,flashcards/P1-FLASHCARDS-02.md,"8 decks with `## ` subsections (`/flashcards/distributed-storage-consensus/`, `/flashcards/distributed-systems-core/`, `/flashcards/dynamic-programming/`, `/flashcards/genai-inference-serving/`, `/fla",1 (Renders)
+460,P1,Missing previous/next or back-to-section navigation,P1-FLASHCARDS-02-F03,flashcards,flashcards/P1-FLASHCARDS-02.md,`/flashcards/genai-system-design/`,1 (Renders)
+461,P1,Missing previous/next or back-to-section navigation,P1-FLASHCARDS-03-F10,flashcards,flashcards/P1-FLASHCARDS-03.md,"`/flashcards/infra-technologies/`, `/flashcards/lld-concepts/`, `/flashcards/lld-projects/`, `/flashcards/networking-and-protocols/`, `/flashcards/salary-negotiation/`, `/flashcards/sliding-window/`, ",6
+462,P1,Missing previous/next or back-to-section navigation,P1-FLASHCARDS-03-F11,flashcards,flashcards/P1-FLASHCARDS-03.md,"`/flashcards/infra-technologies/`, `/flashcards/lld-concepts/`, `/flashcards/lld-projects/`, `/flashcards/networking-and-protocols/`, `/flashcards/salary-negotiation/`, `/flashcards/sliding-window/`, ",6
+463,P1,Missing previous/next or back-to-section navigation,P1-GENAI-03-F11,genai,genai/P1-GENAI-03.md,`/genai/concepts/streaming-kv-cache/`,5
+464,P1,Missing previous/next or back-to-section navigation,P1-GENAI-04-F10,genai,genai/P1-GENAI-04.md,`/genai/hld/fine-tuning-pipeline/`,5
+465,P1,Missing previous/next or back-to-section navigation,P1-GENAI-04-F12,genai,genai/P1-GENAI-04.md,`/genai/hld/llm-eval-benchmark-platform/`,5
+466,P1,Missing previous/next or back-to-section navigation,P1-GENAI-04-F14,genai,genai/P1-GENAI-04.md,`/genai/hld/llm-inference-serving-engine/`,5
+467,P1,Missing previous/next or back-to-section navigation,P1-GENAI-04-F15,genai,genai/P1-GENAI-04.md,`/genai/hld/llm-safety-eval-platform/`,5
+468,P1,Missing previous/next or back-to-section navigation,P1-GENAI-04-F16,genai,genai/P1-GENAI-04.md,`/genai/hld/multi-tenant-chat-assistant/`,5
+469,P1,Missing previous/next or back-to-section navigation,P1-HLDCONCEPTS-04-F11,hld-concepts,hld-concepts/P1-HLDCONCEPTS-04.md,`/hld-concepts/kafka/`,5
+470,P1,Missing previous/next or back-to-section navigation,P1-HLDCONCEPTS-04-F12,hld-concepts,hld-concepts/P1-HLDCONCEPTS-04.md,`/hld-concepts/large-blob-handling/`,5
+471,P1,Missing previous/next or back-to-section navigation,P1-HLDCONCEPTS-04-F13,hld-concepts,hld-concepts/P1-HLDCONCEPTS-04.md,`/hld-concepts/load-balancing/`,5
+472,P1,Missing previous/next or back-to-section navigation,P1-HLDCONCEPTS-04-F15,hld-concepts,hld-concepts/P1-HLDCONCEPTS-04.md,`/hld-concepts/long-running-tasks/`,5
+473,P1,Missing previous/next or back-to-section navigation,P1-HLDCONCEPTS-04-F16,hld-concepts,hld-concepts/P1-HLDCONCEPTS-04.md,`/hld-concepts/message-queue-evolution/`,5
+474,P1,Missing previous/next or back-to-section navigation,P1-HLDCONCEPTS-07-F03,hld-concepts,hld-concepts/P1-HLDCONCEPTS-07.md,`/hld-concepts/real-time-updates/`,5
+475,P1,Missing previous/next or back-to-section navigation,P1-HLDCONCEPTS-07-F06,hld-concepts,hld-concepts/P1-HLDCONCEPTS-07.md,`/hld-concepts/search-systems/`,5
+476,P1,Missing previous/next or back-to-section navigation,P1-HLDCONCEPTS-07-F07,hld-concepts,hld-concepts/P1-HLDCONCEPTS-07.md,`/hld-concepts/service-discovery/`,5
+477,P1,Missing previous/next or back-to-section navigation,P1-INTERVIEW-01-F04,interview,interview/P1-INTERVIEW-01.md,"`/interview/behavioral/behavioral-big-three/`, `/interview/behavioral/behavioral-leadership-deep-dive/`, `/interview/behavioral/behavioral-special-rounds/`, `/interview/coding/backtracking-pack/`, `/i",6
+478,P1,Missing previous/next or back-to-section navigation,P1-INTERVIEW-02-F02,interview,interview/P1-INTERVIEW-02.md,All 14 pages listed below,6
+479,P1,Missing previous/next or back-to-section navigation,P1-INTERVIEW-03-F04,interview,interview/P1-INTERVIEW-03.md,All 14 pages listed below,6
+480,P1,Missing previous/next or back-to-section navigation,P1-INTERVIEW-04-F02,interview,interview/P1-INTERVIEW-04.md,All 14 task pages,6
+481,P1,Missing previous/next or back-to-section navigation,P1-INTERVIEW-05-F29,interview,interview/P1-INTERVIEW-05.md,`/interview/lld/car-rental/`,6
+482,P1,Missing previous/next or back-to-section navigation,P1-INTERVIEW-05-F30,interview,interview/P1-INTERVIEW-05.md,`/interview/lld/chess-game/`,6
+483,P1,Missing previous/next or back-to-section navigation,P1-INTERVIEW-05-F31,interview,interview/P1-INTERVIEW-05.md,`/interview/lld/connect-four/`,6
+484,P1,Missing previous/next or back-to-section navigation,P1-INTERVIEW-05-F32,interview,interview/P1-INTERVIEW-05.md,`/interview/lld/deck-of-cards/`,6
+485,P1,Missing previous/next or back-to-section navigation,P1-INTERVIEW-05-F33,interview,interview/P1-INTERVIEW-05.md,`/interview/lld/distributed-counter/`,6
+486,P1,Missing previous/next or back-to-section navigation,P1-INTERVIEW-05-F34,interview,interview/P1-INTERVIEW-05.md,`/interview/lld/dynamic-config-service/`,6
+487,P1,Missing previous/next or back-to-section navigation,P1-INTERVIEW-05-F35,interview,interview/P1-INTERVIEW-05.md,`/interview/lld/elevator-system/`,6
+488,P1,Missing previous/next or back-to-section navigation,P1-INTERVIEW-05-F36,interview,interview/P1-INTERVIEW-05.md,`/interview/lld/file-system/`,6
+489,P1,Missing previous/next or back-to-section navigation,P1-INTERVIEW-05-F37,interview,interview/P1-INTERVIEW-05.md,`/interview/lld/finite-state-machine/`,6
+490,P1,Missing previous/next or back-to-section navigation,P1-INTERVIEW-05-F38,interview,interview/P1-INTERVIEW-05.md,`/interview/lld/food-delivery-platform/`,6
+491,P1,Missing previous/next or back-to-section navigation,P1-INTERVIEW-05-F39,interview,interview/P1-INTERVIEW-05.md,`/interview/lld/hotel-management-system/`,6
+492,P1,Missing previous/next or back-to-section navigation,P1-INTERVIEW-05-F40,interview,interview/P1-INTERVIEW-05.md,`/interview/lld/hotel-reservation/`,6
+493,P1,Missing previous/next or back-to-section navigation,P1-INTERVIEW-05-F41,interview,interview/P1-INTERVIEW-05.md,`/interview/lld/instagram-core/`,6
+494,P1,Missing previous/next or back-to-section navigation,P1-INTERVIEW-05-F42,interview,interview/P1-INTERVIEW-05.md,`/interview/lld/inventory-management/`,6
+495,P1,Missing previous/next or back-to-section navigation,P1-INTERVIEW-06-F02,interview,interview/P1-INTERVIEW-06.md,All 14 pages listed below,6
+496,P1,Missing previous/next or back-to-section navigation,P1-INTERVIEW-07-F04,interview,interview/P1-INTERVIEW-07.md,All 14 listed pages,6
+497,P1,Missing previous/next or back-to-section navigation,P1-LLD-01-F26,lld,lld/P1-LLD-01.md,`/lld/chess-game/`,5
+498,P1,Missing previous/next or back-to-section navigation,P1-QUIZZES-02-F02,quizzes,quizzes/P1-QUIZZES-02.md,All ten pages in the task,6
+499,P1,Missing previous/next or back-to-section navigation,P1-QUIZZES-03-F04,quizzes,quizzes/P1-QUIZZES-03.md,All 10 listed quiz pages,6
+500,P1,Missing previous/next or back-to-section navigation,P1-QUIZZES-04-F04,quizzes,quizzes/P1-QUIZZES-04.md,All ten listed quiz pages,6
+501,P1,Missing previous/next or back-to-section navigation,P1-QUIZZES-05-F03,quizzes,quizzes/P1-QUIZZES-05.md,`/quizzes/two-pointers/`,6
+502,P1,Missing previous/next or back-to-section navigation,P1-QUIZZES-05-F05,quizzes,quizzes/P1-QUIZZES-05.md,`/quizzes/union-find/`,6
+503,P1,Missing previous/next or back-to-section navigation,P1-RESOURCES-01-F04,resources,resources/P1-RESOURCES-01.md,All seven detail pages listed in F01,6
+504,P1,Missing previous/next or back-to-section navigation,P1-RESOURCES-02-F05,resources,resources/P1-RESOURCES-02.md,All 10 pages listed below,6
+505,P1,Missing previous/next or back-to-section navigation,P1-RESOURCES-03-F05,resources,resources/P1-RESOURCES-03.md,All nine `/resources/interview-tips/*/` detail pages,6
+506,P1,Missing previous/next or back-to-section navigation,P1-RESOURCES-04-F07,resources,resources/P1-RESOURCES-04.md,All 10 listed pages,6
+507,P1,Missing previous/next or back-to-section navigation,P1-RESOURCES-05-F05,resources,resources/P1-RESOURCES-05.md,`/resources/templates/coding-pattern-pack-template/`,6
+508,P1,Missing previous/next or back-to-section navigation,P1-RESOURCES-05-F06,resources,resources/P1-RESOURCES-05.md,`/resources/templates/curriculum-evidence-contract/`,6
+509,P1,Missing previous/next or back-to-section navigation,P1-RESOURCES-05-F07,resources,resources/P1-RESOURCES-05.md,`/resources/templates/distributed-systems-architecture-rubric/`,6
+510,P1,Missing previous/next or back-to-section navigation,P1-RESOURCES-05-F08,resources,resources/P1-RESOURCES-05.md,`/resources/templates/genai-concept-template/`,6
+511,P1,Missing previous/next or back-to-section navigation,P1-RESOURCES-05-F09,resources,resources/P1-RESOURCES-05.md,`/resources/templates/genai-hld-project-template/`,6
+512,P1,Missing previous/next or back-to-section navigation,P1-RESOURCES-05-F10,resources,resources/P1-RESOURCES-05.md,`/resources/templates/genai-lld-project-template/`,6
+513,P1,Missing previous/next or back-to-section navigation,P1-RESOURCES-05-F11,resources,resources/P1-RESOURCES-05.md,`/resources/templates/hld-concept-template/`,6
+514,P1,Missing previous/next or back-to-section navigation,P1-RESOURCES-05-F12,resources,resources/P1-RESOURCES-05.md,`/resources/templates/hld-project-pack-template/`,6
+515,P1,Missing previous/next or back-to-section navigation,P1-RESOURCES-05-F13,resources,resources/P1-RESOURCES-05.md,`/resources/templates/hld-template/`,6
+516,P1,Missing previous/next or back-to-section navigation,P1-RESOURCES-05-F14,resources,resources/P1-RESOURCES-05.md,`/resources/templates/lld-project-pack-template/`,6
+517,P1,Missing previous/next or back-to-section navigation,P1-RESOURCES-06-F04,resources,resources/P1-RESOURCES-06.md,All 8 listed pages,6
+518,P1,Missing previous/next or back-to-section navigation,P1-REVEAL-01-F02,reveal,reveal/P1-REVEAL-01.md,All 12 pages listed in the task,6
+519,P1,Missing previous/next or back-to-section navigation,P1-REVEAL-02-F02,reveal,reveal/P1-REVEAL-02.md,All 12 task pages under `/reveal/quiz-answer/`,6
+520,P1,Missing previous/next or back-to-section navigation,P1-REVEAL-03-F03,reveal,reveal/P1-REVEAL-03.md,All 12 listed answer pages,6
+521,P1,Missing previous/next or back-to-section navigation,P1-REVEAL-04-F03,reveal,reveal/P1-REVEAL-04.md,All 12 pages in task,6
+522,P1,Missing previous/next or back-to-section navigation,P1-REVEAL-05-F07,reveal,reveal/P1-REVEAL-05.md,`/reveal/solution/coding/greedy-pack/`,6
+523,P1,Missing previous/next or back-to-section navigation,P1-REVEAL-05-F08,reveal,reveal/P1-REVEAL-05.md,`/reveal/solution/coding/heap-priority-queue-pack/`,6
+524,P1,Missing previous/next or back-to-section navigation,P1-REVEAL-05-F09,reveal,reveal/P1-REVEAL-05.md,`/reveal/solution/coding/sliding-window-pack/`,6
+525,P1,Missing previous/next or back-to-section navigation,P1-REVEAL-05-F10,reveal,reveal/P1-REVEAL-05.md,`/reveal/solution/coding/trie-pack/`,6
+526,P1,Missing previous/next or back-to-section navigation,P1-REVEAL-05-F11,reveal,reveal/P1-REVEAL-05.md,`/reveal/solution/coding/two-pointers-pack/`,6
+527,P1,Missing previous/next or back-to-section navigation,P1-REVEAL-05-F12,reveal,reveal/P1-REVEAL-05.md,`/reveal/solution/coding/union-find-pack/`,6
+528,P1,Missing previous/next or back-to-section navigation,P1-REVEAL-05-F13,reveal,reveal/P1-REVEAL-05.md,`/reveal/solution/genai-hld/agentic-workflow-orchestrator/`,6
+529,P1,Missing previous/next or back-to-section navigation,P1-REVEAL-05-F14,reveal,reveal/P1-REVEAL-05.md,`/reveal/solution/genai-hld/ai-coding-copilot/`,6
+530,P1,Missing previous/next or back-to-section navigation,P1-REVEAL-05-F15,reveal,reveal/P1-REVEAL-05.md,`/reveal/solution/genai-hld/ai-search-engine/`,6
+531,P1,Missing previous/next or back-to-section navigation,P1-REVEAL-05-F16,reveal,reveal/P1-REVEAL-05.md,`/reveal/solution/genai-hld/document-qa-rag/`,6
+532,P1,Missing previous/next or back-to-section navigation,P1-REVEAL-05-F17,reveal,reveal/P1-REVEAL-05.md,`/reveal/solution/genai-hld/fine-tuning-pipeline/`,6
+533,P1,Missing previous/next or back-to-section navigation,P1-REVEAL-05-F18,reveal,reveal/P1-REVEAL-05.md,`/reveal/solution/genai-hld/inference-serving-platform/`,6
+534,P1,Missing previous/next or back-to-section navigation,P1-REVEAL-06-F02,reveal,reveal/P1-REVEAL-06.md,All 12 listed pages,6
+535,P1,Missing previous/next or back-to-section navigation,P1-REVEAL-07-F03,reveal,reveal/P1-REVEAL-07.md,All 12 pages in the task,6
+536,P1,Missing previous/next or back-to-section navigation,P1-REVEAL-08-F06,reveal,reveal/P1-REVEAL-08.md,`/reveal/solution/hld/realtime-metrics-platform/`,6
+537,P1,Missing previous/next or back-to-section navigation,P1-REVEAL-08-F07,reveal,reveal/P1-REVEAL-08.md,`/reveal/solution/hld/ride-sharing/`,6
+538,P1,Missing previous/next or back-to-section navigation,P1-REVEAL-08-F08,reveal,reveal/P1-REVEAL-08.md,`/reveal/solution/hld/scaling-patterns/`,6
+539,P1,Missing previous/next or back-to-section navigation,P1-REVEAL-08-F09,reveal,reveal/P1-REVEAL-08.md,`/reveal/solution/hld/social-post-search/`,6
+540,P1,Missing previous/next or back-to-section navigation,P1-REVEAL-08-F10,reveal,reveal/P1-REVEAL-08.md,`/reveal/solution/hld/ticketing-platform/`,6
+541,P1,Missing previous/next or back-to-section navigation,P1-REVEAL-08-F11,reveal,reveal/P1-REVEAL-08.md,`/reveal/solution/hld/url-shortener/`,6
+542,P1,Missing previous/next or back-to-section navigation,P1-REVEAL-08-F12,reveal,reveal/P1-REVEAL-08.md,`/reveal/solution/hld/video-recommendations/`,6
+543,P1,Missing previous/next or back-to-section navigation,P1-REVEAL-08-F13,reveal,reveal/P1-REVEAL-08.md,`/reveal/solution/hld/video-streaming/`,6
+544,P1,Missing previous/next or back-to-section navigation,P1-REVEAL-08-F14,reveal,reveal/P1-REVEAL-08.md,`/reveal/solution/hld/web-crawler/`,6
+545,P1,Missing previous/next or back-to-section navigation,P1-REVEAL-08-F15,reveal,reveal/P1-REVEAL-08.md,`/reveal/solution/lld/ad-click-aggregator/`,6
+546,P1,Missing previous/next or back-to-section navigation,P1-REVEAL-08-F16,reveal,reveal/P1-REVEAL-08.md,`/reveal/solution/lld/amazon-locker/`,6
+547,P1,Missing previous/next or back-to-section navigation,P1-REVEAL-08-F17,reveal,reveal/P1-REVEAL-08.md,`/reveal/solution/lld/atm-system/`,6
+548,P1,Missing previous/next or back-to-section navigation,P1-REVEAL-09-F13,reveal,reveal/P1-REVEAL-09.md,All 12 listed pages,6
+549,P1,Missing previous/next or back-to-section navigation,P1-REVEAL-10-F01,reveal,reveal/P1-REVEAL-10.md,`/reveal/solution/lld/instagram-core/`,1
+550,P1,Missing previous/next or back-to-section navigation,P1-REVEAL-10-F07,reveal,reveal/P1-REVEAL-10.md,All 12 pages in the task,6
+551,P1,Missing previous/next or back-to-section navigation,P1-REVEAL-11-F05,reveal,reveal/P1-REVEAL-11.md,All 12 pages listed in the task,6
+552,P1,Missing previous/next or back-to-section navigation,P1-REVEAL-12-F05,reveal,reveal/P1-REVEAL-12.md,All 12 listed pages,6
+553,P1,Missing previous/next or back-to-section navigation,P1-REVEAL-13-F04,reveal,reveal/P1-REVEAL-13.md,`/reveal/solution/lld/youtube-top-k/`,6
+554,P1,Missing previous/next or back-to-section navigation,P1-THEORY-03-F12,theory,theory/P1-THEORY-03.md,`/theory/concurrency/synchronization-primitives-and-barriers/`,5
+555,P1,Missing previous/next or back-to-section navigation,P1-X03-F03,cross-cutting,cross-cutting/P1-X03.md,"Depth-four reveal and GenAI pages, e.g. `/reveal/solution/lld/live-comments/` and `/genai/concepts/agents-mcp-memory/`","1, 4 — breadcrumb and deep-page return path"
+556,P1,Missing previous/next or back-to-section navigation,P1-X05-F08,cross-cutting,cross-cutting/P1-X05.md,38 reveal routes below 150 words,2
+557,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-CASESTUDIES-01-F04,case-studies,case-studies/P1-CASESTUDIES-01.md,`/case-studies/`,5
+558,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-CASESTUDIES-01-F08,case-studies,case-studies/P1-CASESTUDIES-01.md,`/case-studies/airbnb-search/`,5
+559,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-CASESTUDIES-01-F12,case-studies,case-studies/P1-CASESTUDIES-01.md,`/case-studies/amazon-orders/`,5
+560,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-CASESTUDIES-03-F12,case-studies,case-studies/P1-CASESTUDIES-03.md,All 4 pages,5
+561,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-CODING-01-F06,coding,coding/P1-CODING-01.md,`/coding/`,5 Order
+562,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-CODING-02-F13,coding,coding/P1-CODING-02.md,`/coding/08-dfs/`,4
+563,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-CODING-02-F14,coding,coding/P1-CODING-02.md,`/coding/15-prefix-sum/`,4
+564,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-CODING-02-F15,coding,coding/P1-CODING-02.md,`/coding/15-prefix-sum/`,5
+565,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-CODING-03-F13,coding,coding/P1-CODING-03.md,`/coding/16-matrices/`,4 (LEVEL)
+566,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-CODING-03-F15,coding,coding/P1-CODING-03.md,`/coding/16-matrices/`,5 (ORDER)
+567,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-CODING-03-F16,coding,coding/P1-CODING-03.md,`/coding/17-union-find/`,5 (ORDER)
+568,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-CODING-03-F17,coding,coding/P1-CODING-03.md,`/coding/backtracking/`,5 (ORDER)
+569,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-CODING-03-F18,coding,coding/P1-CODING-03.md,`/coding/bfs-dfs/`,5 (ORDER)
+570,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-CODING-03-F19,coding,coding/P1-CODING-03.md,`/coding/binary-search/`,5 (ORDER)
+571,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-CODING-03-F20,coding,coding/P1-CODING-03.md,`/coding/dynamic-programming/`,5 (ORDER)
+572,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-CODING-03-F21,coding,coding/P1-CODING-03.md,`/coding/greedy/`,5 (ORDER)
+573,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-CODING-03-F22,coding,coding/P1-CODING-03.md,`/coding/heap-priority-queue/`,5 (ORDER)
+574,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-CODING-04-F13,coding,coding/P1-CODING-04.md,`/coding/two-pointers/`,4 (LEVEL)
+575,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-CODING-04-F14,coding,coding/P1-CODING-04.md,`/coding/sliding-window/`,5 (ORDER)
+576,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-CODING-04-F15,coding,coding/P1-CODING-04.md,`/coding/trie/`,5 (ORDER)
+577,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-CODING-04-F16,coding,coding/P1-CODING-04.md,`/coding/two-pointers/`,5 (ORDER)
+578,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-CODING-04-F17,coding,coding/P1-CODING-04.md,`/coding/union-find/`,5 (ORDER)
+579,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-FLASHCARDS-01-F02,flashcards,flashcards/P1-FLASHCARDS-01.md,`/flashcards/`,5
+580,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-FLASHCARDS-02-F08,flashcards,flashcards/P1-FLASHCARDS-02.md,"7 decks mislabeled in catalog (`distributed-storage-consensus`, `distributed-systems-core`, `genai-inference-serving`, `genai-rag-and-vectors`, `genai-system-design`, `hld-concepts`, `hld-projects`)",4 (Level)
+581,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-FLASHCARDS-02-F09,flashcards,flashcards/P1-FLASHCARDS-02.md,"All 10 pages (`/flashcards/distributed-storage-consensus/`, `/flashcards/distributed-systems-core/`, `/flashcards/dynamic-programming/`, `/flashcards/genai-inference-serving/`, `/flashcards/genai-rag-",5 (Order)
+582,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-FLASHCARDS-03-F08,flashcards,flashcards/P1-FLASHCARDS-03.md,"`/flashcards/infra-technologies/`, `/flashcards/lld-concepts/`, `/flashcards/lld-projects/`, `/flashcards/networking-and-protocols/`, `/flashcards/salary-negotiation/`, `/flashcards/sliding-window/`, ",5
+583,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-GENAI-01-F04,genai,genai/P1-GENAI-01.md,`/genai/`,5 ORDER
+584,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-GENAI-01-F10,genai,genai/P1-GENAI-01.md,`/genai/concepts/agents-mcp-memory/`,5 ORDER
+585,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-GENAI-01-F17,genai,genai/P1-GENAI-01.md,`/genai/concepts/attention-variants-gqa-mqa/`,5 ORDER
+586,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-GENAI-01-F21,genai,genai/P1-GENAI-01.md,`/genai/concepts/dpo-preference-optimization/`,5 ORDER
+587,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-GENAI-01-F27,genai,genai/P1-GENAI-01.md,`/genai/concepts/fine-tuning-and-adaptation/`,5 ORDER
+588,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-GENAI-01-F33,genai,genai/P1-GENAI-01.md,`/genai/concepts/genai-design-patterns/`,5 ORDER
+589,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-GENAI-01-F39,genai,genai/P1-GENAI-01.md,`/genai/concepts/inference-serving/`,5 ORDER
+590,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-GENAI-01-F45,genai,genai/P1-GENAI-01.md,`/genai/concepts/llm-evaluation/`,5 ORDER
+591,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-GENAI-02-F12,genai,genai/P1-GENAI-02.md,All 8 pages in P1-GENAI-02,5
+592,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-GENAI-03-F09,genai,genai/P1-GENAI-03.md,`/genai/concepts/safety-eval/`,5
+593,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-GENAI-03-F10,genai,genai/P1-GENAI-03.md,`/genai/concepts/safety-governance/`,5
+594,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-GENAI-03-F12,genai,genai/P1-GENAI-03.md,`/genai/concepts/token-cost-latency/`,5
+595,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-GENAI-03-F13,genai,genai/P1-GENAI-03.md,`/genai/concepts/vector-databases/`,5
+596,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-GENAI-03-F18,genai,genai/P1-GENAI-03.md,`/genai/concepts/vector-databases/`,4
+597,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-GENAI-03-F19,genai,genai/P1-GENAI-03.md,`/genai/hld/agentic-workflow-orchestrator/`,5
+598,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-GENAI-03-F20,genai,genai/P1-GENAI-03.md,`/genai/hld/ai-coding-copilot/`,5
+599,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-GENAI-03-F21,genai,genai/P1-GENAI-03.md,`/genai/hld/ai-search-engine/`,5
+600,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-GENAI-04-F09,genai,genai/P1-GENAI-04.md,`/genai/hld/document-qa-rag/`,5
+601,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-GENAI-04-F13,genai,genai/P1-GENAI-04.md,`/genai/hld/llm-evaluation-safety-platform/`,5
+602,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-GENAI-05-F04,genai,genai/P1-GENAI-05.md,GenAI HLD and LLD page sequences,5
+603,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-GENAI-06-F09,genai,genai/P1-GENAI-06.md,GenAI LLD reading order (all eight listed pages),5
+604,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-GENAI-07-F02,genai,genai/P1-GENAI-07.md,All six listed pages,5
+605,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-HLD-01-F09,hld,hld/P1-HLD-01.md,`/hld/`,5
+606,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-HLD-02-F08,hld,hld/P1-HLD-02.md,HLD project sequence (including the eight listed pages),5
+607,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-HLD-04-F09,hld,hld/P1-HLD-04.md,HLD project sequence (includes all eight audited pages),5
+608,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-HLD-05-F02,hld,hld/P1-HLD-05.md,HLD project sequence (including all eight listed pages),5
+609,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-HLD-05-F03,hld,hld/P1-HLD-05.md,`/hld/pastebin/`,4
+610,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-HLD-07-F10,hld,hld/P1-HLD-07.md,`/hld/url-shortener/`,4
+611,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-HLD-07-F13,hld,hld/P1-HLD-07.md,HLD project sequence (including `/hld/url-shortener/` and `/hld/video-recommendations/`),5
+612,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-HLDCONCEPTS-01-F01,hld-concepts,hld-concepts/P1-HLDCONCEPTS-01.md,/hld-concepts/,5
+613,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-HLDCONCEPTS-01-F14,hld-concepts,hld-concepts/P1-HLDCONCEPTS-01.md,/hld-concepts/cassandra/,4
+614,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-HLDCONCEPTS-02-F03,hld-concepts,hld-concepts/P1-HLDCONCEPTS-02.md,HLD concepts sequence: all eight listed pages,5
+615,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-HLDCONCEPTS-03-F04,hld-concepts,hld-concepts/P1-HLDCONCEPTS-03.md,All eight listed pages,5
+616,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-HLDCONCEPTS-04-F09,hld-concepts,hld-concepts/P1-HLDCONCEPTS-04.md,`/hld-concepts/flink/`,5
+617,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-HLDCONCEPTS-04-F10,hld-concepts,hld-concepts/P1-HLDCONCEPTS-04.md,`/hld-concepts/idempotency/`,5
+618,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-HLDCONCEPTS-04-F14,hld-concepts,hld-concepts/P1-HLDCONCEPTS-04.md,`/hld-concepts/logical-clocks-truetime/`,5
+619,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-HLDCONCEPTS-05-F02,hld-concepts,hld-concepts/P1-HLDCONCEPTS-05.md,All eight pages in this task,5
+620,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-HLDCONCEPTS-06-F05,hld-concepts,hld-concepts/P1-HLDCONCEPTS-06.md,HLD concepts sequence (all eight listed pages),5
+621,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-HLDCONCEPTS-07-F02,hld-concepts,hld-concepts/P1-HLDCONCEPTS-07.md,`/hld-concepts/read-scaling/`,5
+622,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-HLDCONCEPTS-07-F04,hld-concepts,hld-concepts/P1-HLDCONCEPTS-07.md,`/hld-concepts/redis/`,5
+623,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-HLDCONCEPTS-07-F05,hld-concepts,hld-concepts/P1-HLDCONCEPTS-07.md,`/hld-concepts/relational-databases/`,5
+624,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-HLDCONCEPTS-07-F08,hld-concepts,hld-concepts/P1-HLDCONCEPTS-07.md,`/hld-concepts/read-scaling/`,4
+625,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-HLDCONCEPTS-07-F12,hld-concepts,hld-concepts/P1-HLDCONCEPTS-07.md,`/hld-concepts/search-systems/`,4
+626,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-HLDCONCEPTS-08-F09,hld-concepts,hld-concepts/P1-HLDCONCEPTS-08.md,`/hld-concepts/storage-engine-internals/`,5
+627,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-INTERVIEW-01-F02,interview,interview/P1-INTERVIEW-01.md,`/interview/`,5
+628,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-INTERVIEW-03-F03,interview,interview/P1-INTERVIEW-03.md,All 14 pages listed below,5
+629,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-INTERVIEW-04-F06,interview,interview/P1-INTERVIEW-04.md,"`/interview/lld/ad-click-aggregator/`, `/interview/lld/amazon-locker/`, `/interview/lld/atm-system/`",5
+630,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-INTERVIEW-05-F15,interview,interview/P1-INTERVIEW-05.md,`/interview/lld/car-rental/`,5
+631,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-INTERVIEW-05-F16,interview,interview/P1-INTERVIEW-05.md,`/interview/lld/chess-game/`,5
+632,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-INTERVIEW-05-F17,interview,interview/P1-INTERVIEW-05.md,`/interview/lld/connect-four/`,5
+633,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-INTERVIEW-05-F18,interview,interview/P1-INTERVIEW-05.md,`/interview/lld/deck-of-cards/`,5
+634,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-INTERVIEW-05-F19,interview,interview/P1-INTERVIEW-05.md,`/interview/lld/distributed-counter/`,5
+635,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-INTERVIEW-05-F20,interview,interview/P1-INTERVIEW-05.md,`/interview/lld/dynamic-config-service/`,5
+636,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-INTERVIEW-05-F21,interview,interview/P1-INTERVIEW-05.md,`/interview/lld/elevator-system/`,5
+637,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-INTERVIEW-05-F22,interview,interview/P1-INTERVIEW-05.md,`/interview/lld/file-system/`,5
+638,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-INTERVIEW-05-F23,interview,interview/P1-INTERVIEW-05.md,`/interview/lld/finite-state-machine/`,5
+639,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-INTERVIEW-05-F24,interview,interview/P1-INTERVIEW-05.md,`/interview/lld/food-delivery-platform/`,5
+640,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-INTERVIEW-05-F25,interview,interview/P1-INTERVIEW-05.md,`/interview/lld/hotel-management-system/`,5
+641,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-INTERVIEW-05-F26,interview,interview/P1-INTERVIEW-05.md,`/interview/lld/hotel-reservation/`,5
+642,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-INTERVIEW-05-F27,interview,interview/P1-INTERVIEW-05.md,`/interview/lld/instagram-core/`,5
+643,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-INTERVIEW-05-F28,interview,interview/P1-INTERVIEW-05.md,`/interview/lld/inventory-management/`,5
+644,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-INTERVIEW-06-F01,interview,interview/P1-INTERVIEW-06.md,All 14 pages listed below,5
+645,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-INTERVIEW-07-F03,interview,interview/P1-INTERVIEW-07.md,All 14 listed pages,5
+646,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-INTERVIEW-08-F04,interview,interview/P1-INTERVIEW-08.md,All seven pages listed in F01,6
+647,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-LLD-01-F02,lld,lld/P1-LLD-01.md,`/lld/`,2
+648,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-LLD-01-F03,lld,lld/P1-LLD-01.md,`/lld/`,5
+649,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-LLD-01-F06,lld,lld/P1-LLD-01.md,`/lld/ad-click-aggregator/`,5
+650,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-LLD-01-F09,lld,lld/P1-LLD-01.md,`/lld/amazon-locker/`,5
+651,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-LLD-01-F12,lld,lld/P1-LLD-01.md,`/lld/api-gateway-middleware/`,5
+652,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-LLD-01-F16,lld,lld/P1-LLD-01.md,`/lld/api-gateway/`,5
+653,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-LLD-01-F19,lld,lld/P1-LLD-01.md,`/lld/atm-system/`,5
+654,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-LLD-01-F22,lld,lld/P1-LLD-01.md,`/lld/car-rental/`,5
+655,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-LLD-01-F25,lld,lld/P1-LLD-01.md,`/lld/chess-game/`,4
+656,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-LLD-02-F05,lld,lld/P1-LLD-02.md,"LLD article sequence, including `/lld/connect-four/` and `/lld/deck-of-cards/`",5
+657,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-LLD-03-F02,lld,lld/P1-LLD-03.md,"Eight-page sequence: Event Bus Pubsub Broker, File System, Finite State Machine, Food Delivery Platform, Food Delivery System, Hotel Management System, Hotel Reservation, In Memory Event Bus",5
+658,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-LLD-04-F03,lld,lld/P1-LLD-04.md,LLD sequence containing all eight pages in scope,5
+659,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-LLD-05-F11,lld,lld/P1-LLD-05.md,`/lld/lru-cache/`,5
+660,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-LLD-05-F12,lld,lld/P1-LLD-05.md,`/lld/market-alert-engine/`,5
+661,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-LLD-05-F13,lld,lld/P1-LLD-05.md,`/lld/meeting-room-scheduler/`,5
+662,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-LLD-05-F14,lld,lld/P1-LLD-05.md,`/lld/message-queue/`,5
+663,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-LLD-05-F16,lld,lld/P1-LLD-05.md,`/lld/multi-policy-cache/`,5
+664,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-LLD-05-F17,lld,lld/P1-LLD-05.md,`/lld/notification-service/`,5
+665,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-LLD-05-F18,lld,lld/P1-LLD-05.md,`/lld/online-auction/`,5
+666,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-LLD-06-F04,lld,lld/P1-LLD-06.md,All eight listed pages (section ordering),5
+667,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-LLD-07-F02,lld,lld/P1-LLD-07.md,All eight listed pages,5
+668,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-LLD-08-F10,lld,lld/P1-LLD-08.md,`/lld/unix-vfs/`,5
+669,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-PATTERNS-01-F03,patterns,patterns/P1-PATTERNS-01.md,`/patterns/behavioral/` and its listed lessons,5
+670,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-PATTERNS-02-F09,patterns,patterns/P1-PATTERNS-02.md,`/patterns/creational/`,5
+671,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-PATTERNS-03-F03,patterns,patterns/P1-PATTERNS-03.md,`/patterns/structural/composite/`,4
+672,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-QUIZZES-01-F04,quizzes,quizzes/P1-QUIZZES-01.md,`/quizzes/ai-coding-interview/`,6
+673,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-QUIZZES-01-F05,quizzes,quizzes/P1-QUIZZES-01.md,`/quizzes/ai-coding-interviews/`,6
+674,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-QUIZZES-01-F06,quizzes,quizzes/P1-QUIZZES-01.md,`/quizzes/api-gateway-rate-limiting/`,6
+675,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-QUIZZES-01-F07,quizzes,quizzes/P1-QUIZZES-01.md,`/quizzes/applied-ml-system-design/`,6
+676,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-QUIZZES-01-F08,quizzes,quizzes/P1-QUIZZES-01.md,`/quizzes/backtracking/`,6
+677,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-QUIZZES-01-F09,quizzes,quizzes/P1-QUIZZES-01.md,`/quizzes/behavioral-interviews/`,6
+678,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-QUIZZES-01-F10,quizzes,quizzes/P1-QUIZZES-01.md,`/quizzes/bfs-dfs/`,6
+679,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-QUIZZES-01-F11,quizzes,quizzes/P1-QUIZZES-01.md,`/quizzes/binary-search/`,6
+680,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-QUIZZES-01-F12,quizzes,quizzes/P1-QUIZZES-01.md,`/quizzes/bit-manipulation/`,6
+681,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-QUIZZES-02-F03,quizzes,quizzes/P1-QUIZZES-02.md,All ten pages in the task (quiz list order),5
+682,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-QUIZZES-03-F03,quizzes,quizzes/P1-QUIZZES-03.md,All 10 listed quiz pages,5
+683,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-QUIZZES-04-F03,quizzes,quizzes/P1-QUIZZES-04.md,All ten listed quiz pages,5
+684,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-RESOURCES-02-F03,resources,resources/P1-RESOURCES-02.md,All 10 pages listed below,4
+685,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-RESOURCES-02-F04,resources,resources/P1-RESOURCES-02.md,All 10 pages listed below,5
+686,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-RESOURCES-03-F04,resources,resources/P1-RESOURCES-03.md,`/resources/interview-tips/` list (all nine listed pages),5
+687,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-RESOURCES-04-F04,resources,resources/P1-RESOURCES-04.md,All 10 listed pages,4
+688,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-RESOURCES-04-F05,resources,resources/P1-RESOURCES-04.md,All eight `/resources/study-plans/*/` pages,5
+689,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-REVEAL-03-F05,reveal,reveal/P1-REVEAL-03.md,All 12 answer pages (their quiz-list order),5
+690,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-REVEAL-09-F12,reveal,reveal/P1-REVEAL-09.md,All 12 listed pages,5
+691,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-REVEAL-10-F06,reveal,reveal/P1-REVEAL-10.md,All 12 pages in the task,5
+692,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-REVEAL-11-F04,reveal,reveal/P1-REVEAL-11.md,All 12 pages listed in the task,5
+693,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-REVEAL-13-F03,reveal,reveal/P1-REVEAL-13.md,`/reveal/solution/lld/youtube-top-k/`,5
+694,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-THEORY-01-F13,theory,theory/P1-THEORY-01.md,`/theory/big-data-structures/` (article order),5
+695,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-THEORY-04-F15,theory,theory/P1-THEORY-04.md,`/theory/data-structures/ring-buffers-and-gorilla-compression/`,5
+696,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-THEORY-05-F02,theory,theory/P1-THEORY-05.md,Database concepts article sequence; `/theory/distributed-systems/` catalog,5
+697,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-THEORY-06-F10,theory,theory/P1-THEORY-06.md,All 8 listed pages,5
+698,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-THEORY-07-F03,theory,theory/P1-THEORY-07.md,Distributed-systems list (including the six listed articles) and `/theory/networking-basics/grpc/`,5
+699,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-THEORY-07-F10,theory,theory/P1-THEORY-07.md,`/theory/networking-basics/grpc/`,4
+700,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-THEORY-08-F03,theory,theory/P1-THEORY-08.md,`/theory/networking-basics/networking-essentials/`,5
+701,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-THEORY-08-F05,theory,theory/P1-THEORY-08.md,"`/theory/networking-basics/http-https/`, `/theory/networking-basics/networking-essentials/`, `/theory/networking-basics/rest-api-design/`, `/theory/networking-basics/tcp-udp-and-congestion-control/`, ",4
+702,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-THEORY-09-F02,theory,theory/P1-THEORY-09.md,`/theory/security-and-auth/` lesson sequence,5
+703,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-THEORY-09-F08,theory,theory/P1-THEORY-09.md,`/theory/security-and-auth/oauth2-and-oidc-protocols/`,4
+704,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-THEORY-11-F11,theory,theory/P1-THEORY-11.md,All eight pages in this task,5
+705,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-THEORY-12-F03,theory,theory/P1-THEORY-12.md,`/theory/system-design-fundamentals/system-design-interview-delivery-framework/`,5
+706,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-X01-F02,cross-cutting,cross-cutting/P1-X01.md,"`/lld/lru-cache/`, `/hld/url-shortener/` and other project pages",3
+707,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-X01-F03,cross-cutting,cross-cutting/P1-X01.md,`/case-studies/` and section prev/next navigation,"4, 5"
+708,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-X05-F06,cross-cutting,cross-cutting/P1-X05.md,104 interview problem routes,2
+709,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-X06-F05,cross-cutting,cross-cutting/P1-X06.md,"`/hld-concepts/kafka/`, `/hld/ecommerce-backend/`",7
+710,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-X06-F07,cross-cutting,cross-cutting/P1-X06.md,Theory and pattern sequences; representative `/theory/system-design-fundamentals/` and `/patterns/structural/`,6
+711,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-X07-F01,cross-cutting,cross-cutting/P1-X07.md,`/theory/`,"3, 4, 5, 6"
+712,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-X07-F02,cross-cutting,cross-cutting/P1-X07.md,`/patterns/`,"3, 4, 5, 6"
+713,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-X07-F03,cross-cutting,cross-cutting/P1-X07.md,`/lld/`,"3, 4, 5"
+714,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-X07-F04,cross-cutting,cross-cutting/P1-X07.md,`/hld/`,"3, 4, 5, 6"
+715,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-X07-F05,cross-cutting,cross-cutting/P1-X07.md,`/hld-concepts/`,"3, 4, 5, 6"
+716,P1,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-X07-F07,cross-cutting,cross-cutting/P1-X07.md,`/coding/`,"4, 5, 6"
+717,P1,Other,P1-CODING-01-F10,coding,coding/P1-CODING-01.md,`/coding/01-two-pointers/`,2 Complete
+718,P1,Other,P1-CODING-01-F15,coding,coding/P1-CODING-01.md,`/coding/03-intervals/`,2 Complete
+719,P1,Other,P1-CODING-01-F18,coding,coding/P1-CODING-01.md,`/coding/04-stacks/`,1 Renders
+720,P1,Other,P1-CODING-01-F20,coding,coding/P1-CODING-01.md,`/coding/04-stacks/`,2 Complete
+721,P1,Other,P1-CODING-01-F23,coding,coding/P1-CODING-01.md,`/coding/05-linked-list/`,2 Complete
+722,P1,Other,P1-CODING-01-F27,coding,coding/P1-CODING-01.md,`/coding/06-binary-search/`,2 Complete
+723,P1,Other,P1-CODING-01-F31,coding,coding/P1-CODING-01.md,`/coding/07-heap/`,2 Complete
+724,P1,Other,P1-CODING-02-F05,coding,coding/P1-CODING-02.md,`/coding/08-dfs/`,2
+725,P1,Other,P1-CODING-02-F06,coding,coding/P1-CODING-02.md,`/coding/09-bfs/`,2
+726,P1,Other,P1-CODING-02-F07,coding,coding/P1-CODING-02.md,`/coding/10-backtracking/`,2
+727,P1,Other,P1-CODING-02-F08,coding,coding/P1-CODING-02.md,`/coding/11-graphs/`,2
+728,P1,Other,P1-CODING-02-F09,coding,coding/P1-CODING-02.md,`/coding/12-dynamic-programming/`,2
+729,P1,Other,P1-CODING-02-F10,coding,coding/P1-CODING-02.md,`/coding/13-greedy/`,2
+730,P1,Other,P1-CODING-02-F11,coding,coding/P1-CODING-02.md,`/coding/14-trie/`,2
+731,P1,Other,P1-CODING-02-F12,coding,coding/P1-CODING-02.md,`/coding/15-prefix-sum/`,2
+732,P1,Other,P1-CORE-01-F05,core,core/P1-CORE-01.md,`/start/`,5
+733,P1,Other,P1-FLASHCARDS-01-F05,flashcards,flashcards/P1-FLASHCARDS-01.md,"`/flashcards/ai-coding-interview/`, `/flashcards/ai-coding-interviews/`, `/flashcards/applied-ml-system-design/`, `/flashcards/behavioral-interviews/`",1
+734,P1,Other,P1-FLASHCARDS-01-F06,flashcards,flashcards/P1-FLASHCARDS-01.md,"`/flashcards/backtracking/`, `/flashcards/bfs-dfs/`, `/flashcards/binary-search/`, `/flashcards/database-internals/`, `/flashcards/design-patterns/`",2
+735,P1,Other,P1-FLASHCARDS-01-F11,flashcards,flashcards/P1-FLASHCARDS-01.md,"`/flashcards/ai-coding-interview/`, `/flashcards/ai-coding-interviews/`, `/flashcards/applied-ml-system-design/`, `/flashcards/backtracking/`, `/flashcards/behavioral-interviews/`, `/flashcards/bfs-df",1
+736,P1,Other,P1-FLASHCARDS-01-F13,flashcards,flashcards/P1-FLASHCARDS-01.md,"`/flashcards/`, `/flashcards/ai-coding-interview/`, `/flashcards/ai-coding-interviews/`, `/flashcards/applied-ml-system-design/`, `/flashcards/backtracking/`, `/flashcards/behavioral-interviews/`, `/f",1
+737,P1,Other,P1-FLASHCARDS-02-F04,flashcards,flashcards/P1-FLASHCARDS-02.md,`/flashcards/hld-projects/`,2 (Complete)
+738,P1,Other,P1-FLASHCARDS-03-F02,flashcards,flashcards/P1-FLASHCARDS-03.md,"`/flashcards/infra-technologies/`, `/flashcards/salary-negotiation/`",1
+739,P1,Other,P1-FLASHCARDS-03-F03,flashcards,flashcards/P1-FLASHCARDS-03.md,"`/flashcards/infra-technologies/`, `/flashcards/lld-concepts/`, `/flashcards/lld-projects/`, `/flashcards/networking-and-protocols/`, `/flashcards/salary-negotiation/`, `/flashcards/sliding-window/`, ",1
+740,P1,Other,P1-FLASHCARDS-03-F04,flashcards,flashcards/P1-FLASHCARDS-03.md,"`/flashcards/infra-technologies/`, `/flashcards/lld-concepts/`, `/flashcards/lld-projects/`, `/flashcards/networking-and-protocols/`, `/flashcards/salary-negotiation/`, `/flashcards/sliding-window/`, ",1
+741,P1,Other,P1-FLASHCARDS-03-F05,flashcards,flashcards/P1-FLASHCARDS-03.md,"`/flashcards/lld-concepts/`, `/flashcards/lld-projects/`, `/flashcards/networking-and-protocols/`, `/flashcards/sliding-window/`, `/flashcards/trie/`, `/flashcards/two-pointers/`, `/flashcards/union-f",2
+742,P1,Other,P1-GENAI-01-F14,genai,genai/P1-GENAI-01.md,`/genai/concepts/attention-variants-gqa-mqa/`,2 COMPLETE
+743,P1,Other,P1-GENAI-01-F20,genai,genai/P1-GENAI-01.md,`/genai/concepts/dpo-preference-optimization/`,2 COMPLETE
+744,P1,Other,P1-GENAI-01-F24,genai,genai/P1-GENAI-01.md,`/genai/concepts/fine-tuning-and-adaptation/`,2 COMPLETE
+745,P1,Other,P1-GENAI-01-F25,genai,genai/P1-GENAI-01.md,`/genai/concepts/fine-tuning-and-adaptation/`,2 COMPLETE
+746,P1,Other,P1-GENAI-01-F30,genai,genai/P1-GENAI-01.md,`/genai/concepts/genai-design-patterns/`,2 COMPLETE
+747,P1,Other,P1-GENAI-01-F37,genai,genai/P1-GENAI-01.md,`/genai/concepts/inference-serving/`,2 COMPLETE
+748,P1,Other,P1-GENAI-01-F42,genai,genai/P1-GENAI-01.md,`/genai/concepts/llm-evaluation/`,2 COMPLETE
+749,P1,Other,P1-GENAI-02-F04,genai,genai/P1-GENAI-02.md,`/genai/concepts/ml-generalization/`,1
+750,P1,Other,P1-GENAI-02-F07,genai,genai/P1-GENAI-02.md,All 8 pages in P1-GENAI-02,2
+751,P1,Other,P1-GENAI-03-F22,genai,genai/P1-GENAI-03.md,`/genai/hld/ai-search-engine/`,2
+752,P1,Other,P1-HLD-03-F20,hld,hld/P1-HLD-03.md,`/hld/distributed-object-storage/`,7
+753,P1,Other,P1-INTERVIEW-03-F01,interview,interview/P1-INTERVIEW-03.md,"`/interview/hld/ad-click-aggregator/`, `/interview/hld/job-scheduler/`, `/interview/hld/metrics-monitoring/`, `/interview/hld/payment-system/`",2
+754,P1,Other,P1-INTERVIEW-04-F04,interview,interview/P1-INTERVIEW-04.md,`/interview/lld/atm-system/`,2
+755,P1,Other,P1-INTERVIEW-04-F05,interview,interview/P1-INTERVIEW-04.md,`/interview/lld/atm-system/`,7
+756,P1,Other,P1-PATTERNS-03-F05,patterns,patterns/P1-PATTERNS-03.md,`/patterns/structural/composite/`,7
+757,P1,Other,P1-QUIZZES-03-F05,quizzes,quizzes/P1-QUIZZES-03.md,"`/quizzes/hld-concepts/`, `/quizzes/hld-projects/`, `/quizzes/infra-technologies/`",7
+758,P1,Other,P1-RESOURCES-04-F06,resources,resources/P1-RESOURCES-04.md,`/resources/study-plans/system-design-in-a-hurry/`,5
+759,P1,Other,P1-REVEAL-07-F01,reveal,reveal/P1-REVEAL-07.md,"`/reveal/solution/hld/job-scheduler/`, `/metrics-monitoring/`, `/payment-system/`, `/live-comments/`, `/online-auction/`, `/price-tracking-service/`",2
+760,P1,Other,P1-REVEAL-08-F01,reveal,reveal/P1-REVEAL-08.md,`/reveal/solution/hld/social-post-search/`,2
+761,P1,Other,P1-REVEAL-08-F02,reveal,reveal/P1-REVEAL-08.md,`/reveal/solution/hld/web-crawler/`,2
+762,P1,Other,P1-REVEAL-09-F01,reveal,reveal/P1-REVEAL-09.md,`/reveal/solution/lld/hotel-management-system/`,1
+763,P1,Other,P1-THEORY-03-F11,theory,theory/P1-THEORY-03.md,`/theory/concurrency/ring-buffers/`,5
+764,P1,Other,P1-X03-F01,cross-cutting,cross-cutting/P1-X03.md,Global skip link,7 — skip link
+765,P1,Other,P1-X05-F04,cross-cutting,cross-cutting/P1-X05.md,`/learning-paths/`,5
+766,P1,Content wider than a 390 px phone screen,P1-GENAI-01-F08,genai,genai/P1-GENAI-01.md,`/genai/concepts/agents-mcp-memory/`,2 COMPLETE
+767,P1,Content wider than a 390 px phone screen,P1-INTERVIEW-07-F01,interview,interview/P1-INTERVIEW-07.md,"All 14 listed pages: `/interview/lld/online-shopping-cart/`, `/parking-lot/`, `/payment-gateway-router/`, `/payment-system/`, `/price-tracking-service/`, `/rate-limiter/`, `/restaurant-management/`, `",2
+768,P1,Content wider than a 390 px phone screen,P1-X06-F03,cross-cutting,cross-cutting/P1-X06.md,"55 routes with mobile overflow (examples: `/resources/study-plans/60-day-plan/`, `/hld-concepts/mongodb/`, `/lld/payment-system/`, `/hld-concepts/kafka/`)",4
+769,P1,"Thin, stub, placeholder or empty content",P1-CODING-01-F25,coding,coding/P1-CODING-01.md,`/coding/05-linked-list/`,7 Tone
+770,P1,"Thin, stub, placeholder or empty content",P1-FLASHCARDS-02-F05,flashcards,flashcards/P1-FLASHCARDS-02.md,"`/flashcards/distributed-storage-consensus/`, `/flashcards/distributed-systems-core/`, `/flashcards/dynamic-programming/`, `/flashcards/genai-inference-serving/`, `/flashcards/genai-rag-and-vectors/`,",2 (Complete)
+771,P1,"Thin, stub, placeholder or empty content",P1-FLASHCARDS-02-F11,flashcards,flashcards/P1-FLASHCARDS-02.md,"9 question-only decks (`/flashcards/distributed-storage-consensus/`, `/flashcards/distributed-systems-core/`, `/flashcards/dynamic-programming/`, `/flashcards/genai-inference-serving/`, `/flashcards/g",7 (Tone)
+772,P1,"Thin, stub, placeholder or empty content",P1-INTERVIEW-04-F03,interview,interview/P1-INTERVIEW-04.md,`/interview/lld/ad-click-aggregator/`,2
+773,P1,"Thin, stub, placeholder or empty content",P1-THEORY-10-F02,theory,theory/P1-THEORY-10.md,`/theory/system-design-fundamentals/back-of-envelope/`,1
+774,P1,"Thin, stub, placeholder or empty content",P1-THEORY-10-F03,theory,theory/P1-THEORY-10.md,`/theory/system-design-fundamentals/cap-theorem/`,1
+775,P1,"Thin, stub, placeholder or empty content",P1-THEORY-10-F04,theory,theory/P1-THEORY-10.md,`/theory/system-design-fundamentals/client-server-architecture/`,1
+776,P1,"Thin, stub, placeholder or empty content",P1-THEORY-10-F05,theory,theory/P1-THEORY-10.md,`/theory/system-design-fundamentals/concurrency-in-lld/`,1
+777,P1,"Thin, stub, placeholder or empty content",P1-X06-F01,cross-cutting,cross-cutting/P1-X06.md,"`/quizzes/design-patterns/`, `/quizzes/lld-projects/`",2
+778,P1,Generic or wrongly cased page titles,P1-RESOURCES-04-F02,resources,resources/P1-RESOURCES-04.md,All 10 listed pages,1
+779,P1,"Tone, filler, boilerplate or contradictions",P1-CASESTUDIES-02-F14,case-studies,case-studies/P1-CASESTUDIES-02.md,`/case-studies/stripe-ledger-engine/`,7
+780,P1,"Tone, filler, boilerplate or contradictions",P1-CORE-01-F12,core,core/P1-CORE-01.md,`/learning-paths/`,5
+781,P1,"Tone, filler, boilerplate or contradictions",P1-CORE-01-F13,core,core/P1-CORE-01.md,`/learning-paths/`,3
+782,P1,"Tone, filler, boilerplate or contradictions",P1-FLASHCARDS-01-F07,flashcards,flashcards/P1-FLASHCARDS-01.md,"`/flashcards/ai-coding-interview/`, `/flashcards/ai-coding-interviews/`, `/flashcards/applied-ml-system-design/`, `/flashcards/behavioral-interviews/`","2, 7"
+783,P1,"Tone, filler, boilerplate or contradictions",P1-FLASHCARDS-02-F06,flashcards,flashcards/P1-FLASHCARDS-02.md,`/flashcards/genai-system-design/`,2 (Complete)
+784,P1,"Tone, filler, boilerplate or contradictions",P1-FLASHCARDS-02-F12,flashcards,flashcards/P1-FLASHCARDS-02.md,`/flashcards/genai-system-design/`,7 (Tone)
+785,P1,"Tone, filler, boilerplate or contradictions",P1-FLASHCARDS-03-F06,flashcards,flashcards/P1-FLASHCARDS-03.md,"`/flashcards/infra-technologies/`, `/flashcards/salary-negotiation/`","2, 7"
+786,P1,"Tone, filler, boilerplate or contradictions",P1-GENAI-02-F14,genai,genai/P1-GENAI-02.md,`/genai/concepts/llmops-observability/`,7
+787,P2,Several h1 headings on one article page,P1-CASESTUDIES-02-F02,case-studies,case-studies/P1-CASESTUDIES-02.md,"`/case-studies/linkedin-feed/`, `/case-studies/meta-memcache-tao/`",1
+788,P2,Several h1 headings on one article page,P1-CASESTUDIES-03-F02,case-studies,case-studies/P1-CASESTUDIES-03.md,"`/case-studies/whatsapp-messaging/`, `/case-studies/youtube-video/`",1
+789,P2,Several h1 headings on one article page,P1-CODING-01-F09,coding,coding/P1-CODING-01.md,`/coding/01-two-pointers/`,1 Renders
+790,P2,Several h1 headings on one article page,P1-CODING-01-F12,coding,coding/P1-CODING-01.md,`/coding/02-sliding-window/`,1 Renders
+791,P2,Several h1 headings on one article page,P1-CODING-01-F14,coding,coding/P1-CODING-01.md,`/coding/03-intervals/`,1 Renders
+792,P2,Several h1 headings on one article page,P1-CODING-01-F19,coding,coding/P1-CODING-01.md,`/coding/04-stacks/`,1 Renders
+793,P2,Several h1 headings on one article page,P1-CODING-01-F22,coding,coding/P1-CODING-01.md,`/coding/05-linked-list/`,1 Renders
+794,P2,Several h1 headings on one article page,P1-CODING-01-F26,coding,coding/P1-CODING-01.md,`/coding/06-binary-search/`,1 Renders
+795,P2,Several h1 headings on one article page,P1-CODING-01-F30,coding,coding/P1-CODING-01.md,`/coding/07-heap/`,1 Renders
+796,P2,Several h1 headings on one article page,P1-CODING-03-F02,coding,coding/P1-CODING-03.md,`/coding/bfs-dfs/`,1 (RENDERS)
+797,P2,Several h1 headings on one article page,P1-CODING-03-F23,coding,coding/P1-CODING-03.md,`/coding/binary-search/`,7 (TONE)
+798,P2,Several h1 headings on one article page,P1-CODING-04-F01,coding,coding/P1-CODING-04.md,`/coding/sliding-window/`,1 (RENDERS)
+799,P2,Several h1 headings on one article page,P1-CODING-04-F02,coding,coding/P1-CODING-04.md,`/coding/trie/`,1 (RENDERS)
+800,P2,Several h1 headings on one article page,P1-CODING-04-F03,coding,coding/P1-CODING-04.md,`/coding/two-pointers/`,1 (RENDERS)
+801,P2,Several h1 headings on one article page,P1-CODING-04-F04,coding,coding/P1-CODING-04.md,`/coding/union-find/`,1 (RENDERS)
+802,P2,Several h1 headings on one article page,P1-CORE-01-F10,core,core/P1-CORE-01.md,`/start-here/`,1
+803,P2,Several h1 headings on one article page,P1-FLASHCARDS-03-F13,flashcards,flashcards/P1-FLASHCARDS-03.md,"`/flashcards/infra-technologies/`, `/flashcards/lld-concepts/`, `/flashcards/lld-projects/`, `/flashcards/networking-and-protocols/`, `/flashcards/salary-negotiation/`, `/flashcards/sliding-window/`, ",7
+804,P2,Several h1 headings on one article page,P1-GENAI-01-F06,genai,genai/P1-GENAI-01.md,`/genai/`,7 TONE
+805,P2,Several h1 headings on one article page,P1-GENAI-04-F01,genai,genai/P1-GENAI-04.md,`/genai/hld/document-qa-rag/`,1
+806,P2,Several h1 headings on one article page,P1-GENAI-04-F02,genai,genai/P1-GENAI-04.md,`/genai/hld/fine-tuning-pipeline/`,1
+807,P2,Several h1 headings on one article page,P1-GENAI-04-F03,genai,genai/P1-GENAI-04.md,`/genai/hld/inference-serving-platform/`,1
+808,P2,Several h1 headings on one article page,P1-GENAI-04-F04,genai,genai/P1-GENAI-04.md,`/genai/hld/llm-eval-benchmark-platform/`,1
+809,P2,Several h1 headings on one article page,P1-GENAI-04-F05,genai,genai/P1-GENAI-04.md,`/genai/hld/llm-evaluation-safety-platform/`,1
+810,P2,Several h1 headings on one article page,P1-GENAI-04-F06,genai,genai/P1-GENAI-04.md,`/genai/hld/llm-inference-serving-engine/`,1
+811,P2,Several h1 headings on one article page,P1-GENAI-04-F07,genai,genai/P1-GENAI-04.md,`/genai/hld/llm-safety-eval-platform/`,1
+812,P2,Several h1 headings on one article page,P1-GENAI-04-F08,genai,genai/P1-GENAI-04.md,`/genai/hld/multi-tenant-chat-assistant/`,1
+813,P2,Several h1 headings on one article page,P1-HLD-01-F08,hld,hld/P1-HLD-01.md,`/hld/api-gateway/`,1
+814,P2,Several h1 headings on one article page,P1-HLD-02-F01,hld,hld/P1-HLD-02.md,All eight listed pages,1
+815,P2,Several h1 headings on one article page,P1-HLD-06-F01,hld,hld/P1-HLD-06.md,`/hld/realtime-gaming-leaderboard/`,1
+816,P2,Several h1 headings on one article page,P1-HLD-06-F02,hld,hld/P1-HLD-06.md,`/hld/realtime-metrics-platform/`,1
+817,P2,Several h1 headings on one article page,P1-HLD-06-F03,hld,hld/P1-HLD-06.md,`/hld/ride-sharing/`,1
+818,P2,Several h1 headings on one article page,P1-HLD-06-F04,hld,hld/P1-HLD-06.md,`/hld/search-autocomplete/`,1
+819,P2,Several h1 headings on one article page,P1-HLD-06-F05,hld,hld/P1-HLD-06.md,`/hld/social-graph-engine-tao/`,1
+820,P2,Several h1 headings on one article page,P1-HLD-06-F06,hld,hld/P1-HLD-06.md,`/hld/social-post-search/`,1
+821,P2,Several h1 headings on one article page,P1-HLD-06-F07,hld,hld/P1-HLD-06.md,`/hld/stock-exchange-matching-engine/`,1
+822,P2,Several h1 headings on one article page,P1-HLD-06-F08,hld,hld/P1-HLD-06.md,`/hld/ticketing-platform/`,1
+823,P2,Several h1 headings on one article page,P1-HLDCONCEPTS-03-F01,hld-concepts,hld-concepts/P1-HLDCONCEPTS-03.md,All eight listed pages,1
+824,P2,Several h1 headings on one article page,P1-HLDCONCEPTS-06-F01,hld-concepts,hld-concepts/P1-HLDCONCEPTS-06.md,All eight listed pages,1
+825,P2,Several h1 headings on one article page,P1-HLDCONCEPTS-07-F01,hld-concepts,hld-concepts/P1-HLDCONCEPTS-07.md,All eight listed pages,1
+826,P2,Several h1 headings on one article page,P1-INTERVIEW-06-F04,interview,interview/P1-INTERVIEW-06.md,All 14 pages listed below,1
+827,P2,Several h1 headings on one article page,P1-INTERVIEW-06-F05,interview,interview/P1-INTERVIEW-06.md,"`/interview/lld/key-value-store-lsm/`, `/interview/lld/linkedin-connection/`, `/interview/lld/lru-cache/`",1
+828,P2,Several h1 headings on one article page,P1-LLD-01-F01,lld,lld/P1-LLD-01.md,`/lld/`,1
+829,P2,Several h1 headings on one article page,P1-LLD-04-F02,lld,lld/P1-LLD-04.md,All eight pages in scope,1
+830,P2,Several h1 headings on one article page,P1-LLD-06-F01,lld,lld/P1-LLD-06.md,All eight listed pages,1
+831,P2,Several h1 headings on one article page,P1-PATTERNS-02-F01,patterns,patterns/P1-PATTERNS-02.md,`/patterns/behavioral/observer/`,1
+832,P2,Several h1 headings on one article page,P1-PATTERNS-02-F02,patterns,patterns/P1-PATTERNS-02.md,`/patterns/behavioral/state/`,1
+833,P2,Several h1 headings on one article page,P1-PATTERNS-02-F03,patterns,patterns/P1-PATTERNS-02.md,`/patterns/behavioral/strategy/`,1
+834,P2,Several h1 headings on one article page,P1-PATTERNS-02-F04,patterns,patterns/P1-PATTERNS-02.md,`/patterns/behavioral/template-method/`,1
+835,P2,Several h1 headings on one article page,P1-PATTERNS-02-F05,patterns,patterns/P1-PATTERNS-02.md,`/patterns/behavioral/visitor/`,1
+836,P2,Several h1 headings on one article page,P1-PATTERNS-02-F06,patterns,patterns/P1-PATTERNS-02.md,`/patterns/creational/abstract-factory/`,1
+837,P2,Several h1 headings on one article page,P1-PATTERNS-02-F07,patterns,patterns/P1-PATTERNS-02.md,`/patterns/creational/builder/`,1
+838,P2,Several h1 headings on one article page,P1-PATTERNS-02-F08,patterns,patterns/P1-PATTERNS-02.md,`/patterns/creational/`,1
+839,P2,Several h1 headings on one article page,P1-PATTERNS-03-F01,patterns,patterns/P1-PATTERNS-03.md,"`/patterns/creational/factory-method/`, `/patterns/creational/prototype/`, `/patterns/creational/singleton/`, `/patterns/structural/adapter/`, `/patterns/structural/bridge/`, `/patterns/structural/com",1
+840,P2,Several h1 headings on one article page,P1-QUIZZES-01-F01,quizzes,quizzes/P1-QUIZZES-01.md,`/quizzes/` and all nine quiz detail pages in this task,1
+841,P2,Several h1 headings on one article page,P1-QUIZZES-02-F06,quizzes,quizzes/P1-QUIZZES-02.md,All ten pages in the task,1
+842,P2,Several h1 headings on one article page,P1-QUIZZES-04-F01,quizzes,quizzes/P1-QUIZZES-04.md,All ten listed quiz pages; notably `/quizzes/os-concurrency/` and `/quizzes/rag-vector-db/`,1
+843,P2,Several h1 headings on one article page,P1-RESOURCES-05-F02,resources,resources/P1-RESOURCES-05.md,All ten pages in this task,1
+844,P2,Several h1 headings on one article page,P1-REVEAL-01-F03,reveal,reveal/P1-REVEAL-01.md,All 12 pages listed in the task,1
+845,P2,Several h1 headings on one article page,P1-REVEAL-03-F01,reveal,reveal/P1-REVEAL-03.md,All 12 listed answer pages,1
+846,P2,Several h1 headings on one article page,P1-REVEAL-04-F01,reveal,reveal/P1-REVEAL-04.md,All 12 pages in task,1
+847,P2,Several h1 headings on one article page,P1-REVEAL-06-F01,reveal,reveal/P1-REVEAL-06.md,All 12 listed pages,1
+848,P2,Several h1 headings on one article page,P1-REVEAL-10-F02,reveal,reveal/P1-REVEAL-10.md,All 12 pages in the task,1
+849,P2,Several h1 headings on one article page,P1-THEORY-02-F01,theory,theory/P1-THEORY-02.md,`/theory/cheat-sheets/interview-followups/`,1
+850,P2,Several h1 headings on one article page,P1-THEORY-02-F02,theory,theory/P1-THEORY-02.md,`/theory/cheat-sheets/lld-patterns-guide/`,1
+851,P2,Several h1 headings on one article page,P1-THEORY-02-F03,theory,theory/P1-THEORY-02.md,`/theory/cheat-sheets/performance-numbers/`,1
+852,P2,Several h1 headings on one article page,P1-THEORY-02-F04,theory,theory/P1-THEORY-02.md,`/theory/complexity-analysis/big-o-notation/`,1
+853,P2,Several h1 headings on one article page,P1-THEORY-02-F05,theory,theory/P1-THEORY-02.md,`/theory/complexity-analysis/common-complexities/`,1
+854,P2,Several h1 headings on one article page,P1-THEORY-02-F06,theory,theory/P1-THEORY-02.md,`/theory/concurrency/deadlock-theory-and-coffman-conditions/`,1
+855,P2,Several h1 headings on one article page,P1-THEORY-02-F07,theory,theory/P1-THEORY-02.md,`/theory/complexity-analysis/`,1
+856,P2,Several h1 headings on one article page,P1-THEORY-02-F08,theory,theory/P1-THEORY-02.md,`/theory/concurrency/`,1
+857,P2,Several h1 headings on one article page,P1-THEORY-05-F04,theory,theory/P1-THEORY-05.md,`/theory/distributed-systems/`,1
+858,P2,Several h1 headings on one article page,P1-X05-F03,cross-cutting,cross-cutting/P1-X05.md,`/start-here/`,3
+859,P2,Several h1 headings on one article page,P1-X05-F09,cross-cutting,cross-cutting/P1-X05.md,Resources categories and short templates,6
+860,P2,Several h1 headings on one article page,P1-X06-F06,cross-cutting,cross-cutting/P1-X06.md,"`/`, `/coding/`, `/patterns/`, `/resources/study-plans/genai-deep-dive/`, `/reveal/quiz-answer/hld-concepts/` (representative generic-title pages)",1
+861,P2,"Code, tests, model answers or diagrams sent to GitHub instead of shown on the page",P1-CASESTUDIES-02-F06,case-studies,case-studies/P1-CASESTUDIES-02.md,"`/case-studies/meta-memcache-tao/`, `/case-studies/shopify-flash-sale/`",2
+862,P2,"Code, tests, model answers or diagrams sent to GitHub instead of shown on the page",P1-CORE-01-F08,core,core/P1-CORE-01.md,`/start/`,7
+863,P2,"Code, tests, model answers or diagrams sent to GitHub instead of shown on the page",P1-GENAI-02-F05,genai,genai/P1-GENAI-02.md,`/genai/concepts/llmops-observability/`,1
+864,P2,"Code, tests, model answers or diagrams sent to GitHub instead of shown on the page",P1-INTERVIEW-01-F06,interview,interview/P1-INTERVIEW-01.md,`/interview/behavioral/behavioral-leadership-deep-dive/`,3
+865,P2,Level hard-coded per section; label does not fit the content,P1-CASESTUDIES-03-F11,case-studies,case-studies/P1-CASESTUDIES-03.md,"`/case-studies/twitter-timeline/`, `/case-studies/whatsapp-messaging/`, `/case-studies/youtube-video/`",4
+866,P2,Level hard-coded per section; label does not fit the content,P1-CODING-01-F05,coding,coding/P1-CODING-01.md,`/coding/`,4 Level
+867,P2,Level hard-coded per section; label does not fit the content,P1-CODING-02-F18,coding,coding/P1-CODING-02.md,`/coding/10-backtracking/`,7
+868,P2,Level hard-coded per section; label does not fit the content,P1-CODING-03-F14,coding,coding/P1-CODING-03.md,`/coding/dynamic-programming/`,4 (LEVEL)
+869,P2,Level hard-coded per section; label does not fit the content,P1-CORE-01-F06,core,core/P1-CORE-01.md,`/start/`,5
+870,P2,Level hard-coded per section; label does not fit the content,P1-CORE-01-F15,core,core/P1-CORE-01.md,`/learning-paths/`,4
+871,P2,Level hard-coded per section; label does not fit the content,P1-FLASHCARDS-01-F08,flashcards,flashcards/P1-FLASHCARDS-01.md,"`/flashcards/ai-coding-interview/`, `/flashcards/ai-coding-interviews/`",7
+872,P2,Level hard-coded per section; label does not fit the content,P1-FLASHCARDS-01-F14,flashcards,flashcards/P1-FLASHCARDS-01.md,"`/flashcards/`, `/flashcards/applied-ml-system-design/`, `/flashcards/backtracking/`, `/flashcards/bfs-dfs/`, `/flashcards/database-internals/`",7
+873,P2,Level hard-coded per section; label does not fit the content,P1-INTERVIEW-01-F01,interview,interview/P1-INTERVIEW-01.md,`/interview/`,2
+874,P2,Level hard-coded per section; label does not fit the content,P1-RESOURCES-05-F03,resources,resources/P1-RESOURCES-05.md,All ten pages in this task,4
+875,P2,Level hard-coded per section; label does not fit the content,P1-X01-F06,cross-cutting,cross-cutting/P1-X01.md,Crawl inventory / all curriculum sections,2
+876,P2,Level hard-coded per section; label does not fit the content,P1-X03-F07,cross-cutting,cross-cutting/P1-X03.md,"Theory topic-area and pattern-category index pages, e.g. `/theory/big-data-structures/` and `/patterns/behavioral/`",3 — previous/next
+877,P2,Level hard-coded per section; label does not fit the content,P1-X05-F07,cross-cutting,cross-cutting/P1-X05.md,28 flashcard deck routes,4
+878,P2,"Dead, blocked or wrong links",P1-CASESTUDIES-01-F07,case-studies,case-studies/P1-CASESTUDIES-01.md,`/case-studies/airbnb-search/`,3
+879,P2,"Dead, blocked or wrong links",P1-CASESTUDIES-02-F10,case-studies,case-studies/P1-CASESTUDIES-02.md,`/case-studies/snowflake-data-warehouse/`,3
+880,P2,"Dead, blocked or wrong links",P1-CASESTUDIES-03-F05,case-studies,case-studies/P1-CASESTUDIES-03.md,`/case-studies/twitter-timeline/`,3
+881,P2,"Dead, blocked or wrong links",P1-HLDCONCEPTS-05-F05,hld-concepts,hld-concepts/P1-HLDCONCEPTS-05.md,`/hld-concepts/mysql/`,3
+882,P2,"Dead, blocked or wrong links",P1-X02-F01,cross-cutting,cross-cutting/P1-X02.md,`/case-studies/airbnb-search/`,2
+883,P2,"Dead, blocked or wrong links",P1-X02-F04,cross-cutting,cross-cutting/P1-X02.md,`/case-studies/instagram-feed/`,2
+884,P2,"Dead, blocked or wrong links",P1-X02-F06,cross-cutting,cross-cutting/P1-X02.md,`/case-studies/snowflake-data-warehouse/`,2
+885,P2,"Dead, blocked or wrong links",P1-X02-F09,cross-cutting,cross-cutting/P1-X02.md,`/case-studies/twitter-timeline/`,2
+886,P2,"Dead, blocked or wrong links",P1-X02-F11,cross-cutting,cross-cutting/P1-X02.md,`/case-studies/uber-realtime/`,2
+887,P2,"Dead, blocked or wrong links",P1-X02-F14,cross-cutting,cross-cutting/P1-X02.md,`/hld-concepts/mysql/`,2
+888,P2,"Dead, blocked or wrong links",P1-X06-F10,cross-cutting,cross-cutting/P1-X06.md,"External references, including `/case-studies/amazon-orders/`, `/case-studies/instagram-feed/`, `/hld-concepts/distributed-coordination/`",7
+889,P2,"Dead, blocked or wrong links",P1-X06-F11,cross-cutting,cross-cutting/P1-X06.md,"External references, e.g. `/case-studies/airbnb-search/` and `/case-studies/snowflake-data-warehouse/`",7
+890,P2,Math and LaTeX not rendered; corrupted escape characters,P1-HLDCONCEPTS-01-F11,hld-concepts,hld-concepts/P1-HLDCONCEPTS-01.md,/hld-concepts/cache-invalidation-patterns/,1
+891,P2,Diagrams not rendered or raw Markdown visible,P1-CASESTUDIES-01-F22,case-studies,case-studies/P1-CASESTUDIES-01.md,`/case-studies/discord-messaging-storage/`,2
+892,P2,Diagrams not rendered or raw Markdown visible,P1-CODING-02-F20,coding,coding/P1-CODING-02.md,`/coding/15-prefix-sum/`,7
+893,P2,Diagrams not rendered or raw Markdown visible,P1-GENAI-06-F10,genai,genai/P1-GENAI-06.md,`/genai/lld/evaluation-harness/`,1
+894,P2,Diagrams not rendered or raw Markdown visible,P1-GENAI-06-F12,genai,genai/P1-GENAI-06.md,`/genai/lld/safety-filter-policy-engine/`,1
+895,P2,Missing previous/next or back-to-section navigation,P1-CODING-01-F07,coding,coding/P1-CODING-01.md,`/coding/`,6 Navigation
+896,P2,Missing previous/next or back-to-section navigation,P1-CODING-01-F33,coding,coding/P1-CODING-01.md,`/coding/07-heap/`,6 Navigation
+897,P2,Missing previous/next or back-to-section navigation,P1-CORE-01-F07,core,core/P1-CORE-01.md,`/start/`,6
+898,P2,Missing previous/next or back-to-section navigation,P1-CORE-01-F16,core,core/P1-CORE-01.md,`/learning-paths/`,6
+899,P2,Missing previous/next or back-to-section navigation,P1-GENAI-01-F05,genai,genai/P1-GENAI-01.md,`/genai/`,6 NAVIGATION
+900,P2,Missing previous/next or back-to-section navigation,P1-GENAI-02-F13,genai,genai/P1-GENAI-02.md,All 8 pages in P1-GENAI-02,6
+901,P2,Missing previous/next or back-to-section navigation,P1-THEORY-05-F05,theory,theory/P1-THEORY-05.md,`/theory/distributed-systems/`,6
+902,P2,Missing previous/next or back-to-section navigation,P1-X03-F04,cross-cutting,cross-cutting/P1-X03.md,"Quiz detail pages, e.g. `/quizzes/networking-fundamentals/`",3 — previous/next
+903,P2,Missing previous/next or back-to-section navigation,P1-X03-F05,cross-cutting,cross-cutting/P1-X03.md,"Interview session pages, e.g. `/interview/hld/url-shortener/`",3 — previous/next
+904,P2,Missing previous/next or back-to-section navigation,P1-X03-F06,cross-cutting,cross-cutting/P1-X03.md,"Flashcard deck pages, e.g. `/flashcards/design-patterns/`",3 — previous/next
+905,P2,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-CASESTUDIES-02-F12,case-studies,case-studies/P1-CASESTUDIES-02.md,All 8 pages,4
+906,P2,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-CODING-01-F24,coding,coding/P1-CODING-01.md,`/coding/05-linked-list/`,5 Order
+907,P2,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-CODING-01-F28,coding,coding/P1-CODING-01.md,`/coding/06-binary-search/`,5 Order
+908,P2,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-GENAI-01-F02,genai,genai/P1-GENAI-01.md,`/genai/`,2 COMPLETE
+909,P2,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-GENAI-01-F46,genai,genai/P1-GENAI-01.md,All 7 concept pages,6 NAVIGATION
+910,P2,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-HLD-03-F10,hld,hld/P1-HLD-03.md,`/hld/distributed-object-storage/`,5
+911,P2,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-HLD-03-F11,hld,hld/P1-HLD-03.md,`/hld/distributed-tracing/`,5
+912,P2,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-HLD-03-F12,hld,hld/P1-HLD-03.md,`/hld/distributed-tracing-system/`,5
+913,P2,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-HLD-03-F13,hld,hld/P1-HLD-03.md,`/hld/distributed-unique-id-snowflake/`,5
+914,P2,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-HLD-03-F14,hld,hld/P1-HLD-03.md,`/hld/distributed-workflow-orchestrator/`,5
+915,P2,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-HLD-03-F15,hld,hld/P1-HLD-03.md,`/hld/ecommerce-backend/`,5
+916,P2,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-HLD-03-F16,hld,hld/P1-HLD-03.md,`/hld/file-storage/`,5
+917,P2,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-HLD-03-F17,hld,hld/P1-HLD-03.md,`/hld/google-maps/`,5
+918,P2,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-HLD-06-F10,hld,hld/P1-HLD-06.md,`/hld/social-post-search/`,5
+919,P2,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-HLDCONCEPTS-09-F03,hld-concepts,hld-concepts/P1-HLDCONCEPTS-09.md,`/hld-concepts/zookeeper/`,5
+920,P2,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-INTERVIEW-02-F03,interview,interview/P1-INTERVIEW-02.md,All 14 pages listed below,5
+921,P2,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-INTERVIEW-08-F03,interview,interview/P1-INTERVIEW-08.md,All seven pages listed in F01,5
+922,P2,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-PATTERNS-03-F04,patterns,patterns/P1-PATTERNS-03.md,"`/patterns/creational/factory-method/`, `/patterns/creational/prototype/`, `/patterns/creational/singleton/`, `/patterns/structural/adapter/`, `/patterns/structural/bridge/`, `/patterns/structural/com",5
+923,P2,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-QUIZZES-01-F02,quizzes,quizzes/P1-QUIZZES-01.md,`/quizzes/`,5
+924,P2,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-QUIZZES-05-F02,quizzes,quizzes/P1-QUIZZES-05.md,`/quizzes/two-pointers/`,5
+925,P2,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-QUIZZES-05-F04,quizzes,quizzes/P1-QUIZZES-05.md,`/quizzes/union-find/`,5
+926,P2,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-RESOURCES-01-F03,resources,resources/P1-RESOURCES-01.md,`/resources/cheatsheets/` and `/resources/interview-tips/`,5
+927,P2,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-RESOURCES-05-F04,resources,resources/P1-RESOURCES-05.md,All ten pages in this task (Templates list),5
+928,P2,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-RESOURCES-06-F03,resources,resources/P1-RESOURCES-06.md,All 8 listed pages,5
+929,P2,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-REVEAL-05-F01,reveal,reveal/P1-REVEAL-05.md,`/reveal/solution/genai-hld/agentic-workflow-orchestrator/`,5
+930,P2,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-REVEAL-05-F02,reveal,reveal/P1-REVEAL-05.md,`/reveal/solution/genai-hld/ai-coding-copilot/`,5
+931,P2,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-REVEAL-05-F03,reveal,reveal/P1-REVEAL-05.md,`/reveal/solution/genai-hld/ai-search-engine/`,5
+932,P2,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-REVEAL-05-F04,reveal,reveal/P1-REVEAL-05.md,`/reveal/solution/genai-hld/document-qa-rag/`,5
+933,P2,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-REVEAL-05-F05,reveal,reveal/P1-REVEAL-05.md,`/reveal/solution/genai-hld/fine-tuning-pipeline/`,5
+934,P2,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-REVEAL-05-F06,reveal,reveal/P1-REVEAL-05.md,`/reveal/solution/genai-hld/inference-serving-platform/`,5
+935,P2,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-REVEAL-06-F04,reveal,reveal/P1-REVEAL-06.md,GenAI HLD pages in this task,5
+936,P2,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-REVEAL-12-F04,reveal,reveal/P1-REVEAL-12.md,All 12 listed pages,5
+937,P2,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-THEORY-08-F04,theory,theory/P1-THEORY-08.md,`/theory/oop-principles/composition-vs-inheritance/`,5
+938,P2,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-THEORY-10-F08,theory,theory/P1-THEORY-10.md,`/theory/system-design-fundamentals/` and article sequence,5
+939,P2,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-X01-F04,cross-cutting,cross-cutting/P1-X01.md,`docs/backlog/site-audit/LEVEL-RUBRIC.md` and cross-section learning path,"1, 6"
+940,P2,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-X05-F01,cross-cutting,cross-cutting/P1-X05.md,`/` home,1
+941,P2,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-X06-F08,cross-cutting,cross-cutting/P1-X06.md,"`/patterns/`, `/progress/`, `/case-studies/`, `/flashcards/lld-projects/`, `/coding/11-graphs/`, `/interview/genai-hld/llm-eval-benchmark-platform/`",5
+942,P2,"Lists and previous/next follow alphabetical folder order, not a learning order",P1-X07-F09,cross-cutting,cross-cutting/P1-X07.md,`/resources/`,"4, 5"
+943,P2,Other,P1-CASESTUDIES-01-F02,case-studies,case-studies/P1-CASESTUDIES-01.md,`/case-studies/`,2
+944,P2,Other,P1-CASESTUDIES-02-F11,case-studies,case-studies/P1-CASESTUDIES-02.md,`/case-studies/instagram-feed/`,3
+945,P2,Other,P1-CASESTUDIES-03-F07,case-studies,case-studies/P1-CASESTUDIES-03.md,`/case-studies/uber-realtime/`,3
+946,P2,Other,P1-CASESTUDIES-03-F08,case-studies,case-studies/P1-CASESTUDIES-03.md,"`/case-studies/twitter-timeline/`, `/case-studies/whatsapp-messaging/`",3
+947,P2,Other,P1-CASESTUDIES-03-F10,case-studies,case-studies/P1-CASESTUDIES-03.md,`/case-studies/youtube-video/`,3
+948,P2,Other,P1-CODING-01-F16,coding,coding/P1-CODING-01.md,`/coding/03-intervals/`,5 Order
+949,P2,Other,P1-CODING-01-F21,coding,coding/P1-CODING-01.md,`/coding/04-stacks/`,7 Tone
+950,P2,Other,P1-CODING-01-F32,coding,coding/P1-CODING-01.md,`/coding/07-heap/`,5 Order
+951,P2,Other,P1-CODING-02-F16,coding,coding/P1-CODING-02.md,"`/coding/08-dfs/`, `/coding/09-bfs/`, `/coding/10-backtracking/`, `/coding/11-graphs/`",5
+952,P2,Other,P1-CODING-02-F19,coding,coding/P1-CODING-02.md,`/coding/11-graphs/`,7
+953,P2,Other,P1-CORE-01-F01,core,core/P1-CORE-01.md,`/`,7
+954,P2,Other,P1-CORE-01-F03,core,core/P1-CORE-01.md,`/`,6
+955,P2,Other,P1-CORE-01-F04,core,core/P1-CORE-01.md,`/`,1
+956,P2,Other,P1-CORE-01-F09,core,core/P1-CORE-01.md,`/start/`,1
+957,P2,Other,P1-CORE-01-F19,core,core/P1-CORE-01.md,`/progress/`,1
+958,P2,Other,P1-CORE-01-F20,core,core/P1-CORE-01.md,`/progress/`,2
+959,P2,Other,P1-FLASHCARDS-01-F03,flashcards,flashcards/P1-FLASHCARDS-01.md,"`/flashcards/`, `/flashcards/applied-ml-system-design/`, `/flashcards/database-internals/`","2, 7"
+960,P2,Other,P1-FLASHCARDS-01-F15,flashcards,flashcards/P1-FLASHCARDS-01.md,`/flashcards/`,6
+961,P2,Other,P1-FLASHCARDS-03-F09,flashcards,flashcards/P1-FLASHCARDS-03.md,`/flashcards/networking-and-protocols/`,"2, 7"
+962,P2,Other,P1-FLASHCARDS-03-F12,flashcards,flashcards/P1-FLASHCARDS-03.md,"`/flashcards/infra-technologies/`, `/flashcards/lld-concepts/`, `/flashcards/lld-projects/`, `/flashcards/networking-and-protocols/`, `/flashcards/salary-negotiation/`, `/flashcards/sliding-window/`, ",6
+963,P2,Other,P1-GENAI-01-F11,genai,genai/P1-GENAI-01.md,`/genai/concepts/agents-mcp-memory/`,7 TONE
+964,P2,Other,P1-GENAI-01-F23,genai,genai/P1-GENAI-01.md,`/genai/concepts/fine-tuning-and-adaptation/`,1 RENDERS
+965,P2,Other,P1-GENAI-01-F29,genai,genai/P1-GENAI-01.md,`/genai/concepts/genai-design-patterns/`,1 RENDERS
+966,P2,Other,P1-GENAI-01-F36,genai,genai/P1-GENAI-01.md,`/genai/concepts/inference-serving/`,1 RENDERS
+967,P2,Other,P1-GENAI-01-F41,genai,genai/P1-GENAI-01.md,`/genai/concepts/llm-evaluation/`,1 RENDERS
+968,P2,Other,P1-GENAI-02-F10,genai,genai/P1-GENAI-02.md,"`/genai/concepts/llm-system-design/`, `/genai/concepts/prompting-tools-agents/`",3
+969,P2,Other,P1-GENAI-05-F02,genai,genai/P1-GENAI-05.md,`/genai/hld/semantic-retrieval-platform/`,7
+970,P2,Other,P1-HLD-03-F21,hld,hld/P1-HLD-03.md,`/hld/google-maps/`,7
+971,P2,Other,P1-HLDCONCEPTS-01-F10,hld-concepts,hld-concepts/P1-HLDCONCEPTS-01.md,/hld-concepts/api-gateway/,1
+972,P2,Other,P1-HLDCONCEPTS-03-F03,hld-concepts,hld-concepts/P1-HLDCONCEPTS-03.md,`/hld-concepts/distributed-coordination/`,"1, 2"
+973,P2,Other,P1-REVEAL-02-F03,reveal,reveal/P1-REVEAL-02.md,`/reveal/quiz-answer/intervals-sweepline/`,7
+974,P2,Other,P1-REVEAL-03-F04,reveal,reveal/P1-REVEAL-03.md,`/reveal/quiz-answer/message-queues-streaming/`; `/reveal/quiz-answer/salary-negotiation/`,1
+975,P2,Other,P1-X05-F05,cross-cutting,cross-cutting/P1-X05.md,`/progress/`,2
+976,P2,Other,P1-X06-F09,cross-cutting,cross-cutting/P1-X06.md,"Section descriptions/cards, including `/` and section index pages",7
+977,P2,Content wider than a 390 px phone screen,P1-CASESTUDIES-01-F29,case-studies,case-studies/P1-CASESTUDIES-01.md,`/case-studies/google-spanner-truetime/`,1
+978,P2,Content wider than a 390 px phone screen,P1-HLD-05-F08,hld,hld/P1-HLD-05.md,"`/hld/notification-service/`, `/hld/payment-system/`",1
+979,P2,Content wider than a 390 px phone screen,P1-LLD-05-F19,lld,lld/P1-LLD-05.md,`/lld/notification-service/`,1
+980,P2,Content wider than a 390 px phone screen,P1-LLD-06-F02,lld,lld/P1-LLD-06.md,`/lld/payment-gateway-router/`; `/lld/payment-system/`,1
+981,P2,Content wider than a 390 px phone screen,P1-RESOURCES-04-F08,resources,resources/P1-RESOURCES-04.md,`/resources/study-plans/60-day-plan/`,1
+982,P2,"Thin, stub, placeholder or empty content",P1-CASESTUDIES-01-F10,case-studies,case-studies/P1-CASESTUDIES-01.md,`/case-studies/amazon-orders/`,1
+983,P2,"Thin, stub, placeholder or empty content",P1-CASESTUDIES-01-F13,case-studies,case-studies/P1-CASESTUDIES-01.md,`/case-studies/amazon-orders/`,7
+984,P2,"Thin, stub, placeholder or empty content",P1-CASESTUDIES-02-F03,case-studies,case-studies/P1-CASESTUDIES-02.md,"`/case-studies/instagram-feed/`, `/case-studies/linkedin-feed/`, `/case-studies/meta-memcache-tao/`, `/case-studies/shopify-flash-sale/`, `/case-studies/snowflake-data-warehouse/`, `/case-studies/spot",1
+985,P2,"Thin, stub, placeholder or empty content",P1-CASESTUDIES-02-F15,case-studies,case-studies/P1-CASESTUDIES-02.md,"`/case-studies/instagram-feed/`, `/case-studies/linkedin-feed/`, `/case-studies/netflix-streaming/`, `/case-studies/spotify-streaming/`",7
+986,P2,"Thin, stub, placeholder or empty content",P1-CASESTUDIES-03-F03,case-studies,case-studies/P1-CASESTUDIES-03.md,"`/case-studies/twitter-timeline/`, `/case-studies/whatsapp-messaging/`, `/case-studies/youtube-video/`",1
+987,P2,"Thin, stub, placeholder or empty content",P1-CODING-01-F11,coding,coding/P1-CODING-01.md,`/coding/01-two-pointers/`,7 Tone
+988,P2,"Thin, stub, placeholder or empty content",P1-CODING-01-F17,coding,coding/P1-CODING-01.md,`/coding/03-intervals/`,7 Tone
+989,P2,"Thin, stub, placeholder or empty content",P1-CODING-01-F29,coding,coding/P1-CODING-01.md,`/coding/06-binary-search/`,7 Tone
+990,P2,"Thin, stub, placeholder or empty content",P1-CODING-02-F17,coding,coding/P1-CODING-02.md,`/coding/08-dfs/`,7
+991,P2,"Thin, stub, placeholder or empty content",P1-GENAI-02-F06,genai,genai/P1-GENAI-02.md,"`llm-system-design`, `ml-generalization`, `model-adaptation-lora`, `model-routing-orchestration`, `prompting-tools-agents`, `rag-architecture`",1
+992,P2,"Thin, stub, placeholder or empty content",P1-GENAI-06-F11,genai,genai/P1-GENAI-06.md,`/genai/lld/prompt-builder/`,1
+993,P2,"Thin, stub, placeholder or empty content",P1-HLD-03-F18,hld,hld/P1-HLD-03.md,`/hld/distributed-tracing-system/`,1
+994,P2,"Thin, stub, placeholder or empty content",P1-HLD-03-F19,hld,hld/P1-HLD-03.md,`/hld/distributed-workflow-orchestrator/`,1
+995,P2,"Thin, stub, placeholder or empty content",P1-HLD-03-F22,hld,hld/P1-HLD-03.md,`/hld/ecommerce-backend/`,7
+996,P2,"Thin, stub, placeholder or empty content",P1-HLD-03-F23,hld,hld/P1-HLD-03.md,`/hld/file-storage/`,7
+997,P2,"Thin, stub, placeholder or empty content",P1-HLD-06-F09,hld,hld/P1-HLD-06.md,`/hld/realtime-metrics-platform/`,1
+998,P2,"Thin, stub, placeholder or empty content",P1-HLDCONCEPTS-04-F17,hld-concepts,hld-concepts/P1-HLDCONCEPTS-04.md,`/hld-concepts/kafka/`,1
+999,P2,"Thin, stub, placeholder or empty content",P1-HLDCONCEPTS-05-F04,hld-concepts,hld-concepts/P1-HLDCONCEPTS-05.md,"`/hld-concepts/microservice-security/`, `/hld-concepts/mongodb/`",1
+1000,P2,"Thin, stub, placeholder or empty content",P1-HLDCONCEPTS-06-F04,hld-concepts,hld-concepts/P1-HLDCONCEPTS-06.md,`/hld-concepts/object-storage/`,1
+1001,P2,"Thin, stub, placeholder or empty content",P1-RESOURCES-02-F06,resources,resources/P1-RESOURCES-02.md,`/resources/interview-tips/ai-coding-interview-playbook/`; `/resources/interview-tips/ai-coding-practice-drills/`; `/resources/interview-tips/architecture-review-defense/`; `/resources/interview-tips/,1
+1002,P2,"Thin, stub, placeholder or empty content",P1-REVEAL-11-F02,reveal,reveal/P1-REVEAL-11.md,`/reveal/solution/lld/online-code-judge/`,1
+1003,P2,"Thin, stub, placeholder or empty content",P1-THEORY-09-F09,theory,theory/P1-THEORY-09.md,`/theory/security-and-auth/application-security-and-threat-modeling/`,1
+1004,P2,Generic or wrongly cased page titles,P1-CASESTUDIES-01-F01,case-studies,case-studies/P1-CASESTUDIES-01.md,`/case-studies/`,1
+1005,P2,Generic or wrongly cased page titles,P1-CODING-01-F02,coding,coding/P1-CODING-01.md,`/coding/`,1 Renders
+1006,P2,Generic or wrongly cased page titles,P1-CORE-01-F18,core,core/P1-CORE-01.md,`/progress/`,1
+1007,P2,Generic or wrongly cased page titles,P1-FLASHCARDS-01-F04,flashcards,flashcards/P1-FLASHCARDS-01.md,"`/flashcards/ai-coding-interview/`, `/flashcards/ai-coding-interviews/`, `/flashcards/applied-ml-system-design/`, `/flashcards/backtracking/`, `/flashcards/behavioral-interviews/`, `/flashcards/bfs-df",1
+1008,P2,Generic or wrongly cased page titles,P1-FLASHCARDS-02-F01,flashcards,flashcards/P1-FLASHCARDS-02.md,"All 10 pages (`/flashcards/distributed-storage-consensus/`, `/flashcards/distributed-systems-core/`, `/flashcards/dynamic-programming/`, `/flashcards/genai-inference-serving/`, `/flashcards/genai-rag-",1 (Renders)
+1009,P2,Generic or wrongly cased page titles,P1-FLASHCARDS-03-F01,flashcards,flashcards/P1-FLASHCARDS-03.md,"`/flashcards/infra-technologies/`, `/flashcards/lld-concepts/`, `/flashcards/lld-projects/`, `/flashcards/networking-and-protocols/`, `/flashcards/salary-negotiation/`, `/flashcards/sliding-window/`, ",1
+1010,P2,Generic or wrongly cased page titles,P1-GENAI-01-F01,genai,genai/P1-GENAI-01.md,`/genai/`,1 RENDERS
+1011,P2,Generic or wrongly cased page titles,P1-HLDCONCEPTS-03-F05,hld-concepts,hld-concepts/P1-HLDCONCEPTS-03.md,`/hld-concepts/dns/`,1
+1012,P2,Generic or wrongly cased page titles,P1-HLDCONCEPTS-03-F06,hld-concepts,hld-concepts/P1-HLDCONCEPTS-03.md,`/hld-concepts/dynamodb/`,1
+1013,P2,Generic or wrongly cased page titles,P1-PATTERNS-01-F01,patterns,patterns/P1-PATTERNS-01.md,"`/patterns/`, `/patterns/behavioral/`",1
+1014,P2,Generic or wrongly cased page titles,P1-RESOURCES-03-F02,resources,resources/P1-RESOURCES-03.md,All ten listed pages,1
+1015,P2,"Tone, filler, boilerplate or contradictions",P1-CASESTUDIES-03-F13,case-studies,case-studies/P1-CASESTUDIES-03.md,All 4 pages,7
+1016,P2,"Tone, filler, boilerplate or contradictions",P1-GENAI-02-F15,genai,genai/P1-GENAI-02.md,"`/genai/concepts/model-routing-orchestration/`, `/genai/concepts/prompting-tools-agents/`",7
+1017,P2,"Tone, filler, boilerplate or contradictions",P1-THEORY-06-F11,theory,theory/P1-THEORY-06.md,`/theory/distributed-systems/crdt-conflict-free-replicated-data-types/`,7

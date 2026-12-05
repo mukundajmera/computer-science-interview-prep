@@ -1,0 +1,379 @@
+{
+ "task": "P1-THEORY-06",
+ "method": "Playwright Chromium rendered crawl of the live site on 2026-12-05 from the owner's Linux laptop. Waited for network idle and for Mermaid code blocks to render (max 8 s). Desktop 1280x900, then 390x844 for overflow. External links checked with HEAD then GET, 2 requests per second per host, one attempt. 403/429 from external hosts may be bot blocking, not dead links.",
+ "pages": [
+  {
+   "path": "/theory/distributed-systems/atomic-commit-2pc-3pc/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/theory/distributed-systems/atomic-commit-2pc-3pc/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Atomic Commit 2pc 3pc",
+   "h1": [
+    "Atomic Commit 2pc 3pc",
+    "Atomic Commit Protocols in Distributed Systems#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 1294,
+   "level_badges_shown": [
+    "beginner"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Next article: Crdt Conflict Free Replicated Data Types"
+   ],
+   "has_previous": false,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 30,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/theory/distributed-systems/crdt-conflict-free-replicated-data-types/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/theory/distributed-systems/crdt-conflict-free-replicated-data-types/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Crdt Conflict Free Replicated Data Types",
+   "h1": [
+    "Crdt Conflict Free Replicated Data Types",
+    "Conflict-Free Replicated Data Types (CRDTs)#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 1411,
+   "level_badges_shown": [
+    "beginner"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Atomic Commit 2pc 3pc",
+    "Next article: Crdt Foundations"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [
+    "Detailed CRDT Implementations#",
+    "Diagrams#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 42,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/theory/distributed-systems/crdt-foundations/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/theory/distributed-systems/crdt-foundations/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Crdt Foundations",
+   "h1": [
+    "Crdt Foundations",
+    "Conflict-free Replicated Data Types (CRDTs)#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 1174,
+   "level_badges_shown": [
+    "beginner"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Crdt Conflict Free Replicated Data Types",
+    "Next article: Fallacies Of Distributed Computing"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "Common CRDT Data Structures#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 37,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/theory/distributed-systems/fallacies-of-distributed-computing/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/theory/distributed-systems/fallacies-of-distributed-computing/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Fallacies Of Distributed Computing",
+   "h1": [
+    "Fallacies Of Distributed Computing",
+    "Fallacies of Distributed Computing#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 1268,
+   "level_badges_shown": [
+    "beginner"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Crdt Foundations",
+    "Next article: Kafka Storage Internals"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "The Eight Fallacies#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 36,
+    "github_repo": 2,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Python -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/00-theory/distributed-systems/code/python/fallacies/fallacies_demo.py",
+    "Java -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/00-theory/distributed-systems/code/java/fallacies/FallaciesDemo.java"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/theory/distributed-systems/kafka-storage-internals/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/theory/distributed-systems/kafka-storage-internals/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Kafka Storage Internals",
+   "h1": [
+    "Kafka Storage Internals",
+    "Apache Kafka Storage Internals#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 973,
+   "level_badges_shown": [
+    "beginner"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Fallacies Of Distributed Computing",
+    "Next article: Logical Time And Vector Clocks"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 1,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 22,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/theory/distributed-systems/logical-time-and-vector-clocks/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/theory/distributed-systems/logical-time-and-vector-clocks/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Logical Time And Vector Clocks",
+   "h1": [
+    "Logical Time And Vector Clocks",
+    "Logical Time and Vector Clocks in Distributed Systems#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 1496,
+   "level_badges_shown": [
+    "beginner"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Kafka Storage Internals",
+    "Next article: Paxos Consensus Family"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 1,
+   "headings_with_no_body": [
+    "1. Physical Clocks & Limitations#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 40,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/theory/distributed-systems/paxos-consensus-family/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/theory/distributed-systems/paxos-consensus-family/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Paxos Consensus Family",
+   "h1": [
+    "Paxos Consensus Family",
+    "Paxos Consensus Family#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 874,
+   "level_badges_shown": [
+    "beginner"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Logical Time And Vector Clocks",
+    "Next article: Paxos Consensus Variants"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 1,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 26,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/theory/distributed-systems/paxos-consensus-variants/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/theory/distributed-systems/paxos-consensus-variants/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Paxos Consensus Variants",
+   "h1": [
+    "Paxos Consensus Variants",
+    "🏛️ Paxos Consensus Variants#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 2011,
+   "level_badges_shown": [
+    "beginner"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Paxos Consensus Family",
+    "Next article: Quorum Consistency And Anti Entropy"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 3,
+   "headings_with_no_body": [
+    "6. Diagrams#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 60,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  }
+ ]
+}

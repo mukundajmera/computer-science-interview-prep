@@ -1,0 +1,314 @@
+{
+ "task": "P1-GENAI-07",
+ "method": "Playwright Chromium rendered crawl of the live site on 2026-12-05 from the owner's Linux laptop. Waited for network idle and for Mermaid code blocks to render (max 8 s). Desktop 1280x900, then 390x844 for overflow. External links checked with HEAD then GET, 2 requests per second per host, one attempt. 403/429 from external hosts may be bot blocking, not dead links.",
+ "pages": [
+  {
+   "path": "/genai/lld/semantic-embedding-cache/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/genai/lld/semantic-embedding-cache/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Semantic Embedding Cache",
+   "h1": [
+    "Semantic Embedding Cache",
+    "Problem: Semantic Embedding Cache#",
+    "Design: Semantic Embedding Cache#",
+    "Approach: Semantic Embedding Cache#"
+   ],
+   "h1_count": 4,
+   "words_in_main": 2632,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Safety Filter Policy Engine",
+    "Next article: Speculative Decoding Cache"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "2. Requirements#",
+    "2. Component Design#",
+    "Implementation Strategy#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 71,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Exact then semantic lookup -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/06-genai-systems/01-llm-lld-projects/semantic-embedding-cache/diagrams/exact-then-semantic-lookup.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/genai/lld/speculative-decoding-cache/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/genai/lld/speculative-decoding-cache/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Speculative Decoding Cache",
+   "h1": [
+    "Speculative Decoding Cache",
+    "Speculative Decoding: The Problem Space#",
+    "Speculative Decoding: Design#",
+    "Speculative Decoding: Approach#"
+   ],
+   "h1_count": 4,
+   "words_in_main": 2670,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Semantic Embedding Cache",
+    "Next article: Streaming Token Aggregator"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 4
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 59,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Speculative Loop Diagram -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/06-genai-systems/01-llm-lld-projects/speculative-decoding-cache/diagrams/speculative-loop.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/genai/lld/streaming-token-aggregator/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/genai/lld/streaming-token-aggregator/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Streaming Token Aggregator",
+   "h1": [
+    "Streaming Token Aggregator",
+    "Problem Statement: Streaming Token Aggregator#",
+    "Design: Streaming Token Aggregator#",
+    "Approach: Streaming Token Aggregator#"
+   ],
+   "h1_count": 4,
+   "words_in_main": 2390,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Speculative Decoding Cache",
+    "Next article: Token Streaming Server"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 1,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 51,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Source: diagrams/streaming-ring-buffer.mmd -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/06-genai-systems/01-llm-lld-projects/streaming-token-aggregator/diagrams/streaming-ring-buffer.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/genai/lld/token-streaming-server/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/genai/lld/token-streaming-server/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Token Streaming Server",
+   "h1": [
+    "Token Streaming Server",
+    "Problem Statement: Token Streaming Server#",
+    "Design: Token Streaming Server#",
+    "Approach: Token Streaming Server#"
+   ],
+   "h1_count": 4,
+   "words_in_main": 1738,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Streaming Token Aggregator",
+    "Next article: Tool Router"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "Reference Contracts#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 47,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Sse streaming pipeline -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/06-genai-systems/01-llm-lld-projects/token-streaming-server/diagrams/sse-streaming-pipeline.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/genai/lld/tool-router/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/genai/lld/tool-router/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Tool Router",
+   "h1": [
+    "Tool Router",
+    "Tool Router#",
+    "Design for Tool Router#",
+    "Design Approach for Tool Router#"
+   ],
+   "h1_count": 4,
+   "words_in_main": 3019,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Token Streaming Server",
+    "Next article: Vector Store Inverted Index"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [
+    "Core Classes#",
+    "Key Design Decisions#",
+    "Complexity Analysis#",
+    "Step 3: Choose Design Patterns#",
+    "Step 4: Design Classes#",
+    "Step 5: Handle Edge Cases#",
+    "Step 6: Optimization Opportunities#",
+    "Step 7: Version Progression#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 125,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Execution flow -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/06-genai-systems/01-llm-lld-projects/tool-router/diagrams/execution-flow.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/genai/lld/vector-store-inverted-index/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/genai/lld/vector-store-inverted-index/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Vector Store Inverted Index",
+   "h1": [
+    "Vector Store Inverted Index",
+    "Vector Store & Inverted Index: Problem Definition#",
+    "Vector Store & Inverted Index: System Design#",
+    "Vector Store & Inverted Index: Algorithm Approach#"
+   ],
+   "h1_count": 4,
+   "words_in_main": 1517,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Tool Router"
+   ],
+   "has_previous": true,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 1
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 50,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "HNSW Graph (Mermaid source) -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/06-genai-systems/01-llm-lld-projects/vector-store-inverted-index/diagrams/vector-store-hnsw.mmd"
+   ],
+   "broken_or_blocked_links": []
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+page,link_text,link,status,class
+/case-studies/airbnb-search/,https://medium.com/airbnb-engineering/elasticsearch-at-airbnb-7c08d55e730f,https://medium.com/airbnb-engineering/elasticsearch-at-airbnb-7c08d55e730f,403,external blocked
+/case-studies/airbnb-search/,https://medium.com/airbnb-engineering/chronon-airbnbs-ml-feature-platform-is-now,https://medium.com/airbnb-engineering/chronon-airbnbs-ml-feature-platform-is-now-open-source-d9c4dba859e8,403,external blocked
+/case-studies/airbnb-search/,Chronon: Airbnb's ML Feature Platform,https://medium.com/airbnb-engineering/chronon-airbnbs-ml-feature-platform-is-now-open-source-d9c4dba859e8,403,external blocked
+/case-studies/airbnb-search/,Elasticsearch at Airbnb,https://medium.com/airbnb-engineering/elasticsearch-at-airbnb-7c08d55e730f,403,external blocked
+/case-studies/amazon-orders/,https://aws.amazon.com/solutions/case-studies/amazon-retail/,https://aws.amazon.com/solutions/case-studies/amazon-retail/,404,external dead
+/case-studies/amazon-orders/,How Amazon Handles Peak Traffic,https://aws.amazon.com/solutions/case-studies/amazon-retail/,404,external dead
+/case-studies/instagram-feed/,Instagram Engineering Blog,https://instagram-engineering.com/,URLError: <urlopen error timed out>,external error
+/case-studies/instagram-feed/,"QCon: ""Scaling Instagram Infrastructure""",https://www.infoq.com/presentations/instagram-scale/,404,external dead
+/case-studies/linkedin-feed/,https://engineering.linkedin.com/distributed-systems/log-what-every-software-eng,https://engineering.linkedin.com/distributed-systems/log-what-every-software-engineer-should-know-about-real-time-datas-unifying,404,external dead
+/case-studies/linkedin-feed/,Venice: LinkedIn's Derived Data Platform,https://engineering.linkedin.com/blog/2022/venice,404,external dead
+/case-studies/linkedin-feed/,The Log: What every software engineer should know,https://engineering.linkedin.com/distributed-systems/log-what-every-software-engineer-should-know-about-real-time-datas-unifying,404,external dead
+/case-studies/linkedin-feed/,Scaling LinkedIn's feed with machine learning,https://engineering.linkedin.com/blog/2018/06/scaling-linkedin-feed-with-machine-learning,404,external dead
+/case-studies/snowflake-data-warehouse/,https://dl.acm.org/doi/10.1145/2882903.2903741,https://dl.acm.org/doi/10.1145/2882903.2903741,403,external blocked
+/case-studies/spotify-streaming/,Spotify's Event Delivery System,https://engineering.atspotify.com/2020/03/02/how-we-improved-developer-productivity-for-our-devops-teams/,404,external dead
+/case-studies/spotify-streaming/,Discover Weekly: How Spotify Knows What You Want,https://engineering.atspotify.com/2015/09/08/discover-weekly-how-spotify-is-using-deep-learning-to-recommend-music/,404,external dead
+/case-studies/spotify-streaming/,Scaling Spotify's Backend,https://www.infoq.com/presentations/spotify-backend/,404,external dead
+/case-studies/spotify-streaming/,Reliability at Spotify,https://engineering.atspotify.com/2023/04/how-we-think-about-reliability-at-spotify/,404,external dead
+/case-studies/spotify-streaming/,System Design at Spotify,https://engineering.atspotify.com/2021/08/system-design-at-spotify/,404,external dead
+/case-studies/twitter-timeline/,"Twitter Engineering Blog: ""The Infrastructure Behind Twitter Scale""",https://blog.twitter.com/engineering,403,external blocked
+/case-studies/twitter-timeline/,"InfoQ: ""Twitter's Heron""",https://www.infoq.com/articles/twitter-heron/,404,external dead
+/case-studies/twitter-timeline/,https://techcrunch.com/2010/09/07/justin-bieber-twitter/,https://techcrunch.com/2010/09/07/justin-bieber-twitter/,404,external dead
+/case-studies/twitter-timeline/,https://blog.twitter.com/engineering/en_us/a/2014/building-a-distributed-log-for,https://blog.twitter.com/engineering/en_us/a/2014/building-a-distributed-log-for-twitter,403,external blocked
+/case-studies/uber-realtime/,H3: A Hexagonal Hierarchical Geospatial Indexing System,https://eng.uber.com/h3/,404,external dead
+/case-studies/uber-realtime/,Schemaless: Uber's Scalable Datastore,https://eng.uber.com/schemaless-part-one/,404,external dead
+/case-studies/uber-realtime/,DISCO: Uber's Dispatch System,https://eng.uber.com/tech-talks-uber-dispatch-system/,404,external dead
+/case-studies/uber-realtime/,RingPop: Scalable Application-Layer Sharding,https://eng.uber.com/intro-to-ringpop/,404,external dead
+/case-studies/uber-realtime/,"QCon: ""Scaling Uber's Real-Time Market Platform""",https://www.infoq.com/presentations/uber-real-time-market-platform/,404,external dead
+/case-studies/uber-realtime/,https://www.uber.com/en-AU/blog/schemaless-part-one-design/,https://www.uber.com/en-AU/blog/schemaless-part-one-design/,406,external dead
+/case-studies/youtube-video/,YouTube's Road to HTML5,https://youtube-eng.googleblog.com/2015/01/youtube-now-defaults-to-html5-video.html,404,external dead
+/hld-concepts/distributed-coordination/,Apache ZooKeeper documentation,https://zookeeper.apache.org/doc/current/zookeeperProgrammers.html,404,external dead
+/hld-concepts/mysql/,MySQL 8.4 InnoDB introduction,https://dev.mysql.com/doc/refman/8.4/en/innodb-introduction.html,403,external blocked
+/hld-concepts/mysql/,MySQL 8.4 clustered and secondary indexes,https://dev.mysql.com/doc/refman/8.4/en/innodb-index-types.html,403,external blocked
+/hld-concepts/mysql/,MySQL 8.4 transaction isolation,https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html,403,external blocked
+/hld-concepts/mysql/,MySQL 8.4 replication,https://dev.mysql.com/doc/refman/8.4/en/replication.html,403,external blocked
+/hld-concepts/mysql/,MySQL 8.4 EXPLAIN,https://dev.mysql.com/doc/refman/8.4/en/explain.html,403,external blocked
+/hld-concepts/mysql/,MySQL 8.4 InnoDB introduction,https://dev.mysql.com/doc/refman/8.4/en/innodb-introduction.html,403,external blocked
+/hld-concepts/mysql/,MySQL 8.4 clustered and secondary indexes,https://dev.mysql.com/doc/refman/8.4/en/innodb-index-types.html,403,external blocked
+/hld-concepts/mysql/,MySQL 8.4 transaction isolation,https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html,403,external blocked
+/hld-concepts/mysql/,MySQL 8.4 replication,https://dev.mysql.com/doc/refman/8.4/en/replication.html,403,external blocked
+/hld-concepts/mysql/,MySQL 8.4 EXPLAIN,https://dev.mysql.com/doc/refman/8.4/en/explain.html,403,external blocked

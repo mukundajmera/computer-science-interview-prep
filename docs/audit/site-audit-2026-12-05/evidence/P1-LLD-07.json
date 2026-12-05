@@ -1,0 +1,464 @@
+{
+ "task": "P1-LLD-07",
+ "method": "Playwright Chromium rendered crawl of the live site on 2026-12-05 from the owner's Linux laptop. Waited for network idle and for Mermaid code blocks to render (max 8 s). Desktop 1280x900, then 390x844 for overflow. External links checked with HEAD then GET, 2 requests per second per host, one attempt. 403/429 from external hosts may be bot blocking, not dead links.",
+ "pages": [
+  {
+   "path": "/lld/ride-sharing-system/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/lld/ride-sharing-system/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Ride Sharing System",
+   "h1": [
+    "Ride Sharing System",
+    "Ride Sharing System (Uber/Ola)#",
+    "Design for Ride Sharing System#",
+    "Design Approach for Ride Sharing System#",
+    "Code Walkthrough: Ride Sharing (Uber/Lyft)#",
+    "Ride Sharing System — Interview Scoring Rubric#",
+    "Ride Sharing System — Common Interview Pitfalls#",
+    "Ride Sharing System — Follow-Up Questions#"
+   ],
+   "h1_count": 8,
+   "words_in_main": 7631,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Restaurant Management",
+    "Next article: Rideshare Matching Engine"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [
+    "Core Classes#",
+    "Key Design Decisions#",
+    "Complexity Analysis#",
+    "Thread Safety (V3)#",
+    "Step 3: Choose Design Patterns#",
+    "Step 4: Design Classes#",
+    "Step 6: Optimization Opportunities#",
+    "Version Progression#",
+    "Interview Questions#",
+    "1. No Trip State Machine#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 4
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 287,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Strong answer -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/02-lld-projects/ride-sharing-system/STRONG-ANSWER.md"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/lld/rideshare-matching-engine/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/lld/rideshare-matching-engine/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Rideshare Matching Engine",
+   "h1": [
+    "Rideshare Matching Engine",
+    "Rideshare Matching Engine - Problem Statement#",
+    "Rideshare Matching Engine - Design Document#",
+    "Rideshare Matching Engine - Approach#",
+    "Rideshare Matching Engine - Code Walkthrough#",
+    "Rideshare Matching Engine - Interview Scoring Rubric#",
+    "Rideshare Matching Engine - Common Pitfalls#",
+    "Rideshare Matching Engine - Follow-Up Questions#"
+   ],
+   "h1_count": 8,
+   "words_in_main": 3656,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Ride Sharing System",
+    "Next article: Snake And Ladder"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 1,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 8
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 135,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Ride request sequence -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/02-lld-projects/rideshare-matching-engine/diagrams/ride-request-sequence.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/lld/snake-and-ladder/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/lld/snake-and-ladder/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Snake And Ladder",
+   "h1": [
+    "Snake And Ladder",
+    "Snake and Ladder Game#",
+    "Design for Snake and Ladder Game#",
+    "Design Approach for Snake and Ladder#",
+    "Code Walkthrough: Snake and Ladder#",
+    "Snake and Ladder - Interview Scoring Rubric#",
+    "Snake and Ladder - Common Pitfalls#",
+    "Snake and Ladder - Follow-Up Questions#"
+   ],
+   "h1_count": 8,
+   "words_in_main": 4161,
+   "level_badges_shown": [
+    "beginner"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Rideshare Matching Engine",
+    "Next article: Social Post Search"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [
+    "Enumerations#",
+    "Core Classes#",
+    "Key Design Decisions#",
+    "Complexity Analysis#",
+    "Thread Safety (v3)#",
+    "Step 3: Choose Design Patterns#",
+    "Step 4: Design Classes#",
+    "Step 5: Handle Edge Cases#",
+    "Step 6: Optimization Opportunities#",
+    "Step 7: Version Progression#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 187,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/lld/social-post-search/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/lld/social-post-search/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Social Post Search",
+   "h1": [
+    "Social Post Search",
+    "Social Post Search LLD#",
+    "Design Document: Social Post Search#",
+    "Approach for Social Post Search#",
+    "Code Walkthrough: Social Post Search#",
+    "Social Post Search - Interview Scoring Rubric#",
+    "Social Post Search - Common Pitfalls#",
+    "Social Post Search - Follow-Up Questions#"
+   ],
+   "h1_count": 8,
+   "words_in_main": 3641,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Snake And Ladder",
+    "Next article: Splitwise"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [
+    "Domain Contracts#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 102,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/lld/splitwise/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/lld/splitwise/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Splitwise",
+   "h1": [
+    "Splitwise",
+    "Splitwise#",
+    "Design for Splitwise#",
+    "Design Approach for Splitwise#",
+    "Code Walkthrough: Splitwise#",
+    "Splitwise - Interview Scoring Rubric#",
+    "Splitwise - Common Pitfalls#",
+    "Splitwise - Follow-Up Questions#"
+   ],
+   "h1_count": 8,
+   "words_in_main": 3997,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Social Post Search",
+    "Next article: Stack Overflow"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [
+    "Split Calculation#",
+    "Key Design Decisions#",
+    "Step 4: Design Classes#",
+    "Step 6: Optimization Opportunities#",
+    "Step 7: Version Progression#",
+    "Core Concepts#",
+    "Interview Questions#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 166,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/lld/stack-overflow/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/lld/stack-overflow/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Stack Overflow",
+   "h1": [
+    "Stack Overflow",
+    "Stack Overflow#",
+    "Design for Stack Overflow#",
+    "Design Approach for Stack Overflow#",
+    "Code Walkthrough: Stack Overflow#",
+    "Stack Overflow - Interview Scoring Rubric#",
+    "Stack Overflow - Common Pitfalls#",
+    "Stack Overflow - Follow-Up Questions#"
+   ],
+   "h1_count": 8,
+   "words_in_main": 3741,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Splitwise",
+    "Next article: Task Planner"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [
+    "Example Scenarios#",
+    "Key Design Decisions#",
+    "Step 4: Design Classes#",
+    "Key Operations#",
+    "Interview Questions#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 148,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/lld/task-planner/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/lld/task-planner/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Task Planner",
+   "h1": [
+    "Task Planner",
+    "Task Planner - Problem Statement#",
+    "Task Planner - Design#",
+    "Task Planner - Approach#",
+    "Task Planner - Code Walkthrough#",
+    "Task Planner - Interview Scoring Rubric#",
+    "Task Planner - Common Pitfalls#",
+    "Task Planner - Follow-Up Questions#"
+   ],
+   "h1_count": 8,
+   "words_in_main": 3674,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Stack Overflow",
+    "Next article: Text Editor"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 3,
+   "headings_with_no_body": [
+    "Sequence Diagrams#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 1
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 137,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "STRONG-ANSWER.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/02-lld-projects/task-planner/STRONG-ANSWER.md"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/lld/text-editor/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/lld/text-editor/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Text Editor",
+   "h1": [
+    "Text Editor",
+    "Text Editor - Problem Statement#",
+    "Text Editor - Design#",
+    "Text Editor - Approach#",
+    "Text Editor - Code Walkthrough#",
+    "Text Editor - Interview Scoring Rubric#",
+    "Text Editor - Common Pitfalls#",
+    "Text Editor - Follow-Up Questions#"
+   ],
+   "h1_count": 8,
+   "words_in_main": 3861,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Task Planner",
+    "Next article: Tic Tac Toe"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [
+    "Design Pattern Trade-offs#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 128,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "STRONG-ANSWER.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/02-lld-projects/text-editor/STRONG-ANSWER.md"
+   ],
+   "broken_or_blocked_links": []
+  }
+ ]
+}

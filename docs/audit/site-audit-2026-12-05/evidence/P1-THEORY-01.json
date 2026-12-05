@@ -1,0 +1,379 @@
+{
+ "task": "P1-THEORY-01",
+ "method": "Playwright Chromium rendered crawl of the live site on 2026-12-05 from the owner's Linux laptop. Waited for network idle and for Mermaid code blocks to render (max 8 s). Desktop 1280x900, then 390x844 for overflow. External links checked with HEAD then GET, 2 requests per second per host, one attempt. 403/429 from external hosts may be bot blocking, not dead links.",
+ "pages": [
+  {
+   "path": "/theory/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/theory/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "📚 Theory"
+   ],
+   "h1_count": 1,
+   "words_in_main": 357,
+   "level_badges_shown": [
+    "beginner"
+   ],
+   "level_badge_count": 77,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 78,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/theory/big-data-structures/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/theory/big-data-structures/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "Big Data Structures"
+   ],
+   "h1_count": 1,
+   "words_in_main": 17,
+   "level_badges_shown": [
+    "beginner"
+   ],
+   "level_badge_count": 3,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 5,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/theory/big-data-structures/README/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/theory/big-data-structures/README/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "README",
+   "h1": [
+    "README",
+    "Big Data Structures#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 1092,
+   "level_badges_shown": [
+    "beginner"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Next article: Merkle Tree"
+   ],
+   "has_previous": false,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 1,
+   "headings_with_no_body": [
+    "1. Bloom Filter#",
+    "2. HyperLogLog#",
+    "3. Count-Min Sketch#",
+    "4. Approximate Quantiles (t-digest / KLL style)#",
+    "5. Reservoir Sampling#",
+    "6. How these fit modern systems#",
+    "🎤 Interview Q&A (Tiered)#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 102,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/theory/big-data-structures/merkle-tree/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/theory/big-data-structures/merkle-tree/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Merkle Tree",
+   "h1": [
+    "Merkle Tree",
+    "Merkle Tree#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 2661,
+   "level_badges_shown": [
+    "beginner"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: README",
+    "Next article: Trie"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "Concrete Examples#",
+    "Algorithm Walkthrough#",
+    "Trade-offs#",
+    "Follow-up Questions#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 109,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/theory/big-data-structures/trie/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/theory/big-data-structures/trie/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Trie",
+   "h1": [
+    "Trie",
+    "Trie#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 2085,
+   "level_badges_shown": [
+    "beginner"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Merkle Tree"
+   ],
+   "has_previous": true,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 41,
+    "github_repo": 12,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Trie Overview -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/05-coding-problems/trie/01-overview.md",
+    "Implement Trie / Prefix Tree -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/05-coding-problems/trie/02-implement-trie-prefix-tree.md",
+    "Word Dictionary Wildcard Search -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/05-coding-problems/trie/03-word-dictionary-wildcard-search.md",
+    "Replace Words -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/05-coding-problems/trie/04-replace-words.md",
+    "Map Sum Pairs -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/05-coding-problems/trie/05-map-sum-pairs.md",
+    "Word Search II -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/05-coding-problems/trie/06-word-search-ii.md",
+    "Design Search Autocomplete System -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/05-coding-problems/trie/07-design-search-autocomplete-system.md",
+    "Longest Word in Dictionary -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/05-coding-problems/trie/08-longest-word-in-dictionary.md",
+    "Trie Flashcards -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/flashcards/trie.md",
+    "Coach Answer: Coding Trie Pack -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/solutions/coding-trie.md",
+    "Word Search II Problem Bank -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/05-coding-problems/problem-bank/lc-0212-word-search-ii/README.md",
+    "Word Search II Solution Metadata -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/05-coding-problems/problem-bank/lc-0212-word-search-ii/solutions.json"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/theory/cheat-sheets/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/theory/cheat-sheets/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "Cheat Sheets"
+   ],
+   "h1_count": 1,
+   "words_in_main": 24,
+   "level_badges_shown": [
+    "beginner"
+   ],
+   "level_badge_count": 5,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 7,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/theory/cheat-sheets/complexity-reference/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/theory/cheat-sheets/complexity-reference/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Complexity Reference",
+   "h1": [
+    "Complexity Reference",
+    "Time & Space Complexity Reference#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 274,
+   "level_badges_shown": [
+    "beginner"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Next article: Design Tradeoffs"
+   ],
+   "has_previous": false,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "LLD Operation Complexities#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 21,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/theory/cheat-sheets/design-tradeoffs/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/theory/cheat-sheets/design-tradeoffs/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Design Tradeoffs",
+   "h1": [
+    "Design Tradeoffs",
+    "Design Trade-offs Matrix#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 253,
+   "level_badges_shown": [
+    "beginner"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Complexity Reference",
+    "Next article: Interview Followups"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 18,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  }
+ ]
+}

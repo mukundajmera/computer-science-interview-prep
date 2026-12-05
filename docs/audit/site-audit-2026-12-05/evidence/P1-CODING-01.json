@@ -1,0 +1,373 @@
+{
+ "task": "P1-CODING-01",
+ "method": "Playwright Chromium rendered crawl of the live site on 2026-12-05 from the owner's Linux laptop. Waited for network idle and for Mermaid code blocks to render (max 8 s). Desktop 1280x900, then 390x844 for overflow. External links checked with HEAD then GET, 2 requests per second per host, one attempt. 403/429 from external hosts may be bot blocking, not dead links.",
+ "pages": [
+  {
+   "path": "/coding/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/coding/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "🔁 Coding Patterns",
+    "💻 Coding Problems"
+   ],
+   "h1_count": 2,
+   "words_in_main": 850,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 27,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": true,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 84,
+    "github_repo": 7,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Problem Bank -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/05-coding-problems/problem-bank/README.md",
+    "Problem Bank -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/05-coding-problems/problem-bank/README.md",
+    "Problem Bank -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/05-coding-problems/problem-bank/README.md",
+    "problem-bank -> https://github.com/mukundajmera/computer-science-interview-prep/tree/main/05-coding-problems/problem-bank",
+    "Problem Bank -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/05-coding-problems/problem-bank/README.md",
+    "Problem Bank -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/05-coding-problems/problem-bank/README.md",
+    "Implementation Plan -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/05-coding-problems/problem-bank/IMPLEMENTATION-PLAN.md"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/coding/01-two-pointers/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/coding/01-two-pointers/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "01 Two Pointers",
+   "h1": [
+    "01 Two Pointers",
+    "Two Pointers Theory#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 273,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Next article: 02 Sliding Window"
+   ],
+   "has_previous": false,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 1,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 12,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/coding/02-sliding-window/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/coding/02-sliding-window/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "02 Sliding Window",
+   "h1": [
+    "02 Sliding Window",
+    "🪟 Sliding Window Pattern Pack#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 740,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: 01 Two Pointers",
+    "Next article: 03 Intervals"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 1,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 31,
+    "github_repo": 2,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Sliding Window Flashcards -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/flashcards/sliding-window.md",
+    "Coach Answer: Coding Sliding Window -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/solutions/coding-sliding-window.md"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/coding/03-intervals/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/coding/03-intervals/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "03 Intervals",
+   "h1": [
+    "03 Intervals",
+    "Pattern 03: Intervals#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 182,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: 02 Sliding Window",
+    "Next article: 04 Stacks"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 1,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 7,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/coding/04-stacks/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/coding/04-stacks/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "04 Stacks",
+   "h1": [
+    "04 Stacks",
+    "🥞 Stacks & Monotonic Stack#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 147,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: 03 Intervals",
+    "Next article: 05 Linked List"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 1,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 7,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/coding/05-linked-list/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/coding/05-linked-list/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "05 Linked List",
+   "h1": [
+    "05 Linked List",
+    "Pattern 05: Linked List#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 88,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: 04 Stacks",
+    "Next article: 06 Binary Search"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 1,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 8,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/coding/06-binary-search/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/coding/06-binary-search/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "06 Binary Search",
+   "h1": [
+    "06 Binary Search",
+    "🔎 Binary Search Pattern Pack#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 133,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: 05 Linked List",
+    "Next article: 07 Heap"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 1,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 7,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/coding/07-heap/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/coding/07-heap/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "07 Heap",
+   "h1": [
+    "07 Heap",
+    "Pattern: Heap / Priority Queue#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 222,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: 06 Binary Search",
+    "Next article: 08 Dfs"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 1,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 11,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  }
+ ]
+}

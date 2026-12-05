@@ -1,0 +1,380 @@
+{
+ "task": "P1-THEORY-03",
+ "method": "Playwright Chromium rendered crawl of the live site on 2026-12-05 from the owner's Linux laptop. Waited for network idle and for Mermaid code blocks to render (max 8 s). Desktop 1280x900, then 390x844 for overflow. External links checked with HEAD then GET, 2 requests per second per host, one attempt. 403/429 from external hosts may be bot blocking, not dead links.",
+ "pages": [
+  {
+   "path": "/theory/concurrency/lock-free-data-structures-and-aba/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/theory/concurrency/lock-free-data-structures-and-aba/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Lock Free Data Structures And Aba",
+   "h1": [
+    "Lock Free Data Structures And Aba",
+    "Non-Blocking and Lock-Free Data Structures: The ABA Problem#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 1224,
+   "level_badges_shown": [
+    "beginner"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Deadlock Theory And Coffman Conditions",
+    "Next article: Ring Buffers"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [
+    "5. Mitigation Strategies#",
+    "6. Code Parity Implementation#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 34,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/theory/concurrency/ring-buffers/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/theory/concurrency/ring-buffers/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Ring Buffers",
+   "h1": [
+    "Ring Buffers",
+    "🔄 Lock-Free Ring Buffers#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 881,
+   "level_badges_shown": [
+    "beginner"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Lock Free Data Structures And Aba",
+    "Next article: Synchronization Primitives And Barriers"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 1,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 28,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/theory/concurrency/synchronization-primitives-and-barriers/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/theory/concurrency/synchronization-primitives-and-barriers/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Synchronization Primitives And Barriers",
+   "h1": [
+    "Synchronization Primitives And Barriers",
+    "🚦 Synchronization Primitives, Memory Barriers, and Language Runtimes#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 1298,
+   "level_badges_shown": [
+    "beginner"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Ring Buffers"
+   ],
+   "has_previous": true,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "1. 📚 Primitive Catalog#",
+    "3. ⚙️ Language Runtimes: Java Memory Model vs Python GIL#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 37,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/theory/data-structures/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/theory/data-structures/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "Data Structures"
+   ],
+   "h1_count": 1,
+   "words_in_main": 40,
+   "level_badges_shown": [
+    "beginner"
+   ],
+   "level_badge_count": 6,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 8,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/theory/data-structures/advanced-hash-tables/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/theory/data-structures/advanced-hash-tables/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Advanced Hash Tables",
+   "h1": [
+    "Advanced Hash Tables",
+    "Advanced Hash Tables in Low-Latency Systems#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 1527,
+   "level_badges_shown": [
+    "beginner"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Next article: B Trees And B Plus Trees"
+   ],
+   "has_previous": false,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 3,
+   "headings_with_no_body": [
+    "1. The Open Addressing vs. Separate Chaining Paradigm#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 51,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/theory/data-structures/b-trees-and-b-plus-trees/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/theory/data-structures/b-trees-and-b-plus-trees/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "B Trees And B Plus Trees",
+   "h1": [
+    "B Trees And B Plus Trees",
+    "B-Trees and B+ Trees: Theoretical Foundation for Systems Design#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 1697,
+   "level_badges_shown": [
+    "beginner"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Advanced Hash Tables",
+    "Next article: Big Data Structures"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [
+    "5. Diagrams#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 40,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/theory/data-structures/big-data-structures/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/theory/data-structures/big-data-structures/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Big Data Structures",
+   "h1": [
+    "Big Data Structures",
+    "Big Data Structures#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 2848,
+   "level_badges_shown": [
+    "beginner"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: B Trees And B Plus Trees",
+    "Next article: Inverted Indexes And Roaring Bitmaps"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [
+    "1. Bloom Filters#",
+    "2. Count-Min Sketch#",
+    "3. HyperLogLog#",
+    "4. LSM Trees (Log-Structured Merge Trees)#",
+    "5. Skip Lists#",
+    "When to Use What?#",
+    "Additional Deep Dive Considerations#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 127,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/theory/data-structures/inverted-indexes-and-roaring-bitmaps/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/theory/data-structures/inverted-indexes-and-roaring-bitmaps/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Inverted Indexes And Roaring Bitmaps",
+   "h1": [
+    "Inverted Indexes And Roaring Bitmaps",
+    "Inverted Indexes, Postings Compression & Roaring Bitmaps#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 1408,
+   "level_badges_shown": [
+    "beginner"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Big Data Structures",
+    "Next article: Ring Buffers And Gorilla Compression"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 3,
+   "headings_with_no_body": [
+    "5. Code Parity: Variable Byte (VByte) Implementation#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 43,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  }
+ ]
+}

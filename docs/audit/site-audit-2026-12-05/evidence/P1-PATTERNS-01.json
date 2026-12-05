@@ -1,0 +1,374 @@
+{
+ "task": "P1-PATTERNS-01",
+ "method": "Playwright Chromium rendered crawl of the live site on 2026-12-05 from the owner's Linux laptop. Waited for network idle and for Mermaid code blocks to render (max 8 s). Desktop 1280x900, then 390x844 for overflow. External links checked with HEAD then GET, 2 requests per second per host, one attempt. 403/429 from external hosts may be bot blocking, not dead links.",
+ "pages": [
+  {
+   "path": "/patterns/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/patterns/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "🎨 Design Patterns"
+   ],
+   "h1_count": 1,
+   "words_in_main": 67,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 23,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 24,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/patterns/behavioral/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/patterns/behavioral/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "Behavioral Patterns"
+   ],
+   "h1_count": 1,
+   "words_in_main": 32,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 11,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 13,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/patterns/behavioral/chain-of-responsibility/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/patterns/behavioral/chain-of-responsibility/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Chain Of Responsibility",
+   "h1": [
+    "Chain Of Responsibility",
+    "Chain of Responsibility Pattern - Theory & Interview Guide#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 547,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Next article: Command"
+   ],
+   "has_previous": false,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "🎤 Interview Q&A#",
+    "💻 Code Patterns#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 34,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/patterns/behavioral/command/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/patterns/behavioral/command/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Command",
+   "h1": [
+    "Command",
+    "Command Pattern - Theory & Interview Guide#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 305,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Chain Of Responsibility",
+    "Next article: Interpreter"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "🎤 Interview Q&A#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 23,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/patterns/behavioral/interpreter/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/patterns/behavioral/interpreter/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Interpreter",
+   "h1": [
+    "Interpreter",
+    "Interpreter Pattern - Theory & Interview Guide#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 441,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Command",
+    "Next article: Iterator"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "🎤 Interview Q&A#",
+    "💻 Code Pattern#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 33,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/patterns/behavioral/iterator/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/patterns/behavioral/iterator/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Iterator",
+   "h1": [
+    "Iterator",
+    "Iterator Pattern - Theory & Interview Guide#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 470,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Interpreter",
+    "Next article: Mediator"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "🎤 Interview Q&A#",
+    "💻 Code Patterns#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 35,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/patterns/behavioral/mediator/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/patterns/behavioral/mediator/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Mediator",
+   "h1": [
+    "Mediator",
+    "Mediator Pattern - Theory & Interview Guide#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 453,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Iterator",
+    "Next article: Memento"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "🎤 Interview Q&A#",
+    "💻 Code Patterns#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 33,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/patterns/behavioral/memento/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/patterns/behavioral/memento/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Memento",
+   "h1": [
+    "Memento",
+    "Memento Pattern - Theory & Interview Guide#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 526,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Mediator",
+    "Next article: Observer"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "🎤 Interview Q&A#",
+    "💻 Code Patterns#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 33,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  }
+ ]
+}

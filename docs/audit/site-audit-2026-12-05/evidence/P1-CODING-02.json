@@ -1,0 +1,366 @@
+{
+ "task": "P1-CODING-02",
+ "method": "Playwright Chromium rendered crawl of the live site on 2026-12-05 from the owner's Linux laptop. Waited for network idle and for Mermaid code blocks to render (max 8 s). Desktop 1280x900, then 390x844 for overflow. External links checked with HEAD then GET, 2 requests per second per host, one attempt. 403/429 from external hosts may be bot blocking, not dead links.",
+ "pages": [
+  {
+   "path": "/coding/08-dfs/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/coding/08-dfs/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "08 Dfs",
+   "h1": [
+    "08 Dfs",
+    "Pattern 08: Depth-First Search (DFS)#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 133,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: 07 Heap",
+    "Next article: 09 Bfs"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 1,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 11,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/coding/09-bfs/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/coding/09-bfs/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "09 Bfs",
+   "h1": [
+    "09 Bfs",
+    "Pattern 09: Breadth-First Search#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 306,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: 08 Dfs",
+    "Next article: 10 Backtracking"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 1,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 13,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/coding/10-backtracking/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/coding/10-backtracking/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "10 Backtracking",
+   "h1": [
+    "10 Backtracking",
+    "Backtracking#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 197,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: 09 Bfs",
+    "Next article: 11 Graphs"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 1,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 13,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/coding/11-graphs/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/coding/11-graphs/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "11 Graphs",
+   "h1": [
+    "11 Graphs",
+    "Pattern: Graphs#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 150,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: 10 Backtracking",
+    "Next article: 12 Dynamic Programming"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 16,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/coding/12-dynamic-programming/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/coding/12-dynamic-programming/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "12 Dynamic Programming",
+   "h1": [
+    "12 Dynamic Programming",
+    "Dynamic Programming Theory#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 472,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: 11 Graphs",
+    "Next article: 13 Greedy"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 1,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 19,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/coding/13-greedy/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/coding/13-greedy/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "13 Greedy",
+   "h1": [
+    "13 Greedy",
+    "Pattern 13: Greedy#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 233,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: 12 Dynamic Programming",
+    "Next article: 14 Trie"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 1,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 13,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/coding/14-trie/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/coding/14-trie/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "14 Trie",
+   "h1": [
+    "14 Trie",
+    "Trie Pattern Pack#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 484,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: 13 Greedy",
+    "Next article: 15 Prefix Sum"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 1,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 20,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/coding/15-prefix-sum/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/coding/15-prefix-sum/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "15 Prefix Sum",
+   "h1": [
+    "15 Prefix Sum",
+    "Pattern 15: Prefix Sum#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 352,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: 14 Trie",
+    "Next article: 16 Matrices"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 1,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 13,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  }
+ ]
+}

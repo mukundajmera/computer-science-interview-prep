@@ -1,0 +1,428 @@
+{
+ "task": "P1-HLDCONCEPTS-01",
+ "method": "Playwright Chromium rendered crawl of the live site on 2026-12-05 from the owner's Linux laptop. Waited for network idle and for Mermaid code blocks to render (max 8 s). Desktop 1280x900, then 390x844 for overflow. External links checked with HEAD then GET, 2 requests per second per host, one attempt. 403/429 from external hosts may be bot blocking, not dead links.",
+ "pages": [
+  {
+   "path": "/hld-concepts/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld-concepts/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "⚙️ HLD Concepts"
+   ],
+   "h1_count": 1,
+   "words_in_main": 206,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 64,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 65,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld-concepts/api-design/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld-concepts/api-design/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Api Design",
+   "h1": [
+    "Api Design",
+    "API Design#",
+    "Interview Questions: API Design#"
+   ],
+   "h1_count": 3,
+   "words_in_main": 878,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Next article: Api Gateway"
+   ],
+   "has_previous": false,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "Core questions#",
+    "Scenario questions#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 74,
+    "github_repo": 2,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Versioning evolution flow -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/api-design/diagrams/versioning-evolution-flow.mmd",
+    "Pagination selection -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/api-design/diagrams/pagination-selection.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld-concepts/api-gateway/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld-concepts/api-gateway/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Api Gateway",
+   "h1": [
+    "Api Gateway",
+    "API Gateway#",
+    "Interview Questions: API Gateway#"
+   ],
+   "h1_count": 3,
+   "words_in_main": 4462,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Api Design",
+    "Next article: Cache Invalidation Patterns"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 1,
+   "headings_with_no_body": [
+    "Core Responsibilities#",
+    "Sizing and Scaling Considerations#",
+    "More Information on API Gateway Features#",
+    "Gateway Deployment Patterns#",
+    "Security Best Practices#",
+    "More Failure Modes and Considerations#",
+    "Evolution of the API Gateway#",
+    "Handling File Uploads and Downloads#",
+    "Observability and Telemetry#",
+    "Advanced Routing Scenarios#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 190,
+    "github_repo": 3,
+    "external": 0
+   },
+   "github_link_samples": [
+    "API Gateway components diagram (Mermaid source) -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/diagrams/components/api-gateway.mmd",
+    "HLD Concepts Flashcards -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/flashcards/hld-concepts.md",
+    "API Gateway components -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/diagrams/components/api-gateway.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld-concepts/cache-invalidation-patterns/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld-concepts/cache-invalidation-patterns/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Cache Invalidation Patterns",
+   "h1": [
+    "Cache Invalidation Patterns",
+    "Cache Invalidation Disasters & Mitigations#",
+    "Cache Invalidation Patterns - Interview Q&A#"
+   ],
+   "h1_count": 3,
+   "words_in_main": 6128,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Api Gateway",
+    "Next article: Caching"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "3 Major Cache Catastrophes#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 92,
+    "github_repo": 3,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Cache avalanche with TTL jitter -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/cache-invalidation-patterns/diagrams/cache-avalanche.mmd",
+    "Cache breakdown (thundering herd) -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/cache-invalidation-patterns/diagrams/cache-breakdown.mmd",
+    "Cache penetration -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/cache-invalidation-patterns/diagrams/cache-penetration.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld-concepts/caching/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld-concepts/caching/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Caching",
+   "h1": [
+    "Caching",
+    "Caching#",
+    "Interview Questions: Caching#"
+   ],
+   "h1_count": 3,
+   "words_in_main": 1595,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Cache Invalidation Patterns",
+    "Next article: Cap Theorem"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "Core questions#",
+    "Scenario questions#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 92,
+    "github_repo": 2,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Cache-aside read path -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/caching/diagrams/cache-aside-read-path.mmd",
+    "Write-through vs write-behind -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/caching/diagrams/write-patterns-comparison.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld-concepts/cap-theorem/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld-concepts/cap-theorem/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Cap Theorem",
+   "h1": [
+    "Cap Theorem",
+    "CAP Theorem#",
+    "Interview Questions: CAP Theorem#"
+   ],
+   "h1_count": 3,
+   "words_in_main": 2505,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Caching",
+    "Next article: Cassandra"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "Design patterns by choice#",
+    "Basic Questions#",
+    "Intermediate Questions#",
+    "Scenario Questions#",
+    "Advanced Questions#",
+    "Strong verbal answers#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 113,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Partition decision -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/cap-theorem/diagrams/partition-decision.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld-concepts/cassandra/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld-concepts/cassandra/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Cassandra",
+   "h1": [
+    "Cassandra",
+    "Cassandra: Deep Dive and Architecture#",
+    "Interview Questions: Cassandra#"
+   ],
+   "h1_count": 3,
+   "words_in_main": 1785,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Cap Theorem",
+    "Next article: Cdn"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "Basic Questions#",
+    "Intermediate Questions#",
+    "Advanced Questions#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 59,
+    "github_repo": 2,
+    "external": 0
+   },
+   "github_link_samples": [
+    "write-path and compaction diagram -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/cassandra/diagrams/write-path-compaction.mmd",
+    "Write path and compaction -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/cassandra/diagrams/write-path-compaction.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld-concepts/cdn/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld-concepts/cdn/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Cdn",
+   "h1": [
+    "Cdn",
+    "Content Delivery Network (CDN)#",
+    "Interview Questions: CDN (Content Delivery Network)#"
+   ],
+   "h1_count": 3,
+   "words_in_main": 3365,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Cassandra",
+    "Next article: Consistent Hashing"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [
+    "Types/Approaches#",
+    "Cache Invalidation Strategies#",
+    "Real-world examples#",
+    "Advanced CDN Concepts#",
+    "Economics and Arithmetic#",
+    "Basic Questions#",
+    "Intermediate Questions#",
+    "Advanced Questions#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 124,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Cache purge and invalidation propagation -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/cdn/diagrams/cache-purge-invalidation-sequence.mmd"
+   ],
+   "broken_or_blocked_links": []
+  }
+ ]
+}

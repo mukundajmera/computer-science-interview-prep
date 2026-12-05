@@ -1,0 +1,520 @@
+{
+ "task": "P1-REVEAL-05",
+ "method": "Playwright Chromium rendered crawl of the live site on 2026-12-05 from the owner's Linux laptop. Waited for network idle and for Mermaid code blocks to render (max 8 s). Desktop 1280x900, then 390x844 for overflow. External links checked with HEAD then GET, 2 requests per second per host, one attempt. 403/429 from external hosts may be bot blocking, not dead links.",
+ "pages": [
+  {
+   "path": "/reveal/solution/coding/greedy-pack/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/reveal/solution/coding/greedy-pack/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "Coach Answer: Coding Greedy Pack"
+   ],
+   "h1_count": 1,
+   "words_in_main": 871,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "Phase 2 - Canonical Templates"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 5,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Greedy Flashcards -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/flashcards/greedy.md"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/reveal/solution/coding/heap-priority-queue-pack/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/reveal/solution/coding/heap-priority-queue-pack/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "Coach Answer: Coding Heap / Priority Queue Pack"
+   ],
+   "h1_count": 1,
+   "words_in_main": 862,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "Phase 2 - Canonical Templates"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 5,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Heap / Priority Queue Flashcards -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/flashcards/heap-priority-queue.md"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/reveal/solution/coding/sliding-window-pack/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/reveal/solution/coding/sliding-window-pack/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "🏆 Coach Answer: Coding Sliding Window Pack"
+   ],
+   "h1_count": 1,
+   "words_in_main": 649,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "Phase 2 — Canonical Templates"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 4,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Sliding Window Flashcards -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/flashcards/sliding-window.md"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/reveal/solution/coding/trie-pack/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/reveal/solution/coding/trie-pack/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "Coach Answer: Coding Trie Pack"
+   ],
+   "h1_count": 1,
+   "words_in_main": 609,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "Phase 2 - Canonical Templates"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 5,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Trie Flashcards -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/flashcards/trie.md"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/reveal/solution/coding/two-pointers-pack/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/reveal/solution/coding/two-pointers-pack/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "🏆 Coach Answer: Coding Two Pointers Pack"
+   ],
+   "h1_count": 1,
+   "words_in_main": 453,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "Phase 2 — Canonical Templates"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 3,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Two Pointers Flashcards -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/flashcards/two-pointers.md"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/reveal/solution/coding/union-find-pack/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/reveal/solution/coding/union-find-pack/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "Coach Answer: Coding Union-Find Pack"
+   ],
+   "h1_count": 1,
+   "words_in_main": 565,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "Phase 2 - Canonical Templates"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 5,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Union-Find Flashcards -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/flashcards/union-find.md"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/reveal/solution/genai-hld/agentic-workflow-orchestrator/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/reveal/solution/genai-hld/agentic-workflow-orchestrator/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "Coach Answer: Agentic Workflow Orchestrator"
+   ],
+   "h1_count": 1,
+   "words_in_main": 540,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [
+    "1. 🎯 Requirements & Core Metrics",
+    "2. 🧮 Back-of-the-Envelope Estimation",
+    "5. 🏗️ High-Level Architecture",
+    "6. 🔍 Deep Dives — Classical",
+    "7. 🔍 Deep Dives — GenAI-Specific",
+    "8. ⚖️ Trade-offs",
+    "9. 🔮 Follow-up Questions"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 1,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/reveal/solution/genai-hld/ai-coding-copilot/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/reveal/solution/genai-hld/ai-coding-copilot/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "Coach Answer: AI Coding Copilot"
+   ],
+   "h1_count": 1,
+   "words_in_main": 436,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [
+    "1. 🎯 Requirements & Core Metrics",
+    "2. 🧮 Back-of-the-Envelope Estimation",
+    "5. 🏗️ High-Level Architecture",
+    "6. 🔍 Deep Dives — Classical",
+    "7. 🔍 Deep Dives — GenAI-Specific",
+    "8. ⚖️ Trade-offs",
+    "9. 🔮 Follow-up Questions"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 1,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/reveal/solution/genai-hld/ai-search-engine/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/reveal/solution/genai-hld/ai-search-engine/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "Coach Answer: AI Search Engine"
+   ],
+   "h1_count": 1,
+   "words_in_main": 886,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 1,
+   "headings_with_no_body": [
+    "Phase 4 — Deep Dives (10 min)"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 1,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/reveal/solution/genai-hld/document-qa-rag/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/reveal/solution/genai-hld/document-qa-rag/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "🏆 Coach Answer: Document Q&A (RAG) — GenAI HLD"
+   ],
+   "h1_count": 1,
+   "words_in_main": 1119,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 1,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/reveal/solution/genai-hld/fine-tuning-pipeline/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/reveal/solution/genai-hld/fine-tuning-pipeline/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "Coach Answer: LoRA Fine-Tuning Pipeline"
+   ],
+   "h1_count": 1,
+   "words_in_main": 893,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 1,
+   "headings_with_no_body": [
+    "Phase 4 — Deep Dives (10 min)"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 1,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/reveal/solution/genai-hld/inference-serving-platform/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/reveal/solution/genai-hld/inference-serving-platform/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "Coach Answer: LLM Inference Serving Platform"
+   ],
+   "h1_count": 1,
+   "words_in_main": 898,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 1,
+   "headings_with_no_body": [
+    "Phase 4 — Deep Dives (10 min)"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 1,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  }
+ ]
+}

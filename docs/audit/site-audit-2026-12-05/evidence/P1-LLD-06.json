@@ -1,0 +1,455 @@
+{
+ "task": "P1-LLD-06",
+ "method": "Playwright Chromium rendered crawl of the live site on 2026-12-05 from the owner's Linux laptop. Waited for network idle and for Mermaid code blocks to render (max 8 s). Desktop 1280x900, then 390x844 for overflow. External links checked with HEAD then GET, 2 requests per second per host, one attempt. 403/429 from external hosts may be bot blocking, not dead links.",
+ "pages": [
+  {
+   "path": "/lld/online-code-judge/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/lld/online-code-judge/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Online Code Judge",
+   "h1": [
+    "Online Code Judge",
+    "Problem: Online Code Judge#",
+    "Design: Online Code Judge#",
+    "Approach: Online Code Judge#",
+    "Code Walkthrough: Online Code Judge#",
+    "Rubric: Online Code Judge#",
+    "Pitfalls: Online Code Judge#",
+    "Follow-Ups: Online Code Judge (Optional Staff Follow-Ups)#"
+   ],
+   "h1_count": 8,
+   "words_in_main": 3803,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Online Auction",
+    "Next article: Online Shopping Cart"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 1,
+   "headings_with_no_body": [
+    "2. Requirements#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 103,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Strong answer -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/02-lld-projects/online-code-judge/STRONG-ANSWER.md"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/lld/online-shopping-cart/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/lld/online-shopping-cart/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Online Shopping Cart",
+   "h1": [
+    "Online Shopping Cart",
+    "Online Shopping Cart#",
+    "Design for Online Shopping Cart#",
+    "Design Approach for Online Shopping Cart#",
+    "Code Walkthrough: Online Shopping Cart#",
+    "Online Shopping Cart - Interview Scoring Rubric#",
+    "Online Shopping Cart - Common Pitfalls#",
+    "Online Shopping Cart - Follow-Up Questions#"
+   ],
+   "h1_count": 8,
+   "words_in_main": 3865,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Online Code Judge",
+    "Next article: Parking Lot"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [
+    "Core Classes#",
+    "Key Design Decisions#",
+    "Complexity Analysis#",
+    "Step 3: Choose Design Patterns#",
+    "Step 4: Design Classes#",
+    "Interview Questions#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 174,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/lld/parking-lot/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/lld/parking-lot/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Parking Lot",
+   "h1": [
+    "Parking Lot",
+    "Parking Lot System#",
+    "Design for Parking Lot System#",
+    "Design Approach for Parking Lot System#",
+    "Code Walkthrough: Parking Lot System#",
+    "Parking Lot — Interview Scoring Rubric#",
+    "Parking Lot — Common Interview Pitfalls#",
+    "Parking Lot — Follow-Up Questions#"
+   ],
+   "h1_count": 8,
+   "words_in_main": 3367,
+   "level_badges_shown": [
+    "beginner"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Online Shopping Cart",
+    "Next article: Payment Gateway Router"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "Core Components#",
+    "Step 3: Choose Design Patterns#",
+    "Step 4: Design Classes#",
+    "Step 5: Handle Edge Cases#",
+    "Step 6: Optimization Opportunities#",
+    "Step 7: Version Progression#",
+    "End-to-End Flow#",
+    "1 to 5 Guidance#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 247,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Parking lot classes -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/02-lld-projects/parking-lot/diagrams/parking-lot-classes.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/lld/payment-gateway-router/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/lld/payment-gateway-router/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Payment Gateway Router",
+   "h1": [
+    "Payment Gateway Router",
+    "Payment Gateway Router - Problem Statement#",
+    "Payment Gateway Router - Design#",
+    "Payment Gateway Router - Approach#",
+    "Payment Gateway Router - Code Walkthrough#",
+    "Payment Gateway Router - Interview Scoring Rubric#",
+    "Payment Gateway Router - Common Pitfalls#",
+    "Payment Gateway Router - Follow-Up Questions#"
+   ],
+   "h1_count": 8,
+   "words_in_main": 4055,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Parking Lot",
+    "Next article: Payment System"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 3,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 1
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 141,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/lld/payment-system/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/lld/payment-system/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Payment System",
+   "h1": [
+    "Payment System",
+    "Payment System#",
+    "Design Document: Payment System#",
+    "Approach for Payment System#",
+    "Code Walkthrough: Payment System#",
+    "Payment System - Interview Scoring Rubric#",
+    "Payment System - Common Pitfalls#",
+    "Payment System - Follow-Up Questions#"
+   ],
+   "h1_count": 8,
+   "words_in_main": 4271,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Payment Gateway Router",
+    "Next article: Price Tracking Service"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [
+    "Requirements and constraints#",
+    "Domain Contracts & Progression (v1 to v3)#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 8
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 128,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/lld/price-tracking-service/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/lld/price-tracking-service/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Price Tracking Service",
+   "h1": [
+    "Price Tracking Service",
+    "Price Tracking Service LLD#",
+    "Design Document: Price Tracking Service#",
+    "Approach for Price Tracking Service#",
+    "Code Walkthrough: Price Tracking Service#",
+    "Price Tracking Service - Interview Scoring Rubric#",
+    "Price Tracking Service - Common Pitfalls#",
+    "Price Tracking Service - Follow-Up Questions#"
+   ],
+   "h1_count": 8,
+   "words_in_main": 4050,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Payment System",
+    "Next article: Rate Limiter"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [
+    "Implementation Versions#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 116,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/lld/rate-limiter/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/lld/rate-limiter/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Rate Limiter",
+   "h1": [
+    "Rate Limiter",
+    "Rate Limiter System#",
+    "Design for Rate Limiter#",
+    "Design Approach for Rate Limiter#",
+    "Code Walkthrough: Rate Limiter#",
+    "Rate Limiter - Interview Scoring Rubric#",
+    "Rate Limiter - Common Pitfalls#",
+    "Rate Limiter - Follow-Up Questions#"
+   ],
+   "h1_count": 8,
+   "words_in_main": 4408,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Price Tracking Service",
+    "Next article: Restaurant Management"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [
+    "Requirements and constraints#",
+    "Algorithm Details#",
+    "Core Classes#",
+    "Key Design Decisions#",
+    "Complexity Analysis#",
+    "Thread Safety (v3)#",
+    "Policy Hierarchy Design#",
+    "Hot-Key Mitigation in LLD#",
+    "Interview Questions#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 224,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/lld/restaurant-management/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/lld/restaurant-management/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Restaurant Management",
+   "h1": [
+    "Restaurant Management",
+    "Restaurant Management System#",
+    "Design for Restaurant Management System#",
+    "Design Approach for Restaurant Management System#",
+    "Code Walkthrough: Restaurant Management#",
+    "Restaurant Management - Interview Scoring Rubric#",
+    "Restaurant Management - Common Pitfalls#",
+    "Restaurant Management - Follow-Up Questions#"
+   ],
+   "h1_count": 8,
+   "words_in_main": 3546,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Rate Limiter",
+    "Next article: Ride Sharing System"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [
+    "Core Classes#",
+    "Step 4: Design Classes#",
+    "Interview Questions#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 134,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  }
+ ]
+}
