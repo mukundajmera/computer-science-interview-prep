@@ -358,6 +358,9 @@ Status meanings:
 | `03-hld-concepts/relational-databases/java/v2-extended/BPlusTreeIndex.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/relational-databases/java/v2-extended/Demo.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/relational-databases/python/v2-extended/b_plus_tree_index.py` | tested | Same-language test suite present. |
+| `03-hld-concepts/relational-databases/java/v3-optimized/Demo.java` | tested | Same-language test suite present. |
+| `03-hld-concepts/relational-databases/java/v3-optimized/WalIndex.java` | tested | Same-language test suite present. |
+| `03-hld-concepts/relational-databases/python/v3-optimized/wal_index.py` | tested | Same-language test suite present. |
 | `03-hld-concepts/resilience-patterns/java/src/main/java/resilience/ResilienceOrchestrator.java` | illustrative-only | No same-language test suite present. |
 | `03-hld-concepts/resilience-patterns/java/src/test/java/resilience/ResilienceOrchestratorTest.java` | illustrative-only | No same-language test suite present. |
 | `03-hld-concepts/resilience-patterns/python/src/resilience_orchestrator.py` | tested | Same-language test suite present. |
