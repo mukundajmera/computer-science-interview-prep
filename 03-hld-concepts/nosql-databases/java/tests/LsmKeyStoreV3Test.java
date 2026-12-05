@@ -466,4 +466,23 @@ public class LsmKeyStoreV3Test {
         s.get("c");
         assertEquals(3, s.getCacheHits());
     }
+
+    @Test
+    public void testDefaultCacheCapacityIs100() throws Exception {
+        Field field = LsmKeyStore.class.getDeclaredField("cacheCapacity");
+        field.setAccessible(true);
+        assertEquals(100, field.get(store));
+    }
+
+    @Test
+    public void testDefaultCapacityHoldsSeveralKeys() throws Exception {
+        fillThreeTables(); // store uses the two-arg constructor: default capacity
+        store.get("a");
+        store.get("c");
+        store.get("d");
+        store.get("a");
+        store.get("c");
+        store.get("d");
+        assertEquals(3, store.getCacheHits()); // nothing evicted: the default capacity fits all three
+    }
 }

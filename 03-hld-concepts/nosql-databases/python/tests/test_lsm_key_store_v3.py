@@ -383,3 +383,18 @@ def test_scan_sorts_table_and_memtable_keys(store):
     store.put("f", "3")  # flushed
     store.put("a", "4")  # stays in the memtable and sorts before every table key
     assert store.scan("a", "z") == [("a", "4"), ("d", "1"), ("e", "2"), ("f", "3")]
+
+
+def test_default_cache_capacity_is_100(tmp_path):
+    s = LsmKeyStore(memtable_threshold=3, data_dir=str(tmp_path / "cap"))
+    assert s.cache_capacity == 100
+
+
+def test_default_capacity_holds_several_keys(tmp_path):
+    s = LsmKeyStore(memtable_threshold=3, data_dir=str(tmp_path / "cap"))
+    fill_three_tables(s)
+    for key in ("a", "c", "d"):
+        s.get(key)
+    for key in ("a", "c", "d"):
+        s.get(key)
+    assert s.cache_hits == 3  # nothing evicted: the default capacity fits all three
