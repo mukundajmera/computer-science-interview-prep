@@ -4,7 +4,7 @@
 - Round: Phase 2 (Instinct AI)
 - Date: 2026-12-06
 - Phase 1 report: `docs/audit/site-audit-2026-12-05/genai/P1-GENAI-04.md`
-- Live site reachable: yes. Fetched `/genai/hld/llm-evaluation-safety-platform/` on 2026-12-06; it corroborates the source findings (miscased `Llm Evaluation Safety Platform` title, the DESIGN document's `# Evaluation Safety Platform Design` rendering as a page `<h1>`, and the deprecation notice rendered inline). All other evidence is from `main` source (commit b33d8103). Crawl counters such as `h1_count`, `prev_next_links` and `words_in_main` were not re-measured with a browser; the underlying mechanisms were confirmed in source.
+- Live site reachable: yes. Fetched `/genai/hld/llm-evaluation-safety-platform/` on 2026-12-06; it corroborates the source findings (miscased `Llm Evaluation Safety Platform` title, the DESIGN document's `# Evaluation Safety Platform Design` rendering as a page `<h1>`, and the deprecation notice rendered inline). All other evidence is from `main` source (commit 33493654). Crawl counters such as `h1_count`, `prev_next_links` and `words_in_main` were not re-measured with a browser; the underlying mechanisms were confirmed in source.
 
 ## Finding check
 
