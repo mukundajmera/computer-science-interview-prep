@@ -406,8 +406,14 @@ Status meanings:
 | `03-hld-concepts/storage-engine-internals/python/storage/mini_lsm_engine.py` | tested | Same-language test suite present. |
 | `03-hld-concepts/stream-processing/java/v1-simple/Demo.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/stream-processing/java/v1-simple/SlidingWindowAggregator.java` | tested | Same-language test suite present. |
+| `03-hld-concepts/stream-processing/java/v2-extended/Demo.java` | tested | Same-language test suite present. |
+| `03-hld-concepts/stream-processing/java/v2-extended/SessionWindowAggregator.java` | tested | Same-language test suite present. |
+| `03-hld-concepts/stream-processing/java/v3-optimized/CheckpointedAggregator.java` | tested | Same-language test suite present. |
+| `03-hld-concepts/stream-processing/java/v3-optimized/Demo.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/stream-processing/python/v1-simple/demo.py` | tested | Same-language test suite present. |
 | `03-hld-concepts/stream-processing/python/v1-simple/sliding_window_aggregator.py` | tested | Same-language test suite present. |
+| `03-hld-concepts/stream-processing/python/v2-extended/session_window_aggregator.py` | tested | Same-language test suite present. |
+| `03-hld-concepts/stream-processing/python/v3-optimized/checkpointed_aggregator.py` | tested | Same-language test suite present. |
 | `03-hld-concepts/time-series-databases/java/v1-simple/Demo.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/time-series-databases/java/v1-simple/TimeSeriesDownsampler.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/time-series-databases/java/v1_append/AppendStore.java` | tested | Same-language test suite present. |
