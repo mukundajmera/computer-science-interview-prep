@@ -138,6 +138,28 @@ class TestSkipDecompositionV3(unittest.TestCase):
         self.assertEqual(second.answer, first.answer)
         self.assertEqual(engine.decomposition_skips, 1)
 
+    def test_a_space_before_the_question_mark_is_trimmed_like_the_decomposer(self):
+        engine, _ = make()
+        result = engine.search("what is paris ?")
+        self.assertEqual(result.sub_queries, ["what is paris"])
+        self.assertEqual(result.sub_queries, se.RuleBasedDecomposer().decompose("what is paris ?"))
+        self.assertEqual(engine._decompose("what is paris ?."), ["what is paris"])
+
+    def test_and_glued_to_punctuation_still_counts_as_and(self):
+        engine, decomposer = make()
+        for query in ("rock-and-roll", "pros and, cons", "salt (and) pepper"):
+            engine.search(query)
+        self.assertEqual((decomposer.calls, engine.decomposition_skips), (3, 0))
+
+    def test_cached_decomposition_is_copied_in_and_out(self):
+        engine, _ = make()
+        first = engine._decompose(COMPOUND)
+        first.append("junk")
+        second = engine._decompose(COMPOUND)
+        self.assertEqual(second, ["What is the capital of France", "what is its population"])
+        second.append("junk")
+        self.assertEqual(len(engine._decompose(COMPOUND)), 2)
+
 
 if __name__ == "__main__":
     unittest.main()

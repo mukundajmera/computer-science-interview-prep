@@ -154,6 +154,39 @@ class TestTenantScopedCachesV2(unittest.TestCase):
         list(engine.stream_search("a", "capital of France"))
         self.assertEqual(decomposer.calls, 1)
 
+    def test_tenants_sharing_a_first_letter_stay_separate(self):
+        engine, retriever, decomposer = make()
+        engine.search("acme", "capital of France")
+        other = engine.search("apple", "capital of France")
+        self.assertFalse(other.cached)
+        self.assertEqual((retriever.calls, decomposer.calls), (2, 2))
+        self.assertTrue(engine.search("acme", "capital of France").cached)
+        self.assertTrue(engine.search("apple", "capital of France").cached)
+        self.assertEqual((retriever.calls, decomposer.calls), (2, 2))
+
+    def test_tenant_ids_are_case_sensitive(self):
+        engine, retriever, decomposer = make()
+        engine.search("Acme", "capital of France")
+        again = engine.search("acme", "capital of France")
+        self.assertFalse(again.cached)
+        self.assertEqual((retriever.calls, decomposer.calls), (2, 2))
+
+    def test_stream_trims_the_tenant_id_for_the_decomposition_cache(self):
+        engine, _, decomposer = make()
+        list(engine.stream_search(" acme ", "capital of France"))
+        engine.search("acme", "capital of France")
+        self.assertEqual(decomposer.calls, 1)
+
+    def test_cached_decomposition_is_copied_in_and_out(self):
+        engine, _, _ = make()
+        first = engine._decompose("a", "capital of France")
+        first.append("junk")
+        second = engine._decompose("a", "capital of France")
+        self.assertEqual(second, ["capital of France"])
+        second.append("junk")
+        third = engine._decompose("a", "capital of France")
+        self.assertEqual(third, ["capital of France"])
+
 
 if __name__ == "__main__":
     unittest.main()
