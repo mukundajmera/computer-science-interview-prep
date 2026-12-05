@@ -4,7 +4,7 @@
 - Round: Phase 2 (Instinct AI)
 - Date: 2026-12-06
 - Phase 1 report: `docs/audit/site-audit-2026-12-05/hld/P1-HLD-06.md`
-- Live site reachable: yes. Fetched `/hld/ride-sharing/` on 2026-12-06; the page loads with the title "Ride Sharing". All other evidence is from `main` source (commit 33493654). Crawl counters such as `h1_count`, `prev_next_links`, `level_badges_shown` and the 390px overflow measurement were not re-measured; the underlying mechanisms were confirmed in source.
+- Live site reachable: yes. Fetched `/hld/ride-sharing/` on 2026-12-06; the page loads with the title "Ride Sharing". All other evidence is from `main` source (commit d66543dd). Crawl counters such as `h1_count`, `prev_next_links`, `level_badges_shown` and the 390px overflow measurement were not re-measured; the underlying mechanisms were confirmed in source.
 
 ## Finding check
 
