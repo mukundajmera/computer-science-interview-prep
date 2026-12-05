@@ -425,7 +425,13 @@ Status meanings:
 | `03-hld-concepts/time-series-databases/python/v3-blocks/tsdb.py` | tested | Same-language test suite present. |
 | `03-hld-concepts/websockets/java/v1-simple/ConnectionManager.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/websockets/java/v1-simple/Demo.java` | tested | Same-language test suite present. |
+| `03-hld-concepts/websockets/java/v2-extended/Demo.java` | tested | Same-language test suite present. |
+| `03-hld-concepts/websockets/java/v2-extended/HeartbeatConnectionManager.java` | tested | Same-language test suite present. |
+| `03-hld-concepts/websockets/java/v3-optimized/Demo.java` | tested | Same-language test suite present. |
+| `03-hld-concepts/websockets/java/v3-optimized/ResumableConnectionManager.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/websockets/python/v1-simple/connection_manager.py` | tested | Same-language test suite present. |
+| `03-hld-concepts/websockets/python/v2-extended/heartbeat_manager.py` | tested | Same-language test suite present. |
+| `03-hld-concepts/websockets/python/v3-optimized/resumable_manager.py` | tested | Same-language test suite present. |
 | `03-hld-concepts/workflow-orchestration/java/v1-simple/SagaStepRunner.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/workflow-orchestration/java/v2-realistic/WorkflowStateMachine.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/workflow-orchestration/java/v3-production/DurableWorkflowOrchestrator.java` | tested | Same-language test suite present. |
