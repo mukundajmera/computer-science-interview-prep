@@ -223,4 +223,96 @@ public class LsmKeyStoreV2Test {
         assertEquals("A2", store.get("a"));
         assertEquals(Arrays.asList("sstable_3.txt", "sstable_4.txt"), tableFiles());
     }
+
+    @Test
+    public void testScanExcludesMemtableKeysOutsideTheRange() throws IOException {
+        store.put("a", "1");
+        store.put("b", "2");
+        store.put("c", "3");
+        store.put("d", "4"); // one char above the range end: compareTo("c") == 1
+        store.put("z", "26"); // far above the range end
+        assertEquals(Arrays.asList("a=1", "b=2", "c=3"), keys(store.scan("a", "c")));
+    }
+
+    @Test
+    public void testFlushDeletesTheWalFile() throws IOException {
+        store.put("k1", "v1");
+        store.put("k2", "v2");
+        store.put("k3", "v3");
+        assertEquals(1, tableFiles().size());
+        assertFalse(Files.exists(Paths.get(TEST_DIR, "wal.log")));
+    }
+
+    @Test
+    public void testWalRecoveryReplaysDeletes() throws IOException {
+        String recoveryDir = "test_lsm_recovery_delete_v2";
+        cleanUpDir(Paths.get(recoveryDir));
+        LsmKeyStore s1 = new LsmKeyStore(5, recoveryDir);
+        s1.put("r1", "rv1");
+        s1.delete("r1");
+        LsmKeyStore s2 = new LsmKeyStore(5, recoveryDir);
+        assertNull(s2.get("r1"));
+        cleanUpDir(Paths.get(recoveryDir));
+    }
+
+    @Test
+    public void testWalRecoverySkipsBlankLines() throws IOException {
+        String recoveryDir = "test_lsm_recovery_blank_v2";
+        cleanUpDir(Paths.get(recoveryDir));
+        Files.createDirectories(Paths.get(recoveryDir));
+        Files.write(Paths.get(recoveryDir, "wal.log"), "a:1\n\nb:2\n".getBytes("UTF-8"));
+        LsmKeyStore s = new LsmKeyStore(5, recoveryDir);
+        assertEquals("1", s.get("a"));
+        assertEquals("2", s.get("b"));
+        cleanUpDir(Paths.get(recoveryDir));
+    }
+
+    @Test
+    public void testWalRecoveryFlushesAFullMemtable() throws Exception {
+        String recoveryDir = "test_lsm_recovery_full_v2";
+        cleanUpDir(Paths.get(recoveryDir));
+        Files.createDirectories(Paths.get(recoveryDir));
+        Files.write(Paths.get(recoveryDir, "wal.log"), "k0:v\nk1:v\nk2:v\n".getBytes("UTF-8"));
+        LsmKeyStore s = new LsmKeyStore(3, recoveryDir);
+        assertEquals(1, sstCount(s));
+        assertEquals("v", s.get("k0"));
+        assertEquals("v", s.get("k2"));
+        cleanUpDir(Paths.get(recoveryDir));
+    }
+
+    @Test
+    public void testWalRecoveryKeepsAPartialMemtableInMemory() throws Exception {
+        String recoveryDir = "test_lsm_recovery_partial_v2";
+        cleanUpDir(Paths.get(recoveryDir));
+        Files.createDirectories(Paths.get(recoveryDir));
+        Files.write(Paths.get(recoveryDir, "wal.log"), "k0:v\n".getBytes("UTF-8"));
+        LsmKeyStore s = new LsmKeyStore(3, recoveryDir);
+        assertEquals(0, sstCount(s));
+        assertEquals("v", s.get("k0"));
+        cleanUpDir(Paths.get(recoveryDir));
+    }
+
+    @Test
+    public void testGetFromAMissingSSTableFileReturnsNull() throws IOException {
+        store.put("k1", "v1");
+        store.put("k2", "v2");
+        store.put("k3", "v3");
+        Files.delete(Paths.get(TEST_DIR, "sstable_0.txt"));
+        assertNull(store.get("k1"));
+    }
+
+    @Test
+    public void testFlushMemtableWithoutEntriesIsANoop() throws Exception {
+        java.lang.reflect.Method flush = LsmKeyStore.class.getDeclaredMethod("flushMemtable");
+        flush.setAccessible(true);
+        flush.invoke(store);
+        assertEquals(0, tableCount());
+        assertEquals(Collections.emptyList(), tableFiles());
+    }
+
+    private int sstCount(LsmKeyStore s) throws Exception {
+        Field field = LsmKeyStore.class.getDeclaredField("ssTables");
+        field.setAccessible(true);
+        return ((List<?>) field.get(s)).size();
+    }
 }

@@ -14,6 +14,7 @@ sys.modules[_spec.name] = _module
 _spec.loader.exec_module(_module)
 LsmKeyStore = _module.LsmKeyStore
 BloomFilter = _module.BloomFilter
+SSTable = _module.SSTable
 
 
 @pytest.fixture
@@ -98,6 +99,87 @@ def test_compact_merges_all_tables_into_one(store):
     merged = store.compact()
     assert merged == 2
     assert len(store.sstables) == 1
+
+
+def test_bloom_filter_defaults():
+    bf = BloomFilter()
+    assert bf.size == 1000
+    assert bf.hash_count == 3
+
+
+def test_sstable_read_from_disk_returns_empty_when_the_file_is_gone(tmp_path):
+    sst = SSTable(str(tmp_path / "t.json"), [("k", "v")])
+    os.remove(sst.filename)
+    assert sst.read_from_disk() == []
+
+
+def test_sstable_get_with_a_stale_index_returns_not_found(tmp_path):
+    sst = SSTable(str(tmp_path / "t.json"), [("k", "v")])
+    with open(sst.filename, "w") as f:
+        json.dump([], f)
+    assert sst.get("k") == (False, None)
+
+
+def write_wal(directory, entries):
+    os.makedirs(directory)
+    with open(os.path.join(directory, "wal.log"), "w") as f:
+        for entry in entries:
+            f.write(json.dumps(entry) + "\n")
+
+
+def test_wal_recovery_skips_blank_lines(tmp_path):
+    d = str(tmp_path / "wal")
+    write_wal(d, [["a", "1"]])
+    with open(os.path.join(d, "wal.log"), "a") as f:
+        f.write("\n" + json.dumps(["b", "2"]) + "\n")
+    s = LsmKeyStore(memtable_threshold=5, data_dir=d)
+    assert s.get("a") == "1"
+    assert s.get("b") == "2"
+
+
+def test_wal_recovery_flushes_a_full_memtable(tmp_path):
+    d = str(tmp_path / "wal")
+    write_wal(d, [["k0", "v"], ["k1", "v"], ["k2", "v"]])
+    s = LsmKeyStore(memtable_threshold=3, data_dir=d)
+    assert len(s.sstables) == 1
+    assert s.get("k0") == "v"
+    assert s.get("k2") == "v"
+
+
+def test_wal_recovery_keeps_a_partial_memtable_in_memory(tmp_path):
+    d = str(tmp_path / "wal")
+    write_wal(d, [["k0", "v"]])
+    s = LsmKeyStore(memtable_threshold=3, data_dir=d)
+    assert len(s.sstables) == 0
+    assert s.get("k0") == "v"
+
+
+def test_flush_memtable_without_entries_is_a_noop(store):
+    store._flush_memtable()
+    assert len(store.sstables) == 0
+    assert table_files(store) == []
+
+
+def test_wal_recovery_replays_deletes(tmp_path):
+    d = str(tmp_path / "recovery")
+    s1 = LsmKeyStore(memtable_threshold=5, data_dir=d)
+    s1.put("r1", "rv1")
+    s1.delete("r1")
+    s2 = LsmKeyStore(memtable_threshold=5, data_dir=d)
+    assert s2.get("r1") is None
+
+
+def test_compact_keeps_empty_string_values(store):
+    store.put("e", "")
+    store.put("f", "1")
+    store.put("g", "2")
+    store.put("h", "3")
+    store.put("i", "4")
+    store.put("j", "5")
+    assert len(store.sstables) == 2
+    store.compact()
+    assert store.get("e") == ""
+    assert ["e", ""] in store.sstables[0].read_from_disk()
 
 
 def test_compact_keeps_the_newest_value(store):
