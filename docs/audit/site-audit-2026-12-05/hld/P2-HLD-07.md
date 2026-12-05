@@ -4,7 +4,7 @@
 - Round: Phase 2 (Instinct AI)
 - Date: 2026-12-06
 - Phase 1 report: `docs/audit/site-audit-2026-12-05/hld/P1-HLD-07.md`
-- Live site reachable: yes. Fetched `/hld/tools/` on 2026-12-06; the fetch returned no extractable content (CRAWL_EMPTY_CONTENT), consistent with P1's `words_in_main: 20` for a nearly empty page. All other evidence is from `main` source (commit 33493654). Crawl counters such as `h1_count`, `prev_next_links` and `level_badges_shown` were not re-measured; the underlying mechanisms were confirmed in source.
+- Live site reachable: yes. Fetched `/hld/tools/` on 2026-12-06; the fetch returned no extractable content (CRAWL_EMPTY_CONTENT), consistent with P1's `words_in_main: 20` for a nearly empty page. All other evidence is from `main` source (commit 250b3ed4). Crawl counters such as `h1_count`, `prev_next_links` and `level_badges_shown` were not re-measured; the underlying mechanisms were confirmed in source.
 
 ## Finding check
 
