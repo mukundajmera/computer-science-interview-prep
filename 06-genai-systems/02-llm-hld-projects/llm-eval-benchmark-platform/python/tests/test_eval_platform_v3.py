@@ -90,8 +90,8 @@ class TestMeteredJudgeV3(unittest.TestCase):
         self.assertEqual(result.reason, "evaluation cost exceeded budget")
 
     def test_validation_and_defaults(self):
-        for kwargs, text in (({"cost_per_call": 0}, "cost_per_call must be positive"),
-                             ({"budget_usd": 0}, "budget_usd must be positive")):
+        for kwargs, text in (({"cost_per_call": 0}, "cost_per_call must be positive and at most 1000000000000.0"),
+                             ({"budget_usd": 0}, "budget_usd must be positive and at most 1000000000000.0")):
             with self.assertRaises(ValueError) as ctx:
                 ep.MeteredJudge(ep.FakeJudgeModel(), **kwargs)
             self.assertEqual(str(ctx.exception), text)
@@ -120,16 +120,36 @@ class TestMeteredJudgeV3(unittest.TestCase):
             judge.score("p", "x", "x", None)
         self.assertEqual(judge.cost_usd, 0.3)
 
-    def test_non_finite_values_are_rejected(self):
-        for kwargs, text in (({"cost_per_call": float("nan")}, "cost_per_call must be positive"),
-                             ({"cost_per_call": float("inf")}, "cost_per_call must be positive"),
-                             ({"cost_per_call": -0.1}, "cost_per_call must be positive"),
-                             ({"budget_usd": float("nan")}, "budget_usd must be positive"),
-                             ({"budget_usd": float("inf")}, "budget_usd must be positive"),
-                             ({"budget_usd": -1.0}, "budget_usd must be positive")):
-            with self.assertRaises(ValueError) as ctx:
-                ep.MeteredJudge(ep.FakeJudgeModel(), **kwargs)
-            self.assertEqual(str(ctx.exception), text)
+    def test_non_finite_and_out_of_range_values_are_rejected(self):
+        for name in ("cost_per_call", "budget_usd"):
+            text = "%s must be positive and at most 1000000000000.0" % name
+            for bad in (float("nan"), float("inf"), -0.1, 0, 1e305, 1e308, 1.0000001e12):
+                with self.assertRaises(ValueError) as ctx:
+                    ep.MeteredJudge(ep.FakeJudgeModel(), **{name: bad})
+                self.assertEqual(text, str(ctx.exception))
+        judge = ep.MeteredJudge(ep.FakeJudgeModel(), cost_per_call=1e12, budget_usd=1e12)
+        judge.score("p", "x", "x", None)  # the upper bound itself is allowed, no overflow
+        self.assertEqual(1, judge.calls)
+
+    def test_a_fee_above_the_budget_is_refused_on_the_first_call(self):
+        judge = metered(cost=3e-6, budget=2e-6)
+        with self.assertRaises(ep.PlatformError) as ctx:
+            judge.score("p", "x", "x", None)
+        self.assertEqual("evaluation budget exhausted", str(ctx.exception))
+        self.assertEqual(judge.calls, 0)
+
+    def test_micro_dollar_scale_allows_exactly_three_one_micro_fee_calls(self):
+        judge = metered(cost=1e-6, budget=3e-6)
+        for _ in range(3):
+            judge.score("p", "x", "x", None)
+        self.assertEqual((judge.calls, judge.cost_usd), (3, 3e-6))
+        with self.assertRaises(ep.PlatformError):
+            judge.score("p", "x", "x", None)
+        judge = metered(cost=4e-6, budget=1e-5)  # below 1e-5: two calls fit, the third does not
+        judge.score("p", "x", "x", None)
+        judge.score("p", "x", "x", None)
+        with self.assertRaises(ep.PlatformError):
+            judge.score("p", "x", "x", None)
 
     def test_the_gate_cost_is_the_metered_cost_not_the_call_count_or_budget(self):
         judge = metered(cost=0.25, budget=2.0)

@@ -31,7 +31,6 @@ Judge calibration is v2 and is not part of this version.
 """
 
 import hashlib
-import math
 import random
 import re
 from abc import ABC, abstractmethod
@@ -345,6 +344,7 @@ def evaluate_quality_gate(cost_usd: float, confidence_score: float,
 
 MICRO_DIGITS = 6
 MICRO = 10 ** MICRO_DIGITS
+MAX_METERED_USD = 1e12  # keeps cost * MICRO far from float overflow; NaN fails the check
 
 
 # --- Cost metering around a judge (DESIGN 6: evaluation costs and limits) ----
@@ -353,16 +353,16 @@ MICRO = 10 ** MICRO_DIGITS
 class MeteredJudge(JudgeModel):
     """Wraps a judge, charging a flat fee per call and refusing calls over budget.
 
-    Costs are compared in whole micro-dollars; cost_per_call and budget_usd
-    must be finite and positive. Fees finer than a micro-dollar are not
-    modelled."""
+    Costs are compared in whole micro-dollars. cost_per_call and budget_usd
+    must be positive and at most 1e12; NaN, infinity and huge values raise
+    ValueError. Fees finer than a micro-dollar are not modelled."""
 
     def __init__(self, judge: JudgeModel, cost_per_call: float = 0.01,
                  budget_usd: float = MAX_COST_USD):
-        if not (math.isfinite(cost_per_call) and cost_per_call > 0):
-            raise ValueError("cost_per_call must be positive")
-        if not (math.isfinite(budget_usd) and budget_usd > 0):
-            raise ValueError("budget_usd must be positive")
+        if not 0 < cost_per_call <= MAX_METERED_USD:
+            raise ValueError("cost_per_call must be positive and at most %s" % MAX_METERED_USD)
+        if not 0 < budget_usd <= MAX_METERED_USD:
+            raise ValueError("budget_usd must be positive and at most %s" % MAX_METERED_USD)
         self._judge = judge
         self.cost_per_call = cost_per_call
         self.budget_usd = budget_usd
