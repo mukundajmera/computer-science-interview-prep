@@ -394,7 +394,13 @@ Status meanings:
 | `03-hld-concepts/sql-fundamentals/python/v3-optimized/transactional_engine.py` | tested | Same-language test suite present. |
 | `03-hld-concepts/sql-vs-nosql/java/v1-simple/Demo.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/sql-vs-nosql/java/v1-simple/StoreSelector.java` | tested | Same-language test suite present. |
+| `03-hld-concepts/sql-vs-nosql/java/v2-extended/Demo.java` | tested | Same-language test suite present. |
+| `03-hld-concepts/sql-vs-nosql/java/v2-extended/RankedStoreSelector.java` | tested | Same-language test suite present. |
+| `03-hld-concepts/sql-vs-nosql/java/v3-optimized/CapacityPlanner.java` | tested | Same-language test suite present. |
+| `03-hld-concepts/sql-vs-nosql/java/v3-optimized/Demo.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/sql-vs-nosql/python/v1-simple/store_selector.py` | tested | Same-language test suite present. |
+| `03-hld-concepts/sql-vs-nosql/python/v2-extended/ranked_store_selector.py` | tested | Same-language test suite present. |
+| `03-hld-concepts/sql-vs-nosql/python/v3-optimized/capacity_planner.py` | tested | Same-language test suite present. |
 | `03-hld-concepts/storage-engine-internals/java/src/main/java/storage/MiniLsmEngine.java` | illustrative-only | No same-language test suite present. |
 | `03-hld-concepts/storage-engine-internals/java/src/test/java/storage/MiniLsmEngineTest.java` | illustrative-only | No same-language test suite present. |
 | `03-hld-concepts/storage-engine-internals/python/storage/mini_lsm_engine.py` | tested | Same-language test suite present. |
