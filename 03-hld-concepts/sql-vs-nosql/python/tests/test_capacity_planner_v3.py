@@ -102,3 +102,15 @@ def test_headroom_of_one_percent_is_allowed():
     p = plan_relational(Load(0, 1, 1), NodeLimits(100, 100, 100), headroom_percent=1)
     assert p == Plan(1, 0, "single relational node")
     assert plan_relational(Load(0, 2, 0), NodeLimits(100, 100, 100), headroom_percent=1).shards == 2
+
+
+def test_write_and_storage_limits_are_not_swapped():
+    limits = NodeLimits(10000, 100, 1000)
+    assert plan_relational(Load(0, 0, 500), limits, headroom_percent=100).shards == 1
+    assert plan_relational(Load(0, 500, 0), limits, headroom_percent=100).shards == 5
+
+
+@pytest.mark.parametrize("limits", [(1, 100, 100), (100, 1, 100), (100, 100, 1)])
+def test_any_single_zero_usable_limit_is_rejected(limits):
+    with pytest.raises(ValueError, match="node limits leave no usable capacity"):
+        plan_relational(Load(1, 1, 1), NodeLimits(*limits), headroom_percent=50)

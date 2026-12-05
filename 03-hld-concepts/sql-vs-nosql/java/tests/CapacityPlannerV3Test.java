@@ -112,4 +112,22 @@ public class CapacityPlannerV3Test {
         check(planner.planRelational(new CapacityPlanner.Load(0, 1, 1), l, 1), 1, 0, "single relational node");
         assertEquals(2, planner.planRelational(new CapacityPlanner.Load(0, 2, 0), l, 1).shards);
     }
+
+    @Test
+    public void writeAndStorageLimitsAreNotSwapped() {
+        CapacityPlanner.NodeLimits l = new CapacityPlanner.NodeLimits(10000, 100, 1000);
+        assertEquals(1, planner.planRelational(new CapacityPlanner.Load(0, 0, 500), l, 100).shards);
+        assertEquals(5, planner.planRelational(new CapacityPlanner.Load(0, 500, 0), l, 100).shards);
+    }
+
+    @Test
+    public void anySingleZeroUsableLimitIsRejected() {
+        CapacityPlanner.Load one = new CapacityPlanner.Load(1, 1, 1);
+        long[][] cases = {{1, 100, 100}, {100, 1, 100}, {100, 100, 1}};
+        for (long[] c : cases) {
+            Exception e = assertThrows(IllegalArgumentException.class,
+                    () -> planner.planRelational(one, new CapacityPlanner.NodeLimits(c[0], c[1], c[2]), 50));
+            assertEquals("node limits leave no usable capacity", e.getMessage());
+        }
+    }
 }
