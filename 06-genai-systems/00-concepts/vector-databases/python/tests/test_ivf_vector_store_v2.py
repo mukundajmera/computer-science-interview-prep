@@ -117,3 +117,40 @@ def test_validation():
         store.search([1.0, 1.0], nprobe=3)
     with pytest.raises(ValueError, match="nprobe must be between 1 and nlist"):
         store.search([1.0, 1.0], nprobe=0)
+
+
+def test_filters_with_several_keys_must_all_match():
+    store = IVFVectorStore(dimension=1, nlist=1)
+    store.add("a", [0.0], {"g": 1, "h": 0})
+    store.add("b", [1.0], {"g": 1, "h": 1})
+    assert [r[0] for r in store.search([0.0], filters={"g": 1, "h": 1})] == ["b"]
+    assert [r[0] for r in store.search_exact([0.0], filters={"g": 1, "h": 1})] == ["b"]
+    assert [r[0] for r in store.search([0.0], filters={"g": 1})] == ["a", "b"]
+
+
+def test_delete_uses_the_slot_the_vector_was_stored_in():
+    store = IVFVectorStore(dimension=1, nlist=2)
+    assert [store.add("a", [0.0]), store.add("b", [10.0]), store.add("c", [11.0])] == [0, 1, 1]
+    assert store.delete("c") is True
+    assert store.list_sizes() == [1, 1]
+    assert "c" not in [r[0] for r in store.search([11.0], top_k=5, nprobe=2)]
+    assert [r[0] for r in store.search_exact([11.0], top_k=5)] == ["b", "a"]
+
+
+def test_metadata_is_copied_on_add_and_returned_as_stored():
+    store = IVFVectorStore(dimension=1, nlist=1)
+    meta = {"k": "v"}
+    store.add("a", [0.0], meta)
+    meta["k"] = "changed"
+    assert store.search([0.0])[0][2] == {"k": "v"}
+    assert store.search_exact([0.0])[0][2] == {"k": "v"}
+
+
+def test_defaults_are_four_lists_one_probe_and_five_results():
+    store = IVFVectorStore(dimension=1)
+    assert (store.nlist, store.nprobe) == (4, 1)
+    one = IVFVectorStore(dimension=1, nlist=1)
+    for i in range(7):
+        one.add("v%d" % i, [float(i)])
+    assert [r[0] for r in one.search([0.0])] == ["v0", "v1", "v2", "v3", "v4"]
+    assert [r[0] for r in one.search_exact([0.0])] == ["v0", "v1", "v2", "v3", "v4"]

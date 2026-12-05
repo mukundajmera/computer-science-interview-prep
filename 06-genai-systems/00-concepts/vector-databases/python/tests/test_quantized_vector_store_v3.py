@@ -109,3 +109,52 @@ def test_validation():
         s.search([1.0])
     with pytest.raises(ValueError, match="top_k must be at least 1"):
         s.search([1.0, 1.0], top_k=0)
+
+
+def test_the_code_stage_alone_finds_the_nearest_when_codes_are_fine_enough():
+    s = QuantizedVectorStore(1, rerank_factor=1)  # default range -1..1
+    s.add("a", [-0.9])
+    s.add("b", [0.0])
+    s.add("c", [0.9])
+    best = s.search([0.05], top_k=1)
+    assert best[0][0] == "b"
+    assert best[0][1] == pytest.approx(0.0025)
+    assert s.last_reranked == 1
+
+
+def test_returned_metadata_is_the_stored_copy():
+    s = _unit()
+    meta = {"k": "v"}
+    s.add("a", [1.0], meta)
+    meta["k"] = "changed"
+    assert s.search([1.0])[0][2] == {"k": "v"}
+
+
+def test_defaults_range_rerank_factor_and_top_k():
+    s = QuantizedVectorStore(1)
+    assert s.lo == -1.0
+    assert s.step == pytest.approx(2.0 / 255)
+    assert s.rerank_factor == 4
+    for i in range(30):
+        s.add("v%02d" % i, [i / 100.0])
+    assert [r[0] for r in s.search([0.0])] == ["v00", "v01", "v02", "v03", "v04"]
+    assert s.last_reranked == 20
+
+
+def test_equal_distances_break_ties_on_id_in_both_stages():
+    s = _unit(rerank_factor=1)
+    s.add("z", [5.0])
+    s.add("a", [5.0])
+    assert [r[0] for r in s.search([5.0], top_k=1)] == ["a"]
+    s2 = _unit(rerank_factor=2)
+    s2.add("z", [5.0])
+    s2.add("a", [5.0])
+    assert [r[0] for r in s2.search([5.0], top_k=2)] == ["a", "z"]
+
+
+def test_filters_with_several_keys_must_all_match():
+    s = _unit()
+    s.add("a", [0.0], {"g": 1, "h": 0})
+    s.add("b", [1.0], {"g": 1, "h": 1})
+    assert [r[0] for r in s.search([0.0], filters={"g": 1, "h": 1})] == ["b"]
+    assert [r[0] for r in s.search([0.0], filters={"g": 1})] == ["a", "b"]
