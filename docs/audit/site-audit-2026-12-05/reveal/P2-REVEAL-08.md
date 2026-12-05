@@ -14,7 +14,7 @@ Verdict tally: 17 CONFIRMED, 0 NOT SUPPORTED, 0 CANNOT TELL. 17 findings in all.
 |---|---|---|
 | P1-REVEAL-08-F01 | CONFIRMED | `solutions/hld-social-post-search.md` is 151 words (P1's crawl: 148) of clarify/capacity/API/architecture instructions with no actual answer content, consistent with the cited 8-36 range. |
 | P1-REVEAL-08-F02 | CONFIRMED | `solutions/hld-web-crawler.md` is 101 words (P1's crawl: 93) of generic bullets with no crawler-specific frontier/politeness/dedup design, consistent with the cited 7-26 range. |
-| P1-REVEAL-08-F03 | CONFIRMED | `solutions/lld-ad-click-aggregator.md` is 24 words (P1's crawl: 35) and line 5 points to the STRONG-ANSWER.md on GitHub (verified: "To view the complete coach answer, see the [Strong Answer](../02-lld-projects/ad-...)"). |
+| P1-REVEAL-08-F03 | CONFIRMED | `solutions/lld-ad-click-aggregator.md` is 24 words (P1's crawl: 35) and line 5 points to the STRONG-ANSWER.md on GitHub (verified: the text "To view the complete coach answer, see the Strong Answer" links to `../02-lld-projects/ad-click-aggregator/STRONG-ANSWER.md`). |
 | P1-REVEAL-08-F04 | CONFIRMED | `solutions/lld-amazon-locker.md` is 850 words (P1's crawl: 773) and line 11 links the canonical STRONG-ANSWER.md on GitHub (verified). |
 | P1-REVEAL-08-F05 | CONFIRMED | `solutions/lld-atm-system.md` is 153 words (P1's crawl: 154) and line 14 links the ATM System STRONG-ANSWER.md on GitHub (verified). |
 | P1-REVEAL-08-F06 | CONFIRMED | `reveal/solution/[type]/[slug]/page.tsx:31-36` renders only the article + MarkdownRenderer (verified; P1 cited 33-37, same return block), no PrevNext. Crawl `prev_next_links` not re-measured. |
