@@ -137,3 +137,69 @@ def test_and_search_with_a_missing_term_is_empty_wherever_the_term_sits():
         assert eng.search("a zzz", operator="AND", scoring=scoring) == []
         assert eng.search("a zzz b", operator="AND", scoring=scoring) == []
         assert eng.search("zzz a", operator="AND", scoring=scoring) == []
+
+
+def test_custom_k1_changes_the_scores():
+    idf = math.log(1.6)
+    # k1 = 0: the term frequency part is 1 whatever tf is, so the score is just idf.
+    flat = dict(_engine(k1=0.0).search("a", scoring="bm25"))
+    assert flat[1] == pytest.approx(idf)
+    assert flat[2] == pytest.approx(idf)
+    # k1 = 2: doc 1 (norm 1) -> idf * 3 / 3; doc 2 (tf 2, norm 0.625) -> idf * 6 / 3.25.
+    two = dict(_engine(k1=2.0).search("a", scoring="bm25"))
+    assert two[1] == pytest.approx(idf)
+    assert two[2] == pytest.approx(idf * 6 / 3.25)
+
+
+def test_absent_query_term_contributes_zero_even_when_k1_is_zero():
+    # Doc 1 lacks "x" (only doc 3 has it). With k1 = 0 the unguarded formula divides 0 by 0.
+    eng = _engine(k1=0.0)
+    scores = dict(eng.search("a x", scoring="bm25"))
+    assert scores[1] == pytest.approx(math.log(1.6))
+    assert scores[2] == pytest.approx(math.log(1.6))
+    assert scores[3] == pytest.approx(math.log(1 + (3 - 1 + 0.5) / (1 + 0.5)))
+
+
+def test_average_length_is_computed_from_the_corpus():
+    eng = InvertedIndexSearch()
+    eng.add_document(1, "a")
+    eng.add_document(2, "b b")
+    # Lengths 1 and 2, average 1.5. N=2, df=1: idf = ln(1 + 1.5 / 1.5) = ln 2.
+    # Doc 1: tf=1, norm = 0.25 + 0.75 * (1 / 1.5) = 0.75 -> ln2 * 2.2 / (1 + 1.2 * 0.75).
+    results = eng.search("a", scoring="bm25")
+    assert results[0][1] == pytest.approx(math.log(2) * 2.2 / 1.9)
+
+
+def test_lowercase_and_operator_works_with_bm25():
+    eng = _engine()
+    eng.add_document(4, "b b b")
+    assert eng.search("a b", operator="and", scoring="bm25") == eng.search("a b", operator="AND", scoring="bm25")
+    assert [d for d, _ in eng.search("a b", operator="and", scoring="bm25")] == [1]
+
+
+def test_tfidf_or_scores_a_document_missing_one_query_term():
+    eng = InvertedIndexSearch()
+    eng.add_document(1, "a b")
+    eng.add_document(2, "a c")
+    # N=2: idf(a) = ln(3/3) + 1 = 1, idf(b) = ln(3/2) + 1.
+    scores = dict(eng.search("b a"))
+    assert scores[1] == pytest.approx(0.5 * 1.0 + 0.5 * (math.log(1.5) + 1.0))
+    assert scores[2] == pytest.approx(0.5 * 1.0)
+
+
+def test_results_are_ordered_by_descending_score_with_ids_out_of_order():
+    eng = InvertedIndexSearch()
+    eng.add_document(1, "a b b b")
+    eng.add_document(2, "a b b b b b")
+    eng.add_document(3, "a")
+    for scoring in ("tfidf", "bm25"):
+        assert [d for d, _ in eng.search("a", scoring=scoring)] == [3, 1, 2]
+
+
+def test_lower_scoring_document_with_a_smaller_id_sorts_after_the_better_one():
+    eng = InvertedIndexSearch()
+    eng.add_document(17, "a")
+    eng.add_document(2, "a b b b b")
+    eng.add_document(3, "a b b b b b b b")
+    for scoring in ("tfidf", "bm25"):
+        assert [d for d, _ in eng.search("a", scoring=scoring)] == [17, 2, 3]

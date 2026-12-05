@@ -184,4 +184,99 @@ public class InvertedIndexSearchV2Test {
             assertTrue(eng.search("zzz a", "AND", scoring).isEmpty());
         }
     }
+
+    private double score(List<InvertedIndexSearch.SearchResult> r, int docId) {
+        for (InvertedIndexSearch.SearchResult x : r) {
+            if (x.docId == docId) {
+                return x.score;
+            }
+        }
+        return Double.NaN;
+    }
+
+    @Test
+    public void testCustomK1ChangesTheScores() {
+        double idf = Math.log(1.6);
+        List<InvertedIndexSearch.SearchResult> flat = engine(0.0, 0.75).search("a", "OR", "bm25");
+        assertEquals(idf, score(flat, 1), EPS);
+        assertEquals(idf, score(flat, 2), EPS);
+        List<InvertedIndexSearch.SearchResult> two = engine(2.0, 0.75).search("a", "OR", "bm25");
+        assertEquals(idf, score(two, 1), EPS);
+        assertEquals(idf * 6 / 3.25, score(two, 2), EPS);
+    }
+
+    @Test
+    public void testAbsentQueryTermContributesZeroEvenWhenK1IsZero() {
+        List<InvertedIndexSearch.SearchResult> r = engine(0.0, 0.75).search("a x", "OR", "bm25");
+        assertEquals(Math.log(1.6), score(r, 1), EPS);
+        assertEquals(Math.log(1.6), score(r, 2), EPS);
+        assertEquals(Math.log(1 + (3 - 1 + 0.5) / (1 + 0.5)), score(r, 3), EPS);
+    }
+
+    @Test
+    public void testAverageLengthIsComputedFromTheCorpusWithoutIntegerDivision() {
+        InvertedIndexSearch eng = new InvertedIndexSearch();
+        eng.addDocument(1, "a");
+        eng.addDocument(2, "b b");
+        List<InvertedIndexSearch.SearchResult> r = eng.search("a", "OR", "bm25");
+        assertEquals(Math.log(2) * 2.2 / 1.9, r.get(0).score, EPS);
+    }
+
+    @Test
+    public void testDefaultConstructorUsesK1Of1Point2AndBOfPoint75() {
+        InvertedIndexSearch eng = new InvertedIndexSearch();
+        eng.addDocument(1, "a b c d");
+        eng.addDocument(2, "a a");
+        eng.addDocument(3, "x y z w v u");
+        List<InvertedIndexSearch.SearchResult> r = eng.search("a", "OR", "bm25");
+        assertEquals(Math.log(1.6), score(r, 1), EPS);
+        assertEquals(1.6 * Math.log(1.6), score(r, 2), EPS);
+    }
+
+    @Test
+    public void testLowercaseAndOperatorWorksWithBm25() {
+        InvertedIndexSearch eng = engine();
+        eng.addDocument(4, "b b b");
+        List<InvertedIndexSearch.SearchResult> r = eng.search("a b", "and", "bm25");
+        assertEquals(1, r.size());
+        assertEquals(1, r.get(0).docId);
+    }
+
+    @Test
+    public void testTfidfOrScoresADocumentMissingOneQueryTerm() {
+        InvertedIndexSearch eng = new InvertedIndexSearch();
+        eng.addDocument(1, "a b");
+        eng.addDocument(2, "a c");
+        List<InvertedIndexSearch.SearchResult> r = eng.search("b a", "OR");
+        assertEquals(0.5 * 1.0 + 0.5 * (Math.log(1.5) + 1.0), score(r, 1), EPS);
+        assertEquals(0.5 * 1.0, score(r, 2), EPS);
+    }
+
+    @Test
+    public void testResultsAreOrderedByDescendingScoreWithIdsOutOfOrder() {
+        InvertedIndexSearch eng = new InvertedIndexSearch();
+        eng.addDocument(1, "a b b b");
+        eng.addDocument(2, "a b b b b b");
+        eng.addDocument(3, "a");
+        for (String scoring : new String[]{"tfidf", "bm25"}) {
+            List<InvertedIndexSearch.SearchResult> r = eng.search("a", "OR", scoring);
+            assertEquals(3, r.get(0).docId);
+            assertEquals(1, r.get(1).docId);
+            assertEquals(2, r.get(2).docId);
+        }
+    }
+
+    @Test
+    public void testLowerScoringDocumentWithASmallerIdSortsAfterTheBetterOne() {
+        InvertedIndexSearch eng = new InvertedIndexSearch();
+        eng.addDocument(17, "a");
+        eng.addDocument(2, "a b b b b");
+        eng.addDocument(3, "a b b b b b b b");
+        for (String scoring : new String[]{"tfidf", "bm25"}) {
+            List<InvertedIndexSearch.SearchResult> r = eng.search("a", "OR", scoring);
+            assertEquals(17, r.get(0).docId);
+            assertEquals(2, r.get(1).docId);
+            assertEquals(3, r.get(2).docId);
+        }
+    }
 }
