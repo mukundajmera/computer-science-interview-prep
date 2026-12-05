@@ -1,4 +1,4 @@
-"""Tumbling-window sums with checkpoints and replay-safe, effectively-once results."""
+"""Tumbling-window sums with checkpoints and per-window event-id dedup."""
 
 import copy
 from dataclasses import dataclass
@@ -19,6 +19,9 @@ class CheckpointedAggregator:
     `snapshot()` copies the window state, the watermark and the ids of events already counted.
     After a crash, `restore()` that snapshot and replay the source from the snapshot position:
     events whose id was already counted are ignored, so each event affects a window once.
+    This gives the same totals as a run with no crash only when no watermark advance happens between the
+    snapshot and the replay: restore() rewinds the watermark, and the late check runs before the dedup check,
+    so replayed events can be classified differently from the first time.
     Ids are kept only while some window that holds them is open.
     """
 

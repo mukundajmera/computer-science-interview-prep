@@ -123,3 +123,45 @@ def test_fuzz_random_crash_points_never_change_the_totals():
         for e in events[rng.randint(0, k):]:
             r.process_event(*e)
         assert r.advance_watermark(1000) == want
+
+
+def test_negative_timestamp_uses_floor_for_the_window_start():
+    a = CheckpointedAggregator(10)
+    assert a.process_event("a", -1, 1) == "counted"
+    assert a.advance_watermark(0) == [WindowTotal(-10, 0, 1, 1.0)]
+
+
+def test_closed_windows_come_out_in_start_order():
+    a = CheckpointedAggregator(10)
+    a.process_event("a", 15, 1)
+    a.process_event("b", 5, 1)
+    assert a.advance_watermark(100) == [WindowTotal(0, 10, 1, 1.0), WindowTotal(10, 20, 1, 1.0)]
+
+
+def test_window_size_one_is_accepted():
+    a = CheckpointedAggregator(1)
+    a.process_event("a", 3, 2)
+    assert a.advance_watermark(4) == [WindowTotal(3, 4, 1, 2.0)]
+
+
+def test_known_limit_restore_rewinds_the_watermark_so_replay_can_differ_from_a_clean_run():
+    # Clean run: the watermark reaches 7 before e7 (ts 3) arrives, so that copy is late; the copy at ts 9 counts.
+    clean = CheckpointedAggregator(10)
+    clean.process_event("e0", 1, 1)
+    clean.process_event("e4", 22, 1)
+    clean.advance_watermark(7)
+    assert clean.process_event("e7", 3, 5) == "late"
+    assert clean.process_event("e7", 9, 2) == "counted"
+    assert clean.advance_watermark(100) == [WindowTotal(0, 10, 2, 3.0), WindowTotal(20, 30, 1, 1.0)]
+    # Crash run: snapshot after e0, advance the watermark, crash, restore, replay from e4.
+    crashed = CheckpointedAggregator(10)
+    crashed.process_event("e0", 1, 1)
+    snap = crashed.snapshot()
+    crashed.process_event("e4", 22, 1)
+    crashed.advance_watermark(7)
+    crashed.restore(snap)
+    assert crashed.watermark is None
+    assert crashed.process_event("e4", 22, 1) == "counted"
+    assert crashed.process_event("e7", 3, 5) == "counted"  # no longer late, because the watermark was rewound
+    assert crashed.process_event("e7", 9, 2) == "duplicate"
+    assert crashed.advance_watermark(100) == [WindowTotal(0, 10, 2, 6.0), WindowTotal(20, 30, 1, 1.0)]

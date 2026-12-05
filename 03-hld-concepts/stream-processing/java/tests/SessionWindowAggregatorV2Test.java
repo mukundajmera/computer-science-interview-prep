@@ -176,4 +176,29 @@ public class SessionWindowAggregatorV2Test {
         assertEquals(1, second.size());
         assertResult(second.get(0), "u", 20, 25, 1, 1.0);
     }
+
+    @Test
+    public void sameStartResultsAreOrderedByKey() {
+        SessionWindowAggregator a = new SessionWindowAggregator(5);
+        a.processEvent("bb", 1);
+        a.processEvent("aa", 1);
+        List<SessionWindowAggregator.SessionResult> out = a.advanceWatermark(100);
+        assertEquals(2, out.size());
+        assertResult(out.get(0), "aa", 1, 6, 1, 1.0);
+        assertResult(out.get(1), "bb", 1, 6, 1, 1.0);
+    }
+
+    @Test
+    public void negativeTimestampBeforeAnyWatermarkIsAccepted() {
+        SessionWindowAggregator a = new SessionWindowAggregator(5);
+        assertTrue(a.processEvent("u", -3));
+        assertResult(a.advanceWatermark(100).get(0), "u", -3, 2, 1, 1.0);
+    }
+
+    @Test
+    public void gapOfOneIsAccepted() {
+        SessionWindowAggregator a = new SessionWindowAggregator(1);
+        a.processEvent("u", 4);
+        assertResult(a.advanceWatermark(5).get(0), "u", 4, 5, 1, 1.0);
+    }
 }

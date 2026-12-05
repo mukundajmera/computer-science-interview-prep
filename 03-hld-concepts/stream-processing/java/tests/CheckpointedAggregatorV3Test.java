@@ -172,4 +172,51 @@ public class CheckpointedAggregatorV3Test {
             }
         }
     }
+
+    @Test
+    public void closedWindowsComeOutInStartOrder() {
+        CheckpointedAggregator a = new CheckpointedAggregator(10);
+        a.processEvent("a", 15, 1);
+        a.processEvent("b", 5, 1);
+        List<CheckpointedAggregator.WindowTotal> out = a.advanceWatermark(100);
+        assertEquals(2, out.size());
+        assertTotal(out.get(0), 0, 10, 1, 1.0);
+        assertTotal(out.get(1), 10, 20, 1, 1.0);
+    }
+
+    @Test
+    public void windowSizeOneIsAccepted() {
+        CheckpointedAggregator a = new CheckpointedAggregator(1);
+        a.processEvent("a", 3, 2);
+        assertTotal(a.advanceWatermark(4).get(0), 3, 4, 1, 2.0);
+    }
+
+    @Test
+    public void knownLimitRestoreRewindsTheWatermarkSoReplayCanDifferFromACleanRun() {
+        CheckpointedAggregator clean = new CheckpointedAggregator(10);
+        clean.processEvent("e0", 1, 1);
+        clean.processEvent("e4", 22, 1);
+        clean.advanceWatermark(7);
+        assertEquals("late", clean.processEvent("e7", 3, 5));
+        assertEquals("counted", clean.processEvent("e7", 9, 2));
+        List<CheckpointedAggregator.WindowTotal> want = clean.advanceWatermark(100);
+        assertEquals(2, want.size());
+        assertTotal(want.get(0), 0, 10, 2, 3.0);
+        assertTotal(want.get(1), 20, 30, 1, 1.0);
+
+        CheckpointedAggregator crashed = new CheckpointedAggregator(10);
+        crashed.processEvent("e0", 1, 1);
+        CheckpointedAggregator.Snapshot snap = crashed.snapshot();
+        crashed.processEvent("e4", 22, 1);
+        crashed.advanceWatermark(7);
+        crashed.restore(snap);
+        assertNull(crashed.getWatermark());
+        assertEquals("counted", crashed.processEvent("e4", 22, 1));
+        assertEquals("counted", crashed.processEvent("e7", 3, 5));
+        assertEquals("duplicate", crashed.processEvent("e7", 9, 2));
+        List<CheckpointedAggregator.WindowTotal> got = crashed.advanceWatermark(100);
+        assertEquals(2, got.size());
+        assertTotal(got.get(0), 0, 10, 2, 6.0);
+        assertTotal(got.get(1), 20, 30, 1, 1.0);
+    }
 }

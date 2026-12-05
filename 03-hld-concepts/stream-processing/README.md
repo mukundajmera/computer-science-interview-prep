@@ -10,7 +10,7 @@ The windowing code in `java/` and `python/` has one folder per version, and each
 |---------|--------|--------------|
 | v1 | `v1-simple` | Sliding windows over event time with a watermark and allowed lateness. |
 | v2 | `v2-extended` | Session windows per key. A session grows while events arrive within the gap, sessions that overlap merge, and a session closes when the watermark passes its end plus lateness. |
-| v3 | `v3-optimized` | Tumbling windows with checkpoints. `snapshot()` and `restore()` save the state, and event ids are deduplicated per window, so replaying the source after a crash gives the same totals. |
+| v3 | `v3-optimized` | Tumbling windows with checkpoints. `snapshot()` and `restore()` save the state, and event ids are deduplicated per window, so replaying the source after a crash gives the same totals when no watermark advance happens between the snapshot and the replay. |
 
 ## Run
 

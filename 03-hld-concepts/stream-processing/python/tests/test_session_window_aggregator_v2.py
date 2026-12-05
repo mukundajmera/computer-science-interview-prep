@@ -135,3 +135,15 @@ def test_partial_close_keeps_the_open_session_and_does_not_re_emit_closed_ones()
     assert a.advance_watermark(10) == [SessionResult("u", 1, 6, 1, 1.0)]
     assert a.open_session_count() == 1
     assert a.advance_watermark(30) == [SessionResult("u", 20, 25, 1, 1.0)]
+
+
+def test_negative_timestamp_before_any_watermark_is_accepted():
+    a = SessionWindowAggregator(gap=5)
+    assert a.process_event("u", -3) is True
+    assert a.advance_watermark(100) == [SessionResult("u", -3, 2, 1, 1.0)]
+
+
+def test_gap_of_one_is_accepted():
+    a = SessionWindowAggregator(gap=1)
+    a.process_event("u", 4)
+    assert a.advance_watermark(5) == [SessionResult("u", 4, 5, 1, 1.0)]
