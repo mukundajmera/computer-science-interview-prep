@@ -4,7 +4,7 @@
 - Round: Phase 2 (Instinct AI)
 - Date: 2026-12-06
 - Phase 1 report: `docs/audit/site-audit-2026-12-05/hld/P1-HLD-01.md`
-- Live site reachable: yes. Fetched `/hld/api-gateway/` on 2026-12-06; it corroborates F08 (title tag and wrapper `<h1>` read `Api Gateway` while the source document's heading is `# API Gateway`). All other evidence is from `main` source (commit d76d63de). Crawl counters such as `h1_count`, `prev_next_links` and `words_in_main` were not re-measured with a browser; the underlying mechanisms were confirmed in source.
+- Live site reachable: yes. Fetched `/hld/api-gateway/` on 2026-12-06; it corroborates F08 (title tag and wrapper `<h1>` read `Api Gateway` while the source document's heading is `# API Gateway`). All other evidence is from `main` source (commit 9c370513). Crawl counters such as `h1_count`, `prev_next_links` and `words_in_main` were not re-measured with a browser; the underlying mechanisms were confirmed in source.
 
 ## Finding check
 
