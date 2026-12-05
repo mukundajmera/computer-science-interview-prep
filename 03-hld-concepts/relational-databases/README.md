@@ -28,12 +28,13 @@ Process of organizing data to reduce redundancy:
 
 ## Code versions
 
-The B+Tree index in `java/` and `python/` has one folder per version, and each compiles and runs on its own. Tests live in `java/tests/` and `python/tests/`: v1 is `BPlusTreeIndexTest` / `test_b_plus_tree_index.py`, v2 is `BPlusTreeIndexV2Test` / `test_b_plus_tree_index_v2.py`.
+The B+Tree index in `java/` and `python/` has one folder per version, and each compiles and runs on its own. Tests live in `java/tests/` and `python/tests/`: v1 is `BPlusTreeIndexTest` / `test_b_plus_tree_index.py`, v2 is `BPlusTreeIndexV2Test` / `test_b_plus_tree_index_v2.py`, v3 is `WalIndexV3Test` / `test_wal_index_v3.py`.
 
 | Version | Folder | What it adds |
 |---------|--------|--------------|
 | v1 | `v1-simple` | Insert with node splits, update in place, point search and range scans over linked leaves. |
 | v2 | `v2-extended` | `delete(key)`: borrow from or merge with a sibling leaf, prune empty nodes, relink the leaf chain and collapse the root. Returns `False` (or `false`) for a missing key. v1 splits can leave the tree unevenly deep, so v2 delete works on any shape v1 insert can build. |
+| v3 | `v3-optimized` | `WalIndex`: a write-ahead log. Each put or delete is logged as `lsn|op|key|hex(value)|crc` before the index changes. `checkpoint()` snapshots and truncates the log, and `recover()` replays snapshot plus log, stopping at a torn or out-of-sequence record. It is a small sorted map with a log, not a B+Tree: it teaches the durability path, not the node layout. |
 
 ## Coverage in This Section
 
