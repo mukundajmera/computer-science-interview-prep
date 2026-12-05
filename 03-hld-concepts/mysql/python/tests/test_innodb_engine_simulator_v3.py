@@ -394,3 +394,84 @@ def test_recover_restores_the_committing_transaction_id():
     engine.commit(tx)
     engine.recover()
     assert engine.disk_storage[1].transaction_id == tx
+
+
+def test_recover_does_not_replay_a_rollback_restore_of_committed_data():
+    engine = make_engine()
+    committed(engine, 1, {"val": 1})
+    tx = engine.start_transaction()
+    engine.write(tx, 1, {"val": 9})
+    engine.rollback(tx)  # logs ROLLBACK_RESTORE for the old value
+    engine.recover()
+    assert engine.disk_storage[1].data == {"val": 1}
+
+
+def test_commit_after_rollback_logs_no_commit_record():
+    engine = make_engine()
+    tx = engine.start_transaction()
+    engine.write(tx, 1, {"val": 9})
+    engine.rollback(tx)
+    engine.commit(tx)  # tx is no longer active
+    assert all(e["operation"] != "COMMIT" for e in engine.redo_log.log_entries)
+    engine.recover()
+    assert 1 not in engine.disk_storage
+
+
+def test_double_commit_logs_one_commit_record():
+    engine = make_engine()
+    tx = engine.start_transaction()
+    engine.write(tx, 1, {"val": 1})
+    engine.commit(tx)
+    engine.commit(tx)
+    assert [e["operation"] for e in engine.redo_log.log_entries].count("COMMIT") == 1
+
+
+def test_recover_ignores_writes_logged_after_the_commit():
+    engine = make_engine()
+    tx = engine.start_transaction()
+    engine.write(tx, 1, {"val": 1})
+    engine.commit(tx)
+    engine.write(tx, 2, {"val": 2})  # tx already finished
+    engine.recover()
+    assert 1 in engine.disk_storage and 2 not in engine.disk_storage
+
+
+def test_commit_record_uses_the_sentinel_key():
+    engine = make_engine()
+    tx = engine.start_transaction()
+    engine.commit(tx)
+    entry = engine.redo_log.log_entries[-1]
+    assert entry["operation"] == "COMMIT" and entry["primary_key"] == -1 and entry["data"] == {}
+
+
+def test_recovered_row_does_not_alias_the_log_entry():
+    engine = make_engine()
+    committed(engine, 1, {"val": 1})
+    engine.recover()
+    engine.disk_storage[1].data["val"] = "mutated"
+    write_entry = [e for e in engine.redo_log.log_entries if e["operation"] == "WRITE"][0]
+    assert write_entry["data"] == {"val": 1}
+
+
+def test_recover_handles_a_commit_with_no_writes():
+    engine = make_engine()
+    tx = engine.start_transaction()
+    engine.commit(tx)  # a COMMIT record with no WRITE entries
+    engine.recover()
+    assert engine.disk_storage == {}
+
+
+def test_commit_of_an_unknown_transaction_logs_nothing():
+    engine = make_engine()
+    engine.commit(999)  # never started
+    assert engine.redo_log.log_entries == []
+
+
+def test_second_recover_after_mutating_the_recovered_row_is_unchanged():
+    engine = make_engine()
+    committed(engine, 1, {"v": 1})
+    engine.recover()
+    engine.disk_storage[1].data["v"] = 99
+    engine.recover()
+    assert engine.disk_storage[1].data == {"v": 1}
+    assert engine.redo_log.log_entries[0]["data"] == {"v": 1}

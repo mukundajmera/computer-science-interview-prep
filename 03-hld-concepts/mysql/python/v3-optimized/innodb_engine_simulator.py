@@ -193,9 +193,12 @@ class InnoDBEngineSimulator:
 
     def commit(self, tx_id: int):
         with self.lock_mutex:
-            if tx_id in self.active_transactions:
+            was_active = tx_id in self.active_transactions
+            if was_active:
                 self.active_transactions.remove(tx_id)
-        self.redo_log.append(tx_id, "COMMIT", -1, {})  # v3: commit record, so recovery knows what to replay
+        if was_active:
+            # v3: commit record, only for a live transaction, so recovery knows what to replay
+            self.redo_log.append(tx_id, "COMMIT", -1, {})
         self._release_locks(tx_id)
 
     def rollback(self, tx_id: int):
@@ -219,16 +222,18 @@ class InnoDBEngineSimulator:
             self.buffer_pool.dirty_pages.clear()
 
     def recover(self):
-        # v3 crash recovery: the buffer pool is lost on a crash, so replay the redo log.
-        # Only WRITE entries of transactions with a COMMIT record are applied to disk.
-        committed_tx = set()
+        # v3 crash recovery: the buffer pool is lost on a crash, so replay the redo log in order.
+        # A transaction's WRITE entries are applied to disk when its COMMIT record is reached;
+        # writes of uncommitted or rolled-back transactions, and writes logged after a COMMIT, are skipped.
+        pending = {}
         for entry in self.redo_log.log_entries:
-            if entry["operation"] == "COMMIT":
-                committed_tx.add(entry["tx_id"])
-        for entry in self.redo_log.log_entries:
-            if entry["operation"] == "WRITE" and entry["tx_id"] in committed_tx:
-                row = Row(entry["primary_key"], entry["data"].copy())
-                row.transaction_id = entry["tx_id"]
-                self.disk_storage[entry["primary_key"]] = row
+            tx_id = entry["tx_id"]
+            if entry["operation"] == "WRITE":
+                pending.setdefault(tx_id, []).append(entry)
+            elif entry["operation"] == "COMMIT":
+                for write in pending.pop(tx_id, []):
+                    row = Row(write["primary_key"], write["data"].copy())
+                    row.transaction_id = tx_id
+                    self.disk_storage[write["primary_key"]] = row
         self.buffer_pool.pages.clear()
         self.buffer_pool.dirty_pages.clear()

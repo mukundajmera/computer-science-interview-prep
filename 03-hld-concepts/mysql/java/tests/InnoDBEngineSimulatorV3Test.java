@@ -351,6 +351,7 @@ class InnoDBEngineSimulatorV3Test {
         Thread.currentThread().interrupt();
         try {
             assertEquals(false, acquire.invoke(simulator, waiter, 1, 60000L)); // interrupted wait returns false at once
+            assertTrue(Thread.currentThread().isInterrupted()); // the interrupt flag is restored for the caller
         } finally {
             Thread.interrupted(); // clear the interrupt flag for later tests
         }
@@ -460,5 +461,78 @@ class InnoDBEngineSimulatorV3Test {
         simulator.commit(tx);
         simulator.recover();
         assertEquals(tx, simulator.diskStorage.get(1).transactionId);
+    }
+
+    @Test
+    void testRecoverDoesNotReplayARollbackRestoreOfCommittedData() {
+        committed(1, data("val", 1));
+        int tx = simulator.startTransaction();
+        simulator.write(tx, 1, data("val", 9));
+        simulator.rollback(tx); // logs ROLLBACK_RESTORE for the old value
+        simulator.recover();
+        assertEquals(data("val", 1), simulator.diskStorage.get(1).data);
+    }
+
+    @Test
+    void testCommitAfterRollbackLogsNoCommitRecord() {
+        int tx = simulator.startTransaction();
+        simulator.write(tx, 1, data("val", 9));
+        simulator.rollback(tx);
+        simulator.commit(tx); // tx is no longer active
+        for (Map<String, Object> e : simulator.redoLog.logEntries) {
+            assertNotEquals("COMMIT", e.get("operation"));
+        }
+        simulator.recover();
+        assertFalse(simulator.diskStorage.containsKey(1));
+    }
+
+    @Test
+    void testDoubleCommitLogsOneCommitRecord() {
+        int tx = simulator.startTransaction();
+        simulator.write(tx, 1, data("val", 1));
+        simulator.commit(tx);
+        simulator.commit(tx);
+        int commits = 0;
+        for (Map<String, Object> e : simulator.redoLog.logEntries) {
+            if ("COMMIT".equals(e.get("operation"))) {
+                commits++;
+            }
+        }
+        assertEquals(1, commits);
+    }
+
+    @Test
+    void testRecoverIgnoresWritesLoggedAfterTheCommit() {
+        int tx = simulator.startTransaction();
+        simulator.write(tx, 1, data("val", 1));
+        simulator.commit(tx);
+        simulator.write(tx, 2, data("val", 2)); // tx already finished
+        simulator.recover();
+        assertTrue(simulator.diskStorage.containsKey(1));
+        assertFalse(simulator.diskStorage.containsKey(2));
+    }
+
+    @Test
+    void testCommitRecordUsesTheSentinelKey() {
+        int tx = simulator.startTransaction();
+        simulator.commit(tx);
+        Map<String, Object> entry = simulator.redoLog.logEntries.get(simulator.redoLog.logEntries.size() - 1);
+        assertEquals("COMMIT", entry.get("operation"));
+        assertEquals(-1, entry.get("primary_key"));
+        assertEquals(new HashMap<String, Object>(), entry.get("data"));
+    }
+
+    @Test
+    void testRecoverHandlesACommitWithNoWrites() {
+        int tx = simulator.startTransaction();
+        simulator.commit(tx); // a COMMIT record with no WRITE entries
+        simulator.recover();
+        assertTrue(simulator.diskStorage.isEmpty());
+    }
+
+    @Test
+    void testCommitOfAnUnknownTransactionLogsNothing() {
+        simulator.commit(999); // never started
+        assertTrue(simulator.redoLog.logEntries.isEmpty());
     }
 }

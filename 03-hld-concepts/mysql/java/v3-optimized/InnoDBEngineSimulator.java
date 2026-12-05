@@ -291,13 +291,17 @@ public class InnoDBEngineSimulator {
     }
 
     public void commit(int txId) {
+        boolean wasActive;
         lockMutex.lock();
         try {
-            activeTransactions.remove(txId);
+            wasActive = activeTransactions.remove(txId);
         } finally {
             lockMutex.unlock();
         }
-        redoLog.append(txId, "COMMIT", -1, new HashMap<>()); // v3: commit record, so recovery knows what to replay
+        if (wasActive) {
+            // v3: commit record, only for a live transaction, so recovery knows what to replay
+            redoLog.append(txId, "COMMIT", -1, new HashMap<>());
+        }
         releaseLocks(txId);
     }
 
@@ -333,19 +337,24 @@ public class InnoDBEngineSimulator {
 
     @SuppressWarnings("unchecked")
     public void recover() {
-        // v3 crash recovery: the buffer pool is lost on a crash, so replay the redo log.
-        // Only WRITE entries of transactions with a COMMIT record are applied to disk.
-        Set<Integer> committedTx = new HashSet<>();
+        // v3 crash recovery: the buffer pool is lost on a crash, so replay the redo log in order.
+        // A transaction's WRITE entries are applied to disk when its COMMIT record is reached;
+        // writes of uncommitted or rolled-back transactions, and writes logged after a COMMIT, are skipped.
+        Map<Integer, List<Map<String, Object>>> pending = new HashMap<>();
         for (Map<String, Object> entry : redoLog.logEntries) {
-            if ("COMMIT".equals(entry.get("operation"))) {
-                committedTx.add((Integer) entry.get("tx_id"));
-            }
-        }
-        for (Map<String, Object> entry : redoLog.logEntries) {
-            if ("WRITE".equals(entry.get("operation")) && committedTx.contains(entry.get("tx_id"))) {
-                Row row = new Row((Integer) entry.get("primary_key"), new HashMap<>((Map<String, Object>) entry.get("data")));
-                row.transactionId = (Integer) entry.get("tx_id");
-                diskStorage.put(row.primaryKey, row);
+            Integer txId = (Integer) entry.get("tx_id");
+            if ("WRITE".equals(entry.get("operation"))) {
+                pending.computeIfAbsent(txId, k -> new ArrayList<>()).add(entry);
+            } else if ("COMMIT".equals(entry.get("operation"))) {
+                List<Map<String, Object>> writes = pending.remove(txId);
+                if (writes == null) {
+                    continue;
+                }
+                for (Map<String, Object> write : writes) {
+                    Row row = new Row((Integer) write.get("primary_key"), new HashMap<>((Map<String, Object>) write.get("data")));
+                    row.transactionId = txId;
+                    diskStorage.put(row.primaryKey, row);
+                }
             }
         }
         bufferPool.pages.clear();
