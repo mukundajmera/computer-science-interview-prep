@@ -135,3 +135,61 @@ def test_order_five_leaf_at_exactly_the_minimum_is_not_rebalanced():
     assert _leaf_chain(tree) == [[3, 4], [5, 6, 7, 8]]
     assert tree.delete(8) is True
     assert _leaf_chain(tree) == [[3, 4], [5, 6, 7]]
+
+
+def test_underfull_last_leaf_merges_into_its_left_sibling_and_root_collapses():
+    # Only the left sibling exists for the last leaf, so only it can lend or merge.
+    tree = _build(5, range(5))
+    assert _leaf_chain(tree) == [[0, 1], [2, 3, 4]]
+    assert tree.delete(4) is True
+    assert _leaf_chain(tree) == [[0, 1], [2, 3]]
+    assert tree.root.is_leaf is False
+    assert tree.delete(3) is True
+    assert _leaf_chain(tree) == [[0, 1, 2]]
+    assert tree.root.is_leaf is True
+    assert tree.search(2) == "v2"
+
+
+def test_root_collapses_to_a_leaf_when_deletes_empty_the_tree():
+    tree = _build(4, range(1, 5))
+    assert tree.root.is_leaf is False
+    for k in (1, 2, 3):
+        assert tree.delete(k) is True
+    assert tree.root.is_leaf is True
+    assert tree.delete(4) is True
+    assert tree.root.is_leaf is True
+    assert _leaf_chain(tree) == [[]]
+    assert tree.delete(4) is False
+
+
+def test_insert_same_key_twice_keeps_the_newest_value():
+    tree = _build(4, range(10))
+    tree.insert(5, "new")
+    assert tree.search(5) == "new"
+    assert tree.delete(5) is True
+    assert tree.search(5) is None
+
+
+def test_range_scan_includes_both_boundary_keys():
+    tree = _build(3, range(10))
+    tree.delete(4)
+    assert [k for k, _ in tree.range_scan(0, 9)] == [0, 1, 2, 3, 5, 6, 7, 8, 9]
+    assert [k for k, _ in tree.range_scan(2, 6)] == [2, 3, 5, 6]
+    assert [k for k, _ in tree.range_scan(4, 4)] == []
+
+
+def test_delete_returns_exactly_true_or_false():
+    tree = _build(4, range(5))
+    assert tree.delete(99) is False
+    assert tree.delete(-1) is False
+    assert tree.delete(0) is True
+    assert tree.delete(0) is False
+
+
+def test_internal_delete_helper_returns_exact_booleans():
+    # delete() only uses truthiness, so pin the helper's own contract directly.
+    tree = _build(4, range(10))
+    assert tree._delete_from(tree.root, 99) is False
+    assert tree._delete_from(tree.root, 3) is True
+    leaf = tree._find_leaf(tree.root, 0)
+    assert tree._delete_from(leaf, 12345) is False

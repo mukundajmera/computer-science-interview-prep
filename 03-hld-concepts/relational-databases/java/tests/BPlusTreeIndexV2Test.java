@@ -182,4 +182,79 @@ public class BPlusTreeIndexV2Test {
         assertTrue(tree.delete(8));
         assertEquals(shape(new Integer[]{3, 4}, new Integer[]{5, 6, 7}), tree.leafKeys());
     }
+
+    @Test
+    public void testUnderfullLastLeafMergesIntoItsLeftSiblingAndRootCollapses() {
+        BPlusTreeIndex<Integer, String> tree = build(5, range(0, 5));
+        assertEquals(shape(new Integer[]{0, 1}, new Integer[]{2, 3, 4}), tree.leafKeys());
+        assertTrue(tree.delete(4));
+        assertEquals(shape(new Integer[]{0, 1}, new Integer[]{2, 3}), tree.leafKeys());
+        assertTrue(tree.delete(3));
+        assertEquals(shape(new Integer[]{0, 1, 2}), tree.leafKeys());
+        assertEquals("v2", tree.search(2));
+    }
+
+    @Test
+    public void testRootCollapsesToALeafWhenDeletesEmptyTheTree() {
+        BPlusTreeIndex<Integer, String> tree = build(4, range(1, 5));
+        assertEquals(2, tree.leafKeys().size());
+        for (int k = 1; k <= 3; k++) {
+            assertTrue(tree.delete(k));
+        }
+        assertEquals(shape(new Integer[]{4}), tree.leafKeys());
+        assertTrue(tree.delete(4));
+        assertEquals(1, tree.leafKeys().size());
+        assertTrue(tree.leafKeys().get(0).isEmpty());
+        assertFalse(tree.delete(4));
+    }
+
+    @Test
+    public void testInsertSameKeyTwiceKeepsTheNewestValue() {
+        BPlusTreeIndex<Integer, String> tree = build(4, range(0, 10));
+        tree.insert(5, "new");
+        assertEquals("new", tree.search(5));
+        assertTrue(tree.delete(5));
+        assertNull(tree.search(5));
+    }
+
+    @Test
+    public void testRangeScanIncludesBothBoundaryKeys() {
+        BPlusTreeIndex<Integer, String> tree = build(3, range(0, 10));
+        tree.delete(4);
+        List<Integer> all = new ArrayList<>();
+        for (BPlusTreeIndex.Entry<Integer, String> e : tree.rangeScan(0, 9)) {
+            all.add(e.key);
+        }
+        assertEquals(Arrays.asList(0, 1, 2, 3, 5, 6, 7, 8, 9), all);
+        assertEquals(4, tree.rangeScan(2, 6).size());
+        assertTrue(tree.rangeScan(4, 4).isEmpty());
+    }
+
+    @Test
+    public void testLeafKeysReturnsADefensiveCopy() {
+        BPlusTreeIndex<Integer, String> tree = build(4, range(0, 8));
+        List<List<Integer>> before = tree.leafKeys();
+        List<List<Integer>> snapshot = new ArrayList<>();
+        for (List<Integer> leaf : before) {
+            snapshot.add(new ArrayList<>(leaf));
+        }
+        for (List<Integer> leaf : before) {
+            leaf.clear();
+        }
+        before.clear();
+        assertEquals(snapshot, tree.leafKeys());
+        assertEquals(snapshot, tree.leafKeysByTree());
+        for (int k = 0; k < 8; k++) {
+            assertEquals("v" + k, tree.search(k));
+        }
+    }
+
+    @Test
+    public void testDeleteReturnsExactlyTrueOrFalse() {
+        BPlusTreeIndex<Integer, String> tree = build(4, range(0, 5));
+        assertFalse(tree.delete(99));
+        assertFalse(tree.delete(-1));
+        assertTrue(tree.delete(0));
+        assertFalse(tree.delete(0));
+    }
 }
