@@ -114,6 +114,19 @@ class TestIndexedJoinV3(unittest.TestCase):
         store.log_offline(value(1.0, 2.0))
         self.assertEqual([2.0, 1.0], [item.ts for item in store._offline_log])
 
+    def test_training_row_boundaries_use_the_exact_as_of(self):
+        store = fs.FeatureStore()
+        store.log_offline(value(5.0, 1.0, entity="e", feature="x"))
+        store.log_offline(value(6.0, 2.0, entity="e", feature="x"))
+        self.assertEqual({"x": 1.0}, store.training_row("e", ["x"], 5))
+        self.assertEqual({"x": None}, store.training_row("e", ["x"], 4))
+        self.assertEqual({"x": 2.0}, store.training_row("e", ["x"], 6))
+        store.log_offline(value(100.0, 7.0, entity="e", feature="y"))
+        store.log_offline(value(100.5, 8.0, entity="e", feature="y"))
+        self.assertEqual({"y": 7.0}, store.training_row("e", ["y"], 100.0))
+        self.assertEqual({"y": None}, store.training_row("e", ["y"], 99.9))
+        self.assertEqual({"y": 8.0}, store.training_row("e", ["y"], 100.5))
+
 
 if __name__ == "__main__":
     unittest.main()

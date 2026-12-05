@@ -95,6 +95,34 @@ class TestFreshnessV2(unittest.TestCase):
         ranker.features.clear()
         service.recommend("u1")  # no clock: v1 behavior, the old value is served
         self.assertEqual({"f": 5.0}, ranker.features[0])
+    def test_the_service_serves_a_value_at_exactly_its_limit_and_not_past_it(self):
+        store = fs.FeatureStore(streaming_ttl=300.0)
+        store.materialize_online(value(1000.0, v=5.0))
+        ranker = CapturingRanker()
+        service = fs.RecommendationService(
+            store=store, retriever=fs.FakeCandidateRetriever(CATALOG), ranker=ranker,
+            reranker=fs.FakeLlmReranker(), candidate_count=2, shortlist_size=2)
+        service.track_feature("f")
+        service.recommend("u1", now=1300.0)
+        self.assertEqual({"f": 5.0}, ranker.features[0])
+        ranker.features.clear()
+        service.recommend("u1", now=1300.5)
+        self.assertEqual({"f": None}, ranker.features[0])
+
+    def test_a_clock_of_zero_is_a_real_clock(self):
+        store = fs.FeatureStore(streaming_ttl=300.0)
+        store.materialize_online(value(-1000.0, v=5.0))  # age 1000 at now=0.0
+        ranker = CapturingRanker()
+        service = fs.RecommendationService(
+            store=store, retriever=fs.FakeCandidateRetriever(CATALOG), ranker=ranker,
+            reranker=fs.FakeLlmReranker(), candidate_count=2, shortlist_size=2)
+        service.track_feature("f")
+        service.recommend("u1", now=0.0)
+        self.assertEqual({"f": None}, ranker.features[0])
+        ranker.features.clear()
+        service.recommend("u1")  # no clock at all: the old value is still served
+        self.assertEqual({"f": 5.0}, ranker.features[0])
+
 
     def test_validation(self):
         for kwargs in ({"streaming_ttl": 0}, {"batch_ttl": 0}, {"streaming_ttl": -1.0}):

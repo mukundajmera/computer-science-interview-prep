@@ -9,7 +9,10 @@ and a join is a binary search. Results are the same as v1: the latest
 value with ts <= as_of, and when several values share that timestamp
 the first one logged wins. Late (out-of-order) appends are inserted at
 their sorted position. training_row does one join per feature. Known
-limits: the index is in memory, there is no compaction or expiry, and
+limits: timestamps must be finite (a NaN stamp or a NaN as_of is not
+supported and can differ from v1), the index copies each stamp when the
+value is logged, so changing a logged value's ts afterwards is not seen,
+the index is in memory, there is no compaction or expiry, and
 online freshness limits are v2 and not part of this version. Everything
 else is v1 as it was.
 
