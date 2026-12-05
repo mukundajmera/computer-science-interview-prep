@@ -4,7 +4,7 @@
 - Round: Phase 2 (Instinct AI)
 - Date: 2026-12-06
 - Phase 1 report: `docs/audit/site-audit-2026-12-05/hld/P1-HLD-02.md`
-- Live site reachable: not fetched for this task. All evidence below is from `main` source (commit d76d63de). Crawl counters such as `h1_count`, `prev_next_links` and `level_badges_shown` were not re-measured; the underlying mechanisms were confirmed in source.
+- Live site reachable: not fetched for this task. All evidence below is from `main` source (commit ba3952b7). Crawl counters such as `h1_count`, `prev_next_links` and `level_badges_shown` were not re-measured; the underlying mechanisms were confirmed in source.
 
 ## Finding check
 
