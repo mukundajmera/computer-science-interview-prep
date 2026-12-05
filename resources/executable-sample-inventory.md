@@ -389,6 +389,9 @@ Status meanings:
 | `03-hld-concepts/sql-fundamentals/java/v2-extended/Demo.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/sql-fundamentals/java/v2-extended/IndexedQueryEngine.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/sql-fundamentals/python/v2-extended/indexed_query_engine.py` | tested | Same-language test suite present. |
+| `03-hld-concepts/sql-fundamentals/java/v3-optimized/Demo.java` | tested | Same-language test suite present. |
+| `03-hld-concepts/sql-fundamentals/java/v3-optimized/TransactionalEngine.java` | tested | Same-language test suite present. |
+| `03-hld-concepts/sql-fundamentals/python/v3-optimized/transactional_engine.py` | tested | Same-language test suite present. |
 | `03-hld-concepts/sql-vs-nosql/java/v1-simple/Demo.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/sql-vs-nosql/java/v1-simple/StoreSelector.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/sql-vs-nosql/python/v1-simple/store_selector.py` | tested | Same-language test suite present. |
