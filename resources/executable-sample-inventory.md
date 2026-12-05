@@ -336,6 +336,9 @@ Status meanings:
 | `03-hld-concepts/read-scaling/java/v2-extended/Demo.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/read-scaling/java/v2-extended/ReadReplicaRouter.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/read-scaling/python/v2-extended/read_replica_router.py` | tested | Same-language test suite present. |
+| `03-hld-concepts/read-scaling/java/v3-optimized/Demo.java` | tested | Same-language test suite present. |
+| `03-hld-concepts/read-scaling/java/v3-optimized/ReadReplicaRouter.java` | tested | Same-language test suite present. |
+| `03-hld-concepts/read-scaling/python/v3-optimized/read_replica_router.py` | tested | Same-language test suite present. |
 | `03-hld-concepts/real-time-updates/java/v1-simple/RealtimeChannelSelector.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/real-time-updates/java/v2-realistic/ConnectionRegistry.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/real-time-updates/java/v3-production/RealtimeUpdateCoordinator.java` | tested | Same-language test suite present. |
