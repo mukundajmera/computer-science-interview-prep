@@ -20,7 +20,7 @@ Verdict tally: 21 CONFIRMED, 0 NOT SUPPORTED, 2 CANNOT TELL. 23 findings in all.
 | P1-HLD-03-F06 | CONFIRMED | `ecommerce-backend`: same mechanism, 9 `<h1>`s. `PROBLEM.md:1` confirmed. |
 | P1-HLD-03-F07 | CONFIRMED | `file-storage`: same mechanism, 9 `<h1>`s. `PROBLEM.md:1` confirmed. |
 | P1-HLD-03-F08 | CONFIRMED | `google-maps`: same mechanism, 9 `<h1>`s. `PROBLEM.md:1` confirmed. |
-| P1-HLD-03-F09 | CONFIRMED | `distributed-tracing-system/PROBLEM.md:46` links `[Capacity](./CAPACITY.md)` and `DESIGN.md:22` says "[CAPACITY.md](./CAPACITY.md) holds the base arithmetic", both verbatim. `CAPACITY.md` is not in the HLD docs map, so the links resolve to GitHub via the `githubSourceHref` fallback (`resource-links.ts:400-403`). |
+| P1-HLD-03-F09 | CONFIRMED | `distributed-tracing-system/PROBLEM.md:46` links the label "Capacity" pointing at `./CAPACITY.md` and `DESIGN.md:22` says that CAPACITY.md "holds the base arithmetic", both verbatim. `CAPACITY.md` is not in the HLD docs map, so the links resolve to GitHub via the `githubSourceHref` fallback (`resource-links.ts:400-403`). |
 | P1-HLD-03-F10 | CONFIRMED | Sorted directory order (`loader.ts:86`, `registry.ts:263-279`; `PrevNext.tsx:22-27` inherits it) places `distributed-object-storage` 16th, between `distributed-lock` (15th) and `distributed-tracing` (17th). Crawl prev/next text not re-measured. |
 | P1-HLD-03-F11 | CONFIRMED | Sorted order: `distributed-tracing` 17th, between `distributed-object-storage` and `distributed-tracing-system` (18th). Same mechanism. |
 | P1-HLD-03-F12 | CONFIRMED | Sorted order: `distributed-tracing-system` 18th, followed by `distributed-unique-id-snowflake` (19th). Same mechanism. |
