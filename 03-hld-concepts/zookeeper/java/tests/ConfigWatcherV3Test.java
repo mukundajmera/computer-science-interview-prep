@@ -139,4 +139,68 @@ public class ConfigWatcherV3Test {
         assertEquals(List.of("/node-10", "/node-2", "/node-9"), order);
         assertEquals("y", zk.get("/other", null).data);
     }
+
+    @Test
+    public void startAfterStopReportsANodeRecreatedAtTheSameVersion() {
+        SimZk zk = new SimZk();
+        zk.create("/c", "a");
+        List<String> events = new ArrayList<>();
+        ConfigWatcher w = watch(zk, "/c", events);
+        w.start();
+        w.stop();
+        zk.delete("/c");
+        zk.create("/c", "NEW");
+        w.start();
+        assertEquals(List.of("a:0", "NEW:0"), events);
+        assertEquals("NEW", w.lastData());
+        assertEquals(Integer.valueOf(0), w.lastVersion());
+    }
+
+    @Test
+    public void stopClearsTheRememberedValue() {
+        SimZk zk = new SimZk();
+        zk.create("/c", "a");
+        List<String> events = new ArrayList<>();
+        ConfigWatcher w = watch(zk, "/c", events);
+        assertNull(w.lastData());
+        assertNull(w.lastVersion());
+        w.start();
+        assertEquals("a", w.lastData());
+        w.stop();
+        assertNull(w.lastData());
+        assertNull(w.lastVersion());
+        w.start();
+        assertEquals(List.of("a:0", "a:0"), events);
+    }
+
+    @Test
+    public void sameDataAtANewVersionIsStillReported() {
+        SimZk zk = new SimZk();
+        zk.create("/c", "a");
+        List<String> events = new ArrayList<>();
+        watch(zk, "/c", events).start();
+        zk.set("/c", "a");
+        assertEquals(List.of("a:0", "a:1"), events);
+    }
+
+    @Test
+    public void setKeepsTheOwningSessionSoExpireStillDeletesTheNode() {
+        SimZk zk = new SimZk();
+        zk.create("/c", "a", "s");
+        zk.set("/c", "b");
+        zk.expire("s");
+        assertNull(zk.get("/c", null));
+    }
+
+    @Test
+    public void watchesOnOnePathFireInRegistrationOrder() {
+        SimZk zk = new SimZk();
+        zk.create("/c", "a");
+        List<Integer> order = new ArrayList<>();
+        zk.get("/c", () -> order.add(1));
+        zk.get("/c", () -> order.add(2));
+        zk.get("/c", () -> order.add(3));
+        zk.set("/c", "b");
+        assertEquals(List.of(1, 2, 3), order);
+    }
 }

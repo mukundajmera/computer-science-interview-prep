@@ -16,7 +16,7 @@ Each version folder compiles and runs on its own, in `java/` and in `python/`. T
 |---------|--------|--------------|
 | v1 | `v1-simple` | A simulated ensemble and a leader elector: the lowest sequential ephemeral node leads. |
 | v2 | `v2-extended` | A fair distributed lock: each waiter creates an ephemeral sequential node and watches only its predecessor, so release or session expiry hands the lock to the next waiter in order. |
-| v3 | `v3-optimized` | A config watcher: it re-arms the one-shot watch after each event, skips repeated versions, reports a deleted node as `(None, -1)`, and supports stop, start and refresh. |
+| v3 | `v3-optimized` | A config watcher: it re-arms the one-shot watch after each event, skips repeated versions, reports a deleted node as `(None, -1)`, and supports stop, start and refresh. Stop forgets the last reported value, so a later start reports the current state again. |
 
 ## ▶️ Run
 

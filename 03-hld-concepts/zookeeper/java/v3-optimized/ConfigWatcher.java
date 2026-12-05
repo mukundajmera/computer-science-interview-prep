@@ -29,8 +29,11 @@ public class ConfigWatcher {
         refresh();
     }
 
+    /** Stop reporting and forget the last reported value, so a later start() reports the current state. */
     public void stop() {
         running = false;
+        lastVersion = null;
+        lastData = null;
     }
 
     public Integer lastVersion() {

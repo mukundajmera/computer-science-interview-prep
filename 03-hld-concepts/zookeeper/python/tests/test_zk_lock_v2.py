@@ -132,3 +132,33 @@ def test_simzk_watches_fire_once_and_expire_deletes_in_path_order():
     zk.create("/p/a")
     zk.delete("/p/a")
     assert seen == ["a", "b"]
+
+
+def test_children_ignore_odd_paths_and_names_that_only_share_a_prefix():
+    zk = SimZk()
+    zk.create("/p")
+    zk.create("/p/")
+    zk.create("/p//x")
+    zk.create("/pab")
+    assert zk.children("/p") == []
+    assert zk.children("/") == ["p", "pab"]
+
+
+def test_exists_on_a_missing_path_is_false_and_still_registers_the_watch():
+    zk = SimZk()
+    assert zk.exists("/nope") is False
+    assert zk._watches == {}
+    assert zk.exists("/nope", watch=lambda: None) is False
+    assert len(zk._watches["/nope"]) == 1
+    assert zk.exists("/") is True
+
+
+def test_watches_on_one_path_fire_in_registration_order():
+    zk = SimZk()
+    zk.create("/p")
+    zk.create("/p/a")
+    order = []
+    for n in (1, 2, 3):
+        zk.exists("/p/a", watch=lambda n=n: order.append(n))
+    zk.delete("/p/a")
+    assert order == [1, 2, 3]

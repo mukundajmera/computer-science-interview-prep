@@ -162,4 +162,38 @@ public class ZkLockV2Test {
         zk.delete("/p/a");
         assertEquals("ab", seen.toString());
     }
+
+    @Test
+    public void childrenIgnoreOddPathsAndNamesThatOnlySharePrefix() {
+        SimZk zk = new SimZk();
+        zk.create("/p");
+        zk.create("/p/");
+        zk.create("/p//x");
+        zk.create("/pab");
+        assertEquals(List.of(), zk.children("/p"));
+        assertEquals(List.of("p", "pab"), zk.children("/"));
+    }
+
+    @Test
+    public void existsOnAMissingPathIsFalseAndStillRegistersTheWatch() {
+        SimZk zk = new SimZk();
+        assertFalse(zk.exists("/nope", null));
+        assertEquals(Map.of(), zk.watchCounts());
+        assertFalse(zk.exists("/nope", () -> { }));
+        assertEquals(Map.of("/nope", 1), zk.watchCounts());
+        assertTrue(zk.exists("/", null));
+    }
+
+    @Test
+    public void watchesOnOnePathFireInRegistrationOrder() {
+        SimZk zk = new SimZk();
+        zk.create("/p");
+        zk.create("/p/a");
+        java.util.List<Integer> order = new java.util.ArrayList<>();
+        zk.exists("/p/a", () -> order.add(1));
+        zk.exists("/p/a", () -> order.add(2));
+        zk.exists("/p/a", () -> order.add(3));
+        zk.delete("/p/a");
+        assertEquals(List.of(1, 2, 3), order);
+    }
 }

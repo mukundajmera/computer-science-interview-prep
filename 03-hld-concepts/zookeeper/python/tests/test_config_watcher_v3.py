@@ -129,3 +129,57 @@ def test_expire_deletes_a_sessions_nodes_in_sorted_path_order():
     zk.expire("s1")
     assert order == ["/node-10", "/node-2", "/node-9"]
     assert zk.get("/other") == ("y", 0)
+
+
+def test_start_after_stop_reports_a_node_recreated_at_the_same_version():
+    zk = SimZk()
+    zk.create("/c", "a")
+    w, events = _watch(zk, "/c")
+    w.start()
+    w.stop()
+    zk.delete("/c")
+    zk.create("/c", "NEW")
+    w.start()
+    assert events == [("a", 0), ("NEW", 0)]
+    assert w.last == ("NEW", 0)
+
+
+def test_stop_clears_the_remembered_value():
+    zk = SimZk()
+    zk.create("/c", "a")
+    w, events = _watch(zk, "/c")
+    assert w.last is None
+    w.start()
+    assert w.last == ("a", 0)
+    w.stop()
+    assert w.last is None
+    w.start()
+    assert events == [("a", 0), ("a", 0)]
+
+
+def test_same_data_at_a_new_version_is_still_reported():
+    zk = SimZk()
+    zk.create("/c", "a")
+    w, events = _watch(zk, "/c")
+    w.start()
+    zk.set("/c", "a")
+    assert events == [("a", 0), ("a", 1)]
+
+
+def test_set_keeps_the_owning_session_so_expire_still_deletes_the_node():
+    zk = SimZk()
+    zk.create("/c", "a", session="s")
+    zk.set("/c", "b")
+    zk.expire("s")
+    assert zk.get("/c") is None
+
+
+def test_watches_on_one_path_fire_in_registration_order():
+    zk = SimZk()
+    zk.create("/c", "a")
+    order = []
+    zk.get("/c", watch=lambda: order.append(1))
+    zk.get("/c", watch=lambda: order.append(2))
+    zk.get("/c", watch=lambda: order.append(3))
+    zk.set("/c", "b")
+    assert order == [1, 2, 3]

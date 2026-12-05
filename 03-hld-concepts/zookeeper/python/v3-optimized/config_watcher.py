@@ -63,7 +63,9 @@ class ConfigWatcher:
         self.refresh()
 
     def stop(self) -> None:
+        """Stop reporting and forget the last reported value, so a later start() reports the current state."""
         self.running = False
+        self.last = None
 
     def refresh(self) -> None:
         """Read the node, re-arm the watch, and report the value unless this version was already reported."""
