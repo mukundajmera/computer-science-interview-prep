@@ -151,3 +151,40 @@ def test_negative_doc_ids_route_to_a_valid_shard():
     assert eng.shard_for(-1) == 2
     eng.add_document(-1, "neg doc")
     assert [d for d, _ in eng.search("neg")] == [-1]
+
+
+def test_re_adding_a_document_keeps_the_terms_other_documents_still_use():
+    eng = v3.ShardedSearch(1)
+    eng.add_document(1, "a b")
+    eng.add_document(2, "a c")
+    eng.add_document(1, "a")
+    assert [d for d, _ in eng.search("a")] == [1, 2]
+    assert [d for d, _ in eng.search("c")] == [2]
+    assert eng.search("b") == []
+
+
+def test_re_adding_keeps_the_other_documents_findable_for_a_shared_term():
+    eng = _sharded(3)
+    eng.add_document(3, "sunny beach")
+    assert sorted(d for d, _ in eng.search("dog", top_k=100)) == [2, 4, 6, 7]
+
+
+def test_top_k_orders_by_descending_score_inside_one_shard():
+    eng = v3.ShardedSearch(1)
+    eng.add_document(1, "a b b b")
+    eng.add_document(2, "a")
+    eng.add_document(3, "a b b b b b")
+    assert [d for d, _ in eng.search("a", top_k=1)] == [2]
+    assert [d for d, _ in eng.search("a", top_k=2)] == [2, 1]
+
+
+def test_default_shard_count_is_three():
+    eng = v3.ShardedSearch()
+    assert len(eng.shards) == 3
+    assert [eng.shard_for(i) for i in (3, 4, 5)] == [0, 1, 2]
+
+
+def test_lowercase_and_operator_matches_uppercase():
+    eng = _sharded(3)
+    assert eng.search("quick dog", "and") == eng.search("quick dog", "AND")
+    assert [d for d, _ in eng.search("quick dog", "and")] == [2, 7]

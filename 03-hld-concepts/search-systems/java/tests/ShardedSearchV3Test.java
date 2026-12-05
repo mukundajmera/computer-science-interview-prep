@@ -174,4 +174,34 @@ public class ShardedSearchV3Test {
         eng.addDocument(33, "c");
         assertEquals(Arrays.asList(1, 17, 33), eng.shardDocIds(0));
     }
+
+    @Test
+    public void testReAddingADocumentKeepsTheTermsOtherDocumentsStillUse() {
+        ShardedSearch eng = new ShardedSearch(1);
+        eng.addDocument(1, "a b");
+        eng.addDocument(2, "a c");
+        eng.addDocument(1, "a");
+        assertEquals(Arrays.asList(1, 2), ids(eng.search("a", "OR", 10)));
+        assertEquals(Arrays.asList(2), ids(eng.search("c", "OR", 10)));
+        assertTrue(eng.search("b", "OR", 10).isEmpty());
+    }
+
+    @Test
+    public void testReAddingKeepsTheOtherDocumentsFindableForASharedTerm() {
+        ShardedSearch eng = sharded(3);
+        eng.addDocument(3, "sunny beach");
+        List<Integer> found = ids(eng.search("dog", "OR", 100));
+        java.util.Collections.sort(found);
+        assertEquals(Arrays.asList(2, 4, 6, 7), found);
+    }
+
+    @Test
+    public void testTopKOrdersByDescendingScoreInsideOneShard() {
+        ShardedSearch eng = new ShardedSearch(1);
+        eng.addDocument(1, "a b b b");
+        eng.addDocument(2, "a");
+        eng.addDocument(3, "a b b b b b");
+        assertEquals(Arrays.asList(2), ids(eng.search("a", "OR", 1)));
+        assertEquals(Arrays.asList(2, 1), ids(eng.search("a", "OR", 2)));
+    }
 }
