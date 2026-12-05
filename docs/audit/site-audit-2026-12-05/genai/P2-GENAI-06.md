@@ -4,7 +4,7 @@
 - Round: Phase 2 (Instinct AI)
 - Date: 2026-12-06
 - Phase 1 report: `docs/audit/site-audit-2026-12-05/genai/P1-GENAI-06.md`
-- Live site reachable: not fetched for this task. All evidence below is from `main` source (commit b33d8103). Crawl counters such as `h1_count`, `prev_next_links`, `title_tag` and the 390px overflow measurements were not re-measured; the underlying mechanisms were confirmed in source.
+- Live site reachable: not fetched for this task. All evidence below is from `main` source (commit 7dd58263). Crawl counters such as `h1_count`, `prev_next_links`, `title_tag` and the 390px overflow measurements were not re-measured; the underlying mechanisms were confirmed in source.
 
 ## Finding check
 
