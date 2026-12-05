@@ -220,4 +220,64 @@ public class IndexedQueryEngineTest {
         db.update("users", r -> Objects.equals(r.get("id"), 1), row("id", null));
         assertNull(db.selectEq("users", "email", "u1@x").get(0).get("id"));
     }
+
+    @Test
+    public void nullInOneUniqueColumnDoesNotSkipTheNextOne() {
+        IndexedQueryEngine db = new IndexedQueryEngine();
+        db.createTable(new IndexedQueryEngine.Table("t", Arrays.asList(
+                new IndexedQueryEngine.Column("id", Integer.class, true, true),
+                new IndexedQueryEngine.Column("a", String.class, false, true),
+                new IndexedQueryEngine.Column("b", String.class, false, true))));
+        db.insert("t", row("id", 1, "a", "x", "b", "y"));
+        Exception e = assertThrows(IllegalArgumentException.class,
+                () -> db.insert("t", row("id", 2, "a", null, "b", "y")));
+        assertEquals("Unique constraint failed for column 'b'", e.getMessage());
+        assertEquals(1, db.select("t", null).size());
+    }
+
+    @Test
+    public void primaryKeyAloneGetsAnIndex() {
+        IndexedQueryEngine db = new IndexedQueryEngine();
+        db.createTable(new IndexedQueryEngine.Table("t", Arrays.asList(
+                new IndexedQueryEngine.Column("id", Integer.class, true, false),
+                new IndexedQueryEngine.Column("v", Integer.class, false, false))));
+        assertTrue(db.table("t").hasIndex("id"));
+        assertFalse(db.table("t").hasIndex("v"));
+        db.insert("t", row("id", 1, "v", 1));
+        db.insert("t", row("id", 2, "v", 1));
+        db.table("t").resetRowsScanned();
+        assertEquals(1, db.selectEq("t", "id", 2).size());
+        assertEquals(1, db.table("t").getRowsScanned());
+        assertThrows(IllegalArgumentException.class, () -> db.insert("t", row("id", 2, "v", 3)));
+    }
+
+    @Test
+    public void selectiveDeleteKeepsTheOtherRows() {
+        IndexedQueryEngine db = db(5);
+        db.delete("users", r -> (int) r.get("id") == 1 || (int) r.get("id") == 3);
+        assertEquals(Arrays.asList(0, 2, 4), ids(db.select("users", null)));
+        assertEquals(Arrays.asList(2), ids(db.selectEq("users", "email", "u2@x")));
+        assertTrue(db.selectEq("users", "email", "u1@x").isEmpty());
+    }
+
+    @Test
+    public void joinMatchesNullKeysToNullKeysUnlikeSql() {
+        // Current behavior: null equals null in the join. SQL would never match NULL = NULL.
+        IndexedQueryEngine db = new IndexedQueryEngine();
+        for (String n : new String[] {"a", "b"}) {
+            db.createTable(new IndexedQueryEngine.Table(n, Arrays.asList(
+                    new IndexedQueryEngine.Column("id", Integer.class, true, true),
+                    new IndexedQueryEngine.Column("k", Integer.class, false, false))));
+        }
+        db.insert("a", row("id", 1, "k", null));
+        db.insert("a", row("id", 2, "k", 5));
+        db.insert("b", row("id", 10, "k", null));
+        db.insert("b", row("id", 11, "k", 5));
+        List<Map<String, Object>> out = db.indexJoin("a", "b", "k", "k");
+        assertEquals(2, out.size());
+        assertEquals(1, out.get(0).get("a.id"));
+        assertEquals(10, out.get(0).get("b.id"));
+        assertEquals(2, out.get(1).get("a.id"));
+        assertEquals(11, out.get(1).get("b.id"));
+    }
 }

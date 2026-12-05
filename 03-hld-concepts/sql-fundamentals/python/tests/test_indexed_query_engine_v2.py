@@ -175,3 +175,41 @@ def test_update_can_null_a_primary_key_like_v1():
     db = _db(2)
     db.update("users", lambda r: r["id"] == 1, {"id": None})
     assert db.select_eq("users", "email", "u1@x")[0]["id"] is None
+
+
+def test_null_in_one_unique_column_does_not_skip_the_next_one():
+    db = Database()
+    db.create_table(Table("t", [Column("id", int, primary_key=True), Column("a", str, unique=True),
+                                Column("b", str, unique=True)]))
+    db.insert("t", {"id": 1, "a": "x", "b": "y"})
+    with pytest.raises(ValueError, match="Unique constraint failed for column 'b'"):
+        db.insert("t", {"id": 2, "a": None, "b": "y"})
+    assert len(db.select("t")) == 1
+
+
+def test_selective_delete_keeps_the_other_rows():
+    db = _db(5)
+    db.delete("users", lambda r: r["id"] in (1, 3))
+    assert [r["id"] for r in db.select("users")] == [0, 2, 4]
+    assert [r["id"] for r in db.select_eq("users", "email", "u2@x")] == [2]
+    assert db.select_eq("users", "email", "u1@x") == []
+
+
+def test_primary_key_alone_gets_an_index():
+    db = Database()
+    db.create_table(Table("t", [Column("id", int, primary_key=True), Column("v", int)]))
+    assert "id" in db.tables["t"].indexes
+    assert "v" not in db.tables["t"].indexes
+
+
+def test_join_matches_null_keys_to_null_keys_unlike_sql():
+    # Current behavior: None == None joins. SQL would never match NULL = NULL.
+    db = Database()
+    db.create_table(Table("a", [Column("id", int, primary_key=True), Column("k", int)]))
+    db.create_table(Table("b", [Column("id", int, primary_key=True), Column("k", int)]))
+    db.insert("a", {"id": 1, "k": None})
+    db.insert("a", {"id": 2, "k": 5})
+    db.insert("b", {"id": 10, "k": None})
+    db.insert("b", {"id": 11, "k": 5})
+    out = db.index_join("a", "b", "k", "k")
+    assert [(r["a.id"], r["b.id"]) for r in out] == [(1, 10), (2, 11)]
