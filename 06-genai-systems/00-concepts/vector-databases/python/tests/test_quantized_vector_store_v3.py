@@ -158,3 +158,18 @@ def test_filters_with_several_keys_must_all_match():
     s.add("b", [1.0], {"g": 1, "h": 1})
     assert [r[0] for r in s.search([0.0], filters={"g": 1, "h": 1})] == ["b"]
     assert [r[0] for r in s.search([0.0], filters={"g": 1})] == ["a", "b"]
+
+
+def test_exact_stage_ties_break_on_id_even_when_codes_differ():
+    # b=9.5 and a=10.5 are both 0.25 from 10.0 but encode to 10 and 11, so the shortlist order is b, a
+    s = _unit(rerank_factor=2)
+    s.add("b", [9.5])
+    s.add("a", [10.5])
+    assert [r[0] for r in s.search([10.0], top_k=2)] == ["a", "b"]
+    # d2 and e4 are 0.125 from 0.75, and the code stage ranks e4 first
+    s = QuantizedVectorStore(1, lo=0.0, hi=1.0, rerank_factor=2)
+    s.add("e4", [0.875])
+    s.add("d2", [0.625])
+    result = s.search([0.75], top_k=2)
+    assert [r[0] for r in result] == ["d2", "e4"]
+    assert [r[1] for r in result] == [0.015625, 0.015625]  # squared distance
