@@ -82,6 +82,27 @@ class TestBoundedCacheV3(unittest.TestCase):
         service.ask("customer name", "acme")  # evicts "order total", not "order status"
         self.assertTrue(service.ask("order status", "acme").cached)
         self.assertFalse(service.ask("order total", "acme").cached)
+    def test_similar_tenant_ids_never_share_an_entry(self):
+        service, generator = make()
+        service.ask("order status", "acme")
+        for other in ("ACME", " acme", "acme ", "acmf", "zeta"):
+            result = service.ask("order status", other)
+            self.assertFalse(result.cached, other)
+        self.assertEqual(6, generator.calls)
+        self.assertEqual((service.cache_hits, service.cache_misses), (0, 6))
+        self.assertTrue(service.ask("order status", "acme").cached)
+
+    def test_a_hit_reports_the_stored_correction_count(self):
+        service = tq.TextToSqlService(
+            retriever=tq.FakeSchemaRetriever(SCHEMAS),
+            generator=tq.BrokenThenFixedGenerator(tq.FakeSqlGenerator({"revenue": "total"})),
+            executor=tq.SandboxExecutor(tq.build_demo_warehouse()))
+        first = service.ask("show order revenue", "acme")
+        again = service.ask("SHOW order revenue", "acme")
+        self.assertEqual((first.corrections, first.cached), (1, False))
+        self.assertEqual((again.corrections, again.cached), (1, True))
+        self.assertEqual(first.sql, again.sql)
+
 
     def test_failed_questions_are_not_cached_and_count_as_misses(self):
         service, generator = make()

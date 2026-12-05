@@ -80,9 +80,13 @@ class TestBoundRlsV2(unittest.TestCase):
         self.assertEqual("SELECT total FROM orders WHERE (status = 'order by') AND tenant_id = ? "
                          "ORDER BY total", quoted)
         nested, _ = tq.enforce_row_level_security(
-            "SELECT total FROM orders WHERE order_id IN (SELECT order_id FROM orders LIMIT 5)", "acme")
-        self.assertEqual("SELECT total FROM orders WHERE (order_id IN (SELECT order_id FROM orders "
-                         "LIMIT 5)) AND tenant_id = ?", nested)
+            "SELECT total FROM orders WHERE abs(total - (limit_x + 1)) > 0", "acme")
+        self.assertEqual("SELECT total FROM orders WHERE (abs(total - (limit_x + 1)) > 0) "
+                         "AND tenant_id = ?", nested)
+        double, _ = tq.enforce_row_level_security(
+            'SELECT total FROM orders WHERE status = "a limit b" ORDER BY total', "acme")
+        self.assertEqual('SELECT total FROM orders WHERE (status = "a limit b") AND tenant_id = ? '
+                         "ORDER BY total", double)
 
     def test_case_and_trailing_semicolon(self):
         sql, _ = tq.enforce_row_level_security("select total from orders where total > 1;", "acme")
@@ -94,9 +98,7 @@ class TestBoundRlsV2(unittest.TestCase):
         sql, _ = tq.enforce_row_level_security("SELECT order_limit, where_x FROM orders", "acme")
         self.assertEqual("SELECT order_limit, where_x FROM orders WHERE tenant_id = ?", sql)
     def test_every_tail_keyword_ends_the_where_condition(self):
-        for tail in ("GROUP BY status", "HAVING total > 1", "ORDER BY total", "LIMIT 3",
-                     "UNION SELECT total FROM orders", "INTERSECT SELECT total FROM orders",
-                     "EXCEPT SELECT total FROM orders"):
+        for tail in ("GROUP BY status", "HAVING total > 1", "ORDER BY total", "LIMIT 3"):
             with_where, _ = tq.enforce_row_level_security(
                 "SELECT total FROM orders WHERE total > 1 " + tail, "acme")
             self.assertEqual("SELECT total FROM orders WHERE (total > 1) AND tenant_id = ? " + tail,
@@ -110,11 +112,70 @@ class TestBoundRlsV2(unittest.TestCase):
         sql, _ = tq.enforce_row_level_security("SELECT total FROM orders Order\nBy total", "acme")
         self.assertEqual("SELECT total FROM orders WHERE tenant_id = ? Order\nBy total", sql)
 
-    def test_a_where_after_a_union_is_left_alone(self):
+    def test_compound_selects_subqueries_and_ctes_are_refused(self):
+        for sql in ("SELECT total FROM orders UNION SELECT total FROM orders",
+                    "SELECT total FROM orders INTERSECT SELECT total FROM orders",
+                    "SELECT total FROM orders EXCEPT SELECT total FROM orders",
+                    "SELECT total FROM orders UNION ALL SELECT total FROM orders WHERE total > 1",
+                    "SELECT (SELECT sum(total) FROM orders) AS s FROM orders",
+                    "SELECT total FROM orders WHERE order_id IN (SELECT order_id FROM orders)",
+                    "SELECT total FROM orders WHERE EXISTS (SELECT 1 FROM customers)",
+                    "WITH t AS (SELECT 'acme' AS tenant_id, total FROM orders) SELECT total FROM t",
+                    "select total from orders union select total from orders"):
+            with self.assertRaises(tq.SafetyError) as ctx:
+                tq.enforce_row_level_security(sql, "acme")
+            self.assertEqual("only a single SELECT is allowed", str(ctx.exception))
+            result = service_for(sql).ask("order total", "acme")
+            self.assertEqual(([], None), (result.rows, result.sql))
+            self.assertEqual("only a single SELECT is allowed", result.error)
+
+    def test_a_statement_with_no_select_is_refused(self):
+        with self.assertRaises(tq.SafetyError) as ctx:
+            tq.enforce_row_level_security("DELETE FROM orders", "acme")
+        self.assertEqual("only a single SELECT is allowed", str(ctx.exception))
+
+    def test_the_word_select_inside_quotes_or_identifiers_is_fine(self):
         sql, _ = tq.enforce_row_level_security(
-            "SELECT total FROM orders UNION SELECT total FROM orders WHERE total > 1", "acme")
-        self.assertEqual("SELECT total FROM orders WHERE tenant_id = ? UNION "
-                         "SELECT total FROM orders WHERE total > 1", sql)  # known limit: branch 2 unscoped
+            "SELECT status FROM orders WHERE status = 'select me' OR status = \"select\"", "acme")
+        self.assertEqual("SELECT status FROM orders WHERE (status = 'select me' OR status = \"select\") "
+                         "AND tenant_id = ?", sql)
+        sql, _ = tq.enforce_row_level_security("SELECT preselect, selected FROM orders", "acme")
+        self.assertEqual("SELECT preselect, selected FROM orders WHERE tenant_id = ?", sql)
+
+    def test_comments_are_refused_so_the_predicate_cannot_be_commented_out(self):
+        repro = "SELECT ? AS x, order_id, tenant_id FROM orders -- note"
+        for sql in (repro, "SELECT total FROM orders -- note", "SELECT total FROM orders --",
+                    "SELECT total /* x */ FROM orders", "SELECT total FROM orders /*",
+                    "SELECT total FROM orders WHERE total > 1 -- x\n"):
+            with self.assertRaises(tq.SafetyError) as ctx:
+                tq.enforce_row_level_security(sql, "acme")
+            self.assertIn(str(ctx.exception), ("SQL comments are not allowed",
+                                               "query parameters are not allowed"))
+        with self.assertRaises(tq.SafetyError) as ctx:
+            tq.enforce_row_level_security("SELECT total FROM orders -- note", "acme")
+        self.assertEqual("SQL comments are not allowed", str(ctx.exception))
+        with self.assertRaises(tq.SafetyError) as ctx:
+            tq.enforce_row_level_security("SELECT total /* x */ FROM orders", "acme")
+        self.assertEqual("SQL comments are not allowed", str(ctx.exception))
+        result = service_for(repro).ask("order total", "acme")
+        self.assertEqual(([], None), (result.rows, result.sql))
+        self.assertIsNotNone(result.error)
+
+    def test_query_placeholders_are_refused(self):
+        for sql in ("SELECT ? AS x FROM orders", "SELECT :name FROM orders",
+                    "SELECT $1 FROM orders", "SELECT $0 FROM orders", "SELECT total FROM orders WHERE total > ?",
+                    "SELECT total FROM orders WHERE status = :s", "SELECT :_x FROM orders"):
+            with self.assertRaises(tq.SafetyError) as ctx:
+                tq.enforce_row_level_security(sql, "acme")
+            self.assertEqual("query parameters are not allowed", str(ctx.exception))
+
+    def test_punctuation_inside_quotes_is_not_a_comment_or_placeholder(self):
+        sql, _ = tq.enforce_row_level_security(
+            "SELECT status FROM orders WHERE status = 'a -- b /* c ? :d $1'", "acme")
+        self.assertEqual("SELECT status FROM orders WHERE (status = 'a -- b /* c ? :d $1') "
+                         "AND tenant_id = ?", sql)
+        sql, _ = tq.enforce_row_level_security("SELECT status FROM orders WHERE total > 1 - -1", "acme")
+        self.assertEqual("SELECT status FROM orders WHERE (total > 1 - -1) AND tenant_id = ?", sql)
 
     def test_a_keyword_glued_to_other_letters_is_part_of_an_identifier(self):
         sql, _ = tq.enforce_row_level_security("SELECT rlimit, awhere, xorder by_x FROM orders", "acme")
@@ -132,16 +193,28 @@ class TestBoundRlsV2(unittest.TestCase):
         self.assertEqual("SELECT total FROM orders WHERE (status = 'a order by b limit 1') "
                          "AND tenant_id = ? ORDER BY total", sql)
 
-    def test_a_tail_keyword_after_a_closed_parenthesis_is_found(self):
+    def test_a_tail_keyword_inside_a_window_clause_is_not_the_tail(self):
         sql, _ = tq.enforce_row_level_security(
-            "SELECT total FROM orders WHERE order_id IN (SELECT order_id FROM orders) ORDER BY total", "acme")
-        self.assertEqual("SELECT total FROM orders WHERE (order_id IN (SELECT order_id FROM orders)) "
-                         "AND tenant_id = ? ORDER BY total", sql)
-        result = service_for(
-            "SELECT total FROM orders WHERE order_id IN (SELECT order_id FROM orders) ORDER BY total"
-        ).ask("order total", "acme")
-        self.assertEqual([(12.0,), (99.5,)], result.rows)
+            "SELECT sum(total) OVER (PARTITION BY (status) ORDER BY total) FROM orders", "acme")
+        self.assertEqual("SELECT sum(total) OVER (PARTITION BY (status) ORDER BY total) FROM orders "
+                         "WHERE tenant_id = ?", sql)
+        sql, _ = tq.enforce_row_level_security(
+            "SELECT sum(total) OVER (PARTITION BY ((status)) ORDER BY total) FROM orders ORDER BY 1", "acme")
+        self.assertEqual("SELECT sum(total) OVER (PARTITION BY ((status)) ORDER BY total) FROM orders "
+                         "WHERE tenant_id = ? ORDER BY 1", sql)
 
+    def test_depth_two_parentheses_and_a_tail_keyword_after_them(self):
+        sql, _ = tq.enforce_row_level_security(
+            "SELECT a FROM t WHERE (b=1 OR (c=2)) OR d=3 ORDER BY a", "acme")
+        self.assertEqual("SELECT a FROM t WHERE ((b=1 OR (c=2)) OR d=3) AND tenant_id = ? ORDER BY a", sql)
+        sql, _ = tq.enforce_row_level_security(
+            "SELECT a FROM t WHERE abs(b - (c + (d))) > 1 ORDER BY a", "acme")
+        self.assertEqual("SELECT a FROM t WHERE (abs(b - (c + (d))) > 1) AND tenant_id = ? ORDER BY a", sql)
+        sql, _ = tq.enforce_row_level_security("SELECT max(a, (b)) FROM t ORDER BY a", "acme")
+        self.assertEqual("SELECT max(a, (b)) FROM t WHERE tenant_id = ? ORDER BY a", sql)
+        result = service_for(
+            "SELECT total FROM orders WHERE order_id IN (1, 2, 3) ORDER BY total").ask("order total", "acme")
+        self.assertEqual([(12.0,), (99.5,)], result.rows)
 
     def test_failure_paths_keep_the_v1_guards(self):
         with self.assertRaises(tq.SafetyError):

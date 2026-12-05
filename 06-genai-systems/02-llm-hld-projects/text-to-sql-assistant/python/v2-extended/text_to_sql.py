@@ -10,11 +10,15 @@ rows through and a trailing ORDER BY or LIMIT breaks the query. In v2
 enforce_row_level_security returns (sql, params): the tenant id is a
 bound ``?`` value, an existing WHERE condition is wrapped in
 parentheses, and the predicate goes before any top-level GROUP BY,
-HAVING, ORDER BY, LIMIT, UNION, INTERSECT or EXCEPT. SandboxExecutor
-takes the params. Known limits: only the first top-level SELECT is
-scoped (a UNION branch after it is not), keywords are found by a
-small scanner that tracks parentheses and single quotes, not by a real
-SQL parser, and the other v1 behavior is unchanged.
+HAVING, ORDER BY or LIMIT. It fails closed
+with SafetyError on SQL it cannot scope safely: comments, query
+placeholders (?, :name, $n) and anything with a second SELECT keyword
+(UNION, INTERSECT, EXCEPT, subqueries, CTEs). SandboxExecutor takes the params.
+
+This is NOT a security boundary against adversarial SQL. The guard is
+a small text scanner (it masks quoted text and tracks parentheses), not
+a SQL parser, and it only appends a predicate: it does not check which
+tables or columns the statement touches. Other v1 behavior is unchanged.
 
 The smallest in-memory version of the system in DESIGN.md:
 
@@ -181,34 +185,60 @@ def validate_read_only(sql: str) -> None:
 
 
 _TAIL_RE = re.compile(
-    r"^(group\s+by|having|order\s+by|limit|union|intersect|except)\b", re.IGNORECASE)
+    r"^(group\s+by|having|order\s+by|limit)\b", re.IGNORECASE)
 _WHERE_RE = re.compile(r"^where\b", re.IGNORECASE)
 
 
-def _top_level_positions(sql: str) -> Tuple[Optional[int], Optional[int]]:
+def _mask_quoted(sql: str) -> str:
+    """Same-length copy of ``sql`` with the text inside '...' and "..." blanked."""
+    out = []
+    quote = ""
+    for char in sql:
+        if quote:
+            if char == quote:
+                quote = ""
+                out.append(char)
+            else:
+                out.append(" ")
+        else:
+            if char in ("'", '"'):
+                quote = char
+            out.append(char)
+    return "".join(out)
+
+
+_SELECT_RE = re.compile(r"\bselect\b", re.IGNORECASE)
+
+
+def _reject_unscopable(masked: str) -> None:
+    """Fails closed on SQL the predicate cannot be added to safely."""
+    if re.search(r"--|/\*", masked):
+        raise SafetyError("SQL comments are not allowed")
+    if re.search(r"\?|:[a-z_]|\$[0-9]", masked, re.IGNORECASE):
+        raise SafetyError("query parameters are not allowed")
+    if len(_SELECT_RE.findall(masked)) != 1:
+        raise SafetyError("only a single SELECT is allowed")
+
+
+def _top_level_positions(masked: str) -> Tuple[Optional[int], Optional[int]]:
     """
     Returns (where_start, tail_start): the offsets of the first top-level
     WHERE and of the first top-level tail keyword (GROUP BY, ORDER BY,
-    LIMIT, ...) after it, ignoring parentheses and single-quoted text.
+    LIMIT) after it, ignoring parentheses. ``masked`` has its quoted
+    text blanked (see _mask_quoted).
     """
     depth = 0
-    in_quote = False
     where_start: Optional[int] = None
     tail_start: Optional[int] = None
     index = 0
-    while index < len(sql):
-        char = sql[index]
-        if in_quote:
-            if char == "'":
-                in_quote = False
-        elif char == "'":
-            in_quote = True
-        elif char == "(":
+    while index < len(masked):
+        char = masked[index]
+        if char == "(":
             depth += 1
         elif char == ")":
             depth -= 1
-        elif depth == 0 and (index == 0 or not (sql[index - 1].isalnum() or sql[index - 1] == "_")):
-            rest = sql[index:]
+        elif depth == 0 and (index == 0 or not (masked[index - 1].isalnum() or masked[index - 1] == "_")):
+            rest = masked[index:]
             if where_start is None and _WHERE_RE.match(rest):
                 where_start = index
             elif tail_start is None and _TAIL_RE.match(rest):
@@ -227,7 +257,9 @@ def enforce_row_level_security(sql: str, tenant_id: str) -> Tuple[str, Tuple[str
     if not tenant_id:
         raise SafetyError("tenant_id is required for row-level security")
     stripped = sql.strip().rstrip(";")
-    where_start, tail_start = _top_level_positions(stripped)
+    masked = _mask_quoted(stripped)
+    _reject_unscopable(masked)
+    where_start, tail_start = _top_level_positions(masked)
     head = stripped if tail_start is None else stripped[:tail_start].rstrip()
     tail = "" if tail_start is None else " " + stripped[tail_start:]
     if where_start is None:
