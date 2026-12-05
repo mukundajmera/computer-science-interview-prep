@@ -31,6 +31,7 @@ Judge calibration is v2 and is not part of this version.
 """
 
 import hashlib
+import math
 import random
 import re
 from abc import ABC, abstractmethod
@@ -342,17 +343,25 @@ def evaluate_quality_gate(cost_usd: float, confidence_score: float,
     return GateResult(passed=True, reason="gate passed")
 
 
+MICRO_DIGITS = 6
+MICRO = 10 ** MICRO_DIGITS
+
+
 # --- Cost metering around a judge (DESIGN 6: evaluation costs and limits) ----
 
 
 class MeteredJudge(JudgeModel):
-    """Wraps a judge, charging a flat price per call and refusing calls over budget."""
+    """Wraps a judge, charging a flat fee per call and refusing calls over budget.
+
+    Costs are compared in whole micro-dollars; cost_per_call and budget_usd
+    must be finite and positive. Fees finer than a micro-dollar are not
+    modelled."""
 
     def __init__(self, judge: JudgeModel, cost_per_call: float = 0.01,
                  budget_usd: float = MAX_COST_USD):
-        if cost_per_call <= 0:
+        if not (math.isfinite(cost_per_call) and cost_per_call > 0):
             raise ValueError("cost_per_call must be positive")
-        if budget_usd <= 0:
+        if not (math.isfinite(budget_usd) and budget_usd > 0):
             raise ValueError("budget_usd must be positive")
         self._judge = judge
         self.cost_per_call = cost_per_call
@@ -361,10 +370,13 @@ class MeteredJudge(JudgeModel):
 
     @property
     def cost_usd(self) -> float:
-        return self.calls * self.cost_per_call
+        return round(self.calls * self.cost_per_call, MICRO_DIGITS)
 
     def _charge(self) -> None:
-        if (self.calls + 1) * self.cost_per_call > self.budget_usd:
+        # Compared in whole micro-dollars so float noise (0.1 * 3 is
+        # 0.30000000000000004) cannot refuse a call that fits the budget.
+        spent = round((self.calls + 1) * self.cost_per_call * MICRO)
+        if spent > round(self.budget_usd * MICRO):
             raise PlatformError("evaluation budget exhausted")
         self.calls += 1
 

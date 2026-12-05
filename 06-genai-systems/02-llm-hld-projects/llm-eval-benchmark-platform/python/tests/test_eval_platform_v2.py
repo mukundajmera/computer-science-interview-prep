@@ -93,6 +93,15 @@ class TestJudgeCalibrationV2(unittest.TestCase):
         ep.JudgeCalibrator(judge).calibrate([("pr", "resp", "exp", True)])
         self.assertEqual(judge.seen, [("pr", "resp", "exp", None)])
 
+    def test_a_small_positive_threshold_is_accepted(self):
+        calibrator = ep.JudgeCalibrator(ep.FakeJudgeModel(), min_agreement=0.05)
+        self.assertEqual(calibrator.min_agreement, 0.05)
+
+    def test_agreement_is_not_rounded(self):
+        result = ep.JudgeCalibrator(ep.FakeJudgeModel()).calibrate(LABELLED[:3])  # 2 of 3 agree
+        self.assertAlmostEqual(result.agreement, 2 / 3, places=12)
+        self.assertEqual((result.passed, result.cases), (False, 3))
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -105,6 +105,60 @@ class TestMeteredJudgeV3(unittest.TestCase):
         self.assertEqual(judge.compare("pr", "a", "b", 7), "B")
         self.assertEqual(inner.seen, [("score", "pr", "resp", "exp", "ctx"), ("compare", "pr", "a", "b", 7)])
 
+    def test_float_noise_does_not_refuse_a_call_that_fits_the_budget(self):
+        for cost, budget, allowed in ((0.1, 0.3, 3), (0.1, 0.6, 6)):
+            judge = metered(cost=cost, budget=budget)
+            for _ in range(allowed):
+                judge.score("p", "x", "x", None)
+            self.assertEqual(judge.calls, allowed)
+            with self.assertRaises(ep.PlatformError):
+                judge.score("p", "x", "x", None)
+            self.assertEqual(judge.calls, allowed)
+        self.assertEqual(metered(cost=0.1, budget=0.3).cost_usd, 0.0)
+        judge = metered(cost=0.1, budget=0.3)
+        for _ in range(3):
+            judge.score("p", "x", "x", None)
+        self.assertEqual(judge.cost_usd, 0.3)
+
+    def test_non_finite_values_are_rejected(self):
+        for kwargs, text in (({"cost_per_call": float("nan")}, "cost_per_call must be positive"),
+                             ({"cost_per_call": float("inf")}, "cost_per_call must be positive"),
+                             ({"cost_per_call": -0.1}, "cost_per_call must be positive"),
+                             ({"budget_usd": float("nan")}, "budget_usd must be positive"),
+                             ({"budget_usd": float("inf")}, "budget_usd must be positive"),
+                             ({"budget_usd": -1.0}, "budget_usd must be positive")):
+            with self.assertRaises(ValueError) as ctx:
+                ep.MeteredJudge(ep.FakeJudgeModel(), **kwargs)
+            self.assertEqual(str(ctx.exception), text)
+
+    def test_the_gate_cost_is_the_metered_cost_not_the_call_count_or_budget(self):
+        judge = metered(cost=0.25, budget=2.0)
+        judge.score("p", "x", "x", None)
+        judge.score("p", "x", "x", None)
+        self.assertEqual(judge.gate(0.9, False), ep.GateResult(True, "gate passed"))  # cost 0.5
+        judge = metered(cost=0.25, budget=2.0)
+        for _ in range(4):  # 4 calls is above 1.0 but the cost is exactly 1.0
+            judge.score("p", "x", "x", None)
+        self.assertEqual(judge.cost_usd, 1.0)
+        self.assertEqual(judge.gate(0.9, False), ep.GateResult(True, "gate passed"))
+        judge.score("p", "x", "x", None)  # 1.25 is over the 1.0 gate limit
+        self.assertEqual(judge.gate(0.9, False).reason, "evaluation cost exceeded budget")
+
+    def test_a_call_that_costs_exactly_the_budget_is_allowed_despite_float_noise(self):
+        judge = metered(cost=4.1, budget=4.1)  # 4.1 * 1e6 is 4099999.9999999995
+        judge.score("p", "x", "x", None)
+        self.assertEqual(judge.calls, 1)
+        with self.assertRaises(ep.PlatformError):
+            judge.score("p", "x", "x", None)
+
+    def test_cost_is_reported_to_micro_dollar_precision(self):
+        judge = metered(cost=0.000004, budget=1.0)
+        judge.score("p", "x", "x", None)
+        self.assertEqual(judge.cost_usd, 0.000004)
+        judge = metered(cost=0.0000004, budget=1.0)
+        judge.score("p", "x", "x", None)
+        self.assertEqual(judge.cost_usd, 0.0)
+
 
 if __name__ == "__main__":
     unittest.main()
