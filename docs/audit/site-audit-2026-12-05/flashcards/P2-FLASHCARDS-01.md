@@ -8,7 +8,7 @@
 
 ## Finding check
 
-Verdict tally: 14 CONFIRMED, 1 CONFIRMED on cause only (F13), 0 NOT SUPPORTED, 0 CANNOT TELL. 15 findings in all. F06 and F07 are confirmed as facts, but their recommended fixes pull against a repo rule; see the note after the table. Counts from the Phase 1 crawl (`level_badge_count`, `prev_next_links`, `title_tag`) are not re-measured.
+Verdict tally: 14 CONFIRMED, 1 CONFIRMED on cause only (F13), 0 NOT SUPPORTED, 0 CANNOT TELL. 15 findings in all. F06 and F07 are confirmed as facts; part of their fix options pull against a repo rule, see the note after the table. Counts from the Phase 1 crawl (`level_badge_count`, `prev_next_links`, `title_tag`) are not re-measured.
 
 | ID | Verdict | Evidence |
 |---|---|---|
@@ -28,7 +28,7 @@ Verdict tally: 14 CONFIRMED, 1 CONFIRMED on cause only (F13), 0 NOT SUPPORTED, 0
 | P1-FLASHCARDS-01-F14 | CONFIRMED | `app/flashcards/page.tsx` subtitle reads "Review core concepts across High-Level Design, Low-Level Design, and GenAI." Deck H1s with emoji: `🤖 AI Coding Interview`, `🤖 AI Coding Interviews`, `🧠 Behavioral Interviews`, `🔎 Binary Search`, `🎨 Design Patterns`; without: Applied ML System Design, Backtracking, BFS / DFS, Database Internals. |
 | P1-FLASHCARDS-01-F15 | CONFIRMED | `createRouteManifest` takes registry, resources, quizzes and interview problems, and no flashcard decks. `search-index.ts` and `sitemap.ts` both build from the manifest. `flashcards` appears in the manifest file only as an allowed root segment (line 72). |
 
-Open policy question for F06 and F07. `flashcards/AGENTS.md` says: "Maintain question-only Markdown decks; do not add answers to primary files." The 5 decks in F06 follow that rule. The 4 decks in F05 and F07 break it, since every card carries answers. Phase 1's F06 fix (add answers) therefore goes against the rule as written, and so does keeping the F05 and F07 answers. Which rule wins is Mukund's call. This pass does not decide it.
+Open policy question for F06 and F07. `flashcards/AGENTS.md` line 7 says: "Maintain question-only Markdown decks; do not add answers to primary files." The 5 decks in F06 follow that rule; the 4 decks in F05 and F07 carry answers on every card. Phase 1 F06's first option (add answers to the deck) and the answers kept in F05 and F07 go against AGENTS.md line 7. F06's second option (link or embed answer keys from `resources/flashcard-answer-keys/`, which exists for 3 other decks and is not referenced by the portal) and F07's question-only option do not. Mukund decides whether answers may live on the site. This pass does not decide it.
 
 ## New findings
 
@@ -43,7 +43,7 @@ None beyond the Phase 1 list for these 9 decks, apart from the policy conflict a
 | P1-FLASHCARDS-01-F03 | `/flashcards/` and 2 decks | P2 | `flashcards.ts` (`getFlashcardsCategory`) |
 | P1-FLASHCARDS-01-F04 | 9 deck pages | P2 | `app/flashcards/[deck]/page.tsx` |
 | P1-FLASHCARDS-01-F05 | 4 decks | P1 | `flashcards.ts`, the 4 deck files |
-| P1-FLASHCARDS-01-F06, F07 | 9 decks | P1 | deck files or viewer; blocked on the policy question above |
+| P1-FLASHCARDS-01-F06, F07 | 9 decks | P1 | deck files or viewer; partly blocked: the answer-key (F06) and question-only (F07) paths can go ahead, adding answers to decks waits on the policy question above |
 | P1-FLASHCARDS-01-F08, F14 | catalog | P2 | `FlashcardCatalog.tsx`, `app/flashcards/page.tsx` |
 | P1-FLASHCARDS-01-F10 | 9 deck pages | P1 | `app/flashcards/[deck]/page.tsx` |
 | P1-FLASHCARDS-01-F11 | 9 decks | P1 | `flashcards.ts` (parser) |
