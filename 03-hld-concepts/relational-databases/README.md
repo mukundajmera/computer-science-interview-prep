@@ -26,6 +26,15 @@ Process of organizing data to reduce redundancy:
 - **Partial indexes**: Index subset of rows
 - **Covering indexes**: Include all queried columns
 
+## Code versions
+
+The B+Tree index in `java/` and `python/` has one folder per version, and each compiles and runs on its own. Tests live in `java/tests/` and `python/tests/`: v1 is `BPlusTreeIndexTest` / `test_b_plus_tree_index.py`, v2 is `BPlusTreeIndexV2Test` / `test_b_plus_tree_index_v2.py`.
+
+| Version | Folder | What it adds |
+|---------|--------|--------------|
+| v1 | `v1-simple` | Insert with node splits, update in place, point search and range scans over linked leaves. |
+| v2 | `v2-extended` | `delete(key)`: borrow from or merge with a sibling leaf, prune empty nodes, relink the leaf chain and collapse the root. Returns `False` (or `false`) for a missing key. v1 splits can leave the tree unevenly deep, so v2 delete works on any shape v1 insert can build. |
+
 ## Coverage in This Section
 
 | Technology | Status | Focus Areas |
