@@ -84,4 +84,14 @@ public class SaltedRouterV2Test {
         assertEquals("salt_count must be at least 2", e.getMessage());
         assertEquals(0, new SaltedRouter(1, 1, 2).route("x"));
     }
+
+    @Test
+    public void readPartitionsAreSortedWhenHashOrderIsNot() {
+        SaltedRouter r = new SaltedRouter(100, 1, 2);
+        routes(r, "k", 2);
+        assertEquals(List.of(10, 74, 93), r.readPartitions("k"));
+        r = new SaltedRouter(32, 1, 3);
+        routes(r, "k", 2);
+        assertEquals(List.of(1, 10, 14, 27), r.readPartitions("k"));
+    }
 }

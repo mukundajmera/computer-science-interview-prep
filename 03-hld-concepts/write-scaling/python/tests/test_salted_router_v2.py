@@ -78,3 +78,14 @@ def test_validation():
     with pytest.raises(ValueError, match="salt_count must be at least 2"):
         SaltedRouter(1, 1, 1)
     assert SaltedRouter(1, 1, 2).route("x") == 0
+
+
+def test_read_partitions_are_sorted_when_set_order_is_not():
+    r = SaltedRouter(partitions=100, hot_threshold=1, salt_count=2)
+    r.route("k")
+    r.route("k")
+    assert r.read_partitions("k") == [10, 74, 93]
+    r = SaltedRouter(partitions=32, hot_threshold=1, salt_count=3)
+    r.route("k")
+    r.route("k")
+    assert r.read_partitions("k") == [1, 10, 14, 27]
