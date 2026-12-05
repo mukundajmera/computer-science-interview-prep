@@ -50,6 +50,16 @@ Production retrieval usually combines both semantic ranking and metadata filteri
 - Candidate pool size before rerank
 - Filter selectivity and partition strategy
 
+### 5. Code versions
+
+The runnable Python lives in `python/`. Each version folder runs on its own. Tests for v2 and v3 are `test_ivf_vector_store_v2.py` and `test_quantized_vector_store_v3.py`.
+
+| Version | Folder | What it adds |
+|---------|--------|--------------|
+| v1 | `v1-basic` | Brute-force search over every vector, with metadata filters, three distance metrics and a hybrid keyword score. |
+| v2 | `v2-extended` | An IVF index: vectors join the list of their nearest centroid, and a query scans only the `nprobe` nearest lists. A neighbor in an unscanned list is missed until `nprobe` grows. |
+| v3 | `v3-optimized` | Scalar quantization with an exact rerank: one byte per dimension ranks a shortlist of `top_k * rerank_factor`, and the full vectors re-score only that shortlist. |
+
 ## ⚖️ Architecture Decisions
 
 ### Dedicated vector DB vs pgvector

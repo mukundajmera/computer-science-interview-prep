@@ -463,3 +463,5 @@ Status meanings:
 | `03-hld-concepts/zookeeper/python/v2-extended/zk_lock.py` | tested | Same-language test suite present. |
 | `03-hld-concepts/zookeeper/python/v3-optimized/config_watcher.py` | tested | Same-language test suite present. |
 | `06-genai-systems/00-concepts/vector-databases/python/v1-basic/simple_vector_store.py` | tested | Same-language test suite present. |
+| `06-genai-systems/00-concepts/vector-databases/python/v2-extended/ivf_vector_store.py` | tested | Same-language test suite present. |
+| `06-genai-systems/00-concepts/vector-databases/python/v3-optimized/quantized_vector_store.py` | tested | Same-language test suite present. |
