@@ -279,4 +279,69 @@ public class TransactionalEngineV3Test {
         db.rollbackTo("a");
         assertEquals(3, col(db, "bal").get(0));
     }
+
+    @Test
+    public void nullInOneUniqueColumnDoesNotSkipTheNextOne() {
+        TransactionalEngine db = db(0);
+        db.insert("acct", row("id", 0, "owner", "x"));
+        db.insert("acct", row("id", 1, "owner", "y"));
+        List<Map<String, Object>> before = db.select("acct", null);
+        Exception e = assertThrows(IllegalArgumentException.class,
+                () -> db.update("acct", r -> id(r) == 0, row("id", null, "owner", "y")));
+        assertEquals("Unique constraint failed for column 'owner'", e.getMessage());
+        assertEquals(before, db.select("acct", null));
+    }
+
+    @Test
+    public void primaryKeyAloneIsUnique() {
+        TransactionalEngine db = new TransactionalEngine();
+        db.createTable(new TransactionalEngine.Table("t", Arrays.asList(
+                new TransactionalEngine.Column("id", Integer.class, true, false),
+                new TransactionalEngine.Column("v", Integer.class, false, false))));
+        db.insert("t", row("id", 1, "v", 1));
+        Exception e = assertThrows(IllegalArgumentException.class, () -> db.insert("t", row("id", 1, "v", 2)));
+        assertEquals("Unique constraint failed for column 'id'", e.getMessage());
+        db.insert("t", row("id", 2, "v", 1));
+    }
+
+    @Test
+    public void anyErrorInAStatementRestoresEarlierRows() {
+        TransactionalEngine db = db(4);
+        List<Map<String, Object>> before = db.select("acct", null);
+        java.util.function.Predicate<Map<String, Object>> boom = r -> {
+            if (id(r) == 1) {
+                throw new ArithmeticException("boom");
+            }
+            return true;
+        };
+        assertThrows(ArithmeticException.class, () -> db.update("acct", boom, row("bal", 0)));
+        assertEquals(before, db.select("acct", null));
+        db.begin();
+        assertThrows(ArithmeticException.class, () -> db.update("acct", boom, row("bal", 0)));
+        db.rollback();
+        assertEquals(before, db.select("acct", null));
+    }
+
+    @Test
+    public void rollbackToTheSameSavepointTwiceAndToAnOlderOne() {
+        TransactionalEngine db = db(1);
+        db.begin();
+        db.update("acct", r -> true, row("bal", 1));
+        db.savepoint("a");
+        db.update("acct", r -> true, row("bal", 2));
+        db.savepoint("b");
+        db.update("acct", r -> true, row("bal", 3));
+        db.rollbackTo("b");
+        assertEquals(2, col(db, "bal").get(0));
+        db.update("acct", r -> true, row("bal", 4));
+        db.rollbackTo("b");
+        assertEquals(2, col(db, "bal").get(0));
+        db.rollbackTo("a");
+        assertEquals(1, col(db, "bal").get(0));
+        Exception e = assertThrows(NoSuchElementException.class, () -> db.rollbackTo("b"));
+        assertEquals("Unknown savepoint 'b'", e.getMessage());
+        db.rollbackTo("a");
+        db.rollback();
+        assertEquals(100, col(db, "bal").get(0));
+    }
 }

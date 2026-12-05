@@ -239,3 +239,62 @@ def test_savepoints_from_an_ended_transaction_leave_no_marks_behind():
     db.update("acct", lambda r: True, {"bal": 4})
     db.rollback_to("a")
     assert db.select("acct")[0]["bal"] == 3
+
+
+def test_null_in_one_unique_column_does_not_skip_the_next_one():
+    db = _db(0)
+    db.insert("acct", {"id": 0, "owner": "x"})
+    db.insert("acct", {"id": 1, "owner": "y"})
+    before = db.select("acct")
+    with pytest.raises(ValueError, match="Unique constraint failed for column 'owner'"):
+        db.update("acct", lambda r: r["id"] == 0, {"id": None, "owner": "y"})
+    assert db.select("acct") == before
+
+
+def test_primary_key_alone_is_unique():
+    db = Database()
+    db.create_table(Table("t", [Column("id", int, primary_key=True), Column("v", int)]))
+    db.insert("t", {"id": 1, "v": 1})
+    with pytest.raises(ValueError, match="Unique constraint failed for column 'id'"):
+        db.insert("t", {"id": 1, "v": 2})
+    db.insert("t", {"id": 2, "v": 1})
+
+
+def test_any_error_in_a_statement_restores_earlier_rows():
+    db = _db()
+    before = db.select("acct")
+
+    def boom(row):
+        return 1 // (row["id"] - 1) != 0  # ZeroDivisionError on id 1, after id 0 was changed
+
+    with pytest.raises(ZeroDivisionError):
+        db.update("acct", boom, {"bal": 0})
+    assert db.select("acct") == before
+    db.begin()
+    with pytest.raises(ZeroDivisionError):
+        db.update("acct", boom, {"bal": 0})
+    db.rollback()
+    assert db.select("acct") == before
+
+
+def test_rollback_to_the_same_savepoint_twice_and_to_an_older_one():
+    db = _db(1)
+    bal = lambda: db.select("acct")[0]["bal"]
+    db.begin()
+    db.update("acct", lambda r: True, {"bal": 1})
+    db.savepoint("a")
+    db.update("acct", lambda r: True, {"bal": 2})
+    db.savepoint("b")
+    db.update("acct", lambda r: True, {"bal": 3})
+    db.rollback_to("b")
+    assert bal() == 2
+    db.update("acct", lambda r: True, {"bal": 4})
+    db.rollback_to("b")
+    assert bal() == 2
+    db.rollback_to("a")
+    assert bal() == 1
+    with pytest.raises(KeyError, match="Unknown savepoint 'b'"):
+        db.rollback_to("b")
+    db.rollback_to("a")
+    db.rollback()
+    assert bal() == 100
