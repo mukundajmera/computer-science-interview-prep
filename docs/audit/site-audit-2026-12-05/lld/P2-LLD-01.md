@@ -77,7 +77,7 @@ Only P0 and P1 findings are listed.
 
 ## Level comparison
 
-P1's level table keeps `/lld/` at beginner and proposes one change: `/lld/chess-game/` from advanced to intermediate (F25), while keeping ad-click-aggregator advanced and the other five projects intermediate. The cited content evidence exists in source (registry map and STRONG-ANSWER files verified above). The chess-game demotion rests on a rubric judgment about the design's depth, which I did not independently re-derive; I have no evidence contradicting it, so I agree with the proposals.
+P1's level table marks `/lld/` as N/A (a mixed catalog) and proposes two changes: `/lld/api-gateway/` from intermediate to advanced and `/lld/chess-game/` from advanced to intermediate (F25), while keeping ad-click-aggregator advanced and amazon-locker, api-gateway-middleware, atm-system and car-rental intermediate. The cited content evidence exists in source (registry map and STRONG-ANSWER files verified above). The chess-game demotion rests on a rubric judgment about the design's depth, which I did not independently re-derive; I have no evidence contradicting it, so I agree with the proposals.
 
 ## Not checked
 
