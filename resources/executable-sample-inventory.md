@@ -293,6 +293,9 @@ Status meanings:
 | `03-hld-concepts/nosql-databases/java/v2-extended/Demo.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/nosql-databases/java/v2-extended/LsmKeyStore.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/nosql-databases/python/v2-extended/lsm_key_store.py` | tested | Same-language test suite present. |
+| `03-hld-concepts/nosql-databases/java/v3-optimized/Demo.java` | tested | Same-language test suite present. |
+| `03-hld-concepts/nosql-databases/java/v3-optimized/LsmKeyStore.java` | tested | Same-language test suite present. |
+| `03-hld-concepts/nosql-databases/python/v3-optimized/lsm_key_store.py` | tested | Same-language test suite present. |
 | `03-hld-concepts/object-storage/java/V1ChecksummedStore.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/object-storage/java/V2ChunkedReplicatedStore.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/object-storage/java/V3XorParityStore.java` | tested | Same-language test suite present. |

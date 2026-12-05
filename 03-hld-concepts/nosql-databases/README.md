@@ -49,12 +49,13 @@ NoSQL (Not Only SQL) databases are non-relational data stores designed for speci
 
 ### Code versions
 
-The LSM key store in `java/` and `python/` has one folder per version, and each compiles and runs on its own. Tests for v2 are `LsmKeyStoreV2Test` in Java and `test_lsm_key_store_v2.py` in Python.
+The LSM key store in `java/` and `python/` has one folder per version, and each compiles and runs on its own. Tests for v2 are `LsmKeyStoreV2Test` in Java and `test_lsm_key_store_v2.py` in Python; tests for v3 are `LsmKeyStoreV3Test` and `test_lsm_key_store_v3.py`.
 
 | Version | Folder | What it adds |
 |---------|--------|--------------|
 | v1 | `v1-simple` | A write-ahead log, a sorted memtable, flush to SSTables with a Bloom filter, reads from newest to oldest, range scan, and tombstone deletes. |
 | v2 | `v2-extended` | Compaction: `compact()` merges every SSTable into one, keeps the newest value of each key, drops tombstones and shadowed values, and deletes the old files. |
+| v3 | `v3-optimized` | An LRU read cache over SSTable lookups (capacity 100 by default): `get` serves repeat reads from the cache, counts them in `cache_hits` / `getCacheHits()`, caches tombstones as negatives, invalidates a key on `put`/`delete`, and clears on `compact()`. |
 
 ## CAP Theorem Positioning
 
