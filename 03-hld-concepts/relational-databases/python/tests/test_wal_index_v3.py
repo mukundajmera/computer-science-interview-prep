@@ -182,3 +182,71 @@ def test_record_at_exactly_the_snapshot_lsn_is_skipped_not_replayed():
     assert back.get(3) == "v3"
     assert back.get(7) == "seven"
     assert back.last_lsn == 4
+
+
+def _rec(lsn, key, value):
+    return wal.encode_record(lsn, "P", key, value)
+
+
+def test_duplicate_or_regressing_lsn_stops_recovery():
+    log = [_rec(1, 1, "a"), _rec(2, 2, "b"), _rec(2, 2, "DUP"), _rec(3, 3, "c")]
+    back = wal.WalIndex.recover({}, 0, log)
+    assert back.range_scan(0, 99) == [(1, "a"), (2, "b")]
+    assert back.last_lsn == 2
+    assert len(back.log) == 2
+
+
+def test_out_of_order_lsn_stops_recovery_at_the_first_gap():
+    log = [_rec(1, 1, "a"), _rec(3, 3, "c"), _rec(2, 2, "b")]
+    back = wal.WalIndex.recover({}, 0, log)
+    assert back.range_scan(0, 99) == [(1, "a")]
+    assert back.last_lsn == 1
+
+
+def test_valid_record_after_a_torn_one_is_not_replayed():
+    torn = _rec(2, 2, "b")[:-1] + "x"
+    log = [_rec(1, 1, "a"), torn, _rec(2, 2, "b")]
+    back = wal.WalIndex.recover({}, 0, log)
+    assert back.range_scan(0, 99) == [(1, "a")]
+    assert back.last_lsn == 1
+
+
+def test_crc_is_zero_padded_to_eight_hex_digits():
+    assert wal.encode_record(1, "P", 17, "a") == "1|P|17|61|0f1d31b8"
+    assert wal.decode_record("1|P|17|61|0f1d31b8") == (1, "P", 17, "a")
+    assert wal.decode_record("1|P|17|61|f1d31b8") is None
+
+
+def test_value_hex_is_lowercase_and_covers_long_values():
+    assert wal.encode_record(1, "P", 1, "\u00ab").split("|")[3] == "c2ab"
+    idx = wal.WalIndex()
+    idx.put(1, "abcdefghij")
+    snap, lsn, log = idx.crash_copy()
+    assert wal.WalIndex.recover(snap, lsn, log).get(1) == "abcdefghij"
+
+
+def test_recover_does_not_alias_the_callers_snapshot():
+    snap = {1: "a"}
+    back = wal.WalIndex.recover(snap, 5, [])
+    snap[2] = "b"
+    snap[1] = "changed"
+    assert back.snapshot == {1: "a"}
+    back.put(9, "z")
+    assert snap == {1: "changed", 2: "b"}
+
+
+def test_replaying_a_delete_for_an_unknown_key_is_harmless():
+    log = [wal.encode_record(1, "D", 42, "")]
+    back = wal.WalIndex.recover({}, 0, log)
+    assert back.last_lsn == 1
+    assert len(back) == 0
+    assert back.range_scan(0, 99) == []
+
+
+def test_checkpoint_snapshot_does_not_alias_live_data():
+    idx = _filled()
+    idx.checkpoint()
+    idx.put(9, "n")
+    assert 9 not in idx.snapshot
+    idx.delete(1)
+    assert idx.snapshot[1] == "v1"

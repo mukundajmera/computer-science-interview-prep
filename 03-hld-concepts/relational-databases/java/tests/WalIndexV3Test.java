@@ -241,4 +241,103 @@ public class WalIndexV3Test {
         assertEquals("seven", back.get(7));
         assertEquals(4L, back.lastLsn());
     }
+
+    private String rec(long lsn, int key, String value) {
+        return WalIndex.encodeRecord(lsn, "P", key, value);
+    }
+
+    @Test
+    public void testDuplicateOrRegressingLsnStopsRecovery() {
+        List<String> log = Arrays.asList(rec(1, 1, "a"), rec(2, 2, "b"), rec(2, 2, "DUP"), rec(3, 3, "c"));
+        WalIndex back = WalIndex.recover(new TreeMap<Integer, String>(), 0, log);
+        assertEquals(Arrays.asList("1=a", "2=b"), dump(back, 0, 99));
+        assertEquals(2L, back.lastLsn());
+        assertEquals(2, back.logCopy().size());
+    }
+
+    @Test
+    public void testOutOfOrderLsnStopsRecoveryAtTheFirstGap() {
+        List<String> log = Arrays.asList(rec(1, 1, "a"), rec(3, 3, "c"), rec(2, 2, "b"));
+        WalIndex back = WalIndex.recover(new TreeMap<Integer, String>(), 0, log);
+        assertEquals(Arrays.asList("1=a"), dump(back, 0, 99));
+        assertEquals(1L, back.lastLsn());
+    }
+
+    @Test
+    public void testValidRecordAfterATornOneIsNotReplayed() {
+        String good2 = rec(2, 2, "b");
+        String torn = good2.substring(0, good2.length() - 1) + "x";
+        List<String> log = Arrays.asList(rec(1, 1, "a"), torn, good2);
+        WalIndex back = WalIndex.recover(new TreeMap<Integer, String>(), 0, log);
+        assertEquals(Arrays.asList("1=a"), dump(back, 0, 99));
+        assertEquals(1L, back.lastLsn());
+    }
+
+    @Test
+    public void testCrcIsZeroPaddedToEightHexDigits() {
+        assertEquals("1|P|17|61|0f1d31b8", rec(1, 17, "a"));
+        assertEquals("a", WalIndex.decodeRecord("1|P|17|61|0f1d31b8").value);
+        assertNull(WalIndex.decodeRecord("1|P|17|61|f1d31b8"));
+    }
+
+    @Test
+    public void testValueHexIsLowercaseAndCoversLongValues() {
+        assertEquals("c2ab", rec(1, 1, "\u00ab").split("\\|")[3]);
+        WalIndex idx = new WalIndex();
+        idx.put(1, "abcdefghij");
+        assertEquals("abcdefghij", recoverFrom(idx).get(1));
+    }
+
+    @Test
+    public void testCheckpointSnapshotDoesNotAliasLiveData() {
+        WalIndex idx = filled();
+        idx.checkpoint();
+        idx.put(9, "n");
+        assertFalse(idx.snapshotCopy().containsKey(9));
+        idx.delete(1);
+        assertEquals("v1", idx.snapshotCopy().get(1));
+    }
+
+    @Test
+    public void testRecoverDoesNotAliasTheCallersSnapshot() {
+        TreeMap<Integer, String> snap = new TreeMap<>();
+        snap.put(1, "a");
+        WalIndex back = WalIndex.recover(snap, 5, new ArrayList<String>());
+        snap.put(2, "b");
+        snap.put(1, "changed");
+        assertEquals("a", back.snapshotCopy().get(1));
+        assertEquals(1, back.snapshotCopy().size());
+        back.put(9, "z");
+        assertEquals(2, snap.size());
+        assertEquals("changed", snap.get(1));
+    }
+
+    @Test
+    public void testLogCopyAndSnapshotCopyAreDefensiveCopies() {
+        WalIndex idx = filled();
+        idx.checkpoint();
+        idx.put(9, "n");
+        List<String> log = idx.logCopy();
+        log.clear();
+        TreeMap<Integer, String> snap = idx.snapshotCopy();
+        snap.clear();
+        assertEquals(1, idx.logCopy().size());
+        assertEquals(3, idx.snapshotCopy().size());
+    }
+
+    @Test
+    public void testDeleteRecordCarriesAnEmptyValue() {
+        WalIndex idx = filled();
+        idx.delete(3);
+        List<String> log = idx.logCopy();
+        assertEquals("", WalIndex.decodeRecord(log.get(log.size() - 1)).value);
+    }
+
+    @Test
+    public void testReplayingADeleteForAnUnknownKeyIsHarmless() {
+        List<String> log = Arrays.asList(WalIndex.encodeRecord(1, "D", 42, ""));
+        WalIndex back = WalIndex.recover(new TreeMap<Integer, String>(), 0, log);
+        assertEquals(1L, back.lastLsn());
+        assertEquals(0, back.size());
+    }
 }
