@@ -374,6 +374,9 @@ Status meanings:
 | `03-hld-concepts/search-systems/java/v2-extended/Demo.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/search-systems/java/v2-extended/InvertedIndexSearch.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/search-systems/python/v2-extended/inverted_index_search.py` | tested | Same-language test suite present. |
+| `03-hld-concepts/search-systems/java/v3-optimized/Demo.java` | tested | Same-language test suite present. |
+| `03-hld-concepts/search-systems/java/v3-optimized/ShardedSearch.java` | tested | Same-language test suite present. |
+| `03-hld-concepts/search-systems/python/v3-optimized/sharded_search.py` | tested | Same-language test suite present. |
 | `03-hld-concepts/service-discovery/java/v1-simple/SimpleServiceRegistry.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/service-discovery/java/v2-realistic/HealthCheckRegistry.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/service-discovery/java/v3-production/DynamicServiceRegistry.java` | tested | Same-language test suite present. |
