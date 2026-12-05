@@ -125,6 +125,55 @@ class TestPriorityV2(unittest.TestCase):
             platform.submit(req(rid, 1))
         self.assertEqual(order(platform), ["z", "y", "x"])
 
+    def _direct(self, entries, batch=1):
+        """Queues (worker_name, request, retries) straight on the scheduler, in order."""
+        scheduler = ip.ContinuousBatchingScheduler(max_batch_size=batch)
+        router = ip.Router()
+        platform = ip.ServingPlatform(scheduler=scheduler, router=router)
+        workers = {}
+        for name, _, _ in entries:
+            if name not in workers:
+                workers[name] = ip.Worker(name, ip.FakeModelEngine())
+                router.add_route(workers[name], 1)
+        for name, request, retries in entries:
+            scheduler.submit(workers[name], request, retries=retries)
+        return platform
+
+    def test_equal_priority_ignores_prompt_length_worker_name_and_id_length(self):
+        # Arrival order is deliberately the reverse of every candidate tie-break key:
+        # prompt length ascending, worker name descending, id length descending.
+        entries = []
+        for rid, name, words in (("long-id-1", "w-c", 1), ("mid-id", "w-b", 5), ("s", "w-a", 9)):
+            request = ip.InferenceRequest(id=rid, tenant_id="acme",
+                                          prompt=" ".join(["w"] * words), max_tokens=8, priority=1)
+            entries.append((name, request, 0))
+        self.assertEqual(order(self._direct(entries)), ["long-id-1", "mid-id", "s"])
+        # Same again with every tie-break key pointing the other way.
+        entries = []
+        for rid, name, words in (("s", "w-a", 9), ("mid-id", "w-b", 5), ("long-id-1", "w-c", 1)):
+            request = ip.InferenceRequest(id=rid, tenant_id="acme",
+                                          prompt=" ".join(["w"] * words), max_tokens=8, priority=1)
+            entries.append((name, request, 0))
+        self.assertEqual(order(self._direct(entries)), ["s", "mid-id", "long-id-1"])
+
+    def test_a_retried_urgent_request_still_beats_a_waiting_lower_priority_one(self):
+        retried = ip.InferenceRequest(id="retried", tenant_id="acme", prompt="a b", max_tokens=8, priority=0)
+        fresh = ip.InferenceRequest(id="fresh", tenant_id="acme", prompt="c d", max_tokens=8, priority=0)
+        waiting = ip.InferenceRequest(id="waiting", tenant_id="acme", prompt="e f", max_tokens=8, priority=1)
+        platform = self._direct([("w", waiting, 0), ("w", retried, 1), ("w", fresh, 0)])
+        self.assertEqual(order(platform), ["retried", "fresh", "waiting"])
+        self.assertEqual((retried.priority, waiting.priority), (0, 1))
+
+    def test_retry_count_never_changes_the_queue_position(self):
+        def r(rid, priority):
+            return ip.InferenceRequest(id=rid, tenant_id="acme", prompt="a b", max_tokens=8, priority=priority)
+        # A retried priority-1 request does not jump an earlier fresh priority-1 one.
+        platform = self._direct([("w", r("fresh", 1), 0), ("w", r("retried", 1), 2)])
+        self.assertEqual(order(platform), ["fresh", "retried"])
+        # And it does not tie with (or beat) a later fresh priority-0 request.
+        platform = self._direct([("w", r("retried", 1), 1), ("w", r("urgent", 0), 0)])
+        self.assertEqual(order(platform), ["urgent", "retried"])
+
 
 if __name__ == "__main__":
     unittest.main()

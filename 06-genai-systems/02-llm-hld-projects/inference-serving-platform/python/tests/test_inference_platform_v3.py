@@ -120,6 +120,22 @@ class TestAutoscalerV3(unittest.TestCase):
         self.assertEqual(platform.scheduler.pending_count(), 3)
         self.assertEqual(scaler.evaluate(platform).name, "auto-1")
 
+    def test_a_cap_of_one_scales_out_only_while_no_worker_is_live(self):
+        platform, scaler, built = make(depth=1, max_workers=1, workers=1)
+        fill(platform, 5)
+        self.assertIsNone(scaler.evaluate(platform))  # 1 live, cap 1
+        platform.router._routes[0][0].alive = False
+        worker = scaler.evaluate(platform)  # 0 live < 1
+        self.assertEqual(worker.name, "auto-1")
+        self.assertIsNone(scaler.evaluate(platform))  # the new worker is live now
+
+    def test_one_pending_request_and_no_live_worker_scales_out_below_the_depth(self):
+        platform, scaler, built = make(depth=4, workers=1)
+        fill(platform, 1)
+        platform.router._routes[0][0].alive = False
+        worker = scaler.evaluate(platform)  # depth 1 is below scale_out_depth 4
+        self.assertEqual((worker.name, built), ("auto-1", ["auto-1"]))
+
 
 if __name__ == "__main__":
     unittest.main()
