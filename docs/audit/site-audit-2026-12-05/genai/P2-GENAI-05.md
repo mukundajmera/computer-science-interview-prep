@@ -4,7 +4,7 @@
 - Round: Phase 2 (Instinct AI)
 - Date: 2026-12-06
 - Phase 1 report: `docs/audit/site-audit-2026-12-05/genai/P1-GENAI-05.md`
-- Live site reachable: yes. Fetched `/genai/hld/semantic-retrieval-platform/` on 2026-12-06; it corroborates F02 (both `## 8. Additional Deep Dives in System Architecture` and `## 8. Advanced Architecture and Deep Dives` render on the live page). All other evidence is from `main` source (commit b33d8103). Crawl counters such as `h1_count`, `words_in_main` and `prev_next_links` were not re-measured with a browser; the underlying mechanisms were confirmed in source.
+- Live site reachable: yes. Fetched `/genai/hld/semantic-retrieval-platform/` on 2026-12-06; it corroborates F02 (both `## 8. Additional Deep Dives in System Architecture` and `## 8. Advanced Architecture and Deep Dives` render on the live page). All other evidence is from `main` source (commit a29b1595). Crawl counters such as `h1_count`, `words_in_main` and `prev_next_links` were not re-measured with a browser; the underlying mechanisms were confirmed in source.
 
 ## Finding check
 
