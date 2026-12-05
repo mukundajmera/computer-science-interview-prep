@@ -4,7 +4,7 @@
 - Round: Phase 2 (Instinct AI)
 - Date: 2026-12-06
 - Phase 1 report: `docs/audit/site-audit-2026-12-05/hld/P1-HLD-04.md`
-- Live site reachable: yes. Fetched `/hld/nearby-friends/` on 2026-12-06; the page loads with the title "Nearby Friends". All other evidence is from `main` source (commit 33493654). Crawl counters such as `h1_count` and `prev_next_links` were not re-measured; the underlying mechanisms were confirmed in source.
+- Live site reachable: yes. Fetched `/hld/nearby-friends/` on 2026-12-06; the page loads with the title "Nearby Friends". All other evidence is from `main` source (commit 60247772). Crawl counters such as `h1_count` and `prev_next_links` were not re-measured; the underlying mechanisms were confirmed in source.
 
 ## Finding check
 
