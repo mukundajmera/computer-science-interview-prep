@@ -444,7 +444,13 @@ Status meanings:
 | `03-hld-concepts/workflow-orchestration/python/v3-production/durable_workflow_orchestrator.py` | tested | Same-language test suite present. |
 | `03-hld-concepts/write-scaling/java/v1-simple/Demo.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/write-scaling/java/v1-simple/WriteBatcher.java` | tested | Same-language test suite present. |
+| `03-hld-concepts/write-scaling/java/v2-extended/Demo.java` | tested | Same-language test suite present. |
+| `03-hld-concepts/write-scaling/java/v2-extended/SaltedRouter.java` | tested | Same-language test suite present. |
+| `03-hld-concepts/write-scaling/java/v3-optimized/BackpressureBuffer.java` | tested | Same-language test suite present. |
+| `03-hld-concepts/write-scaling/java/v3-optimized/Demo.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/write-scaling/python/v1-simple/write_batcher.py` | tested | Same-language test suite present. |
+| `03-hld-concepts/write-scaling/python/v2-extended/salted_router.py` | tested | Same-language test suite present. |
+| `03-hld-concepts/write-scaling/python/v3-optimized/backpressure_buffer.py` | tested | Same-language test suite present. |
 | `03-hld-concepts/zookeeper/java/v1-simple/Demo.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/zookeeper/java/v1-simple/ZkLeaderElector.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/zookeeper/python/v1-simple/zk_leader_elector.py` | tested | Same-language test suite present. |
