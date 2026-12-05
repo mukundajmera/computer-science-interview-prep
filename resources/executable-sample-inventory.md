@@ -453,5 +453,13 @@ Status meanings:
 | `03-hld-concepts/write-scaling/python/v3-optimized/backpressure_buffer.py` | tested | Same-language test suite present. |
 | `03-hld-concepts/zookeeper/java/v1-simple/Demo.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/zookeeper/java/v1-simple/ZkLeaderElector.java` | tested | Same-language test suite present. |
+| `03-hld-concepts/zookeeper/java/v2-extended/Demo.java` | tested | Same-language test suite present. |
+| `03-hld-concepts/zookeeper/java/v2-extended/SimZk.java` | tested | Same-language test suite present. |
+| `03-hld-concepts/zookeeper/java/v2-extended/ZkLock.java` | tested | Same-language test suite present. |
+| `03-hld-concepts/zookeeper/java/v3-optimized/ConfigWatcher.java` | tested | Same-language test suite present. |
+| `03-hld-concepts/zookeeper/java/v3-optimized/Demo.java` | tested | Same-language test suite present. |
+| `03-hld-concepts/zookeeper/java/v3-optimized/SimZk.java` | tested | Same-language test suite present. |
 | `03-hld-concepts/zookeeper/python/v1-simple/zk_leader_elector.py` | tested | Same-language test suite present. |
+| `03-hld-concepts/zookeeper/python/v2-extended/zk_lock.py` | tested | Same-language test suite present. |
+| `03-hld-concepts/zookeeper/python/v3-optimized/config_watcher.py` | tested | Same-language test suite present. |
 | `06-genai-systems/00-concepts/vector-databases/python/v1-basic/simple_vector_store.py` | tested | Same-language test suite present. |
