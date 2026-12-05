@@ -1,0 +1,430 @@
+{
+ "task": "P1-HLDCONCEPTS-02",
+ "method": "Playwright Chromium rendered crawl of the live site on 2026-12-05 from the owner's Linux laptop. Waited for network idle and for Mermaid code blocks to render (max 8 s). Desktop 1280x900, then 390x844 for overflow. External links checked with HEAD then GET, 2 requests per second per host, one attempt. 403/429 from external hosts may be bot blocking, not dead links.",
+ "pages": [
+  {
+   "path": "/hld-concepts/consistent-hashing/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld-concepts/consistent-hashing/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Consistent Hashing",
+   "h1": [
+    "Consistent Hashing",
+    "Consistent Hashing#",
+    "Interview Questions: Consistent Hashing#"
+   ],
+   "h1_count": 3,
+   "words_in_main": 2156,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Cdn",
+    "Next article: Contention Control"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "Types/Approaches#",
+    "Real-world examples#",
+    "Basic Questions#",
+    "Intermediate Questions#",
+    "Scenario Questions#",
+    "Advanced Questions#",
+    "Strong verbal answers#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 132,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Ring and key lookup -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/consistent-hashing/diagrams/ring-and-key-lookup.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld-concepts/contention-control/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld-concepts/contention-control/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Contention Control",
+   "h1": [
+    "Contention Control",
+    "Contention Control#",
+    "Interview Questions: Contention Control#"
+   ],
+   "h1_count": 3,
+   "words_in_main": 1491,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Consistent Hashing",
+    "Next article: Data Partitioning"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "Types/Approaches#",
+    "Basic Questions#",
+    "Intermediate Questions#",
+    "Advanced Questions#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 85,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Choose a concurrency strategy -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/contention-control/diagrams/choose-a-concurrency-strategy.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld-concepts/data-partitioning/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld-concepts/data-partitioning/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Data Partitioning",
+   "h1": [
+    "Data Partitioning",
+    "Data Partitioning#",
+    "Interview Q&A: Data Partitioning#"
+   ],
+   "h1_count": 3,
+   "words_in_main": 2945,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Contention Control",
+    "Next article: Database Isolation Levels"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 79,
+    "github_repo": 2,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Partitioning Resharding (Mermaid source) -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/data-partitioning/diagrams/partitioning-resharding.mmd",
+    "Partitioning and resharding -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/data-partitioning/diagrams/partitioning-resharding.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld-concepts/database-isolation-levels/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld-concepts/database-isolation-levels/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Database Isolation Levels",
+   "h1": [
+    "Database Isolation Levels",
+    "Database Isolation Levels#",
+    "Database Isolation Levels - Interview Q&A#"
+   ],
+   "h1_count": 3,
+   "words_in_main": 4393,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Data Partitioning",
+    "Next article: Database Live Resharding"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "10. Deep Dive into Implementation Details#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 66,
+    "github_repo": 2,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Concurrency anomaly family -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/database-isolation-levels/diagrams/isolation-anomalies.mmd",
+    "MVCC read view -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/database-isolation-levels/diagrams/mvcc-read-view.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld-concepts/database-live-resharding/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld-concepts/database-live-resharding/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Database Live Resharding",
+   "h1": [
+    "Database Live Resharding",
+    "Database Live Re-sharding & Zero-Downtime Migration#",
+    "Database Live Re-sharding - Interview Q&A#"
+   ],
+   "h1_count": 3,
+   "words_in_main": 1465,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Database Isolation Levels",
+    "Next article: Database Replication"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 28,
+    "github_repo": 2,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Dual-write migration flow -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/database-live-resharding/dual-write-migration-flow.mmd",
+    "Cutover state machine -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/database-live-resharding/sharding-cutover-fsm.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld-concepts/database-replication/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld-concepts/database-replication/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Database Replication",
+   "h1": [
+    "Database Replication",
+    "Database Replication#",
+    "Interview Questions: Database Replication#"
+   ],
+   "h1_count": 3,
+   "words_in_main": 2994,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Database Live Resharding",
+    "Next article: Database Sharding"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "Types/Approaches#",
+    "How it works#",
+    "Conflict Resolution (Multi-Primary)#",
+    "Failover Strategies#",
+    "Real-world examples#",
+    "Basic Questions#",
+    "Intermediate Questions#",
+    "Advanced Questions#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 114,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Leader-follower write and replication-lag read path -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/database-replication/diagrams/leader-follower-write-read-lag.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld-concepts/database-sharding/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld-concepts/database-sharding/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Database Sharding",
+   "h1": [
+    "Database Sharding",
+    "Database Sharding#",
+    "Interview Questions: Database Sharding#"
+   ],
+   "h1_count": 3,
+   "words_in_main": 1892,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Database Replication",
+    "Next article: Distributed Consensus Raft"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "Types/Approaches#",
+    "Sharding strategies#",
+    "How it works#",
+    "Rebalancing and online re-sharding#",
+    "Basic Questions#",
+    "Intermediate Questions#",
+    "Scenario Questions#",
+    "Advanced Questions#",
+    "Strong verbal answers#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 129,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Shard routing -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/database-sharding/diagrams/shard-routing.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld-concepts/distributed-consensus-raft/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld-concepts/distributed-consensus-raft/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Distributed Consensus Raft",
+   "h1": [
+    "Distributed Consensus Raft",
+    "Distributed Consensus: Raft Protocol and Multi-Paxos Deep Dive#",
+    "Distributed Consensus: Raft Protocol - Interview Q&A#"
+   ],
+   "h1_count": 3,
+   "words_in_main": 4753,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Database Sharding",
+    "Next article: Distributed Coordination"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "Advanced Features#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 58,
+    "github_repo": 2,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Leader election -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/distributed-consensus-raft/diagrams/raft-election-fsm.mmd",
+    "Log replication -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/distributed-consensus-raft/diagrams/raft-log-replication.mmd"
+   ],
+   "broken_or_blocked_links": []
+  }
+ ]
+}

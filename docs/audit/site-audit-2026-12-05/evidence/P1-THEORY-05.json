@@ -1,0 +1,371 @@
+{
+ "task": "P1-THEORY-05",
+ "method": "Playwright Chromium rendered crawl of the live site on 2026-12-05 from the owner's Linux laptop. Waited for network idle and for Mermaid code blocks to render (max 8 s). Desktop 1280x900, then 390x844 for overflow. External links checked with HEAD then GET, 2 requests per second per host, one attempt. 403/429 from external hosts may be bot blocking, not dead links.",
+ "pages": [
+  {
+   "path": "/theory/database-concepts/data-modeling/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/theory/database-concepts/data-modeling/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Data Modeling",
+   "h1": [
+    "Data Modeling",
+    "Data Modeling Basics#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 1424,
+   "level_badges_shown": [
+    "beginner"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Columnar Storage",
+    "Next article: Database Normalization Theory"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 49,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/theory/database-concepts/database-normalization-theory/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/theory/database-concepts/database-normalization-theory/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Database Normalization Theory",
+   "h1": [
+    "Database Normalization Theory",
+    "Relational Database Normalization Theory & Decomposition#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 1806,
+   "level_badges_shown": [
+    "beginner"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Data Modeling",
+    "Next article: Indexing"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [
+    "1. Mathematical Foundations#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 42,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/theory/database-concepts/indexing/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/theory/database-concepts/indexing/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Indexing",
+   "h1": [
+    "Indexing",
+    "Database Indexing#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 1405,
+   "level_badges_shown": [
+    "beginner"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Database Normalization Theory",
+    "Next article: Replication"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 46,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/theory/database-concepts/replication/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/theory/database-concepts/replication/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Replication",
+   "h1": [
+    "Replication",
+    "Database Replication#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 2112,
+   "level_badges_shown": [
+    "beginner"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Indexing",
+    "Next article: Rum Conjecture"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 5,
+   "headings_with_no_body": [
+    "🏗️ Replication Architectures#",
+    "💻 Code Parity: Version-Tracked Read Routing#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 61,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/theory/database-concepts/rum-conjecture/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/theory/database-concepts/rum-conjecture/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Rum Conjecture",
+   "h1": [
+    "Rum Conjecture",
+    "The RUM Conjecture & Storage Engine Trade-off Space#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 1200,
+   "level_badges_shown": [
+    "beginner"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Replication",
+    "Next article: Sharding"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 1,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 22,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/theory/database-concepts/sharding/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/theory/database-concepts/sharding/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Sharding",
+   "h1": [
+    "Sharding",
+    "Database Sharding#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 1633,
+   "level_badges_shown": [
+    "beginner"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Rum Conjecture",
+    "Next article: Sql Vs Nosql"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 3,
+   "headings_with_no_body": [
+    "3. Sharding Strategies & Key Selection#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 49,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/theory/database-concepts/sql-vs-nosql/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/theory/database-concepts/sql-vs-nosql/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Sql Vs Nosql",
+   "h1": [
+    "Sql Vs Nosql",
+    "Modern Database Paradigms: SQL, NoSQL, NewSQL & Columnar OLAP#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 1285,
+   "level_badges_shown": [
+    "beginner"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Sharding"
+   ],
+   "has_previous": true,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 3,
+   "headings_with_no_body": [
+    "1. Debunking Outdated Scaling & Transaction Myths#",
+    "3. Storage Engine Deep Dives#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 39,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/theory/distributed-systems/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/theory/distributed-systems/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "Distributed Systems"
+   ],
+   "h1_count": 1,
+   "words_in_main": 77,
+   "level_badges_shown": [
+    "beginner"
+   ],
+   "level_badge_count": 14,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 16,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  }
+ ]
+}

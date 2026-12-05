@@ -1,0 +1,478 @@
+{
+ "task": "P1-REVEAL-02",
+ "method": "Playwright Chromium rendered crawl of the live site on 2026-12-05 from the owner's Linux laptop. Waited for network idle and for Mermaid code blocks to render (max 8 s). Desktop 1280x900, then 390x844 for overflow. External links checked with HEAD then GET, 2 requests per second per host, one attempt. 403/429 from external hosts may be bot blocking, not dead links.",
+ "pages": [
+  {
+   "path": "/reveal/quiz-answer/distributed-storage-consensus/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/reveal/quiz-answer/distributed-storage-consensus/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "Distributed Storage & Consensus Quiz - Answer Key"
+   ],
+   "h1_count": 1,
+   "words_in_main": 1093,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "Detailed Explanations"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 1,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/reveal/quiz-answer/distributed-systems-core/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/reveal/quiz-answer/distributed-systems-core/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "Distributed Systems Core Quiz - Answer Key"
+   ],
+   "h1_count": 1,
+   "words_in_main": 1279,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "Detailed Explanations"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 1,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/reveal/quiz-answer/dynamic-programming/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/reveal/quiz-answer/dynamic-programming/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "Dynamic Programming Quiz Answers"
+   ],
+   "h1_count": 1,
+   "words_in_main": 2698,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 1,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/reveal/quiz-answer/genai-system-design/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/reveal/quiz-answer/genai-system-design/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "GenAI System Design Quiz - Answer Key"
+   ],
+   "h1_count": 1,
+   "words_in_main": 548,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 1,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/reveal/quiz-answer/graph-algorithms/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/reveal/quiz-answer/graph-algorithms/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "Graph Algorithms Quiz - Answer Key"
+   ],
+   "h1_count": 1,
+   "words_in_main": 1751,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 1,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/reveal/quiz-answer/greedy/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/reveal/quiz-answer/greedy/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "Greedy Quiz Answers"
+   ],
+   "h1_count": 1,
+   "words_in_main": 1984,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 1,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/reveal/quiz-answer/heap-priority-queue/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/reveal/quiz-answer/heap-priority-queue/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "Heap / Priority Queue Quiz Answers"
+   ],
+   "h1_count": 1,
+   "words_in_main": 2122,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 1,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/reveal/quiz-answer/hld-concepts/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/reveal/quiz-answer/hld-concepts/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "Hld Concepts Quiz - Answer Key"
+   ],
+   "h1_count": 1,
+   "words_in_main": 9813,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 75,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/reveal/quiz-answer/hld-projects/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/reveal/quiz-answer/hld-projects/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "Hld Projects Quiz - Answer Key"
+   ],
+   "h1_count": 1,
+   "words_in_main": 6141,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 55,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/reveal/quiz-answer/infra-technologies/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/reveal/quiz-answer/infra-technologies/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "Infrastructure Technologies Quiz - Answer Key"
+   ],
+   "h1_count": 1,
+   "words_in_main": 1357,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 1,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/reveal/quiz-answer/intervals-sweepline/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/reveal/quiz-answer/intervals-sweepline/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "Intervals and Sweep-line Quiz - Answers"
+   ],
+   "h1_count": 1,
+   "words_in_main": 1345,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 1,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/reveal/quiz-answer/lld-interview-framework/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/reveal/quiz-answer/lld-interview-framework/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "🧭 LLD Interview Framework Quiz - Answer Key"
+   ],
+   "h1_count": 1,
+   "words_in_main": 1932,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 26,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  }
+ ]
+}

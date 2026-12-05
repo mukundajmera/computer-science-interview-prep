@@ -1,0 +1,368 @@
+{
+ "task": "P1-THEORY-08",
+ "method": "Playwright Chromium rendered crawl of the live site on 2026-12-05 from the owner's Linux laptop. Waited for network idle and for Mermaid code blocks to render (max 8 s). Desktop 1280x900, then 390x844 for overflow. External links checked with HEAD then GET, 2 requests per second per host, one attempt. 403/429 from external hosts may be bot blocking, not dead links.",
+ "pages": [
+  {
+   "path": "/theory/networking-basics/http-https/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/theory/networking-basics/http-https/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Http Https",
+   "h1": [
+    "Http Https",
+    "HTTP & HTTPS Protocols#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 2000,
+   "level_badges_shown": [
+    "beginner"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Grpc",
+    "Next article: Networking Essentials"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [
+    "🎯 Interview Deep Dive Questions#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 44,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/theory/networking-basics/networking-essentials/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/theory/networking-basics/networking-essentials/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Networking Essentials",
+   "h1": [
+    "Networking Essentials",
+    "Networking Essentials#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 496,
+   "level_badges_shown": [
+    "beginner"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Http Https",
+    "Next article: Rest Api Design"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 32,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/theory/networking-basics/rest-api-design/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/theory/networking-basics/rest-api-design/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Rest Api Design",
+   "h1": [
+    "Rest Api Design",
+    "REST API Design#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 473,
+   "level_badges_shown": [
+    "beginner"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Networking Essentials",
+    "Next article: Tcp Udp And Congestion Control"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 33,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/theory/networking-basics/tcp-udp-and-congestion-control/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/theory/networking-basics/tcp-udp-and-congestion-control/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Tcp Udp And Congestion Control",
+   "h1": [
+    "Tcp Udp And Congestion Control",
+    "TCP, UDP & Congestion Control#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 1390,
+   "level_badges_shown": [
+    "beginner"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Rest Api Design",
+    "Next article: Websockets"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 29,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/theory/networking-basics/websockets/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/theory/networking-basics/websockets/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Websockets",
+   "h1": [
+    "Websockets",
+    "WebSockets#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 1315,
+   "level_badges_shown": [
+    "beginner"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Tcp Udp And Congestion Control"
+   ],
+   "has_previous": true,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [
+    "🏗️ Implementation Examples#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 31,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/theory/oop-principles/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/theory/oop-principles/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "Oop Principles"
+   ],
+   "h1_count": 1,
+   "words_in_main": 22,
+   "level_badges_shown": [
+    "beginner"
+   ],
+   "level_badge_count": 4,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 6,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/theory/oop-principles/composition-vs-inheritance/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/theory/oop-principles/composition-vs-inheritance/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Composition Vs Inheritance",
+   "h1": [
+    "Composition Vs Inheritance",
+    "Composition vs Inheritance#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 1339,
+   "level_badges_shown": [
+    "beginner"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Next article: Dry Kiss Yagni"
+   ],
+   "has_previous": false,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 4,
+   "headings_with_no_body": [
+    "📖 Core Concepts#",
+    "🚗 Real-World Example: Vehicle Power System#",
+    "🎯 Refactoring Violations: The Liskov Fly Example#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 52,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/theory/oop-principles/dry-kiss-yagni/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/theory/oop-principles/dry-kiss-yagni/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Dry Kiss Yagni",
+   "h1": [
+    "Dry Kiss Yagni",
+    "DRY, KISS, and YAGNI Principles#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 1115,
+   "level_badges_shown": [
+    "beginner"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Composition Vs Inheritance",
+    "Next article: Encapsulation Abstraction"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 1,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 47,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  }
+ ]
+}

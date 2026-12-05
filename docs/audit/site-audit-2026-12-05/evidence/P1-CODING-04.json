@@ -1,0 +1,229 @@
+{
+ "task": "P1-CODING-04",
+ "method": "Playwright Chromium rendered crawl of the live site on 2026-12-05 from the owner's Linux laptop. Waited for network idle and for Mermaid code blocks to render (max 8 s). Desktop 1280x900, then 390x844 for overflow. External links checked with HEAD then GET, 2 requests per second per host, one attempt. 403/429 from external hosts may be bot blocking, not dead links.",
+ "pages": [
+  {
+   "path": "/coding/sliding-window/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/coding/sliding-window/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Sliding Window",
+   "h1": [
+    "Sliding Window",
+    "🪟 Sliding Window Pattern Pack#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 711,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Heap Priority Queue",
+    "Next article: Trie"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 31,
+    "github_repo": 10,
+    "external": 0
+   },
+   "github_link_samples": [
+    "01-overview.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/05-coding-problems/sliding-window/01-overview.md",
+    "02-maximum-sum-subarray-size-k.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/05-coding-problems/sliding-window/02-maximum-sum-subarray-size-k.md",
+    "03-minimum-size-subarray-sum.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/05-coding-problems/sliding-window/03-minimum-size-subarray-sum.md",
+    "04-longest-substring-without-repeating.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/05-coding-problems/sliding-window/04-longest-substring-without-repeating.md",
+    "05-longest-substring-at-most-k-distinct.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/05-coding-problems/sliding-window/05-longest-substring-at-most-k-distinct.md",
+    "06-subarrays-with-exactly-k-distinct.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/05-coding-problems/sliding-window/06-subarrays-with-exactly-k-distinct.md",
+    "07-permutation-in-string.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/05-coding-problems/sliding-window/07-permutation-in-string.md",
+    "08-sliding-window-maximum.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/05-coding-problems/sliding-window/08-sliding-window-maximum.md",
+    "Sliding Window Flashcards -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/flashcards/sliding-window.md",
+    "Coach Answer: Coding Sliding Window -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/solutions/coding-sliding-window.md"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/coding/trie/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/coding/trie/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Trie",
+   "h1": [
+    "Trie",
+    "Trie Pattern Pack#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 771,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Sliding Window",
+    "Next article: Two Pointers"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 30,
+    "github_repo": 10,
+    "external": 0
+   },
+   "github_link_samples": [
+    "01-overview.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/05-coding-problems/trie/01-overview.md",
+    "02-implement-trie-prefix-tree.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/05-coding-problems/trie/02-implement-trie-prefix-tree.md",
+    "03-word-dictionary-wildcard-search.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/05-coding-problems/trie/03-word-dictionary-wildcard-search.md",
+    "04-replace-words.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/05-coding-problems/trie/04-replace-words.md",
+    "05-map-sum-pairs.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/05-coding-problems/trie/05-map-sum-pairs.md",
+    "06-word-search-ii.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/05-coding-problems/trie/06-word-search-ii.md",
+    "07-design-search-autocomplete-system.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/05-coding-problems/trie/07-design-search-autocomplete-system.md",
+    "08-longest-word-in-dictionary.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/05-coding-problems/trie/08-longest-word-in-dictionary.md",
+    "Trie Flashcards -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/flashcards/trie.md",
+    "Coach Answer: Coding Trie -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/solutions/coding-trie.md"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/coding/two-pointers/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/coding/two-pointers/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Two Pointers",
+   "h1": [
+    "Two Pointers",
+    "🔁 Two Pointers Pattern Pack#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 257,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Trie",
+    "Next article: Union Find"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 23,
+    "github_repo": 10,
+    "external": 0
+   },
+   "github_link_samples": [
+    "01-overview.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/05-coding-problems/two-pointers/01-overview.md",
+    "02-container-with-most-water.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/05-coding-problems/two-pointers/02-container-with-most-water.md",
+    "03-two-sum-sorted-array.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/05-coding-problems/two-pointers/03-two-sum-sorted-array.md",
+    "04-three-sum.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/05-coding-problems/two-pointers/04-three-sum.md",
+    "05-valid-triangle-number.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/05-coding-problems/two-pointers/05-valid-triangle-number.md",
+    "06-move-zeroes.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/05-coding-problems/two-pointers/06-move-zeroes.md",
+    "07-sort-colors.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/05-coding-problems/two-pointers/07-sort-colors.md",
+    "08-trapping-rain-water.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/05-coding-problems/two-pointers/08-trapping-rain-water.md",
+    "Two Pointers Flashcards -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/flashcards/two-pointers.md",
+    "Coach Answer: Coding Two Pointers -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/solutions/coding-two-pointers.md"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/coding/union-find/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/coding/union-find/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Union Find",
+   "h1": [
+    "Union Find",
+    "Union-Find Pattern Pack#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 631,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Two Pointers"
+   ],
+   "has_previous": true,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 29,
+    "github_repo": 10,
+    "external": 0
+   },
+   "github_link_samples": [
+    "01-overview.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/05-coding-problems/union-find/01-overview.md",
+    "02-number-of-connected-components.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/05-coding-problems/union-find/02-number-of-connected-components.md",
+    "03-graph-valid-tree.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/05-coding-problems/union-find/03-graph-valid-tree.md",
+    "04-redundant-connection.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/05-coding-problems/union-find/04-redundant-connection.md",
+    "05-accounts-merge.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/05-coding-problems/union-find/05-accounts-merge.md",
+    "06-number-of-provinces.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/05-coding-problems/union-find/06-number-of-provinces.md",
+    "07-most-stones-removed.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/05-coding-problems/union-find/07-most-stones-removed.md",
+    "08-satisfiability-of-equality-equations.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/05-coding-problems/union-find/08-satisfiability-of-equality-equations.md",
+    "Union-Find Flashcards -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/flashcards/union-find.md",
+    "Coach Answer: Coding Union-Find -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/solutions/coding-union-find.md"
+   ],
+   "broken_or_blocked_links": []
+  }
+ ]
+}

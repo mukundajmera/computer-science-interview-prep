@@ -1,0 +1,457 @@
+{
+ "task": "P1-RESOURCES-03",
+ "method": "Playwright Chromium rendered crawl of the live site on 2026-12-05 from the owner's Linux laptop. Waited for network idle and for Mermaid code blocks to render (max 8 s). Desktop 1280x900, then 390x844 for overflow. External links checked with HEAD then GET, 2 requests per second per host, one attempt. 403/429 from external hosts may be bot blocking, not dead links.",
+ "pages": [
+  {
+   "path": "/resources/interview-tips/capacity-planning-and-cost/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/resources/interview-tips/capacity-planning-and-cost/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "Capacity Planning And Cost",
+    "💰 Capacity Planning & Cost Estimation Guide"
+   ],
+   "h1_count": 2,
+   "words_in_main": 1162,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "🧮 Worked Example: Event Ingestion & Query Service"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 4,
+    "github_repo": 2,
+    "external": 0
+   },
+   "github_link_samples": [
+    "CDN Capacity Plan -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/04-hld-projects/content-delivery-network/CAPACITY.md",
+    "Distributed Tracing Capacity Plan -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/04-hld-projects/distributed-tracing-system/CAPACITY.md"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/resources/interview-tips/common-pitfalls/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/resources/interview-tips/common-pitfalls/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "Common Pitfalls",
+    "⚠️ Common Pitfalls"
+   ],
+   "h1_count": 2,
+   "words_in_main": 2467,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "🏗️ LLD Interview Pitfalls",
+    "☁️ HLD Interview Pitfalls",
+    "🗣️ Communication Pitfalls",
+    "⏱️ General Pitfalls",
+    "🧠 Behavioral Interview Pitfalls",
+    "🤖 AI-Enabled Coding Interview Pitfalls",
+    "✅ Pre-Interview Checklist"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 11,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/resources/interview-tips/communication-guide/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/resources/interview-tips/communication-guide/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "Communication Guide",
+    "🗣️ Communication Guide"
+   ],
+   "h1_count": 2,
+   "words_in_main": 1629,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "📢 Think Out Loud",
+    "📐 Structure Your Answers",
+    "🧠 Behavioral Answer Delivery",
+    "📊 Use Diagrams Effectively",
+    "❓ Ask Good Questions",
+    "🔄 Handle Feedback Gracefully",
+    "⏱️ Time Management Tips",
+    "💬 Useful Phrases Cheatsheet",
+    "🚫 Common Communication Mistakes",
+    "🎭 Body Language (Video Interviews)"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 9,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/resources/interview-tips/engineering-strategy/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/resources/interview-tips/engineering-strategy/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "Engineering Strategy",
+    "🗺️ Engineering Strategy for Staff-Level Interviews"
+   ],
+   "h1_count": 2,
+   "words_in_main": 1158,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "Practice Questions and Short Answers"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 7,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/resources/interview-tips/hld-checklist/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/resources/interview-tips/hld-checklist/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "Hld Checklist",
+    "🏗️ HLD Interview Checklist"
+   ],
+   "h1_count": 2,
+   "words_in_main": 2164,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "1️⃣ Requirements Clarification (5-10 min)",
+    "2️⃣ Back-of-Envelope Estimation (5 min)",
+    "3️⃣ API Design (5-10 min)",
+    "4️⃣ Data Model (5-10 min)",
+    "5️⃣ High-Level Architecture (10-15 min)",
+    "6️⃣ Deep Dives (10-15 min)",
+    "7️⃣ Bottlenecks & Trade-offs (5 min)"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 7,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/resources/interview-tips/interview-framework/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/resources/interview-tips/interview-framework/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "Interview Framework",
+    "🧭 System Design Interview Delivery Framework"
+   ],
+   "h1_count": 2,
+   "words_in_main": 623,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 10,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/resources/interview-tips/lld-checklist/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/resources/interview-tips/lld-checklist/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "Lld Checklist",
+    "📋 LLD Interview Checklist"
+   ],
+   "h1_count": 2,
+   "words_in_main": 1824,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "1️⃣ Clarify Requirements (5 min)",
+    "2️⃣ Identify Core Entities (5 min)",
+    "3️⃣ Define Relationships (5 min)",
+    "4️⃣ Choose Design Patterns (5 min)",
+    "5️⃣ Design Classes (15-20 min)",
+    "6️⃣ Handle Edge Cases (5-10 min)",
+    "7️⃣ Discuss Complexity (5 min)",
+    "🗣️ Closing the Interview"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 6,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/resources/interview-tips/salary-negotiation-playbook/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/resources/interview-tips/salary-negotiation-playbook/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "Salary Negotiation Playbook",
+    "💬 Salary Negotiation Playbook"
+   ],
+   "h1_count": 2,
+   "words_in_main": 947,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "Stakeholder map",
+    "Global track",
+    "India track"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 10,
+    "github_repo": 2,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Salary Negotiation Flashcards -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/flashcards/salary-negotiation.md",
+    "Salary Negotiation Coach Answer -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/solutions/salary-negotiation-coach-answer.md"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/resources/interview-tips/staff-engineer-archetypes/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/resources/interview-tips/staff-engineer-archetypes/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "Staff Engineer Archetypes",
+    "🧭 Staff Engineer Role Shapes (Archetypes)"
+   ],
+   "h1_count": 2,
+   "words_in_main": 1069,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "Accountabilities and Interviewer Signals by Shape"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 7,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/resources/study-plans/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/resources/study-plans/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "Study Plans"
+   ],
+   "h1_count": 1,
+   "words_in_main": 39,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 10,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  }
+ ]
+}

@@ -1,0 +1,427 @@
+{
+ "task": "P1-HLDCONCEPTS-06",
+ "method": "Playwright Chromium rendered crawl of the live site on 2026-12-05 from the owner's Linux laptop. Waited for network idle and for Mermaid code blocks to render (max 8 s). Desktop 1280x900, then 390x844 for overflow. External links checked with HEAD then GET, 2 requests per second per host, one attempt. 403/429 from external hosts may be bot blocking, not dead links.",
+ "pages": [
+  {
+   "path": "/hld-concepts/network-protocol-evolution/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld-concepts/network-protocol-evolution/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Network Protocol Evolution",
+   "h1": [
+    "Network Protocol Evolution",
+    "Network Protocol Evolution#",
+    "Network Protocol Evolution - Interview Q&A#"
+   ],
+   "h1_count": 3,
+   "words_in_main": 2744,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Mysql",
+    "Next article: Nosql Databases"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 46,
+    "github_repo": 2,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Stream multiplexing and head-of-line blocking -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/network-protocol-evolution/diagrams/stream-multiplexing.mmd",
+    "TLS over TCP vs QUIC handshake -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/network-protocol-evolution/diagrams/tls-tcp-vs-quic-handshake.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld-concepts/nosql-databases/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld-concepts/nosql-databases/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Nosql Databases",
+   "h1": [
+    "Nosql Databases",
+    "NoSQL Databases — Theory#",
+    "NoSQL Databases — Interview Q&A#"
+   ],
+   "h1_count": 3,
+   "words_in_main": 6647,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Network Protocol Evolution",
+    "Next article: Object Storage"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "Cassandra Overview#",
+    "How it works#",
+    "DynamoDB Overview#",
+    "Architecture and Physical Partitions (As of 2023)#",
+    "Advanced Data Modeling#",
+    "Core Concepts#",
+    "How it works#",
+    "Advanced Features#",
+    "Real-world examples#",
+    "Complexity Analysis#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 214,
+    "github_repo": 3,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Write Path and Compaction (Mermaid source) -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/nosql-databases/diagrams/write-path-compaction.mmd",
+    "HLD Concepts Flashcards -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/flashcards/hld-concepts.md",
+    "Write path and compaction -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/nosql-databases/diagrams/write-path-compaction.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld-concepts/object-storage/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld-concepts/object-storage/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Object Storage",
+   "h1": [
+    "Object Storage",
+    "Object Storage (S3-style)#",
+    "Object Storage - Interview Q&A#"
+   ],
+   "h1_count": 3,
+   "words_in_main": 4233,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Nosql Databases",
+    "Next article: Observability"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [
+    "15. Real-World Use Cases and Limitations#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 1
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 72,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld-concepts/observability/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld-concepts/observability/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Observability",
+   "h1": [
+    "Observability",
+    "Observability: Theory for System Design Interviews#",
+    "Interview Questions: Observability#"
+   ],
+   "h1_count": 3,
+   "words_in_main": 1948,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Object Storage",
+    "Next article: Pacelc Theorem"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "How it works#",
+    "Core Concepts#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 57,
+    "github_repo": 5,
+    "external": 0
+   },
+   "github_link_samples": [
+    "distributed tracing and OpenTelemetry -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/observability/distributed-tracing-opentelemetry.md",
+    "Distributed Tracing and OpenTelemetry -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/observability/distributed-tracing-opentelemetry.md",
+    "Telemetry pipeline -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/observability/diagrams/telemetry-pipeline.mmd",
+    "distributed tracing and OpenTelemetry -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/observability/distributed-tracing-opentelemetry.md",
+    "tracing page -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/observability/distributed-tracing-opentelemetry.md"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld-concepts/pacelc-theorem/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld-concepts/pacelc-theorem/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Pacelc Theorem",
+   "h1": [
+    "Pacelc Theorem",
+    "PACELC Theorem Deep Dive#",
+    "PACELC Theorem - Interview Q&A Scenarios#"
+   ],
+   "h1_count": 3,
+   "words_in_main": 2812,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Observability",
+    "Next article: Pattern Selection"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 78,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "PACELC quadrant -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/pacelc-theorem/diagrams/pacelc-quadrant.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld-concepts/pattern-selection/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld-concepts/pattern-selection/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Pattern Selection",
+   "h1": [
+    "Pattern Selection",
+    "Pattern Selection for HLD Interviews#",
+    "Interview Questions: Pattern Selection#"
+   ],
+   "h1_count": 3,
+   "words_in_main": 1380,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Pacelc Theorem",
+    "Next article: Postgresql"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 1,
+   "headings_with_no_body": [
+    "Basic Questions#",
+    "Intermediate Questions#",
+    "Advanced Questions#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 75,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld-concepts/postgresql/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld-concepts/postgresql/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Postgresql",
+   "h1": [
+    "Postgresql",
+    "PostgreSQL#",
+    "PostgreSQL Interview Questions & Answers#"
+   ],
+   "h1_count": 3,
+   "words_in_main": 4293,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Pattern Selection",
+    "Next article: Rate Limiting"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 1,
+   "headings_with_no_body": [
+    "Basic Concepts#",
+    "Indexing#",
+    "Replication & Scaling#",
+    "Data Modeling#",
+    "Advanced Topics#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 111,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "MVCC and vacuum lifecycle -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/postgresql/diagrams/mvcc-vacuum-lifecycle.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld-concepts/rate-limiting/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld-concepts/rate-limiting/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Rate Limiting",
+   "h1": [
+    "Rate Limiting",
+    "Rate Limiting#",
+    "Interview Questions: Rate Limiting#"
+   ],
+   "h1_count": 3,
+   "words_in_main": 4384,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Postgresql",
+    "Next article: Read Scaling"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "Types/Approaches#",
+    "How it works#",
+    "Real-world examples#",
+    "Basic Questions#",
+    "Intermediate Questions#",
+    "Advanced Questions#",
+    "Deep-Dive Questions (Distributed Production)#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 142,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Token bucket vs sliding window decision flow -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/rate-limiting/diagrams/token-bucket-vs-sliding-window.mmd"
+   ],
+   "broken_or_blocked_links": []
+  }
+ ]
+}

@@ -1,0 +1,426 @@
+{
+ "task": "P1-HLDCONCEPTS-08",
+ "method": "Playwright Chromium rendered crawl of the live site on 2026-12-05 from the owner's Linux laptop. Waited for network idle and for Mermaid code blocks to render (max 8 s). Desktop 1280x900, then 390x844 for overflow. External links checked with HEAD then GET, 2 requests per second per host, one attempt. 403/429 from external hosts may be bot blocking, not dead links.",
+ "pages": [
+  {
+   "path": "/hld-concepts/sql-fundamentals/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld-concepts/sql-fundamentals/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Sql Fundamentals",
+   "h1": [
+    "Sql Fundamentals",
+    "SQL Fundamentals#",
+    "Interview Questions: SQL Fundamentals#"
+   ],
+   "h1_count": 3,
+   "words_in_main": 3146,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Service Discovery",
+    "Next article: Sql Vs Nosql"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "DDL and DML#",
+    "Basic Questions#",
+    "Intermediate Questions#",
+    "Advanced Questions#",
+    "Scenario Questions#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 137,
+    "github_repo": 2,
+    "external": 0
+   },
+   "github_link_samples": [
+    "HLD Concepts Flashcards -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/flashcards/hld-concepts.md",
+    "Logical query order -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/sql-fundamentals/diagrams/logical-query-order.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld-concepts/sql-vs-nosql/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld-concepts/sql-vs-nosql/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Sql Vs Nosql",
+   "h1": [
+    "Sql Vs Nosql",
+    "SQL vs NoSQL Architectural Taxonomy#",
+    "Interview Q&A: SQL vs NoSQL#"
+   ],
+   "h1_count": 3,
+   "words_in_main": 3998,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Sql Fundamentals",
+    "Next article: Storage Engine Internals"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 90,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Storage choice decision tree -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/sql-vs-nosql/diagrams/storage-choice-decision-tree.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld-concepts/storage-engine-internals/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld-concepts/storage-engine-internals/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Storage Engine Internals",
+   "h1": [
+    "Storage Engine Internals",
+    "Storage Engine Internals - B-Tree vs LSM-Tree#",
+    "Storage Engine Internals - Interview Q&A#"
+   ],
+   "h1_count": 3,
+   "words_in_main": 3165,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Sql Vs Nosql",
+    "Next article: Stream Processing"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "Core Paradigms#",
+    "LSM-Tree Deep Dive#",
+    "B+ Tree Deep Dive#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 64,
+    "github_repo": 2,
+    "external": 0
+   },
+   "github_link_samples": [
+    "B-tree node split -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/storage-engine-internals/diagrams/btree-split.mmd",
+    "LSM-tree write lifecycle -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/storage-engine-internals/diagrams/lsm-lifecycle.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld-concepts/stream-processing/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld-concepts/stream-processing/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Stream Processing",
+   "h1": [
+    "Stream Processing",
+    "Stream Processing (Apache Flink)#",
+    "Interview Questions: Stream Processing (Flink)#"
+   ],
+   "h1_count": 3,
+   "words_in_main": 2962,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Storage Engine Internals",
+    "Next article: Time Series Databases"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "Core Concepts#",
+    "How it works#",
+    "Use Cases#",
+    "Real-world examples#",
+    "Flink Overview#",
+    "Types/Approaches#",
+    "How it works#",
+    "Basic Questions#",
+    "Intermediate Questions#",
+    "Advanced Questions#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 128,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Event time pipeline -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/stream-processing/diagrams/event-time-pipeline.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld-concepts/time-series-databases/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld-concepts/time-series-databases/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Time Series Databases",
+   "h1": [
+    "Time Series Databases",
+    "Time Series Databases#",
+    "Time Series Databases - Interview Q&A#"
+   ],
+   "h1_count": 3,
+   "words_in_main": 4194,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Stream Processing",
+    "Next article: Websockets"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [
+    "Architecture Diagrams#",
+    "Basic Questions#",
+    "Intermediate Questions#",
+    "Advanced Questions#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 3
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 80,
+    "github_repo": 2,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Downsampling and retention tiers -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/time-series-databases/diagrams/downsampling-retention-tiers.mmd",
+    "Push vs pull ingestion -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/time-series-databases/diagrams/push-vs-pull-ingestion.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld-concepts/websockets/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld-concepts/websockets/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Websockets",
+   "h1": [
+    "Websockets",
+    "WebSockets Theory#",
+    "Interview Q&A: WebSockets#"
+   ],
+   "h1_count": 3,
+   "words_in_main": 4877,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Time Series Databases",
+    "Next article: Workflow Orchestration"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 1,
+   "headings_with_no_body": [
+    "2. History and Evolution#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 1
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 107,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Scaling backplane -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/websockets/diagrams/scaling-backplane.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld-concepts/workflow-orchestration/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld-concepts/workflow-orchestration/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Workflow Orchestration",
+   "h1": [
+    "Workflow Orchestration",
+    "Workflow Orchestration#",
+    "Interview Questions: Workflow Orchestration#"
+   ],
+   "h1_count": 3,
+   "words_in_main": 987,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Websockets",
+    "Next article: Write Scaling"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "Types/Approaches#",
+    "Basic Questions#",
+    "Intermediate Questions#",
+    "Advanced Questions#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 79,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Workflow run state machine -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/workflow-orchestration/diagrams/workflow-run-state-machine.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld-concepts/write-scaling/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld-concepts/write-scaling/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Write Scaling",
+   "h1": [
+    "Write Scaling",
+    "Write Scaling#",
+    "Write Scaling Interview Q&A#"
+   ],
+   "h1_count": 3,
+   "words_in_main": 1722,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Workflow Orchestration",
+    "Next article: Zookeeper"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 38,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Hot-key detection and shard-split decision -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/write-scaling/diagrams/hot-key-shard-split-decision.mmd"
+   ],
+   "broken_or_blocked_links": []
+  }
+ ]
+}

@@ -1,0 +1,436 @@
+{
+ "task": "P1-HLDCONCEPTS-07",
+ "method": "Playwright Chromium rendered crawl of the live site on 2026-12-05 from the owner's Linux laptop. Waited for network idle and for Mermaid code blocks to render (max 8 s). Desktop 1280x900, then 390x844 for overflow. External links checked with HEAD then GET, 2 requests per second per host, one attempt. 403/429 from external hosts may be bot blocking, not dead links.",
+ "pages": [
+  {
+   "path": "/hld-concepts/read-scaling/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld-concepts/read-scaling/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Read Scaling",
+   "h1": [
+    "Read Scaling",
+    "Read Scaling#",
+    "Read Scaling Interview Q&A#"
+   ],
+   "h1_count": 3,
+   "words_in_main": 1681,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Rate Limiting",
+    "Next article: Real Time Updates"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 34,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Read-your-writes routing decision -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/read-scaling/diagrams/read-your-writes-routing.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld-concepts/real-time-updates/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld-concepts/real-time-updates/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Real Time Updates",
+   "h1": [
+    "Real Time Updates",
+    "Real-time Updates#",
+    "Interview Questions: Real-time Updates#"
+   ],
+   "h1_count": 3,
+   "words_in_main": 1614,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Read Scaling",
+    "Next article: Redis"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [
+    "Types/Approaches#",
+    "Basic Questions#",
+    "Intermediate Questions#",
+    "Advanced Questions#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 81,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Channel selection flow -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/real-time-updates/diagrams/channel-selection-flow.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld-concepts/redis/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld-concepts/redis/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Redis",
+   "h1": [
+    "Redis",
+    "Redis: Deep Dive and Architecture (Staff Level)#",
+    "Interview Questions: Redis#"
+   ],
+   "h1_count": 3,
+   "words_in_main": 4828,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Real Time Updates",
+    "Next article: Relational Databases"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [
+    "4. Expiry and Eviction Policies#",
+    "6. Replication, Sentinel, and Cluster#",
+    "14. Advanced Clustering and Sharding Strategies#",
+    "Core Concepts#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 146,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Event loop and I/O threads -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/redis/diagrams/event-loop-io-threads.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld-concepts/relational-databases/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld-concepts/relational-databases/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Relational Databases",
+   "h1": [
+    "Relational Databases",
+    "Relational Databases — Theory#",
+    "Relational Databases — Interview Q&A#"
+   ],
+   "h1_count": 3,
+   "words_in_main": 6663,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Redis",
+    "Next article: Resilience"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "PostgreSQL Overview#",
+    "Core Architecture & Systems Engineering Depth#",
+    "Data Types#",
+    "Indexing#",
+    "Replication#",
+    "Query Optimization#",
+    "Real-world Examples#",
+    "Performance Characteristics#",
+    "Common Problems and Solutions#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 207,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Query to storage path -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/relational-databases/diagrams/query-to-storage-path.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld-concepts/resilience-patterns/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld-concepts/resilience-patterns/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Resilience Patterns",
+   "h1": [
+    "Resilience Patterns",
+    "Resilience & Fault Tolerance Patterns#",
+    "Resilience & Fault Tolerance Patterns - Interview Q&A#"
+   ],
+   "h1_count": 3,
+   "words_in_main": 2029,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Resilience",
+    "Next article: Search Systems"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 28,
+    "github_repo": 2,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Circuit breaker -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/resilience-patterns/diagrams/circuit-breaker.mmd",
+    "Bulkhead -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/resilience-patterns/diagrams/bulkhead.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld-concepts/resilience/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld-concepts/resilience/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Resilience",
+   "h1": [
+    "Resilience",
+    "Resilience: Theory for System Design Interviews#",
+    "Interview Questions: Resilience#"
+   ],
+   "h1_count": 3,
+   "words_in_main": 2181,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Relational Databases",
+    "Next article: Resilience Patterns"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "How it works#",
+    "Core Concepts#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 61,
+    "github_repo": 6,
+    "external": 0
+   },
+   "github_link_samples": [
+    "cascading failure defense -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/resilience/cascading-failure-defense.md",
+    "Cascading Failure Defense -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/resilience/cascading-failure-defense.md",
+    "Layered defenses -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/resilience/diagrams/layered-defenses.mmd",
+    "cascading failure defense -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/resilience/cascading-failure-defense.md",
+    "cascading failure page -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/resilience/cascading-failure-defense.md",
+    "cascading failure page -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/resilience/cascading-failure-defense.md"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld-concepts/search-systems/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld-concepts/search-systems/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Search Systems",
+   "h1": [
+    "Search Systems",
+    "Search Systems (Elasticsearch)#",
+    "Interview Questions: Search Systems (Elasticsearch)#"
+   ],
+   "h1_count": 3,
+   "words_in_main": 2900,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Resilience Patterns",
+    "Next article: Service Discovery"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "Core Concepts#",
+    "How it works#",
+    "Query Types#",
+    "Real-world examples#",
+    "Common Problems and Solutions#",
+    "Elasticsearch Overview#",
+    "How it works#",
+    "Basic Questions#",
+    "Intermediate Questions#",
+    "Advanced Questions#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 141,
+    "github_repo": 2,
+    "external": 0
+   },
+   "github_link_samples": [
+    "HLD Concepts Flashcards -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/flashcards/hld-concepts.md",
+    "Index and query path -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/search-systems/diagrams/index-and-query-path.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld-concepts/service-discovery/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld-concepts/service-discovery/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Service Discovery",
+   "h1": [
+    "Service Discovery",
+    "Service Discovery#",
+    "Interview Questions: Service Discovery#"
+   ],
+   "h1_count": 3,
+   "words_in_main": 804,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Search Systems",
+    "Next article: Sql Fundamentals"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "Types/Approaches#",
+    "Key Components#",
+    "Basic Questions#",
+    "Intermediate Questions#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 50,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Client-side vs server-side discovery -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/service-discovery/diagrams/client-vs-server-side-discovery.mmd"
+   ],
+   "broken_or_blocked_links": []
+  }
+ ]
+}

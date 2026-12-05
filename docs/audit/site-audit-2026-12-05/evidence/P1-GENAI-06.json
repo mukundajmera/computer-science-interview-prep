@@ -1,0 +1,466 @@
+{
+ "task": "P1-GENAI-06",
+ "method": "Playwright Chromium rendered crawl of the live site on 2026-12-05 from the owner's Linux laptop. Waited for network idle and for Mermaid code blocks to render (max 8 s). Desktop 1280x900, then 390x844 for overflow. External links checked with HEAD then GET, 2 requests per second per host, one attempt. 403/429 from external hosts may be bot blocking, not dead links.",
+ "pages": [
+  {
+   "path": "/genai/lld/conversation-memory-store/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/genai/lld/conversation-memory-store/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Conversation Memory Store",
+   "h1": [
+    "Conversation Memory Store",
+    "Conversation Memory Store#",
+    "Design for Conversation Memory Store#",
+    "Design Approach for Conversation Memory Store#"
+   ],
+   "h1_count": 4,
+   "words_in_main": 2554,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Context Window Manager",
+    "Next article: Embedding Service"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 1,
+   "headings_with_no_body": [
+    "Core Classes#",
+    "Key Design Decisions#",
+    "Complexity Analysis#",
+    "Step 3: Choose Design Patterns#",
+    "Step 4: Design Classes#",
+    "Step 5: Handle Edge Cases#",
+    "Step 6: Optimization Opportunities#",
+    "Step 7: Version Progression#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 125,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Memory lifecycle -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/06-genai-systems/01-llm-lld-projects/conversation-memory-store/diagrams/memory-lifecycle.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/genai/lld/embedding-service/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/genai/lld/embedding-service/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Embedding Service",
+   "h1": [
+    "Embedding Service",
+    "Embedding Service#",
+    "Design for Embedding Service#",
+    "Design Approach for Embedding Service#"
+   ],
+   "h1_count": 4,
+   "words_in_main": 2812,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Conversation Memory Store",
+    "Next article: Evaluation Harness"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [
+    "Core Classes#",
+    "Key Design Decisions#",
+    "Complexity Analysis#",
+    "Step 3: Choose Design Patterns#",
+    "Step 4: Design Classes#",
+    "Step 5: Handle Edge Cases#",
+    "Step 6: Optimization Opportunities#",
+    "Step 7: Version Progression#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 122,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Batching flow -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/06-genai-systems/01-llm-lld-projects/embedding-service/diagrams/batching-flow.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/genai/lld/evaluation-harness/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/genai/lld/evaluation-harness/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Evaluation Harness",
+   "h1": [
+    "Evaluation Harness",
+    "LLM Evaluation Harness#",
+    "Design for LLM Evaluation Harness#",
+    "Design Approach for LLM Evaluation Harness#"
+   ],
+   "h1_count": 4,
+   "words_in_main": 3529,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Embedding Service",
+    "Next article: Llm Request Orchestrator"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [
+    "Core Classes#",
+    "Key Design Decisions#",
+    "Complexity Analysis#",
+    "v2 Design Additions#",
+    "Step 3: Choose Design Patterns#",
+    "Step 4: Design Classes#",
+    "Step 5: Handle Edge Cases#",
+    "Step 6: Optimisation Opportunities#",
+    "Step 7: Version Progression#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 6
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 157,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Evaluation flow -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/06-genai-systems/01-llm-lld-projects/evaluation-harness/diagrams/eval-flow.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/genai/lld/llm-request-orchestrator/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/genai/lld/llm-request-orchestrator/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Llm Request Orchestrator",
+   "h1": [
+    "Llm Request Orchestrator",
+    "LLM Request Orchestrator#",
+    "Design for LLM Request Orchestrator#",
+    "Design Approach for LLM Request Orchestrator#"
+   ],
+   "h1_count": 4,
+   "words_in_main": 3595,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Evaluation Harness",
+    "Next article: Multi Agent Orchestrator"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [
+    "Core Classes#",
+    "Key Design Decisions#",
+    "Complexity Analysis#",
+    "Step 3: Choose Design Patterns#",
+    "Step 4: Design Classes#",
+    "Step 5: Handle Edge Cases#",
+    "Step 6: Optimization Opportunities#",
+    "Step 7: Version Progression#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 127,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Orchestrator flow -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/06-genai-systems/01-llm-lld-projects/llm-request-orchestrator/diagrams/orchestrator-flow.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/genai/lld/multi-agent-orchestrator/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/genai/lld/multi-agent-orchestrator/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Multi Agent Orchestrator",
+   "h1": [
+    "Multi Agent Orchestrator",
+    "Multi-Agent Orchestrator#",
+    "Multi-Agent Orchestrator#",
+    "Multi-Agent Orchestrator#"
+   ],
+   "h1_count": 4,
+   "words_in_main": 2049,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Llm Request Orchestrator",
+    "Next article: Prompt Builder"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "🎯 Requirements#",
+    "🎨 Design#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 59,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Orchestrator State Machine Diagram -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/06-genai-systems/01-llm-lld-projects/multi-agent-orchestrator/diagrams/orchestrator-state-machine.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/genai/lld/prompt-builder/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/genai/lld/prompt-builder/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Prompt Builder",
+   "h1": [
+    "Prompt Builder",
+    "Prompt Builder#",
+    "Design for Prompt Builder#",
+    "Design Approach for Prompt Builder#"
+   ],
+   "h1_count": 4,
+   "words_in_main": 2850,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Multi Agent Orchestrator",
+    "Next article: Retriever Ranker"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [
+    "Core Classes#",
+    "Key Design Decisions#",
+    "Complexity Analysis#",
+    "Step 3: Choose Design Patterns#",
+    "Step 4: Design Classes#",
+    "Step 5: Handle Edge Cases#",
+    "Step 6: Optimization Opportunities#",
+    "Step 7: Version Progression#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 1
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 113,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Prompt assembly flow -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/06-genai-systems/01-llm-lld-projects/prompt-builder/diagrams/prompt-flow.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/genai/lld/retriever-ranker/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/genai/lld/retriever-ranker/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Retriever Ranker",
+   "h1": [
+    "Retriever Ranker",
+    "Retriever–Ranker Pipeline#",
+    "Design for Retriever–Ranker Pipeline#",
+    "Design Approach for Retriever–Ranker Pipeline#"
+   ],
+   "h1_count": 4,
+   "words_in_main": 3389,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Prompt Builder",
+    "Next article: Safety Filter Policy Engine"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [
+    "Core Classes#",
+    "Key Design Decisions#",
+    "Complexity Analysis#",
+    "Step 3: Choose Design Patterns#",
+    "Step 4: Design Classes#",
+    "Step 5: Handle Edge Cases#",
+    "Step 6: Optimization Opportunities#",
+    "Step 7: Version Progression#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 128,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Ranking flow -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/06-genai-systems/01-llm-lld-projects/retriever-ranker/diagrams/ranking-flow.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/genai/lld/safety-filter-policy-engine/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/genai/lld/safety-filter-policy-engine/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Safety Filter Policy Engine",
+   "h1": [
+    "Safety Filter Policy Engine",
+    "Safety Filter & Policy Engine#",
+    "Design for Safety Filter & Policy Engine#",
+    "Design Approach for Safety Filter & Policy Engine#"
+   ],
+   "h1_count": 4,
+   "words_in_main": 3188,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Retriever Ranker",
+    "Next article: Semantic Embedding Cache"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 1,
+   "headings_with_no_body": [
+    "Core Classes#",
+    "Key Design Decisions#",
+    "Complexity Analysis#",
+    "v2 Design Additions#",
+    "Step 3: Choose Design Patterns#",
+    "Step 4: Design Classes#",
+    "Step 5: Handle Edge Cases#",
+    "Step 6: Optimization Opportunities#",
+    "Step 7: Version Progression#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 2
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 141,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Policy flow -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/06-genai-systems/01-llm-lld-projects/safety-filter-policy-engine/diagrams/policy-flow.mmd"
+   ],
+   "broken_or_blocked_links": []
+  }
+ ]
+}

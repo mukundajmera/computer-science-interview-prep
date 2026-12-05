@@ -1,0 +1,531 @@
+{
+ "task": "P1-REVEAL-06",
+ "method": "Playwright Chromium rendered crawl of the live site on 2026-12-05 from the owner's Linux laptop. Waited for network idle and for Mermaid code blocks to render (max 8 s). Desktop 1280x900, then 390x844 for overflow. External links checked with HEAD then GET, 2 requests per second per host, one attempt. 403/429 from external hosts may be bot blocking, not dead links.",
+ "pages": [
+  {
+   "path": "/reveal/solution/genai-hld/llm-eval-benchmark-platform/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/reveal/solution/genai-hld/llm-eval-benchmark-platform/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "Coach Answer: LLM Evaluation & Benchmark Platform"
+   ],
+   "h1_count": 1,
+   "words_in_main": 441,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [
+    "1. 🎯 Requirements & Core Metrics",
+    "2. 🧮 Back-of-the-Envelope Estimation",
+    "5. 🏗️ High-Level Architecture",
+    "6. 🔍 Deep Dives — Classical",
+    "7. 🔍 Deep Dives — GenAI-Specific",
+    "8. ⚖️ Trade-offs",
+    "9. 🔮 Follow-up Questions"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 1,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/reveal/solution/genai-hld/llm-inference-serving-engine/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/reveal/solution/genai-hld/llm-inference-serving-engine/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "Coach Answer: LLM Inference Serving Engine"
+   ],
+   "h1_count": 1,
+   "words_in_main": 422,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [
+    "1. 🎯 Requirements & Core Metrics",
+    "2. 🧮 Back-of-the-Envelope Estimation",
+    "5. 🏗️ High-Level Architecture",
+    "6. 🔍 Deep Dives — Classical",
+    "7. 🔍 Deep Dives — GenAI-Specific",
+    "8. ⚖️ Trade-offs",
+    "9. 🔮 Follow-up Questions"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 1,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/reveal/solution/genai-hld/multi-tenant-chat-assistant/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/reveal/solution/genai-hld/multi-tenant-chat-assistant/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "Coach Answer: Multi-Tenant Chat Assistant"
+   ],
+   "h1_count": 1,
+   "words_in_main": 367,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [
+    "1. 🎯 Requirements & Core Metrics",
+    "2. 🧮 Back-of-the-Envelope Estimation",
+    "5. 🏗️ High-Level Architecture",
+    "6. 🔍 Deep Dives — Classical",
+    "7. 🔍 Deep Dives — GenAI-Specific",
+    "8. ⚖️ Trade-offs",
+    "9. 🔮 Follow-up Questions"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 1,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/reveal/solution/genai-hld/multi-tenant-enterprise-rag/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/reveal/solution/genai-hld/multi-tenant-enterprise-rag/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "Coach Answer: Multi-Tenant Enterprise RAG"
+   ],
+   "h1_count": 1,
+   "words_in_main": 371,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [
+    "1. 🎯 Requirements & Core Metrics",
+    "2. 🧮 Back-of-the-Envelope Estimation",
+    "5. 🏗️ High-Level Architecture",
+    "6. 🔍 Deep Dives — Classical",
+    "7. 🔍 Deep Dives — GenAI-Specific",
+    "8. ⚖️ Trade-offs",
+    "9. 🔮 Follow-up Questions"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 1,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/reveal/solution/genai-hld/recommendation-feature-store/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/reveal/solution/genai-hld/recommendation-feature-store/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "Coach Answer: Recommendation Feature Store"
+   ],
+   "h1_count": 1,
+   "words_in_main": 852,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 1,
+   "headings_with_no_body": [
+    "Phase 2 — Requirements & Capacity Estimation (5 min)",
+    "Phase 4 — Core Deep Dives (10 min)"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 1,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/reveal/solution/genai-hld/semantic-retrieval-platform/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/reveal/solution/genai-hld/semantic-retrieval-platform/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "Coach Answer: Semantic Retrieval Platform"
+   ],
+   "h1_count": 1,
+   "words_in_main": 373,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [
+    "1. 🎯 Requirements & Core Metrics",
+    "2. 🧮 Back-of-the-Envelope Estimation",
+    "5. 🏗️ High-Level Architecture",
+    "6. 🔍 Deep Dives — Classical",
+    "7. 🔍 Deep Dives — GenAI-Specific",
+    "8. ⚖️ Trade-offs",
+    "9. 🔮 Follow-up Questions"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 1,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/reveal/solution/genai-hld/text-to-sql-assistant/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/reveal/solution/genai-hld/text-to-sql-assistant/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "Coach Answer: Text-to-SQL Analytics Assistant"
+   ],
+   "h1_count": 1,
+   "words_in_main": 899,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 1,
+   "headings_with_no_body": [
+    "Phase 2 — Requirements & Capacity Estimation (5 min)",
+    "Phase 4 — Core Deep Dives (10 min)"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 1,
+    "github_repo": 3,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Text2SQL architecture -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/diagrams/arch.mmd",
+    "Self-correction loop -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/diagrams/corr.mmd",
+    "Sandboxed execution -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/diagrams/exec.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/reveal/solution/genai-hld/voice-assistant/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/reveal/solution/genai-hld/voice-assistant/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "Coach Answer: Real-Time Voice Assistant"
+   ],
+   "h1_count": 1,
+   "words_in_main": 833,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 1,
+   "headings_with_no_body": [
+    "Phase 2 — Requirements & Capacity Estimation (5 min)",
+    "Phase 4 — Core Deep Dives (10 min)"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 1,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/reveal/solution/hld/ad-click-aggregator/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/reveal/solution/hld/ad-click-aggregator/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "🏆 Coach Answer: Ad Click Aggregator — HLD"
+   ],
+   "h1_count": 1,
+   "words_in_main": 95,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 1,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/reveal/solution/hld/bot-detection-platform/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/reveal/solution/hld/bot-detection-platform/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "🏆 Coach Answer: Bot Detection Platform — HLD"
+   ],
+   "h1_count": 1,
+   "words_in_main": 230,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "Phase 1 — Requirements (6 min)"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 1,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/reveal/solution/hld/bot-detection/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/reveal/solution/hld/bot-detection/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "🏆 Coach Answer: Bot Detection — HLD"
+   ],
+   "h1_count": 1,
+   "words_in_main": 191,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 1,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/reveal/solution/hld/brokerage-platform/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/reveal/solution/hld/brokerage-platform/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "🏆 Coach Answer: Brokerage Platform — HLD"
+   ],
+   "h1_count": 1,
+   "words_in_main": 192,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "Phase 1 — Requirements (5 min)"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 1,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  }
+ ]
+}

@@ -1,0 +1,523 @@
+{
+ "task": "P1-HLD-04",
+ "method": "Playwright Chromium rendered crawl of the live site on 2026-12-05 from the owner's Linux laptop. Waited for network idle and for Mermaid code blocks to render (max 8 s). Desktop 1280x900, then 390x844 for overflow. External links checked with HEAD then GET, 2 requests per second per host, one attempt. 403/429 from external hosts may be bot blocking, not dead links.",
+ "pages": [
+  {
+   "path": "/hld/job-scheduler/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld/job-scheduler/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Job Scheduler",
+   "h1": [
+    "Job Scheduler",
+    "Job Scheduler#",
+    "Job Scheduler — Design#",
+    "Design Approach for Job Scheduler#",
+    "Job Scheduler — Interview Scoring Rubric#",
+    "Job Scheduler — Common Pitfalls#",
+    "Job Scheduler — Follow-Up Questions#",
+    "Job Scheduler — Comparison Notes#",
+    "Job Scheduler — Strong Answer Outline (Time-Boxed)#"
+   ],
+   "h1_count": 9,
+   "words_in_main": 10563,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Google Maps",
+    "Next article: Kafka Distributed Broker"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "Requirements and constraints#",
+    "1. 📝 Requirements and Constraints#",
+    "2. 📊 Back-of-Envelope Estimation (Only What Changes Design)#",
+    "3. 🔌 API / System Interface#",
+    "4. 🗄️ Core Entities and Data Model#",
+    "6. 🔍 Deep Dives#",
+    "Beginner vs Staff#",
+    "Beginner vs Staff#",
+    "Beginner vs Staff#",
+    "Mid-level questions#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 224,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "architecture.mmd -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/04-hld-projects/job-scheduler/diagrams/architecture.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld/kafka-distributed-broker/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld/kafka-distributed-broker/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Kafka Distributed Broker",
+   "h1": [
+    "Kafka Distributed Broker",
+    "Problem Statement: Distributed Partitioned Commit Log Broker#",
+    "Design: Distributed Partitioned Commit Log Broker#",
+    "Approach: Distributed Partitioned Commit Log Broker#",
+    "Scoring Rubric: Distributed Partitioned Commit Log Broker#",
+    "Common Pitfalls#",
+    "Follow-up Questions#",
+    "Comparison: Distributed Partitioned Commit Log Broker#",
+    "Strong Answer#"
+   ],
+   "h1_count": 9,
+   "words_in_main": 8426,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Job Scheduler",
+    "Next article: Key Value Store"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "1. 📝 Requirements and Constraints#",
+    "2. 📊 Back-of-Envelope Estimation (Only What Changes Design)#",
+    "3. 🔌 API / System Interface#",
+    "4. 🗄️ Core Entities and Data Model#",
+    "5. 🏗️ High-Level Architecture#",
+    "6. 🔍 Deep Dives#",
+    "Mid-level questions#",
+    "Senior-level questions#",
+    "Staff-level questions#",
+    "Beginner vs Staff#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 266,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Replication flow -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/04-hld-projects/kafka-distributed-broker/diagrams/replication.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld/key-value-store/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld/key-value-store/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Key Value Store",
+   "h1": [
+    "Key Value Store",
+    "Problem: Distributed Key-Value Store#",
+    "High-Level Design: Key-Value Store#",
+    "Approach: Dynamo-Style Key-Value Store#",
+    "Interview Rubric: Key-Value Store#",
+    "Pitfalls: Key-Value Store#",
+    "Follow-Ups: Key-Value Store#",
+    "Comparison: Key-Value Store Technologies#",
+    "Strong Answer: Key-Value Store#"
+   ],
+   "h1_count": 9,
+   "words_in_main": 13682,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Kafka Distributed Broker",
+    "Next article: Live Comments"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 3,
+   "headings_with_no_body": [
+    "2. 📊 Back-of-Envelope Estimation#",
+    "3. 🔌 API / System Interface#",
+    "4. 🗄️ Core Entities and Data Model#",
+    "5. 🏗️ High-Level Architecture#",
+    "6. 🛑 Failure Modes and Recovery Handling#",
+    "7. 🔍 Deep Dives#",
+    "Step 3: API and Data Model (10–16 min)#",
+    "Mid-level questions#",
+    "Senior-level questions#",
+    "Staff-level questions#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 330,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld/live-comments/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld/live-comments/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Live Comments",
+   "h1": [
+    "Live Comments",
+    "Live Comments System#",
+    "Live Comments System - Design#",
+    "Live Comments System - Approach#",
+    "Live Comments System - Interview Scoring Rubric#",
+    "Live Comments System - Common Pitfalls#",
+    "Live Comments System — Follow-Up Questions#",
+    "Live Comments System - System Comparison#",
+    "Live Comments System - Strong Answer#"
+   ],
+   "h1_count": 9,
+   "words_in_main": 5879,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Key Value Store",
+    "Next article: Live Video Streaming Pipeline"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "Requirements and Constraints#",
+    "3. API and WebSocket Contracts#",
+    "6. Read, Write, Failure, and Recovery Paths#",
+    "7. Deep Dives#",
+    "Beginner vs Staff#",
+    "Beginner vs Staff#",
+    "Mid-level questions#",
+    "Senior-level questions#",
+    "Staff-level questions#",
+    "Beginner vs Staff#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 203,
+    "github_repo": 2,
+    "external": 0
+   },
+   "github_link_samples": [
+    "solutions/hld-live-comments.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/solutions/hld-live-comments.md",
+    "Architecture Diagram -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/04-hld-projects/live-comments/diagrams/architecture.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld/live-video-streaming-pipeline/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld/live-video-streaming-pipeline/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Live Video Streaming Pipeline",
+   "h1": [
+    "Live Video Streaming Pipeline",
+    "Live Video Streaming Pipeline - Problem Statement#",
+    "Live Video Streaming Pipeline - Design#",
+    "Live Video Streaming Pipeline - Approach & Alternatives#",
+    "Live Video Streaming Pipeline - Interview Scoring Rubric#",
+    "Live Video Streaming Pipeline - Common Pitfalls#",
+    "Live Video Streaming Pipeline - Follow-Up Questions#",
+    "Live Video Streaming Pipeline - Comparison#",
+    "Live Video Streaming Pipeline — Strong Answer (Time-Boxed)#"
+   ],
+   "h1_count": 9,
+   "words_in_main": 7733,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Live Comments",
+    "Next article: Metrics Monitoring"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 1,
+   "headings_with_no_body": [
+    "3. Scope & Requirements#",
+    "4. Scale & Constraints#",
+    "3. API Contracts#",
+    "6. Deep Dives#",
+    "1. Ingestion Protocols#",
+    "Performance Bands#",
+    "Beginner vs Staff#",
+    "Phase 1 — Requirements & Clarification (5 min)#",
+    "Phase 3 — APIs, Data Model & High-Level Design (12 min)#",
+    "Phase 4 — Deep Dives & Failure Handling (18 min)#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 236,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "diagrams/architecture.mmd -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/04-hld-projects/live-video-streaming-pipeline/diagrams/architecture.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld/metrics-monitoring/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld/metrics-monitoring/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Metrics Monitoring",
+   "h1": [
+    "Metrics Monitoring",
+    "Metrics Monitoring#",
+    "Metrics Monitoring — Design#",
+    "Design Approach for Metrics Monitoring#",
+    "Metrics Monitoring — Interview Scoring Rubric#",
+    "Metrics Monitoring — Common Pitfalls#",
+    "Metrics Monitoring — Follow-Up Questions#",
+    "Metrics Monitoring — Comparison Notes#",
+    "Metrics Monitoring — Strong Answer Outline (Time-Boxed)#"
+   ],
+   "h1_count": 9,
+   "words_in_main": 6894,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Live Video Streaming Pipeline",
+    "Next article: Multi Region Active Active"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "Requirements and constraints#",
+    "1. 📝 Requirements and Constraints#",
+    "2. 📊 Back-of-Envelope Estimation (Only What Changes Design)#",
+    "3. 🔌 API / System Interface#",
+    "4. 🗄️ Core Entities and Data Model#",
+    "5. 🏗️ High-Level Architecture#",
+    "6. 🔍 Deep Dives#",
+    "Beginner vs Staff#",
+    "Beginner vs Staff#",
+    "Beginner vs Staff#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 235,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "architecture.mmd -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/04-hld-projects/metrics-monitoring/diagrams/architecture.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld/multi-region-active-active/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld/multi-region-active-active/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Multi Region Active Active",
+   "h1": [
+    "Multi Region Active Active",
+    "Multi-Region Active-Active Architecture — Problem Statement#",
+    "Multi-Region Active-Active — Design#",
+    "Approach: Multi-Region Active-Active#",
+    "Multi-Region Active-Active — Rubric#",
+    "Common Pitfalls#",
+    "Follow-Up Questions#",
+    "Architecture Comparisons#",
+    "Multi-Region Active-Active — Strong Answer#"
+   ],
+   "h1_count": 9,
+   "words_in_main": 7698,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Metrics Monitoring",
+    "Next article: Nearby Friends"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "3. Requirements and Constraints#",
+    "1. Requirements and Constraints#",
+    "6. Deep dives#",
+    "Mid-level questions#",
+    "Senior-level questions#",
+    "Staff-level questions#",
+    "1. Clarify Requirements & SLOs (5 min)#",
+    "3. API & Data Model (10 min)#",
+    "5. Deep Dives (10 min)#",
+    "6. Failure Modes, Drills & Trade-offs (5 min)#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 212,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "architecture.mmd -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/04-hld-projects/multi-region-active-active/diagrams/architecture.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld/nearby-friends/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld/nearby-friends/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Nearby Friends",
+   "h1": [
+    "Nearby Friends",
+    "Nearby Friends#",
+    "📋 HLD Design: Nearby Friends#",
+    "Design Approach for Nearby Friends#",
+    "Nearby Friends - Interview Scoring Rubric#",
+    "Nearby Friends - Common Pitfalls#",
+    "Nearby Friends - Follow-Up Questions#",
+    "Nearby Friends - Comparison#",
+    "Nearby Friends - Strong Answer#"
+   ],
+   "h1_count": 9,
+   "words_in_main": 5386,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Multi Region Active Active",
+    "Next article: News Feed"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "Requirements and constraints#",
+    "1. 📝 Requirements and Constraints#",
+    "2. 📊 Back-of-Envelope Estimation#",
+    "3. 🔌 API / System Interface#",
+    "4. 🗄️ Core Entities and Data Model#",
+    "5. 🏗️ High-Level Architecture#",
+    "6. 🔍 Deep Dives#",
+    "Beginner vs Staff#",
+    "Beginner vs Staff#",
+    "Beginner vs Staff#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 183,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  }
+ ]
+}

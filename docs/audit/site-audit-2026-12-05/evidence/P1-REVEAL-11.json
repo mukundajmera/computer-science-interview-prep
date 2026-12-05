@@ -1,0 +1,500 @@
+{
+ "task": "P1-REVEAL-11",
+ "method": "Playwright Chromium rendered crawl of the live site on 2026-12-05 from the owner's Linux laptop. Waited for network idle and for Mermaid code blocks to render (max 8 s). Desktop 1280x900, then 390x844 for overflow. External links checked with HEAD then GET, 2 requests per second per host, one attempt. 403/429 from external hosts may be bot blocking, not dead links.",
+ "pages": [
+  {
+   "path": "/reveal/solution/lld/multi-policy-cache/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/reveal/solution/lld/multi-policy-cache/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "🏆 Coach Answer: Multi Policy Cache — LLD"
+   ],
+   "h1_count": 1,
+   "words_in_main": 786,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 1,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 1,
+    "github_repo": 3,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Canonical Multi Policy Cache Answer -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/02-lld-projects/multi-policy-cache/STRONG-ANSWER.md",
+    "Java Implementation -> https://github.com/mukundajmera/computer-science-interview-prep/tree/main/02-lld-projects/multi-policy-cache/java",
+    "Python Implementation -> https://github.com/mukundajmera/computer-science-interview-prep/tree/main/02-lld-projects/multi-policy-cache/python"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/reveal/solution/lld/notification-service/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/reveal/solution/lld/notification-service/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "Coach Solution: Notification Service"
+   ],
+   "h1_count": 1,
+   "words_in_main": 537,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 1,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/reveal/solution/lld/online-auction/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/reveal/solution/lld/online-auction/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "🏆 Coach Answer: Online Auction — LLD"
+   ],
+   "h1_count": 1,
+   "words_in_main": 787,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 1,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 1,
+    "github_repo": 3,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Canonical Online Auction Answer -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/02-lld-projects/online-auction/STRONG-ANSWER.md",
+    "Java Implementation -> https://github.com/mukundajmera/computer-science-interview-prep/tree/main/02-lld-projects/online-auction/java",
+    "Python Implementation -> https://github.com/mukundajmera/computer-science-interview-prep/tree/main/02-lld-projects/online-auction/python"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/reveal/solution/lld/online-code-judge/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/reveal/solution/lld/online-code-judge/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "Coach Answer: Online Code Judge"
+   ],
+   "h1_count": 1,
+   "words_in_main": 297,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "🗣️ Interview Script"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 1,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/reveal/solution/lld/online-shopping-cart/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/reveal/solution/lld/online-shopping-cart/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "🏆 Coach Answer: Online Shopping Cart — LLD"
+   ],
+   "h1_count": 1,
+   "words_in_main": 76,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 1,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "View Canonical Strong Answer -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/02-lld-projects/online-shopping-cart/STRONG-ANSWER.md"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/reveal/solution/lld/parking-lot/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/reveal/solution/lld/parking-lot/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "🏆 Coach Answer: Parking Lot — LLD"
+   ],
+   "h1_count": 1,
+   "words_in_main": 109,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 1,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Canonical Parking Lot Answer -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/02-lld-projects/parking-lot/STRONG-ANSWER.md"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/reveal/solution/lld/payment-gateway-router/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/reveal/solution/lld/payment-gateway-router/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "🏆 Coach Answer: Payment Gateway Router — LLD"
+   ],
+   "h1_count": 1,
+   "words_in_main": 133,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 1,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Payment Gateway Router - Strong Answer -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/02-lld-projects/payment-gateway-router/STRONG-ANSWER.md"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/reveal/solution/lld/payment-system/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/reveal/solution/lld/payment-system/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "🏆 Coach Answer: Payment System — LLD"
+   ],
+   "h1_count": 1,
+   "words_in_main": 113,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 2,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Payment System - Strong Answer -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/02-lld-projects/payment-system/STRONG-ANSWER.md"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/reveal/solution/lld/price-tracking-service/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/reveal/solution/lld/price-tracking-service/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "Price Tracking Service — LLD"
+   ],
+   "h1_count": 1,
+   "words_in_main": 35,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 1,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Strong Answer -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/02-lld-projects/price-tracking-service/STRONG-ANSWER.md"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/reveal/solution/lld/rate-limiter/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/reveal/solution/lld/rate-limiter/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "🏆 Coach Answer: Rate Limiter — LLD"
+   ],
+   "h1_count": 1,
+   "words_in_main": 36,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 1,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "STRONG-ANSWER.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/02-lld-projects/rate-limiter/STRONG-ANSWER.md"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/reveal/solution/lld/restaurant-management/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/reveal/solution/lld/restaurant-management/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "LLD: Restaurant Management System"
+   ],
+   "h1_count": 1,
+   "words_in_main": 33,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 1,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "STRONG-ANSWER.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/02-lld-projects/restaurant-management/STRONG-ANSWER.md"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/reveal/solution/lld/ride-sharing-system/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/reveal/solution/lld/ride-sharing-system/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "🏆 Coach Answer: Ride Sharing System — LLD"
+   ],
+   "h1_count": 1,
+   "words_in_main": 38,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 1,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "STRONG-ANSWER.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/02-lld-projects/ride-sharing-system/STRONG-ANSWER.md"
+   ],
+   "broken_or_blocked_links": []
+  }
+ ]
+}

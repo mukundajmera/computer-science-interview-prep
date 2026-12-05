@@ -1,0 +1,364 @@
+{
+ "task": "P1-THEORY-02",
+ "method": "Playwright Chromium rendered crawl of the live site on 2026-12-05 from the owner's Linux laptop. Waited for network idle and for Mermaid code blocks to render (max 8 s). Desktop 1280x900, then 390x844 for overflow. External links checked with HEAD then GET, 2 requests per second per host, one attempt. 403/429 from external hosts may be bot blocking, not dead links.",
+ "pages": [
+  {
+   "path": "/theory/cheat-sheets/interview-followups/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/theory/cheat-sheets/interview-followups/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Interview Followups",
+   "h1": [
+    "Interview Followups",
+    "Common Interview Follow-up Questions#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 323,
+   "level_badges_shown": [
+    "beginner"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Design Tradeoffs",
+    "Next article: Lld Patterns Guide"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "By LLD Problem#",
+    "Generic Follow-ups#",
+    "Pattern-Specific Questions#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 38,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/theory/cheat-sheets/lld-patterns-guide/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/theory/cheat-sheets/lld-patterns-guide/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Lld Patterns Guide",
+   "h1": [
+    "Lld Patterns Guide",
+    "LLD Patterns Quick Reference#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 374,
+   "level_badges_shown": [
+    "beginner"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Interview Followups",
+    "Next article: Performance Numbers"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "Pattern Recognition Tips#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 28,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/theory/cheat-sheets/performance-numbers/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/theory/cheat-sheets/performance-numbers/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Performance Numbers",
+   "h1": [
+    "Performance Numbers",
+    "Performance Numbers (Back-of-the-Envelope)#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 302,
+   "level_badges_shown": [
+    "beginner"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Lld Patterns Guide"
+   ],
+   "has_previous": true,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 17,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/theory/complexity-analysis/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/theory/complexity-analysis/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "Complexity Analysis"
+   ],
+   "h1_count": 1,
+   "words_in_main": 15,
+   "level_badges_shown": [
+    "beginner"
+   ],
+   "level_badge_count": 2,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 4,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/theory/complexity-analysis/big-o-notation/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/theory/complexity-analysis/big-o-notation/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Big O Notation",
+   "h1": [
+    "Big O Notation",
+    "Big O Notation#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 1804,
+   "level_badges_shown": [
+    "beginner"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Next article: Common Complexities"
+   ],
+   "has_previous": false,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 1,
+   "headings_with_no_body": [
+    "🔍 Time Complexity Analysis & Code Parity#",
+    "📐 Space Complexity & Memory Parity#",
+    "🎯 Interview Practice Questions#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 73,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/theory/complexity-analysis/common-complexities/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/theory/complexity-analysis/common-complexities/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Common Complexities",
+   "h1": [
+    "Common Complexities",
+    "Common Algorithm Complexities#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 1145,
+   "level_badges_shown": [
+    "beginner"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Big O Notation"
+   ],
+   "has_previous": true,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 1,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 37,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/theory/concurrency/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/theory/concurrency/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "Concurrency"
+   ],
+   "h1_count": 1,
+   "words_in_main": 27,
+   "level_badges_shown": [
+    "beginner"
+   ],
+   "level_badge_count": 4,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 6,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/theory/concurrency/deadlock-theory-and-coffman-conditions/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/theory/concurrency/deadlock-theory-and-coffman-conditions/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Deadlock Theory And Coffman Conditions",
+   "h1": [
+    "Deadlock Theory And Coffman Conditions",
+    "Deadlock Theory, Coffman Conditions & Concurrency Safety#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 1362,
+   "level_badges_shown": [
+    "beginner"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Next article: Lock Free Data Structures And Aba"
+   ],
+   "has_previous": false,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 36,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  }
+ ]
+}

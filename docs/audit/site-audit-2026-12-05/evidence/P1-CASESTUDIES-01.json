@@ -1,0 +1,422 @@
+{
+ "task": "P1-CASESTUDIES-01",
+ "method": "Playwright Chromium rendered crawl of the live site on 2026-12-05 from the owner's Linux laptop. Waited for network idle and for Mermaid code blocks to render (max 8 s). Desktop 1280x900, then 390x844 for overflow. External links checked with HEAD then GET, 2 requests per second per host, one attempt. 403/429 from external hosts may be bot blocking, not dead links.",
+ "pages": [
+  {
+   "path": "/case-studies/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/case-studies/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "📊 Case Studies"
+   ],
+   "h1_count": 1,
+   "words_in_main": 73,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 19,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 20,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/case-studies/airbnb-search/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/case-studies/airbnb-search/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Airbnb Search",
+   "h1": [
+    "Airbnb Search",
+    "Airbnb Search & Booking Architecture#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 1946,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Next article: Amazon Orders"
+   ],
+   "has_previous": false,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 4,
+   "headings_with_no_body": [
+    "1. Problem Statement#",
+    "2. Architecture Evolution#",
+    "3. Key Design Decisions#",
+    "5. Trade-offs Made#",
+    "6. Lessons Learned#",
+    "7. Interview Relevance#",
+    "8. Related Repo Content#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 84,
+    "github_repo": 0,
+    "external": 8
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": [
+    {
+     "text": "https://medium.com/airbnb-engineering/elasticsearch-at-airbnb-7c08d55e730f",
+     "href": "https://medium.com/airbnb-engineering/elasticsearch-at-airbnb-7c08d55e730f",
+     "status": 403
+    },
+    {
+     "text": "https://medium.com/airbnb-engineering/chronon-airbnbs-ml-feature-platform-is-now",
+     "href": "https://medium.com/airbnb-engineering/chronon-airbnbs-ml-feature-platform-is-now-open-source-d9c4dba859e8",
+     "status": 403
+    },
+    {
+     "text": "Chronon: Airbnb's ML Feature Platform",
+     "href": "https://medium.com/airbnb-engineering/chronon-airbnbs-ml-feature-platform-is-now-open-source-d9c4dba859e8",
+     "status": 403
+    },
+    {
+     "text": "Elasticsearch at Airbnb",
+     "href": "https://medium.com/airbnb-engineering/elasticsearch-at-airbnb-7c08d55e730f",
+     "status": 403
+    }
+   ]
+  },
+  {
+   "path": "/case-studies/amazon-orders/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/case-studies/amazon-orders/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Amazon Orders",
+   "h1": [
+    "Amazon Orders",
+    "Amazon Order Processing Architecture#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 1973,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Airbnb Search",
+    "Next article: Chatgpt Inference"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 4,
+   "headings_with_no_body": [
+    "1. Problem Statement#",
+    "2. Architecture Evolution#",
+    "3. Key Design Decisions#",
+    "5. Trade-offs Made#",
+    "6. Lessons Learned#",
+    "7. Interview Relevance#",
+    "8. Related Repo Content#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 3
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 92,
+    "github_repo": 0,
+    "external": 9
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": [
+    {
+     "text": "https://aws.amazon.com/solutions/case-studies/amazon-retail/",
+     "href": "https://aws.amazon.com/solutions/case-studies/amazon-retail/",
+     "status": 404
+    },
+    {
+     "text": "How Amazon Handles Peak Traffic",
+     "href": "https://aws.amazon.com/solutions/case-studies/amazon-retail/",
+     "status": 404
+    }
+   ]
+  },
+  {
+   "path": "/case-studies/chatgpt-inference/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/case-studies/chatgpt-inference/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Chatgpt Inference",
+   "h1": [
+    "Chatgpt Inference",
+    "ChatGPT Inference And Enterprise Agent Architecture#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 3940,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Amazon Orders",
+    "Next article: Diagrams"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 4,
+   "headings_with_no_body": [
+    "2. Problem Statement#",
+    "3. Architecture Evolution#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 63,
+    "github_repo": 0,
+    "external": 10
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/case-studies/diagrams/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/case-studies/diagrams/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Diagrams",
+   "h1": [
+    "Diagrams"
+   ],
+   "h1_count": 1,
+   "words_in_main": 11,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": true,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 2,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/case-studies/discord-messaging-storage/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/case-studies/discord-messaging-storage/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Discord Messaging Storage",
+   "h1": [
+    "Discord Messaging Storage",
+    "Discord Message Storage Case Study#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 4087,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Diagrams",
+    "Next article: Github Copilot"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "1. Problem Statement#",
+    "2. Architecture Evolution#",
+    "3. Key Design Decisions (and Rejected Alternatives)#",
+    "5. Failure Modes and How the System Handles Them#",
+    "10. Interview Relevance#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 92,
+    "github_repo": 0,
+    "external": 2
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/case-studies/github-copilot/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/case-studies/github-copilot/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Github Copilot",
+   "h1": [
+    "Github Copilot",
+    "GitHub Copilot Code-Assist And Coding-Agent Architecture#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 4361,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Discord Messaging Storage",
+    "Next article: Google Spanner Truetime"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 4,
+   "headings_with_no_body": [
+    "2. Problem Statement#",
+    "3. Architecture Evolution#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 69,
+    "github_repo": 0,
+    "external": 15
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/case-studies/google-spanner-truetime/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/case-studies/google-spanner-truetime/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Google Spanner Truetime",
+   "h1": [
+    "Google Spanner Truetime",
+    "Google Spanner & TrueTime Case Study#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 4203,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Github Copilot",
+    "Next article: Instagram Feed"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "❓ Staff Interview Questions & Scoring Rubrics#",
+    "🛠️ Lessons Learned & System Evolution#",
+    "🗄️ Data Model and Storage#",
+    "Related Repo Content#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 1
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 117,
+    "github_repo": 0,
+    "external": 3
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  }
+ ]
+}

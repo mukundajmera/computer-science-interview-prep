@@ -1,0 +1,374 @@
+{
+ "task": "P1-GENAI-01",
+ "method": "Playwright Chromium rendered crawl of the live site on 2026-12-05 from the owner's Linux laptop. Waited for network idle and for Mermaid code blocks to render (max 8 s). Desktop 1280x900, then 390x844 for overflow. External links checked with HEAD then GET, 2 requests per second per host, one attempt. 403/429 from external hosts may be bot blocking, not dead links.",
+ "pages": [
+  {
+   "path": "/genai/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/genai/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "🤖 GenAI Systems"
+   ],
+   "h1_count": 1,
+   "words_in_main": 226,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 53,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 54,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/genai/concepts/agents-mcp-memory/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/genai/concepts/agents-mcp-memory/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Agents Mcp Memory",
+   "h1": [
+    "Agents Mcp Memory",
+    "Agents, MCP, and Memory Architectures#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 5913,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Next article: Attention Variants Gqa Mqa"
+   ],
+   "has_previous": false,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 3,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 124,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/genai/concepts/attention-variants-gqa-mqa/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/genai/concepts/attention-variants-gqa-mqa/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Attention Variants Gqa Mqa",
+   "h1": [
+    "Attention Variants Gqa Mqa",
+    "Concept: Attention Variants (MHA, MQA, GQA)#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 1502,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Agents Mcp Memory",
+    "Next article: Dpo Preference Optimization"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 40,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/genai/concepts/dpo-preference-optimization/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/genai/concepts/dpo-preference-optimization/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Dpo Preference Optimization",
+   "h1": [
+    "Dpo Preference Optimization",
+    "Concept: Preference Alignment (RLHF, PPO, DPO)#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 1629,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Attention Variants Gqa Mqa",
+    "Next article: Fine Tuning And Adaptation"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 35,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/genai/concepts/fine-tuning-and-adaptation/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/genai/concepts/fine-tuning-and-adaptation/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Fine Tuning And Adaptation",
+   "h1": [
+    "Fine Tuning And Adaptation",
+    "Fine-Tuning and Adaptation#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 4580,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Dpo Preference Optimization",
+    "Next article: Genai Design Patterns"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 3,
+   "headings_with_no_body": [
+    "Advanced Implementation Details#",
+    "Detailed Case Studies in Fine-Tuning#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 124,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/genai/concepts/genai-design-patterns/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/genai/concepts/genai-design-patterns/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Genai Design Patterns",
+   "h1": [
+    "Genai Design Patterns",
+    "GenAI Design Patterns#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 2159,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Fine Tuning And Adaptation",
+    "Next article: Inference Serving"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [
+    "🏗️ Pattern Catalog#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 63,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/genai/concepts/inference-serving/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/genai/concepts/inference-serving/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Inference Serving",
+   "h1": [
+    "Inference Serving",
+    "Concept: LLM Inference Serving#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 4164,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Genai Design Patterns",
+    "Next article: Llm Evaluation"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 3,
+   "headings_with_no_body": [
+    "Trade-off Tables#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 137,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Interview Q&A for this concept -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/06-genai-systems/00-concepts/inference-serving/INTERVIEW-QA.md"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/genai/concepts/llm-evaluation/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/genai/concepts/llm-evaluation/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Llm Evaluation",
+   "h1": [
+    "Llm Evaluation",
+    "LLM Evaluation#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 2057,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Inference Serving",
+    "Next article: Llm System Design"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [
+    "Core Ideas#",
+    "How it works#",
+    "Real-world examples#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 68,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  }
+ ]
+}

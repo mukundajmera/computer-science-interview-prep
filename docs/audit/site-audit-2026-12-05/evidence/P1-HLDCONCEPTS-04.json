@@ -1,0 +1,424 @@
+{
+ "task": "P1-HLDCONCEPTS-04",
+ "method": "Playwright Chromium rendered crawl of the live site on 2026-12-05 from the owner's Linux laptop. Waited for network idle and for Mermaid code blocks to render (max 8 s). Desktop 1280x900, then 390x844 for overflow. External links checked with HEAD then GET, 2 requests per second per host, one attempt. 403/429 from external hosts may be bot blocking, not dead links.",
+ "pages": [
+  {
+   "path": "/hld-concepts/flink/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld-concepts/flink/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Flink",
+   "h1": [
+    "Flink",
+    "Flink: Deep Dive and Architecture#",
+    "Interview Questions: Flink#"
+   ],
+   "h1_count": 3,
+   "words_in_main": 1522,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Elasticsearch",
+    "Next article: Idempotency"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "Basic Questions#",
+    "Intermediate Questions#",
+    "Advanced Questions#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 61,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Stateful stream with checkpoints -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/flink/diagrams/stateful-stream-with-checkpoints.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld-concepts/idempotency/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld-concepts/idempotency/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Idempotency",
+   "h1": [
+    "Idempotency",
+    "Idempotency#",
+    "Interview Questions: Idempotency#"
+   ],
+   "h1_count": 3,
+   "words_in_main": 2664,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Flink",
+    "Next article: Kafka"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "Basic Questions#",
+    "Intermediate Questions#",
+    "Advanced Questions#",
+    "Domain Drills#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 99,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Idempotency key flow -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/idempotency/diagrams/idempotency-key-flow.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld-concepts/kafka/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld-concepts/kafka/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Kafka",
+   "h1": [
+    "Kafka",
+    "Kafka Theory: Internals, Durability, and Operations#",
+    "Interview Questions: Kafka#"
+   ],
+   "h1_count": 3,
+   "words_in_main": 8128,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Idempotency",
+    "Next article: Large Blob Handling"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 3,
+   "headings_with_no_body": [
+    "Core Internals#",
+    "Diagrams#",
+    "Basic Concepts and Capabilities#",
+    "Consumer and Producer Dynamics#",
+    "Advanced Architecture & Internals#",
+    "Operational and Troubleshooting#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 6
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 212,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld-concepts/large-blob-handling/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld-concepts/large-blob-handling/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Large Blob Handling",
+   "h1": [
+    "Large Blob Handling",
+    "Large Blob Handling#",
+    "Interview Questions: Large Blob Handling#"
+   ],
+   "h1_count": 3,
+   "words_in_main": 970,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Kafka",
+    "Next article: Load Balancing"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "Basic#",
+    "Intermediate#",
+    "Advanced#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 70,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Direct upload and download -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/large-blob-handling/diagrams/direct-upload-and-download.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld-concepts/load-balancing/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld-concepts/load-balancing/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Load Balancing",
+   "h1": [
+    "Load Balancing",
+    "Load Balancing#",
+    "Interview Questions: Load Balancing#"
+   ],
+   "h1_count": 3,
+   "words_in_main": 3017,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Large Blob Handling",
+    "Next article: Logical Clocks Truetime"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "Types/Approaches#",
+    "How it works#",
+    "Real-world examples#",
+    "Common Problems and Solutions#",
+    "Basic Questions#",
+    "Intermediate Questions#",
+    "Advanced Questions#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 105,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "L4 vs L7 routing decision -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/load-balancing/diagrams/l4-vs-l7-routing-decision.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld-concepts/logical-clocks-truetime/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld-concepts/logical-clocks-truetime/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Logical Clocks Truetime",
+   "h1": [
+    "Logical Clocks Truetime",
+    "Logical Clocks, Causality & TrueTime#",
+    "Logical Clocks & TrueTime - Interview Q&A#"
+   ],
+   "h1_count": 3,
+   "words_in_main": 4163,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Load Balancing",
+    "Next article: Long Running Tasks"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 80,
+    "github_repo": 3,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Spanner Commit Wait Timeline -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/logical-clocks-truetime/diagrams/truetime-commit-wait.mmd",
+    "Spanner commit wait -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/logical-clocks-truetime/spanner-commit-wait.mmd",
+    "Vector clock causality -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/logical-clocks-truetime/vector-clock-causality.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld-concepts/long-running-tasks/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld-concepts/long-running-tasks/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Long Running Tasks",
+   "h1": [
+    "Long Running Tasks",
+    "Long-Running Tasks#",
+    "Interview Questions: Long-Running Tasks#"
+   ],
+   "h1_count": 3,
+   "words_in_main": 990,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Logical Clocks Truetime",
+    "Next article: Message Queue Evolution"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "Basic#",
+    "Intermediate#",
+    "Advanced#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 70,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Submit, poll, and worker lifecycle -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/long-running-tasks/diagrams/submit-poll-worker-lifecycle.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld-concepts/message-queue-evolution/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld-concepts/message-queue-evolution/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Message Queue Evolution",
+   "h1": [
+    "Message Queue Evolution",
+    "Message Queue Architecture Evolution#",
+    "Message Queue Evolution - Interview Q&A#"
+   ],
+   "h1_count": 3,
+   "words_in_main": 2077,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Long Running Tasks",
+    "Next article: Message Queues"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 43,
+    "github_repo": 3,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Kafka partition logs -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/message-queue-evolution/diagrams/kafka-partition-logs.mmd",
+    "Pulsar tiered storage -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/message-queue-evolution/diagrams/pulsar-tiered-storage.mmd",
+    "RabbitMQ topic-exchange routing -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/message-queue-evolution/diagrams/rabbitmq-exchange-routing.mmd"
+   ],
+   "broken_or_blocked_links": []
+  }
+ ]
+}

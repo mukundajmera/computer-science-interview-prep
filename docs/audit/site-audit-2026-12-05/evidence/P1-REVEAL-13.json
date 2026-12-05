@@ -1,0 +1,47 @@
+{
+ "task": "P1-REVEAL-13",
+ "method": "Playwright Chromium rendered crawl of the live site on 2026-12-05 from the owner's Linux laptop. Waited for network idle and for Mermaid code blocks to render (max 8 s). Desktop 1280x900, then 390x844 for overflow. External links checked with HEAD then GET, 2 requests per second per host, one attempt. 403/429 from external hosts may be bot blocking, not dead links.",
+ "pages": [
+  {
+   "path": "/reveal/solution/lld/youtube-top-k/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/reveal/solution/lld/youtube-top-k/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "🏆 Coach Answer: Youtube Top K — LLD"
+   ],
+   "h1_count": 1,
+   "words_in_main": 73,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 1,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Read the Strong Answer here -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/02-lld-projects/youtube-top-k/STRONG-ANSWER.md"
+   ],
+   "broken_or_blocked_links": []
+  }
+ ]
+}

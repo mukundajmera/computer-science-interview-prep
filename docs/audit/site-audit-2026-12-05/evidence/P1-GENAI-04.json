@@ -1,0 +1,438 @@
+{
+ "task": "P1-GENAI-04",
+ "method": "Playwright Chromium rendered crawl of the live site on 2026-12-05 from the owner's Linux laptop. Waited for network idle and for Mermaid code blocks to render (max 8 s). Desktop 1280x900, then 390x844 for overflow. External links checked with HEAD then GET, 2 requests per second per host, one attempt. 403/429 from external hosts may be bot blocking, not dead links.",
+ "pages": [
+  {
+   "path": "/genai/hld/document-qa-rag/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/genai/hld/document-qa-rag/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Document Qa Rag",
+   "h1": [
+    "Document Qa Rag",
+    "LLM-Powered Document Q&A (RAG System)#",
+    "Document Q&A RAG System Design#",
+    "Design Approach for Document Q&A RAG System#"
+   ],
+   "h1_count": 4,
+   "words_in_main": 4877,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Ai Search Engine",
+    "Next article: Fine Tuning Pipeline"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 4,
+   "headings_with_no_body": [
+    "Detailed Design#",
+    "1. Requirements Clarification#",
+    "2. Back-of-the-Envelope Estimation#",
+    "3. API Design#",
+    "4. Data Model#",
+    "5. High-Level Architecture#",
+    "6. GenAI Deep Dives#",
+    "7. Classical Deep Dives#",
+    "8. Trade-offs#",
+    "10. Follow-up Questions#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 155,
+    "github_repo": 2,
+    "external": 0
+   },
+   "github_link_samples": [
+    "diagrams/ -> https://github.com/mukundajmera/computer-science-interview-prep/tree/main/06-genai-systems/02-llm-hld-projects/document-qa-rag/diagrams",
+    "Query flow -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/06-genai-systems/02-llm-hld-projects/document-qa-rag/diagrams/query-flow.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/genai/hld/fine-tuning-pipeline/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/genai/hld/fine-tuning-pipeline/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Fine Tuning Pipeline",
+   "h1": [
+    "Fine Tuning Pipeline",
+    "LoRA Fine-Tuning Pipeline: Problem Statement#",
+    "LoRA Fine-Tuning Pipeline Design#",
+    "Approach for LoRA Fine-Tuning Pipeline#"
+   ],
+   "h1_count": 4,
+   "words_in_main": 980,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Document Qa Rag",
+    "Next article: Inference Serving Platform"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 3,
+   "headings_with_no_body": [
+    "1. 📝 Requirements Clarification#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 43,
+    "github_repo": 2,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Architecture Diagram -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/06-genai-systems/02-llm-hld-projects/fine-tuning-pipeline/diagrams/architecture.mmd",
+    "Architecture diagram -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/06-genai-systems/02-llm-hld-projects/fine-tuning-pipeline/diagrams/architecture.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/genai/hld/inference-serving-platform/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/genai/hld/inference-serving-platform/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Inference Serving Platform",
+   "h1": [
+    "Inference Serving Platform",
+    "Problem Statement: LLM Inference Serving Platform#",
+    "Design: LLM Inference Serving Platform#",
+    "Approach: LLM Inference Serving Platform#"
+   ],
+   "h1_count": 4,
+   "words_in_main": 2969,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Fine Tuning Pipeline",
+    "Next article: Llm Eval Benchmark Platform"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 4,
+   "headings_with_no_body": [
+    "2. Core Use Cases#",
+    "5. Capacity Estimation#",
+    "2. Core Components Deep Dive#",
+    "3. Advanced Optimizations#",
+    "2. Decision Matrix#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 100,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/genai/hld/llm-eval-benchmark-platform/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/genai/hld/llm-eval-benchmark-platform/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Llm Eval Benchmark Platform",
+   "h1": [
+    "Llm Eval Benchmark Platform",
+    "LLM Evaluation & Benchmark Platform#",
+    "System Design: LLM Evaluation & Benchmark Platform#",
+    "Approach: LLM Evaluation & Benchmark Platform#"
+   ],
+   "h1_count": 4,
+   "words_in_main": 2851,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Inference Serving Platform",
+    "Next article: Llm Evaluation Safety Platform"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "2. Core Components & Deep Dives#",
+    "5. Trade-offs & Design Decisions#",
+    "6. Implementation Contracts#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 61,
+    "github_repo": 2,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Architecture Diagram -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/06-genai-systems/02-llm-hld-projects/llm-eval-benchmark-platform/diagrams/eval-architecture.mmd",
+    "Evaluation platform architecture -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/06-genai-systems/02-llm-hld-projects/llm-eval-benchmark-platform/diagrams/eval-architecture.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/genai/hld/llm-evaluation-safety-platform/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/genai/hld/llm-evaluation-safety-platform/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Llm Evaluation Safety Platform",
+   "h1": [
+    "Llm Evaluation Safety Platform",
+    "Evaluation Safety Platform Design#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 605,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Llm Eval Benchmark Platform",
+    "Next article: Llm Inference Serving Engine"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 32,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Legacy to successor map -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/06-genai-systems/02-llm-hld-projects/llm-evaluation-safety-platform/diagrams/legacy-to-successor-map.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/genai/hld/llm-inference-serving-engine/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/genai/hld/llm-inference-serving-engine/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Llm Inference Serving Engine",
+   "h1": [
+    "Llm Inference Serving Engine",
+    "📝 Requirements Clarification: LLM Inference Serving Engine#",
+    "🏗️ System Design: LLM Inference Serving Engine#",
+    "🛠️ Approach: LLM Inference Serving Engine#"
+   ],
+   "h1_count": 4,
+   "words_in_main": 2864,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Llm Evaluation Safety Platform",
+    "Next article: Llm Safety Eval Platform"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "2. Component Deep Dives#",
+    "Key Design Patterns#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 71,
+    "github_repo": 4,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Serving architecture -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/diagrams/llm-serving-architecture.mmd",
+    "Request sequence -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/diagrams/llm-serving-request-sequence.mmd",
+    "Paged KV cache -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/diagrams/llm-paged-kv-cache.mmd",
+    "GPU cluster topology -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/diagrams/gpu-cluster-topology.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/genai/hld/llm-safety-eval-platform/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/genai/hld/llm-safety-eval-platform/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Llm Safety Eval Platform",
+   "h1": [
+    "Llm Safety Eval Platform",
+    "Safety Evaluation Platform Design#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 532,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Llm Inference Serving Engine",
+    "Next article: Multi Tenant Chat Assistant"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [
+    "Architecture Diagrams#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 34,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "evaluation platform architecture -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/06-genai-systems/02-llm-hld-projects/llm-eval-benchmark-platform/diagrams/eval-architecture.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/genai/hld/multi-tenant-chat-assistant/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/genai/hld/multi-tenant-chat-assistant/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Multi Tenant Chat Assistant",
+   "h1": [
+    "Multi Tenant Chat Assistant",
+    "Multi-Tenant Chat Assistant Platform#",
+    "Multi-Tenant Chat Assistant System Design#",
+    "Design Approach for Multi-Tenant Chat Assistant#"
+   ],
+   "h1_count": 4,
+   "words_in_main": 4653,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Llm Safety Eval Platform",
+    "Next article: Multi Tenant Enterprise Rag"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 4,
+   "headings_with_no_body": [
+    "Detailed Design#",
+    "1. Requirements Clarification#",
+    "2. Back-of-the-Envelope Estimation#",
+    "3. API Design#",
+    "4. Data Model#",
+    "5. High-Level Architecture#",
+    "6. GenAI Deep Dives#",
+    "7. Classical Deep Dives#",
+    "8. Trade-offs#",
+    "10. Follow-up Questions#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 148,
+    "github_repo": 2,
+    "external": 0
+   },
+   "github_link_samples": [
+    "diagrams/ -> https://github.com/mukundajmera/computer-science-interview-prep/tree/main/06-genai-systems/02-llm-hld-projects/multi-tenant-chat-assistant/diagrams",
+    "Chat flow -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/06-genai-systems/02-llm-hld-projects/multi-tenant-chat-assistant/diagrams/chat-flow.mmd"
+   ],
+   "broken_or_blocked_links": []
+  }
+ ]
+}

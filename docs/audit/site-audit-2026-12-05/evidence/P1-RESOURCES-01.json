@@ -1,0 +1,437 @@
+{
+ "task": "P1-RESOURCES-01",
+ "method": "Playwright Chromium rendered crawl of the live site on 2026-12-05 from the owner's Linux laptop. Waited for network idle and for Mermaid code blocks to render (max 8 s). Desktop 1280x900, then 390x844 for overflow. External links checked with HEAD then GET, 2 requests per second per host, one attempt. 403/429 from external hosts may be bot blocking, not dead links.",
+ "pages": [
+  {
+   "path": "/resources/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/resources/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "🧭 Resources"
+   ],
+   "h1_count": 1,
+   "words_in_main": 204,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 54,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/resources/cheatsheets/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/resources/cheatsheets/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "Cheatsheets"
+   ],
+   "h1_count": 1,
+   "words_in_main": 28,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 8,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/resources/cheatsheets/complexity-reference/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/resources/cheatsheets/complexity-reference/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "Complexity Reference",
+    "📊 Complexity Reference Cheatsheet"
+   ],
+   "h1_count": 2,
+   "words_in_main": 1124,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "🎯 Quick Rules",
+    "📦 Data Structure Operations",
+    "🔍 Algorithm Patterns",
+    "🔢 Back-of-Envelope Numbers"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 3,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/resources/cheatsheets/genai-system-design-one-pager/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/resources/cheatsheets/genai-system-design-one-pager/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "Genai System Design One Pager",
+    "🤖 GenAI System Design One-Pager"
+   ],
+   "h1_count": 2,
+   "words_in_main": 1223,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "Step 1: Clarify Use Case (5 min)",
+    "Step 2: Estimate Token Budgets (5 min)",
+    "Step 3: Sketch Architecture (15 min)",
+    "Step 4: Deep Dive RAG/Routing (15 min)",
+    "Step 5: Trade-offs & Safety (5 min)",
+    "📊 Quick Reference Card"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 8,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/resources/cheatsheets/hld-components-map/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/resources/cheatsheets/hld-components-map/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "Hld Components Map",
+    "🗺️ HLD Components Map"
+   ],
+   "h1_count": 2,
+   "words_in_main": 1158,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "📦 Component Deep Dive",
+    "📊 Component Comparison"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 6,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/resources/cheatsheets/pattern-decision-tree/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/resources/cheatsheets/pattern-decision-tree/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "Pattern Decision Tree",
+    "🎨 Pattern Decision Tree"
+   ],
+   "h1_count": 2,
+   "words_in_main": 1183,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 6,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/resources/cheatsheets/rag-architecture-cheatsheet/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/resources/cheatsheets/rag-architecture-cheatsheet/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "Rag Architecture Cheatsheet",
+    "🔍 RAG Architecture Cheatsheet"
+   ],
+   "h1_count": 2,
+   "words_in_main": 1347,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "🏗️ RAG Pipelines",
+    "🔄 Retrieval Patterns",
+    "🏢 RAG Architecture Patterns",
+    "⚡ Performance Optimization",
+    "📋 RAG Interview Quick Reference"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 8,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/resources/cheatsheets/trade-offs-matrix/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/resources/cheatsheets/trade-offs-matrix/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "Trade Offs Matrix",
+    "⚖️ Trade-offs Matrix"
+   ],
+   "h1_count": 2,
+   "words_in_main": 1455,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "1. Consistency vs Availability (CAP Theorem)",
+    "2. SQL vs NoSQL",
+    "3. Synchronous vs Asynchronous Communication",
+    "4. Monolith vs Microservices",
+    "5. Vertical vs Horizontal Scaling",
+    "6. Push vs Pull Model",
+    "7. Client-side vs Server-side Rendering",
+    "8. Strong vs Eventual Consistency",
+    "9. Caching Strategy Comparison",
+    "10. Sharding Strategy Comparison"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 6,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/resources/interview-tips/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/resources/interview-tips/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "Interview Tips"
+   ],
+   "h1_count": 1,
+   "words_in_main": 71,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 22,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/resources/interview-tips/ai-codebase-orientation/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/resources/interview-tips/ai-codebase-orientation/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "System Design Prep",
+   "h1": [
+    "Ai Codebase Orientation",
+    "🧭 AI Codebase Orientation"
+   ],
+   "h1_count": 2,
+   "words_in_main": 345,
+   "level_badges_shown": [],
+   "level_badge_count": 0,
+   "breadcrumb": true,
+   "prev_next_links": [],
+   "has_previous": false,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 6,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "AI Coding Copilot Interview Guide -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/06-genai-systems/02-llm-hld-projects/ai-coding-copilot/INTERVIEW-GUIDE.md"
+   ],
+   "broken_or_blocked_links": []
+  }
+ ]
+}

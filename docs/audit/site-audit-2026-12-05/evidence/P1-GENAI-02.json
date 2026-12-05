@@ -1,0 +1,385 @@
+{
+ "task": "P1-GENAI-02",
+ "method": "Playwright Chromium rendered crawl of the live site on 2026-12-05 from the owner's Linux laptop. Waited for network idle and for Mermaid code blocks to render (max 8 s). Desktop 1280x900, then 390x844 for overflow. External links checked with HEAD then GET, 2 requests per second per host, one attempt. 403/429 from external hosts may be bot blocking, not dead links.",
+ "pages": [
+  {
+   "path": "/genai/concepts/llm-system-design/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/genai/concepts/llm-system-design/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Llm System Design",
+   "h1": [
+    "Llm System Design",
+    "LLM-Oriented System Design#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 1864,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Llm Evaluation",
+    "Next article: Llmops Observability"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [
+    "Core Ideas#",
+    "How it works#",
+    "Real-world examples#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 61,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/genai/concepts/llmops-observability/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/genai/concepts/llmops-observability/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Llmops Observability",
+   "h1": [
+    "Llmops Observability",
+    "LLMOps, Observability, Multi-Tenancy, and Cost Budgets#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 4507,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Llm System Design",
+    "Next article: Ml Generalization"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 5,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 196,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/genai/concepts/ml-generalization/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/genai/concepts/ml-generalization/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Ml Generalization",
+   "h1": [
+    "Ml Generalization",
+    "ML Generalization in System Design#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 1108,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Llmops Observability",
+    "Next article: Model Adaptation Lora"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [
+    "Core Techniques#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 50,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/genai/concepts/model-adaptation-lora/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/genai/concepts/model-adaptation-lora/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Model Adaptation Lora",
+   "h1": [
+    "Model Adaptation Lora",
+    "Model Adaptation and LoRA#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 1138,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Ml Generalization",
+    "Next article: Model Routing Orchestration"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [
+    "How It Works#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 39,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/genai/concepts/model-routing-orchestration/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/genai/concepts/model-routing-orchestration/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Model Routing Orchestration",
+   "h1": [
+    "Model Routing Orchestration",
+    "Model Routing & Orchestration#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 1328,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Model Adaptation Lora",
+    "Next article: Prompting Tools Agents"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [
+    "🏗️ How It Works#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 46,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/genai/concepts/prompting-tools-agents/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/genai/concepts/prompting-tools-agents/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Prompting Tools Agents",
+   "h1": [
+    "Prompting Tools Agents",
+    "Prompting, Tools & Agents#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 1994,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Model Routing Orchestration",
+    "Next article: Rag Architecture"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [
+    "Core Ideas#",
+    "How It Works#",
+    "Real-World Examples#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 77,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/genai/concepts/rag-architecture/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/genai/concepts/rag-architecture/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Rag Architecture",
+   "h1": [
+    "Rag Architecture",
+    "RAG Architecture#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 2225,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Prompting Tools Agents",
+    "Next article: Rope Positional Embedding"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [
+    "Core Ideas#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 71,
+    "github_repo": 2,
+    "external": 5
+   },
+   "github_link_samples": [
+    "Advanced RAG Architecture -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/06-genai-systems/00-concepts/rag-architecture/ADVANCED-RAG.md",
+    "RAG Evaluation Metrics -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/06-genai-systems/00-concepts/rag-architecture/RAG-EVALUATION.md"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/genai/concepts/rope-positional-embedding/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/genai/concepts/rope-positional-embedding/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Rope Positional Embedding",
+   "h1": [
+    "Rope Positional Embedding",
+    "Rotary Position Embedding (RoPE)#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 1319,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Rag Architecture",
+    "Next article: Safety Eval"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 3,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 54,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  }
+ ]
+}

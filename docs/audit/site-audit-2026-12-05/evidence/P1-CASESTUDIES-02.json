@@ -1,0 +1,487 @@
+{
+ "task": "P1-CASESTUDIES-02",
+ "method": "Playwright Chromium rendered crawl of the live site on 2026-12-05 from the owner's Linux laptop. Waited for network idle and for Mermaid code blocks to render (max 8 s). Desktop 1280x900, then 390x844 for overflow. External links checked with HEAD then GET, 2 requests per second per host, one attempt. 403/429 from external hosts may be bot blocking, not dead links.",
+ "pages": [
+  {
+   "path": "/case-studies/instagram-feed/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/case-studies/instagram-feed/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Instagram Feed",
+   "h1": [
+    "Instagram Feed",
+    "Instagram Photo Feed Architecture#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 2234,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Google Spanner Truetime",
+    "Next article: Linkedin Feed"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 4,
+   "headings_with_no_body": [
+    "1. Problem Statement#",
+    "2. Architecture Evolution#",
+    "3. Key Design Decisions#",
+    "5. Trade-offs Made#",
+    "6. Lessons Learned#",
+    "7. Interview Relevance#",
+    "8. Related Repo Content#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 2
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 91,
+    "github_repo": 0,
+    "external": 7
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": [
+    {
+     "text": "Instagram Engineering Blog",
+     "href": "https://instagram-engineering.com/",
+     "status": "URLError: <urlopen error timed out>"
+    },
+    {
+     "text": "QCon: \"Scaling Instagram Infrastructure\"",
+     "href": "https://www.infoq.com/presentations/instagram-scale/",
+     "status": 404
+    }
+   ]
+  },
+  {
+   "path": "/case-studies/linkedin-feed/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/case-studies/linkedin-feed/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Linkedin Feed",
+   "h1": [
+    "Linkedin Feed",
+    "LinkedIn Professional Feed Architecture#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 2003,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Instagram Feed",
+    "Next article: Meta Memcache Tao"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 4,
+   "headings_with_no_body": [
+    "1. Problem Statement#",
+    "2. Architecture Evolution#",
+    "3. Key Design Decisions#",
+    "5. Trade-offs Made#",
+    "6. Lessons Learned#",
+    "7. Interview Relevance#",
+    "8. Related Repo Content#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 1
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 86,
+    "github_repo": 0,
+    "external": 8
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": [
+    {
+     "text": "https://engineering.linkedin.com/distributed-systems/log-what-every-software-eng",
+     "href": "https://engineering.linkedin.com/distributed-systems/log-what-every-software-engineer-should-know-about-real-time-datas-unifying",
+     "status": 404
+    },
+    {
+     "text": "Venice: LinkedIn's Derived Data Platform",
+     "href": "https://engineering.linkedin.com/blog/2022/venice",
+     "status": 404
+    },
+    {
+     "text": "The Log: What every software engineer should know",
+     "href": "https://engineering.linkedin.com/distributed-systems/log-what-every-software-engineer-should-know-about-real-time-datas-unifying",
+     "status": 404
+    },
+    {
+     "text": "Scaling LinkedIn's feed with machine learning",
+     "href": "https://engineering.linkedin.com/blog/2018/06/scaling-linkedin-feed-with-machine-learning",
+     "status": 404
+    }
+   ]
+  },
+  {
+   "path": "/case-studies/meta-memcache-tao/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/case-studies/meta-memcache-tao/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Meta Memcache Tao",
+   "h1": [
+    "Meta Memcache Tao",
+    "Meta Memcache and TAO Case Study#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 6908,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Linkedin Feed",
+    "Next article: Netflix Streaming"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "2. Architecture Evolution#",
+    "3. The Memcache Tier in Depth#",
+    "4. TAO: The Graph Store#",
+    "5. Failure Modes and How the System Handles Them#",
+    "10. What to Say in an Interview#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 2
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 104,
+    "github_repo": 0,
+    "external": 3
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/case-studies/netflix-streaming/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/case-studies/netflix-streaming/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Netflix Streaming",
+   "h1": [
+    "Netflix Streaming",
+    "Netflix Video Streaming Architecture#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 2303,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Meta Memcache Tao",
+    "Next article: Shopify Flash Sale"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 4,
+   "headings_with_no_body": [
+    "1. Problem Statement#",
+    "2. Architecture Evolution#",
+    "3. Key Design Decisions#",
+    "5. Trade-offs Made#",
+    "6. Lessons Learned#",
+    "7. Interview Relevance#",
+    "8. Related Repo Content#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 90,
+    "github_repo": 0,
+    "external": 7
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/case-studies/shopify-flash-sale/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/case-studies/shopify-flash-sale/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Shopify Flash Sale",
+   "h1": [
+    "Shopify Flash Sale",
+    "Shopify Flash Sale Case Study#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 6539,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Netflix Streaming",
+    "Next article: Snowflake Data Warehouse"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "2. Architecture Evolution#",
+    "3. Pod-Based Tenant Isolation#",
+    "4. Surviving the Flash Sale Write Spike#",
+    "5. Inventory Contention#",
+    "7. Failure Modes and How the System Handles Them#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 1
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 116,
+    "github_repo": 0,
+    "external": 11
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/case-studies/snowflake-data-warehouse/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/case-studies/snowflake-data-warehouse/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Snowflake Data Warehouse",
+   "h1": [
+    "Snowflake Data Warehouse",
+    "Snowflake Cloud Data Warehouse Case Study#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 3946,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Shopify Flash Sale",
+    "Next article: Spotify Streaming"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "3. The Three-Layer Architecture#",
+    "5. Virtual Warehouses in Depth#",
+    "13. Staff Interview Questions & Scoring Rubrics#",
+    "15. Related Repo Content#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 2
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 100,
+    "github_repo": 1,
+    "external": 3
+   },
+   "github_link_samples": [
+    "Three-layer architecture -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/case-studies/snowflake-data-warehouse/diagrams/architecture.mmd"
+   ],
+   "broken_or_blocked_links": [
+    {
+     "text": "https://dl.acm.org/doi/10.1145/2882903.2903741",
+     "href": "https://dl.acm.org/doi/10.1145/2882903.2903741",
+     "status": 403
+    }
+   ]
+  },
+  {
+   "path": "/case-studies/spotify-streaming/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/case-studies/spotify-streaming/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Spotify Streaming",
+   "h1": [
+    "Spotify Streaming",
+    "Spotify Music Streaming Architecture#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 1972,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Snowflake Data Warehouse",
+    "Next article: Stripe Ledger Engine"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 4,
+   "headings_with_no_body": [
+    "1. Problem Statement#",
+    "2. Architecture Evolution#",
+    "3. Key Design Decisions#",
+    "5. Trade-offs Made#",
+    "6. Lessons Learned#",
+    "7. Interview Relevance#",
+    "8. Related Repo Content#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 1
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 85,
+    "github_repo": 0,
+    "external": 7
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": [
+    {
+     "text": "Spotify's Event Delivery System",
+     "href": "https://engineering.atspotify.com/2020/03/02/how-we-improved-developer-productivity-for-our-devops-teams/",
+     "status": 404
+    },
+    {
+     "text": "Discover Weekly: How Spotify Knows What You Want",
+     "href": "https://engineering.atspotify.com/2015/09/08/discover-weekly-how-spotify-is-using-deep-learning-to-recommend-music/",
+     "status": 404
+    },
+    {
+     "text": "Scaling Spotify's Backend",
+     "href": "https://www.infoq.com/presentations/spotify-backend/",
+     "status": 404
+    },
+    {
+     "text": "Reliability at Spotify",
+     "href": "https://engineering.atspotify.com/2023/04/how-we-think-about-reliability-at-spotify/",
+     "status": 404
+    },
+    {
+     "text": "System Design at Spotify",
+     "href": "https://engineering.atspotify.com/2021/08/system-design-at-spotify/",
+     "status": 404
+    }
+   ]
+  },
+  {
+   "path": "/case-studies/stripe-ledger-engine/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/case-studies/stripe-ledger-engine/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Stripe Ledger Engine",
+   "h1": [
+    "Stripe Ledger Engine",
+    "Stripe Ledger Engine Case Study#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 4379,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Spotify Streaming",
+    "Next article: Twitter Timeline"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "10. Staff Interview Questions & Scoring Rubrics#",
+    "12. Deep Dive: Handling Failure Scenarios#",
+    "Related Repo Content#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 142,
+    "github_repo": 1,
+    "external": 2
+   },
+   "github_link_samples": [
+    "Architecture: write and read paths -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/case-studies/stripe-ledger-engine/diagrams/architecture.mmd"
+   ],
+   "broken_or_blocked_links": []
+  }
+ ]
+}

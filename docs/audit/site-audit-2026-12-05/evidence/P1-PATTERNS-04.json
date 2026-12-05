@@ -1,0 +1,150 @@
+{
+ "task": "P1-PATTERNS-04",
+ "method": "Playwright Chromium rendered crawl of the live site on 2026-12-05 from the owner's Linux laptop. Waited for network idle and for Mermaid code blocks to render (max 8 s). Desktop 1280x900, then 390x844 for overflow. External links checked with HEAD then GET, 2 requests per second per host, one attempt. 403/429 from external hosts may be bot blocking, not dead links.",
+ "pages": [
+  {
+   "path": "/patterns/structural/facade/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/patterns/structural/facade/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Facade",
+   "h1": [
+    "Facade",
+    "Facade Pattern - Theory#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 1738,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Decorator",
+    "Next article: Flyweight"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [
+    "🎤 Interview Q&A#",
+    "Junior Level#",
+    "Mid Level#",
+    "Senior Level#",
+    "Staff Level#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 47,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/patterns/structural/flyweight/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/patterns/structural/flyweight/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Flyweight",
+   "h1": [
+    "Flyweight",
+    "Flyweight Pattern - Theory#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 260,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Facade",
+    "Next article: Proxy"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "🎯 Interview Questions#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 18,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/patterns/structural/proxy/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/patterns/structural/proxy/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Proxy",
+   "h1": [
+    "Proxy",
+    "Proxy Pattern - Theory#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 275,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Flyweight"
+   ],
+   "has_previous": true,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "🎯 Interview Questions#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 19,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  }
+ ]
+}

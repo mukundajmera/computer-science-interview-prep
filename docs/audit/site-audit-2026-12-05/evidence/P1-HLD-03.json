@@ -1,0 +1,512 @@
+{
+ "task": "P1-HLD-03",
+ "method": "Playwright Chromium rendered crawl of the live site on 2026-12-05 from the owner's Linux laptop. Waited for network idle and for Mermaid code blocks to render (max 8 s). Desktop 1280x900, then 390x844 for overflow. External links checked with HEAD then GET, 2 requests per second per host, one attempt. 403/429 from external hosts may be bot blocking, not dead links.",
+ "pages": [
+  {
+   "path": "/hld/distributed-object-storage/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld/distributed-object-storage/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Distributed Object Storage",
+   "h1": [
+    "Distributed Object Storage",
+    "Distributed Object Storage - Problem Statement#",
+    "Distributed Object Storage - System Design#",
+    "Distributed Object Storage - Approach & Estimation#",
+    "Distributed Object Storage - Interview Scoring Rubric#",
+    "Distributed Object Storage - Common Pitfalls#",
+    "Distributed Object Storage - Follow-Up Questions#",
+    "Distributed Object Storage - Comparison#",
+    "Distributed Object Storage - Strong Answer#"
+   ],
+   "h1_count": 9,
+   "words_in_main": 5416,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Distributed Lock",
+    "Next article: Distributed Tracing"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 1,
+   "headings_with_no_body": [
+    "Core Requirements#",
+    "6. 🔍 Deep Dives#",
+    "2. High-Level Approaches & Trade-offs#",
+    "Beginner vs Staff#",
+    "Beginner vs Staff#",
+    "Beginner vs Staff#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 169,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Architecture Diagram (Mermaid source) -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/04-hld-projects/distributed-object-storage/diagrams/architecture.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld/distributed-tracing-system/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld/distributed-tracing-system/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Distributed Tracing System",
+   "h1": [
+    "Distributed Tracing System",
+    "Distributed Tracing System (Jaeger/Zipkin/Dapper)#",
+    "Distributed Tracing System - High Level Design#",
+    "Distributed Tracing System - Approach & Architecture#",
+    "Distributed Tracing System - Grading Rubric#",
+    "Distributed Tracing System - Common Pitfalls#",
+    "Distributed Tracing System - Interview Follow-Ups#",
+    "Distributed Tracing System — Comparison#",
+    "Distributed Tracing System - Strong Answer#"
+   ],
+   "h1_count": 9,
+   "words_in_main": 6501,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Distributed Tracing",
+    "Next article: Distributed Unique Id Snowflake"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 1,
+   "headings_with_no_body": [
+    "API / System Interface#",
+    "Data Model#",
+    "Deep Dives#",
+    "Trade-offs & Alternatives#",
+    "Beginner vs Staff#",
+    "Beginner vs Staff#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 2
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 187,
+    "github_repo": 6,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Capacity -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/04-hld-projects/distributed-tracing-system/CAPACITY.md",
+    "CAPACITY.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/04-hld-projects/distributed-tracing-system/CAPACITY.md",
+    "CAPACITY.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/04-hld-projects/distributed-tracing-system/CAPACITY.md",
+    "CAPACITY.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/04-hld-projects/distributed-tracing-system/CAPACITY.md",
+    "Capacity Estimation -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/04-hld-projects/distributed-tracing-system/CAPACITY.md",
+    "CAPACITY.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/04-hld-projects/distributed-tracing-system/CAPACITY.md"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld/distributed-tracing/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld/distributed-tracing/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Distributed Tracing",
+   "h1": [
+    "Distributed Tracing",
+    "Distributed Tracing#",
+    "Design: Distributed Tracing#",
+    "Approach: Distributed Tracing#",
+    "Interview Rubric: Distributed Tracing#",
+    "Common Pitfalls: Distributed Tracing#",
+    "Follow-up Questions: Distributed Tracing#",
+    "Architecture Comparisons: Distributed Tracing#",
+    "Strong Answer: Distributed Tracing#"
+   ],
+   "h1_count": 9,
+   "words_in_main": 6193,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Distributed Object Storage",
+    "Next article: Distributed Tracing System"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 1,
+   "headings_with_no_body": [
+    "1. Requirements and Constraints#",
+    "8. Deep Dives#",
+    "Beginner vs Staff#",
+    "Beginner vs Staff#",
+    "Beginner vs Staff#",
+    "Beginner vs Staff#",
+    "Beginner vs Staff#",
+    "Beginner vs Staff#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 168,
+    "github_repo": 2,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Architecture (Mermaid source) -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/04-hld-projects/distributed-tracing/diagrams/architecture.mmd",
+    "architecture.mmd -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/04-hld-projects/distributed-tracing/diagrams/architecture.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld/distributed-unique-id-snowflake/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld/distributed-unique-id-snowflake/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Distributed Unique Id Snowflake",
+   "h1": [
+    "Distributed Unique Id Snowflake",
+    "Distributed Unique ID Generator (Snowflake)#",
+    "📋 HLD Design: Distributed Unique ID Generator (Snowflake)#",
+    "Design Approach for Distributed Unique ID Generator#",
+    "Distributed Unique ID Generator (Snowflake) — Interview Scoring Rubric#",
+    "Distributed Unique ID Generator (Snowflake) - Common Pitfalls#",
+    "Distributed Unique ID Generator (Snowflake) - Follow-up Questions#",
+    "Comparison: ID Generation Strategies#",
+    "Strong Answer: Distributed Unique ID Generator (Snowflake)#"
+   ],
+   "h1_count": 9,
+   "words_in_main": 7007,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Distributed Tracing System",
+    "Next article: Distributed Workflow Orchestrator"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 1,
+   "headings_with_no_body": [
+    "Requirements and Constraints#",
+    "1. 📝 Requirements and Constraints#",
+    "2. 📊 Back-of-Envelope Estimation (Only What Changes Design)#",
+    "3. 🔌 API / System Interface#",
+    "4. 🗄️ Core Entities and Data Model#",
+    "6. 🔍 Deep Dives#",
+    "Mid-level questions#",
+    "Senior-level questions#",
+    "Staff-level questions#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 206,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Architecture (Mermaid source) -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/04-hld-projects/distributed-unique-id-snowflake/diagrams/architecture.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld/distributed-workflow-orchestrator/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld/distributed-workflow-orchestrator/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Distributed Workflow Orchestrator",
+   "h1": [
+    "Distributed Workflow Orchestrator",
+    "Distributed Workflow Orchestrator - Problem Statement#",
+    "Distributed Workflow Orchestrator - System Design#",
+    "Distributed Workflow Orchestrator - Approach#",
+    "Distributed Workflow Orchestrator - Interview Scoring Rubric#",
+    "Distributed Workflow Orchestrator - Common Pitfalls#",
+    "Distributed Workflow Orchestrator - Follow-Up Questions#",
+    "Distributed Workflow Orchestrator - Comparison#",
+    "Distributed Workflow Orchestrator - Strong Answer#"
+   ],
+   "h1_count": 9,
+   "words_in_main": 5523,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Distributed Unique Id Snowflake",
+    "Next article: Ecommerce Backend"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 1,
+   "headings_with_no_body": [
+    "Requirements#",
+    "Scale and Constraints#",
+    "4. Deep Dives#",
+    "Core Mechanisms#",
+    "Performance Bands#",
+    "Beginner vs Staff#",
+    "Beginner vs Staff#",
+    "Beginner vs Staff#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 4
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 189,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Architecture Diagram -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/04-hld-projects/distributed-workflow-orchestrator/diagrams/architecture.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld/ecommerce-backend/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld/ecommerce-backend/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Ecommerce Backend",
+   "h1": [
+    "Ecommerce Backend",
+    "E-commerce Backend - Problem Statement#",
+    "E-commerce Backend - Design#",
+    "E-commerce Backend - Approach#",
+    "E-commerce Backend — Interview Scoring Rubric#",
+    "E-commerce Backend — Common Interview Pitfalls#",
+    "E-commerce Backend — Follow-Up Questions#",
+    "E-commerce Backend — System Comparison#",
+    "E-commerce Backend — Model Answer (Time-Boxed)#"
+   ],
+   "h1_count": 9,
+   "words_in_main": 14627,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Distributed Workflow Orchestrator",
+    "Next article: File Storage"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 9,
+   "headings_with_no_body": [
+    "Functional Requirements#",
+    "Non-Functional Requirements#",
+    "Assumptions#",
+    "Requirements and Constraints#",
+    "Back-of-envelope Estimation#",
+    "API Contracts#",
+    "Data Model#",
+    "Component Details#",
+    "Sequence Diagrams#",
+    "Trade-offs#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 539,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld/file-storage/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld/file-storage/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "File Storage",
+   "h1": [
+    "File Storage",
+    "File Storage Service#",
+    "File Storage Service System Design#",
+    "Design Approach for File Storage Service#",
+    "File Storage — Interview Scoring Rubric#",
+    "File Storage — Common Interview Pitfalls#",
+    "File Storage — Follow-Up Questions#",
+    "File Storage — System Comparison#",
+    "File Storage — Model Answer (Time-Boxed)#"
+   ],
+   "h1_count": 9,
+   "words_in_main": 9031,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Ecommerce Backend",
+    "Next article: Google Maps"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 5,
+   "headings_with_no_body": [
+    "Requirements and Constraints#",
+    "High-Level Design Outline#",
+    "Requirements and Constraints#",
+    "Back-of-envelope Estimation#",
+    "API Contracts#",
+    "Data Model#",
+    "Sequence Diagrams#",
+    "1. Requirements Clarification#",
+    "2. Back-of-the-Envelope Estimation#",
+    "3. API Design#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 387,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld/google-maps/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld/google-maps/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Google Maps",
+   "h1": [
+    "Google Maps",
+    "Google Maps & Navigation - Problem Statement#",
+    "Google Maps & Navigation - High-Level Design#",
+    "Google Maps & Navigation - Approach & Strategy#",
+    "Google Maps & Navigation - Interview Scoring Rubric#",
+    "Google Maps & Navigation - Common Pitfalls#",
+    "Google Maps & Navigation - Follow-Up Questions#",
+    "Google Maps & Navigation - Comparison#",
+    "Google Maps & Navigation - Strong Answer#"
+   ],
+   "h1_count": 9,
+   "words_in_main": 5246,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: File Storage",
+    "Next article: Job Scheduler"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "1. 📝 Requirements and Constraints#",
+    "2. 📊 Back-of-Envelope Estimation#",
+    "3. 🔌 API / System Interface#",
+    "4. 🗄️ Core Entities and Data Model#",
+    "5. 🏗️ High-Level Architecture#",
+    "6. 🔍 Deep Dives#",
+    "Beginner vs Staff#",
+    "Beginner vs Staff#",
+    "Beginner vs Staff#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 190,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  }
+ ]
+}

@@ -1,0 +1,445 @@
+{
+ "task": "P1-GENAI-05",
+ "method": "Playwright Chromium rendered crawl of the live site on 2026-12-05 from the owner's Linux laptop. Waited for network idle and for Mermaid code blocks to render (max 8 s). Desktop 1280x900, then 390x844 for overflow. External links checked with HEAD then GET, 2 requests per second per host, one attempt. 403/429 from external hosts may be bot blocking, not dead links.",
+ "pages": [
+  {
+   "path": "/genai/hld/multi-tenant-enterprise-rag/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/genai/hld/multi-tenant-enterprise-rag/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Multi Tenant Enterprise Rag",
+   "h1": [
+    "Multi Tenant Enterprise Rag",
+    "Multi-Tenant Enterprise RAG#",
+    "System Design: Multi-Tenant Enterprise RAG#",
+    "Approach: Multi-Tenant Enterprise RAG#"
+   ],
+   "h1_count": 4,
+   "words_in_main": 2511,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Multi Tenant Chat Assistant",
+    "Next article: Recommendation Feature Store"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "7. GenAI-Specific Aspects#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 75,
+    "github_repo": 4,
+    "external": 0
+   },
+   "github_link_samples": [
+    "System Architecture -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/06-genai-systems/02-llm-hld-projects/multi-tenant-enterprise-rag/diagrams/architecture.mmd",
+    "ACL Filtering & Retrieval Trust Boundaries -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/06-genai-systems/02-llm-hld-projects/multi-tenant-enterprise-rag/diagrams/acl-filtering.mmd",
+    "System architecture -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/06-genai-systems/02-llm-hld-projects/multi-tenant-enterprise-rag/diagrams/architecture.mmd",
+    "ACL filtering and retrieval trust boundaries -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/06-genai-systems/02-llm-hld-projects/multi-tenant-enterprise-rag/diagrams/acl-filtering.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/genai/hld/recommendation-feature-store/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/genai/hld/recommendation-feature-store/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Recommendation Feature Store",
+   "h1": [
+    "Recommendation Feature Store",
+    "Recommendation System with Feature Store (GenAI HLD)#",
+    "System Design: Recommendation System with Feature Store#",
+    "Approach#"
+   ],
+   "h1_count": 4,
+   "words_in_main": 1464,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Multi Tenant Enterprise Rag",
+    "Next article: Semantic Retrieval Platform"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 39,
+    "github_repo": 3,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Architecture -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/06-genai-systems/02-llm-hld-projects/recommendation-feature-store/diagrams/architecture.mmd",
+    "Data flow -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/06-genai-systems/02-llm-hld-projects/recommendation-feature-store/diagrams/data_flow.mmd",
+    "Request sequence -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/06-genai-systems/02-llm-hld-projects/recommendation-feature-store/diagrams/sequence.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/genai/hld/semantic-retrieval-platform/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/genai/hld/semantic-retrieval-platform/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Semantic Retrieval Platform",
+   "h1": [
+    "Semantic Retrieval Platform",
+    "Semantic Retrieval Platform (GenAI HLD)#",
+    "Semantic Retrieval Platform — Design#",
+    "Design Approach for Semantic Retrieval Platform#"
+   ],
+   "h1_count": 4,
+   "words_in_main": 15468,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Recommendation Feature Store",
+    "Next article: Text To Sql Assistant"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 3,
+   "headings_with_no_body": [
+    "Functional Requirements#",
+    "Sample API Contracts#",
+    "Detailed Use Cases#",
+    "Deep Dive: The Challenges of RAG at Scale#",
+    "Extensive API Definitions#",
+    "1. Requirements and Constraints#",
+    "4. Architecture and Data Flow#",
+    "5. Deep Dives: Retrieval as a Platform#",
+    "8. Additional Deep Dives in System Architecture#",
+    "8. Advanced Architecture and Deep Dives#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 344,
+    "github_repo": 5,
+    "external": 0
+   },
+   "github_link_samples": [
+    "ACL Filtering Flow -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/06-genai-systems/02-llm-hld-projects/semantic-retrieval-platform/diagrams/acl-filtering.mmd",
+    "Multi-tenant Index Architecture -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/06-genai-systems/02-llm-hld-projects/semantic-retrieval-platform/diagrams/multi-tenant-index.mmd",
+    "CDC Freshness Pipeline -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/06-genai-systems/02-llm-hld-projects/semantic-retrieval-platform/diagrams/cdc-freshness.mmd",
+    "Index lifecycle -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/06-genai-systems/02-llm-hld-projects/semantic-retrieval-platform/diagrams/index-lifecycle.mmd",
+    "Retrieval flow -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/06-genai-systems/02-llm-hld-projects/semantic-retrieval-platform/diagrams/retrieval-flow.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/genai/hld/text-to-sql-assistant/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/genai/hld/text-to-sql-assistant/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Text To Sql Assistant",
+   "h1": [
+    "Text To Sql Assistant",
+    "Problem: Text-to-SQL Analytics Assistant#",
+    "Text-to-SQL Analytics Assistant System Design#",
+    "How to Approach: Text-to-SQL#"
+   ],
+   "h1_count": 4,
+   "words_in_main": 901,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Semantic Retrieval Platform",
+    "Next article: Voice Assistant"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 1,
+   "headings_with_no_body": [
+    "1. 📝 Requirements Clarification#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 41,
+    "github_repo": 4,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Sandboxed SQL Validation & Execution Diagram -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/diagrams/exec.mmd",
+    "Bounded SQL Self-Correction Loop Diagram -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/diagrams/corr.mmd",
+    "Sandboxed SQL validation and execution -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/diagrams/exec.mmd",
+    "Bounded self-correction loop -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/diagrams/corr.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/genai/hld/voice-assistant/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/genai/hld/voice-assistant/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Voice Assistant",
+   "h1": [
+    "Voice Assistant",
+    "Real-Time Voice Assistant: Problem Statement#",
+    "Real-Time Voice Assistant: System Design#",
+    "Real-Time Voice Assistant: Approach#"
+   ],
+   "h1_count": 4,
+   "words_in_main": 3112,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Text To Sql Assistant"
+   ],
+   "has_previous": true,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "1. 📝 Requirements Clarification#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 94,
+    "github_repo": 14,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Architecture -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/06-genai-systems/02-llm-hld-projects/voice-assistant/diagrams/architecture.mmd",
+    "Edge Placement -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/06-genai-systems/02-llm-hld-projects/voice-assistant/diagrams/edge_placement.mmd",
+    "Interruption Sequence -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/06-genai-systems/02-llm-hld-projects/voice-assistant/diagrams/interruption_sequence.mmd",
+    "COMPARISON.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/06-genai-systems/02-llm-hld-projects/voice-assistant/COMPARISON.md",
+    "Pitfalls -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/06-genai-systems/02-llm-hld-projects/voice-assistant/PITFALLS.md",
+    "Rubric -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/06-genai-systems/02-llm-hld-projects/voice-assistant/RUBRIC.md",
+    "Edge placement -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/06-genai-systems/02-llm-hld-projects/voice-assistant/diagrams/edge_placement.mmd",
+    "Interruption sequence -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/06-genai-systems/02-llm-hld-projects/voice-assistant/diagrams/interruption_sequence.mmd",
+    "edge placement diagram -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/06-genai-systems/02-llm-hld-projects/voice-assistant/diagrams/edge_placement.mmd",
+    "interruption sequence diagram -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/06-genai-systems/02-llm-hld-projects/voice-assistant/diagrams/interruption_sequence.mmd",
+    "COMPARISON.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/06-genai-systems/02-llm-hld-projects/voice-assistant/COMPARISON.md",
+    "STRONG-ANSWER.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/06-genai-systems/02-llm-hld-projects/voice-assistant/STRONG-ANSWER.md"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/genai/lld/ai-safety-guardrails/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/genai/lld/ai-safety-guardrails/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Ai Safety Guardrails",
+   "h1": [
+    "Ai Safety Guardrails",
+    "AI Safety Guardrails Engine#",
+    "Design: AI Safety Guardrails Engine#",
+    "Approach: AI Safety Guardrails Engine#"
+   ],
+   "h1_count": 4,
+   "words_in_main": 1795,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Next article: Chunker Metadata Indexer"
+   ],
+   "has_previous": false,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [
+    "3. Core Components#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 58,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/genai/lld/chunker-metadata-indexer/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/genai/lld/chunker-metadata-indexer/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Chunker Metadata Indexer",
+   "h1": [
+    "Chunker Metadata Indexer",
+    "Chunker–Metadata–Indexer Pipeline#",
+    "Design for Chunker–Metadata–Indexer Pipeline#",
+    "Design Approach for Chunker–Metadata–Indexer Pipeline#"
+   ],
+   "h1_count": 4,
+   "words_in_main": 2824,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Ai Safety Guardrails",
+    "Next article: Context Window Manager"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [
+    "Core Classes#",
+    "Key Design Decisions#",
+    "Complexity Analysis#",
+    "Step 3: Choose Design Patterns#",
+    "Step 4: Design Classes#",
+    "Step 5: Handle Edge Cases#",
+    "Step 6: Optimization Opportunities#",
+    "Step 7: Version Progression#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 131,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Chunking flow -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/06-genai-systems/01-llm-lld-projects/chunker-metadata-indexer/diagrams/chunking-flow.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/genai/lld/context-window-manager/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/genai/lld/context-window-manager/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Context Window Manager",
+   "h1": [
+    "Context Window Manager",
+    "Context Window Manager#",
+    "Design for Context Window Manager#",
+    "Context Window Manager - Approach#"
+   ],
+   "h1_count": 4,
+   "words_in_main": 1866,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Chunker Metadata Indexer",
+    "Next article: Conversation Memory Store"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 1,
+   "headings_with_no_body": [
+    "Component Details#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 49,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  }
+ ]
+}

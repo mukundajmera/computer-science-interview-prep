@@ -1,0 +1,345 @@
+{
+ "task": "P1-LLD-08",
+ "method": "Playwright Chromium rendered crawl of the live site on 2026-12-05 from the owner's Linux laptop. Waited for network idle and for Mermaid code blocks to render (max 8 s). Desktop 1280x900, then 390x844 for overflow. External links checked with HEAD then GET, 2 requests per second per host, one attempt. 403/429 from external hosts may be bot blocking, not dead links.",
+ "pages": [
+  {
+   "path": "/lld/tic-tac-toe/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/lld/tic-tac-toe/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Tic Tac Toe",
+   "h1": [
+    "Tic Tac Toe",
+    "Tic-Tac-Toe#",
+    "Design for Tic-Tac-Toe#",
+    "Design Approach for Tic-Tac-Toe#",
+    "Code Walkthrough: Tic Tac Toe#",
+    "Tic-Tac-Toe - Interview Scoring Rubric#",
+    "Tic-Tac-Toe - Common Pitfalls#",
+    "Tic-Tac-Toe - Follow-Up Questions#"
+   ],
+   "h1_count": 8,
+   "words_in_main": 4478,
+   "level_badges_shown": [
+    "beginner"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Text Editor",
+    "Next article: Unix Vfs"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [
+    "Core Classes#",
+    "Key Design Decisions#",
+    "Complexity Analysis#",
+    "Thread Safety (v3)#",
+    "Step 3: Choose Design Patterns#",
+    "Step 4: Design Classes#",
+    "Step 5: Handle Edge Cases#",
+    "Step 6: Optimization Opportunities#",
+    "Version Progression#",
+    "Win Detection#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 223,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "STRONG-ANSWER.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/02-lld-projects/tic-tac-toe/STRONG-ANSWER.md"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/lld/unix-vfs/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/lld/unix-vfs/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Unix Vfs",
+   "h1": [
+    "Unix Vfs",
+    "Unix POSIX Virtual File System (VFS) - Problem Statement#",
+    "Unix POSIX Virtual File System (VFS) - Design#",
+    "Unix POSIX Virtual File System (VFS) - Approach#",
+    "Unix POSIX Virtual File System (VFS) - Code Walkthrough#",
+    "Unix POSIX Virtual File System (VFS) - Interview Scoring Rubric#",
+    "Unix POSIX Virtual File System (VFS) - Common Pitfalls#",
+    "Unix POSIX Virtual File System (VFS) - Follow-Up Questions#"
+   ],
+   "h1_count": 8,
+   "words_in_main": 3840,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Tic Tac Toe",
+    "Next article: Vending Machine"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 1,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 133,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Inode and path resolution -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/02-lld-projects/unix-vfs/diagrams/inode-and-path-resolution.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/lld/vending-machine/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/lld/vending-machine/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Vending Machine",
+   "h1": [
+    "Vending Machine",
+    "Vending Machine System#",
+    "Design for Vending Machine System#",
+    "Design Approach for Vending Machine#",
+    "Code Walkthrough: Vending Machine#",
+    "Vending Machine - Interview Scoring Rubric#",
+    "Vending Machine - Common Pitfalls#",
+    "Vending Machine - Follow-Up Questions#"
+   ],
+   "h1_count": 8,
+   "words_in_main": 4395,
+   "level_badges_shown": [
+    "beginner"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Unix Vfs",
+    "Next article: Web Crawler"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [
+    "Enumerations#",
+    "Core Classes#",
+    "Key Design Decisions#",
+    "Complexity Analysis#",
+    "Thread Safety (v3)#",
+    "Step 3: Choose Design Patterns#",
+    "Step 4: Design Classes#",
+    "Step 5: Handle Edge Cases#",
+    "Step 6: Optimization Opportunities#",
+    "Step 7: Version Progression#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 2
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 210,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/lld/web-crawler/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/lld/web-crawler/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Web Crawler",
+   "h1": [
+    "Web Crawler",
+    "Web Crawler#",
+    "Design Document: Web Crawler#",
+    "Approach for Web Crawler#",
+    "Code Walkthrough: Web Crawler#",
+    "Web Crawler - Interview Scoring Rubric#",
+    "Web Crawler - Common Pitfalls#",
+    "Web Crawler - Follow-Up Questions#"
+   ],
+   "h1_count": 8,
+   "words_in_main": 4228,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Vending Machine",
+    "Next article: Webhook Dispatcher"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [
+    "Requirements and constraints#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 2
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 118,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/lld/webhook-dispatcher/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/lld/webhook-dispatcher/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Webhook Dispatcher",
+   "h1": [
+    "Webhook Dispatcher",
+    "Webhook Dispatcher - Problem Statement#",
+    "Webhook Dispatcher - System Design#",
+    "Webhook Dispatcher - Approach#",
+    "Webhook Dispatcher - Code Walkthrough#",
+    "Webhook Dispatcher - Interview Scoring Rubric#",
+    "Webhook Dispatcher - Common Pitfalls#",
+    "Webhook Dispatcher - Follow-Up Questions#"
+   ],
+   "h1_count": 8,
+   "words_in_main": 3841,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Web Crawler",
+    "Next article: Youtube Top K"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 1,
+   "headings_with_no_body": [
+    "Requirements#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 134,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Delivery and retry flow -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/02-lld-projects/webhook-dispatcher/diagrams/delivery-and-retry-flow.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/lld/youtube-top-k/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/lld/youtube-top-k/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Youtube Top K",
+   "h1": [
+    "Youtube Top K",
+    "YouTube Top-K LLD#",
+    "Design Document: YouTube Top K#",
+    "Approach for YouTube Top K#",
+    "Code Walkthrough: YouTube Top K#",
+    "YouTube Top-K - Interview Scoring Rubric#",
+    "YouTube Top-K - Common Pitfalls#",
+    "YouTube Top-K - Follow-Up Questions#"
+   ],
+   "h1_count": 8,
+   "words_in_main": 3920,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Webhook Dispatcher"
+   ],
+   "has_previous": true,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [
+    "Domain Contracts and Progression#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 1
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 113,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  }
+ ]
+}

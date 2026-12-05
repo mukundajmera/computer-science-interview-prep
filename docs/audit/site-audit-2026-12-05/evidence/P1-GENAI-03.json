@@ -1,0 +1,413 @@
+{
+ "task": "P1-GENAI-03",
+ "method": "Playwright Chromium rendered crawl of the live site on 2026-12-05 from the owner's Linux laptop. Waited for network idle and for Mermaid code blocks to render (max 8 s). Desktop 1280x900, then 390x844 for overflow. External links checked with HEAD then GET, 2 requests per second per host, one attempt. 403/429 from external hosts may be bot blocking, not dead links.",
+ "pages": [
+  {
+   "path": "/genai/concepts/safety-eval/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/genai/concepts/safety-eval/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Safety Eval",
+   "h1": [
+    "Safety Eval",
+    "Safety, Evaluation & Governance — Consolidated Reference#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 2481,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Rope Positional Embedding",
+    "Next article: Safety Governance"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [
+    "3. Evaluation Metrics & Benchmarks#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 80,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/genai/concepts/safety-governance/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/genai/concepts/safety-governance/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Safety Governance",
+   "h1": [
+    "Safety Governance",
+    "Safety & Governance#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 1680,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Safety Eval",
+    "Next article: Streaming Kv Cache"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [
+    "Core Ideas#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 52,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/genai/concepts/streaming-kv-cache/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/genai/concepts/streaming-kv-cache/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Streaming Kv Cache",
+   "h1": [
+    "Streaming Kv Cache",
+    "Streaming & KV-Cache#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 2295,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Safety Governance",
+    "Next article: Token Cost Latency"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [
+    "🏗️ How It Works#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 45,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/genai/concepts/token-cost-latency/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/genai/concepts/token-cost-latency/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Token Cost Latency",
+   "h1": [
+    "Token Cost Latency",
+    "Token Economics: Cost & Latency#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 1556,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Streaming Kv Cache",
+    "Next article: Vector Databases"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [
+    "🏗️ How It Works#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 50,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/genai/concepts/vector-databases/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/genai/concepts/vector-databases/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Vector Databases",
+   "h1": [
+    "Vector Databases",
+    "Vector Databases#"
+   ],
+   "h1_count": 2,
+   "words_in_main": 720,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Token Cost Latency"
+   ],
+   "has_previous": true,
+   "has_next": false,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [
+    "🏗️ How It Works#",
+    "⚖️ Architecture Decisions#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 47,
+    "github_repo": 0,
+    "external": 0
+   },
+   "github_link_samples": [],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/genai/hld/agentic-workflow-orchestrator/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/genai/hld/agentic-workflow-orchestrator/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Agentic Workflow Orchestrator",
+   "h1": [
+    "Agentic Workflow Orchestrator",
+    "Agentic Workflow Orchestrator#",
+    "Agentic Workflow Orchestrator System Design#",
+    "Design Approach for Agentic Workflow Orchestrator#"
+   ],
+   "h1_count": 4,
+   "words_in_main": 4470,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Next article: Ai Coding Copilot"
+   ],
+   "has_previous": false,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 4,
+   "headings_with_no_body": [
+    "Detailed Design#",
+    "1. Requirements Clarification#",
+    "2. Back-of-the-Envelope Estimation#",
+    "3. API Design#",
+    "4. Data Model#",
+    "5. High-Level Architecture#",
+    "6. GenAI Deep Dives#",
+    "7. Classical Deep Dives#",
+    "8. Trade-offs#",
+    "10. Follow-up Questions#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 136,
+    "github_repo": 2,
+    "external": 0
+   },
+   "github_link_samples": [
+    "diagrams/ -> https://github.com/mukundajmera/computer-science-interview-prep/tree/main/06-genai-systems/02-llm-hld-projects/agentic-workflow-orchestrator/diagrams",
+    "Task execution -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/06-genai-systems/02-llm-hld-projects/agentic-workflow-orchestrator/diagrams/task-execution.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/genai/hld/ai-coding-copilot/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/genai/hld/ai-coding-copilot/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Ai Coding Copilot",
+   "h1": [
+    "Ai Coding Copilot",
+    "AI Coding Copilot#",
+    "AI Coding Copilot System Design#",
+    "Design Approach for AI Coding Copilot#"
+   ],
+   "h1_count": 4,
+   "words_in_main": 4888,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Agentic Workflow Orchestrator",
+    "Next article: Ai Search Engine"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 4,
+   "headings_with_no_body": [
+    "Detailed Design#",
+    "Interview Execution Layer#",
+    "1. Requirements Clarification#",
+    "2. Back-of-the-Envelope Estimation#",
+    "3. API Design#",
+    "4. Data Model#",
+    "5. High-Level Architecture#",
+    "6. GenAI Deep Dives#",
+    "7. Classical Deep Dives#",
+    "8. Trade-offs#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 158,
+    "github_repo": 2,
+    "external": 0
+   },
+   "github_link_samples": [
+    "diagrams/ -> https://github.com/mukundajmera/computer-science-interview-prep/tree/main/06-genai-systems/02-llm-hld-projects/ai-coding-copilot/diagrams",
+    "Completion flow -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/06-genai-systems/02-llm-hld-projects/ai-coding-copilot/diagrams/completion-flow.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/genai/hld/ai-search-engine/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/genai/hld/ai-search-engine/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Ai Search Engine",
+   "h1": [
+    "Ai Search Engine",
+    "PROBLEM for AI Search Engine (Perplexity-style)#",
+    "DESIGN for AI Search Engine (Perplexity-style)#",
+    "APPROACH for AI Search Engine (Perplexity-style)#"
+   ],
+   "h1_count": 4,
+   "words_in_main": 2231,
+   "level_badges_shown": [
+    "advanced"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Ai Coding Copilot",
+    "Next article: Document Qa Rag"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 3,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 71,
+    "github_repo": 3,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Search architecture -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/06-genai-systems/02-llm-hld-projects/ai-search-engine/diagrams/arch.mmd",
+    "Query cost distribution -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/06-genai-systems/02-llm-hld-projects/ai-search-engine/diagrams/cost.mmd",
+    "Query sequence -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/06-genai-systems/02-llm-hld-projects/ai-search-engine/diagrams/seq.mmd"
+   ],
+   "broken_or_blocked_links": []
+  }
+ ]
+}

@@ -1,0 +1,497 @@
+{
+ "task": "P1-HLDCONCEPTS-05",
+ "method": "Playwright Chromium rendered crawl of the live site on 2026-12-05 from the owner's Linux laptop. Waited for network idle and for Mermaid code blocks to render (max 8 s). Desktop 1280x900, then 390x844 for overflow. External links checked with HEAD then GET, 2 requests per second per host, one attempt. 403/429 from external hosts may be bot blocking, not dead links.",
+ "pages": [
+  {
+   "path": "/hld-concepts/message-queues/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld-concepts/message-queues/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Message Queues",
+   "h1": [
+    "Message Queues",
+    "Message Queues#",
+    "Interview Questions: Message Queues#"
+   ],
+   "h1_count": 3,
+   "words_in_main": 3895,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Message Queue Evolution",
+    "Next article: Microservice Security"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "Types/Approaches#",
+    "Key Concepts#",
+    "How it works#",
+    "Real-world examples#",
+    "Event Streaming with Kafka#",
+    "Basic Questions#",
+    "Intermediate Questions#",
+    "Advanced Questions#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 130,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Ack, retry, and dead-letter flow -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/message-queues/diagrams/ack-retry-dead-letter-flow.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld-concepts/microservice-security/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld-concepts/microservice-security/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Microservice Security",
+   "h1": [
+    "Microservice Security",
+    "Microservice Security & Zero Trust#",
+    "Microservice Security & Zero Trust - Interview Q&A#"
+   ],
+   "h1_count": 3,
+   "words_in_main": 2309,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Message Queues",
+    "Next article: Microservices Communication"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "OAuth 2.0 & OIDC Modern Flows#",
+    "Gateway vs Sidecar Authentication#",
+    "Mutual TLS (mTLS) & Service Mesh#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 1
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 70,
+    "github_repo": 2,
+    "external": 0
+   },
+   "github_link_samples": [
+    "mTLS in a service mesh -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/microservice-security/diagrams/mtls-service-mesh.mmd",
+    "OAuth 2.0 with PKCE -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/microservice-security/diagrams/oauth-pkce-exchange.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld-concepts/microservices-communication/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld-concepts/microservices-communication/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Microservices Communication",
+   "h1": [
+    "Microservices Communication",
+    "Microservices Communication#",
+    "Interview Questions: Microservices Communication#"
+   ],
+   "h1_count": 3,
+   "words_in_main": 792,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Microservice Security",
+    "Next article: Mlops"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "Types/Approaches#",
+    "Resilience Patterns#",
+    "Basic Questions#",
+    "Intermediate Questions#",
+    "Advanced Questions#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 58,
+    "github_repo": 2,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Sync versus async with retry -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/microservices-communication/diagrams/sync-vs-async-with-retry.mmd",
+    "Circuit breaker states -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/microservices-communication/diagrams/circuit-breaker-states.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld-concepts/mlops/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld-concepts/mlops/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Mlops",
+   "h1": [
+    "Mlops",
+    "MLOps: Theory for System Design Interviews#",
+    "Interview Questions: MLOps#"
+   ],
+   "h1_count": 3,
+   "words_in_main": 2199,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Microservices Communication",
+    "Next article: Mongodb"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "How it works#",
+    "Core Concepts#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 56,
+    "github_repo": 9,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Feature Store Architecture -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/mlops/feature-store-architecture.md",
+    "LLM Inference Serving Engines -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/mlops/model-inference-serving.md",
+    "Feature Store Architecture -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/mlops/feature-store-architecture.md",
+    "LLM Inference Serving Engines -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/mlops/model-inference-serving.md",
+    "ML lifecycle loop -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/mlops/diagrams/ml-lifecycle-loop.mmd",
+    "real-time feature store architecture -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/mlops/feature-store-architecture.md",
+    "LLM inference serving -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/mlops/model-inference-serving.md",
+    "feature store page -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/mlops/feature-store-architecture.md",
+    "inference serving page -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/mlops/model-inference-serving.md"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld-concepts/mongodb/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld-concepts/mongodb/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Mongodb",
+   "h1": [
+    "Mongodb",
+    "MongoDB#",
+    "Interview Questions: MongoDB#"
+   ],
+   "h1_count": 3,
+   "words_in_main": 3655,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Mlops",
+    "Next article: Monitoring Observability"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "Data Modeling#",
+    "Basic Questions#",
+    "Data Modeling#",
+    "Indexing And Query Paths#",
+    "Consistency, Replication, And Transactions#",
+    "Sharding#",
+    "Aggregation And Operations#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 10
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 135,
+    "github_repo": 2,
+    "external": 11
+   },
+   "github_link_samples": [
+    "Replica set election -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/mongodb/diagrams/replica-set-election.mmd",
+    "Write concern acknowledgement -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/mongodb/diagrams/write-concern-acknowledgement.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld-concepts/monitoring-observability/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld-concepts/monitoring-observability/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Monitoring Observability",
+   "h1": [
+    "Monitoring Observability",
+    "Monitoring & Observability#",
+    "Interview Questions: Monitoring & Observability#"
+   ],
+   "h1_count": 3,
+   "words_in_main": 3099,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Mongodb",
+    "Next article: Multi Region Active Active"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "Three Pillars#",
+    "Key Concepts#",
+    "Basic Questions#",
+    "Intermediate Questions#",
+    "Advanced Questions#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 95,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Three pillars and questions -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/monitoring-observability/diagrams/three-pillars-and-questions.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld-concepts/multi-region-active-active/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld-concepts/multi-region-active-active/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Multi Region Active Active",
+   "h1": [
+    "Multi Region Active Active",
+    "Multi-Region Active-Active Replication#",
+    "Multi-Region Active-Active Replication — Interview Q&A#"
+   ],
+   "h1_count": 3,
+   "words_in_main": 3536,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Monitoring Observability",
+    "Next article: Mysql"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "🏗️ Core Mechanics#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 79,
+    "github_repo": 4,
+    "external": 0
+   },
+   "github_link_samples": [
+    "ConflictResolutionDemo.java -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/multi-region-active-active/java/ConflictResolutionDemo.java",
+    "conflict_resolution_demo.py -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/multi-region-active-active/python/conflict_resolution_demo.py",
+    "Distributed Storage & Consensus Flashcards -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/flashcards/distributed-storage-consensus.md",
+    "Two region writes -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/multi-region-active-active/diagrams/two-region-writes.mmd"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/hld-concepts/mysql/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/hld-concepts/mysql/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Mysql",
+   "h1": [
+    "Mysql",
+    "MySQL#",
+    "Interview Questions: MySQL#"
+   ],
+   "h1_count": 3,
+   "words_in_main": 3527,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Multi Region Active Active",
+    "Next article: Network Protocol Evolution"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "Basic Questions#",
+    "Intermediate Questions#",
+    "Advanced Questions#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 115,
+    "github_repo": 1,
+    "external": 10
+   },
+   "github_link_samples": [
+    "Primary replica and write path -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/03-hld-concepts/mysql/diagrams/primary-replica-and-write-path.mmd"
+   ],
+   "broken_or_blocked_links": [
+    {
+     "text": "MySQL 8.4 InnoDB introduction",
+     "href": "https://dev.mysql.com/doc/refman/8.4/en/innodb-introduction.html",
+     "status": 403
+    },
+    {
+     "text": "MySQL 8.4 clustered and secondary indexes",
+     "href": "https://dev.mysql.com/doc/refman/8.4/en/innodb-index-types.html",
+     "status": 403
+    },
+    {
+     "text": "MySQL 8.4 transaction isolation",
+     "href": "https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html",
+     "status": 403
+    },
+    {
+     "text": "MySQL 8.4 replication",
+     "href": "https://dev.mysql.com/doc/refman/8.4/en/replication.html",
+     "status": 403
+    },
+    {
+     "text": "MySQL 8.4 EXPLAIN",
+     "href": "https://dev.mysql.com/doc/refman/8.4/en/explain.html",
+     "status": 403
+    },
+    {
+     "text": "MySQL 8.4 InnoDB introduction",
+     "href": "https://dev.mysql.com/doc/refman/8.4/en/innodb-introduction.html",
+     "status": 403
+    },
+    {
+     "text": "MySQL 8.4 clustered and secondary indexes",
+     "href": "https://dev.mysql.com/doc/refman/8.4/en/innodb-index-types.html",
+     "status": 403
+    },
+    {
+     "text": "MySQL 8.4 transaction isolation",
+     "href": "https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html",
+     "status": 403
+    },
+    {
+     "text": "MySQL 8.4 replication",
+     "href": "https://dev.mysql.com/doc/refman/8.4/en/replication.html",
+     "status": 403
+    },
+    {
+     "text": "MySQL 8.4 EXPLAIN",
+     "href": "https://dev.mysql.com/doc/refman/8.4/en/explain.html",
+     "status": 403
+    }
+   ]
+  }
+ ]
+}

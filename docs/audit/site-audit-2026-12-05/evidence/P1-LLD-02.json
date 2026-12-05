@@ -1,0 +1,468 @@
+{
+ "task": "P1-LLD-02",
+ "method": "Playwright Chromium rendered crawl of the live site on 2026-12-05 from the owner's Linux laptop. Waited for network idle and for Mermaid code blocks to render (max 8 s). Desktop 1280x900, then 390x844 for overflow. External links checked with HEAD then GET, 2 requests per second per host, one attempt. 403/429 from external hosts may be bot blocking, not dead links.",
+ "pages": [
+  {
+   "path": "/lld/circuit-breaker-engine/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/lld/circuit-breaker-engine/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Circuit Breaker Engine",
+   "h1": [
+    "Circuit Breaker Engine",
+    "Problem Statement: Circuit Breaker & Resilience Engine#",
+    "Design: Circuit Breaker & Resilience Engine#",
+    "Implementation Approach: Circuit Breaker Engine#",
+    "Code Walkthrough: Circuit Breaker & Resilience Engine#",
+    "Interview Evaluation Rubric: Circuit Breaker Engine#",
+    "Common Pitfalls: Circuit Breaker Engine#",
+    "Follow-up Questions: Circuit Breaker Engine#"
+   ],
+   "h1_count": 8,
+   "words_in_main": 5622,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Circuit Breaker",
+    "Next article: Connect Four"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [
+    "How to Run Demo and Tests#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 7
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 135,
+    "github_repo": 23,
+    "external": 0
+   },
+   "github_link_samples": [
+    "CircuitBreakerConfig.java -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/02-lld-projects/circuit-breaker-engine/java/v1-basic/CircuitBreakerConfig.java",
+    "circuit_breaker_config.py -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/02-lld-projects/circuit-breaker-engine/python/v1-basic/circuit_breaker_config.py",
+    "Clock.java -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/02-lld-projects/circuit-breaker-engine/java/v1-basic/Clock.java",
+    "clock.py -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/02-lld-projects/circuit-breaker-engine/python/v1-basic/clock.py",
+    "CircuitBreakerState.java -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/02-lld-projects/circuit-breaker-engine/java/v1-basic/CircuitBreakerState.java",
+    "circuit_breaker_state.py -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/02-lld-projects/circuit-breaker-engine/python/v1-basic/circuit_breaker_state.py",
+    "ClosedState.java -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/02-lld-projects/circuit-breaker-engine/java/v1-basic/ClosedState.java",
+    "OpenState.java -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/02-lld-projects/circuit-breaker-engine/java/v1-basic/OpenState.java",
+    "HalfOpenState.java -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/02-lld-projects/circuit-breaker-engine/java/v1-basic/HalfOpenState.java",
+    "circuit_breaker_state.py -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/02-lld-projects/circuit-breaker-engine/python/v1-basic/circuit_breaker_state.py",
+    "CircuitBreaker.java -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/02-lld-projects/circuit-breaker-engine/java/v1-basic/CircuitBreaker.java",
+    "circuit_breaker.py -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/02-lld-projects/circuit-breaker-engine/python/v1-basic/circuit_breaker.py"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/lld/circuit-breaker/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/lld/circuit-breaker/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Circuit Breaker",
+   "h1": [
+    "Circuit Breaker",
+    "Circuit Breaker#",
+    "System Design#",
+    "Approach#",
+    "Code Walkthrough#",
+    "Evaluation Rubric#",
+    "Common Pitfalls#",
+    "Follow-Up Questions#"
+   ],
+   "h1_count": 8,
+   "words_in_main": 4539,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Chess Game",
+    "Next article: Circuit Breaker Engine"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 1,
+   "headings_with_no_body": [
+    "Requirements#",
+    "Sliding Window Implementations#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 130,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Strong answer -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/02-lld-projects/circuit-breaker/STRONG-ANSWER.md"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/lld/connect-four/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/lld/connect-four/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Connect Four",
+   "h1": [
+    "Connect Four",
+    "Connect Four#",
+    "Connect Four Design#",
+    "Approach for Connect Four#",
+    "Connect Four Code Walkthrough#",
+    "Connect Four — Interview Scoring Rubric#",
+    "Connect Four — Common Interview Pitfalls#",
+    "Connect Four — Follow-Up Questions#"
+   ],
+   "h1_count": 8,
+   "words_in_main": 3522,
+   "level_badges_shown": [
+    "beginner"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Circuit Breaker Engine",
+    "Next article: Deck Of Cards"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 1,
+   "headings_with_no_body": [
+    "Requirements and constraints#",
+    "Key APIs#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 142,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Strong answer -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/02-lld-projects/connect-four/STRONG-ANSWER.md"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/lld/deck-of-cards/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/lld/deck-of-cards/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Deck Of Cards",
+   "h1": [
+    "Deck Of Cards",
+    "Deck of Cards and Blackjack Game - Problem Description#",
+    "Deck of Cards and Blackjack Game - Design#",
+    "Deck of Cards and Blackjack Game - Approach#",
+    "Deck of Cards and Blackjack Game - Code Walkthrough#",
+    "Deck of Cards and Blackjack Game - Interview Scoring Rubric#",
+    "Deck of Cards and Blackjack Game - Common Pitfalls#",
+    "Deck of Cards and Blackjack Game - Follow-Up Questions#"
+   ],
+   "h1_count": 8,
+   "words_in_main": 3681,
+   "level_badges_shown": [
+    "beginner"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Connect Four",
+    "Next article: Distributed Counter"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 108,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "STRONG-ANSWER.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/02-lld-projects/deck-of-cards/STRONG-ANSWER.md"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/lld/distributed-counter/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/lld/distributed-counter/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Distributed Counter",
+   "h1": [
+    "Distributed Counter",
+    "Problem: High-Concurrency Striped Counter#",
+    "Design#",
+    "Approach#",
+    "Code Walkthrough#",
+    "Rubric#",
+    "Pitfalls#",
+    "Follow-Ups#"
+   ],
+   "h1_count": 8,
+   "words_in_main": 3759,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Deck Of Cards",
+    "Next article: Dynamic Config Feature Flag"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 2,
+   "headings_with_no_body": [
+    "Versions#",
+    "Code Paths#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 135,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Strong answer -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/02-lld-projects/distributed-counter/STRONG-ANSWER.md"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/lld/dynamic-config-feature-flag/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/lld/dynamic-config-feature-flag/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Dynamic Config Feature Flag",
+   "h1": [
+    "Dynamic Config Feature Flag",
+    "Problem: Dynamic Configuration & Feature Flag Service#",
+    "Design: Dynamic Configuration & Feature Flag Service#",
+    "Approach: Dynamic Configuration & Feature Flag Service#",
+    "Code Walkthrough#",
+    "Rubric: Dynamic Configuration & Feature Flag Service#",
+    "Pitfalls: Dynamic Configuration & Feature Flag Service#",
+    "Follow-ups: Dynamic Configuration & Feature Flag Service#"
+   ],
+   "h1_count": 8,
+   "words_in_main": 3954,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Distributed Counter",
+    "Next article: Dynamic Config Service"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 1,
+   "headings_with_no_body": [
+    "Requirements#",
+    "Core Components & Architecture#",
+    "Step-by-Step Implementation#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 125,
+    "github_repo": 3,
+    "external": 0
+   },
+   "github_link_samples": [
+    "java/v1-basic/ -> https://github.com/mukundajmera/computer-science-interview-prep/tree/main/02-lld-projects/dynamic-config-feature-flag/java/v1-basic",
+    "python/v1-basic/ -> https://github.com/mukundajmera/computer-science-interview-prep/tree/main/02-lld-projects/dynamic-config-feature-flag/python/v1-basic",
+    "Strong answer -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/02-lld-projects/dynamic-config-feature-flag/STRONG-ANSWER.md"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/lld/dynamic-config-service/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/lld/dynamic-config-service/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Dynamic Config Service",
+   "h1": [
+    "Dynamic Config Service",
+    "Problem: Dynamic Feature Flag Engine#",
+    "Design: Dynamic Feature Flag Engine#",
+    "Approach: Dynamic Feature Flag Engine#",
+    "Code Walkthrough: Dynamic Feature Flag Engine#",
+    "Evaluation Rubric#",
+    "Pitfalls and Failure Traces#",
+    "Follow-Ups (Optional Staff Extensions)#"
+   ],
+   "h1_count": 8,
+   "words_in_main": 3704,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Dynamic Config Feature Flag",
+    "Next article: Elevator System"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 1,
+   "headings_with_no_body": [
+    "Detailed Progression#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 121,
+    "github_repo": 2,
+    "external": 0
+   },
+   "github_link_samples": [
+    "STRONG-ANSWER.md -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/02-lld-projects/dynamic-config-service/STRONG-ANSWER.md",
+    "Strong answer -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/02-lld-projects/dynamic-config-service/STRONG-ANSWER.md"
+   ],
+   "broken_or_blocked_links": []
+  },
+  {
+   "path": "/lld/elevator-system/",
+   "url": "https://mukundajmera.github.io/computer-science-interview-prep/lld/elevator-system/",
+   "http_status": 200,
+   "load_error": null,
+   "title_tag": "Elevator System",
+   "h1": [
+    "Elevator System",
+    "Elevator System#",
+    "Design for Elevator System#",
+    "Design Approach for Elevator System#",
+    "Code Walkthrough: Elevator System#",
+    "Elevator System — Interview Scoring Rubric#",
+    "Elevator System — Common Interview Pitfalls#",
+    "Elevator System — Follow-Up Questions#"
+   ],
+   "h1_count": 8,
+   "words_in_main": 3358,
+   "level_badges_shown": [
+    "intermediate"
+   ],
+   "level_badge_count": 1,
+   "breadcrumb": true,
+   "prev_next_links": [
+    "Previous article: Dynamic Config Service",
+    "Next article: Event Bus Pubsub Broker"
+   ],
+   "has_previous": true,
+   "has_next": true,
+   "raw_markdown_text_outside_code": [],
+   "mermaid_unrendered_after_wait": 0,
+   "mermaid_rendered_svgs": 0,
+   "headings_with_no_body": [
+    "Core Components#",
+    "Step 4: Design Classes#",
+    "Step 5: Handle Edge Cases#",
+    "Step 6: Optimization Opportunities#",
+    "End-to-End Flow#",
+    "1 to 5 Guidance#"
+   ],
+   "says_coming_soon": false,
+   "overflow_1280px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "overflow_390px": {
+    "docScroll": false,
+    "wide": 0
+   },
+   "console_errors": [],
+   "link_counts": {
+    "internal": 233,
+    "github_repo": 1,
+    "external": 0
+   },
+   "github_link_samples": [
+    "Dispatch and car state -> https://github.com/mukundajmera/computer-science-interview-prep/blob/main/02-lld-projects/elevator-system/diagrams/dispatch-and-car-state.mmd"
+   ],
+   "broken_or_blocked_links": []
+  }
+ ]
+}
