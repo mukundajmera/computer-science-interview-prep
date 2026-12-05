@@ -8,6 +8,8 @@
 
 ## Finding check
 
+Verdict tally: 28 CONFIRMED, 2 CONFIRMED on cause with exact counts CANNOT TELL (F10, F29), 1 CANNOT TELL (F07). 31 findings in all.
+
 | ID | Verdict | Evidence |
 |---|---|---|
 | P1-CASESTUDIES-01-F01 | CONFIRMED | `apps/portal/src/app/case-studies/page.tsx` (whole file, 21 lines) exports no `metadata`; `apps/portal/src/app/layout.tsx` line 22 sets `title: SITE_TITLE`, so the index falls back to the site title. |
@@ -16,7 +18,7 @@
 | P1-CASESTUDIES-01-F04 | CONFIRMED | `apps/portal/src/content/registry.ts` line 374 uses `listDirs("case-studies")`; `apps/portal/src/content/loader.ts` line 86 ends the listing with `.sort()`, giving alphabetical order. |
 | P1-CASESTUDIES-01-F05 | CONFIRMED | `case-studies/diagrams/` contains only `stripe-ledger-engine-architecture.mmd` (no `README.md`); `ContentList.tsx` lines 64-66 renders `DifficultyBadge` whenever `item.difficulty` is set, which the hardcoded value always is, so the `coming-soon` status never shows. |
 | P1-CASESTUDIES-01-F06 | CONFIRMED | `apps/portal/src/components/content/ContentArticlePage.tsx` line 66 renders `<h1>{title}</h1>`; `case-studies/airbnb-search/README.md` line 1 is `# Airbnb Search & Booking Architecture`, a second h1. |
-| P1-CASESTUDIES-01-F07 | CANNOT TELL | Medium serves bots inconsistently. Fetched once each on 2026-12-06: `chronon-airbnbs-ml-feature-platform-...` returned a page; `elasticsearch-at-airbnb-7c08d55e730f` was not retrievable by the fetcher. Both may still load in an interactive browser; that check was not done. |
+| P1-CASESTUDIES-01-F07 | CANNOT TELL | Medium serves bots inconsistently. Fetched once each on 2026-12-06: `chronon-airbnbs-ml-feature-platform-...` returned only a Medium shell page with no article text; `elasticsearch-at-airbnb-7c08d55e730f` was not found by the fetcher. Neither result shows the links work for a human reader; an interactive browser check was not done. |
 | P1-CASESTUDIES-01-F08 | CONFIRMED | Alphabetical sort (`loader.ts` line 86) places `airbnb-search` first of the 19 `case-studies/` directories. |
 | P1-CASESTUDIES-01-F09 | CONFIRMED | `case-studies/amazon-orders/README.md` line 1 is `# Amazon Order Processing Architecture`; second h1 from `ContentArticlePage.tsx` line 66. |
 | P1-CASESTUDIES-01-F10 | CONFIRMED (cause); exact element count CANNOT TELL | `apps/portal/src/app/globals.css` has no `overflow-wrap` or `break-words` rule (grep finds none); long raw URLs sit in `case-studies/amazon-orders/README.md` lines 424, 432 and 440. The `wide: 3` count comes from the Phase 1 crawl and was not re-measured. |
@@ -46,8 +48,7 @@
 
 | ID | Page | Check (1-7) | Severity | Evidence | Recommended fix |
 |---|---|---|---|---|---|
-| P2-CASESTUDIES-01-N01 | `/case-studies/airbnb-search/` | 7 | P2 | `case-studies/airbnb-search/README.md` lines 416 and 424 use full raw URLs as their own link text (`[https://medium.com/...](https://medium.com/...)`), which reads as filler and worsens the mobile overflow pattern behind F10/F29. | Give both links descriptive text, as the Sources list at lines 466-471 already does for the same URLs. |
-| P2-CASESTUDIES-01-N02 | `/case-studies/` | 1 | P2 | `apps/portal/src/app/case-studies/page.tsx` line 12 sets the visible header title to `📊 Case Studies`, leading with an emoji; other checks on tone (F13-style template cells) suggest the section index presentation is not yet at interview-prep standard. Low priority. | Drop or trailing-place the emoji for a plain `Case Studies` header when the index is reworked for F02. |
+| P2-CASESTUDIES-01-N01 | `/case-studies/airbnb-search/` | 7 | P2 | `case-studies/airbnb-search/README.md` lines 416 and 424 use full raw URLs as their own link text (`[https://medium.com/...](https://medium.com/...)`), which reads as filler and may worsen mobile overflow of the kind flagged in F10/F29. | Give both links descriptive text, as the Sources list at lines 466-471 already does for the same URLs. |
 
 ## Still failing
 
