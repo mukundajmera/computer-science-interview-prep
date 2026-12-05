@@ -196,4 +196,20 @@ public class ReadReplicaRouterV2Test {
         r.updateReplicaLag("replica-1", 599);
         assertEquals("replica-1", r.routeRead("user"));
     }
+
+    @Test
+    public void testStrategyNamesAreExact() {
+        new ReadReplicaRouter("primary-db", Arrays.asList("replica-1"), 5000, "round_robin");
+        new ReadReplicaRouter("primary-db", Arrays.asList("replica-1"), 5000, "least_lag");
+        assertThrows(IllegalArgumentException.class,
+            () -> new ReadReplicaRouter("primary-db", Arrays.asList("replica-1"), 5000, "round-robin"));
+        assertThrows(IllegalArgumentException.class,
+            () -> new ReadReplicaRouter("primary-db", Arrays.asList("replica-1"), 5000, "least-lag"));
+    }
+
+    @Test
+    public void testMockTimeMinusOneMeansTheRealClock() {
+        router.setMockTime(-1);
+        assertTrue(router.now() > 1000000000000L);
+    }
 }

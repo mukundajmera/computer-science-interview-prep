@@ -162,5 +162,21 @@ class TestReadReplicaRouterV2(unittest.TestCase):
         self.assertEqual(router.route_read("user"), "replica-1")
 
 
+    def test_strategy_names_are_exact(self):
+        ReadReplicaRouter("primary-db", ["replica-1"], max_lag_ms=5000, strategy="round_robin")
+        ReadReplicaRouter("primary-db", ["replica-1"], max_lag_ms=5000, strategy="least_lag")
+        for bad in ("round-robin", "least-lag", "ROUND_ROBIN"):
+            with self.assertRaises(ValueError):
+                ReadReplicaRouter("primary-db", ["replica-1"], max_lag_ms=5000, strategy=bad)
+
+    def test_mock_time_zero_uses_the_mock_clock(self):
+        router = ReadReplicaRouter("primary-db", ["replica-1"], max_lag_ms=5000)
+        router.set_mock_time(0)
+        router.route_write("user")
+        router.set_mock_time(5)  # mock elapsed = 5
+        router.update_replica_lag("replica-1", 1)
+        self.assertEqual(router.route_read("user"), "replica-1")
+
+
 if __name__ == '__main__':
     unittest.main()
