@@ -4,7 +4,7 @@
 - Round: Phase 2 (Instinct AI)
 - Date: 2026-12-06
 - Phase 1 report: `docs/audit/site-audit-2026-12-05/theory/P1-THEORY-10.md`
-- Live site reachable: yes. Fetched `/theory/system-design-fundamentals/back-of-envelope/` on 2026-12-06; it loads and renders both copies of the article described under New findings. All other evidence is from `main` source (commit 5cb1c550). Crawl counters such as `h1_count`, `headings_with_no_body` and `level_badges_shown` were not re-measured; the underlying mechanisms were confirmed in source.
+- Live site reachable: yes. Fetched `/theory/system-design-fundamentals/back-of-envelope/` on 2026-12-06; it loads and renders both copies of the article described under New findings. All other evidence is from `main` source (commit d80edd90). Crawl counters such as `h1_count`, `headings_with_no_body` and `level_badges_shown` were not re-measured; the underlying mechanisms were confirmed in source.
 
 ## Finding check
 
