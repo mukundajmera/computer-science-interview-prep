@@ -4,7 +4,7 @@
 - Round: Phase 2 (Instinct AI)
 - Date: 2026-12-06
 - Phase 1 report: `docs/audit/site-audit-2026-12-05/lld/P1-LLD-06.md`
-- Live site reachable: yes. Fetched `/lld/parking-lot/` on 2026-12-06; the page loads with the title "Parking Lot". All other evidence is from `main` source (commit 9fc5943a). Crawl counters such as `h1_count`, `prev_next_links` and `overflow_390px` were not re-measured; the underlying mechanisms were confirmed in source.
+- Live site reachable: yes. Fetched `/lld/parking-lot/` on 2026-12-06; the page loads with the title "Parking Lot". All other evidence is from `main` source (commit e4f8e3ff). Crawl counters such as `h1_count`, `prev_next_links` and `overflow_390px` were not re-measured; the underlying mechanisms were confirmed in source.
 
 ## Finding check
 
