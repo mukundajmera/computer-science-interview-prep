@@ -4,7 +4,7 @@
 - Round: Phase 2 (Instinct AI)
 - Date: 2026-12-06
 - Phase 1 report: `docs/audit/site-audit-2026-12-05/quizzes/P1-QUIZZES-02.md`
-- Live site reachable: yes. Fetched `/quizzes/design-patterns/` on 2026-12-06 (browser title "System Design Prep", corroborating F06) and inspected its HTML directly for F04. All other evidence is from `main` source (commit 9c370513). Crawl counters such as `prev_next_links` and badge counts were not re-measured; the underlying mechanisms were confirmed in source.
+- Live site reachable: yes. Fetched `/quizzes/design-patterns/` on 2026-12-06 (browser title "System Design Prep", corroborating F06) and inspected its HTML directly for F04. All other evidence is from `main` source (commit 8222b66f). Crawl counters such as `prev_next_links` and badge counts were not re-measured; the underlying mechanisms were confirmed in source.
 
 ## Finding check
 
