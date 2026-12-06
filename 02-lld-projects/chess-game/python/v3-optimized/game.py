@@ -266,7 +266,7 @@ class Game:
     def make_move(self, from_pos: Position, to_pos: Position,
                   promotion: Optional[PieceType] = None) -> bool:
         """Make a move from source to destination."""
-        if self.game_state in (GameState.CHECKMATE, GameState.STALEMATE):
+        if self.game_state in (GameState.CHECKMATE, GameState.STALEMATE, GameState.RESIGNED):
             print("Game is over!")
             return False
         piece = self.board.get_piece(from_pos)

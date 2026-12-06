@@ -113,9 +113,8 @@ class ChessMoveV2Test {
     }
 
     @Test
-    @DisplayName("Resigned games still accept moves")
-    void testResignedStillMovesPinned() {
-        // Pinned as current behavior: makeMove blocks only after CHECKMATE or STALEMATE, not RESIGNED.
+    @DisplayName("Resigned games accept no more moves")
+    void testResignedBlocksMoves() {
         Game game = new Game("W", "B");
         PrintStream original = System.out;
         System.setOut(new PrintStream(new ByteArrayOutputStream()));
@@ -125,6 +124,39 @@ class ChessMoveV2Test {
             System.setOut(original);
         }
         assertEquals(GameState.RESIGNED, game.getGameState());
+        assertFalse(quietMove(game, "e2", "e4"));
+        assertNotNull(game.getBoard().getPiece(pos("e2")));
+        assertNull(game.getBoard().getPiece(pos("e4")));
+        assertEquals(Color.WHITE, game.getCurrentTurn());
+    }
+
+    @Test
+    @DisplayName("Regression guard (passes on old code too): moves work before resignation")
+    void testMovesBeforeResignation() {
+        Game game = new Game("W", "B");
         assertTrue(quietMove(game, "e2", "e4"));
+        assertTrue(quietMove(game, "e7", "e5"));
+    }
+
+    @Test
+    @DisplayName("A rejected move on a resigned game prints the game is over message")
+    void testResignedMessage() {
+        Game game = new Game("W", "B");
+        PrintStream orig0 = System.out;
+        System.setOut(new PrintStream(new ByteArrayOutputStream()));
+        try {
+            game.resign();
+        } finally {
+            System.setOut(orig0);
+        }
+        PrintStream original = System.out;
+        ByteArrayOutputStream captured = new ByteArrayOutputStream();
+        System.setOut(new PrintStream(captured));
+        try {
+            game.makeMove(pos("e2"), pos("e4"));
+        } finally {
+            System.setOut(original);
+        }
+        assertEquals("Game is over!" + System.lineSeparator(), captured.toString());
     }
 }

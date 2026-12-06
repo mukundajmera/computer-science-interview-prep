@@ -323,7 +323,7 @@ public final class Game {
     }
 
     public boolean makeMove(Position fromPos, Position toPos, PieceType promotion) {
-        if (gameState == GameState.CHECKMATE || gameState == GameState.STALEMATE) {
+        if (gameState == GameState.CHECKMATE || gameState == GameState.STALEMATE || gameState == GameState.RESIGNED) {
             System.out.println("Game is over!");
             return false;
         }
