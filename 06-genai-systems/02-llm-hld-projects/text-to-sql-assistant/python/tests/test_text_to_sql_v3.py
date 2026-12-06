@@ -158,5 +158,91 @@ class TestBoundedCacheV3(unittest.TestCase):
         self.assertEqual([(99.5,), (12.0,)], result.rows)
 
 
+class FixedSqlGenerator(tq.SqlGenerator):
+    def __init__(self, sql):
+        self._sql = sql
+
+    def generate(self, question, schemas, error_feedback):
+        return self._sql
+
+
+class TestRowLevelSecurityV3(unittest.TestCase):
+    def ask(self, sql, tenant):
+        service = tq.TextToSqlService(
+            retriever=tq.FakeSchemaRetriever(SCHEMAS), generator=FixedSqlGenerator(sql),
+            executor=tq.SandboxExecutor(tq.build_demo_warehouse()), max_corrections=0)
+        return service.ask("order status", tenant)
+
+    def test_predicate_goes_before_group_order_and_limit_with_exact_text(self):
+        f = tq.enforce_row_level_security
+        self.assertEqual("SELECT a FROM t WHERE tenant_id = 'acme'", f("SELECT a FROM t;", "acme"))
+        self.assertEqual("SELECT a FROM t WHERE (x=1 OR y=2) AND tenant_id = 'acme' ORDER BY a LIMIT 5",
+                         f("SELECT a FROM t WHERE x=1 OR y=2 ORDER BY a LIMIT 5", "acme"))
+        self.assertEqual("SELECT a, COUNT(*) FROM t WHERE tenant_id = 'acme' GROUP BY a HAVING COUNT(*) > 1",
+                         f("SELECT a, COUNT(*) FROM t GROUP BY a HAVING COUNT(*) > 1", "acme"))
+        self.assertEqual("SELECT a FROM t WHERE (n = 'order by') AND tenant_id = 'acme'",
+                         f("SELECT a FROM t WHERE n = 'order by'", "acme"))
+
+    def test_tail_keywords_inside_parentheses_are_not_the_split_point(self):
+        f = tq.enforce_row_level_security
+        self.assertEqual("SELECT SUM(total) OVER (ORDER BY total) FROM orders WHERE tenant_id = 'acme'",
+                         f("SELECT SUM(total) OVER (ORDER BY total) FROM orders", "acme"))
+        self.assertEqual("SELECT COUNT(*) FROM orders WHERE tenant_id = 'acme' HAVING COUNT(*) > 1",
+                         f("SELECT COUNT(*) FROM orders HAVING COUNT(*) > 1", "acme"))
+
+    def test_group_by_and_order_by_queries_run_and_are_scoped(self):
+        acme = self.ask("SELECT status, COUNT(*) FROM orders GROUP BY status", "acme")
+        self.assertIsNone(acme.error)
+        self.assertEqual([("pending", 1), ("shipped", 1)], sorted(acme.rows))
+        ordered = self.ask("SELECT total FROM orders ORDER BY total", "acme")
+        self.assertEqual([(12.0,), (99.5,)], ordered.rows)
+
+    def test_or_in_the_generated_where_cannot_escape_the_tenant(self):
+        sql = "SELECT total FROM orders WHERE status = 'shipped' OR status = 'pending'"
+        self.assertEqual([(250.0,)], self.ask(sql, "globex").rows)
+
+    def test_quote_in_tenant_id_is_escaped_not_interpolated(self):
+        result = self.ask("SELECT total FROM orders", "x' OR '1'='1")
+        self.assertEqual("SELECT total FROM orders WHERE tenant_id = 'x'' OR ''1''=''1'", result.sql)
+        self.assertEqual([], result.rows)
+
+    def test_comments_and_subselects_are_rejected(self):
+        with self.assertRaises(tq.SafetyError):
+            tq.enforce_row_level_security("SELECT a FROM t -- x", "acme")
+        with self.assertRaises(tq.SafetyError):
+            tq.enforce_row_level_security("SELECT a FROM (SELECT a FROM t)", "acme")
+        self.assertIsNotNone(self.ask("SELECT total FROM orders /* c */", "acme").error)
+
+    def test_unbalanced_parentheses_cannot_escape_the_wrapped_where(self):
+        for sql in ("SELECT * FROM orders WHERE status='shipped') OR (1=1",
+                    "SELECT * FROM orders WHERE 1=1) OR tenant_id IN ('globex'",
+                    "SELECT * FROM orders WHERE a=1))",
+                    "SELECT * FROM orders WHERE (a=1",
+                    "SELECT * FROM orders WHERE ((a=1) OR b=2",
+                    "SELECT * FROM orders WHERE a=1 ORDER BY (b",
+                    "SELECT * FROM orders WHERE a=1 ORDER BY b)"):
+            with self.subTest(sql=sql):
+                with self.assertRaises(tq.SafetyError):
+                    tq.enforce_row_level_security(sql, "acme")
+                result = self.ask(sql, "acme")
+                self.assertEqual(([], None, "unbalanced parentheses"), (result.rows, result.sql, result.error))
+
+    def test_balanced_and_quoted_parentheses_still_pass(self):
+        f = tq.enforce_row_level_security
+        self.assertEqual("SELECT * FROM orders WHERE ((a=1) OR (b=2)) AND tenant_id = 'acme'",
+                         f("SELECT * FROM orders WHERE (a=1) OR (b=2)", "acme"))
+        self.assertEqual("SELECT * FROM orders WHERE (s = ')(') AND tenant_id = 'acme'",
+                         f("SELECT * FROM orders WHERE s = ')('", "acme"))
+
+    def test_the_cache_still_keeps_tenants_apart_with_the_rewritten_sql(self):
+        service = tq.TextToSqlService(
+            retriever=tq.FakeSchemaRetriever(SCHEMAS),
+            generator=FixedSqlGenerator("SELECT total FROM orders WHERE status = 'shipped' OR status = 'pending'"),
+            executor=tq.SandboxExecutor(tq.build_demo_warehouse()))
+        self.assertEqual([(250.0,)], service.ask("order status", "globex").rows)
+        self.assertEqual([(99.5,), (12.0,)], service.ask("order status", "acme").rows)
+        self.assertEqual([(250.0,)], service.ask("ORDER  status", "globex").rows)
+
+
 if __name__ == "__main__":
     unittest.main()
