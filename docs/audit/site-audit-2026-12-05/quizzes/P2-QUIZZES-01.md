@@ -4,7 +4,7 @@
 - Round: Phase 2 (Instinct AI)
 - Date: 2026-12-06
 - Phase 1 report: `docs/audit/site-audit-2026-12-05/quizzes/P1-QUIZZES-01.md`
-- Live site reachable: yes. Fetched `/quizzes/binary-search/` on 2026-12-06; the page loads with the browser title "System Design Prep", corroborating F01 on a quiz detail page. All other evidence is from `main` source (commit 9c370513). Crawl counters such as `prev_next_links` were not re-measured; the underlying mechanisms were confirmed in source.
+- Live site reachable: yes. Fetched `/quizzes/binary-search/` on 2026-12-06; the page loads with the browser title "System Design Prep", corroborating F01 on a quiz detail page. All other evidence is from `main` source (commit 6cc7c858). Crawl counters such as `prev_next_links` were not re-measured; the underlying mechanisms were confirmed in source.
 
 ## Finding check
 
