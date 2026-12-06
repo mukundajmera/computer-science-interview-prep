@@ -215,6 +215,21 @@ def _top_level_positions(masked: str) -> Tuple[Optional[int], Optional[int]]:
     return where_start, tail_start
 
 
+def _require_balanced_parentheses(masked: str) -> None:
+    """Fail closed on a stray ')' or '(' anywhere: wrapping the WHERE in parentheses
+    only isolates the tenant predicate when the condition itself is balanced."""
+    depth = 0
+    for char in masked:
+        if char == "(":
+            depth += 1
+        elif char == ")":
+            depth -= 1
+            if depth < 0:
+                raise SafetyError("unbalanced parentheses")
+    if depth != 0:
+        raise SafetyError("unbalanced parentheses")
+
+
 def enforce_row_level_security(sql: str, tenant_id: str) -> str:
     """
     Adds the tenant predicate (DESIGN 6: RLS via WHERE clause).
@@ -233,6 +248,7 @@ def enforce_row_level_security(sql: str, tenant_id: str) -> str:
         raise SafetyError("SQL comments are not allowed")
     if len(_SELECT_RE.findall(masked)) != 1:
         raise SafetyError("only a single SELECT is allowed")
+    _require_balanced_parentheses(masked)
     literal = "'%s'" % tenant_id.replace("'", "''")
     where_start, tail_start = _top_level_positions(masked)
     head = stripped if tail_start is None else stripped[:tail_start].rstrip()

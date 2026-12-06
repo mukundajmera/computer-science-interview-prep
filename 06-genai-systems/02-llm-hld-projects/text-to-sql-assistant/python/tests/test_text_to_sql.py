@@ -182,6 +182,29 @@ class TestRowLevelSecurityPlacementV1(unittest.TestCase):
             tq.enforce_row_level_security("SELECT a FROM (SELECT a FROM t)", "acme")
         self.assertIsNotNone(self.ask("SELECT total FROM orders /* c */", "acme").error)
 
+    def test_unbalanced_parentheses_cannot_escape_the_wrapped_where(self):
+        for sql in ("SELECT * FROM orders WHERE status='paid') OR (1=1",
+                    "SELECT * FROM orders WHERE 1=1) OR tenant_id IN ('globex'",
+                    "SELECT * FROM orders WHERE a=1))",
+                    "SELECT * FROM orders WHERE (a=1",
+                    "SELECT * FROM orders WHERE ((a=1) OR b=2",
+                    "SELECT * FROM orders WHERE a=1 ORDER BY (b",
+                    "SELECT * FROM orders WHERE a=1 ORDER BY b)"):
+            with self.subTest(sql=sql):
+                with self.assertRaises(tq.SafetyError):
+                    tq.enforce_row_level_security(sql, "acme")
+                self.assertIsNotNone(self.ask(sql, "acme").error)
+
+    def test_balanced_parentheses_and_quoted_parens_still_pass(self):
+        f = tq.enforce_row_level_security
+        self.assertEqual(
+            "SELECT * FROM orders WHERE ((a=1) OR (b=2)) AND tenant_id = 'acme'",
+            f("SELECT * FROM orders WHERE (a=1) OR (b=2)", "acme"))
+        self.assertEqual(
+            "SELECT * FROM orders WHERE (s = ')(') AND tenant_id = 'acme'",
+            f("SELECT * FROM orders WHERE s = ')('", "acme"))
+
+
 
 if __name__ == '__main__':
     unittest.main()
