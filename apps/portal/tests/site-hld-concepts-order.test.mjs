@@ -24,8 +24,9 @@ const { HLD_CONCEPT_LEVELS: LEVELS } = await load("unit-levels");
 const RANK = { beginner: 0, intermediate: 1, advanced: 2 };
 const at = (n) => ORDER.indexOf(n);
 
-// [before, after, source]: README "Recommended Learning Order" (consecutive pairs) and the
-// P1-HLDCONCEPTS-02..09 findings quoted in the PR body.
+// [before, after, source]: README "Recommended Learning Order" (consecutive pairs, incl. 15.5 Object Storage) and every
+// order finding in P1-HLDCONCEPTS-02..09. Not modelled: vague ones with no named page (03 F04 DNS and
+// storage foundations, 04 F14 "consistency", 05/06 "fundamentals first").
 const RULES = [
   ["cap-theorem", "sql-vs-nosql", "README"],
   ["sql-vs-nosql", "caching", "README"],
@@ -41,7 +42,8 @@ const RULES = [
   ["pattern-selection", "read-scaling", "README"],
   ["read-scaling", "write-scaling", "README"],
   ["write-scaling", "large-blob-handling", "README"],
-  ["large-blob-handling", "long-running-tasks", "README"],
+  ["large-blob-handling", "object-storage", "README"],
+  ["object-storage", "long-running-tasks", "README"],
   ["data-partitioning", "consistent-hashing", "02-F03"],
   ["data-partitioning", "database-sharding", "02-F03"],
   ["database-isolation-levels", "contention-control", "02-F03"],
@@ -72,6 +74,29 @@ const RULES = [
   ["caching", "redis", "07-F04"],
   ["search-systems", "elasticsearch", "07-F06"],
   ["distributed-coordination", "zookeeper", "09-F03"],
+  ["message-queue-evolution", "kafka", "04-F11"],
+  ["kafka", "flink", "04-F11"],
+  ["kafka", "stream-processing", "04-F11"],
+  ["object-storage", "large-blob-handling", "04-F12"],
+  ["cdn", "large-blob-handling", "04-F12"],
+  ["dns", "load-balancing", "04-F13"],
+  ["database-replication", "logical-clocks-truetime", "04-F14"],
+  ["message-queues", "long-running-tasks", "04-F15"],
+  ["idempotency", "long-running-tasks", "04-F15"],
+  ["message-queues", "message-queue-evolution", "04-F16"],
+  ["message-queue-evolution", "long-running-tasks", "04-F16"],
+  ["message-queues", "real-time-updates", "07-F03"],
+  ["real-time-updates", "websockets", "07-F03"],
+  ["relational-databases", "sql-fundamentals", "07-F05"],
+  ["relational-databases", "postgresql", "07-F05"],
+  ["load-balancing", "service-discovery", "07-F07"],
+  ["service-discovery", "distributed-coordination", "07-F07"],
+  ["service-discovery", "zookeeper", "07-F07"],
+  ["relational-databases", "storage-engine-internals", "08-F09"],
+  ["sql-fundamentals", "storage-engine-internals", "08-F09"],
+  ["nosql-databases", "storage-engine-internals", "08-F09"],
+  ["relational-databases", "sql-vs-nosql", "08-F09"],
+  ["nosql-databases", "sql-vs-nosql", "08-F09"],
 ];
 
 // pattern-selection is last in its level (P1-HLDCONCEPTS-06 F05), so the README pair that puts it
@@ -98,7 +123,7 @@ test("every rule between two pages of one level holds in the order", () => {
     same += 1;
     if (!(at(a) < at(b))) broken.push(`${a}<${b} (${src})`);
   }
-  assert.ok(same >= 20, `only ${same} same-level rules checked`);
+  assert.ok(same >= 30, `only ${same} same-level rules checked`);
   assert.deepEqual(broken, []);
 });
 
@@ -106,13 +131,23 @@ test("rules across levels are overridden by level order, and the list is exactly
   assert.deepEqual(
     [...LEVEL_OVERRIDDEN].sort(),
     [
+      "cdn<large-blob-handling",
       "database-replication<database-sharding",
       "database-replication<mongodb",
       "database-replication<mysql",
       "distributed-coordination<zookeeper",
       "distributed-transactions<pattern-selection",
+      "kafka<stream-processing",
+      "message-queue-evolution<long-running-tasks",
+      "nosql-databases<sql-vs-nosql",
+      "nosql-databases<storage-engine-internals",
+      "object-storage<large-blob-handling",
+      "object-storage<long-running-tasks",
       "rate-limiting<idempotency",
       "read-scaling<write-scaling",
+      "relational-databases<sql-fundamentals",
+      "relational-databases<sql-vs-nosql",
+      "relational-databases<storage-engine-internals",
     ].sort()
   );
 });
@@ -122,6 +157,7 @@ const PINNED_SITE_ORDER = [
   "cap-theorem",
   "sql-vs-nosql",
   "caching",
+  "dns",
   "load-balancing",
   "data-partitioning",
   "database-sharding",
@@ -133,7 +169,6 @@ const PINNED_SITE_ORDER = [
   "long-running-tasks",
   "api-design",
   "database-isolation-levels",
-  "dns",
   "microservices-communication",
   "mongodb",
   "mysql",
@@ -154,6 +189,7 @@ const PINNED_SITE_ORDER = [
   "distributed-transactions",
   "cdn",
   "read-scaling",
+  "object-storage",
   "api-gateway",
   "cache-invalidation-patterns",
   "cassandra",
@@ -167,21 +203,20 @@ const PINNED_SITE_ORDER = [
   "dynamodb",
   "search-systems",
   "elasticsearch",
+  "message-queue-evolution",
   "kafka",
   "flink",
   "logical-clocks-truetime",
-  "message-queue-evolution",
   "microservice-security",
   "monitoring-observability",
   "mlops",
   "multi-region-active-active",
   "network-protocol-evolution",
   "nosql-databases",
-  "object-storage",
   "pacelc-theorem",
+  "relational-databases",
   "postgresql",
   "redis",
-  "relational-databases",
   "resilience-patterns",
 ];
 

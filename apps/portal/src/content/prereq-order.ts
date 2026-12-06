@@ -138,17 +138,19 @@ export const PATTERN_ORDER: readonly string[] = [
 /**
  * HLD concepts: order inside a level (unit-levels.ts decides the level first).
  * Editorial application of the audit's findings, built from: the "Recommended
- * Learning Order" in 03-hld-concepts/README.md (16 pages) and the pair rules in
- * P1-HLDCONCEPTS-02 F03, 03 F04, 04 F09 and F10, 05 F02, 06 F05, 07 F02, F04 and
- * F06, and 09 F03. Pages with no rule keep folder-name order after the listed
- * ones. pattern-selection is last (06 F05: "near the end as a synthesis"), which
- * departs from README position 12. A rule between two pages of different levels
- * cannot hold inside a level, so the level order wins; tests list those.
+ * Learning Order" in 03-hld-concepts/README.md (16 pages plus 15.5 Object
+ * Storage) and every order finding in P1-HLDCONCEPTS-02 to -09 (02 F03, 03 F04,
+ * 04 F09 to F16, 05 F02, 06 F05, 07 F02 to F07, 08 F09, 09 F03). Pages with no
+ * rule keep folder-name order after the listed ones. pattern-selection is last
+ * (06 F05: "near the end as a synthesis"), which departs from README position
+ * 12. A rule between two pages of different levels cannot hold inside a level,
+ * so the level order wins; the test lists those pairs.
  */
 export const HLD_CONCEPT_ORDER: readonly string[] = [
   "cap-theorem",
   "sql-vs-nosql",
   "caching",
+  "dns",
   "load-balancing",
   "database-replication",
   "data-partitioning",
@@ -162,6 +164,7 @@ export const HLD_CONCEPT_ORDER: readonly string[] = [
   "read-scaling",
   "write-scaling",
   "large-blob-handling",
+  "object-storage",
   "long-running-tasks",
   "api-design",
   "api-gateway",
@@ -175,14 +178,13 @@ export const HLD_CONCEPT_ORDER: readonly string[] = [
   "distributed-rate-limiting-scale",
   "distributed-transactions-saga-outbox",
   "distributed-unique-id",
-  "dns",
   "dynamodb",
   "search-systems",
   "elasticsearch",
+  "message-queue-evolution",
   "kafka",
   "flink",
   "logical-clocks-truetime",
-  "message-queue-evolution",
   "microservice-security",
   "microservices-communication",
   "monitoring-observability",
@@ -192,13 +194,12 @@ export const HLD_CONCEPT_ORDER: readonly string[] = [
   "mysql",
   "network-protocol-evolution",
   "nosql-databases",
-  "object-storage",
   "observability",
   "pacelc-theorem",
+  "relational-databases",
   "postgresql",
   "real-time-updates",
   "redis",
-  "relational-databases",
   "resilience",
   "resilience-patterns",
   "service-discovery",
