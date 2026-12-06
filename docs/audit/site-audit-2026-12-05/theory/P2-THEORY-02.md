@@ -4,7 +4,7 @@
 - Round: Phase 2 (Instinct AI)
 - Date: 2026-12-06
 - Phase 1 report: `docs/audit/site-audit-2026-12-05/theory/P1-THEORY-02.md`
-- Live site reachable: yes. Fetched `/theory/concurrency/` on 2026-12-06; the page loads with the browser title "System Design Prep" (matching P1's F08 title_tag finding). All other evidence is from `main` source (commit 5cb1c550). Crawl counters such as `h1_count` and `level_badges_shown` were not re-measured; the underlying mechanisms were confirmed in source.
+- Live site reachable: yes. Fetched `/theory/concurrency/` on 2026-12-06; the page loads with the browser title "System Design Prep" (matching P1's F08 title_tag finding). All other evidence is from `main` source (commit df189b36). Crawl counters such as `h1_count` and `level_badges_shown` were not re-measured; the underlying mechanisms were confirmed in source.
 
 ## Finding check
 
@@ -20,7 +20,7 @@ Verdict tally: 14 CONFIRMED, 0 NOT SUPPORTED, 0 CANNOT TELL. 14 findings in all.
 | P1-THEORY-02-F06 | CONFIRMED | `00-theory/concurrency/deadlock-theory-and-coffman-conditions.md:1` is `# Deadlock Theory, Coffman Conditions & Concurrency Safety` (verified); mechanism as above. |
 | P1-THEORY-02-F07 | CONFIRMED | `apps/portal/src/app/theory/[topicArea]/page.tsx` (30 lines) contains no `generateMetadata`/metadata export (verified), so the layout default title stands. Live corroboration from the sibling concurrency page below. |
 | P1-THEORY-02-F08 | CONFIRMED | Same route file, no metadata (verified); the live page `/theory/concurrency/` loads on 2026-12-06 with title "System Design Prep" (fetched). |
-| P1-THEORY-02-F09 | CONFIRMED | `registry.ts:180` hard-codes theory difficulty "beginner" (P1 cited 171-179; the assignment is at line 180 in current source, verified). `00-theory/cheat-sheets/interview-followups.md:42-45` asks scaling questions ("How would you scale this to 10x users?") (verified). |
+| P1-THEORY-02-F09 | CONFIRMED | `registry.ts:179` hard-codes theory difficulty "beginner" (P1 cited 171-179, which includes the assignment at line 179 in current source, verified). `00-theory/cheat-sheets/interview-followups.md:42-45` asks scaling questions ("How would you scale this to 10x users?") (verified). |
 | P1-THEORY-02-F10 | CONFIRMED | Same registry default (verified); `00-theory/cheat-sheets/lld-patterns-guide.md:15-17` maps LLD problems to patterns in a table (verified). |
 | P1-THEORY-02-F11 | CONFIRMED | Same registry default (verified); `00-theory/cheat-sheets/performance-numbers.md:23-25` gives throughput ranges table (verified). |
 | P1-THEORY-02-F12 | CONFIRMED | Same registry default (verified); `00-theory/complexity-analysis/big-o-notation.md:45-49` covers the constant-factor trap and amortized complexity (verified). |
@@ -41,7 +41,7 @@ Only P0 and P1 findings are listed.
 
 ## Level comparison
 
-P1 proposes: interview-followups, lld-patterns-guide, performance-numbers, big-o-notation, common-complexities as Intermediate; deadlock-theory-and-coffman-conditions as Advanced; the two topic-area indexes stay Beginner as navigational pages. The cited content evidence exists in source (verified above). The per-page level calls are rubric judgments I did not independently re-derive; I have no evidence contradicting them, so I agree with the proposals with that caveat. The root cause of every badge showing beginner is the hard-coded default in `registry.ts:180` (verified; P1 cited lines 171-179, the assignment sits at line 180).
+P1 proposes: interview-followups, lld-patterns-guide, performance-numbers, big-o-notation, common-complexities as Intermediate; deadlock-theory-and-coffman-conditions as Advanced; the two topic-area indexes stay Beginner as navigational pages. The cited content evidence exists in source (verified above). The per-page level calls are rubric judgments I did not independently re-derive; I have no evidence contradicting them, so I agree with the proposals with that caveat. The root cause of every badge showing beginner is the hard-coded default in `registry.ts:179` (verified; P1 cited lines 171-179, which include the assignment at line 179).
 
 ## Not checked
 
