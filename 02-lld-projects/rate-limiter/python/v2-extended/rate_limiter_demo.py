@@ -1,5 +1,5 @@
 """
-Rate Limiter - V1 Basic Demo
+Rate Limiter - V2 Extended Demo
 
 Demonstrates the Token Bucket rate limiter in action.
 """
