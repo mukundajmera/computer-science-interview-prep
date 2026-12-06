@@ -34,7 +34,7 @@ Only P0 and P1 findings are listed.
 
 ## Level comparison
 
-The pages show no level badge; hub metadata marks all 14 `advanced`. P1 proposes `advanced` for job-scheduler, key-value-store-lsm, live-comments, logging-framework, message-queue, multi-policy-cache, notification-service and online-auction, and `intermediate` for library-management, linkedin-connection, lru-cache, meeting-room-scheduler, movie-ticket-booking and the remaining listed pages. The cited coach-answer evidence exists in source. I agree with all 14 proposals.
+The pages show no level badge; hub metadata marks all 14 `advanced`. P1 proposes `advanced` for 9 pages: job-scheduler, key-value-store-lsm, live-comments, logging-framework, message-queue, multi-policy-cache, notification-service, online-auction and online-code-judge; and `intermediate` for 5 pages: library-management, linkedin-connection, lru-cache, meeting-room-scheduler and movie-ticket-booking. The cited coach-answer evidence exists in source. I agree with all 14 proposals.
 
 ## Not checked
 
