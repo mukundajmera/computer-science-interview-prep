@@ -132,21 +132,6 @@ public class RestaurantV2Test {
     }
 
     @Test
-    void aReservedTableCanBeReservedAgain() {
-        // Pinned as current behavior (DEFECT, reported in the PR body):
-        // Table.isAvailableAt ignores its time argument and only excludes
-        // OCCUPIED tables, so a RESERVED table is handed to the next
-        // reservation too - a double booking.
-        Reservation first = restaurant.makeReservation(
-                "John", "555-1234", 2, LocalDateTime.now().plusHours(2));
-        Reservation second = restaurant.makeReservation(
-                "Jane", "555-5678", 2, LocalDateTime.now().plusHours(4));
-
-        assertTrue(second.isConfirmed());
-        assertSame(first.getAssignedTable(), second.getAssignedTable());
-    }
-
-    @Test
     void isAvailableAtIgnoresItsArgument() {
         // Pinned as current behavior: the time parameter is never used.
         Table table = restaurant.getTable("T1");
@@ -207,5 +192,91 @@ public class RestaurantV2Test {
         Bill bill = restaurant.generateBill(order.getId(), 0.10);
         bill.splitEvenly(0);
         assertEquals(0, bill.getSplits().size());
+    }
+
+    @Test
+    void aReservedTableIsNotReservedAgain() {
+        Reservation first = restaurant.makeReservation(
+                "John", "555-1234", 2, LocalDateTime.now().plusHours(2));
+        Reservation second = restaurant.makeReservation(
+                "Jane", "555-5678", 2, LocalDateTime.now().plusHours(4));
+
+        assertTrue(second.isConfirmed());
+        assertNotSame(first.getAssignedTable(), second.getAssignedTable());
+        assertEquals("T2", second.getAssignedTable().getId());
+    }
+
+    @Test
+    void whenEveryFittingTableIsReservedTheReservationIsNotConfirmed() {
+        restaurant.makeReservation("A", "1", 4, LocalDateTime.now().plusHours(2));
+        Reservation second = restaurant.makeReservation("B", "2", 4, LocalDateTime.now().plusHours(3));
+        assertFalse(second.isConfirmed());
+        assertNull(second.getAssignedTable());
+    }
+
+    @Test
+    void aCancelledReservationsTableCanBeReservedAgain() {
+        // Regression guard (passes on old code too).
+        Reservation first = restaurant.makeReservation("A", "1", 4, LocalDateTime.now().plusHours(2));
+        restaurant.cancelReservation(first.getId());
+        Reservation second = restaurant.makeReservation("B", "2", 4, LocalDateTime.now().plusHours(3));
+        assertSame(first.getAssignedTable(), second.getAssignedTable());
+        assertTrue(second.isConfirmed());
+    }
+
+    @Test
+    void cancellingTwiceDoesNotFreeATableReservedBySomeoneElse() {
+        Reservation first = restaurant.makeReservation("A", "1", 4, LocalDateTime.now().plusHours(2));
+        restaurant.cancelReservation(first.getId());
+        Reservation second = restaurant.makeReservation("B", "2", 4, LocalDateTime.now().plusHours(3));
+        restaurant.cancelReservation(first.getId());
+        assertEquals(TableStatus.RESERVED, second.getAssignedTable().getStatus());
+    }
+
+    @Test
+    void cancellingAReservationDoesNotFreeATableThatIsNowOccupied() {
+        Reservation res = restaurant.makeReservation("A", "1", 2, LocalDateTime.now().plusHours(2));
+        assertTrue(restaurant.seatParty("T1", 2));
+        restaurant.cancelReservation(res.getId());
+        assertEquals(TableStatus.OCCUPIED, restaurant.getTable("T1").getStatus());
+    }
+
+    @Test
+    void isAvailableAtIsFalseForAReservedTable() {
+        Table table = restaurant.getTable("T1");
+        table.setStatus(TableStatus.RESERVED);
+        assertFalse(table.isAvailableAt(LocalDateTime.now()));
+        table.setStatus(TableStatus.AVAILABLE);
+        assertTrue(table.isAvailableAt(LocalDateTime.now()));
+    }
+
+    @Test
+    void cancellingAFulfilledReservationDoesNotFreeALaterReservationsTable() {
+        Reservation a = restaurant.makeReservation("A", "1", 2, LocalDateTime.now().plusHours(2));
+        assertEquals("T1", a.getAssignedTable().getId());
+        assertTrue(restaurant.seatParty("T1", 2));
+        Order order = restaurant.createOrder("T1");
+        restaurant.addItemToOrder(order.getId(), "M1", 1, null);
+        Bill bill = restaurant.generateBill(order.getId(), 0.10);
+        assertTrue(restaurant.payBill(bill.getId(), bill.getTotal()));
+        Reservation b = restaurant.makeReservation("B", "2", 2, LocalDateTime.now().plusHours(5));
+        assertEquals("T1", b.getAssignedTable().getId());
+
+        restaurant.cancelReservation(a.getId());
+
+        assertEquals(TableStatus.RESERVED, restaurant.getTable("T1").getStatus());
+        // T2 (capacity 4) is also free for a party of 2, so book it out, then a third party cannot get T1.
+        restaurant.makeReservation("X", "9", 4, LocalDateTime.now().plusHours(6));
+        Reservation c = restaurant.makeReservation("C", "3", 2, LocalDateTime.now().plusHours(7));
+        assertFalse(c.isConfirmed());
+        assertNull(c.getAssignedTable());
+    }
+
+    @Test
+    void cancellingTheCurrentReservationStillFreesTheTable() {
+        // Regression guard (passes on old code too).
+        Reservation a = restaurant.makeReservation("A", "1", 2, LocalDateTime.now().plusHours(2));
+        restaurant.cancelReservation(a.getId());
+        assertEquals(TableStatus.AVAILABLE, a.getAssignedTable().getStatus());
     }
 }
