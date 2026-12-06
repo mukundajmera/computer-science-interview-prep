@@ -39,7 +39,7 @@ export const TABLE_BOX_CLASS = "table-scroll";
 /** Minimum h2/h3 headings before the on-page contents list is worth showing. */
 export const MIN_TOC_HEADINGS = 3;
 
-const HEADING_PATTERN = /<h([1-4])((?:\s[^>]*)?)>([\s\S]*?)<\/h\1>/g;
+const HEADING_PATTERN = /<h([1-6])((?:\s[^>]*)?)>([\s\S]*?)<\/h\1>/g;
 
 const ESCAPED_ENTITIES: Record<string, string> = {
   "&amp;": "&",
@@ -99,6 +99,19 @@ function anchorMarkup(id: string): string {
   );
 }
 
+/**
+ * Moves every heading in rendered Markdown one level down (h1 to h2, h6 stays
+ * h6) for pages that print their own h1 and do not go through
+ * buildArticleOutline. Run it once, on HTML straight from the Markdown renderer.
+ */
+export function demoteHeadings(html: string): string {
+  return html.replace(
+    /<(\/?)h([1-6])(?=[\s>])/g,
+    (_match: string, slash: string, level: string) =>
+      `<${slash}h${Math.min(Number(level) + 1, 6)}`
+  );
+}
+
 /** Gives every wide table its own horizontally scrolling box. */
 export function wrapWideTables(html: string): string {
   if (html.indexOf(`class="${TABLE_BOX_CLASS}"`) !== -1) {
@@ -127,7 +140,9 @@ function annotateSections(
         if (/(?:^|\s)id=/.test(attributes)) {
           return match;
         }
-        const level = Number(levelText);
+        // The page prints its own title as the only h1, so Markdown headings sit
+        // one level lower (a "#" title becomes h2, "##" becomes h3, h6 stays h6).
+        const level = Math.min(Number(levelText) + 1, 6);
         const text = headingPlainText(innerHtml);
         const id = uniqueHeadingId(text, used);
         headings.push({ id, text, level });
@@ -163,11 +178,14 @@ export function buildArticleOutline(
   };
 }
 
-/** Headings that belong in the contents list (h2 and h3 only). */
+/**
+ * Headings that belong in the contents list: the Markdown "##" and "###"
+ * headings, which are h3 and h4 once the Markdown "#" title is demoted to h2.
+ */
 export function selectTocHeadings(
   headings: readonly ArticleHeading[]
 ): ArticleHeading[] {
   return headings.filter(
-    (heading) => heading.level === 2 || heading.level === 3
+    (heading) => heading.level === 3 || heading.level === 4
   );
 }
