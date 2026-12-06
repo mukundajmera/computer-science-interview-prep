@@ -190,3 +190,28 @@ def test_cache_key_keeps_the_first_characters_of_the_header_and_the_case_of_the_
     assert handler.handle(mw.HttpRequest("GET", "/q/")).headers["X-Cache"] == "MISS"
     assert handler.handle(mw.HttpRequest("GET", "|q")).headers["X-Cache"] == "MISS"
     assert handler.handle(mw.HttpRequest("GET", "/Path")).headers["X-Cache"] == "HIT"
+
+
+def test_a_bare_token_header_does_not_share_the_entry_of_the_bearer_header():
+    handler = mw.create_middleware_stack(mw.ApplicationHandler())
+    first = handler.handle(request("/api/protected", token="valid-token-123", ip="1.1.1.1"))
+    bare = mw.HttpRequest("GET", "/api/protected")
+    bare.headers["Authorization"] = "valid-token-123"
+    bare.headers["X-Client-IP"] = "2.2.2.2"
+    second = handler.handle(bare)
+    assert first.status_code == 200
+    assert second.status_code == 401 and second.headers["X-Cache"] == "MISS"
+
+
+def test_cache_key_keeps_the_query_string_and_the_whole_long_path():
+    handler = mw.CachingMiddleware(_EchoHandler())
+    handler.handle(mw.HttpRequest("GET", "/search?q=1"))
+    assert handler.handle(mw.HttpRequest("GET", "/search?q=2")).headers["X-Cache"] == "MISS"
+    assert handler.handle(mw.HttpRequest("GET", "/search")).headers["X-Cache"] == "MISS"
+    assert handler.handle(mw.HttpRequest("GET", "/search?q=1")).headers["X-Cache"] == "HIT"
+    handler.handle(mw.HttpRequest("GET", "/api/users/1001"))
+    assert handler.handle(mw.HttpRequest("GET", "/api/users/1002")).headers["X-Cache"] == "MISS"
+    assert handler.handle(mw.HttpRequest("GET", "/api/users/1001")).headers["X-Cache"] == "HIT"
+    long_path = "/" + "segment/" * 12
+    handler.handle(mw.HttpRequest("GET", long_path + "a"))
+    assert handler.handle(mw.HttpRequest("GET", long_path + "b")).headers["X-Cache"] == "MISS"

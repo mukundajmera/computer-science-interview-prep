@@ -214,4 +214,35 @@ class MiddlewareV3Test {
         assertEquals("MISS", handler.handle(new HttpRequest("GET", "|q")).getHeader("X-Cache"));
         assertEquals("HIT", handler.handle(new HttpRequest("GET", "/Path")).getHeader("X-Cache"));
     }
+
+    @Test
+    @DisplayName("A bare token header does not share the entry of the Bearer header")
+    void testBareTokenDoesNotShareBearerEntry() {
+        RequestHandler handler = fullStack();
+        HttpResponse first = handler.handle(request("/api/protected", "GET", "valid-token-123", "1.1.1.1"));
+        HttpRequest bare = new HttpRequest("GET", "/api/protected");
+        bare.setHeader("Authorization", "valid-token-123");
+        bare.setHeader("X-Client-IP", "2.2.2.2");
+        HttpResponse second = handler.handle(bare);
+        assertEquals(200, first.getStatusCode());
+        assertEquals(401, second.getStatusCode());
+        assertEquals("MISS", second.getHeader("X-Cache"));
+    }
+
+    @Test
+    @DisplayName("Cache key keeps the query string and the whole long path")
+    void testCacheKeyQueryAndLongPath() {
+        RequestHandler echo = req -> new HttpResponse();
+        RequestHandler handler = new CachingMiddleware(echo);
+        handler.handle(new HttpRequest("GET", "/search?q=1"));
+        assertEquals("MISS", handler.handle(new HttpRequest("GET", "/search?q=2")).getHeader("X-Cache"));
+        assertEquals("MISS", handler.handle(new HttpRequest("GET", "/search")).getHeader("X-Cache"));
+        assertEquals("HIT", handler.handle(new HttpRequest("GET", "/search?q=1")).getHeader("X-Cache"));
+        handler.handle(new HttpRequest("GET", "/api/users/1001"));
+        assertEquals("MISS", handler.handle(new HttpRequest("GET", "/api/users/1002")).getHeader("X-Cache"));
+        assertEquals("HIT", handler.handle(new HttpRequest("GET", "/api/users/1001")).getHeader("X-Cache"));
+        String longPath = "/" + "segment/".repeat(12);
+        handler.handle(new HttpRequest("GET", longPath + "a"));
+        assertEquals("MISS", handler.handle(new HttpRequest("GET", longPath + "b")).getHeader("X-Cache"));
+    }
 }
