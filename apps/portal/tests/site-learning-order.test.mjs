@@ -69,7 +69,6 @@ test("the registry orders every section with orderByLevel", () => {
   for (const call of [
     "theory: orderByLevel(theory, (item) => item.topicArea)",
     "lldProjects: orderByLevel(lldProjects)",
-    "hldConcepts: orderByLevel(hldConcepts)",
     "hldProjects: orderByLevel(hldProjects)",
     "genaiConcepts: orderExplicit(genaiConcepts, folderOf, GENAI_CONCEPT_ORDER)",
     "genaiLLD: orderByLevel(genaiLLD)",
@@ -79,6 +78,11 @@ test("the registry orders every section with orderByLevel", () => {
   ]) {
     assert.ok(registry.includes(call), call);
   }
+  assert.ok(
+    /hldConcepts: orderByLevel\(\s*hldConcepts,\s*\(\) => "",\s*\(item\) => hldConceptRank\(folderOf\(item\)\)\s*\)/.test(
+      registry
+    )
+  );
   assert.ok(
     /patterns: orderByLevel\(\s*patterns,\s*\(item\) => item\.patternCategory,\s*\(item\) => patternRank\(item\.fsPath\)\s*\)/.test(
       registry

@@ -7,7 +7,7 @@ import {
 } from "./learning-metadata";
 import { lessonLevel, projectLevel } from "./unit-levels";
 import { orderByLevel, orderExplicit } from "./unit-order";
-import { CASE_STUDY_ORDER, GENAI_CONCEPT_ORDER, PATTERN_ORDER } from "./prereq-order";
+import { CASE_STUDY_ORDER, GENAI_CONCEPT_ORDER, HLD_CONCEPT_ORDER, PATTERN_ORDER } from "./prereq-order";
 import { isDraftContent, type DraftFlag } from "./draft-detection";
 import {
   filterAllowedPortalSourcePath,
@@ -309,6 +309,11 @@ export function buildRegistry(): ContentRegistry {
     return rank;
   };
   const folderOf = (item: { fsPath: string }) => item.fsPath.split("/").pop() as string;
+  const hldConceptRank = (concept: string) => {
+    const rank = HLD_CONCEPT_ORDER.indexOf(concept);
+    if (rank < 0) throw new Error(`prereq-order: HLD concept "${concept}" is not in HLD_CONCEPT_ORDER`);
+    return rank;
+  };
 
   // Every list, sidebar and previous/next chain reads this order: easiest first.
   _cachedRegistry = {
@@ -319,7 +324,11 @@ export function buildRegistry(): ContentRegistry {
       (item) => patternRank(item.fsPath)
     ),
     lldProjects: orderByLevel(lldProjects),
-    hldConcepts: orderByLevel(hldConcepts),
+    hldConcepts: orderByLevel(
+      hldConcepts,
+      () => "",
+      (item) => hldConceptRank(folderOf(item))
+    ),
     hldProjects: orderByLevel(hldProjects),
     // Audit-supplied prerequisite order overrides the level order here (prereq-order.ts).
     genaiConcepts: orderExplicit(genaiConcepts, folderOf, GENAI_CONCEPT_ORDER),
