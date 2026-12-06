@@ -215,6 +215,12 @@ class ContinuousBatchingScheduler:
     def _inject(self) -> None:
         still_waiting = []
         for worker, request, retries in self._waiting:
+            if not worker.alive:
+                # The worker died while this request was queued: fail it over
+                # instead of running it on a dead worker (which never drained).
+                self.failed.append((worker, _Running(
+                    request=request, handle=None, retries=retries)))
+                continue
             running = self._running.setdefault(worker, [])
             if len(running) < self.max_batch_size:
                 try:
