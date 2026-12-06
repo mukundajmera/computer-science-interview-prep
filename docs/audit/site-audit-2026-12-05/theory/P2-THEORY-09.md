@@ -4,7 +4,7 @@
 - Round: Phase 2 (Instinct AI)
 - Date: 2026-12-06
 - Phase 1 report: `docs/audit/site-audit-2026-12-05/theory/P1-THEORY-09.md`
-- Live site reachable: yes. Fetched `/theory/security-and-auth/` on 2026-12-06; the page loads with the browser title "System Design Prep". All other evidence is from `main` source (commit 5cb1c550). Crawl counters such as `h1_count`, `level_badges_shown` and `overflow_390px` were not re-measured; the underlying mechanisms were confirmed in source where possible.
+- Live site reachable: yes. Fetched `/theory/security-and-auth/` on 2026-12-06; the page loads with the browser title "System Design Prep". All other evidence is from `main` source (commit f805d601). Crawl counters such as `h1_count`, `level_badges_shown` and `overflow_390px` were not re-measured; the underlying mechanisms were confirmed in source where possible.
 
 ## Finding check
 
@@ -14,7 +14,7 @@ Verdict tally: 8 CONFIRMED, 0 NOT SUPPORTED, 1 CANNOT TELL. 9 findings in all.
 |---|---|---|
 | P1-THEORY-09-F01 | CONFIRMED | All seven sources begin with their own H1 at line 1 (verified): encapsulation-abstraction.md `# Encapsulation & Abstraction`, solid-principles.md `# SOLID Principles`, and the five security-and-auth files (application-security..., authentication-sessions-and-jwts, authorization-rbac-abac-rebac, cryptography-tls-and-password-hashing, oauth2-and-oidc-protocols). `ContentArticlePage.tsx:66` renders a second H1 (verified; P1 cited 63-68). The trailing `#` in P1's H1 text is a crawl artifact of the heading anchor link, not source text (source lines checked contain no trailing `#`). |
 | P1-THEORY-09-F02 | CONFIRMED | Reading order is sorted filenames (`loader.ts:89-99`, `PrevNext.tsx:22-26`, verified). Directory listing verified: application-security < authentication < authorization < cryptography < oauth2, matching P1. `authentication-sessions-and-jwts.md:58-63` is the "Scale & Performance Tradeoffs" section (verified). |
-| P1-THEORY-09-F03 | CONFIRMED | `registry.ts:180` hard-codes "beginner" (verified). `solid-principles.md:7-9` starts the SRP walkthrough and `:618-620` is the Quick Reference Table (verified). |
+| P1-THEORY-09-F03 | CONFIRMED | `registry.ts:179` hard-codes "beginner" (verified). `solid-principles.md:7-9` starts the SRP walkthrough and `:618-620` is the Quick Reference Table (verified). |
 | P1-THEORY-09-F04 | CONFIRMED | Same registry default (verified). `application-security-and-threat-modeling.md:7-9` is "Threat Modeling Frameworks / STRIDE" and `:65-67` is "OWASP Top 10 Engineering Defenses" (verified). |
 | P1-THEORY-09-F05 | CONFIRMED | Same registry default (verified). `authentication-sessions-and-jwts.md:48-50` is "The Token Revocation Dilemma in Distributed Systems"; the file mentions 100k (one occurrence, verified). |
 | P1-THEORY-09-F06 | CONFIRMED | Same registry default (verified). `authorization-rbac-abac-rebac.md:89-91` is the ReBAC and Google Zanzibar section and `:168-170` lists the `Check` and `Expand` graph-traversal APIs (verified). |
