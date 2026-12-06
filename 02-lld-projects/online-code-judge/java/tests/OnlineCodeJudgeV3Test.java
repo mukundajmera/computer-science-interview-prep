@@ -166,17 +166,15 @@ public class OnlineCodeJudgeV3Test {
     }
 
     @Test
-    public void workerExceptionLeavesTheVerdictRunning() throws Exception {
-        // Pinned as current behavior: the worker swallows every exception, so
-        // a problem that breaks process (here null test cases) leaves the
-        // submission stuck at RUNNING, and the worker survives to judge the
-        // next submission.
+    public void workerExceptionMarksTheSubmissionRe() throws Exception {
+        // A problem that breaks process (here null test cases) used to leave the
+        // submission stuck at RUNNING. It now ends as RE, and the worker
+        // survives to judge the next submission (that part is a regression guard).
         OnlineCodeJudge judge = new OnlineCodeJudge(1);
         try {
             judge.addProblem(new OnlineCodeJudge.Problem("p_bad", null, 1000, 256000));
             judge.submit(new OnlineCodeJudge.Submission("s_bad", "u1", "p_bad", "PYTHON", "print('1 2')"));
-            Thread.sleep(500);
-            assertEquals(OnlineCodeJudge.Verdict.RUNNING, judge.getVerdict("s_bad"));
+            assertEquals(OnlineCodeJudge.Verdict.RE, waitVerdict(judge, "s_bad"));
             addProblem(judge);
             judge.submit(new OnlineCodeJudge.Submission("s_ok", "u1", "p1", "PYTHON", "print('1 2')"));
             assertEquals(OnlineCodeJudge.Verdict.AC, waitVerdict(judge, "s_ok"));

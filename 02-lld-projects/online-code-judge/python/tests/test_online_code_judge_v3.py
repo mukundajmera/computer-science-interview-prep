@@ -124,21 +124,52 @@ def test_v3_stop_drains_the_queue():
         assert wait_verdict(judge, sid) == module.Verdict.AC
 
 
-def test_v3_worker_exception_leaves_the_verdict_running():
-    # Pinned as current behavior: the worker swallows every exception, so a
-    # problem that breaks _process (here test_cases=None) leaves the
-    # submission stuck at RUNNING.
+def test_v3_worker_exception_marks_the_submission_re():
+    # A problem that breaks _process (here test_cases=None) used to leave the
+    # submission stuck at RUNNING. It now ends as RE, and the worker survives.
     module = load_v3()
     judge = module.OnlineCodeJudge(1)
     try:
         judge.add_problem(module.Problem("p_bad", None, 1000, 256000))
         judge.submit(module.Submission("s_bad", "u1", "p_bad", "PYTHON", "print('1 2')"))
-        time.sleep(0.5)
-        assert judge.get_verdict("s_bad") == module.Verdict.RUNNING
-        # The worker survives and judges the next submission.
+        assert wait_verdict(judge, "s_bad") == module.Verdict.RE
+        # Regression guard (passes on old code too): the worker survives and judges the next submission.
         add_problem(module, judge)
         judge.submit(module.Submission("s_ok", "u1", "p1", "PYTHON", "print('1 2')"))
         assert wait_verdict(judge, "s_ok") == module.Verdict.AC
+    finally:
+        judge.stop()
+
+
+def test_v3_runner_exception_marks_the_submission_re():
+    module = load_v3()
+    judge = module.OnlineCodeJudge(1)
+
+    class Boom:
+        def execute(self, code, input_str):
+            raise RuntimeError("sandbox crashed")
+
+    original = module.RunnerFactory.get_runner
+    module.RunnerFactory.get_runner = staticmethod(lambda language: Boom())
+    try:
+        add_problem(module, judge)
+        judge.submit(module.Submission("s1", "u1", "p1", "PYTHON", "print('1 2')"))
+        assert wait_verdict(judge, "s1") == module.Verdict.RE
+    finally:
+        module.RunnerFactory.get_runner = original
+        judge.stop()
+
+
+def test_v3_crashed_submission_is_marked_done_on_the_queue():
+    module = load_v3()
+    judge = module.OnlineCodeJudge(1)
+    try:
+        judge.add_problem(module.Problem("p_bad", None, 1000, 256000))
+        judge.submit(module.Submission("s_bad", "u1", "p_bad", "PYTHON", "x"))
+        deadline = time.time() + 5
+        while judge.submission_queue.unfinished_tasks and time.time() < deadline:
+            time.sleep(0.01)
+        assert judge.submission_queue.unfinished_tasks == 0
     finally:
         judge.stop()
 

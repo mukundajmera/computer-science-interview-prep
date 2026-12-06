@@ -97,12 +97,15 @@ class Worker(threading.Thread):
         while self.running or not self.judge.submission_queue.empty():
             try:
                 submission = self.judge.submission_queue.get(timeout=0.1)
-                self.judge._process(submission)
-                self.judge.submission_queue.task_done()
             except queue.Empty:
                 continue
-            except Exception as e:
-                pass
+            try:
+                self.judge._process(submission)
+            except Exception:
+                # A crash while judging must not leave the submission at RUNNING.
+                submission.update_verdict(Verdict.RE)
+            finally:
+                self.judge.submission_queue.task_done()
 
 class OnlineCodeJudge:
     def __init__(self, num_workers=2):
