@@ -266,16 +266,23 @@ class ContinuousBatchingScheduler:
         for worker in list(self._running.keys()):
             running = self._running[worker]
             still_running = []
+            finished = []
             for seq in running:
                 try:
                     token = worker.engine.decode_step(seq.handle)
                 except WorkerError:
+                    # Sequences already completed this step are done: only the
+                    # unfinished ones fail over, or they would complete twice.
+                    self._running[worker] = [
+                        s for s in running
+                        if all(s is not done for done in finished)]
                     self._kill_worker(worker)
                     still_running = []
                     break
                 if token is None:
                     worker.kv_pool.release(seq.request)
                     self.completed.append((worker, seq))
+                    finished.append(seq)
                 else:
                     seq.tokens.append(token)
                     still_running.append(seq)

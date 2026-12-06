@@ -220,5 +220,63 @@ class TestRunDoesNotHangWhenAWorkerDiesWithQueuedRequests(unittest.TestCase):
         self.assertEqual([1, 1, 1], [seq.retries for _, seq in completed])
 
 
+class TestCrashMidStepDoesNotDuplicateCompletions(unittest.TestCase):
+    """A crash after some sequences finished in the same step must fail only the unfinished ones."""
+
+    class MidStepCrashEngine(ip.ModelEngine):
+        def prefill(self, request):
+            return {"id": request.id}
+
+        def decode_step(self, handle):
+            if handle["id"] == "done":
+                return None  # EOS immediately
+            if handle["id"] == "boom":
+                raise ip.WorkerError("simulated crash")
+            return "tok"
+
+    def _setup(self, order):
+        scheduler = ip.ContinuousBatchingScheduler(max_batch_size=4)
+        worker = ip.Worker("gpu", self.MidStepCrashEngine())
+        for rid in order:
+            r = ip.InferenceRequest(id=rid, tenant_id="t", prompt="p %s" % rid, max_tokens=4)
+            worker.kv_pool.acquire(r)
+            scheduler.submit(worker, r)
+        return scheduler, worker
+
+    def test_finished_sequence_is_not_also_failed(self):
+        scheduler, worker = self._setup(["done", "boom"])
+        scheduler.step()
+        self.assertEqual(["done"], [s.request.id for _, s in scheduler.completed])
+        self.assertEqual(["boom"], [s.request.id for _, s in scheduler.failed])
+        self.assertFalse(worker.alive)
+
+    def test_sequences_decoded_before_the_crash_still_fail_with_the_worker(self):
+        # "ok" decoded a token before the crash; the worker died, so it fails over too.
+        scheduler, worker = self._setup(["done", "ok", "boom", "late"])
+        scheduler.step()
+        self.assertEqual(["done"], [s.request.id for _, s in scheduler.completed])
+        self.assertEqual(["ok", "boom", "late"],
+                         [s.request.id for _, s in scheduler.failed])
+
+    def test_crash_before_any_completion_fails_everything_once(self):
+        scheduler, worker = self._setup(["boom", "ok"])
+        scheduler.step()
+        self.assertEqual([], scheduler.completed)
+        self.assertEqual(["boom", "ok"], [s.request.id for _, s in scheduler.failed])
+
+    def test_finished_sequence_releases_its_kv_blocks_once(self):
+        scheduler, worker = self._setup(["done", "boom"])
+        done_key = worker.kv_pool._prefix_key(
+            ip.InferenceRequest(id="done", tenant_id="t", prompt="p done", max_tokens=4))
+        self.assertIn(done_key, worker.kv_pool._prefix_blocks)
+        scheduler.step()
+        self.assertNotIn(done_key, worker.kv_pool._prefix_blocks)
+
+    def test_dead_worker_has_no_running_sequences_left(self):
+        scheduler, worker = self._setup(["done", "boom"])
+        scheduler.step()
+        self.assertEqual(0, scheduler.pending_count())
+
+
 if __name__ == "__main__":
     unittest.main()
