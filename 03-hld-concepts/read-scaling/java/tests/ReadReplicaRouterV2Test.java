@@ -212,4 +212,32 @@ public class ReadReplicaRouterV2Test {
         router.setMockTime(-1);
         assertTrue(router.now() > 1000000000000L);
     }
+
+    private static void setRoundRobinCounter(ReadReplicaRouter router, int value) throws Exception {
+        java.lang.reflect.Field field = ReadReplicaRouter.class.getDeclaredField("rrIndex");
+        field.setAccessible(true);
+        ((java.util.concurrent.atomic.AtomicInteger) field.get(router)).set(value);
+    }
+
+    @Test
+    public void testRoundRobinCounterAtIntegerMinValueStillRoutes() throws Exception {
+        ReadReplicaRouter three = new ReadReplicaRouter(
+                "primary-db", Arrays.asList("replica-1", "replica-2", "replica-3"), 5000);
+        setRoundRobinCounter(three, Integer.MIN_VALUE);
+        // floorMod(MIN_VALUE, 3) = 1, then 2, then 0 (hand worked: 2^31 = 3 * 715827882 + 2).
+        assertEquals("replica-2", three.routeRead("user1"));
+        assertEquals("replica-3", three.routeRead("user1"));
+        assertEquals("replica-1", three.routeRead("user1"));
+    }
+
+    @Test
+    public void testRoundRobinCounterWrapsPastIntegerMaxValueWithoutFailing() throws Exception {
+        ReadReplicaRouter three = new ReadReplicaRouter(
+                "primary-db", Arrays.asList("replica-1", "replica-2", "replica-3"), 5000);
+        setRoundRobinCounter(three, Integer.MAX_VALUE);
+        // MAX_VALUE mod 3 = 1, and the wrapped counter MIN_VALUE also maps to 1.
+        assertEquals("replica-2", three.routeRead("user1"));
+        assertEquals("replica-2", three.routeRead("user1"));
+        assertEquals("replica-3", three.routeRead("user1"));
+    }
 }

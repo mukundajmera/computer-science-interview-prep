@@ -103,7 +103,7 @@ public class ReadReplicaRouter {
             return selected.getId();
         }
 
-        int index = Math.abs(rrIndex.getAndIncrement()) % eligible.size();
+        int index = Math.floorMod(rrIndex.getAndIncrement(), eligible.size());
         return eligible.get(index).getId();
     }
 
