@@ -4,7 +4,7 @@
 - Round: Phase 2 (Instinct AI)
 - Date: 2026-12-06
 - Phase 1 report: `docs/audit/site-audit-2026-12-05/reveal/P1-REVEAL-01.md`
-- Live site reachable: yes. Fetched `/reveal/quiz-answer/bfs-dfs/` on 2026-12-06; the page loads with the browser title "System Design Prep", corroborating F03. All other evidence is from `main` source (commit ba3952b7). Crawl counters such as `prev_next_links` and badge counts were not re-measured; the underlying mechanisms were confirmed in source.
+- Live site reachable: yes. Fetched `/reveal/quiz-answer/bfs-dfs/` on 2026-12-06; the page loads with the browser title "System Design Prep", corroborating F03. All other evidence is from `main` source (commit 85a092a0). Crawl counters such as `prev_next_links` and badge counts were not re-measured; the underlying mechanisms were confirmed in source.
 
 ## Finding check
 
