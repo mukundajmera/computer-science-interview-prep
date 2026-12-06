@@ -4,7 +4,7 @@
 - Round: Phase 2 (Instinct AI)
 - Date: 2026-12-06
 - Phase 1 report: `docs/audit/site-audit-2026-12-05/hld-concepts/P1-HLDCONCEPTS-03.md`
-- Live site reachable: yes. Fetched `/hld-concepts/dns/` on 2026-12-06; the page loads with the title "Dns". All other evidence is from `main` source (commit a29b1595) plus the live-link check described under F02. Crawl counters such as `h1_count`, `prev_next_links` and `level_badges_shown` were not re-measured; the underlying mechanisms were confirmed in source.
+- Live site reachable: yes. Fetched `/hld-concepts/dns/` on 2026-12-06; the page loads with the title "Dns". All other evidence is from `main` source (commit 13747417) plus the live-link check described under F02. Crawl counters such as `h1_count`, `prev_next_links` and `level_badges_shown` were not re-measured; the underlying mechanisms were confirmed in source.
 
 ## Finding check
 
