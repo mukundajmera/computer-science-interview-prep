@@ -100,9 +100,9 @@ Let:
 - $K$: Number of draft tokens (e.g., 4)
 
 Time for a standard step (1 token): $T_{target} = 20ms$
-Time for a speculative step (generating $\gamma$ tokens): $K 	imes T_{draft} + T_{target} = 4 	imes 2ms + 20ms = 28ms$
+Time for a speculative step (generating $\gamma$ tokens): $K \times T_{draft} + T_{target} = 4 \times 2ms + 20ms = 28ms$
 
-Speedup = $rac{\gamma 	imes 	ext{Standard Step Time}}{	ext{Speculative Step Time}} = rac{2.5 	imes 20}{28} pprox 1.78	imes$
+Speedup = $\frac{\gamma \times \text{Standard Step Time}}{\text{Speculative Step Time}} = \frac{2.5 \times 20}{28} \approx 1.78\times$
 
 With these numbers, speculative decoding provides a 1.78x speedup in tokens per second.
 

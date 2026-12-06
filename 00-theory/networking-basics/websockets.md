@@ -86,7 +86,7 @@ sequenceDiagram
 
 | Strategy | Mechanism | Latency | Server Resource Cost | Directionality |
 |:---|:---|:---|:---|:---|
-| **Short Polling** | Client repeatedly calls `GET /api` on a timer (e.g. 1s) | High ($O(	ext{interval})$) | Extremely high (thousands of idle HTTP handshakes) | Unidirectional |
+| **Short Polling** | Client repeatedly calls `GET /api` on a timer (e.g. 1s) | High ($O(\text{interval})$) | Extremely high (thousands of idle HTTP handshakes) | Unidirectional |
 | **Long Polling** | Server holds HTTP request open until data arrives or timeout | Moderate | High (thread/connection pool exhaustion) | Unidirectional |
 | **Server-Sent Events (SSE)**| Persistent HTTP connection streaming `text/event-stream` | Low | Moderate (HTTP/2 multiplexed) | **Server-to-client only** |
 | **WebSocket** | Persistent, lightweight full-duplex TCP framing | **Lowest** (sub-millisecond) | Low (minimal 2–10 byte frame overhead) | **Bidirectional** |
