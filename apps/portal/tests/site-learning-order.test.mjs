@@ -68,7 +68,6 @@ test("the registry orders every section with orderByLevel", () => {
   const registry = fs.readFileSync(path.join(portalRoot, "src/content/registry.ts"), "utf-8");
   for (const call of [
     "theory: orderByLevel(theory, (item) => item.topicArea)",
-    "patterns: orderByLevel(patterns, (item) => item.patternCategory)",
     "lldProjects: orderByLevel(lldProjects)",
     "hldConcepts: orderByLevel(hldConcepts)",
     "hldProjects: orderByLevel(hldProjects)",
@@ -80,6 +79,27 @@ test("the registry orders every section with orderByLevel", () => {
   ]) {
     assert.ok(registry.includes(call), call);
   }
+  assert.ok(
+    /patterns: orderByLevel\(\s*patterns,\s*\(item\) => item\.patternCategory,\s*\(item\) => patternRank\(item\.fsPath\)\s*\)/.test(
+      registry
+    )
+  );
+});
+
+test("orderByLevel breaks ties inside a level with the editorial rank, never across levels", () => {
+  const rank = { a: 3, b: 1, c: 2, d: 0 };
+  const out = orderByLevel(
+    [item("a", "beginner"), item("b", "intermediate"), item("c", "intermediate"), item("d", "advanced")],
+    undefined,
+    (entry) => rank[entry.id]
+  );
+  assert.deepEqual(ids(out), ["a", "b", "c", "d"]);
+  const tie = orderByLevel(
+    [item("x", "intermediate"), item("y", "intermediate"), item("z", "intermediate")],
+    undefined,
+    (entry) => ({ x: 1, y: 0, z: 1 })[entry.id]
+  );
+  assert.deepEqual(ids(tie), ["y", "x", "z"]);
 });
 
 // --- exported pages: every previous/next chain climbs in level ---------------

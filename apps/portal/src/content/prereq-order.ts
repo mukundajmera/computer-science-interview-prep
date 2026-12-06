@@ -98,3 +98,39 @@ export const FLASHCARD_DECK_ORDER: readonly string[] = [
   "behavioral-interviews",
   "salary-negotiation",
 ];
+
+/**
+ * Design patterns: learning order inside a level, per category. Levels still come
+ * first (unit-levels.ts); this list only orders pages that share a level.
+ * Creational and behavioral follow each category README's "Recommended Learning
+ * Order" (P1-PATTERNS-02-F09 points at the creational one). The structural README
+ * has none, so structural follows the Phase 1 to 4 sequence in
+ * 01-design-patterns/README.md. This is an editorial application of the audit's
+ * "use a deliberate learning sequence" findings (P1-PATTERNS-01-F03,
+ * P1-PATTERNS-03-F04), not an order the audit spells out.
+ */
+export const PATTERN_ORDER: readonly string[] = [
+  "creational/singleton",
+  "creational/factory-method",
+  "creational/builder",
+  "creational/prototype",
+  "creational/abstract-factory",
+  "structural/decorator",
+  "structural/adapter",
+  "structural/facade",
+  "structural/flyweight",
+  "structural/proxy",
+  "structural/bridge",
+  "structural/composite",
+  "behavioral/strategy",
+  "behavioral/observer",
+  "behavioral/command",
+  "behavioral/template-method",
+  "behavioral/state",
+  "behavioral/iterator",
+  "behavioral/chain-of-responsibility",
+  "behavioral/mediator",
+  "behavioral/memento",
+  "behavioral/visitor",
+  "behavioral/interpreter",
+];
