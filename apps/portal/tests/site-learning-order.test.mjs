@@ -72,11 +72,11 @@ test("the registry orders every section with orderByLevel", () => {
     "lldProjects: orderByLevel(lldProjects)",
     "hldConcepts: orderByLevel(hldConcepts)",
     "hldProjects: orderByLevel(hldProjects)",
-    "genaiConcepts: orderByLevel(genaiConcepts)",
+    "genaiConcepts: orderExplicit(genaiConcepts, folderOf, GENAI_CONCEPT_ORDER)",
     "genaiLLD: orderByLevel(genaiLLD)",
     "genaiHLD: orderByLevel(genaiHLD)",
     "codingTopics: orderByLevel(codingTopics)",
-    "caseStudies: orderByLevel(caseStudies)",
+    "caseStudies: orderExplicit(caseStudies, folderOf, CASE_STUDY_ORDER)",
   ]) {
     assert.ok(registry.includes(call), call);
   }
@@ -84,6 +84,7 @@ test("the registry orders every section with orderByLevel", () => {
 
 // --- exported pages: every previous/next chain climbs in level ---------------
 
+const PREREQ_ORDERED = ["/genai/concepts/", "/case-studies/"];
 const RANK = { beginner: 0, intermediate: 1, advanced: 2 };
 const BASE = "/computer-science-interview-prep";
 
@@ -144,6 +145,9 @@ test("on every exported page the previous link is not harder and the next link i
       const other = level.get(target);
       if (other === undefined) {
         bad.push(`${route} ${kind} ${target}: not a known page`);
+      } else if (PREREQ_ORDERED.some((prefix) => route.startsWith(prefix))) {
+        // Case studies and GenAI concepts follow the audit's explicit order, which
+        // is checked in site-prereq-order.test.mjs, not the level order.
       } else if (kind === "prev" ? RANK[other] > RANK[own] : RANK[other] < RANK[own]) {
         bad.push(`${route} (${own}) ${kind} ${target} (${other})`);
       }
