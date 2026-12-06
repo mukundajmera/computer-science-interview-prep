@@ -203,8 +203,8 @@ def test_primary_key_alone_gets_an_index():
     assert "v" not in db.tables["t"].indexes
 
 
-def test_join_matches_null_keys_to_null_keys_unlike_sql():
-    # Current behavior: None == None joins. SQL would never match NULL = NULL.
+def test_join_does_not_match_null_keys_to_null_keys_like_sql():
+    # SQL never matches NULL = NULL, so only the non-null keys (5 = 5) join.
     db = Database()
     db.create_table(Table("a", [Column("id", int, primary_key=True), Column("k", int)]))
     db.create_table(Table("b", [Column("id", int, primary_key=True), Column("k", int)]))
@@ -213,4 +213,27 @@ def test_join_matches_null_keys_to_null_keys_unlike_sql():
     db.insert("b", {"id": 10, "k": None})
     db.insert("b", {"id": 11, "k": 5})
     out = db.index_join("a", "b", "k", "k")
-    assert [(r["a.id"], r["b.id"]) for r in out] == [(1, 10), (2, 11)]
+    assert [(r["a.id"], r["b.id"]) for r in out] == [(2, 11)]
+
+
+def test_index_join_null_keys_match_nothing():
+    db = Database()
+    db.create_table(Table("o", [Column("id", int, primary_key=True), Column("uid", int)]))
+    db.create_table(Table("u", [Column("id", int, primary_key=True), Column("code", int)]))
+    for i, uid in [(1, 10), (2, None), (3, 99)]:
+        db.insert("o", {"id": i, "uid": uid})
+    for i, code in [(10, 1), (11, None), (12, None)]:
+        db.insert("u", {"id": i, "code": code})
+    # Hand-worked: only o.id 1 has a key (10) and it matches u.id 10; nulls on both sides match nothing.
+    assert [(r["o.id"], r["u.id"]) for r in db.index_join("o", "u", "uid", "id")] == [(1, 10)]
+    assert db.index_join("o", "u", "uid", "code") == []
+
+
+def test_index_join_non_null_keys_still_match_when_right_side_has_nulls():
+    db = Database()
+    db.create_table(Table("o", [Column("id", int, primary_key=True), Column("uid", int)]))
+    db.create_table(Table("u", [Column("id", int, primary_key=True), Column("code", int)]))
+    db.insert("o", {"id": 1, "uid": 7})
+    db.insert("u", {"id": 10, "code": 7})
+    db.insert("u", {"id": 11, "code": None})
+    assert [(r["o.id"], r["u.id"]) for r in db.index_join("o", "u", "uid", "code")] == [(1, 10)]

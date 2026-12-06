@@ -244,6 +244,9 @@ public class IndexedQueryEngine {
         t2.createIndex(rightCol);
         List<Map<String, Object>> out = new ArrayList<>();
         for (Map<String, Object> r1 : tables.get(left).select(null)) {
+            if (r1.get(leftCol) == null) {
+                continue; // SQL: NULL never equals NULL, so a null key matches nothing
+            }
             for (Map<String, Object> r2 : t2.selectEq(rightCol, r1.get(leftCol))) {
                 Map<String, Object> merged = new HashMap<>();
                 r1.forEach((k, v) -> merged.put(left + "." + k, v));
