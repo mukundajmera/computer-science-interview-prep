@@ -23,7 +23,8 @@ const sameSection = () => "";
  * Reading order for every registry section. Theory is grouped by topic area and
  * patterns by pattern category because those routes nest one folder per group;
  * every other section is a single flat list. Order is exactly the order the
- * registry already emits (sorted directories, then sorted files).
+ * registry emits: beginner pages first, then intermediate, then advanced, and
+ * folder-name order inside one level (see content/unit-order.ts).
  */
 function sectionLists(): SectionList[] {
   const registry = buildRegistry();
