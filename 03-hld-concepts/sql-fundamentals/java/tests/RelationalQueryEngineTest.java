@@ -153,4 +153,37 @@ public class RelationalQueryEngineTest {
             }
         }
     }
+
+    @Test
+    public void testUpdateCannotNullAPrimaryKey() {
+        RelationalQueryEngine db = new RelationalQueryEngine();
+        db.createTable(new RelationalQueryEngine.Table("users", Arrays.asList(
+            new RelationalQueryEngine.Column("id", Integer.class, true, true),
+            new RelationalQueryEngine.Column("status", String.class, false, false))));
+        Map<String, Object> u1 = new HashMap<>();
+        u1.put("id", 1); u1.put("status", "a");
+        db.insert("users", u1);
+        Map<String, Object> bad = new HashMap<>();
+        bad.put("id", null);
+        IllegalArgumentException e = assertThrows(IllegalArgumentException.class,
+            () -> db.update("users", r -> Integer.valueOf(1).equals(r.get("id")), bad));
+        assertEquals("Primary key 'id' cannot be null", e.getMessage());
+        assertEquals(1, db.select("users", null).get(0).get("id"));
+    }
+
+    @Test
+    public void testNonKeyUpdateStillWorksWithAPrimaryKey() {
+        RelationalQueryEngine db = new RelationalQueryEngine();
+        db.createTable(new RelationalQueryEngine.Table("users", Arrays.asList(
+            new RelationalQueryEngine.Column("id", Integer.class, true, true),
+            new RelationalQueryEngine.Column("status", String.class, false, false))));
+        Map<String, Object> u1 = new HashMap<>();
+        u1.put("id", 1); u1.put("status", "a");
+        db.insert("users", u1);
+        Map<String, Object> upd = new HashMap<>();
+        upd.put("status", null);
+        db.update("users", r -> Integer.valueOf(1).equals(r.get("id")), upd);
+        assertNull(db.select("users", null).get(0).get("status"));
+        assertEquals(1, db.select("users", null).get(0).get("id"));
+    }
 }

@@ -229,10 +229,12 @@ public class TransactionalEngineV3Test {
     }
 
     @Test
-    public void updateCanNullAPrimaryKeyLikeV1() {
+    public void updateCannotNullAPrimaryKey() {
         TransactionalEngine db = db(2);
-        db.update("acct", r -> Objects.equals(r.get("id"), 1), row("id", null));
-        assertNull(db.select("acct", null).get(1).get("id"));
+        IllegalArgumentException e = assertThrows(IllegalArgumentException.class,
+                () -> db.update("acct", r -> Objects.equals(r.get("id"), 1), row("id", null)));
+        assertEquals("Primary key 'id' cannot be null", e.getMessage());
+        assertEquals(1, db.select("acct", null).get(1).get("id"));
     }
 
     @Test
@@ -282,14 +284,18 @@ public class TransactionalEngineV3Test {
 
     @Test
     public void nullInOneUniqueColumnDoesNotSkipTheNextOne() {
-        TransactionalEngine db = db(0);
-        db.insert("acct", row("id", 0, "owner", "x"));
-        db.insert("acct", row("id", 1, "owner", "y"));
-        List<Map<String, Object>> before = db.select("acct", null);
+        TransactionalEngine db = new TransactionalEngine();
+        db.createTable(new TransactionalEngine.Table("t", Arrays.asList(
+                new TransactionalEngine.Column("id", Integer.class, true, true),
+                new TransactionalEngine.Column("a", String.class, false, true),
+                new TransactionalEngine.Column("b", String.class, false, true))));
+        db.insert("t", row("id", 0, "a", "p", "b", "x"));
+        db.insert("t", row("id", 1, "a", "q", "b", "y"));
+        List<Map<String, Object>> before = db.select("t", null);
         Exception e = assertThrows(IllegalArgumentException.class,
-                () -> db.update("acct", r -> id(r) == 0, row("id", null, "owner", "y")));
-        assertEquals("Unique constraint failed for column 'owner'", e.getMessage());
-        assertEquals(before, db.select("acct", null));
+                () -> db.update("t", r -> id(r) == 0, row("a", null, "b", "y")));
+        assertEquals("Unique constraint failed for column 'b'", e.getMessage());
+        assertEquals(before, db.select("t", null));
     }
 
     @Test

@@ -112,3 +112,21 @@ def test_inner_join_and_group_by():
             assert row["SUM(amount)"] == 350.0
         elif row["user_id"] == 2:
             assert row["SUM(amount)"] == 50.0
+
+
+def test_update_cannot_null_a_primary_key():
+    db = Database()
+    db.create_table(Table("users", [Column("id", int, primary_key=True), Column("status", str)]))
+    db.insert("users", {"id": 1, "status": "a"})
+    db.insert("users", {"id": 2, "status": "b"})
+    with pytest.raises(ValueError, match="Primary key 'id' cannot be null"):
+        db.update("users", lambda r: r["id"] == 1, {"id": None})
+    assert [r["id"] for r in db.select("users")] == [1, 2]
+
+
+def test_update_of_a_non_key_column_still_works_with_a_primary_key():
+    db = Database()
+    db.create_table(Table("users", [Column("id", int, primary_key=True), Column("status", str)]))
+    db.insert("users", {"id": 1, "status": "a"})
+    db.update("users", lambda r: r["id"] == 1, {"status": None})
+    assert db.select("users") == [{"id": 1, "status": None}]
