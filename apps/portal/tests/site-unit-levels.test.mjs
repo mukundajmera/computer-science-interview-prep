@@ -51,12 +51,85 @@ test("every LLD and HLD project page has an explicit level, and no key is stale"
   }
 });
 
+function theoryKeys() {
+  const root = path.join(repoRoot, "00-theory");
+  const keys = [];
+  for (const area of fs.readdirSync(root, { withFileTypes: true })) {
+    if (!area.isDirectory() || area.name.startsWith(".")) continue;
+    for (const file of fs.readdirSync(path.join(root, area.name))) {
+      if (file.endsWith(".md") && !file.startsWith(".")) {
+        keys.push(`${area.name}/${file.slice(0, -3)}`);
+      }
+    }
+  }
+  return keys.sort();
+}
+
+function patternKeys() {
+  const keys = [];
+  for (const category of ["creational", "structural", "behavioral"]) {
+    for (const name of projectFolders(`01-design-patterns/${category}`, false)) {
+      keys.push(`${category}/${name}`);
+    }
+  }
+  return keys.sort();
+}
+
+test("every theory article, design pattern and HLD concept has an explicit level, and no key is stale", () => {
+  assert.deepEqual(Object.keys(levels.THEORY_LEVELS).sort(), theoryKeys());
+  assert.deepEqual(Object.keys(levels.PATTERN_LEVELS).sort(), patternKeys());
+  assert.deepEqual(
+    Object.keys(levels.HLD_CONCEPT_LEVELS).sort(),
+    projectFolders("03-hld-concepts", false)
+  );
+  for (const map of [levels.THEORY_LEVELS, levels.PATTERN_LEVELS, levels.HLD_CONCEPT_LEVELS]) {
+    for (const [key, level] of Object.entries(map)) {
+      assert.ok(VALID.has(level), `${key}: ${level}`);
+    }
+  }
+});
+
+test("the snapshot pins every level in every table", () => {
+  const snapshot = JSON.parse(
+    fs.readFileSync(path.join(portalRoot, "tests/fixtures/unit-levels.snapshot.json"), "utf-8")
+  );
+  assert.deepEqual(Object.keys(snapshot).sort(), [
+    "hld",
+    "hldConcepts",
+    "lld",
+    "patterns",
+    "theory",
+  ]);
+  const total = Object.values(snapshot).reduce((n, table) => n + Object.keys(table).length, 0);
+  assert.equal(total, 61 + 53 + 77 + 23 + 64);
+  assert.deepEqual(levels.LLD_PROJECT_LEVELS, snapshot.lld);
+  assert.deepEqual(levels.HLD_PROJECT_LEVELS, snapshot.hld);
+  assert.deepEqual(levels.THEORY_LEVELS, snapshot.theory);
+  assert.deepEqual(levels.PATTERN_LEVELS, snapshot.patterns);
+  assert.deepEqual(levels.HLD_CONCEPT_LEVELS, snapshot.hldConcepts);
+});
+
+test("lesson levels come from the unit tables", () => {
+  assert.equal(levels.lessonLevel("theory", "big-data-structures/merkle-tree"), "advanced");
+  assert.equal(levels.lessonLevel("theory", "complexity-analysis/big-o-notation"), "intermediate");
+  assert.equal(levels.lessonLevel("pattern", "creational/abstract-factory"), "advanced");
+  assert.equal(levels.lessonLevel("pattern", "creational/singleton"), "intermediate");
+  assert.equal(levels.lessonLevel("hld-concept", "cdn"), "advanced");
+  assert.equal(levels.lessonLevel("hld-concept", "caching"), "intermediate");
+  assert.equal(levels.lessonLevel("theory", "no/such-article"), "intermediate");
+  assert.equal(levels.lessonLevel("pattern", "no/such"), "intermediate");
+  assert.equal(levels.lessonLevel("hld-concept", "no-such"), "intermediate");
+  const theory = new Set(Object.values(levels.THEORY_LEVELS));
+  assert.equal(theory.size, 3, "theory should use all three levels");
+});
+
 test("levels come from the audit proposals, not from the section", () => {
   assert.equal(levels.projectLevel("lld", "lru-cache"), "advanced");
   assert.equal(levels.projectLevel("lld", "parking-lot"), "intermediate");
   assert.equal(levels.projectLevel("lld", "chess-game"), "intermediate");
   assert.equal(levels.projectLevel("lld", "tic-tac-toe"), "intermediate");
   assert.equal(levels.projectLevel("lld", "connect-four"), "beginner");
+  assert.equal(levels.projectLevel("lld", "rideshare-matching-engine"), "advanced");
   assert.equal(levels.projectLevel("hld", "ride-sharing"), "advanced");
   assert.equal(levels.projectLevel("hld", "metrics-monitoring"), "advanced");
   assert.equal(levels.projectLevel("hld", "url-shortener"), "intermediate");
@@ -85,6 +158,9 @@ test("the registry takes project levels from the unit table", () => {
   const registry = fs.readFileSync(path.join(portalRoot, "src/content/registry.ts"), "utf-8");
   assert.doesNotMatch(registry, /const DIFFICULTY/);
   assert.doesNotMatch(registry, /getDifficulty/);
+  assert.match(registry, /difficulty: lessonLevel\("theory", `\$\{area\}\/\$\{slug\}`\)/);
+  assert.match(registry, /difficulty: lessonLevel\("pattern", `\$\{cat\}\/\$\{pat\}`\)/);
+  assert.match(registry, /difficulty: lessonLevel\("hld-concept", concept\)/);
   assert.match(registry, /difficulty: projectLevel\("lld", proj\)/);
   assert.match(registry, /difficulty: projectLevel\("hld", proj\)/);
 });
@@ -99,6 +175,9 @@ test("exported project pages show the level from the unit table", (t) => {
   for (const [section, map] of [
     ["lld", levels.LLD_PROJECT_LEVELS],
     ["hld", levels.HLD_PROJECT_LEVELS],
+    ["theory", levels.THEORY_LEVELS],
+    ["patterns", levels.PATTERN_LEVELS],
+    ["hld-concepts", levels.HLD_CONCEPT_LEVELS],
   ]) {
     for (const [folder, level] of Object.entries(map)) {
       const file = path.join(outDir, section, folder, "index.html");

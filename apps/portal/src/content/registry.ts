@@ -5,7 +5,7 @@ import {
   parseLearningFrontmatter,
   type LearningMetadata,
 } from "./learning-metadata";
-import { projectLevel } from "./unit-levels";
+import { lessonLevel, projectLevel } from "./unit-levels";
 import { isDraftContent, type DraftFlag } from "./draft-detection";
 import {
   filterAllowedPortalSourcePath,
@@ -66,7 +66,7 @@ export function buildRegistry(): ContentRegistry {
         id: `theory-${area}-${slug}`,
         title: slugToTitle(slug),
         category: "theory",
-        difficulty: "beginner",
+        difficulty: lessonLevel("theory", `${area}/${slug}`),
         href: `/theory/${area}/${slug}`,
         status: "complete",
         fsPath: `00-theory/${area}`,
@@ -89,7 +89,7 @@ export function buildRegistry(): ContentRegistry {
         title: slugToTitle(pat),
         category: "pattern",
         patternCategory: cat as "creational" | "structural" | "behavioral",
-        difficulty: "intermediate",
+        difficulty: lessonLevel("pattern", `${cat}/${pat}`),
         href: `/patterns/${cat}/${pat}`,
         status: "complete",
         fsPath: base,
@@ -137,7 +137,7 @@ export function buildRegistry(): ContentRegistry {
       id: `hld-concept-${concept}`,
       title: slugToTitle(concept),
       category: "hld-concept",
-      difficulty: "intermediate",
+      difficulty: lessonLevel("hld-concept", concept),
       href: `/hld-concepts/${concept}`,
       status: theory && interviewQA ? "complete" : "coming-soon",
       fsPath: base,

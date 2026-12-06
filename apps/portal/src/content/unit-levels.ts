@@ -1,11 +1,12 @@
 /**
- * Level of each LLD and HLD project page, keyed by project folder.
+ * Level of each lesson page, keyed by its folder (LLD, HLD, HLD concepts),
+ * "<area>/<article>" (theory) or "<category>/<pattern>" (design patterns).
  *
  * Levels follow docs/backlog/site-audit/LEVEL-RUBRIC.md and come from the
  * per-page level proposals in docs/audit/site-audit-2026-12-05/<section>/P1-*.md.
- * Projects the audit did not rate keep the level the portal showed before and are
- * marked "unrated". A project missing here falls back to "intermediate" and
- * fails tests/site-unit-levels.test.mjs.
+ * A folder missing here falls back to "intermediate" and fails
+ * tests/site-unit-levels.test.mjs. tests/fixtures/unit-levels.snapshot.json
+ * pins every value, so changing a level means editing both files on purpose.
  */
 import type { Difficulty } from "./types";
 
@@ -57,14 +58,14 @@ export const LLD_PROJECT_LEVELS: Readonly<Record<string, Difficulty>> = {
   "price-tracking-service": "advanced",
   "rate-limiter": "advanced",
   "restaurant-management": "intermediate",
-  "ride-sharing-system": "advanced", // unrated
-  "rideshare-matching-engine": "intermediate", // unrated
-  "snake-and-ladder": "beginner", // unrated
-  "social-post-search": "advanced", // unrated
-  splitwise: "advanced", // unrated
-  "stack-overflow": "advanced", // unrated
-  "task-planner": "intermediate", // unrated
-  "text-editor": "intermediate", // unrated
+  "ride-sharing-system": "advanced",
+  "rideshare-matching-engine": "advanced",
+  "snake-and-ladder": "beginner",
+  "social-post-search": "advanced",
+  splitwise: "advanced",
+  "stack-overflow": "advanced",
+  "task-planner": "intermediate",
+  "text-editor": "intermediate",
   "tic-tac-toe": "intermediate",
   "unix-vfs": "intermediate",
   "vending-machine": "intermediate",
@@ -129,6 +130,179 @@ export const HLD_PROJECT_LEVELS: Readonly<Record<string, Difficulty>> = {
   "web-crawler": "advanced",
 };
 
+export const THEORY_LEVELS: Readonly<Record<string, Difficulty>> = {
+  "big-data-structures/README": "intermediate",
+  "big-data-structures/merkle-tree": "advanced",
+  "big-data-structures/trie": "intermediate",
+  "cheat-sheets/complexity-reference": "beginner",
+  "cheat-sheets/design-tradeoffs": "intermediate",
+  "cheat-sheets/interview-followups": "intermediate",
+  "cheat-sheets/lld-patterns-guide": "intermediate",
+  "cheat-sheets/performance-numbers": "intermediate",
+  "complexity-analysis/big-o-notation": "intermediate",
+  "complexity-analysis/common-complexities": "intermediate",
+  "concurrency/deadlock-theory-and-coffman-conditions": "advanced",
+  "concurrency/lock-free-data-structures-and-aba": "advanced",
+  "concurrency/ring-buffers": "advanced",
+  "concurrency/synchronization-primitives-and-barriers": "advanced",
+  "data-structures/advanced-hash-tables": "advanced",
+  "data-structures/b-trees-and-b-plus-trees": "intermediate",
+  "data-structures/big-data-structures": "advanced",
+  "data-structures/inverted-indexes-and-roaring-bitmaps": "advanced",
+  "data-structures/ring-buffers-and-gorilla-compression": "advanced",
+  "data-structures/spatial-and-multidimensional-indexing": "intermediate",
+  "database-concepts/acid-properties": "beginner",
+  "database-concepts/aries-recovery-algorithm": "advanced",
+  "database-concepts/b-plus-tree-indexing-and-latch-crabbing": "advanced",
+  "database-concepts/change-data-capture": "advanced",
+  "database-concepts/columnar-storage": "intermediate",
+  "database-concepts/data-modeling": "intermediate",
+  "database-concepts/database-normalization-theory": "advanced",
+  "database-concepts/indexing": "intermediate",
+  "database-concepts/replication": "advanced",
+  "database-concepts/rum-conjecture": "intermediate",
+  "database-concepts/sharding": "advanced",
+  "database-concepts/sql-vs-nosql": "advanced",
+  "distributed-systems/atomic-commit-2pc-3pc": "advanced",
+  "distributed-systems/crdt-conflict-free-replicated-data-types": "intermediate",
+  "distributed-systems/crdt-foundations": "intermediate",
+  "distributed-systems/fallacies-of-distributed-computing": "beginner",
+  "distributed-systems/kafka-storage-internals": "intermediate",
+  "distributed-systems/logical-time-and-vector-clocks": "intermediate",
+  "distributed-systems/paxos-consensus-family": "intermediate",
+  "distributed-systems/paxos-consensus-variants": "advanced",
+  "distributed-systems/quorum-consistency-and-anti-entropy": "advanced",
+  "distributed-systems/raft-consensus-protocol": "advanced",
+  "distributed-systems/swim-gossip-protocol": "intermediate",
+  "distributed-systems/time-clocks-and-ordering": "advanced",
+  "distributed-systems/two-phase-and-three-phase-commit": "advanced",
+  "distributed-systems/wal-and-lsm-trees": "advanced",
+  "networking-basics/grpc": "intermediate",
+  "networking-basics/http-https": "intermediate",
+  "networking-basics/networking-essentials": "intermediate",
+  "networking-basics/rest-api-design": "intermediate",
+  "networking-basics/tcp-udp-and-congestion-control": "intermediate",
+  "networking-basics/websockets": "intermediate",
+  "oop-principles/composition-vs-inheritance": "intermediate",
+  "oop-principles/dry-kiss-yagni": "intermediate",
+  "oop-principles/encapsulation-abstraction": "beginner",
+  "oop-principles/solid-principles": "intermediate",
+  "security-and-auth/application-security-and-threat-modeling": "advanced",
+  "security-and-auth/authentication-sessions-and-jwts": "advanced",
+  "security-and-auth/authorization-rbac-abac-rebac": "advanced",
+  "security-and-auth/cryptography-tls-and-password-hashing": "intermediate",
+  "security-and-auth/oauth2-and-oidc-protocols": "intermediate",
+  "system-design-fundamentals/back-of-envelope": "beginner",
+  "system-design-fundamentals/byzantine-fault-tolerance": "advanced",
+  "system-design-fundamentals/cap-theorem": "advanced",
+  "system-design-fundamentals/client-server-architecture": "intermediate",
+  "system-design-fundamentals/concurrency-in-lld": "intermediate",
+  "system-design-fundamentals/concurrency-paradigms": "intermediate",
+  "system-design-fundamentals/distributed-snapshots-chandy-lamport": "advanced",
+  "system-design-fundamentals/flp-impossibility": "advanced",
+  "system-design-fundamentals/horizontal-vs-vertical-scaling": "intermediate",
+  "system-design-fundamentals/lambda-vs-kappa-architecture": "intermediate",
+  "system-design-fundamentals/memory-models-and-cache-coherence": "advanced",
+  "system-design-fundamentals/monolith-vs-microservices": "intermediate",
+  "system-design-fundamentals/pacelc-theorem": "advanced",
+  "system-design-fundamentals/stateless-vs-stateful": "intermediate",
+  "system-design-fundamentals/sync-vs-async": "intermediate",
+  "system-design-fundamentals/system-design-interview-delivery-framework": "intermediate",
+};
+
+export const PATTERN_LEVELS: Readonly<Record<string, Difficulty>> = {
+  "behavioral/chain-of-responsibility": "intermediate",
+  "behavioral/command": "intermediate",
+  "behavioral/interpreter": "intermediate",
+  "behavioral/iterator": "intermediate",
+  "behavioral/mediator": "intermediate",
+  "behavioral/memento": "intermediate",
+  "behavioral/observer": "intermediate",
+  "behavioral/state": "intermediate",
+  "behavioral/strategy": "intermediate",
+  "behavioral/template-method": "intermediate",
+  "behavioral/visitor": "intermediate",
+  "creational/abstract-factory": "advanced",
+  "creational/builder": "intermediate",
+  "creational/factory-method": "intermediate",
+  "creational/prototype": "intermediate",
+  "creational/singleton": "intermediate",
+  "structural/adapter": "intermediate",
+  "structural/bridge": "intermediate",
+  "structural/composite": "advanced",
+  "structural/decorator": "intermediate",
+  "structural/facade": "intermediate",
+  "structural/flyweight": "beginner",
+  "structural/proxy": "intermediate",
+};
+
+export const HLD_CONCEPT_LEVELS: Readonly<Record<string, Difficulty>> = {
+  "api-design": "intermediate",
+  "api-gateway": "advanced",
+  "cache-invalidation-patterns": "advanced",
+  caching: "intermediate",
+  "cap-theorem": "intermediate",
+  cassandra: "advanced",
+  cdn: "advanced",
+  "consistent-hashing": "intermediate",
+  "contention-control": "advanced",
+  "data-partitioning": "intermediate",
+  "database-isolation-levels": "intermediate",
+  "database-live-resharding": "advanced",
+  "database-replication": "advanced",
+  "database-sharding": "intermediate",
+  "distributed-consensus-raft": "advanced",
+  "distributed-coordination": "advanced",
+  "distributed-rate-limiting-scale": "advanced",
+  "distributed-transactions": "advanced",
+  "distributed-transactions-saga-outbox": "advanced",
+  "distributed-unique-id": "advanced",
+  dns: "intermediate",
+  dynamodb: "advanced",
+  elasticsearch: "advanced",
+  flink: "advanced",
+  idempotency: "intermediate",
+  kafka: "advanced",
+  "large-blob-handling": "intermediate",
+  "load-balancing": "intermediate",
+  "logical-clocks-truetime": "advanced",
+  "long-running-tasks": "intermediate",
+  "message-queue-evolution": "advanced",
+  "message-queues": "intermediate",
+  "microservice-security": "advanced",
+  "microservices-communication": "intermediate",
+  mlops: "advanced",
+  mongodb: "intermediate",
+  "monitoring-observability": "advanced",
+  "multi-region-active-active": "advanced",
+  mysql: "intermediate",
+  "network-protocol-evolution": "advanced",
+  "nosql-databases": "advanced",
+  "object-storage": "advanced",
+  observability: "intermediate",
+  "pacelc-theorem": "advanced",
+  "pattern-selection": "intermediate",
+  postgresql: "advanced",
+  "rate-limiting": "advanced",
+  "read-scaling": "advanced",
+  "real-time-updates": "intermediate",
+  redis: "advanced",
+  "relational-databases": "advanced",
+  resilience: "intermediate",
+  "resilience-patterns": "advanced",
+  "search-systems": "advanced",
+  "service-discovery": "intermediate",
+  "sql-fundamentals": "intermediate",
+  "sql-vs-nosql": "intermediate",
+  "storage-engine-internals": "intermediate",
+  "stream-processing": "intermediate",
+  "time-series-databases": "intermediate",
+  websockets: "intermediate",
+  "workflow-orchestration": "intermediate",
+  "write-scaling": "intermediate",
+  zookeeper: "intermediate",
+};
+
 /** Level for a project folder; "intermediate" when the folder is not listed. */
 export function projectLevel(
   section: "lld" | "hld",
@@ -136,4 +310,18 @@ export function projectLevel(
 ): Difficulty {
   const map = section === "lld" ? LLD_PROJECT_LEVELS : HLD_PROJECT_LEVELS;
   return map[folder] ?? "intermediate";
+}
+
+/** Level for a theory article, a design pattern or an HLD concept. */
+export function lessonLevel(
+  section: "theory" | "pattern" | "hld-concept",
+  key: string
+): Difficulty {
+  const map =
+    section === "theory"
+      ? THEORY_LEVELS
+      : section === "pattern"
+        ? PATTERN_LEVELS
+        : HLD_CONCEPT_LEVELS;
+  return map[key] ?? "intermediate";
 }
