@@ -17,6 +17,10 @@ public class InvertedIndexSearch {
     private final Map<Integer, Integer> docLengths = new HashMap<>();
 
     public void addDocument(int docId, String text) {
+        // Re-adding an existing docId replaces it: drop its old postings first.
+        if (documents.containsKey(docId)) {
+            removePostings(docId);
+        }
         documents.put(docId, text);
         List<String> tokens = tokenize(text);
         docLengths.put(docId, tokens.size());
@@ -30,6 +34,17 @@ public class InvertedIndexSearch {
             String term = entry.getKey();
             int count = entry.getValue();
             index.computeIfAbsent(term, k -> new HashMap<>()).put(docId, count);
+        }
+    }
+
+    private void removePostings(int docId) {
+        java.util.Iterator<Map.Entry<String, Map<Integer, Integer>>> it = index.entrySet().iterator();
+        while (it.hasNext()) {
+            Map<Integer, Integer> postings = it.next().getValue();
+            postings.remove(docId);
+            if (postings.isEmpty()) {
+                it.remove();
+            }
         }
     }
 

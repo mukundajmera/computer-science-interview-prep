@@ -83,4 +83,19 @@ public class InvertedIndexSearchTest {
         // Both terms "machine" and "learning" should have similar IDF.
         assertTrue(results.get(0).score > results.get(1).score);
     }
+
+    @Test
+    public void testReaddingDocumentDropsStalePostings() {
+        searchEngine.addDocument(1, "apple banana");
+        searchEngine.addDocument(2, "banana");
+        searchEngine.addDocument(1, "cherry");
+
+        assertTrue(searchEngine.search("apple", "OR").isEmpty());
+        List<InvertedIndexSearch.SearchResult> banana = searchEngine.search("banana", "OR");
+        assertEquals(1, banana.size());
+        assertEquals(2, (int) banana.get(0).docId);
+        // Hand-worked: ln(3/2) + 1 with tf 1/1.
+        assertEquals(1.4054651081081644, banana.get(0).score, 1e-12);
+        assertEquals(1, searchEngine.search("cherry", "OR").size());
+    }
 }
