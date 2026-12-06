@@ -1,4 +1,4 @@
-# Site audit 2026-12-05: Phase 1 summary and fix plan
+# Site audit 2026-12-05: Phase 1 summary, Phase 2 results and fix plan
 
 The live portal at https://mukundajmera.github.io/computer-science-interview-prep/ was audited page by page. This file ranks what Phase 1 found and proposes a fix plan. No fix has been applied. The owner approves the plan first, after Phase 2 (Instinct AI) re-checks the findings.
 
@@ -81,11 +81,43 @@ Ordered so that each step removes the most findings for the least change. Steps 
 
 After the fixes, run the crawl again (`evidence/` shows the measures to compare) and close each finding ID in its report.
 
-## Next step: Phase 2
-`PHASE-2-INSTINCT-PROMPTS.md` holds one prompt per task. Each Instinct run writes `<section>/P2-<task>.md` next to the Phase 1 report and marks every finding CONFIRMED, NOT SUPPORTED or CANNOT TELL. Update this summary with the Phase 2 verdicts before approving the fix plan.
+## Phase 2 results (Instinct AI, 6 Dec 2026)
+
+All 97 Phase 2 reports are on `main` (PRs #575 to #672, merged 6 Dec 2026 between 02:27 and 12:38 IST). Each sits next to its Phase 1 report as `<section>/P2-<task>.md`. Phase 2 changed no portal code or content. Verdicts are counted from each report's Finding check table.
+
+| Section | Reports | Confirmed | Confirmed on cause only | Not supported | Cannot tell | New findings |
+|---|---:|---:|---:|---:|---:|---:|
+| `case-studies/` | 3 | 51 | 4 | 1 | 3 | 3 |
+| `coding/` | 4 | 93 | 0 | 0 | 0 | 1 |
+| `core/` | 1 | 18 | 2 | 0 | 0 | 2 |
+| `cross-cutting/` | 7 | 64 | 0 | 0 | 2 | 3 |
+| `flashcards/` | 3 | 38 | 2 | 0 | 0 | 0 |
+| `genai/` | 7 | 117 | 0 | 1 | 3 | 3 |
+| `hld/` | 7 | 85 | 0 | 0 | 4 | 5 |
+| `hld-concepts/` | 9 | 79 | 0 | 0 | 3 | 1 |
+| `interview/` | 8 | 74 | 0 | 0 | 0 | 0 |
+| `lld/` | 8 | 70 | 0 | 0 | 2 | 6 |
+| `patterns/` | 4 | 23 | 0 | 0 | 0 | 0 |
+| `quizzes/` | 5 | 32 | 0 | 0 | 0 | 0 |
+| `resources/` | 6 | 40 | 0 | 0 | 1 | 1 |
+| `reveal/` | 13 | 90 | 0 | 0 | 0 | 0 |
+| `theory/` | 12 | 115 | 0 | 0 | 1 | 1 |
+| **All** | **97** | **989** | **8** | **2** | **19** | **26** |
+
+The Phase 2 tables hold 1018 Phase 1 finding rows. `FINDINGS-INDEX.csv` and the Phase 1 counts above list 1,017: `P1-GENAI-03-F23` is in `genai/P1-GENAI-03.md` and `P2-GENAI-03.md` but not in the index file. Phase 2 did not edit the index.
+
+**Not supported (2):** `P1-CASESTUDIES-02-F10`, `P1-GENAI-03-F11`. In both, the cited fact held in part and the report explains the difference.
+
+**Cannot tell (19):** `P1-CASESTUDIES-01-F07`, `P1-CASESTUDIES-03-F05`, `P1-CASESTUDIES-03-F07`, `P1-X06-F02`, `P1-X06-F03`, `P1-GENAI-06-F10`, `P1-GENAI-06-F11`, `P1-GENAI-06-F12`, `P1-HLDCONCEPTS-04-F17`, `P1-HLDCONCEPTS-05-F04`, `P1-HLDCONCEPTS-06-F04`, `P1-HLD-03-F18`, `P1-HLD-03-F19`, `P1-HLD-05-F08`, `P1-HLD-06-F09`, `P1-LLD-05-F19`, `P1-LLD-06-F02`, `P1-RESOURCES-04-F08`, `P1-THEORY-09-F09`. These are mobile-viewport overflow, diagram render timing and similar checks that need a real browser or a timed run. They are neither cleared nor failed.
+
+**New Phase 2 findings:** 26 across the sections above, listed in each report's New findings table.
+
+**Still open for the owner:** the fix plan above is not applied; `flashcards/AGENTS.md` line 7 (question-only rule) conflicts with the flashcard fixes and needs an owner decision; PRs #540, #541 and #542 (Phase 1 findings for resources-01, patterns-01 and quizzes-01) are open and were left alone.
+
+**Reviewer notes carried forward:** crawl-only checks (mobile overflow, Mermaid timing, 403 external links in a real browser) were not reproduced; Level comparison rows are mostly "No contradiction found" with Phase 2 levels not re-derived.
 
 ## Not checked
 - Real phone devices, dark theme, colour contrast and slow networks. The crawl used desktop Chromium at two widths.
 - Screenshots. None were taken, to keep the repository small.
 - Blocked (403 or 429) external links in a real browser.
-- Round B by a second CLI on the same task. Phase 2 (Instinct AI) replaces it.
+- Round B by a second CLI on the same task. Phase 2 (Instinct AI) replaced it; its own limits are in the results section above.
