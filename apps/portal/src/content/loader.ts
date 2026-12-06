@@ -149,9 +149,19 @@ function plainWords(value: string): string[] {
 export function looksLikeCurrencyProse(value: string): boolean {
   // "$___/$___": a blank placeholder between two prices has nothing to typeset.
   if (!/[A-Za-z0-9\\]/.test(value)) return true;
+  // Digit-led: a price list unless it has equation content (a TeX command,
+  // ^ _ { }, or an operator between two operands).
+  if (/^\s*[0-9]/.test(value)) {
+    // An unfinished expression ("100 / 4 = " before a price) is prose.
+    if (/[=+*/<>-]\s*$/.test(value)) return true;
+    const equationLike =
+      /\\[A-Za-z]+|[\^_{}]/.test(value) ||
+      (plainWords(value).length === 0 &&
+        /[0-9A-Za-z)]\s*[=+*/<>\u00d7\u2264\u2265-]\s*[0-9A-Za-z(\\]/.test(value));
+    return !equationLike;
+  }
   const words = plainWords(value);
   if (words.length === 0) return false;
-  if (/^\s*[0-9]/.test(value)) return true;
   return /[A-Za-z]{3,}\s+[A-Za-z]{3,}/.test(
     value.replace(/\\text(?:bf|it|rm|sf|tt)?\{[^}]*\}/g, " ").replace(/\\[A-Za-z]+/g, " ")
   );

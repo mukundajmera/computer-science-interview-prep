@@ -56,6 +56,10 @@ test("prices between two dollar signs stay text", async () => {
     "A $50 vehicle booked for 3 days, then a $12 fee.",
     "| Cost per 1K tokens | $___/$___ | pricing |",
     "Withdraw $270 today and $1,000 tomorrow.",
+    "(denominations: $100, $50, $20, $10)",
+    "costs $5, $10 or $20 each",
+    "Total of $495.00 is $450 plus $45 tax",
+    "| EQUAL | Divide equally | $100 / 4 = $25 each |",
   ]) {
     const { html } = await renderMarkdown(md);
     assert.doesNotMatch(html, /class="katex"/, md);
@@ -71,6 +75,10 @@ test("currency guard keeps equations and flags prose", () => {
     "2^{16} = 65,536",
     "\\alpha \\to 1",
     "x",
+    "512^2 = 262,144",
+    "10 \\times 10,100 = 101,000",
+    "2f + 1",
+    "0 \\le \\varepsilon \\le 1",
   ]) {
     assert.equal(looksLikeCurrencyProse(eq), false, eq);
   }
@@ -81,6 +89,13 @@ test("currency guard keeps equations and flags prose", () => {
     "0.012/GB. Lower storage cost, but incurs a data retrieval fee (",
     "1 coins. A user inserts ",
     "Google and Apple prices ",
+    "100, ",
+    "50, ",
+    "495.00 is ",
+    "5, ",
+    "100 / 4 = ",
+    "5 + ",
+    "10 - ",
   ]) {
     assert.equal(looksLikeCurrencyProse(prose), true, prose);
   }
