@@ -182,15 +182,18 @@ class CachingMiddleware extends Middleware {
             return next.handle(request);
         }
         
-        String cacheKey = request.getPath();
+        // The key includes the credential, so a response cached for one caller is
+        // never served to another (or to an anonymous request).
+        String authorization = request.getHeader("Authorization");
+        String cacheKey = request.getPath() + "\n" + (authorization == null ? "" : authorization);
         if (cache.containsKey(cacheKey)) {
-            System.out.println("[CACHE] Hit: " + cacheKey);
+            System.out.println("[CACHE] Hit: " + request.getPath());
             HttpResponse cached = cache.get(cacheKey);
             cached.setHeader("X-Cache", "HIT");
             return cached;
         }
         
-        System.out.println("[CACHE] Miss: " + cacheKey);
+        System.out.println("[CACHE] Miss: " + request.getPath());
         HttpResponse response = next.handle(request);
         
         if (response.getStatusCode() == 200) {

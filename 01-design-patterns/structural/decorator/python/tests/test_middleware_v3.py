@@ -97,12 +97,76 @@ def test_full_stack_authenticated_request_succeeds():
     assert response.status_code == 200 and "Welcome" in response.body
 
 
-def test_full_stack_caches_before_authentication():
-    # Pinned as current behavior: the cache sits outside the auth middleware, so a
-    # response cached for an authenticated caller is served to an unauthenticated one.
+def test_full_stack_does_not_serve_a_cached_authenticated_response_to_anonymous():
+    # Old code: the cache sat outside auth and keyed by path only, so the second
+    # (anonymous) request got the first caller's 200 as a HIT.
     handler = mw.create_middleware_stack(mw.ApplicationHandler())
     first = handler.handle(request("/api/protected", token="valid-token-123", ip="9.9.9.9"))
     second = handler.handle(request("/api/protected", ip="8.8.8.8"))
     assert first.status_code == 200
-    assert second.status_code == 200
-    assert second.headers["X-Cache"] == "HIT"
+    assert second.status_code == 401
+    assert second.body == '{"error": "Unauthorized"}'
+    assert second.headers["X-Cache"] == "MISS"
+
+
+def test_full_stack_does_not_serve_one_callers_cache_to_another_token():
+    handler = mw.create_middleware_stack(mw.ApplicationHandler())
+    first = handler.handle(request("/api/protected", token="valid-token-123", ip="1.1.1.1"))
+    other = handler.handle(request("/api/protected", token="admin-token-456", ip="2.2.2.2"))
+    bad = handler.handle(request("/api/protected", token="wrong", ip="3.3.3.3"))
+    assert first.headers["X-Cache"] == "MISS"
+    assert other.headers["X-Cache"] == "MISS"
+    assert bad.status_code == 401 and bad.headers["X-Cache"] == "MISS"
+    # Tokens are case-sensitive, so the key must be too.
+    cased = handler.handle(request("/api/protected", token="VALID-TOKEN-123", ip="3.3.3.4"))
+    assert cased.status_code == 401 and cased.headers["X-Cache"] == "MISS"
+
+
+def test_full_stack_still_caches_for_the_same_credential_and_for_anonymous_public_paths():
+    # Regression guard: passes on old code too.
+    handler = mw.create_middleware_stack(mw.ApplicationHandler())
+    assert handler.handle(request("/api/protected", token="valid-token-123", ip="1.1.1.1")).headers["X-Cache"] == "MISS"
+    assert handler.handle(request("/api/protected", token="valid-token-123", ip="1.1.1.1")).headers["X-Cache"] == "HIT"
+    assert handler.handle(request("/api/users", ip="4.4.4.4")).headers["X-Cache"] == "MISS"
+    assert handler.handle(request("/api/users", ip="4.4.4.4")).headers["X-Cache"] == "HIT"
+
+
+def test_cache_key_separates_credentials_on_the_caching_middleware_alone():
+    handler = mw.CachingMiddleware(mw.ApplicationHandler())
+    assert handler.handle(request("/api/users", token="valid-token-123")).headers["X-Cache"] == "MISS"
+    assert handler.handle(request("/api/users")).headers["X-Cache"] == "MISS"
+    assert handler.handle(request("/api/users", token="valid-token-123")).headers["X-Cache"] == "HIT"
+    assert handler.handle(request("/api/users")).headers["X-Cache"] == "HIT"
+
+
+class _EchoHandler(mw.RequestHandler):
+    """Answers 200 for any path and counts calls."""
+
+    def __init__(self):
+        self.calls = 0
+
+    def handle(self, req):
+        self.calls += 1
+        return mw.HttpResponse(body="n=%d" % self.calls)
+
+
+def test_cache_key_uses_the_path_and_the_whole_credential_without_ambiguity():
+    echo = _EchoHandler()
+    handler = mw.CachingMiddleware(echo)
+    # Different paths, same credential: separate entries.
+    handler.handle(request("/a", token="same"))
+    assert handler.handle(request("/b", token="same")).headers["X-Cache"] == "MISS"
+    # Credentials that differ only after the tenth character: separate entries.
+    handler.handle(request("/a", token="aaaaaaaaaaaa1"))
+    assert handler.handle(request("/a", token="aaaaaaaaaaaa2")).headers["X-Cache"] == "MISS"
+    # ... or only in the middle, or only at the start.
+    handler.handle(request("/a", token="aaaaa1aaaaaaaa"))
+    assert handler.handle(request("/a", token="aaaaa2aaaaaaaa")).headers["X-Cache"] == "MISS"
+    handler.handle(request("/a", token="1zzzzzzzzzzzzz"))
+    assert handler.handle(request("/a", token="2zzzzzzzzzzzzz")).headers["X-Cache"] == "MISS"
+    # Path and credential cannot be re-split: "/p" + "Bearer q" is not "/pBearer" + " q".
+    one = request("/p", token="q")
+    two = mw.HttpRequest("GET", "/pBearer")
+    two.headers["Authorization"] = " q"
+    handler.handle(one)
+    assert handler.handle(two).headers["X-Cache"] == "MISS"

@@ -140,14 +140,16 @@ class CachingMiddleware(Middleware):
         if request.method != "GET":
             return self._next.handle(request)
         
-        cache_key = request.path
+        # The key includes the credential, so a response cached for one caller is
+        # never served to another (or to an anonymous request).
+        cache_key = request.path + "\n" + (request.get_header("Authorization") or "")
         if cache_key in self._cache:
-            print(f"[CACHE] Hit: {cache_key}")
+            print(f"[CACHE] Hit: {request.path}")
             cached = self._cache[cache_key]
             cached.set_header("X-Cache", "HIT")
             return cached
         
-        print(f"[CACHE] Miss: {cache_key}")
+        print(f"[CACHE] Miss: {request.path}")
         response = self._next.handle(request)
         
         if response.status_code == 200:
