@@ -15,7 +15,7 @@
 - **Recommendation calls:** often exceed watch starts (home refresh + watch-next).
 - **Raw Video Ingest Storage:** 1M uploads/day * 500 MB avg raw video = 500 TB/day = 182.5 PB/year.
 - **Transcoding Storage Expansion:** Each video encoded into 5 ABR (Adaptive Bitrate) profiles (1080p, 720p, 480p, 360p, 240p) with H.264/AV1. The transcoded profiles total ~1.25x the raw size (625 TB/day transcoded = 228 PB/year); total storage = 1.125 PB/day.
-- **CDN Egress Bandwidth:** 100M daily views * 15 minutes avg watch * 5 Mbps average bitrate = 45 Petabits/day = ~520 Gbps average egress bandwidth, with 2x peak = 1.04 Terabits/sec egress bandwidth.
+- **CDN Egress Bandwidth:** 100M daily views * 15 minutes avg watch * 5 Mbps average bitrate = 450 Petabits/day = ~5.2 Tbps average egress bandwidth, with 2x peak = 10.4 Terabits/sec egress bandwidth.
 - **CDN Edge Cache:** Cache storage at CDN edge PoPs (top 10% popular videos = 90% traffic).
 - Egress and transcoding dominate cost; ranking dominates tail latency budget.
 
