@@ -228,6 +228,16 @@ def _reject_unscopable(masked: str) -> None:
         raise SafetyError("query parameters are not allowed")
     if len(_SELECT_RE.findall(masked)) != 1:
         raise SafetyError("only a single SELECT is allowed")
+    depth = 0
+    for char in masked:
+        if char == "(":
+            depth += 1
+        elif char == ")":
+            depth -= 1
+            if depth < 0:
+                break
+    if depth != 0:
+        raise SafetyError("unbalanced parentheses")
 
 
 def _top_level_positions(masked: str) -> Tuple[Optional[int], Optional[int]]:
