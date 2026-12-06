@@ -6,7 +6,8 @@ import {
   type LearningMetadata,
 } from "./learning-metadata";
 import { lessonLevel, projectLevel } from "./unit-levels";
-import { orderByLevel } from "./unit-order";
+import { orderByLevel, orderExplicit } from "./unit-order";
+import { CASE_STUDY_ORDER, GENAI_CONCEPT_ORDER } from "./prereq-order";
 import { isDraftContent, type DraftFlag } from "./draft-detection";
 import {
   filterAllowedPortalSourcePath,
@@ -301,6 +302,8 @@ export function buildRegistry(): ContentRegistry {
   _cachedDraftHrefs = draftHrefs;
   console.log(`[registry] draft pages (kept out of search): ${draftHrefs.size}`);
 
+  const folderOf = (item: { fsPath: string }) => item.fsPath.split("/").pop() as string;
+
   // Every list, sidebar and previous/next chain reads this order: easiest first.
   _cachedRegistry = {
     theory: orderByLevel(theory, (item) => item.topicArea),
@@ -308,11 +311,12 @@ export function buildRegistry(): ContentRegistry {
     lldProjects: orderByLevel(lldProjects),
     hldConcepts: orderByLevel(hldConcepts),
     hldProjects: orderByLevel(hldProjects),
-    genaiConcepts: orderByLevel(genaiConcepts),
+    // Audit-supplied prerequisite order overrides the level order here (prereq-order.ts).
+    genaiConcepts: orderExplicit(genaiConcepts, folderOf, GENAI_CONCEPT_ORDER),
     genaiLLD: orderByLevel(genaiLLD),
     genaiHLD: orderByLevel(genaiHLD),
     codingTopics: orderByLevel(codingTopics),
-    caseStudies: orderByLevel(caseStudies),
+    caseStudies: orderExplicit(caseStudies, folderOf, CASE_STUDY_ORDER),
   };
 
   return _cachedRegistry;

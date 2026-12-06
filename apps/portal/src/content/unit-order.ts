@@ -41,3 +41,26 @@ export function orderByLevel<T extends { difficulty: Difficulty }>(
   }
   return ordered;
 }
+
+/**
+ * Explicit prerequisite order for one section. Keys named in `order` come first,
+ * in that order. Keys not named keep their incoming order after them. A key that
+ * is named but absent from `items` is an error, so a renamed folder cannot
+ * silently drop out of the list.
+ */
+export function orderExplicit<T>(
+  items: readonly T[],
+  keyOf: (item: T) => string,
+  order: readonly string[]
+): T[] {
+  const present = new Set(items.map(keyOf));
+  for (const key of order) {
+    if (!present.has(key)) throw new Error(`unit-order: "${key}" is not in this section`);
+  }
+  if (new Set(order).size !== order.length) throw new Error("unit-order: duplicate key in order");
+  const rank = new Map(order.map((key, index) => [key, index] as const));
+  const named = items
+    .filter((item) => rank.has(keyOf(item)))
+    .sort((a, b) => (rank.get(keyOf(a)) as number) - (rank.get(keyOf(b)) as number));
+  return [...named, ...items.filter((item) => !rank.has(keyOf(item)))];
+}

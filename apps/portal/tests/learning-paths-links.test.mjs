@@ -21,6 +21,7 @@ const MODULES = {
   "draft-detection.mjs": "src/content/draft-detection.ts",
   "unit-levels.mjs": "src/content/unit-levels.ts",
   "unit-order.mjs": "src/content/unit-order.ts",
+  "prereq-order.mjs": "src/content/prereq-order.ts",
   "loader.mjs": "src/content/loader.ts",
   "registry.mjs": "src/content/registry.ts",
   "route-manifest.mjs": "src/content/route-manifest.ts",
@@ -42,6 +43,7 @@ const SPECIFIER_MAP = [
   ["from \"./draft-detection\"", 'from "./draft-detection.mjs"'],
   ["from \"./unit-levels\"", 'from "./unit-levels.mjs"'],
   ["from \"./unit-order\"", 'from "./unit-order.mjs"'],
+  ["from \"./prereq-order\"", 'from "./prereq-order.mjs"'],
 ];
 
 function buildModules() {
