@@ -1,5 +1,6 @@
 /**
- * Level of each lesson page, keyed by its folder (LLD, HLD, HLD concepts),
+ * Level of each lesson page, keyed by its folder (LLD, HLD, HLD concepts, GenAI,
+ * coding topics, case studies),
  * "<area>/<article>" (theory) or "<category>/<pattern>" (design patterns).
  *
  * Levels follow docs/backlog/site-audit/LEVEL-RUBRIC.md and come from the
@@ -303,6 +304,120 @@ export const HLD_CONCEPT_LEVELS: Readonly<Record<string, Difficulty>> = {
   zookeeper: "intermediate",
 };
 
+export const GENAI_CONCEPT_LEVELS: Readonly<Record<string, Difficulty>> = {
+  "agents-mcp-memory": "advanced",
+  "attention-variants-gqa-mqa": "intermediate",
+  "dpo-preference-optimization": "advanced",
+  "fine-tuning-and-adaptation": "advanced",
+  "genai-design-patterns": "intermediate",
+  "inference-serving": "advanced",
+  "llm-evaluation": "intermediate",
+  "llm-system-design": "advanced",
+  "llmops-observability": "advanced",
+  "ml-generalization": "intermediate",
+  "model-adaptation-lora": "advanced",
+  "model-routing-orchestration": "intermediate",
+  "prompting-tools-agents": "intermediate",
+  "rag-architecture": "advanced",
+  "rope-positional-embedding": "advanced",
+  "safety-eval": "advanced",
+  "safety-governance": "intermediate",
+  "streaming-kv-cache": "advanced",
+  "token-cost-latency": "intermediate",
+  "vector-databases": "intermediate",
+};
+
+export const GENAI_LLD_LEVELS: Readonly<Record<string, Difficulty>> = {
+  "ai-safety-guardrails": "intermediate",
+  "chunker-metadata-indexer": "intermediate",
+  "context-window-manager": "intermediate",
+  "conversation-memory-store": "intermediate",
+  "embedding-service": "intermediate",
+  "evaluation-harness": "intermediate",
+  "llm-request-orchestrator": "intermediate",
+  "multi-agent-orchestrator": "intermediate",
+  "prompt-builder": "intermediate",
+  "retriever-ranker": "intermediate",
+  "safety-filter-policy-engine": "intermediate",
+  "semantic-embedding-cache": "advanced",
+  "speculative-decoding-cache": "advanced",
+  "streaming-token-aggregator": "advanced",
+  "token-streaming-server": "advanced",
+  "tool-router": "intermediate",
+  "vector-store-inverted-index": "advanced",
+};
+
+export const GENAI_HLD_LEVELS: Readonly<Record<string, Difficulty>> = {
+  "agentic-workflow-orchestrator": "advanced",
+  "ai-coding-copilot": "advanced",
+  "ai-search-engine": "advanced",
+  "document-qa-rag": "advanced",
+  "fine-tuning-pipeline": "intermediate",
+  "inference-serving-platform": "advanced",
+  "llm-eval-benchmark-platform": "advanced",
+  "llm-evaluation-safety-platform": "advanced",
+  "llm-inference-serving-engine": "advanced",
+  "llm-safety-eval-platform": "advanced",
+  "multi-tenant-chat-assistant": "advanced",
+  "multi-tenant-enterprise-rag": "advanced",
+  "recommendation-feature-store": "intermediate",
+  "semantic-retrieval-platform": "advanced",
+  "text-to-sql-assistant": "intermediate",
+  "voice-assistant": "advanced",
+};
+
+export const CODING_TOPIC_LEVELS: Readonly<Record<string, Difficulty>> = {
+  "01-two-pointers": "beginner",
+  "02-sliding-window": "intermediate",
+  "03-intervals": "beginner",
+  "04-stacks": "beginner",
+  "05-linked-list": "beginner",
+  "06-binary-search": "beginner",
+  "07-heap": "beginner",
+  "08-dfs": "beginner",
+  "09-bfs": "intermediate",
+  "10-backtracking": "intermediate",
+  "11-graphs": "intermediate",
+  "12-dynamic-programming": "intermediate",
+  "13-greedy": "intermediate",
+  "14-trie": "intermediate",
+  "15-prefix-sum": "beginner",
+  "16-matrices": "beginner",
+  "17-union-find": "intermediate",
+  backtracking: "intermediate",
+  "bfs-dfs": "intermediate",
+  "binary-search": "intermediate",
+  "dynamic-programming": "intermediate",
+  greedy: "intermediate",
+  "heap-priority-queue": "intermediate",
+  "sliding-window": "intermediate",
+  trie: "intermediate",
+  "two-pointers": "beginner",
+  "union-find": "intermediate",
+};
+
+export const CASE_STUDY_LEVELS: Readonly<Record<string, Difficulty>> = {
+  "airbnb-search": "advanced",
+  "amazon-orders": "advanced",
+  "chatgpt-inference": "advanced",
+  diagrams: "advanced",
+  "discord-messaging-storage": "advanced",
+  "github-copilot": "advanced",
+  "google-spanner-truetime": "advanced",
+  "instagram-feed": "advanced",
+  "linkedin-feed": "advanced",
+  "meta-memcache-tao": "advanced",
+  "netflix-streaming": "advanced",
+  "shopify-flash-sale": "advanced",
+  "snowflake-data-warehouse": "advanced",
+  "spotify-streaming": "advanced",
+  "stripe-ledger-engine": "advanced",
+  "twitter-timeline": "advanced",
+  "uber-realtime": "advanced",
+  "whatsapp-messaging": "advanced",
+  "youtube-video": "advanced",
+};
+
 /** Level for a project folder; "intermediate" when the folder is not listed. */
 export function projectLevel(
   section: "lld" | "hld",
@@ -312,16 +427,28 @@ export function projectLevel(
   return map[folder] ?? "intermediate";
 }
 
-/** Level for a theory article, a design pattern or an HLD concept. */
+/** Level for a lesson page in any of the keyed sections above. */
 export function lessonLevel(
-  section: "theory" | "pattern" | "hld-concept",
+  section:
+    | "theory"
+    | "pattern"
+    | "hld-concept"
+    | "genai-concept"
+    | "genai-lld"
+    | "genai-hld"
+    | "coding"
+    | "case-study",
   key: string
 ): Difficulty {
-  const map =
-    section === "theory"
-      ? THEORY_LEVELS
-      : section === "pattern"
-        ? PATTERN_LEVELS
-        : HLD_CONCEPT_LEVELS;
-  return map[key] ?? "intermediate";
+  const maps = {
+    theory: THEORY_LEVELS,
+    pattern: PATTERN_LEVELS,
+    "hld-concept": HLD_CONCEPT_LEVELS,
+    "genai-concept": GENAI_CONCEPT_LEVELS,
+    "genai-lld": GENAI_LLD_LEVELS,
+    "genai-hld": GENAI_HLD_LEVELS,
+    coding: CODING_TOPIC_LEVELS,
+    "case-study": CASE_STUDY_LEVELS,
+  } as const;
+  return maps[section][key] ?? "intermediate";
 }
