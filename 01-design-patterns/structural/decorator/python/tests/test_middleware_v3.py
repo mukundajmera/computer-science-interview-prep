@@ -170,3 +170,23 @@ def test_cache_key_uses_the_path_and_the_whole_credential_without_ambiguity():
     two.headers["Authorization"] = " q"
     handler.handle(one)
     assert handler.handle(two).headers["X-Cache"] == "MISS"
+
+
+def test_cache_key_keeps_the_first_characters_of_the_header_and_the_case_of_the_path():
+    handler = mw.CachingMiddleware(_EchoHandler())
+    one = mw.HttpRequest("GET", "/a")
+    one.headers["Authorization"] = "Aaaaaaa token"
+    handler.handle(one)
+    # Differs only in the first character, only in the seventh, only by outer whitespace.
+    for other in ("Baaaaaa token", "Aaaaaab token", " Aaaaaaa token", "Aaaaaaa token "):
+        two = mw.HttpRequest("GET", "/a")
+        two.headers["Authorization"] = other
+        assert handler.handle(two).headers["X-Cache"] == "MISS", other
+    handler.handle(mw.HttpRequest("GET", "/Path"))
+    assert handler.handle(mw.HttpRequest("GET", "/path")).headers["X-Cache"] == "MISS"
+    # Paths that differ only in the first character, or by a trailing slash.
+    handler.handle(mw.HttpRequest("GET", "/q"))
+    assert handler.handle(mw.HttpRequest("GET", "x/q")).headers["X-Cache"] == "MISS"
+    assert handler.handle(mw.HttpRequest("GET", "/q/")).headers["X-Cache"] == "MISS"
+    assert handler.handle(mw.HttpRequest("GET", "|q")).headers["X-Cache"] == "MISS"
+    assert handler.handle(mw.HttpRequest("GET", "/Path")).headers["X-Cache"] == "HIT"

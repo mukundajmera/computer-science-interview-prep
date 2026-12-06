@@ -185,4 +185,33 @@ class MiddlewareV3Test {
         handler.handle(request("/p", "GET", "q", null));
         assertEquals("MISS", handler.handle(two).getHeader("X-Cache"));
     }
+
+    @Test
+    @DisplayName("Cache key keeps the first characters of the header and the case of the path")
+    void testCacheKeyFirstCharsAndCase() {
+        int[] calls = {0};
+        RequestHandler echo = req -> {
+            calls[0]++;
+            HttpResponse r = new HttpResponse();
+            r.setBody("n=" + calls[0]);
+            return r;
+        };
+        RequestHandler handler = new CachingMiddleware(echo);
+        HttpRequest one = new HttpRequest("GET", "/a");
+        one.setHeader("Authorization", "Aaaaaaa token");
+        handler.handle(one);
+        // Differs only in the first character, only in the seventh, only by outer whitespace.
+        for (String other : new String[] {"Baaaaaa token", "Aaaaaab token", " Aaaaaaa token", "Aaaaaaa token "}) {
+            HttpRequest two = new HttpRequest("GET", "/a");
+            two.setHeader("Authorization", other);
+            assertEquals("MISS", handler.handle(two).getHeader("X-Cache"), other);
+        }
+        handler.handle(new HttpRequest("GET", "/Path"));
+        assertEquals("MISS", handler.handle(new HttpRequest("GET", "/path")).getHeader("X-Cache"));
+        handler.handle(new HttpRequest("GET", "/q"));
+        assertEquals("MISS", handler.handle(new HttpRequest("GET", "x/q")).getHeader("X-Cache"));
+        assertEquals("MISS", handler.handle(new HttpRequest("GET", "/q/")).getHeader("X-Cache"));
+        assertEquals("MISS", handler.handle(new HttpRequest("GET", "|q")).getHeader("X-Cache"));
+        assertEquals("HIT", handler.handle(new HttpRequest("GET", "/Path")).getHeader("X-Cache"));
+    }
 }
