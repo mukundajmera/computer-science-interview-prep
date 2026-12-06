@@ -7,7 +7,7 @@ import {
 } from "./learning-metadata";
 import { lessonLevel, projectLevel } from "./unit-levels";
 import { orderByLevel, orderExplicit } from "./unit-order";
-import { CASE_STUDY_ORDER, GENAI_CONCEPT_ORDER } from "./prereq-order";
+import { CASE_STUDY_ORDER, GENAI_CONCEPT_ORDER, PATTERN_ORDER } from "./prereq-order";
 import { isDraftContent, type DraftFlag } from "./draft-detection";
 import {
   filterAllowedPortalSourcePath,
@@ -302,12 +302,22 @@ export function buildRegistry(): ContentRegistry {
   _cachedDraftHrefs = draftHrefs;
   console.log(`[registry] draft pages (kept out of search): ${draftHrefs.size}`);
 
+  const patternRank = (fsPath: string) => {
+    const key = fsPath.split("/").slice(-2).join("/");
+    const rank = PATTERN_ORDER.indexOf(key);
+    if (rank < 0) throw new Error(`prereq-order: pattern "${key}" is not in PATTERN_ORDER`);
+    return rank;
+  };
   const folderOf = (item: { fsPath: string }) => item.fsPath.split("/").pop() as string;
 
   // Every list, sidebar and previous/next chain reads this order: easiest first.
   _cachedRegistry = {
     theory: orderByLevel(theory, (item) => item.topicArea),
-    patterns: orderByLevel(patterns, (item) => item.patternCategory),
+    patterns: orderByLevel(
+      patterns,
+      (item) => item.patternCategory,
+      (item) => patternRank(item.fsPath)
+    ),
     lldProjects: orderByLevel(lldProjects),
     hldConcepts: orderByLevel(hldConcepts),
     hldProjects: orderByLevel(hldProjects),

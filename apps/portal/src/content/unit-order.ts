@@ -16,7 +16,9 @@ const LEVEL_RANK: Readonly<Record<Difficulty, number>> = {
  */
 export function orderByLevel<T extends { difficulty: Difficulty }>(
   items: readonly T[],
-  groupOf: (item: T) => string = () => ""
+  groupOf: (item: T) => string = () => "",
+  /** Optional editorial rank: breaks ties between pages of the same level, before the incoming order. */
+  rankOf: (item: T) => number = () => 0
 ): T[] {
   const groups: string[] = [];
   const byGroup = new Map<string, T[]>();
@@ -35,7 +37,9 @@ export function orderByLevel<T extends { difficulty: Difficulty }>(
     const bucket = (byGroup.get(group) ?? []).map((item, index) => ({ item, index }));
     bucket.sort(
       (a, b) =>
-        LEVEL_RANK[a.item.difficulty] - LEVEL_RANK[b.item.difficulty] || a.index - b.index
+        LEVEL_RANK[a.item.difficulty] - LEVEL_RANK[b.item.difficulty] ||
+        rankOf(a.item) - rankOf(b.item) ||
+        a.index - b.index
     );
     for (const entry of bucket) ordered.push(entry.item);
   }
