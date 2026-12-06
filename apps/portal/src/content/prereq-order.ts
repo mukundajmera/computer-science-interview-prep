@@ -59,3 +59,42 @@ export const GENAI_CONCEPT_ORDER: readonly string[] = [
   "agents-mcp-memory",
   "dpo-preference-optimization",
 ];
+
+/**
+ * Flashcard decks: one order for P1-FLASHCARDS-01 (F02 and order notes), -02
+ * ("Order proposals") and -03 ("Order proposals"), in the track order the reports
+ * give: Coding, LLD, HLD foundations and core, HLD projects, GenAI, Behavioral.
+ * The three reports contradict each other on five points; this order picks one
+ * side of each and breaks seven report rules on purpose. The PR body and
+ * tests/site-flashcard-order.test.mjs list them.
+ */
+export const FLASHCARD_DECK_ORDER: readonly string[] = [
+  "two-pointers",
+  "sliding-window",
+  "binary-search",
+  "heap-priority-queue",
+  "greedy",
+  "bfs-dfs",
+  "backtracking",
+  "trie",
+  "union-find",
+  "dynamic-programming",
+  "lld-concepts",
+  "design-patterns",
+  "lld-projects",
+  "networking-and-protocols",
+  "database-internals",
+  "hld-concepts",
+  "infra-technologies",
+  "distributed-systems-core",
+  "distributed-storage-consensus",
+  "hld-projects",
+  "applied-ml-system-design",
+  "genai-rag-and-vectors",
+  "genai-system-design",
+  "genai-inference-serving",
+  "ai-coding-interview",
+  "ai-coding-interviews",
+  "behavioral-interviews",
+  "salary-negotiation",
+];

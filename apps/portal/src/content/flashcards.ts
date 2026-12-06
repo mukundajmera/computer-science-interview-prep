@@ -2,6 +2,8 @@ import fs from "fs";
 import path from "path";
 import { REPO_ROOT } from "./safe-content";
 import { Difficulty } from "./types";
+import { FLASHCARD_DECK_ORDER } from "./prereq-order";
+import { orderExplicit } from "./unit-order";
 
 export interface Flashcard {
   id: string;
@@ -89,7 +91,8 @@ export function getAllDecks(): FlashcardDeck[] {
     }
   }
   
-  return decks;
+  // Curriculum order from the audit (prereq-order.ts); a deck not named there goes last.
+  return orderExplicit(decks, (deck) => deck.id, FLASHCARD_DECK_ORDER);
 }
 
 let cachedDecks: FlashcardDeck[] | null = null;
