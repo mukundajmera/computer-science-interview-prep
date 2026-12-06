@@ -22,7 +22,7 @@ Score each dimension 0 (missing), 1 (partial), 2 (strong), then apply the weight
 
 2. **Estimation quality (10%)**
    - Weak: QPS arithmetic only.
-   - Strong: derives the forcing numbers - 500 TB/day raw ingest, ~1.125 PB/day with ABR expansion, ~520 Gbps average egress, top-10%-videos = 90% traffic - and ties each to a design decision (lifecycle policy, CDN-first, edge cache sizing).
+   - Strong: derives the forcing numbers - 500 TB/day raw ingest, ~1.125 PB/day with ABR expansion, ~5.2 Tbps average egress, top-10%-videos = 90% traffic - and ties each to a design decision (lifecycle policy, CDN-first, edge cache sizing).
 
 3. **API + contracts (12%)**
    - Weak: "upload video, get video."
@@ -53,7 +53,7 @@ Score each dimension 0 (missing), 1 (partial), 2 (strong), then apply the weight
 ## Common Red Flags
 
 - Upload treated as a single request with no resumability.
-- Playback served from origin with no CDN story at 1 Tbps-class egress.
+- Playback served from origin with no CDN story at 10 Tbps-class egress.
 - A single ranking model with no latency decomposition.
 - No answer for feedback-loop lock-in beyond "we'd monitor it."
 

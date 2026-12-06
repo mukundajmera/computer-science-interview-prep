@@ -13,7 +13,7 @@ This outline expands each segment with the specific moves a strong answer makes.
 2. **Estimates (6-11 min):** upload, watch, egress, and recommendation QPS envelopes.
    - Uploads: 1M/day, ~11.6/s average, bursty. Watches: 100M/day, ~1.1K starts/s; recommendation calls exceed watch starts (home refresh + watch-next).
    - Storage: 500 MB average raw x 1M = 500 TB/day; 5 ABR profiles at 1.25x expansion = ~1.125 PB/day total. This forces lifecycle policy.
-   - Egress: 100M views x 15 min x 5 Mbps = 45 Petabits/day = ~520 Gbps average, 1.04 Tbps peak. This forces CDN-first delivery; top 10% of videos = 90% of traffic shapes the edge cache.
+   - Egress: 100M views x 15 min x 5 Mbps = 450 Petabits/day = ~5.2 Tbps average, 10.4 Tbps peak. This forces CDN-first delivery; top 10% of videos = 90% of traffic shapes the edge cache.
 
 3. **API/Data (11-19 min):** upload lifecycle + manifest + recommendation endpoint and entities.
    - `POST /uploads/sessions`, idempotent `PUT .../parts/{n}`, token-guarded `POST .../complete`, `GET /videos/{id}/manifest`, `GET /recommendations?...&limit=k`.
@@ -37,7 +37,7 @@ This outline expands each segment with the specific moves a strong answer makes.
 ## Numbers to Have on Call
 
 - 1M uploads/day, 500 TB/day raw, ~1.125 PB/day with ABR expansion.
-- 100M watches/day, ~520 Gbps average egress, 1.04 Tbps peak.
+- 100M watches/day, ~5.2 Tbps average egress, 10.4 Tbps peak.
 - Ranking p95 budget: 50 + 30 + 80 + 20 + 20 headroom = 200ms.
 - Playback SLOs: 99.99% availability, < 2s start, < 1% rebuffer.
 

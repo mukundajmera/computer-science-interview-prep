@@ -12,7 +12,7 @@ Grouped by the level at which a strong answer becomes expected, with the directi
    - **Expected direction:** The CDN hierarchy absorbs it - the top 10% of videos drive ~90% of traffic, so a viral hit is served from edge PoPs, not origin. Add origin shielding and request coalescing so concurrent misses for the same segment collapse into one origin fetch. Playback SLOs (< 2s start, < 1% rebuffer) hold because segments are immutable and cache-friendly.
 
 2. **How do you reduce egress and storage costs at scale?**
-   - **Expected direction:** Egress dominates (~520 Gbps average, 1.04 Tbps peak): raise edge hit ratio, tune ABR ladders to actual device distribution, and consider per-title encoding so simple content gets fewer/better profiles. Storage (~1.125 PB/day): lifecycle policies on raw uploads after transcoding, and pruning unwatched long-tail variants.
+   - **Expected direction:** Egress dominates (~5.2 Tbps average, 10.4 Tbps peak): raise edge hit ratio, tune ABR ladders to actual device distribution, and consider per-title encoding so simple content gets fewer/better profiles. Storage (~1.125 PB/day): lifecycle policies on raw uploads after transcoding, and pruning unwatched long-tail variants.
    - **Probe:** "Which lever is bigger?" (Egress - it recurs per view; storage is paid once per upload.)
 
 3. **What is your fallback plan if the heavy ranker times out?**

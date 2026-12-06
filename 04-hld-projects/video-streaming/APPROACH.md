@@ -14,7 +14,7 @@ The architecture this plan builds toward is in [DESIGN.md](./DESIGN.md): resumab
 - Playback concurrency and egress profile.
 - Work the DESIGN's numbers: ~1M uploads/day (~11.6/s average, bursty), ~100M watches/day (~1.1K watch starts/s).
 - Storage is the forcing estimate: 1M uploads x 500 MB raw = 500 TB/day, and 5 ABR profiles at ~1.25x expansion push total to ~1.125 PB/day (~182.5 PB/year raw alone). Storage layout and lifecycle policy are design decisions, not afterthoughts.
-- Egress: 100M views x 15 min x 5 Mbps = 45 Petabits/day, ~520 Gbps average, ~1.04 Tbps peak. This is why CDN-first delivery is mandatory: the top 10% of videos drive ~90% of traffic, so edge caching absorbs the bulk.
+- Egress: 100M views x 15 min x 5 Mbps = 450 Petabits/day, ~5.2 Tbps average, ~10.4 Tbps peak. This is why CDN-first delivery is mandatory: the top 10% of videos drive ~90% of traffic, so edge caching absorbs the bulk.
 
 ## 3. Define APIs and Entities
 

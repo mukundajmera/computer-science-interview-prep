@@ -25,7 +25,7 @@ Each pitfall lists the signal that exposes it and the fix. Anchored to [DESIGN.m
 - **Fix:** A processing queue decouples ingest from heavy compute (the DESIGN's first trade-off row); `VideoAsset.state` gates publication until all 5 ABR variants exist.
 
 ### 4. Omitting CDN strategy and origin protection controls
-- **Signal:** Origin serves everything; no answer for the ~520 Gbps average / 1.04 Tbps peak egress.
+- **Signal:** Origin serves everything; no answer for the ~5.2 Tbps average / 10.4 Tbps peak egress.
 - **Fix:** CDN-first reads with origin only on miss, edge caching tuned to the top-10%-videos / 90%-traffic ratio, request coalescing and shielding for viral spikes.
 
 ### 5. Recommendation design as single-stage heavy model only
@@ -50,7 +50,7 @@ Each pitfall lists the signal that exposes it and the fix. Anchored to [DESIGN.m
 
 ## How to avoid them
 - Separate the three planes (ingest, delivery, recommendation) and give each its own SLOs.
-- Price storage (~1.125 PB/day) and egress (~520 Gbps average) before picking technologies.
+- Price storage (~1.125 PB/day) and egress (~5.2 Tbps average) before picking technologies.
 - Decompose every latency target into stage budgets, and every budget into a degradation path.
 
 ## Beginner vs Staff
