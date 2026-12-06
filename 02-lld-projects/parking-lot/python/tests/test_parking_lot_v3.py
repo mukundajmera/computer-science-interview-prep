@@ -195,6 +195,83 @@ class TestV3ConcurrentParkingLot(unittest.TestCase):
         lot.unpark_vehicle(ticket)
         self.assertEqual(lot.unpark_vehicle(ticket), -1)
 
+    def test_duplicate_park_does_not_touch_a_spot(self):
+        # A duplicate plate used to take a free spot and roll it back; it must
+        # be rejected before any floor is asked for a spot.
+        lot = self.make_lot()
+        self.assertIsNotNone(lot.park_vehicle(self.mod.Car("DUP-1")))
+        calls = []
+        floor = lot._floors[0]
+        original = floor.park_vehicle
+
+        def spy(vehicle):
+            calls.append(vehicle.license_plate)
+            return original(vehicle)
+
+        floor.park_vehicle = spy
+        self.assertIsNone(lot.park_vehicle(self.mod.Car("DUP-1")))
+        self.assertEqual(calls, [])
+        self.assertEqual(lot.active_vehicle_count, 1)
+
+    def test_duplicate_attempt_does_not_steal_the_last_spot(self):
+        # One spot. While a duplicate attempt is in flight, another car must
+        # not be told the lot is full. The hook runs right after the floor
+        # hands out a spot to the duplicate (old code), or never (fixed code).
+        lot = self.mod.ParkingLot.get_instance()
+        lot.add_floor(0, 0, 2)
+        self.assertIsNotNone(lot.park_vehicle(self.mod.Car("DUP-2")))
+        floor = lot._floors[0]
+        original = floor.park_vehicle
+        probes = []
+
+        def hook(vehicle):
+            spot = original(vehicle)
+            if vehicle.license_plate == "DUP-2" and spot:
+                probes.append(lot.park_vehicle(self.mod.Car("OTHER-1")))
+            return spot
+
+        floor.park_vehicle = hook
+        self.assertIsNone(lot.park_vehicle(self.mod.Car("DUP-2")))
+        self.assertNotIn(None, probes)
+        floor.park_vehicle = original
+        self.assertIsNotNone(lot.park_vehicle(self.mod.Car("OTHER-2")))
+
+    def test_same_plate_attempt_while_one_is_in_flight_is_rejected(self):
+        # While the first attempt for a plate is between claiming it and
+        # finishing, a second attempt for the same plate must be rejected.
+        lot = self.make_lot()
+        floor = lot._floors[0]
+        original = floor.park_vehicle
+        nested = []
+
+        def hook(vehicle):
+            if not nested:
+                nested.append(lot.park_vehicle(self.mod.Car("FLY-1")))
+            return original(vehicle)
+
+        floor.park_vehicle = hook
+        ticket = lot.park_vehicle(self.mod.Car("FLY-1"))
+        self.assertIsNotNone(ticket)
+        self.assertEqual(nested, [None])
+        self.assertEqual(lot.active_vehicle_count, 1)
+
+    def test_plate_claim_is_released_after_a_full_lot_rejection(self):
+        # Regression guard (passes on old code too): a car rejected because the
+        # lot is full can park once a spot frees up.
+        lot = self.mod.ParkingLot.get_instance()
+        lot.add_floor(0, 0, 1)
+        first = lot.park_vehicle(self.mod.Car("A-1"))
+        self.assertIsNone(lot.park_vehicle(self.mod.Car("B-1")))
+        lot.unpark_vehicle(first)
+        self.assertIsNotNone(lot.park_vehicle(self.mod.Car("B-1")))
+
+    def test_plate_can_park_again_after_unpark(self):
+        # Regression guard (passes on old code too).
+        lot = self.make_lot()
+        t = lot.park_vehicle(self.mod.Car("R-1"))
+        lot.unpark_vehicle(t)
+        self.assertIsNotNone(lot.park_vehicle(self.mod.Car("R-1")))
+
 
 if __name__ == "__main__":
     unittest.main()

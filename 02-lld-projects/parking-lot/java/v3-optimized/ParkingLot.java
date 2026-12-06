@@ -23,6 +23,7 @@ class ParkingLot {
     private final List<Floor> floors;
     private final Map<String, Ticket> activeTickets;      // ticketId -> Ticket
     private final Map<String, ParkingSpot> vehicleToSpot; // licensePlate -> Spot
+    private final java.util.Set<String> parkingPlates; // plates being parked right now
     private final PricingStrategy pricingStrategy;
 
     /**
@@ -30,6 +31,7 @@ class ParkingLot {
      */
     private ParkingLot(String name) {
         this.name = name;
+        this.parkingPlates = ConcurrentHashMap.newKeySet();
         this.floors = new CopyOnWriteArrayList<>();
         this.activeTickets = new ConcurrentHashMap<>();
         this.vehicleToSpot = new ConcurrentHashMap<>();
@@ -80,24 +82,32 @@ class ParkingLot {
             throw new IllegalArgumentException("Vehicle cannot be null");
         }
 
-        // Try to find a spot on any floor
-        for (Floor floor : floors) {
-            ParkingSpot spot = floor.parkVehicle(vehicle);
-            if (spot != null) {
-                // Spot is occupied by this thread. Now attempt to add to maps.
-                ParkingSpot previousSpot = vehicleToSpot.putIfAbsent(vehicle.getLicensePlate(), spot);
-                if (previousSpot != null) {
-                    // Vehicle was already parked. We must rollback parking.
-                    spot.unpark();
-                    System.out.println("Vehicle " + vehicle.getLicensePlate() + " is already parked");
-                    return null;
-                }
-                Ticket ticket = new Ticket(vehicle, spot);
-                activeTickets.put(ticket.getTicketId(), ticket);
-                
-                System.out.println("Vehicle parked successfully at " + spot.getSpotId());
-                return ticket;
+        String plate = vehicle.getLicensePlate();
+        // Claim the plate before taking a spot, so a duplicate attempt never
+        // occupies a spot (even briefly) that another vehicle could use.
+        if (vehicleToSpot.containsKey(plate) || !parkingPlates.add(plate)) {
+            System.out.println("Vehicle " + plate + " is already parked");
+            return null;
+        }
+        try {
+            if (vehicleToSpot.containsKey(plate)) {
+                System.out.println("Vehicle " + plate + " is already parked");
+                return null;
             }
+            // Try to find a spot on any floor
+            for (Floor floor : floors) {
+                ParkingSpot spot = floor.parkVehicle(vehicle);
+                if (spot != null) {
+                    vehicleToSpot.put(plate, spot);
+                    Ticket ticket = new Ticket(vehicle, spot);
+                    activeTickets.put(ticket.getTicketId(), ticket);
+
+                    System.out.println("Vehicle parked successfully at " + spot.getSpotId());
+                    return ticket;
+                }
+            }
+        } finally {
+            parkingPlates.remove(plate);
         }
 
         System.out.println("No available spot for " + vehicle.getType());
