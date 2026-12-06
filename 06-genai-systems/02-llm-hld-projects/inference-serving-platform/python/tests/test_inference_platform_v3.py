@@ -137,5 +137,50 @@ class TestAutoscalerV3(unittest.TestCase):
         self.assertEqual((worker.name, built), ("auto-1", ["auto-1"]))
 
 
+class TestRunDoesNotHangWhenAWorkerDiesWithQueuedRequests(unittest.TestCase):
+    """A worker that crashes while requests are still queued for it must fail them over."""
+
+    def test_queued_requests_on_a_crashed_worker_are_retried_on_a_healthy_worker(self):
+        class CrashOnSecondDecode(ip.FakeModelEngine):
+            def __init__(self):
+                self.decodes = 0
+
+            def decode_step(self, handle):
+                self.decodes += 1
+                if self.decodes == 2:
+                    raise ip.WorkerError("simulated crash")
+                return super().decode_step(handle)
+
+        scheduler = ip.ContinuousBatchingScheduler(max_batch_size=1)
+        router = ip.Router()
+        platform = ip.ServingPlatform(scheduler=scheduler, router=router, max_retries=1)
+        flaky = ip.Worker("flaky", CrashOnSecondDecode())
+        healthy = ip.Worker("healthy", ip.FakeModelEngine())
+        router.add_route(flaky, 1)
+        router.add_route(healthy, 1)
+        flaky.kv_pool.acquire(ip.InferenceRequest(id="pin", tenant_id="acme", prompt="pin"))
+        for rid in ("a", "b", "c"):  # the shared prompt prefix pins all three to the flaky worker
+            worker, _ = platform.submit(ip.InferenceRequest(
+                id=rid, tenant_id="acme", prompt="pin", max_tokens=8))
+            self.assertIs(flaky, worker)
+
+        real_step = scheduler.step
+        calls = []
+
+        def capped_step():
+            calls.append(1)
+            if len(calls) > 200:
+                raise AssertionError("run() did not finish within 200 steps")
+            return real_step()
+
+        scheduler.step = capped_step
+        completed = platform.run()
+
+        self.assertFalse(flaky.alive)
+        self.assertEqual(["a", "b", "c"], sorted(seq.request.id for _, seq in completed))
+        self.assertTrue(all(worker is healthy for worker, _ in completed))
+        self.assertEqual([1, 1, 1], [seq.retries for _, seq in completed])
+
+
 if __name__ == "__main__":
     unittest.main()
