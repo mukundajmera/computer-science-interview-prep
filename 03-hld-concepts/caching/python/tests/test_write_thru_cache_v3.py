@@ -9,6 +9,9 @@ invalidate, expiry reloads, warm-up and immediate expiry. Time is
 mocked, never slept on. Every cache is shut down so the background
 cleanup thread cannot leak between tests.
 """
+import contextlib
+import io
+import threading
 import unittest
 import sys
 import os
@@ -154,6 +157,40 @@ class TestReputQuirk(WriteThruTestCase):
         self.assertEqual(cache.stats.evictions, 1)
         self.assertEqual(cache.size(), 1)
         self.assertEqual(cache.get("a"), 2)
+
+
+class TestDemoMain(unittest.TestCase):
+    """The module's demo (main) runs the stampede demo through concurrent.futures."""
+
+    def run_main(self):
+        import write_thru_cache
+        out = io.StringIO()
+        before = {t.ident for t in threading.enumerate()}
+        with contextlib.redirect_stdout(out):
+            write_thru_cache.main()
+        return out.getvalue(), before
+
+    def test_main_runs_to_completion(self):
+        # main used to die with NameError at the stampede demo: it calls
+        # concurrent.futures.ThreadPoolExecutor and concurrent.futures.wait,
+        # but only imported ThreadPoolExecutor by name.
+        text, _ = self.run_main()
+        self.assertIn("=== Demo Complete ===", text)
+        self.assertIn("4. Monitoring & Statistics:", text)
+
+    def test_main_stampede_demo_makes_one_database_call(self):
+        text, _ = self.run_main()
+        self.assertIn("DB calls: 1", text)
+
+    def test_main_shuts_the_cache_down(self):
+        _, before = self.run_main()
+        leaked = [t for t in threading.enumerate()
+                  if t.ident not in before and t.is_alive() and not t.daemon]
+        self.assertEqual(leaked, [])
+
+    def test_module_imports_concurrent_futures(self):
+        import write_thru_cache
+        self.assertTrue(hasattr(write_thru_cache.concurrent, "futures"))
 
 
 if __name__ == "__main__":
