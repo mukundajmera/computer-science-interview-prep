@@ -211,6 +211,16 @@ class TestVoiceAssistantV1Sessions(unittest.TestCase):
         self.assertEqual("response_done", events[-1].kind)
         self.assertEqual(2, len(orchestrator._store.context("a")))
 
+    def test_a_second_barge_in_of_the_same_session_still_cancels_the_response(self):
+        ref = {}
+        orchestrator = make_orchestrator(tts=InterruptingTts(ref))
+        ref["orchestrator"] = orchestrator
+        orchestrator.barge_in("s1")
+        orchestrator.process_audio_chunk("s1", "hi")
+        events = orchestrator.process_audio_chunk("s1", None)
+        self.assertEqual("response_cancelled", events[-1].kind)
+        self.assertEqual([], orchestrator._store.context("s1"))
+
     def test_barge_in_after_the_last_chunk_cancels_the_response(self):
         ref = {}
         orchestrator = make_orchestrator(tts=LateInterruptingTts(ref, "s1"))
