@@ -14,6 +14,7 @@ import {
   PATTERN_ORDER,
   THEORY_PAGE_ORDER,
   CODING_TOPIC_ORDER,
+  LLD_PROJECT_ORDER,
 } from "./prereq-order";
 import { isDraftContent, type DraftFlag } from "./draft-detection";
 import {
@@ -334,6 +335,12 @@ export function buildRegistry(): ContentRegistry {
     return rank;
   };
 
+  const lldRank = (project: string) => {
+    const rank = LLD_PROJECT_ORDER.indexOf(project);
+    if (rank < 0) throw new Error(`prereq-order: LLD project "${project}" is not in LLD_PROJECT_ORDER`);
+    return rank;
+  };
+
   // Every list, sidebar and previous/next chain reads this order: easiest first.
   _cachedRegistry = {
     theory: orderByLevel(
@@ -346,7 +353,11 @@ export function buildRegistry(): ContentRegistry {
       (item) => item.patternCategory,
       (item) => patternRank(item.fsPath)
     ),
-    lldProjects: orderByLevel(lldProjects),
+    lldProjects: orderByLevel(
+      lldProjects,
+      () => "",
+      (item) => lldRank(folderOf(item))
+    ),
     hldConcepts: orderByLevel(
       hldConcepts,
       () => "",
