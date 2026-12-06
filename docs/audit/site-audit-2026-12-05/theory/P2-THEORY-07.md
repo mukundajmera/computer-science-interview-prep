@@ -4,7 +4,7 @@
 - Round: Phase 2 (Instinct AI)
 - Date: 2026-12-06
 - Phase 1 report: `docs/audit/site-audit-2026-12-05/theory/P1-THEORY-07.md`
-- Live site reachable: yes. Fetched `/theory/distributed-systems/wal-and-lsm-trees/` on 2026-12-06; the page loads (browser title "Wal And Lsm Trees", the site-wide slugToTitle acronym-miscasing convention already recorded elsewhere). All other evidence is from `main` source (commit 5cb1c550). Crawl counters such as `h1_count` and `mermaid_unrendered_after_wait` were not re-measured; the underlying mechanisms were confirmed in source.
+- Live site reachable: yes. Fetched `/theory/distributed-systems/wal-and-lsm-trees/` on 2026-12-06; the page loads (browser title "Wal And Lsm Trees", the site-wide slugToTitle acronym-miscasing convention already recorded elsewhere). All other evidence is from `main` source (commit 3a9bf020). Crawl counters such as `h1_count` and `mermaid_unrendered_after_wait` were not re-measured; the underlying mechanisms were confirmed in source.
 
 ## Finding check
 
@@ -15,7 +15,7 @@ Verdict tally: 10 CONFIRMED, 0 NOT SUPPORTED, 0 CANNOT TELL. 10 findings in all.
 | P1-THEORY-07-F01 | CONFIRMED | All seven sources begin with their own H1 (verified): quorum-consistency-and-anti-entropy.md:1, raft-consensus-protocol.md:1, swim-gossip-protocol.md:1, time-clocks-and-ordering.md:1, two-phase-and-three-phase-commit.md:1, wal-and-lsm-trees.md:1, networking-basics/grpc.md:1 (`# gRPC`). `ContentArticlePage.tsx:66` renders a second H1 (verified; P1 cited 63-67). |
 | P1-THEORY-07-F02 | CONFIRMED | `00-theory/distributed-systems/wal-and-lsm-trees.md:71-84` contains a `block-beta` Mermaid diagram (verified at line 72); `MermaidBlock.tsx:65-71` falls back to a `<pre>` with the source on render failure (verified). The live render state (`mermaid_unrendered_after_wait: 1`) is from P1's crawl; I fetched the page and it loads, but did not re-run a browser render check. |
 | P1-THEORY-07-F03 | CONFIRMED | Reading order is sorted filenames (`PrevNext.tsx:23-26` and `:50-64`, `loader.ts:89-99`, all verified). The distributed-systems sequence is alphabetical (quorum < raft < swim < time < two-phase < wal, directory listing verified). In networking-basics, `grpc.md` sorts before `networking-essentials.md` (directory listing verified), so gRPC precedes its essentials prerequisite; its next neighbor is http-https (h < n, verified). |
-| P1-THEORY-07-F04 | CONFIRMED | `registry.ts:180` hard-codes theory difficulty "beginner" (P1 cited 170-180; assignment at line 180, verified). `quorum-consistency-and-anti-entropy.md:45-47` covers the quorum pigeonhole principle R + W > N (verified). |
+| P1-THEORY-07-F04 | CONFIRMED | `registry.ts:179` hard-codes theory difficulty "beginner" (P1 cited 170-180; assignment at line 179, verified). `quorum-consistency-and-anti-entropy.md:45-47` covers the quorum pigeonhole principle R + W > N (verified). |
 | P1-THEORY-07-F05 | CONFIRMED | Same registry default (verified); `raft-consensus-protocol.md:39-41` covers formal Raft safety invariants and proofs (verified). |
 | P1-THEORY-07-F06 | CONFIRMED | Same registry default (verified); `swim-gossip-protocol.md:16-18` covers the SWIM failure detector (verified). |
 | P1-THEORY-07-F07 | CONFIRMED | Same registry default (verified); `time-clocks-and-ordering.md:5-7` covers physical clock drift (verified). |
