@@ -4,7 +4,7 @@
 - Round: Phase 2 (Instinct AI)
 - Date: 2026-12-06
 - Phase 1 report: `docs/audit/site-audit-2026-12-05/hld-concepts/P1-HLDCONCEPTS-08.md`
-- Live site reachable: yes. Fetched `/hld-concepts/websockets/` on 2026-12-06; the page loads with the title "Websockets". All other evidence is from `main` source (commit a29b1595). Crawl counters such as `h1_count` and `prev_next_links` were not re-measured; the underlying mechanisms were confirmed in source.
+- Live site reachable: yes. Fetched `/hld-concepts/websockets/` on 2026-12-06; the page loads with the title "Websockets". All other evidence is from `main` source (commit b518825c). Crawl counters such as `h1_count` and `prev_next_links` were not re-measured; the underlying mechanisms were confirmed in source.
 
 ## Finding check
 
