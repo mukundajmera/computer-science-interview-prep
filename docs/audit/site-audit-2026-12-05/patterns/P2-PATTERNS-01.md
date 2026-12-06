@@ -4,7 +4,7 @@
 - Round: Phase 2 (Instinct AI)
 - Date: 2026-12-06
 - Phase 1 report: `docs/audit/site-audit-2026-12-05/patterns/P1-PATTERNS-01.md`
-- Live site reachable: yes. Fetched `/patterns/behavioral/chain-of-responsibility/` on 2026-12-06; the page loads with the title "Chain Of Responsibility". All other evidence is from `main` source (commit 9c370513). Crawl counters such as `title_tag` and `h1_count` were not re-measured; the underlying mechanisms were confirmed in source.
+- Live site reachable: yes. Fetched `/patterns/behavioral/chain-of-responsibility/` on 2026-12-06; the page loads with the title "Chain Of Responsibility". All other evidence is from `main` source (commit 477ab1d4). Crawl counters such as `title_tag` and `h1_count` were not re-measured; the underlying mechanisms were confirmed in source.
 
 ## Finding check
 
