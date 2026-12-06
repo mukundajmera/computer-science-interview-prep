@@ -89,11 +89,44 @@ test("every theory article, design pattern and HLD concept has an explicit level
   }
 });
 
+function genaiDirs(sub) {
+  return projectFolders(`06-genai-systems/${sub}`, false);
+}
+
+test("GenAI, coding and case-study pages have an explicit level, and no key is stale", () => {
+  assert.deepEqual(Object.keys(levels.GENAI_CONCEPT_LEVELS).sort(), genaiDirs("00-concepts"));
+  assert.deepEqual(Object.keys(levels.GENAI_LLD_LEVELS).sort(), genaiDirs("01-llm-lld-projects"));
+  assert.deepEqual(Object.keys(levels.GENAI_HLD_LEVELS).sort(), genaiDirs("02-llm-hld-projects"));
+  assert.deepEqual(
+    Object.keys(levels.CODING_TOPIC_LEVELS).sort(),
+    projectFolders("05-coding-problems", false).filter(
+      (name) => name !== "problem-bank" && name !== "collections"
+    )
+  );
+  assert.deepEqual(Object.keys(levels.CASE_STUDY_LEVELS).sort(), projectFolders("case-studies", false));
+  for (const map of [
+    levels.GENAI_CONCEPT_LEVELS,
+    levels.GENAI_LLD_LEVELS,
+    levels.GENAI_HLD_LEVELS,
+    levels.CODING_TOPIC_LEVELS,
+    levels.CASE_STUDY_LEVELS,
+  ]) {
+    for (const [key, level] of Object.entries(map)) {
+      assert.ok(VALID.has(level), `${key}: ${level}`);
+    }
+  }
+});
+
 test("the snapshot pins every level in every table", () => {
   const snapshot = JSON.parse(
     fs.readFileSync(path.join(portalRoot, "tests/fixtures/unit-levels.snapshot.json"), "utf-8")
   );
   assert.deepEqual(Object.keys(snapshot).sort(), [
+    "caseStudies",
+    "coding",
+    "genaiConcepts",
+    "genaiHld",
+    "genaiLld",
     "hld",
     "hldConcepts",
     "lld",
@@ -101,12 +134,17 @@ test("the snapshot pins every level in every table", () => {
     "theory",
   ]);
   const total = Object.values(snapshot).reduce((n, table) => n + Object.keys(table).length, 0);
-  assert.equal(total, 61 + 53 + 77 + 23 + 64);
+  assert.equal(total, 61 + 53 + 77 + 23 + 64 + 20 + 17 + 16 + 27 + 19);
   assert.deepEqual(levels.LLD_PROJECT_LEVELS, snapshot.lld);
   assert.deepEqual(levels.HLD_PROJECT_LEVELS, snapshot.hld);
   assert.deepEqual(levels.THEORY_LEVELS, snapshot.theory);
   assert.deepEqual(levels.PATTERN_LEVELS, snapshot.patterns);
   assert.deepEqual(levels.HLD_CONCEPT_LEVELS, snapshot.hldConcepts);
+  assert.deepEqual(levels.GENAI_CONCEPT_LEVELS, snapshot.genaiConcepts);
+  assert.deepEqual(levels.GENAI_LLD_LEVELS, snapshot.genaiLld);
+  assert.deepEqual(levels.GENAI_HLD_LEVELS, snapshot.genaiHld);
+  assert.deepEqual(levels.CODING_TOPIC_LEVELS, snapshot.coding);
+  assert.deepEqual(levels.CASE_STUDY_LEVELS, snapshot.caseStudies);
 });
 
 test("lesson levels come from the unit tables", () => {
@@ -121,6 +159,18 @@ test("lesson levels come from the unit tables", () => {
   assert.equal(levels.lessonLevel("hld-concept", "no-such"), "intermediate");
   const theory = new Set(Object.values(levels.THEORY_LEVELS));
   assert.equal(theory.size, 3, "theory should use all three levels");
+});
+
+test("GenAI concepts are no longer all advanced, and coding topics are no longer all intermediate", () => {
+  assert.equal(levels.lessonLevel("genai-concept", "ml-generalization"), "intermediate");
+  assert.equal(levels.lessonLevel("genai-concept", "model-routing-orchestration"), "intermediate");
+  assert.equal(levels.lessonLevel("genai-concept", "prompting-tools-agents"), "intermediate");
+  assert.equal(levels.lessonLevel("genai-concept", "agents-mcp-memory"), "advanced");
+  assert.equal(levels.lessonLevel("genai-concept", "attention-variants-gqa-mqa"), "intermediate");
+  assert.equal(levels.lessonLevel("coding", "no-such-topic"), "intermediate");
+  assert.equal(levels.lessonLevel("case-study", "no-such-study"), "intermediate");
+  assert.ok(new Set(Object.values(levels.CODING_TOPIC_LEVELS)).size >= 2);
+  assert.ok(new Set(Object.values(levels.GENAI_CONCEPT_LEVELS)).size >= 2);
 });
 
 test("levels come from the audit proposals, not from the section", () => {
@@ -161,6 +211,11 @@ test("the registry takes project levels from the unit table", () => {
   assert.match(registry, /difficulty: lessonLevel\("theory", `\$\{area\}\/\$\{slug\}`\)/);
   assert.match(registry, /difficulty: lessonLevel\("pattern", `\$\{cat\}\/\$\{pat\}`\)/);
   assert.match(registry, /difficulty: lessonLevel\("hld-concept", concept\)/);
+  assert.match(registry, /difficulty: lessonLevel\("genai-concept", concept\)/);
+  assert.match(registry, /difficulty: lessonLevel\("genai-lld", proj\)/);
+  assert.match(registry, /difficulty: lessonLevel\("genai-hld", proj\)/);
+  assert.match(registry, /difficulty: lessonLevel\("coding", topic\)/);
+  assert.match(registry, /difficulty: lessonLevel\("case-study", study\)/);
   assert.match(registry, /difficulty: projectLevel\("lld", proj\)/);
   assert.match(registry, /difficulty: projectLevel\("hld", proj\)/);
 });
@@ -178,6 +233,11 @@ test("exported project pages show the level from the unit table", (t) => {
     ["theory", levels.THEORY_LEVELS],
     ["patterns", levels.PATTERN_LEVELS],
     ["hld-concepts", levels.HLD_CONCEPT_LEVELS],
+    ["genai/concepts", levels.GENAI_CONCEPT_LEVELS],
+    ["genai/lld", levels.GENAI_LLD_LEVELS],
+    ["genai/hld", levels.GENAI_HLD_LEVELS],
+    ["coding", levels.CODING_TOPIC_LEVELS],
+    ["case-studies", levels.CASE_STUDY_LEVELS],
   ]) {
     for (const [folder, level] of Object.entries(map)) {
       const file = path.join(outDir, section, folder, "index.html");
