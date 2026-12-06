@@ -7,7 +7,13 @@ import {
 } from "./learning-metadata";
 import { lessonLevel, projectLevel } from "./unit-levels";
 import { orderByLevel, orderExplicit } from "./unit-order";
-import { CASE_STUDY_ORDER, GENAI_CONCEPT_ORDER, HLD_CONCEPT_ORDER, PATTERN_ORDER } from "./prereq-order";
+import {
+  CASE_STUDY_ORDER,
+  GENAI_CONCEPT_ORDER,
+  HLD_CONCEPT_ORDER,
+  PATTERN_ORDER,
+  THEORY_PAGE_ORDER,
+} from "./prereq-order";
 import { isDraftContent, type DraftFlag } from "./draft-detection";
 import {
   filterAllowedPortalSourcePath,
@@ -315,9 +321,19 @@ export function buildRegistry(): ContentRegistry {
     return rank;
   };
 
+  const theoryRank = (key: string) => {
+    const rank = THEORY_PAGE_ORDER.indexOf(key);
+    if (rank < 0) throw new Error(`prereq-order: theory page "${key}" is not in THEORY_PAGE_ORDER`);
+    return rank;
+  };
+
   // Every list, sidebar and previous/next chain reads this order: easiest first.
   _cachedRegistry = {
-    theory: orderByLevel(theory, (item) => item.topicArea),
+    theory: orderByLevel(
+      theory,
+      (item) => item.topicArea,
+      (item) => theoryRank(item.href.replace("/theory/", ""))
+    ),
     patterns: orderByLevel(
       patterns,
       (item) => item.patternCategory,
