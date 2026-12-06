@@ -157,6 +157,15 @@ class ShowSeat {
         lockedAt = 0L;
     }
 
+    /** Frees the seat only if this user holds it (locked or booked); another user's hold is left alone. */
+    public synchronized boolean releaseIfHeldBy(String userId) {
+        if (status != SeatStatus.AVAILABLE && lockedBy != null && lockedBy.equals(userId)) {
+            unlock();
+            return true;
+        }
+        return false;
+    }
+
     public synchronized boolean unlockIfOwnedBy(String userId) {
         if (isLockedBy(userId)) {
             unlock();
@@ -340,6 +349,19 @@ class Show {
         }
     }
 
+    /** Frees only the seats that userId holds (locked or booked). */
+    public synchronized void unlockSeats(List<String> seatIds, String userId) {
+        if (seatIds == null) {
+            return;
+        }
+        for (String seatId : seatIds) {
+            ShowSeat showSeat = showSeats.get(seatId);
+            if (showSeat != null) {
+                showSeat.releaseIfHeldBy(userId);
+            }
+        }
+    }
+
     public synchronized boolean bookSeats(List<String> seatIds, String userId) {
         if (seatIds == null || seatIds.isEmpty() || userId == null) {
             return false;
@@ -432,7 +454,7 @@ class Booking {
 
     public void cancel() {
         status = BookingStatus.CANCELLED;
-        show.unlockSeats(seatIds);
+        show.unlockSeats(seatIds, userId);
     }
 
     @Override

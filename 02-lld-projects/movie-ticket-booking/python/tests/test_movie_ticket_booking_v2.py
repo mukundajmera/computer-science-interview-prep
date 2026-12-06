@@ -194,8 +194,7 @@ class V2Tests(Base):
         provider.finish(self.m.PaymentStatus.SUCCESS)
         self.assertEqual(self.m.BookingStatus.CANCELLED, booking.status)
 
-    def test_failed_callback_after_seat_taken_by_another_user_frees_their_seat(self):
-        # Pinned as current behavior: Booking.cancel unlocks the seat objects without checking the owner.
+    def test_failed_callback_after_seat_taken_by_another_user_leaves_their_seat(self):
         system, show = self.system()
         provider = self.fake_provider()
         system.set_payment_provider(provider)
@@ -204,7 +203,8 @@ class V2Tests(Base):
         show.unlock_seats(["A1"])
         show.lock_seats(["A1"], "someone-else")
         provider.finish(self.m.PaymentStatus.FAILED)
-        self.assertTrue(show.get_show_seat("A1").is_available())
+        self.assertEqual(self.m.SeatStatus.LOCKED, show.get_show_seat("A1").status)
+        self.assertEqual("someone-else", show.get_show_seat("A1").locked_by)
 
     def test_callback_for_unknown_booking_is_ignored(self):
         system, _ = self.system()
