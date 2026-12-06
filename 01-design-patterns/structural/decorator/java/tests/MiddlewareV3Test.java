@@ -109,16 +109,140 @@ class MiddlewareV3Test {
         assertTrue(response.getBody().contains("Welcome"));
     }
 
-    @Test
-    @DisplayName("Full stack caches before authentication")
-    void testCacheBeforeAuth() {
-        // Pinned as current behavior: the cache sits outside the auth middleware, so a response
-        // cached for an authenticated caller is served to an unauthenticated one.
-        RequestHandler handler = new LoggingMiddleware(new RateLimitMiddleware(
+    private RequestHandler fullStack() {
+        return new LoggingMiddleware(new RateLimitMiddleware(
             new CachingMiddleware(new AuthenticationMiddleware(new ApplicationHandler()))));
-        handler.handle(request("/api/protected", "GET", "valid-token-123", "9.9.9.9"));
+    }
+
+    @Test
+    @DisplayName("Full stack does not serve a cached authenticated response to an anonymous caller")
+    void testCacheDoesNotLeakToAnonymous() {
+        // Old code keyed the cache by path only: the anonymous request got the first caller's 200 as a HIT.
+        RequestHandler handler = fullStack();
+        HttpResponse first = handler.handle(request("/api/protected", "GET", "valid-token-123", "9.9.9.9"));
         HttpResponse second = handler.handle(request("/api/protected", "GET", null, "8.8.8.8"));
-        assertEquals(200, second.getStatusCode());
-        assertEquals("HIT", second.getHeader("X-Cache"));
+        assertEquals(200, first.getStatusCode());
+        assertEquals(401, second.getStatusCode());
+        assertEquals("{\"error\": \"Unauthorized\"}", second.getBody());
+        assertEquals("MISS", second.getHeader("X-Cache"));
+    }
+
+    @Test
+    @DisplayName("Full stack does not share a cache entry between credentials")
+    void testCacheSeparatesCredentials() {
+        RequestHandler handler = fullStack();
+        assertEquals("MISS", handler.handle(request("/api/protected", "GET", "valid-token-123", "1.1.1.1")).getHeader("X-Cache"));
+        assertEquals("MISS", handler.handle(request("/api/protected", "GET", "admin-token-456", "2.2.2.2")).getHeader("X-Cache"));
+        HttpResponse bad = handler.handle(request("/api/protected", "GET", "wrong", "3.3.3.3"));
+        assertEquals(401, bad.getStatusCode());
+        assertEquals("MISS", bad.getHeader("X-Cache"));
+        HttpResponse cased = handler.handle(request("/api/protected", "GET", "VALID-TOKEN-123", "3.3.3.4"));
+        assertEquals(401, cased.getStatusCode());
+        assertEquals("MISS", cased.getHeader("X-Cache"));
+    }
+
+    @Test
+    @DisplayName("Regression guard (passes on old code too): same credential and anonymous public paths still hit the cache")
+    void testCacheStillHitsForTheSameCredential() {
+        RequestHandler handler = fullStack();
+        assertEquals("MISS", handler.handle(request("/api/protected", "GET", "valid-token-123", "1.1.1.1")).getHeader("X-Cache"));
+        assertEquals("HIT", handler.handle(request("/api/protected", "GET", "valid-token-123", "1.1.1.1")).getHeader("X-Cache"));
+        assertEquals("MISS", handler.handle(request("/api/users", "GET", null, "4.4.4.4")).getHeader("X-Cache"));
+        assertEquals("HIT", handler.handle(request("/api/users", "GET", null, "4.4.4.4")).getHeader("X-Cache"));
+    }
+
+    @Test
+    @DisplayName("Caching middleware alone separates credentials")
+    void testCachingAloneSeparatesCredentials() {
+        RequestHandler handler = new CachingMiddleware(new ApplicationHandler());
+        assertEquals("MISS", handler.handle(request("/api/users", "GET", "valid-token-123", null)).getHeader("X-Cache"));
+        assertEquals("MISS", handler.handle(get("/api/users")).getHeader("X-Cache"));
+        assertEquals("HIT", handler.handle(request("/api/users", "GET", "valid-token-123", null)).getHeader("X-Cache"));
+        assertEquals("HIT", handler.handle(get("/api/users")).getHeader("X-Cache"));
+    }
+
+    @Test
+    @DisplayName("Cache key uses the path and the whole credential without ambiguity")
+    void testCacheKeyShape() {
+        int[] calls = {0};
+        RequestHandler echo = req -> {
+            calls[0]++;
+            HttpResponse r = new HttpResponse();
+            r.setBody("n=" + calls[0]);
+            return r;
+        };
+        RequestHandler handler = new CachingMiddleware(echo);
+        handler.handle(request("/a", "GET", "same", null));
+        assertEquals("MISS", handler.handle(request("/b", "GET", "same", null)).getHeader("X-Cache"));
+        handler.handle(request("/a", "GET", "aaaaaaaaaaaa1", null));
+        assertEquals("MISS", handler.handle(request("/a", "GET", "aaaaaaaaaaaa2", null)).getHeader("X-Cache"));
+        handler.handle(request("/a", "GET", "aaaaa1aaaaaaaa", null));
+        assertEquals("MISS", handler.handle(request("/a", "GET", "aaaaa2aaaaaaaa", null)).getHeader("X-Cache"));
+        handler.handle(request("/a", "GET", "1zzzzzzzzzzzzz", null));
+        assertEquals("MISS", handler.handle(request("/a", "GET", "2zzzzzzzzzzzzz", null)).getHeader("X-Cache"));
+        HttpRequest two = new HttpRequest("GET", "/pBearer");
+        two.setHeader("Authorization", " q");
+        handler.handle(request("/p", "GET", "q", null));
+        assertEquals("MISS", handler.handle(two).getHeader("X-Cache"));
+    }
+
+    @Test
+    @DisplayName("Cache key keeps the first characters of the header and the case of the path")
+    void testCacheKeyFirstCharsAndCase() {
+        int[] calls = {0};
+        RequestHandler echo = req -> {
+            calls[0]++;
+            HttpResponse r = new HttpResponse();
+            r.setBody("n=" + calls[0]);
+            return r;
+        };
+        RequestHandler handler = new CachingMiddleware(echo);
+        HttpRequest one = new HttpRequest("GET", "/a");
+        one.setHeader("Authorization", "Aaaaaaa token");
+        handler.handle(one);
+        // Differs only in the first character, only in the seventh, only by outer whitespace.
+        for (String other : new String[] {"Baaaaaa token", "Aaaaaab token", " Aaaaaaa token", "Aaaaaaa token "}) {
+            HttpRequest two = new HttpRequest("GET", "/a");
+            two.setHeader("Authorization", other);
+            assertEquals("MISS", handler.handle(two).getHeader("X-Cache"), other);
+        }
+        handler.handle(new HttpRequest("GET", "/Path"));
+        assertEquals("MISS", handler.handle(new HttpRequest("GET", "/path")).getHeader("X-Cache"));
+        handler.handle(new HttpRequest("GET", "/q"));
+        assertEquals("MISS", handler.handle(new HttpRequest("GET", "x/q")).getHeader("X-Cache"));
+        assertEquals("MISS", handler.handle(new HttpRequest("GET", "/q/")).getHeader("X-Cache"));
+        assertEquals("MISS", handler.handle(new HttpRequest("GET", "|q")).getHeader("X-Cache"));
+        assertEquals("HIT", handler.handle(new HttpRequest("GET", "/Path")).getHeader("X-Cache"));
+    }
+
+    @Test
+    @DisplayName("A bare token header does not share the entry of the Bearer header")
+    void testBareTokenDoesNotShareBearerEntry() {
+        RequestHandler handler = fullStack();
+        HttpResponse first = handler.handle(request("/api/protected", "GET", "valid-token-123", "1.1.1.1"));
+        HttpRequest bare = new HttpRequest("GET", "/api/protected");
+        bare.setHeader("Authorization", "valid-token-123");
+        bare.setHeader("X-Client-IP", "2.2.2.2");
+        HttpResponse second = handler.handle(bare);
+        assertEquals(200, first.getStatusCode());
+        assertEquals(401, second.getStatusCode());
+        assertEquals("MISS", second.getHeader("X-Cache"));
+    }
+
+    @Test
+    @DisplayName("Cache key keeps the query string and the whole long path")
+    void testCacheKeyQueryAndLongPath() {
+        RequestHandler echo = req -> new HttpResponse();
+        RequestHandler handler = new CachingMiddleware(echo);
+        handler.handle(new HttpRequest("GET", "/search?q=1"));
+        assertEquals("MISS", handler.handle(new HttpRequest("GET", "/search?q=2")).getHeader("X-Cache"));
+        assertEquals("MISS", handler.handle(new HttpRequest("GET", "/search")).getHeader("X-Cache"));
+        assertEquals("HIT", handler.handle(new HttpRequest("GET", "/search?q=1")).getHeader("X-Cache"));
+        handler.handle(new HttpRequest("GET", "/api/users/1001"));
+        assertEquals("MISS", handler.handle(new HttpRequest("GET", "/api/users/1002")).getHeader("X-Cache"));
+        assertEquals("HIT", handler.handle(new HttpRequest("GET", "/api/users/1001")).getHeader("X-Cache"));
+        String longPath = "/" + "segment/".repeat(12);
+        handler.handle(new HttpRequest("GET", longPath + "a"));
+        assertEquals("MISS", handler.handle(new HttpRequest("GET", longPath + "b")).getHeader("X-Cache"));
     }
 }
