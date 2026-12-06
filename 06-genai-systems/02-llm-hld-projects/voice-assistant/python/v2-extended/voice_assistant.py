@@ -25,8 +25,8 @@ turn (APPROACH 4: without truncation the model believes the user heard
 sentences that were never played). The user turn is kept too, so
 context stays in user/assistant pairs. Everything else is v1. The
 orchestrator is still not safe for concurrent sessions: the partial
-transcript and the barge-in epoch are shared by all sessions (a v1
-limit, unchanged).
+transcript and the barge-in epoch are shared by all sessions (v1 now keeps
+both per session; v2 is unchanged).
 """
 
 from abc import ABC, abstractmethod
