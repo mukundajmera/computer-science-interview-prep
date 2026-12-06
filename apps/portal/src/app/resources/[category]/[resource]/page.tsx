@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { MarkdownRenderer } from "@/components/content/MarkdownRenderer";
 import { loadFile } from "@/content/loader";
+import { demoteHeadings } from "@/content/heading-anchors";
 import { listInterviewProblems } from "@/content/interviews";
 import { renderPortalMarkdown } from "@/content/portal-markdown";
 import {
@@ -47,7 +48,7 @@ export default async function ResourceDetailPage({ params }: Props) {
         <p className="text-sm font-medium text-blue-700">{entry.category}</p>
         <h1 className="mt-1 text-2xl font-bold">{entry.title}</h1>
       </div>
-      <MarkdownRenderer html={html} />
+      <MarkdownRenderer html={demoteHeadings(html)} />
     </div>
   );
 }

@@ -32,6 +32,7 @@ async function importTypeScriptModule(relativePath) {
 
 const {
   buildArticleOutline,
+  demoteHeadings,
   selectTocHeadings,
   slugifyHeading,
   headingPlainText,
@@ -65,7 +66,7 @@ test("ids are unique across every section of a page, in document order", () => {
   );
   assert.deepEqual(
     outline.headings.map((heading) => heading.level),
-    [2, 3, 2, 2, 2]
+    [3, 4, 3, 3, 3]
   );
   assert.deepEqual(
     outline.headings.map((heading) => heading.text),
@@ -78,10 +79,45 @@ test("each heading carries an anchor link to its own id", () => {
 
   assert.equal(
     outline.sections[0].html,
-    '<h3 id="sharding-strategy">Sharding strategy' +
+    '<h4 id="sharding-strategy">Sharding strategy' +
       '<a class="heading-anchor" href="#sharding-strategy" aria-label="Link to this section">#</a>' +
-      "</h3>"
+      "</h4>"
   );
+});
+
+test("every Markdown heading is demoted one level so the page keeps one h1", () => {
+  const outline = buildArticleOutline([
+    { label: "Problem", html: "<h1>Title</h1><h2>A</h2><h3>B</h3><h4>C</h4><h5>D</h5><h6>E</h6>" },
+    { label: "Design", html: "<h1>Second title</h1>" },
+  ]);
+  const html = outline.sections.map((section) => section.html).join("");
+
+  assert.doesNotMatch(html, /<h1/);
+  assert.deepEqual(
+    outline.headings.map((heading) => heading.level),
+    [2, 3, 4, 5, 6, 6, 2]
+  );
+  assert.match(html, /<h2 id="title">Title/);
+  assert.match(html, /<h6 id="d">D/);
+  assert.match(html, /<h6 id="e">E/);
+});
+
+test("demoteHeadings moves h1-h6 down one level and leaves other tags alone", () => {
+  assert.equal(
+    demoteHeadings('<h1 id="a">T</h1><h2>U</h2><h5 class="x">V</h5><h6>W</h6><header>H</header><hr><p>h1</p>'),
+    '<h2 id="a">T</h2><h3>U</h3><h6 class="x">V</h6><h6>W</h6><header>H</header><hr><p>h1</p>'
+  );
+});
+
+test("pages that render Markdown outside the article outline demote its headings", () => {
+  for (const file of [
+    "../src/app/coding/page.tsx",
+    "../src/app/resources/[category]/[resource]/page.tsx",
+  ]) {
+    const source = readSource(file);
+    assert.match(source, /demoteHeadings\(/, file);
+    assert.equal((source.match(/<h1\b/g) || []).length <= 1, true, file);
+  }
 });
 
 test("the pass is idempotent, so re-rendering cannot duplicate ids", () => {
@@ -103,7 +139,7 @@ test("wide tables get their own scrolling box", () => {
   );
 });
 
-test("the contents list only offers h2 and h3 and needs three of them", () => {
+test("the contents list offers the Markdown ## and ### headings (h3, h4) and needs three of them", () => {
   const outline = buildArticleOutline([
     { html: "<h1>Title</h1><h2>One</h2><h3>Two</h3><h4>Three</h4>" },
   ]);
@@ -182,7 +218,7 @@ function scanArticlePage(html) {
   const dom = stripDynamicMarkup(html);
   const headings = [];
 
-  for (const heading of dom.matchAll(/<h([1-4])([^>]*)>([\s\S]*?)<\/h\1>/g)) {
+  for (const heading of dom.matchAll(/<h([1-6])([^>]*)>([\s\S]*?)<\/h\1>/g)) {
     const id = (heading[2].match(/\sid="([^"]+)"/) || [])[1];
     if (!id) continue;
     const hrefs = [];
@@ -220,16 +256,20 @@ function scanArticlePage(html) {
     missingAnchor,
     tocHrefs,
     hasMeasure: dom.indexOf("max-w-[70ch]") !== -1,
+    h1Count: (dom.match(/<h1[\s>]/g) || []).length,
   };
 }
 
 function assertReadingContract(relativeFile, html, violations) {
   const seen = scanArticlePage(html);
   const byLevel = seen.headings.filter(
-    (heading) => heading.level === 2 || heading.level === 3
+    (heading) => heading.level === 3 || heading.level === 4
   );
   const ids = seen.headings.map((heading) => heading.id);
 
+  if (seen.h1Count > 1) {
+    violations.push(`${relativeFile}: ${seen.h1Count} h1 headings, expected one`);
+  }
   const duplicated = ids.filter((id, index) => ids.indexOf(id) !== index);
   if (duplicated.length > 0) {
     violations.push(
@@ -250,14 +290,14 @@ function assertReadingContract(relativeFile, html, violations) {
     if (ids.indexOf(href) === -1) {
       violations.push(`${relativeFile}: contents link #${href} has no heading id`);
     } else if (!byLevel.some((heading) => heading.id === href)) {
-      violations.push(`${relativeFile}: contents link #${href} is not an h2/h3 heading`);
+      violations.push(`${relativeFile}: contents link #${href} is not an h3/h4 heading`);
     }
   }
   if (byLevel.length >= 3 && seen.tocHrefs.length === 0) {
-    violations.push(`${relativeFile}: ${byLevel.length} h2/h3 headings but no contents rail`);
+    violations.push(`${relativeFile}: ${byLevel.length} h3/h4 headings but no contents rail`);
   }
   if (byLevel.length < 3 && seen.tocHrefs.length > 0) {
-    violations.push(`${relativeFile}: contents rail shown for only ${byLevel.length} h2/h3 headings`);
+    violations.push(`${relativeFile}: contents rail shown for only ${byLevel.length} h3/h4 headings`);
   }
   if (seen.headings.length > 0 && !seen.hasMeasure) {
     violations.push(`${relativeFile}: no prose max-w-[70ch] measure class`);
@@ -320,15 +360,35 @@ test("the exported pages keep unique ids and resolvable contents links", (t) => 
   assert.deepEqual(violations, []);
 });
 
+test("every exported page has exactly one h1", (t) => {
+  const outDir = fileURLToPath(new URL("../out", import.meta.url));
+  if (!fs.existsSync(outDir)) {
+    t.diagnostic("apps/portal/out not built yet, so the one-h1 sweep did not run.");
+    return;
+  }
+  const offenders = [];
+  let pages = 0;
+  for (const file of walkIndexHtml(outDir)) {
+    pages += 1;
+    const dom = stripDynamicMarkup(fs.readFileSync(file, "utf-8"));
+    const count = (dom.match(/<h1[\s>]/g) || []).length;
+    if (count !== 1) {
+      offenders.push(`${path.relative(outDir, file).split(path.sep).join("/")}: ${count}`);
+    }
+  }
+  assert.ok(pages > 500, `only ${pages} pages exported`);
+  assert.deepEqual(offenders, []);
+});
+
 test("the export scanner catches duplicated ids and dangling contents links", () => {
   const good = [
     '<article class="prose prose-slate max-w-[70ch]">',
-    '<h2 id="one">One<a class="heading-anchor" href="#one">#</a></h2>',
-    '<h2 id="two">Two<a class="heading-anchor" href="#two">#</a></h2>',
-    '<h3 id="three">Three<a class="heading-anchor" href="#three">#</a></h3>',
+    '<h3 id="one">One<a class="heading-anchor" href="#one">#</a></h3>',
+    '<h3 id="two">Two<a class="heading-anchor" href="#two">#</a></h3>',
+    '<h4 id="three">Three<a class="heading-anchor" href="#three">#</a></h4>',
     '<nav aria-label="On this page"><ul><li><a href="#one">One</a></li>',
     '<li><a href="#two">Two</a></li><li><a href="#three">Three</a></li></ul></nav>',
-    "<script>self.__next_f.push([1,\"<h2 id=\\\"one\\\">dup</h2>\"])</script>",
+    "<script>self.__next_f.push([1,\"<h3 id=\\\"one\\\">dup</h3>\"])</script>",
   ].join("");
   const clean = [];
   assertReadingContract("good/index.html", good, clean);
@@ -336,8 +396,8 @@ test("the export scanner catches duplicated ids and dangling contents links", ()
 
   const broken = [
     '<div class="prose max-w-[70ch]">',
-    '<h2 id="one">One<a class="heading-anchor" href="#missing">#</a></h2>',
-    '<h2 id="one">One again</h2>',
+    '<h3 id="one">One<a class="heading-anchor" href="#missing">#</a></h3>',
+    '<h3 id="one">One again</h3>',
     '<nav aria-label="On this page"><a href="#one">One</a><a href="#gone">Gone</a></nav>',
   ].join("");
   const found = [];
@@ -349,17 +409,25 @@ test("the export scanner catches duplicated ids and dangling contents links", ()
       "heading without its own anchor link one",
       "heading anchors point nowhere one -> #missing",
       "contents link #gone has no heading id",
-      "contents rail shown for only 2 h2/h3 headings",
+      "contents rail shown for only 2 h3/h4 headings",
     ]
   );
 
   const measured = [];
   assertReadingContract(
     "no-measure/index.html",
-    '<h2 id="a">A<a class="heading-anchor" href="#a">#</a></h2>',
+    '<h3 id="a">A<a class="heading-anchor" href="#a">#</a></h3>',
     measured
   );
   assert.deepEqual(measured, ["no-measure/index.html: no prose max-w-[70ch] measure class"]);
+
+  const stacked = [];
+  assertReadingContract(
+    "stacked/index.html",
+    '<h1>Page</h1><div class="prose max-w-[70ch]"><h1>Tab one</h1><h1 class="x">Tab two</h1></div>',
+    stacked
+  );
+  assert.deepEqual(stacked, ["stacked/index.html: 3 h1 headings, expected one"]);
 
   // A page without headings must stay silent.
   const empty = [];
