@@ -87,13 +87,16 @@ def test_order_four_internal_split_keeps_keys_in_both_halves():
 
 
 @pytest.mark.parametrize("order", [4, 5, 6, 7, 8])
-def test_no_internal_node_is_left_empty_after_inserts(order):
+def test_no_internal_node_is_left_empty_after_any_insert(order):
+    # Checked after every insert, because an empty internal node can appear
+    # right after a split and be filled again by later inserts. Only order 4
+    # was affected before the fix (orders 5 and up are regression guards).
     tree = BPlusTreeIndex(order=order)
     for i in range(300):
         tree.insert(i, i)
-    for node in _internals(tree.root):
-        assert len(node.keys) >= 1
-        assert len(node.children) == len(node.keys) + 1
+        for node in _internals(tree.root):
+            assert len(node.keys) >= 1, (order, i)
+            assert len(node.children) == len(node.keys) + 1
     assert [k for k, _ in tree.range_scan(0, 299)] == list(range(300))
 
 

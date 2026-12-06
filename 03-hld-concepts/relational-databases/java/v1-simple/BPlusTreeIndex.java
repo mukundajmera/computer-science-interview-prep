@@ -84,7 +84,7 @@ public class BPlusTreeIndex<K extends Comparable<K>, V> {
     private void splitInternal(InternalNode parent, int index, InternalNode internal) {
         InternalNode newInternal = new InternalNode();
         // Middle key of the full node, so both halves keep keys (order / 2
-        // left the right half empty for even orders).
+        // left the right half empty at order 4).
         int mid = internal.keys.size() / 2;
 
         K upKey = internal.keys.get(mid);

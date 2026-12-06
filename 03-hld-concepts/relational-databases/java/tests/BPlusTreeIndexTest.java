@@ -99,8 +99,9 @@ public class BPlusTreeIndexTest {
             BPlusTreeIndex<Integer, Integer> tree = new BPlusTreeIndex<>(order);
             for (int i = 0; i < 300; i++) {
                 tree.insert(i, i);
+                // After every insert: an empty node can appear right after a split.
+                assertTrue(minInternalKeys(rootOf(tree)) >= 1, "order " + order + " insert " + i);
             }
-            assertTrue(minInternalKeys(rootOf(tree)) >= 1, "order " + order);
             for (int i = 0; i < 300; i++) {
                 assertEquals(Integer.valueOf(i), tree.search(i));
             }

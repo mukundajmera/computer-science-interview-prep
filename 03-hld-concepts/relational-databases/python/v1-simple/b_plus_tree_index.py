@@ -58,7 +58,7 @@ class BPlusTreeIndex:
     def _split_internal(self, parent: InternalNode, index: int, internal: InternalNode) -> None:
         new_internal = InternalNode()
         # Middle key of the full node, so both halves keep keys (order // 2
-        # left the right half empty for even orders).
+        # left the right half empty at order 4).
         mid = len(internal.keys) // 2
 
         up_key = internal.keys[mid]
