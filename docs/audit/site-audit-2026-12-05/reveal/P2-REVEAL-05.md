@@ -4,7 +4,7 @@
 - Round: Phase 2 (Instinct AI)
 - Date: 2026-12-06
 - Phase 1 report: `docs/audit/site-audit-2026-12-05/reveal/P1-REVEAL-05.md`
-- Live site reachable: yes (corroborated on the same route during P2-REVEAL-04: `/reveal/solution/coding/trie-pack/` loads). Evidence for this task is from `main` source (commit ba3952b7). Crawl counters such as `prev_next_links` were not re-measured; the underlying mechanisms were confirmed in source.
+- Live site reachable: yes (corroborated on the same route during P2-REVEAL-04: `/reveal/solution/coding/trie-pack/` loads). Evidence for this task is from `main` source (commit 37b90d6e). Crawl counters such as `prev_next_links` were not re-measured; the underlying mechanisms were confirmed in source.
 
 ## Finding check
 
