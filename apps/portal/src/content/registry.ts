@@ -13,6 +13,7 @@ import {
   HLD_CONCEPT_ORDER,
   PATTERN_ORDER,
   THEORY_PAGE_ORDER,
+  CODING_TOPIC_ORDER,
 } from "./prereq-order";
 import { isDraftContent, type DraftFlag } from "./draft-detection";
 import {
@@ -327,6 +328,12 @@ export function buildRegistry(): ContentRegistry {
     return rank;
   };
 
+  const codingRank = (topic: string) => {
+    const rank = CODING_TOPIC_ORDER.indexOf(topic);
+    if (rank < 0) throw new Error(`prereq-order: coding topic "${topic}" is not in CODING_TOPIC_ORDER`);
+    return rank;
+  };
+
   // Every list, sidebar and previous/next chain reads this order: easiest first.
   _cachedRegistry = {
     theory: orderByLevel(
@@ -350,7 +357,11 @@ export function buildRegistry(): ContentRegistry {
     genaiConcepts: orderExplicit(genaiConcepts, folderOf, GENAI_CONCEPT_ORDER),
     genaiLLD: orderByLevel(genaiLLD),
     genaiHLD: orderByLevel(genaiHLD),
-    codingTopics: orderByLevel(codingTopics),
+    codingTopics: orderByLevel(
+      codingTopics,
+      () => "",
+      (item) => codingRank(item.topic)
+    ),
     caseStudies: orderExplicit(caseStudies, folderOf, CASE_STUDY_ORDER),
   };
 

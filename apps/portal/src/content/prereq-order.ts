@@ -301,3 +301,42 @@ export const THEORY_PAGE_ORDER: readonly string[] = [
   "system-design-fundamentals/system-design-interview-delivery-framework",
   "system-design-fundamentals/lambda-vs-kappa-architecture",
 ];
+
+/**
+ * Coding topics: order inside a level (unit-levels.ts decides the level first).
+ * Built from every order finding in P1-CODING-01 to -04 (01 F06 F16 F24 F28 F32,
+ * 02 F15 F16, 03 F15 to F22, 04 F14 to F17) and the README 2-Week Plan. The 10
+ * un-numbered reading-note folders have the same topic as a numbered pack and
+ * take the same rules. Merging the duplicates is a separate fix. Rules between
+ * pages of different levels cannot hold inside a level, so level wins; the test
+ * lists those pairs. Conflicting findings are listed in the PR body.
+ */
+export const CODING_TOPIC_ORDER: readonly string[] = [
+  "01-two-pointers",
+  "two-pointers",
+  "02-sliding-window",
+  "sliding-window",
+  "15-prefix-sum",
+  "06-binary-search",
+  "binary-search",
+  "05-linked-list",
+  "04-stacks",
+  "03-intervals",
+  "16-matrices",
+  "08-dfs",
+  "09-bfs",
+  "bfs-dfs",
+  "07-heap",
+  "heap-priority-queue",
+  "11-graphs",
+  "10-backtracking",
+  "backtracking",
+  "13-greedy",
+  "greedy",
+  "12-dynamic-programming",
+  "dynamic-programming",
+  "14-trie",
+  "trie",
+  "17-union-find",
+  "union-find",
+];
