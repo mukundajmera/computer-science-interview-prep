@@ -4,7 +4,7 @@
 - Round: Phase 2 (Instinct AI)
 - Date: 2026-12-06
 - Phase 1 report: `docs/audit/site-audit-2026-12-05/quizzes/P1-QUIZZES-05.md`
-- Live site reachable: yes. Fetched `/quizzes/union-find/` on 2026-12-06; the page loads. All other evidence is from `main` source (commit 9c370513). Crawl counters such as `prev_next_links` and badge counts were not re-measured; the underlying mechanisms were confirmed in source.
+- Live site reachable: yes. Fetched `/quizzes/union-find/` on 2026-12-06; the page loads. All other evidence is from `main` source (commit cc664a44). Crawl counters such as `prev_next_links` and badge counts were not re-measured; the underlying mechanisms were confirmed in source.
 
 ## Finding check
 
