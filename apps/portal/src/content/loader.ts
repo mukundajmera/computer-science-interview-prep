@@ -1,6 +1,9 @@
 import fs from "fs";
 import matter from "gray-matter";
 import remarkGfm from "remark-gfm";
+import remarkMath from "remark-math";
+import rehypeKatex from "rehype-katex";
+import type { Options as KatexOptions } from "rehype-katex";
 import rehypePrettyCode from "rehype-pretty-code";
 import rehypeSanitize, { defaultSchema } from "rehype-sanitize";
 import type { Options as SanitizeSchema } from "rehype-sanitize";
@@ -124,6 +127,68 @@ const HIGHLIGHT_SANITIZE_SCHEMA: SanitizeSchema = {
   },
 };
 
+
+type MdastNode = { type: string; value?: string; children?: MdastNode[] };
+
+/** Plain words left once TeX commands and \text{...} groups are removed. */
+function plainWords(value: string): string[] {
+  return (
+    value
+      .replace(/\\text(?:bf|it|rm|sf|tt)?\{[^}]*\}/g, " ")
+      .replace(/\\[A-Za-z]+/g, " ")
+      .match(/[A-Za-z]{3,}/g) ?? []
+  );
+}
+
+/**
+ * True when a "$...$" pair is prose between two prices ("costs $5 and $10"),
+ * not an equation. Equations keep words inside \text{} or as TeX commands.
+ * Prose starts with a digit and holds a plain word, holds two plain words
+ * separated by spaces, or has no letters or digits at all.
+ */
+export function looksLikeCurrencyProse(value: string): boolean {
+  // "$___/$___": a blank placeholder between two prices has nothing to typeset.
+  if (!/[A-Za-z0-9\\]/.test(value)) return true;
+  // Digit-led: math unless it reads as the gap between two prices.
+  if (/^\s*[0-9]/.test(value)) {
+    // Any backslash escape (\frac, \%, \text) or ^ _ { } is equation content.
+    if (/\\.|[\^_{}]/.test(value)) return false;
+    // An unfinished expression ("100 / 4 = ", "100,") before a price is prose.
+    if (/[=+*/<>,;:-]\s*$/.test(value)) return true;
+    // Plain words ("495.00 is ", "50 vehicle ...") are prose between two prices.
+    if (plainWords(value).length > 0) return true;
+    // A closing "$" follows math directly; trailing space means it was the
+    // opening "$" of the next price.
+    return /\s$/.test(value);
+  }
+  const words = plainWords(value);
+  if (words.length === 0) return false;
+  return /[A-Za-z]{3,}\s+[A-Za-z]{3,}/.test(
+    value.replace(/\\text(?:bf|it|rm|sf|tt)?\{[^}]*\}/g, " ").replace(/\\[A-Za-z]+/g, " ")
+  );
+}
+
+/** Put a currency-looking inline-math node back as the text it came from. */
+function remarkMathCurrencyGuard() {
+  return function transform(tree: MdastNode) {
+    const walk = (node: MdastNode) => {
+      if (!node.children) return;
+      node.children = node.children.map((child) => {
+        if (child.type === "inlineMath" && typeof child.value === "string") {
+          if (looksLikeCurrencyProse(child.value)) {
+            return { type: "text", value: `$${child.value}$` };
+          }
+        }
+        walk(child);
+        return child;
+      });
+    };
+    walk(tree);
+  };
+}
+
+const KATEX_OPTIONS: KatexOptions = { strict: "ignore", trust: false };
+
 const preservedMermaidClasses = new WeakMap<Element, Properties["className"]>();
 
 function visitElements(node: Root | RootContent, visitor: (element: Element) => void) {
@@ -181,6 +246,8 @@ export async function renderMarkdown(
   const processor = unified()
     .use(remarkParse)
     .use(remarkGfm)
+    .use(remarkMath)
+    .use(remarkMathCurrencyGuard)
     .use(remarkRehype);
 
   if (options.rewriteHref) {
@@ -192,6 +259,9 @@ export async function renderMarkdown(
     .use(rehypePrettyCode, { theme: HIGHLIGHT_THEMES })
     .use(rehypeRestoreMermaidAfter())
     .use(rehypeSanitize, HIGHLIGHT_SANITIZE_SCHEMA)
+    // KaTeX runs after the sanitizer on purpose: it only reads the sanitized math
+    // source and writes its own fixed markup (trust is off, a bad formula renders as red source text).
+    .use(rehypeKatex, KATEX_OPTIONS)
     .use(rehypeStringify)
     .process(md);
   return { html: result.toString(), frontmatter: data };
