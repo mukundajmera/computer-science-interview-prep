@@ -4,7 +4,7 @@
 - Round: Phase 2 (Instinct AI)
 - Date: 2026-12-06
 - Phase 1 report: `docs/audit/site-audit-2026-12-05/reveal/P1-REVEAL-10.md`
-- Live site reachable: yes. Fetched `/reveal/solution/lld/instagram-core/` on 2026-12-06; the page loads with the browser title "System Design Prep" (matching P1's title_tag finding). All other evidence is from `main` source (commit ba3952b7). Crawl counters such as `words_in_main` and `prev_next_links` were not re-measured; the underlying mechanisms were confirmed in source.
+- Live site reachable: yes. Fetched `/reveal/solution/lld/instagram-core/` on 2026-12-06; the page loads with the browser title "System Design Prep" (matching P1's title_tag finding). All other evidence is from `main` source (commit a776a8d9). Crawl counters such as `words_in_main` and `prev_next_links` were not re-measured; the underlying mechanisms were confirmed in source.
 
 ## Finding check
 
