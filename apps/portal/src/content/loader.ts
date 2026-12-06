@@ -149,16 +149,17 @@ function plainWords(value: string): string[] {
 export function looksLikeCurrencyProse(value: string): boolean {
   // "$___/$___": a blank placeholder between two prices has nothing to typeset.
   if (!/[A-Za-z0-9\\]/.test(value)) return true;
-  // Digit-led: a price list unless it has equation content (a TeX command,
-  // ^ _ { }, or an operator between two operands).
+  // Digit-led: math unless it reads as the gap between two prices.
   if (/^\s*[0-9]/.test(value)) {
-    // An unfinished expression ("100 / 4 = " before a price) is prose.
-    if (/[=+*/<>-]\s*$/.test(value)) return true;
-    const equationLike =
-      /\\[A-Za-z]+|[\^_{}]/.test(value) ||
-      (plainWords(value).length === 0 &&
-        /[0-9A-Za-z)]\s*[=+*/<>\u00d7\u2264\u2265-]\s*[0-9A-Za-z(\\]/.test(value));
-    return !equationLike;
+    // Any backslash escape (\frac, \%, \text) or ^ _ { } is equation content.
+    if (/\\.|[\^_{}]/.test(value)) return false;
+    // An unfinished expression ("100 / 4 = ", "100,") before a price is prose.
+    if (/[=+*/<>,;:-]\s*$/.test(value)) return true;
+    // Plain words ("495.00 is ", "50 vehicle ...") are prose between two prices.
+    if (plainWords(value).length > 0) return true;
+    // A closing "$" follows math directly; trailing space means it was the
+    // opening "$" of the next price.
+    return /\s$/.test(value);
   }
   const words = plainWords(value);
   if (words.length === 0) return false;
