@@ -72,13 +72,17 @@ test("the registry orders every section with orderByLevel", () => {
     "genaiConcepts: orderExplicit(genaiConcepts, folderOf, GENAI_CONCEPT_ORDER)",
     "genaiLLD: orderByLevel(genaiLLD)",
     "genaiHLD: orderByLevel(genaiHLD)",
-    "codingTopics: orderByLevel(codingTopics)",
     "caseStudies: orderExplicit(caseStudies, folderOf, CASE_STUDY_ORDER)",
   ]) {
     assert.ok(registry.includes(call), call);
   }
   assert.ok(
     /theory: orderByLevel\(\s*theory,\s*\(item\) => item\.topicArea,\s*\(item\) => theoryRank\(item\.href\.replace\("\/theory\/", ""\)\)\s*\)/.test(
+      registry
+    )
+  );
+  assert.ok(
+    /codingTopics: orderByLevel\(\s*codingTopics,\s*\(\) => "",\s*\(item\) => codingRank\(item\.topic\)\s*\)/.test(
       registry
     )
   );
