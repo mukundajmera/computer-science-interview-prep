@@ -4,7 +4,7 @@
 - Round: Phase 2 (Instinct AI)
 - Date: 2026-12-06
 - Phase 1 report: `docs/audit/site-audit-2026-12-05/interview/P1-INTERVIEW-08.md`
-- Live site reachable: yes. Fetched `/interview/lld/vending-machine/` on 2026-12-06; the page loads. All other evidence is from `main` source (commit 9fc5943a). Crawl counters such as `words_in_main`, `level_badge_count` and `prev_next_links` were not re-measured; the underlying mechanisms were confirmed in source.
+- Live site reachable: yes. Fetched `/interview/lld/vending-machine/` on 2026-12-06; the page loads. All other evidence is from `main` source (commit 4ab0ff40). Crawl counters such as `words_in_main`, `level_badge_count` and `prev_next_links` were not re-measured; the underlying mechanisms were confirmed in source.
 
 ## Finding check
 
