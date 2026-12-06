@@ -32,7 +32,7 @@ Only P0 and P1 findings are listed.
 
 ## Level comparison
 
-The pages show no level badges. P1 proposes `/reveal/solution/hld/collaborative-doc-editor/`, `/reveal/solution/hld/content-moderation-platform/`, `/reveal/solution/hld/distributed-cache/` and `/reveal/solution/hld/news-feed/` as Advanced, and the other eight as Intermediate, including demoting content-moderation from its source's Advanced label (F02). The cited content evidence exists in source (verified above). The proposals rest on rubric judgments I did not independently re-derive; I have no evidence contradicting them, so I agree with the proposals.
+The pages show no level badges. P1 proposes 5 pages as Advanced: `/reveal/solution/hld/collaborative-doc-editor/`, `/reveal/solution/hld/content-moderation-platform/`, `/reveal/solution/hld/distributed-cache/`, `/reveal/solution/hld/news-feed/` and `/reveal/solution/hld/quick-commerce-delivery/`; and the other seven as Intermediate, including demoting content-moderation from its source's Advanced label (F02). The cited content evidence exists in source (verified above). The proposals rest on rubric judgments I did not independently re-derive; I have no evidence contradicting them, so I agree with the proposals.
 
 ## Not checked
 
