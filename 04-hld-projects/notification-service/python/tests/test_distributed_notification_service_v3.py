@@ -17,24 +17,22 @@ def _fresh_module():
     return importlib.util.module_from_spec(spec), spec
 
 
-def test_module_currently_fails_to_import_without_enum():
-    # Pinned as current behavior: the module uses Enum (DeliveryMode, ContentionPolicy)
-    # but never imports it, so a plain import raises NameError. The tests below
-    # load the module with Enum pre-seeded to exercise the rest of it. When the
-    # missing import is fixed in production, this test should be updated.
+def test_module_imports_on_its_own():
+    # The module uses Enum (DeliveryMode, ContentionPolicy). It used to raise
+    # NameError on a plain import because Enum was never imported.
     module, spec = _fresh_module()
-    with pytest.raises(NameError, match="Enum"):
-        spec.loader.exec_module(module)
+    spec.loader.exec_module(module)
+    assert module.DeliveryMode.__mro__[1] is enum.Enum
+    assert module.ContentionPolicy.__mro__[1] is enum.Enum
 
 
-def _load_with_enum():
+def _load():
     module, spec = _fresh_module()
-    module.Enum = enum.Enum
     spec.loader.exec_module(module)
     return module
 
 
-_v3 = _load_with_enum()
+_v3 = _load()
 BulkNotificationProcessor = _v3.BulkNotificationProcessor
 BulkNotificationRequest = _v3.BulkNotificationRequest
 BulkResult = _v3.BulkResult
@@ -248,3 +246,11 @@ class TestPatternHookEnums:
         assert [p.name for p in ContentionPolicy] == [
             "OPTIMISTIC", "PESSIMISTIC", "SERIAL_QUEUE", "DISTRIBUTED_LOCK"]
         assert DeliveryMode("SSE") is DeliveryMode.SSE
+
+    def test_values_equal_names_and_unknown_values_are_rejected(self):
+        assert all(m.value == m.name for m in DeliveryMode)
+        assert all(p.value == p.name for p in ContentionPolicy)
+        with pytest.raises(ValueError):
+            DeliveryMode("WEBRTC")
+        with pytest.raises(ValueError):
+            ContentionPolicy("NONE")

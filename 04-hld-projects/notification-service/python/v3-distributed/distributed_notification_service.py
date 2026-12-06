@@ -6,6 +6,7 @@ Multi-region notification service with advanced routing.
 
 from dataclasses import dataclass, field
 from datetime import datetime
+from enum import Enum
 from typing import Dict, List, Optional, Set
 from abc import ABC, abstractmethod
 from concurrent.futures import ThreadPoolExecutor
