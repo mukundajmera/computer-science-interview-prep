@@ -4,7 +4,7 @@
 - Round: Phase 2 (Instinct AI)
 - Date: 2026-12-06
 - Phase 1 report: `docs/audit/site-audit-2026-12-05/theory/P1-THEORY-03.md`
-- Live site reachable: yes. Fetched `/theory/concurrency/ring-buffers/` on 2026-12-06; the page loads with the browser title "Ring Buffers". All other evidence is from `main` source (commit 5cb1c550). Crawl counters such as `h1_count` and `level_badge_count` were not re-measured; the underlying mechanisms were confirmed in source.
+- Live site reachable: yes. Fetched `/theory/concurrency/ring-buffers/` on 2026-12-06; the page loads with the browser title "Ring Buffers". All other evidence is from `main` source (commit 70964d36). Crawl counters such as `h1_count` and `level_badge_count` were not re-measured; the underlying mechanisms were confirmed in source.
 
 ## Finding check
 
@@ -19,7 +19,7 @@ Verdict tally: 12 CONFIRMED, 0 NOT SUPPORTED, 0 CANNOT TELL. 12 findings in all.
 | P1-THEORY-03-F05 | CONFIRMED | `00-theory/data-structures/b-trees-and-b-plus-trees.md:1` is `# B-Trees and B+ Trees: Theoretical Foundation for Systems Design` (verified); mechanism as above. |
 | P1-THEORY-03-F06 | CONFIRMED | `00-theory/data-structures/big-data-structures.md:1` is `# Big Data Structures` (verified); mechanism as above. |
 | P1-THEORY-03-F07 | CONFIRMED | `00-theory/data-structures/inverted-indexes-and-roaring-bitmaps.md:1` is `# Inverted Indexes, Postings Compression & Roaring Bitmaps` (verified); mechanism as above. |
-| P1-THEORY-03-F08 | CONFIRMED | `registry.ts:180` hard-codes every theory item `difficulty: "beginner"` (P1 cited 168-183; assignment at line 180, verified). Depth evidence verified: lock-free `:77-89` reclamation mitigations (tagged pointers etc.), ring-buffers `:48-63` false sharing/cache lines, advanced-hash-tables `:121-162` Swiss Tables/SIMD, inverted-indexes `:27-120` FST term dictionary (all spot-verified). |
+| P1-THEORY-03-F08 | CONFIRMED | `registry.ts:179` hard-codes every theory item `difficulty: "beginner"` (P1 cited 168-183; assignment at line 179, verified). Depth evidence verified: lock-free `:77-89` reclamation mitigations (tagged pointers etc.), ring-buffers `:48-63` false sharing/cache lines, advanced-hash-tables `:121-162` Swiss Tables/SIMD, inverted-indexes `:27-120` FST term dictionary (all spot-verified). |
 | P1-THEORY-03-F09 | CONFIRMED | `app/theory/[topicArea]/page.tsx:17-27` renders all articles of the area via ContentList with no metadata (verified); badges come from the registry default (verified). The six-badge count and 40-word index size are from P1's crawl, not re-measured. |
 | P1-THEORY-03-F10 | CONFIRMED | Reading order derives from sorted filenames: `content/loader.ts:89-99` lists markdown files with `.sort()` (verified), and `registry.ts:170-184` builds items in that order (verified). Alphabetically the concurrency trio orders deadlock < lock-free < ring-buffers < synchronization, matching P1's neighbor records. Lesson depth at `lock-free-data-structures-and-aba.md:3-27,77-89` verified. |
 | P1-THEORY-03-F11 | CONFIRMED | Same ordering mechanism (loader.ts:89-99, verified). `ring-buffers.md:48-63` memory-ordering content verified. |
