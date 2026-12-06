@@ -32,7 +32,7 @@ Only P0 and P1 findings are listed.
 
 ## Level comparison
 
-The pages show no level badges. P1 proposes the eight genai-hld solution pages as Advanced and the four hld solution pages (ad-click-aggregator, bot-detection-platform, bot-detection, brokerage-platform) as Intermediate. P1's level table gives no per-page evidence citations beyond the findings above. I have no evidence contradicting the proposals, so I agree with them while noting their basis was not re-derived.
+The pages show no level badges. P1 proposes 9 pages as Advanced: the eight genai-hld solution pages plus the hld solution page brokerage-platform; and 3 hld solution pages as Intermediate: ad-click-aggregator, bot-detection-platform and bot-detection. P1's level table gives no per-page evidence citations beyond the findings above. I have no evidence contradicting the proposals, so I agree with them while noting their basis was not re-derived.
 
 ## Not checked
 
