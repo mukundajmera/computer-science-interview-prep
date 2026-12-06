@@ -167,6 +167,19 @@ test("GenAI concepts are no longer all advanced, and coding topics are no longer
   assert.equal(levels.lessonLevel("genai-concept", "prompting-tools-agents"), "intermediate");
   assert.equal(levels.lessonLevel("genai-concept", "agents-mcp-memory"), "advanced");
   assert.equal(levels.lessonLevel("genai-concept", "attention-variants-gqa-mqa"), "intermediate");
+  const lldKey = Object.keys(levels.GENAI_LLD_LEVELS)[0];
+  assert.equal(levels.lessonLevel("genai-lld", lldKey), levels.GENAI_LLD_LEVELS[lldKey]);
+  for (const [section, table] of [
+    ["genai-lld", levels.GENAI_LLD_LEVELS],
+    ["genai-hld", levels.GENAI_HLD_LEVELS],
+    ["genai-concept", levels.GENAI_CONCEPT_LEVELS],
+    ["coding", levels.CODING_TOPIC_LEVELS],
+    ["case-study", levels.CASE_STUDY_LEVELS],
+  ]) {
+    for (const [key, level] of Object.entries(table)) {
+      assert.equal(levels.lessonLevel(section, key), level, `${section}/${key}`);
+    }
+  }
   assert.equal(levels.lessonLevel("coding", "no-such-topic"), "intermediate");
   assert.equal(levels.lessonLevel("case-study", "no-such-study"), "intermediate");
   assert.ok(new Set(Object.values(levels.CODING_TOPIC_LEVELS)).size >= 2);

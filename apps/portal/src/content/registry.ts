@@ -6,6 +6,7 @@ import {
   type LearningMetadata,
 } from "./learning-metadata";
 import { lessonLevel, projectLevel } from "./unit-levels";
+import { orderByLevel } from "./unit-order";
 import { isDraftContent, type DraftFlag } from "./draft-detection";
 import {
   filterAllowedPortalSourcePath,
@@ -300,17 +301,18 @@ export function buildRegistry(): ContentRegistry {
   _cachedDraftHrefs = draftHrefs;
   console.log(`[registry] draft pages (kept out of search): ${draftHrefs.size}`);
 
+  // Every list, sidebar and previous/next chain reads this order: easiest first.
   _cachedRegistry = {
-    theory,
-    patterns,
-    lldProjects,
-    hldConcepts,
-    hldProjects,
-    genaiConcepts,
-    genaiLLD,
-    genaiHLD,
-    codingTopics,
-    caseStudies,
+    theory: orderByLevel(theory, (item) => item.topicArea),
+    patterns: orderByLevel(patterns, (item) => item.patternCategory),
+    lldProjects: orderByLevel(lldProjects),
+    hldConcepts: orderByLevel(hldConcepts),
+    hldProjects: orderByLevel(hldProjects),
+    genaiConcepts: orderByLevel(genaiConcepts),
+    genaiLLD: orderByLevel(genaiLLD),
+    genaiHLD: orderByLevel(genaiHLD),
+    codingTopics: orderByLevel(codingTopics),
+    caseStudies: orderByLevel(caseStudies),
   };
 
   return _cachedRegistry;
