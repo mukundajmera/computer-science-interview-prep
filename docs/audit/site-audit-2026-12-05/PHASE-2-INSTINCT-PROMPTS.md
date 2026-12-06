@@ -9,7 +9,7 @@ This file holds one self-contained prompt per Phase 1 task: 97 prompts in all (9
 4. When all Phase 2 PRs are merged, every page folder holds both rounds side by side, and `SUMMARY.md` is updated with the combined verdicts and the final fix plan.
 
 ## Report folder layout (shared by Phase 1 and Phase 2)
-```
+```text
 docs/audit/site-audit-2026-12-05/
   SUMMARY.md                      Phase 1 findings ranked by severity, plus the fix plan
   PHASE-2-INSTINCT-PROMPTS.md     this file
