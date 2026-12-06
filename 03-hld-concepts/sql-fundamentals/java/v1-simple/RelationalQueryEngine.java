@@ -57,12 +57,10 @@ public class RelationalQueryEngine {
                 }
             }
 
-            // Missing primary keys
-            if (!isUpdate) {
-                for (String pk : primaryKeys) {
-                    if (!row.containsKey(pk) || row.get(pk) == null) {
-                        throw new IllegalArgumentException("Primary key '" + pk + "' cannot be null");
-                    }
+            // Primary keys can never be null, on insert or when an update sets one to null
+            for (String pk : primaryKeys) {
+                if (!row.containsKey(pk) || row.get(pk) == null) {
+                    throw new IllegalArgumentException("Primary key '" + pk + "' cannot be null");
                 }
             }
 

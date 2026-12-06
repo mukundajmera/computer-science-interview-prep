@@ -191,11 +191,11 @@ def test_null_unique_values_do_not_collide():
     assert [r["owner"] for r in db.select("acct")] == [None, None]
 
 
-def test_update_can_null_a_primary_key_like_v1():
-    # Current behavior inherited from v1: the not-null primary key check only runs on insert.
+def test_update_cannot_null_a_primary_key():
     db = _db(2)
-    db.update("acct", lambda r: r["id"] == 1, {"id": None})
-    assert db.select("acct")[1]["id"] is None
+    with pytest.raises(ValueError, match="Primary key 'id' cannot be null"):
+        db.update("acct", lambda r: r["id"] == 1, {"id": None})
+    assert [r["id"] for r in db.select("acct")] == [0, 1]
 
 
 def test_rollback_removes_keys_an_update_added():
@@ -242,13 +242,15 @@ def test_savepoints_from_an_ended_transaction_leave_no_marks_behind():
 
 
 def test_null_in_one_unique_column_does_not_skip_the_next_one():
-    db = _db(0)
-    db.insert("acct", {"id": 0, "owner": "x"})
-    db.insert("acct", {"id": 1, "owner": "y"})
-    before = db.select("acct")
-    with pytest.raises(ValueError, match="Unique constraint failed for column 'owner'"):
-        db.update("acct", lambda r: r["id"] == 0, {"id": None, "owner": "y"})
-    assert db.select("acct") == before
+    db = Database()
+    db.create_table(Table("t", [Column("id", int, primary_key=True), Column("a", str, unique=True),
+                                Column("b", str, unique=True)]))
+    db.insert("t", {"id": 0, "a": "p", "b": "x"})
+    db.insert("t", {"id": 1, "a": "q", "b": "y"})
+    before = db.select("t")
+    with pytest.raises(ValueError, match="Unique constraint failed for column 'b'"):
+        db.update("t", lambda r: r["id"] == 0, {"a": None, "b": "y"})
+    assert db.select("t") == before
 
 
 def test_primary_key_alone_is_unique():

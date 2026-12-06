@@ -62,10 +62,10 @@ class Table:
                 col = self.columns[col_name]
                 if value is not None and not isinstance(value, col.col_type):
                     raise ValueError(f"Column '{col_name}' expects {col.col_type.__name__}, got {type(value).__name__}")
-        if not is_update:
-            for pk in self.primary_keys:
-                if row.get(pk) is None:
-                    raise ValueError(f"Primary key '{pk}' cannot be null")
+        # Primary keys can never be null, on insert or when an update sets one to None
+        for pk in self.primary_keys:
+            if row.get(pk) is None:
+                raise ValueError(f"Primary key '{pk}' cannot be null")
         for col_name in self.unique_columns:
             value = row.get(col_name)
             if value is None:

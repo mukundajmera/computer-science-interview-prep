@@ -170,11 +170,12 @@ def test_index_join_builds_missing_index_on_right_column():
     assert db.tables["users"].rows_scanned == 4
 
 
-def test_update_can_null_a_primary_key_like_v1():
-    # Current behavior inherited from v1: the not-null primary key check only runs on insert.
+def test_update_cannot_null_a_primary_key():
     db = _db(2)
-    db.update("users", lambda r: r["id"] == 1, {"id": None})
-    assert db.select_eq("users", "email", "u1@x")[0]["id"] is None
+    with pytest.raises(ValueError, match="Primary key 'id' cannot be null"):
+        db.update("users", lambda r: r["id"] == 1, {"id": None})
+    assert db.select_eq("users", "email", "u1@x")[0]["id"] == 1
+    assert [r["id"] for r in db.select("users")] == [0, 1]
 
 
 def test_null_in_one_unique_column_does_not_skip_the_next_one():

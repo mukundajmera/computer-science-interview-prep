@@ -114,11 +114,10 @@ public class IndexedQueryEngine {
                             + ", got " + e.getValue().getClass().getSimpleName());
                 }
             }
-            if (!isUpdate) {
-                for (String pk : primaryKeys) {
-                    if (row.get(pk) == null) {
-                        throw new IllegalArgumentException("Primary key '" + pk + "' cannot be null");
-                    }
+            // Primary keys can never be null, on insert or when an update sets one to null
+            for (String pk : primaryKeys) {
+                if (row.get(pk) == null) {
+                    throw new IllegalArgumentException("Primary key '" + pk + "' cannot be null");
                 }
             }
             for (String col : uniqueColumns) {

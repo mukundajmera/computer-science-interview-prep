@@ -215,10 +215,12 @@ public class IndexedQueryEngineTest {
     }
 
     @Test
-    public void updateCanNullAPrimaryKeyLikeV1() {
+    public void updateCannotNullAPrimaryKey() {
         IndexedQueryEngine db = db(2);
-        db.update("users", r -> Objects.equals(r.get("id"), 1), row("id", null));
-        assertNull(db.selectEq("users", "email", "u1@x").get(0).get("id"));
+        IllegalArgumentException e = assertThrows(IllegalArgumentException.class,
+                () -> db.update("users", r -> Objects.equals(r.get("id"), 1), row("id", null)));
+        assertEquals("Primary key 'id' cannot be null", e.getMessage());
+        assertEquals(1, db.selectEq("users", "email", "u1@x").get(0).get("id"));
     }
 
     @Test
