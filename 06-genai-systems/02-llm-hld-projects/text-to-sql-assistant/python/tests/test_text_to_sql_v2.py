@@ -112,6 +112,29 @@ class TestBoundRlsV2(unittest.TestCase):
         sql, _ = tq.enforce_row_level_security("SELECT total FROM orders Order\nBy total", "acme")
         self.assertEqual("SELECT total FROM orders WHERE tenant_id = ? Order\nBy total", sql)
 
+    def test_unbalanced_parentheses_are_refused(self):
+        for sql in ("SELECT * FROM orders WHERE status='paid') OR (1=1",
+                    "SELECT * FROM orders WHERE 1=1) OR tenant_id IN ('globex'",
+                    "SELECT * FROM orders WHERE a=1))",
+                    "SELECT * FROM orders WHERE (a=1",
+                    "SELECT * FROM orders WHERE ((a=1) OR b=2",
+                    "SELECT * FROM orders WHERE a=1 ORDER BY (b",
+                    "SELECT * FROM orders WHERE a=1 ORDER BY b)"):
+            with self.subTest(sql=sql):
+                with self.assertRaises(tq.SafetyError) as ctx:
+                    tq.enforce_row_level_security(sql, "acme")
+                self.assertEqual("unbalanced parentheses", str(ctx.exception))
+                result = service_for(sql).ask("order total", "acme")
+                self.assertEqual(([], None, "unbalanced parentheses"), (result.rows, result.sql, result.error))
+
+    def test_balanced_and_quoted_parentheses_still_pass(self):
+        self.assertEqual(
+            ("SELECT * FROM orders WHERE ((a=1) OR (b=2)) AND tenant_id = ?", ("acme",)),
+            tq.enforce_row_level_security("SELECT * FROM orders WHERE (a=1) OR (b=2)", "acme"))
+        self.assertEqual(
+            ("SELECT * FROM orders WHERE (s = ')(') AND tenant_id = ?", ("acme",)),
+            tq.enforce_row_level_security("SELECT * FROM orders WHERE s = ')('", "acme"))
+
     def test_compound_selects_subqueries_and_ctes_are_refused(self):
         for sql in ("SELECT total FROM orders UNION SELECT total FROM orders",
                     "SELECT total FROM orders INTERSECT SELECT total FROM orders",
