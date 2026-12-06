@@ -21,6 +21,7 @@ class Table {
     private final int capacity;
     private TableStatus status;
     private Order currentOrder;
+    private Reservation reservedBy;
 
     public Table(String id, int capacity) {
         this.id = id;
@@ -33,7 +34,20 @@ class Table {
     public TableStatus getStatus() { return status; }
     public Order getCurrentOrder() { return currentOrder; }
 
-    public void setStatus(TableStatus status) { this.status = status; }
+    public Reservation getReservedBy() { return reservedBy; }
+
+    public void setStatus(TableStatus status) {
+        this.status = status;
+        if (status != TableStatus.RESERVED) {
+            // Seating or freeing the table ends the reservation hold.
+            this.reservedBy = null;
+        }
+    }
+
+    public void reserveFor(Reservation reservation) {
+        this.status = TableStatus.RESERVED;
+        this.reservedBy = reservation;
+    }
     public void setCurrentOrder(Order order) { this.currentOrder = order; }
 
     public boolean canAccommodate(int partySize) {
@@ -212,7 +226,7 @@ class Reservation {
     public void assignTable(Table table) {
         this.assignedTable = table;
         this.confirmed = true;
-        table.setStatus(TableStatus.RESERVED);
+        table.reserveFor(this);
     }
 
     public void cancel() {
@@ -220,8 +234,9 @@ class Reservation {
             return;
         }
         this.cancelled = true;
-        // Only free the table if it is still held by a reservation: a seated (occupied) table stays occupied.
-        if (assignedTable != null && assignedTable.getStatus() == TableStatus.RESERVED) {
+        // Only free the table if this reservation still holds it: a table that was seated, freed or
+        // reserved by someone else since then is left alone.
+        if (assignedTable != null && assignedTable.getReservedBy() == this) {
             assignedTable.setStatus(TableStatus.AVAILABLE);
         }
     }

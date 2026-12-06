@@ -155,4 +155,35 @@ public class RestaurantV3Test {
         assertEquals("T2", res.getAssignedTable().getId());
         assertEquals(TableStatus.OCCUPIED, restaurant.getTable("T1").getStatus());
     }
+
+    @Test
+    void cancellingAFulfilledReservationDoesNotFreeALaterReservationsTable() {
+        Reservation a = restaurant.makeReservation("A", "1", 2, LocalDateTime.now().plusHours(2));
+        assertEquals("T1", a.getAssignedTable().getId());
+        assertTrue(restaurant.seatParty("T1", 2));
+        Order order = restaurant.createOrder("T1");
+        restaurant.addItemToOrder(order.getId(), "M1", 1, null);
+        Bill bill = restaurant.generateBill(order.getId(), 0.10);
+        assertTrue(restaurant.payBill(bill.getId(), bill.getTotal()));
+        Reservation b = restaurant.makeReservation("B", "2", 2, LocalDateTime.now().plusHours(5));
+        assertEquals("T1", b.getAssignedTable().getId());
+
+        restaurant.cancelReservation(a.getId());
+
+        assertEquals(TableStatus.RESERVED, restaurant.getTable("T1").getStatus());
+        // T2 (capacity 4) is also free for a party of 2, so book it out, then a third party cannot get T1.
+        restaurant.makeReservation("X", "9", 4, LocalDateTime.now().plusHours(6));
+        Reservation c = restaurant.makeReservation("C", "3", 2, LocalDateTime.now().plusHours(7));
+        assertFalse(c.isConfirmed());
+        assertNull(c.getAssignedTable());
+    }
+
+    @Test
+    void cancellingTheCurrentReservationStillFreesTheTable() {
+        // Regression guard (passes on old code too).
+        Reservation a = restaurant.makeReservation("A", "1", 2, LocalDateTime.now().plusHours(2));
+        restaurant.cancelReservation(a.getId());
+        assertTrue(a.isCancelled());
+        assertEquals(TableStatus.AVAILABLE, a.getAssignedTable().getStatus());
+    }
 }
