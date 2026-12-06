@@ -57,3 +57,54 @@ def test_large_insertions():
         tree.insert(i, str(i))
     for i in range(100):
         assert tree.search(i) == str(i)
+
+
+def _shape(node):
+    if node.is_leaf:
+        return list(node.keys)
+    return [list(node.keys), [_shape(c) for c in node.children]]
+
+
+def _internals(node):
+    if node.is_leaf:
+        return []
+    out = [node]
+    for c in node.children:
+        out += _internals(c)
+    return out
+
+
+def test_order_four_internal_split_keeps_keys_in_both_halves():
+    # Hand-worked: inserting 1..10 at order 4 splits the full internal node
+    # [3, 5, 7] around 5, leaving [3] on the left and [7, 9] on the right.
+    tree = BPlusTreeIndex(order=4)
+    for i in range(1, 11):
+        tree.insert(i, i)
+    assert _shape(tree.root) == [
+        [5],
+        [[[3], [[1, 2], [3, 4]]], [[7, 9], [[5, 6], [7, 8], [9, 10]]]],
+    ]
+
+
+@pytest.mark.parametrize("order", [4, 5, 6, 7, 8])
+def test_no_internal_node_is_left_empty_after_any_insert(order):
+    # Checked after every insert, because an empty internal node can appear
+    # right after a split and be filled again by later inserts. Only order 4
+    # was affected before the fix (orders 5 and up are regression guards).
+    tree = BPlusTreeIndex(order=order)
+    for i in range(300):
+        tree.insert(i, i)
+        for node in _internals(tree.root):
+            assert len(node.keys) >= 1, (order, i)
+            assert len(node.children) == len(node.keys) + 1
+    assert [k for k, _ in tree.range_scan(0, 299)] == list(range(300))
+
+
+def test_order_three_still_finds_every_key():
+    # Order 3 cannot give both halves a key (a full internal node has 2 keys,
+    # one moves up), so only lookup and scan are pinned here.
+    tree = BPlusTreeIndex(order=3)
+    for i in range(300):
+        tree.insert(i, i)
+    assert all(tree.search(i) == i for i in range(300))
+    assert [k for k, _ in tree.range_scan(0, 299)] == list(range(300))
