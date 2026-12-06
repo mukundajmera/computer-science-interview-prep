@@ -263,8 +263,8 @@ public class IndexedQueryEngineTest {
     }
 
     @Test
-    public void joinMatchesNullKeysToNullKeysUnlikeSql() {
-        // Current behavior: null equals null in the join. SQL would never match NULL = NULL.
+    public void joinDoesNotMatchNullKeysToNullKeysLikeSql() {
+        // SQL never matches NULL = NULL, so only the non-null keys (5 = 5) join.
         IndexedQueryEngine db = new IndexedQueryEngine();
         for (String n : new String[] {"a", "b"}) {
             db.createTable(new IndexedQueryEngine.Table(n, Arrays.asList(
@@ -276,10 +276,52 @@ public class IndexedQueryEngineTest {
         db.insert("b", row("id", 10, "k", null));
         db.insert("b", row("id", 11, "k", 5));
         List<Map<String, Object>> out = db.indexJoin("a", "b", "k", "k");
-        assertEquals(2, out.size());
-        assertEquals(1, out.get(0).get("a.id"));
-        assertEquals(10, out.get(0).get("b.id"));
-        assertEquals(2, out.get(1).get("a.id"));
-        assertEquals(11, out.get(1).get("b.id"));
+        assertEquals(1, out.size());
+        assertEquals(2, out.get(0).get("a.id"));
+        assertEquals(11, out.get(0).get("b.id"));
+    }
+
+    private static IndexedQueryEngine nullJoinDb() {
+        IndexedQueryEngine db = new IndexedQueryEngine();
+        db.createTable(new IndexedQueryEngine.Table("o", Arrays.asList(
+                new IndexedQueryEngine.Column("id", Integer.class, true, true),
+                new IndexedQueryEngine.Column("uid", Integer.class, false, false))));
+        db.createTable(new IndexedQueryEngine.Table("u", Arrays.asList(
+                new IndexedQueryEngine.Column("id", Integer.class, true, true),
+                new IndexedQueryEngine.Column("code", Integer.class, false, false))));
+        db.insert("o", row("id", 1, "uid", 10));
+        db.insert("o", row("id", 2, "uid", null));
+        db.insert("o", row("id", 3, "uid", 99));
+        db.insert("u", row("id", 10, "code", 1));
+        db.insert("u", row("id", 11, "code", null));
+        db.insert("u", row("id", 12, "code", null));
+        return db;
+    }
+
+    @Test
+    public void indexJoinNullKeysMatchNothing() {
+        IndexedQueryEngine db = nullJoinDb();
+        List<Map<String, Object>> byPk = db.indexJoin("o", "u", "uid", "id");
+        assertEquals(1, byPk.size());
+        assertEquals(1, byPk.get(0).get("o.id"));
+        assertEquals(10, byPk.get(0).get("u.id"));
+        assertTrue(db.indexJoin("o", "u", "uid", "code").isEmpty());
+    }
+
+    @Test
+    public void indexJoinNonNullKeysStillMatchWhenRightSideHasNulls() {
+        IndexedQueryEngine db = new IndexedQueryEngine();
+        db.createTable(new IndexedQueryEngine.Table("o", Arrays.asList(
+                new IndexedQueryEngine.Column("id", Integer.class, true, true),
+                new IndexedQueryEngine.Column("uid", Integer.class, false, false))));
+        db.createTable(new IndexedQueryEngine.Table("u", Arrays.asList(
+                new IndexedQueryEngine.Column("id", Integer.class, true, true),
+                new IndexedQueryEngine.Column("code", Integer.class, false, false))));
+        db.insert("o", row("id", 1, "uid", 7));
+        db.insert("u", row("id", 10, "code", 7));
+        db.insert("u", row("id", 11, "code", null));
+        List<Map<String, Object>> out = db.indexJoin("o", "u", "uid", "code");
+        assertEquals(1, out.size());
+        assertEquals(10, out.get(0).get("u.id"));
     }
 }
