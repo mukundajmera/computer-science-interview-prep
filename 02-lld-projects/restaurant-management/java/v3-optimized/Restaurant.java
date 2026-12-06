@@ -41,7 +41,8 @@ class Table {
     }
 
     public boolean isAvailableAt(LocalDateTime time) {
-        return status != TableStatus.OCCUPIED;
+        // The time is not used: a table that is occupied or already reserved is not offered again.
+        return status == TableStatus.AVAILABLE;
     }
 
     @Override
@@ -215,8 +216,12 @@ class Reservation {
     }
 
     public void cancel() {
+        if (cancelled) {
+            return;
+        }
         this.cancelled = true;
-        if (assignedTable != null) {
+        // Only free the table if it is still held by a reservation: a seated (occupied) table stays occupied.
+        if (assignedTable != null && assignedTable.getStatus() == TableStatus.RESERVED) {
             assignedTable.setStatus(TableStatus.AVAILABLE);
         }
     }
