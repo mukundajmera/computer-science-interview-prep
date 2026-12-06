@@ -4,7 +4,7 @@
 - Round: Phase 2 (Instinct AI)
 - Date: 2026-12-06
 - Phase 1 report: `docs/audit/site-audit-2026-12-05/resources/P1-RESOURCES-04.md`
-- Live site reachable: yes. Fetched `/resources/study-plans/system-design-in-a-hurry/` on 2026-12-06; the page loads with the browser title "System Design Prep", corroborating F02. All other evidence is from `main` source (commit ba3952b7). Crawl counters such as `h1_count`, `words_in_main` and `overflow_390px` were not re-measured; the underlying mechanisms were confirmed in source.
+- Live site reachable: yes. Fetched `/resources/study-plans/system-design-in-a-hurry/` on 2026-12-06; the page loads with the browser title "System Design Prep", corroborating F02. All other evidence is from `main` source (commit 02e885fb). Crawl counters such as `h1_count`, `words_in_main` and `overflow_390px` were not re-measured; the underlying mechanisms were confirmed in source.
 
 ## Finding check
 
