@@ -18,7 +18,13 @@ class InvertedIndexSearch:
         self.doc_lengths: Dict[int, int] = {}
 
     def add_document(self, doc_id: int, text: str) -> None:
-        """Analyzes text and adds it to the inverted index."""
+        """Analyzes text and adds it to the inverted index.
+
+        Re-adding an existing doc_id replaces the document: its old postings
+        are removed first so terms it no longer contains stop matching it.
+        """
+        if doc_id in self.documents:
+            self._remove_postings(doc_id)
         self.documents[doc_id] = text
         tokens = self._tokenize(text)
         self.doc_lengths[doc_id] = len(tokens)
@@ -26,6 +32,14 @@ class InvertedIndexSearch:
         term_counts = Counter(tokens)
         for term, count in term_counts.items():
             self.index[term][doc_id] = count
+
+    def _remove_postings(self, doc_id: int) -> None:
+        """Drops doc_id from every posting list and prunes emptied terms."""
+        for term in list(self.index.keys()):
+            postings = self.index[term]
+            postings.pop(doc_id, None)
+            if not postings:
+                del self.index[term]
 
     def _tokenize(self, text: str) -> List[str]:
         """Case normalization and simple tokenization."""

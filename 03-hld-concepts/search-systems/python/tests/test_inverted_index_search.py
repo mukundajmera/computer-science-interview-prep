@@ -1,3 +1,4 @@
+import pytest
 import os
 import sys
 
@@ -60,3 +61,36 @@ def test_tf_idf_scoring_ranking():
     # doc 2 only has machine
     # We just ensure it runs and sorts properly.
     assert results[0][1] > results[1][1]
+
+
+def test_readding_a_document_drops_its_stale_postings():
+    engine = InvertedIndexSearch()
+    engine.add_document(1, "apple banana")
+    engine.add_document(2, "banana")
+    engine.add_document(1, "cherry")
+
+    assert engine.search("apple") == []
+    assert [d for d, _ in engine.search("banana")] == [2]
+    assert [d for d, _ in engine.search("cherry")] == [1]
+    assert "apple" not in engine.index
+    assert engine.doc_lengths[1] == 1
+    assert engine.documents[1] == "cherry"
+
+
+def test_readding_keeps_idf_document_frequency_exact():
+    # Hand-worked: 2 docs, "banana" only in doc 2 -> idf = ln(3/2) + 1, tf = 1/1.
+    engine = InvertedIndexSearch()
+    engine.add_document(1, "apple banana")
+    engine.add_document(2, "banana")
+    engine.add_document(1, "cherry")
+    results = engine.search("banana")
+    assert len(results) == 1
+    assert results[0][1] == pytest.approx(1.4054651081081644)
+
+
+def test_readding_with_same_text_is_idempotent():
+    engine = InvertedIndexSearch()
+    engine.add_document(1, "a b b")
+    before = {t: dict(p) for t, p in engine.index.items()}
+    engine.add_document(1, "a b b")
+    assert {t: dict(p) for t, p in engine.index.items()} == before
