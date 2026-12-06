@@ -4,7 +4,7 @@
 - Round: Phase 2 (Instinct AI)
 - Date: 2026-12-06
 - Phase 1 report: `docs/audit/site-audit-2026-12-05/hld-concepts/P1-HLDCONCEPTS-05.md`
-- Live site reachable: yes. Fetched `/hld-concepts/message-queues/` on 2026-12-06; the page loads with the title "Message Queues". All other evidence is from `main` source (commit a29b1595) plus the live-link checks described under F05. Crawl counters such as `h1_count`, `prev_next_links` and the 390px overflow measurements were not re-measured; the underlying mechanisms were confirmed in source.
+- Live site reachable: yes. Fetched `/hld-concepts/message-queues/` on 2026-12-06; the page loads with the title "Message Queues". All other evidence is from `main` source (commit 7770d27e) plus the live-link checks described under F05. Crawl counters such as `h1_count`, `prev_next_links` and the 390px overflow measurements were not re-measured; the underlying mechanisms were confirmed in source.
 
 ## Finding check
 
