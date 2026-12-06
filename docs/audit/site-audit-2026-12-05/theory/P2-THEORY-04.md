@@ -4,7 +4,7 @@
 - Round: Phase 2 (Instinct AI)
 - Date: 2026-12-06
 - Phase 1 report: `docs/audit/site-audit-2026-12-05/theory/P1-THEORY-04.md`
-- Live site reachable: yes. Fetched `/theory/database-concepts/` on 2026-12-06; the page loads with the browser title "System Design Prep" (matching P1's F08 title_tag finding). All other evidence is from `main` source (commit 5cb1c550). Crawl counters such as `h1_count` and `level_badges_shown` were not re-measured; the underlying mechanisms were confirmed in source.
+- Live site reachable: yes. Fetched `/theory/database-concepts/` on 2026-12-06; the page loads with the browser title "System Design Prep" (matching P1's F08 title_tag finding). All other evidence is from `main` source (commit 5a906548). Crawl counters such as `h1_count` and `level_badges_shown` were not re-measured; the underlying mechanisms were confirmed in source.
 
 ## Finding check
 
@@ -20,7 +20,7 @@ Verdict tally: 15 CONFIRMED, 0 NOT SUPPORTED, 0 CANNOT TELL. 15 findings in all.
 | P1-THEORY-04-F06 | CONFIRMED | `00-theory/database-concepts/change-data-capture.md:1` is `# Change Data Capture (CDC)` (verified); mechanism as above. |
 | P1-THEORY-04-F07 | CONFIRMED | `00-theory/database-concepts/columnar-storage.md:1` is `# Columnar Storage` (verified); mechanism as above. |
 | P1-THEORY-04-F08 | CONFIRMED | `app/theory/[topicArea]/page.tsx:22-27` renders PageHeader with no metadata export (verified in P2-THEORY-02); the live `/theory/database-concepts/` page loads on 2026-12-06 with title "System Design Prep" (fetched). |
-| P1-THEORY-04-F09 | CONFIRMED | `registry.ts:180` hard-codes theory difficulty "beginner" (P1 cited 168-185; assignment at line 180, verified). `ring-buffers-and-gorilla-compression.md:54-61` false-sharing/cache-line padding and `:87-116` LMAX Disruptor content verified. |
+| P1-THEORY-04-F09 | CONFIRMED | `registry.ts:179` hard-codes theory difficulty "beginner" (P1 cited 168-185; assignment at line 179, verified). `ring-buffers-and-gorilla-compression.md:54-61` false-sharing/cache-line padding and `:87-116` LMAX Disruptor content verified. |
 | P1-THEORY-04-F10 | CONFIRMED | Same registry default (verified); `spatial-and-multidimensional-indexing.md:23-43` Geohash/Quadtree comparisons verified (`:23-25` shows "## Geohash"). |
 | P1-THEORY-04-F11 | CONFIRMED | Same registry default (verified); `aries-recovery-algorithm.md:19-63` WAL/LSN data-structure content verified (`:19-21` shows "## Data Structures & Log Records"). |
 | P1-THEORY-04-F12 | CONFIRMED | Same registry default (verified); `b-plus-tree-indexing-and-latch-crabbing.md:40-45` fanout/latch content verified (`:40-42` shows "## Fanout and Depth Calculations"). |
