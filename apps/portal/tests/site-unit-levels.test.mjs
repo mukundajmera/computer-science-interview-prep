@@ -1,0 +1,117 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import test from "node:test";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import ts from "typescript";
+
+const portalRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const repoRoot = path.resolve(portalRoot, "..", "..");
+
+async function importUnitLevels() {
+  const outDir = fs.mkdtempSync(path.join(os.tmpdir(), "portal-unit-levels-"));
+  const source = fs.readFileSync(path.join(portalRoot, "src/content/unit-levels.ts"), "utf-8");
+  const out = ts.transpileModule(source, {
+    compilerOptions: {
+      esModuleInterop: true,
+      module: ts.ModuleKind.ES2022,
+      target: ts.ScriptTarget.ES2022,
+    },
+  });
+  fs.writeFileSync(path.join(outDir, "unit-levels.mjs"), out.outputText);
+  return import(pathToFileURL(path.join(outDir, "unit-levels.mjs")).href);
+}
+
+const levels = await importUnitLevels();
+const VALID = new Set(["beginner", "intermediate", "advanced"]);
+
+function projectFolders(root, requireProblem) {
+  return fs
+    .readdirSync(path.join(repoRoot, root), { withFileTypes: true })
+    .filter((entry) => entry.isDirectory() && !entry.name.startsWith("."))
+    .map((entry) => entry.name)
+    .filter(
+      (name) => !requireProblem || fs.existsSync(path.join(repoRoot, root, name, "PROBLEM.md"))
+    )
+    .sort();
+}
+
+// 04-hld-projects/tools holds helper scripts, not a lesson.
+const LLD = projectFolders("02-lld-projects", true);
+const HLD = projectFolders("04-hld-projects", false).filter((name) => name !== "tools");
+
+test("every LLD and HLD project page has an explicit level, and no key is stale", () => {
+  assert.deepEqual(Object.keys(levels.LLD_PROJECT_LEVELS).sort(), LLD);
+  assert.deepEqual(Object.keys(levels.HLD_PROJECT_LEVELS).sort(), HLD);
+  for (const map of [levels.LLD_PROJECT_LEVELS, levels.HLD_PROJECT_LEVELS]) {
+    for (const [folder, level] of Object.entries(map)) {
+      assert.ok(VALID.has(level), `${folder}: ${level}`);
+    }
+  }
+});
+
+test("levels come from the audit proposals, not from the section", () => {
+  assert.equal(levels.projectLevel("lld", "lru-cache"), "advanced");
+  assert.equal(levels.projectLevel("lld", "parking-lot"), "intermediate");
+  assert.equal(levels.projectLevel("lld", "chess-game"), "intermediate");
+  assert.equal(levels.projectLevel("lld", "tic-tac-toe"), "intermediate");
+  assert.equal(levels.projectLevel("lld", "connect-four"), "beginner");
+  assert.equal(levels.projectLevel("hld", "ride-sharing"), "advanced");
+  assert.equal(levels.projectLevel("hld", "metrics-monitoring"), "advanced");
+  assert.equal(levels.projectLevel("hld", "url-shortener"), "intermediate");
+  assert.equal(levels.projectLevel("hld", "search-autocomplete"), "intermediate");
+  const lld = new Set(Object.values(levels.LLD_PROJECT_LEVELS));
+  const hld = new Set(Object.values(levels.HLD_PROJECT_LEVELS));
+  assert.ok(lld.size === 3, "LLD should use all three levels");
+  assert.ok(hld.size >= 2, "HLD should use more than one level");
+});
+
+test("the same folder name gets its own level in LLD and HLD", () => {
+  assert.equal(levels.projectLevel("lld", "chess-game"), "intermediate");
+  assert.equal(levels.projectLevel("lld", "rate-limiter"), "advanced");
+  assert.equal(levels.projectLevel("lld", "notification-service"), "advanced");
+  assert.equal(levels.projectLevel("hld", "notification-service"), "advanced");
+  assert.equal(levels.projectLevel("lld", "tic-tac-toe"), "intermediate");
+  assert.equal(levels.projectLevel("hld", "pastebin"), "intermediate");
+});
+
+test("unlisted folders fall back to intermediate", () => {
+  assert.equal(levels.projectLevel("lld", "not-a-project"), "intermediate");
+  assert.equal(levels.projectLevel("hld", "tools"), "intermediate");
+});
+
+test("the registry takes project levels from the unit table", () => {
+  const registry = fs.readFileSync(path.join(portalRoot, "src/content/registry.ts"), "utf-8");
+  assert.doesNotMatch(registry, /const DIFFICULTY/);
+  assert.doesNotMatch(registry, /getDifficulty/);
+  assert.match(registry, /difficulty: projectLevel\("lld", proj\)/);
+  assert.match(registry, /difficulty: projectLevel\("hld", proj\)/);
+});
+
+test("exported project pages show the level from the unit table", (t) => {
+  const outDir = path.join(portalRoot, "out");
+  if (!fs.existsSync(outDir)) {
+    t.diagnostic("apps/portal/out not built, so the exported badge check did not run.");
+    return;
+  }
+  const wrong = [];
+  for (const [section, map] of [
+    ["lld", levels.LLD_PROJECT_LEVELS],
+    ["hld", levels.HLD_PROJECT_LEVELS],
+  ]) {
+    for (const [folder, level] of Object.entries(map)) {
+      const file = path.join(outDir, section, folder, "index.html");
+      if (!fs.existsSync(file)) {
+        wrong.push(`${section}/${folder}: no page`);
+        continue;
+      }
+      const html = fs.readFileSync(file, "utf-8");
+      const badge = html.match(/<h1[^>]*>[^<]*<\/h1><span[^>]*>([^<]*)<\/span>/);
+      if (!badge || badge[1].trim().toLowerCase() !== level) {
+        wrong.push(`${section}/${folder}: ${badge ? badge[1] : "no badge"} vs ${level}`);
+      }
+    }
+  }
+  assert.deepEqual(wrong, []);
+});

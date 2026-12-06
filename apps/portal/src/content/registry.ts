@@ -5,6 +5,7 @@ import {
   parseLearningFrontmatter,
   type LearningMetadata,
 } from "./learning-metadata";
+import { projectLevel } from "./unit-levels";
 import { isDraftContent, type DraftFlag } from "./draft-detection";
 import {
   filterAllowedPortalSourcePath,
@@ -22,118 +23,7 @@ import type {
   GenAIHLDProject,
   CodingTopic,
   CaseStudy,
-  Difficulty,
 } from "./types";
-
-/** Difficulty lookup — items not listed default to "intermediate" */
-const DIFFICULTY: Record<string, Difficulty> = {
-  // LLD Projects - Beginner
-  "parking-lot": "beginner",
-  "connect-four": "beginner",
-  "tic-tac-toe": "beginner",
-  "vending-machine": "beginner",
-  "snake-and-ladder": "beginner",
-  "lru-cache": "beginner",
-  "deck-of-cards": "beginner",
-  "traffic-signal": "beginner",
-
-  // LLD Projects - Intermediate
-  "library-management": "intermediate",
-  "amazon-locker": "intermediate",
-  "elevator-system": "intermediate",
-  "atm-system": "intermediate",
-  "hotel-reservation": "intermediate",
-  "hotel-management-system": "intermediate",
-  "movie-ticket-booking": "intermediate",
-  "online-shopping-cart": "intermediate",
-  "restaurant-management": "intermediate",
-  "car-rental": "intermediate",
-  "inventory-management": "intermediate",
-  "online-code-judge": "intermediate",
-  "notification-service": "intermediate",
-  "text-editor": "intermediate",
-  "dynamic-config-service": "intermediate",
-  "distributed-counter": "intermediate",
-  "circuit-breaker": "intermediate",
-  "in-memory-event-bus": "intermediate",
-  "logging-framework": "intermediate",
-  "task-management-system": "intermediate",
-  "pub-sub-system": "intermediate",
-  "food-delivery-platform": "intermediate",
-
-  // LLD Projects - Advanced
-  "chess-game": "advanced",
-  "splitwise": "advanced",
-  "rate-limiter": "advanced",
-  "ride-sharing-system": "advanced",
-  "file-system": "advanced",
-  "linkedin-connection": "advanced",
-  "stack-overflow": "advanced",
-  "job-scheduler": "advanced",
-  "web-crawler": "advanced",
-  "ad-click-aggregator": "advanced",
-  "payment-system": "advanced",
-  "payment-gateway-router": "advanced",
-  "market-alert-engine": "advanced",
-  "key-value-store-lsm": "advanced",
-  "finite-state-machine": "advanced",
-  "message-queue": "advanced",
-  "webhook-dispatcher": "advanced",
-  "multi-policy-cache": "advanced",
-  "youtube-top-k": "advanced",
-  "instagram-core": "advanced",
-  "price-tracking-service": "advanced",
-  "social-post-search": "advanced",
-  "live-comments": "advanced",
-  "online-auction": "advanced",
-
-  // HLD Projects - Beginner
-  "url-shortener": "beginner",
-  "pastebin": "beginner",
-
-  // HLD Projects - Intermediate
-  "web-crawler-hld": "intermediate",
-  "news-feed-system": "intermediate",
-  "chat-service": "intermediate",
-  "notification-system": "intermediate",
-  "distributed-cache": "intermediate",
-  "proximity-service": "intermediate",
-  "rate-limiter-hld": "intermediate",
-  "leaderboard-system": "intermediate",
-
-  // HLD Projects - Advanced
-  "ride-sharing-hld": "advanced",
-  "payment-system-hld": "advanced",
-  "video-streaming": "advanced",
-  "collaborative-doc-editor": "advanced",
-  "distributed-cloud-storage-s3": "advanced",
-  "distributed-messaging-queue": "advanced",
-  "metric-monitoring-logging": "advanced",
-  "digital-wallet": "advanced",
-  "brokerage-platform": "advanced",
-  "bot-detection-platform": "advanced",
-  "content-moderation-platform": "advanced",
-
-  // Theory Topics - Beginner
-  "big-o-notation": "beginner",
-  "acid-transactions": "beginner",
-  "cap-theorem": "beginner",
-
-  // Theory Topics - Intermediate
-  "bloom-filter": "intermediate",
-  "hyperloglog": "intermediate",
-  "consistent-hashing": "intermediate",
-
-  // Theory Topics - Advanced
-  "advanced-hash-tables": "advanced",
-  "raft-consensus": "advanced",
-  "distributed-transactions-2pc-saga": "advanced",
-  "merkle-tree": "advanced",
-};
-
-function getDifficulty(id: string): Difficulty {
-  return DIFFICULTY[id] ?? "intermediate";
-}
 
 function checkDoc(base: string, name: string): string | null {
   const p = `${base}/${name}`;
@@ -220,7 +110,7 @@ export function buildRegistry(): ContentRegistry {
       id: `lld-${proj}`,
       title: slugToTitle(proj),
       category: "lld-project",
-      difficulty: getDifficulty(proj),
+      difficulty: projectLevel("lld", proj),
       href: `/lld/${proj}`,
       status: "complete",
       fsPath: base,
@@ -274,7 +164,7 @@ export function buildRegistry(): ContentRegistry {
       id: `hld-${proj}`,
       title: slugToTitle(proj),
       category: "hld-project",
-      difficulty: getDifficulty(proj),
+      difficulty: projectLevel("hld", proj),
       href: `/hld/${proj}`,
       status: problem && design ? "complete" : "coming-soon",
       fsPath: base,
