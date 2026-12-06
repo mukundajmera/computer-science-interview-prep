@@ -4,7 +4,7 @@
 - Round: Phase 2 (Instinct AI)
 - Date: 2026-12-06
 - Phase 1 report: `docs/audit/site-audit-2026-12-05/theory/P1-THEORY-12.md`
-- Live site reachable: yes. Fetched `/theory/system-design-fundamentals/system-design-interview-delivery-framework/` on 2026-12-06; it loads with the title "System Design Interview Delivery Framework". All other evidence is from `main` source (commit 5cb1c550). Crawl counters such as `h1_count`, `level_badges_shown` and `prev_next_links` were not re-measured; the underlying mechanisms were confirmed in source.
+- Live site reachable: yes. Fetched `/theory/system-design-fundamentals/system-design-interview-delivery-framework/` on 2026-12-06; it loads with the title "System Design Interview Delivery Framework". All other evidence is from `main` source (commit 53ffdf09). Crawl counters such as `h1_count`, `level_badges_shown` and `prev_next_links` were not re-measured; the underlying mechanisms were confirmed in source.
 
 ## Finding check
 
