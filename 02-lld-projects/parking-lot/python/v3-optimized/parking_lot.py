@@ -78,6 +78,7 @@ class ParkingLot:
         self._vehicle_to_spot: Dict[str, ParkingSpot] = {}
         self._pricing_strategy: PricingStrategy = HourlyPricing()
         self._dict_lock = threading.Lock()
+        self._parking_plates = set()
         self._initialized = True
     
     @classmethod
@@ -105,22 +106,27 @@ class ParkingLot:
         if vehicle is None:
             raise ValueError("Vehicle cannot be None")
         
-        # Try to find a spot on any floor
-        for floor in self._floors:
-            spot = floor.park_vehicle(vehicle)
-            if spot:
-                with self._dict_lock:
-                    if vehicle.license_plate in self._vehicle_to_spot:
-                        # Vehicle is already parked. Rollback parking.
-                        spot.unpark()
-                        return None
-                    
-                    ticket = Ticket(vehicle, spot)
-                    self._active_tickets[ticket.ticket_id] = ticket
-                    self._vehicle_to_spot[vehicle.license_plate] = spot
-                    return ticket
-        
-        return None
+        plate = vehicle.license_plate
+        # Claim the plate before taking a spot, so a duplicate attempt never
+        # occupies a spot (even briefly) that another vehicle could use.
+        with self._dict_lock:
+            if plate in self._vehicle_to_spot or plate in self._parking_plates:
+                return None
+            self._parking_plates.add(plate)
+        try:
+            # Try to find a spot on any floor
+            for floor in self._floors:
+                spot = floor.park_vehicle(vehicle)
+                if spot:
+                    with self._dict_lock:
+                        ticket = Ticket(vehicle, spot)
+                        self._active_tickets[ticket.ticket_id] = ticket
+                        self._vehicle_to_spot[plate] = spot
+                        return ticket
+            return None
+        finally:
+            with self._dict_lock:
+                self._parking_plates.discard(plate)
     
     def unpark_vehicle(self, ticket: Ticket) -> float:
         """

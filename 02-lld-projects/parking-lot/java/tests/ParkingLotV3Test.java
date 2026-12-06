@@ -183,4 +183,63 @@ class ParkingLotV3Test {
         spot.park(car);
         assertEquals(7.5, flat.calculateFee(new Ticket(car, spot)));
     }
+
+    /** A car that counts how often the lot looks at its type (done when asking a floor for a spot). */
+    private static class CountingCar extends Car {
+        final AtomicInteger typeReads = new AtomicInteger();
+        CountingCar(String plate) { super(plate); }
+        @Override public VehicleType getType() {
+            typeReads.incrementAndGet();
+            return super.getType();
+        }
+    }
+
+    @Test
+    void duplicatePlateIsRejectedBeforeAnySpotIsTaken() {
+        ParkingLot lot = lotWithFloor();
+        assertNotNull(lot.parkVehicle(new Car("DUP-1")));
+        CountingCar dup = new CountingCar("DUP-1");
+        assertNull(lot.parkVehicle(dup));
+        assertEquals(0, dup.typeReads.get());
+        assertEquals(1, lot.getActiveVehicleCount());
+    }
+
+    @Test
+    void samePlateAttemptWhileOneIsInFlightIsRejected() {
+        ParkingLot lot = lotWithFloor();
+        List<Ticket> nested = new ArrayList<>();
+        AtomicInteger depth = new AtomicInteger();
+        Car inFlight = new Car("FLY-1") {
+            @Override public VehicleType getType() {
+                if (depth.getAndIncrement() == 0) {
+                    nested.add(lot.parkVehicle(new Car("FLY-1")));
+                }
+                return super.getType();
+            }
+        };
+        assertNotNull(lot.parkVehicle(inFlight));
+        assertEquals(1, nested.size());
+        assertNull(nested.get(0));
+        assertEquals(1, lot.getActiveVehicleCount());
+    }
+
+    @Test
+    void plateCanParkAgainAfterUnpark() {
+        // Regression guard (passes on old code too).
+        ParkingLot lot = lotWithFloor();
+        Ticket t = lot.parkVehicle(new Car("R-1"));
+        lot.unparkVehicle(t);
+        assertNotNull(lot.parkVehicle(new Car("R-1")));
+    }
+
+    @Test
+    void rejectedForAFullLotCanParkLater() {
+        // Regression guard (passes on old code too): the plate claim is released on every exit path.
+        ParkingLot lot = ParkingLot.getInstance();
+        lot.addFloor(0, 0, 1);
+        Ticket first = lot.parkVehicle(new Car("A-1"));
+        assertNull(lot.parkVehicle(new Car("B-1")));
+        lot.unparkVehicle(first);
+        assertNotNull(lot.parkVehicle(new Car("B-1")));
+    }
 }
