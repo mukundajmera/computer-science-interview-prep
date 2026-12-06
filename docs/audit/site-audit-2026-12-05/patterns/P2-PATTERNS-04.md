@@ -4,7 +4,7 @@
 - Round: Phase 2 (Instinct AI)
 - Date: 2026-12-06
 - Phase 1 report: `docs/audit/site-audit-2026-12-05/patterns/P1-PATTERNS-04.md`
-- Live site reachable: yes. Fetched `/patterns/structural/flyweight/` on 2026-12-06; the page loads with the title "Flyweight". All other evidence is from `main` source (commit 9c370513). Crawl counters such as `h1_count` were not re-measured; the underlying mechanisms were confirmed in source.
+- Live site reachable: yes. Fetched `/patterns/structural/flyweight/` on 2026-12-06; the page loads with the title "Flyweight". All other evidence is from `main` source (commit b93c0c8f). Crawl counters such as `h1_count` were not re-measured; the underlying mechanisms were confirmed in source.
 
 ## Finding check
 
