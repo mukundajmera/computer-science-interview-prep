@@ -4,7 +4,7 @@
 - Round: Phase 2 (Instinct AI)
 - Date: 2026-12-06
 - Phase 1 report: `docs/audit/site-audit-2026-12-05/theory/P1-THEORY-06.md`
-- Live site reachable: yes. Fetched `/theory/distributed-systems/kafka-storage-internals/` on 2026-12-06; the page loads with the browser title "Kafka Storage Internals". All other evidence is from `main` source (commit 5cb1c550). Crawl counters such as `h1_count` and `mermaid_unrendered_after_wait` were not re-measured; the underlying mechanisms were confirmed in source.
+- Live site reachable: yes. Fetched `/theory/distributed-systems/kafka-storage-internals/` on 2026-12-06; the page loads with the browser title "Kafka Storage Internals". All other evidence is from `main` source (commit dd3573a0). Crawl counters such as `h1_count` and `mermaid_unrendered_after_wait` were not re-measured; the underlying mechanisms were confirmed in source.
 
 ## Finding check
 
@@ -14,7 +14,7 @@ Verdict tally: 11 CONFIRMED, 0 NOT SUPPORTED, 0 CANNOT TELL. 11 findings in all.
 |---|---|---|
 | P1-THEORY-06-F01 | CONFIRMED | Each of the eight sources has exactly one source H1 (verified): atomic-commit-2pc-3pc.md:1, crdt-conflict-free-replicated-data-types.md:1, crdt-foundations.md:1, fallacies-of-distributed-computing.md:8 (after YAML frontmatter), kafka-storage-internals.md:1, logical-time-and-vector-clocks.md:1, paxos-consensus-family.md:1, paxos-consensus-variants.md:1. `ContentArticlePage.tsx:66` renders a second H1 (verified; P1 cited 63-67). |
 | P1-THEORY-06-F02 | CONFIRMED | `00-theory/distributed-systems/kafka-storage-internals.md:41-51` contains a `block-beta` Mermaid diagram (verified at line 42); `MermaidBlock.tsx:65-71` falls back to source text plus a notice on render failure (verified). Whether the live page actually leaves the diagram unrendered is from P1's crawl (`mermaid_unrendered_after_wait: 1`); I fetched the page and it loads, but I did not re-run a Mermaid render check. |
-| P1-THEORY-06-F03 | CONFIRMED | `registry.ts:180` hard-codes theory difficulty "beginner" (P1 cited 168-184; assignment at line 180, verified). `atomic-commit-2pc-3pc.md:3-5` contrasts atomic commit vs consensus (verified); 2PC/3PC, Raft/Paxos, Sagas coverage present in the cited ranges. |
+| P1-THEORY-06-F03 | CONFIRMED | `registry.ts:179` hard-codes theory difficulty "beginner" (P1 cited 168-184; assignment at line 179, verified). `atomic-commit-2pc-3pc.md:3-5` contrasts atomic commit vs consensus (verified); 2PC/3PC, Raft/Paxos, Sagas coverage present in the cited ranges. |
 | P1-THEORY-06-F04 | CONFIRMED | Same registry default (verified); `crdt-conflict-free-replicated-data-types.md:27-35` join-semilattice content verified (see F11). |
 | P1-THEORY-06-F05 | CONFIRMED | Same registry default (verified); crdt-foundations.md covers two replication models and CRDT structures in the cited 7-95 range (spot-confirmed). |
 | P1-THEORY-06-F06 | CONFIRMED | Same registry default (verified); kafka-storage-internals.md covers page cache/zero-copy, segments, ISR in the cited ranges (spot-confirmed). |
