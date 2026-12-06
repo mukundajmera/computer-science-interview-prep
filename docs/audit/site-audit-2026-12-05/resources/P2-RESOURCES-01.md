@@ -4,7 +4,7 @@
 - Round: Phase 2 (Instinct AI)
 - Date: 2026-12-06
 - Phase 1 report: `docs/audit/site-audit-2026-12-05/resources/P1-RESOURCES-01.md`
-- Live site reachable: yes. Fetched `/resources/cheatsheets/trade-offs-matrix/` on 2026-12-06; the page loads with the browser title "System Design Prep" (see N01). All other evidence is from `main` source (commit 9c370513). Crawl counters such as `h1_count` and `prev_next_links` were not re-measured; the underlying mechanisms were confirmed in source.
+- Live site reachable: yes. Fetched `/resources/cheatsheets/trade-offs-matrix/` on 2026-12-06; the page loads with the browser title "System Design Prep" (see N01). All other evidence is from `main` source (commit bf406766). Crawl counters such as `h1_count` and `prev_next_links` were not re-measured; the underlying mechanisms were confirmed in source.
 
 ## Finding check
 
