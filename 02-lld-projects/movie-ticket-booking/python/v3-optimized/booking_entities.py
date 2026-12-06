@@ -100,6 +100,16 @@ class ShowSeat:
             self.locked_by = None
             self.locked_at = 0
 
+    def release_if_held_by(self, user_id: str) -> bool:
+        """Free the seat only if this user holds it (locked or booked); another user's hold is left alone."""
+        with self._lock:
+            if self.status != SeatStatus.AVAILABLE and self.locked_by == user_id:
+                self.status = SeatStatus.AVAILABLE
+                self.locked_by = None
+                self.locked_at = 0
+                return True
+            return False
+
     def book(self, user_id: str) -> bool:
         """Book the seat (must be locked by same user)."""
         with self._lock:
@@ -197,13 +207,16 @@ class Show:
 
             return True
 
-    def unlock_seats(self, seat_ids: List[str]) -> None:
-        """Unlock multiple seats."""
+    def unlock_seats(self, seat_ids: List[str], user_id: Optional[str] = None) -> None:
+        """Unlock multiple seats. With user_id, only seats that user holds are freed."""
         with self._lock:
             for seat_id in seat_ids:
                 show_seat = self.show_seats.get(seat_id)
                 if show_seat:
-                    show_seat.unlock()
+                    if user_id is None:
+                        show_seat.unlock()
+                    else:
+                        show_seat.release_if_held_by(user_id)
 
     def book_seats(self, seat_ids: List[str], user_id: str) -> bool:
         """Book multiple seats."""
@@ -262,7 +275,7 @@ class Booking:
     def cancel(self) -> None:
         """Cancel the booking and unlock seats."""
         self.status = BookingStatus.CANCELLED
-        self.show.unlock_seats(self.seat_ids)
+        self.show.unlock_seats(self.seat_ids, self.user_id)
     
     def __str__(self) -> str:
         seats_str = " ".join(str(s.seat) for s in self.seats)

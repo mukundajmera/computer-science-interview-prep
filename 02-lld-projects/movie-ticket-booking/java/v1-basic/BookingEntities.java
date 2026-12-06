@@ -138,6 +138,15 @@ class ShowSeat {
         this.lockedBy = null;
         this.lockedAt = 0;
     }
+
+    /** Frees the seat only if this user holds it (locked or booked); another user's hold is left alone. */
+    public boolean releaseIfHeldBy(String userId) {
+        if (status != SeatStatus.AVAILABLE && lockedBy != null && lockedBy.equals(userId)) {
+            unlock();
+            return true;
+        }
+        return false;
+    }
     
     public boolean book(String userId) {
         if (status == SeatStatus.LOCKED && lockedBy.equals(userId)) {
@@ -360,7 +369,7 @@ class Booking {
         this.status = BookingStatus.CANCELLED;
         // Unlock seats
         for (ShowSeat seat : seats) {
-            seat.unlock();
+            seat.releaseIfHeldBy(userId);
         }
     }
     

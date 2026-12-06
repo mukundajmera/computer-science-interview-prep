@@ -523,13 +523,80 @@ class MovieTicketBookingV3Test {
     }
 
     @Test
-    void cancelFreesASeatNowHeldByAnotherUser() {
-        // Pinned as current behavior (defect candidate): Booking.cancel unlocks by seat id, with no owner check,
-        // so after the lock expired and u2 took the seat, u1's cancel frees u2's lock.
+    void cancelLeavesASeatNowLockedByAnotherUser() {
         Booking b = pending("u1", "A1");
         ageLock(show.getShowSeat("A1"), 11L * 60 * 1000);
         assertTrue(show.lockSeats(ids("A1"), "u2"));
         assertTrue(system.cancelBooking(b.getId(), "u1"));
+        assertEquals(SeatStatus.LOCKED, show.getShowSeat("A1").getStatus());
+        assertEquals("u2", show.getShowSeat("A1").getLockedBy());
+    }
+
+    @Test
+    void cancelLeavesASeatNowBookedByAnotherUser() {
+        Booking b = pending("u1", "A1");
+        ageLock(show.getShowSeat("A1"), 11L * 60 * 1000);
+        assertTrue(show.lockSeats(ids("A1"), "u2"));
+        assertTrue(show.bookSeats(ids("A1"), "u2"));
+        assertTrue(system.cancelBooking(b.getId(), "u1"));
+        assertEquals(SeatStatus.BOOKED, show.getShowSeat("A1").getStatus());
+        assertEquals("u2", show.getShowSeat("A1").getLockedBy());
+    }
+
+    @Test
+    void cancelFreesOnlyTheSeatsTheUserStillHolds() {
+        Booking b = pending("u1", "A1", "A2");
+        ageLock(show.getShowSeat("A1"), 11L * 60 * 1000);
+        assertTrue(show.lockSeats(ids("A1"), "u2"));
+        assertTrue(system.cancelBooking(b.getId(), "u1"));
+        assertEquals("u2", show.getShowSeat("A1").getLockedBy());
+        assertTrue(show.getShowSeat("A2").isAvailable());
+    }
+
+    @Test
+    void cancelFreesTheUsersOwnLockedSeatGuard() {
+        // Regression guard: passes on old code too.
+        Booking b = pending("u1", "A1");
+        assertTrue(system.cancelBooking(b.getId(), "u1"));
+        assertTrue(show.getShowSeat("A1").isAvailable());
+    }
+
+    @Test
+    void releaseIfHeldByOnlyFreesTheHolder() {
+        ShowSeat s = show.getShowSeat("A1");
+        assertFalse(s.releaseIfHeldBy("u1"));
+        show.lockSeats(ids("A1"), "u1");
+        assertFalse(s.releaseIfHeldBy("u2"));
+        assertEquals(SeatStatus.LOCKED, s.getStatus());
+        assertTrue(s.releaseIfHeldBy("u1"));
+        assertTrue(s.isAvailable());
+    }
+
+    @Test
+    void unlockSeatsWithAUserFreesOnlyThatUsersSeats() {
+        show.lockSeats(ids("A1"), "u1");
+        show.lockSeats(ids("A2"), "u2");
+        show.unlockSeats(ids("A1", "A2"), "u1");
+        assertTrue(show.getShowSeat("A1").isAvailable());
+        assertEquals("u2", show.getShowSeat("A2").getLockedBy());
+    }
+
+    @Test
+    void unlockSeatsWithAUserFreesTheUsersOwnBookedSeatAndNotAnothersBookedSeat() {
+        show.lockSeats(ids("A1"), "u1");
+        show.bookSeats(ids("A1"), "u1");
+        show.lockSeats(ids("A2"), "u2");
+        show.bookSeats(ids("A2"), "u2");
+        show.unlockSeats(ids("A1", "A2"), "u1");
+        assertTrue(show.getShowSeat("A1").isAvailable());
+        assertEquals(SeatStatus.BOOKED, show.getShowSeat("A2").getStatus());
+    }
+
+    @Test
+    void unlockSeatsWithoutAUserStillFreesAnySeatGuard() {
+        // Regression guard: rollback paths rely on the unconditional form.
+        show.lockSeats(ids("A1"), "u1");
+        show.unlockSeats(ids("A1"));
         assertTrue(show.getShowSeat("A1").isAvailable());
     }
 
