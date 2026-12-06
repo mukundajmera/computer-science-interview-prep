@@ -67,7 +67,6 @@ test("orderByLevel keeps groups together in first-appearance order and sorts ins
 test("the registry orders every section with orderByLevel", () => {
   const registry = fs.readFileSync(path.join(portalRoot, "src/content/registry.ts"), "utf-8");
   for (const call of [
-    "hldProjects: orderByLevel(hldProjects)",
     "genaiConcepts: orderExplicit(genaiConcepts, folderOf, GENAI_CONCEPT_ORDER)",
     "genaiLLD: orderByLevel(genaiLLD)",
     "genaiHLD: orderByLevel(genaiHLD)",
@@ -87,6 +86,11 @@ test("the registry orders every section with orderByLevel", () => {
   );
   assert.ok(
     /lldProjects: orderByLevel\(\s*lldProjects,\s*\(\) => "",\s*\(item\) => lldRank\(folderOf\(item\)\)\s*\)/.test(
+      registry
+    )
+  );
+  assert.ok(
+    /hldProjects: orderByLevel\(\s*hldProjects,\s*\(\) => "",\s*\(item\) => hldProjectRank\(folderOf\(item\)\)\s*\)/.test(
       registry
     )
   );

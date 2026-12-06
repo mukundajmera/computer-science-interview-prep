@@ -15,6 +15,7 @@ import {
   THEORY_PAGE_ORDER,
   CODING_TOPIC_ORDER,
   LLD_PROJECT_ORDER,
+  HLD_PROJECT_ORDER,
 } from "./prereq-order";
 import { isDraftContent, type DraftFlag } from "./draft-detection";
 import {
@@ -341,6 +342,12 @@ export function buildRegistry(): ContentRegistry {
     return rank;
   };
 
+  const hldProjectRank = (project: string) => {
+    const rank = HLD_PROJECT_ORDER.indexOf(project);
+    if (rank < 0) throw new Error(`prereq-order: HLD project "${project}" is not in HLD_PROJECT_ORDER`);
+    return rank;
+  };
+
   // Every list, sidebar and previous/next chain reads this order: easiest first.
   _cachedRegistry = {
     theory: orderByLevel(
@@ -363,7 +370,11 @@ export function buildRegistry(): ContentRegistry {
       () => "",
       (item) => hldConceptRank(folderOf(item))
     ),
-    hldProjects: orderByLevel(hldProjects),
+    hldProjects: orderByLevel(
+      hldProjects,
+      () => "",
+      (item) => hldProjectRank(folderOf(item))
+    ),
     // Audit-supplied prerequisite order overrides the level order here (prereq-order.ts).
     genaiConcepts: orderExplicit(genaiConcepts, folderOf, GENAI_CONCEPT_ORDER),
     genaiLLD: orderByLevel(genaiLLD),
