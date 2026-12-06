@@ -179,6 +179,44 @@ class TestV2TokenBucket(V2Case):
         self.assertEqual(s.memory_usage, 48)
         self.assertEqual(s.tokens, 2)
 
+    def test_sentinel_state_starts_full_and_does_not_refill_again_later(self):
+        # A bucket with no default config creates a "not initialised" state. The
+        # first call fills it from the limiter's config and stamps the refill time,
+        # so a long gap before the first call does not count as elapsed time.
+        m = self.m
+        cfg = m['rate_limit_config'].RateLimitConfig(2, 0.001)
+        bucket = m['token_bucket'].TokenBucket()
+        state = bucket.create_initial_state()
+        self.clock.advance(5000)
+        got = [bucket.try_acquire(state, cfg).allowed for _ in range(3)]
+        self.assertEqual(got, [True, True, False])
+
+    def test_try_acquire_and_remaining_fall_back_to_the_default_config(self):
+        m = self.m
+        cfg = m['rate_limit_config'].RateLimitConfig.per_second(2)
+        bucket = m['token_bucket'].TokenBucket(cfg)
+        state = bucket.create_initial_state()
+        self.assertEqual(bucket.try_acquire(state).remaining_requests, 1)
+        self.clock.advance(100)  # 0.2 token back, so the config is actually read
+        self.assertEqual(bucket.get_remaining_requests(state), 1)
+        self.assertEqual(bucket.get_remaining_tokens(state), 1)
+
+    def test_result_defaults(self):
+        r = self.m['rate_limit_config'].RateLimitResult(True, 1, 2)
+        self.assertEqual((r.retry_after_ms, r.algorithm_used), (0, "TokenBucket"))
+        c = self.m['rate_limit_config'].RateLimitConfig(5, 0.005)
+        self.assertEqual(c.window_size_ms, 1000)
+
+    def test_per_minute_factory_config(self):
+        lim = self.m['rate_limiter_factory'].RateLimiterFactory.per_minute(120)
+        self.assertEqual(lim._config.window_size_ms, 60000)
+        self.assertEqual(lim._config.refill_rate_per_ms, 0.002)
+        for _ in range(121):
+            lim.allow_request("a")
+        self.clock.advance(500)  # 0.002 tokens/ms * 500 ms = 1 token
+        self.assertTrue(lim.allow_request("a").allowed)
+        self.assertFalse(lim.allow_request("a").allowed)
+
 
 class TestV2SlidingWindowLog(V2Case):
     def limiter(self, n=3):
