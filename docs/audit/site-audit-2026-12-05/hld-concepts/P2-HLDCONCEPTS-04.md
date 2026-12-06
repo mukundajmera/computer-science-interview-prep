@@ -4,7 +4,7 @@
 - Round: Phase 2 (Instinct AI)
 - Date: 2026-12-06
 - Phase 1 report: `docs/audit/site-audit-2026-12-05/hld-concepts/P1-HLDCONCEPTS-04.md`
-- Live site reachable: yes. Fetched `/hld-concepts/kafka/` on 2026-12-06; the page loads with the title "Kafka". All other evidence is from `main` source (commit a29b1595). Crawl counters such as `h1_count`, `prev_next_links` and the 390px overflow measurement were not re-measured; the underlying mechanisms were confirmed in source.
+- Live site reachable: yes. Fetched `/hld-concepts/kafka/` on 2026-12-06; the page loads with the title "Kafka". All other evidence is from `main` source (commit 0589dfc3). Crawl counters such as `h1_count`, `prev_next_links` and the 390px overflow measurement were not re-measured; the underlying mechanisms were confirmed in source.
 
 ## Finding check
 
