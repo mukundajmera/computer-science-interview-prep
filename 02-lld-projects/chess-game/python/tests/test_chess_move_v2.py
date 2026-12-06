@@ -127,12 +127,11 @@ class TestGameV2(unittest.TestCase):
         self.assertIsNotNone(game.board.get_piece(pos("e4")))
         self.assertIsNone(game.board.get_piece(pos("e2")))
 
-    def test_resign_sets_state_and_game_state_is_not_blocked(self):
-        # Pinned as current behavior: make_move only blocks after CHECKMATE or STALEMATE, not RESIGNED.
+    def test_resign_sets_state_and_blocks_further_moves(self):
         game = Game()
         quiet(game.resign)
         self.assertEqual(GameState.RESIGNED, game.game_state)
-        self.assertTrue(quiet(game.make_move, pos("e2"), pos("e4")))
+        self.assertFalse(quiet(game.make_move, pos("e2"), pos("e4")))
 
     def test_game_does_not_record_moves_with_the_move_class(self):
         # Pinned as current behavior: Game.make_move calls Board.move_piece directly; Move is not wired in.

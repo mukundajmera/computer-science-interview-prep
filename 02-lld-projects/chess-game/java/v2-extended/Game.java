@@ -29,7 +29,7 @@ public class Game {
      */
     public boolean makeMove(Position from, Position to) {
         // Validate basic conditions
-        if (gameState == GameState.CHECKMATE || gameState == GameState.STALEMATE) {
+        if (gameState == GameState.CHECKMATE || gameState == GameState.STALEMATE || gameState == GameState.RESIGNED) {
             System.out.println("Game is over!");
             return false;
         }
