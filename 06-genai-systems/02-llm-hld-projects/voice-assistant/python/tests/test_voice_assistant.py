@@ -193,6 +193,24 @@ class TestVoiceAssistantV1Sessions(unittest.TestCase):
         self.assertEqual("response_done", events[-1].kind)
         self.assertEqual(2, len(orchestrator._store.context("a")))
 
+    def test_barge_in_of_another_session_does_not_move_a_known_sessions_epoch(self):
+        ref = {}
+
+        class OtherSessionInterrupts(va.TtsModel):
+            def synthesize(self, tokens):
+                for token in tokens:
+                    yield "<audio:%s>" % token
+                    ref["orchestrator"].barge_in("b")
+
+        orchestrator = make_orchestrator(tts=OtherSessionInterrupts())
+        ref["orchestrator"] = orchestrator
+        orchestrator.barge_in("a")
+        orchestrator.barge_in("b")
+        orchestrator.process_audio_chunk("a", "hi")
+        events = orchestrator.process_audio_chunk("a", None)
+        self.assertEqual("response_done", events[-1].kind)
+        self.assertEqual(2, len(orchestrator._store.context("a")))
+
     def test_barge_in_after_the_last_chunk_cancels_the_response(self):
         ref = {}
         orchestrator = make_orchestrator(tts=LateInterruptingTts(ref, "s1"))
