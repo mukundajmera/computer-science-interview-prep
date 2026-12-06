@@ -136,5 +136,75 @@ class TestVoiceAssistantV1(unittest.TestCase):
             orchestrator.barge_in("")
 
 
+class LateInterruptingTts(va.TtsModel):
+    """Barges in right after the LAST audio chunk was emitted."""
+
+    def __init__(self, orchestrator_ref, session_id):
+        self._ref = orchestrator_ref
+        self._session_id = session_id
+
+    def synthesize(self, tokens):
+        for token in tokens:
+            yield "<audio:%s>" % token
+        self._ref["orchestrator"].barge_in(self._session_id)
+
+
+class TestVoiceAssistantV1Sessions(unittest.TestCase):
+    def test_partial_transcripts_are_per_session(self):
+        orchestrator = make_orchestrator()
+        orchestrator.process_audio_chunk("a", "hello")
+        orchestrator.process_audio_chunk("b", "world")
+        events = orchestrator.process_audio_chunk("a", None)
+        self.assertEqual("hello", events[0].data)
+        events = orchestrator.process_audio_chunk("b", None)
+        self.assertEqual("world", events[0].data)
+
+    def test_own_barge_in_and_own_endpoint_clear_that_sessions_partials(self):
+        orchestrator = make_orchestrator()
+        orchestrator.process_audio_chunk("a", "stale words")
+        orchestrator.barge_in("a")
+        self.assertEqual([], orchestrator.process_audio_chunk("a", None))
+        orchestrator.process_audio_chunk("a", "fresh")
+        events = orchestrator.process_audio_chunk("a", None)
+        self.assertEqual("fresh", events[0].data)
+        self.assertEqual([], orchestrator.process_audio_chunk("a", None))
+
+    def test_barge_in_of_one_session_does_not_clear_or_cancel_another(self):
+        orchestrator = make_orchestrator()
+        orchestrator.process_audio_chunk("a", "keep this")
+        orchestrator.barge_in("b")
+        events = orchestrator.process_audio_chunk("a", None)
+        self.assertEqual(("transcript_final", "keep this"), (events[0].kind, events[0].data))
+        self.assertEqual("response_done", events[-1].kind)
+
+    def test_barge_in_of_another_session_mid_response_does_not_cancel(self):
+        ref = {}
+
+        class OtherSessionInterrupts(va.TtsModel):
+            def synthesize(self, tokens):
+                for token in tokens:
+                    yield "<audio:%s>" % token
+                    ref["orchestrator"].barge_in("b")
+
+        orchestrator = make_orchestrator(tts=OtherSessionInterrupts())
+        ref["orchestrator"] = orchestrator
+        orchestrator.process_audio_chunk("a", "hi")
+        events = orchestrator.process_audio_chunk("a", None)
+        self.assertEqual("response_done", events[-1].kind)
+        self.assertEqual(2, len(orchestrator._store.context("a")))
+
+    def test_barge_in_after_the_last_chunk_cancels_the_response(self):
+        ref = {}
+        orchestrator = make_orchestrator(tts=LateInterruptingTts(ref, "s1"))
+        ref["orchestrator"] = orchestrator
+        orchestrator.process_audio_chunk("s1", "hi")
+        events = orchestrator.process_audio_chunk("s1", None)
+        self.assertEqual("response_cancelled", events[-1].kind)
+        self.assertNotIn("response_done", [e.kind for e in events])
+        # Fake reply is "reply 1 to: hi" = 4 chunks, all emitted before the cancel is seen.
+        self.assertEqual(4, [e.kind for e in events].count("audio_chunk"))
+        self.assertEqual([], orchestrator._store.context("s1"))
+
+
 if __name__ == '__main__':
     unittest.main()

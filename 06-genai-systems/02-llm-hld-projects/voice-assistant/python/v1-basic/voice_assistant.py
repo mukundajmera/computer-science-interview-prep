@@ -153,10 +153,12 @@ class VoiceSessionOrchestrator:
         self._llm = llm
         self._tts = tts
         self._store = store if store is not None else SessionStore()
-        self._partial: List[str] = []
-        # Epoch increments on every barge-in; in-flight generators from an
-        # older epoch are cancelled (their events are dropped).
-        self._epoch = 0
+        # Per-session partial transcript and barge-in epoch, so one session's
+        # audio or interruption never touches another's. The epoch increments
+        # on every barge-in of that session; an in-flight response from an
+        # older epoch is cancelled (its events are dropped).
+        self._partials: Dict[str, List[str]] = {}
+        self._epochs: Dict[str, int] = {}
 
     def process_audio_chunk(self, session_id: str, chunk: Optional[str],
                             ) -> List[SessionEvent]:
@@ -167,26 +169,27 @@ class VoiceSessionOrchestrator:
         """
         if not session_id:
             raise ValueError("session_id is required")
-        epoch = self._epoch
+        epoch = self._epochs.get(session_id, 0)
         if chunk is not None:
             partial = self._asr.transcribe_chunk(chunk)
             if not partial:
                 return []
-            self._partial.append(partial)
+            self._partials.setdefault(session_id, []).append(partial)
             return [SessionEvent(kind="transcript_partial", data=partial)]
 
         # Endpoint: finalize the utterance and run LLM -> TTS.
-        if not self._partial:
+        parts = self._partials.get(session_id)
+        if not parts:
             return []
-        transcript = " ".join(self._partial)
-        self._partial = []
+        transcript = " ".join(parts)
+        self._partials[session_id] = []
         events = [SessionEvent(kind="transcript_final", data=transcript)]
         context = self._store.context(session_id)
         try:
             tokens = self._llm.generate(transcript, context)
             reply_words: List[str] = []
             for audio in self._tts.synthesize(tokens):
-                if self._epoch != epoch:
+                if self._epochs.get(session_id, 0) != epoch:
                     # Barged-in mid-response: drop the rest (DESIGN 1).
                     events.append(SessionEvent(kind="response_cancelled"))
                     return events
@@ -194,6 +197,10 @@ class VoiceSessionOrchestrator:
                 events.append(SessionEvent(kind="audio_chunk", data=audio))
         except AssistantError as exc:
             events.append(SessionEvent(kind="error", data=str(exc)))
+            return events
+        if self._epochs.get(session_id, 0) != epoch:
+            # Barged-in while the last chunk was being produced: still cancelled.
+            events.append(SessionEvent(kind="response_cancelled"))
             return events
         # Only completed turns enter the conversation context.
         reply_text = " ".join(
@@ -210,6 +217,6 @@ class VoiceSessionOrchestrator:
         """
         if not session_id:
             raise ValueError("session_id is required")
-        self._epoch += 1
-        self._partial = []
+        self._epochs[session_id] = self._epochs.get(session_id, 0) + 1
+        self._partials[session_id] = []
         return SessionEvent(kind="response_cancelled")
