@@ -4,7 +4,7 @@
 - Round: Phase 2 (Instinct AI)
 - Date: 2026-12-06
 - Phase 1 report: `docs/audit/site-audit-2026-12-05/reveal/P1-REVEAL-09.md`
-- Live site reachable: yes. Fetched `/reveal/solution/lld/chess-game/` on 2026-12-06; the page loads with the browser title "System Design Prep". All other evidence is from `main` source (commit ba3952b7). Crawl counters such as `words_in_main` and `prev_next_links` were not re-measured; the underlying mechanisms were confirmed in source.
+- Live site reachable: yes. Fetched `/reveal/solution/lld/chess-game/` on 2026-12-06; the page loads with the browser title "System Design Prep". All other evidence is from `main` source (commit 9ef1c583). Crawl counters such as `words_in_main` and `prev_next_links` were not re-measured; the underlying mechanisms were confirmed in source.
 
 ## Finding check
 
