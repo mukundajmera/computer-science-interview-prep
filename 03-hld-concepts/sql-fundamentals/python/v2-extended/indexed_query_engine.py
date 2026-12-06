@@ -139,12 +139,17 @@ class Database:
         return self.tables[table_name].select_eq(col_name, value)
 
     def index_join(self, left: str, right: str, left_col: str, right_col: str) -> List[Dict[str, Any]]:
-        """Equi-join: scan the left table, probe an index on the right column (built if missing)."""
+        """Equi-join: scan the left table, probe an index on the right column (built if missing).
+
+        Rows whose left key is NULL (None) are skipped: NULL is not equal to anything.
+        """
         t1 = self.tables[left]
         t2 = self.tables[right]
         t2.create_index(right_col)
         result = []
         for row1 in t1.select():
+            if row1[left_col] is None:
+                continue  # SQL: NULL never equals NULL, so a null key matches nothing
             for row2 in t2.select_eq(right_col, row1[left_col]):
                 merged = {f"{left}.{k}": v for k, v in row1.items()}
                 merged.update({f"{right}.{k}": v for k, v in row2.items()})
