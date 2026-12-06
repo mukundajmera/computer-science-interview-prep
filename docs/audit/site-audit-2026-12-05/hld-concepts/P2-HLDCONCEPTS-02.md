@@ -4,7 +4,7 @@
 - Round: Phase 2 (Instinct AI)
 - Date: 2026-12-06
 - Phase 1 report: `docs/audit/site-audit-2026-12-05/hld-concepts/P1-HLDCONCEPTS-02.md`
-- Live site reachable: yes. Fetched `/hld-concepts/consistent-hashing/` on 2026-12-06; the page loads with the title "Consistent Hashing". All other evidence is from `main` source (commit 33493654). Crawl counters such as `h1_count` and `prev_next_links` were not re-measured; the underlying mechanisms were confirmed in source.
+- Live site reachable: yes. Fetched `/hld-concepts/consistent-hashing/` on 2026-12-06; the page loads with the title "Consistent Hashing". All other evidence is from `main` source (commit 31585278). Crawl counters such as `h1_count` and `prev_next_links` were not re-measured; the underlying mechanisms were confirmed in source.
 
 ## Finding check
 
