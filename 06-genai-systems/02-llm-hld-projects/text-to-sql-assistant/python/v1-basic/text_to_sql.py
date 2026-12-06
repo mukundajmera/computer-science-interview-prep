@@ -165,14 +165,83 @@ def validate_read_only(sql: str) -> None:
         raise SafetyError("forbidden statement keyword: %s" % match.group(0))
 
 
+_TAIL_RE = re.compile(
+    r"^(group\s+by|having|order\s+by|limit)\b", re.IGNORECASE)
+_WHERE_RE = re.compile(r"^where\b", re.IGNORECASE)
+_SELECT_RE = re.compile(r"\bselect\b", re.IGNORECASE)
+
+
+def _mask_quoted(sql: str) -> str:
+    """
+    Same-length copy of ``sql`` with the text inside '...' and "..." blanked,
+    so keyword scans ignore string contents. Fails closed on an unclosed
+    quote and on backtick or bracket quoting this scanner does not understand.
+    """
+    out = []
+    quote = ""
+    for char in sql:
+        if quote:
+            if char == quote:
+                quote = ""
+            out.append(char if not quote else " ")
+        else:
+            if char in ("`", "[", "]"):
+                raise SafetyError("backtick and bracket quoting are not allowed")
+            if char in ("'", '"'):
+                quote = char
+            out.append(char)
+    if quote:
+        raise SafetyError("unbalanced quote")
+    return "".join(out)
+
+
+def _top_level_positions(masked: str) -> Tuple[Optional[int], Optional[int]]:
+    """Offsets of the first top-level WHERE and the first top-level tail keyword."""
+    depth = 0
+    where_start: Optional[int] = None
+    tail_start: Optional[int] = None
+    for index, char in enumerate(masked):
+        if char == "(":
+            depth += 1
+        elif char == ")":
+            depth -= 1
+        elif depth == 0 and (index == 0 or not (masked[index - 1].isalnum() or masked[index - 1] == "_")):
+            rest = masked[index:]
+            if where_start is None and _WHERE_RE.match(rest):
+                where_start = index
+            elif tail_start is None and _TAIL_RE.match(rest):
+                tail_start = index
+                break
+    return where_start, tail_start
+
+
 def enforce_row_level_security(sql: str, tenant_id: str) -> str:
-    """Appends the tenant predicate (DESIGN 6: RLS via WHERE clause)."""
+    """
+    Adds the tenant predicate (DESIGN 6: RLS via WHERE clause).
+
+    The predicate goes before any GROUP BY / HAVING / ORDER BY / LIMIT, an
+    existing WHERE condition is wrapped in parentheses so an OR cannot bypass
+    it, and single quotes in tenant_id are doubled. SQL with comments or more
+    than one SELECT is rejected (fail closed). v2 binds the tenant id as a
+    parameter instead of building a literal.
+    """
     if not tenant_id:
         raise SafetyError("tenant_id is required for row-level security")
     stripped = sql.strip().rstrip(";")
-    if re.search(r"\bwhere\b", stripped, re.IGNORECASE):
-        return "%s AND tenant_id = '%s'" % (stripped, tenant_id)
-    return "%s WHERE tenant_id = '%s'" % (stripped, tenant_id)
+    masked = _mask_quoted(stripped)
+    if re.search(r"--|/\*", masked):
+        raise SafetyError("SQL comments are not allowed")
+    if len(_SELECT_RE.findall(masked)) != 1:
+        raise SafetyError("only a single SELECT is allowed")
+    literal = "'%s'" % tenant_id.replace("'", "''")
+    where_start, tail_start = _top_level_positions(masked)
+    head = stripped if tail_start is None else stripped[:tail_start].rstrip()
+    tail = "" if tail_start is None else " " + stripped[tail_start:]
+    if where_start is None:
+        return "%s WHERE tenant_id = %s%s" % (head, literal, tail)
+    condition = head[where_start + len("where"):].strip()
+    prefix = head[:where_start].rstrip()
+    return "%s WHERE (%s) AND tenant_id = %s%s" % (prefix, condition, literal, tail)
 
 
 class SandboxExecutor:
