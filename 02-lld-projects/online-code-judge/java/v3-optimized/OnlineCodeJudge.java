@@ -165,7 +165,12 @@ public class OnlineCodeJudge {
             try {
                 Submission submission = queue.poll(100, TimeUnit.MILLISECONDS);
                 if (submission != null) {
-                    process(submission);
+                    try {
+                        process(submission);
+                    } catch (Exception e) {
+                        // A crash while judging must not leave the submission at RUNNING.
+                        submission.updateVerdict(Verdict.RE);
+                    }
                 }
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
