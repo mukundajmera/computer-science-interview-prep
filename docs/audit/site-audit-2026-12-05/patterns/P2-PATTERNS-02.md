@@ -4,7 +4,7 @@
 - Round: Phase 2 (Instinct AI)
 - Date: 2026-12-06
 - Phase 1 report: `docs/audit/site-audit-2026-12-05/patterns/P1-PATTERNS-02.md`
-- Live site reachable: yes. Fetched `/patterns/creational/abstract-factory/` on 2026-12-06; the page loads with the title "Abstract Factory". All other evidence is from `main` source (commit 9c370513). Crawl counters such as `title_tag`, `h1_count` and `link_counts` were not re-measured; the underlying mechanisms were confirmed in source.
+- Live site reachable: yes. Fetched `/patterns/creational/abstract-factory/` on 2026-12-06; the page loads with the title "Abstract Factory". All other evidence is from `main` source (commit 71060134). Crawl counters such as `title_tag`, `h1_count` and `link_counts` were not re-measured; the underlying mechanisms were confirmed in source.
 
 ## Finding check
 
