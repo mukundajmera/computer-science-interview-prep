@@ -39,7 +39,7 @@ Speculative decoding uses a small, fast draft model to generate a sequence of $K
 Let target step = 20ms, draft step = 2ms, $K=4$ draft tokens, and average accepted tokens $\gamma = 2.5$.
 Standard generation (1 token) = 20ms.
 Speculative generation (verifying $K$ tokens) = $4 * 2ms + 20ms = 28ms$.
-Speedup = $(\gamma * 20ms) / 28ms = (2.5 * 20) / 28 pprox 1.78x$ speedup.
+Speedup = $(\gamma * 20ms) / 28ms = (2.5 * 20) / 28 \approx 1.78x$ speedup.
 
 ## 8. What are the trade-offs of using Quantization in serving?
 **Answer:** 

@@ -59,8 +59,8 @@
 3. Initialize the DP array with a large value like `amount + 1` to represent impossible states.
 
 **Complexity:**
-- Time: $O(N 	imes 	ext{amount})$
-- Space: $O(	ext{amount})$
+- Time: $O(N \times \text{amount})$
+- Space: $O(\text{amount})$
 
 ---
 
@@ -91,7 +91,7 @@
 3. You can optimize space to $O(N)$ by keeping only the previous row or modifying the grid in-place if allowed.
 
 **Complexity:**
-- Time: $O(M 	imes N)$
+- Time: $O(M \times N)$
 - Space: $O(N)$ or $O(1)$ in-place
 
 ---
@@ -107,8 +107,8 @@
 3. Else, `dp[i][j]` = 1 + min(`dp[i-1][j-1]` (replace), `dp[i-1][j]` (delete), `dp[i][j-1]` (insert)).
 
 **Complexity:**
-- Time: $O(M 	imes N)$
-- Space: $O(M 	imes N)$ or $O(N)$ optimized
+- Time: $O(M \times N)$
+- Space: $O(M \times N)$ or $O(N)$ optimized
 
 ---
 
@@ -123,5 +123,5 @@
 3. The area is the maximum side length squared. Space can be optimized to $O(N)$.
 
 **Complexity:**
-- Time: $O(M 	imes N)$
+- Time: $O(M \times N)$
 - Space: $O(N)$
