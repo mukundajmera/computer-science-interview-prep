@@ -43,7 +43,7 @@ async function importTypeScriptModule(relativePath) {
 
 const { resolvePathWithinRoot, resolveRevealMarkdownPath } =
   await importTypeScriptModule("../src/content/safe-content.ts");
-const { renderRevealMarkdown } = await importTypeScriptModule(
+const { renderRevealMarkdown, pointerStubTarget } = await importTypeScriptModule(
   "../src/content/reveal-markdown.ts"
 );
 
@@ -345,4 +345,82 @@ test("interview and quiz pages fetch reveal content from static routes", () => {
     assert.doesNotMatch(source, /solutionHtml|answersHtml/, pagePath);
     assert.match(source, /revealHref|answersHref/, pagePath);
   }
+});
+
+const repoRootForStubs = fileURLToPath(new URL("../../..", import.meta.url));
+
+test("pointerStubTarget: only a short file with one STRONG-ANSWER link is a pointer", () => {
+  const stub = "# T\n\nSee the [Strong Answer](../02-lld-projects/x-y/STRONG-ANSWER.md).\n";
+  assert.equal(pointerStubTarget(stub, "solutions/lld-x-y.md"), "02-lld-projects/x-y/STRONG-ANSWER.md");
+  const link = "[a](../02-lld-projects/x-y/STRONG-ANSWER.md)";
+  const withHeadings = (n) =>
+    Array.from({ length: n }, (_, i) => `${i === 0 ? "#" : "##"} H${i}`).join("\n\n") + "\n\n" + link;
+  assert.equal(pointerStubTarget(withHeadings(4), "solutions/lld-x-y.md"), "02-lld-projects/x-y/STRONG-ANSWER.md");
+  assert.equal(pointerStubTarget(withHeadings(5), "solutions/lld-x-y.md"), null);
+  assert.equal(pointerStubTarget(stub + "\n```java\nclass A {}\n```\n", "solutions/lld-x-y.md"), null);
+  const long = stub + Array.from({ length: 900 }, () => "word").join(" ");
+  assert.equal(pointerStubTarget(long, "solutions/lld-x-y.md"), "02-lld-projects/x-y/STRONG-ANSWER.md");
+  const two = stub + "[b](../02-lld-projects/z/STRONG-ANSWER.md)";
+  assert.equal(pointerStubTarget(two, "solutions/lld-x-y.md"), null);
+  const escape = "[a](../../../etc/STRONG-ANSWER.md)";
+  assert.equal(pointerStubTarget(escape, "solutions/lld-x-y.md"), null);
+  const other = "[a](../04-hld-projects/x/STRONG-ANSWER.md)";
+  assert.equal(pointerStubTarget(other, "solutions/lld-x-y.md"), null);
+  assert.equal(pointerStubTarget("# T\n\nNo link here.", "solutions/lld-x-y.md"), null);
+});
+
+test("renderRevealMarkdown shows the STRONG-ANSWER text for a pointer stub", async () => {
+  const files = {
+    "solutions/lld-x-y.md": "# T\n\nSee the [Strong Answer](../02-lld-projects/x-y/STRONG-ANSWER.md).\n",
+    "02-lld-projects/x-y/STRONG-ANSWER.md": "# Real answer\n\nThe full text.",
+  };
+  const rendered = [];
+  const root = makeFixtureRoot();
+  fs.writeFileSync(path.join(root, "solutions", "lld-x-y.md"), files["solutions/lld-x-y.md"]);
+  const html = await renderRevealMarkdown(
+    { kind: "solution", type: "lld", slug: "x-y" },
+    {
+      repoRoot: root,
+      solutionEntries: [{ type: "lld", slug: "x-y", solutionPath: "solutions/lld-x-y.md" }],
+      quizSlugs: [],
+      loadFile: (p) => files[p] ?? null,
+      renderMarkdown: async (md, p) => {
+        rendered.push([p, md]);
+        return { html: md };
+      },
+    }
+  );
+  assert.equal(html, files["02-lld-projects/x-y/STRONG-ANSWER.md"]);
+  assert.deepEqual(rendered, [["02-lld-projects/x-y/STRONG-ANSWER.md", files["02-lld-projects/x-y/STRONG-ANSWER.md"]]]);
+});
+
+test("every wrapper in solutions/ resolves to its STRONG-ANSWER and real solutions stay untouched", () => {
+  const dir = path.join(repoRootForStubs, "solutions");
+  const stubs = [];
+  const untouchedWithLink = [];
+  for (const file of fs.readdirSync(dir).filter((f) => f.endsWith(".md")).sort()) {
+    const rel = `solutions/${file}`;
+    const raw = fs.readFileSync(path.join(dir, file), "utf-8");
+    const target = pointerStubTarget(raw, rel);
+    if (!target) {
+      if (/STRONG-ANSWER\.md\)/.test(raw)) untouchedWithLink.push(file);
+      continue;
+    }
+    const abs = path.join(repoRootForStubs, target);
+    assert.ok(fs.existsSync(abs), `${rel} points to missing ${target}`);
+    const targetWords = fs.readFileSync(abs, "utf-8").split(/\s+/).length;
+    assert.ok(targetWords >= 400, `${target} is too short`);
+    assert.ok(raw.split(/\s+/).length < 250, `${rel} is longer than a wrapper`);
+    stubs.push(file);
+  }
+  assert.equal(stubs.length, 34);
+  for (const f of ["lld-task-planner.md", "lld-deck-of-cards.md", "lld-payment-system.md", "lld-atm-system.md", "lld-lru-cache.md", "lld-parking-lot.md", "lld-library-management.md", "lld-ad-click-aggregator.md"]) {
+    assert.ok(stubs.includes(f), f);
+  }
+  // Real content that cites the strong answer (code fences or a full outline) is not replaced.
+  assert.deepEqual(untouchedWithLink, [
+    "lld-amazon-locker.md", "lld-connect-four.md", "lld-instagram-core.md", "lld-logging-framework.md",
+    "lld-meeting-room-scheduler.md", "lld-multi-policy-cache.md", "lld-online-auction.md",
+    "lld-social-post-search.md", "lld-stack-overflow.md", "lld-text-editor.md", "lld-unix-vfs.md",
+  ]);
 });
