@@ -364,8 +364,11 @@ test("pointerStubTarget: only a short file with one STRONG-ANSWER link is a poin
   assert.equal(pointerStubTarget(two, "solutions/lld-x-y.md"), null);
   const escape = "[a](../../../etc/STRONG-ANSWER.md)";
   assert.equal(pointerStubTarget(escape, "solutions/lld-x-y.md"), null);
-  const other = "[a](../04-hld-projects/x/STRONG-ANSWER.md)";
-  assert.equal(pointerStubTarget(other, "solutions/lld-x-y.md"), null);
+  const hld = "[a](../04-hld-projects/x/STRONG-ANSWER.md)";
+  assert.equal(pointerStubTarget(hld, "solutions/hld-x.md"), "04-hld-projects/x/STRONG-ANSWER.md");
+  for (const bad of ["../03-hld-concepts/x/STRONG-ANSWER.md", "../05-coding-problems/x/STRONG-ANSWER.md", "../04-hld-projects/x/y/STRONG-ANSWER.md", "../04-hld-projects/X/STRONG-ANSWER.md"]) {
+    assert.equal(pointerStubTarget(`[a](${bad})`, "solutions/hld-x.md"), null, bad);
+  }
   assert.equal(pointerStubTarget("# T\n\nNo link here.", "solutions/lld-x-y.md"), null);
 });
 
@@ -409,13 +412,37 @@ test("every wrapper in solutions/ resolves to its STRONG-ANSWER and real solutio
     const abs = path.join(repoRootForStubs, target);
     assert.ok(fs.existsSync(abs), `${rel} points to missing ${target}`);
     const targetWords = fs.readFileSync(abs, "utf-8").split(/\s+/).length;
-    assert.ok(targetWords >= 400, `${target} is too short`);
+    assert.ok(targetWords >= (target.startsWith("04-hld-projects/") ? 250 : 400), `${target} is too short`);
     assert.ok(raw.split(/\s+/).length < 250, `${rel} is longer than a wrapper`);
     stubs.push(file);
   }
-  assert.equal(stubs.length, 34);
+  assert.equal(stubs.filter((f) => f.startsWith("lld-")).length, 34);
   for (const f of ["lld-task-planner.md", "lld-deck-of-cards.md", "lld-payment-system.md", "lld-atm-system.md", "lld-lru-cache.md", "lld-parking-lot.md", "lld-library-management.md", "lld-ad-click-aggregator.md"]) {
     assert.ok(stubs.includes(f), f);
+  }
+  // Audit step 8d (P1-REVEAL-07-F01): nine HLD files held a generic template outline (no
+  // problem-specific content); each is now a wrapper for its project's STRONG-ANSWER.md.
+  assert.deepEqual(
+    stubs.filter((f) => f.startsWith("hld-")),
+    ["hld-ad-click-aggregator.md", "hld-job-scheduler.md", "hld-live-comments.md", "hld-metrics-monitoring.md", "hld-online-auction.md", "hld-payment-system.md", "hld-price-tracking-service.md", "hld-social-post-search.md", "hld-web-crawler.md"]
+  );
+  assert.equal(stubs.length, 43);
+  // No remaining HLD solution carries the generic template phrases.
+  for (const file of fs.readdirSync(dir).filter((f) => f.startsWith("hld-") && f.endsWith(".md"))) {
+    const raw = fs.readFileSync(path.join(dir, file), "utf-8");
+    assert.equal(/Clarify FR\/NFR and hard constraints|Clarify core functional requirements and strict out-of-scope|Present explicit read path, write path, and async path/.test(raw), false, file);
+  }
+  // Audit step 8d (P1-REVEAL-07-F01): nine HLD files held a generic template outline (no
+  // problem-specific content); each is now a wrapper for its project's STRONG-ANSWER.md.
+  assert.deepEqual(
+    stubs.filter((f) => f.startsWith("hld-")),
+    ["hld-ad-click-aggregator.md", "hld-job-scheduler.md", "hld-live-comments.md", "hld-metrics-monitoring.md", "hld-online-auction.md", "hld-payment-system.md", "hld-price-tracking-service.md", "hld-social-post-search.md", "hld-web-crawler.md"].sort()
+  );
+  assert.equal(stubs.length, 43);
+  // No remaining HLD solution carries the generic template phrases.
+  for (const file of fs.readdirSync(dir).filter((f) => f.startsWith("hld-") && f.endsWith(".md"))) {
+    const raw = fs.readFileSync(path.join(dir, file), "utf-8");
+    assert.equal(/Clarify FR\/NFR and hard constraints|Clarify core functional requirements and strict out-of-scope|Present explicit read path, write path, and async path/.test(raw), false, file);
   }
   // Real content that cites the strong answer (code fences or a full outline) is not replaced.
   assert.deepEqual(untouchedWithLink, [
