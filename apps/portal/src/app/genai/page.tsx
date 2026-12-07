@@ -1,10 +1,14 @@
 import { buildRegistry } from "@/content/registry";
 import { ContentList } from "@/components/content/ContentList";
 import { ContentSection } from "@/components/content/ContentSection";
+import { firstLesson } from "@/lib/hub-nav";
+import Link from "next/link";
 import { PageHeader } from "@/components/content/PageHeader";
 
 export default function GenAIPage() {
   const { genaiConcepts, genaiLLD, genaiHLD } = buildRegistry();
+
+  const first = firstLesson(genaiConcepts);
 
   return (
     <div>
@@ -12,6 +16,14 @@ export default function GenAIPage() {
         title="🤖 GenAI Systems"
         description="Generative AI / LLM system design"
       />
+
+      {first ? (
+        <p className="mt-4">
+          <Link href={first.href} className="font-medium text-accent hover:underline">
+            Recommended first lesson: {first.title}
+          </Link>
+        </p>
+      ) : null}
 
       <ContentSection title="Concepts">
         <ContentList items={genaiConcepts} />

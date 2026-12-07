@@ -1,6 +1,8 @@
 import { Metadata } from "next";
 import Link from "next/link";
 import { LevelAssessment } from "@/components/start/level-assessment";
+import { SiblingNav } from "@/components/content/SiblingNav";
+import { onboardingNav } from "@/lib/hub-nav";
 import { StudyTrackSelector } from "@/components/start/study-track-selector";
 
 export const metadata: Metadata = {
@@ -129,6 +131,7 @@ export default function StartPage() {
           </div>
         </div>
       </section>
+      <SiblingNav kind="page" {...onboardingNav("start")} />
     </div>
   );
 }

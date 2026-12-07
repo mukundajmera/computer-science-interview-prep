@@ -1,5 +1,7 @@
 import { Metadata } from "next";
 import { LEARNING_PATHS_DATA } from "@/components/learning-paths/LearningPathData";
+import { SiblingNav } from "@/components/content/SiblingNav";
+import { onboardingNav } from "@/lib/hub-nav";
 import { LearningPathCard } from "@/components/learning-paths/LearningPathCard";
 
 export const metadata: Metadata = {
@@ -25,6 +27,7 @@ export default function LearningPathsPage() {
           <LearningPathCard key={path.id} path={path} />
         ))}
       </div>
+      <SiblingNav kind="page" {...onboardingNav("learning-paths")} />
     </div>
   );
 }
