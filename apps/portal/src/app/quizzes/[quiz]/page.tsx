@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { loadFile } from "@/content/loader";
 import { renderPortalMarkdown } from "@/content/portal-markdown";
@@ -8,6 +9,8 @@ import { slugToTitle } from "@/lib/utils";
 import { QuizViewer } from "@/components/interview/QuizViewer";
 import { getStructuredQuiz } from "@/content/quiz-parser";
 import { BestScoreBadge } from "../best-score-badge";
+import { pageMetadata } from "@/lib/page-metadata";
+import { quizMeta } from "@/lib/route-titles";
 
 interface Props {
   params: { quiz: string };
@@ -16,6 +19,13 @@ interface Props {
 export function generateStaticParams() {
   return listQuizSlugs().map((quiz) => ({ quiz }));
 }
+
+export function generateMetadata({ params }: Props): Metadata {
+  const quiz = getQuizEntry(params.quiz);
+  if (!quiz) return {};
+  return pageMetadata(`/quizzes/${params.quiz}`, quizMeta(quiz.title));
+}
+
 
 export default async function QuizPage({ params }: Props) {
   const quiz = getQuizEntry(params.quiz);

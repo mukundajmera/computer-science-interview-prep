@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { MarkdownRenderer } from "@/components/content/MarkdownRenderer";
 import { listQuizAnswerSlugs, listQuizEntries } from "@/content/quizzes";
@@ -5,6 +6,8 @@ import { quizAnswerNav } from "@/content/reveal-nav";
 import { SiblingNav } from "@/components/content/SiblingNav";
 import { slugToTitle } from "@/lib/utils";
 import { renderStaticRevealMarkdown } from "@/content/static-reveal";
+import { pageMetadata } from "@/lib/page-metadata";
+import { quizAnswersMeta } from "@/lib/route-titles";
 
 interface Props {
   params: { quiz: string };
@@ -13,6 +16,13 @@ interface Props {
 export function generateStaticParams() {
   return listQuizAnswerSlugs().map((quiz) => ({ quiz }));
 }
+
+export function generateMetadata({ params }: Props): Metadata {
+  const quiz = listQuizEntries().find((q) => q.slug === params.quiz);
+  if (!quiz) return {};
+  return pageMetadata(`/reveal/quiz-answer/${params.quiz}`, quizAnswersMeta(quiz.title));
+}
+
 
 export default async function StaticQuizAnswerRevealPage({ params }: Props) {
   const html = await renderStaticRevealMarkdown(

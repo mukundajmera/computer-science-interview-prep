@@ -1,6 +1,9 @@
 import { ProgressDashboard } from "@/components/progress/ProgressDashboard";
 import { buildRegistry } from "@/content/registry";
 import { PORTAL_SECTIONS } from "@/lib/sections";
+import { hubMetadata } from "@/lib/page-metadata";
+
+export const metadata = hubMetadata("/progress");
 
 export default function ProgressPage() {
   const registry = buildRegistry();

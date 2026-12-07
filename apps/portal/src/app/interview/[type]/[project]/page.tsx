@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import {
   getTemplate,
@@ -7,6 +8,8 @@ import { SolutionReveal } from "@/components/interview/SolutionReveal";
 import { listInterviewProblems } from "@/content/interviews";
 import { interviewNav } from "@/content/interview-nav";
 import { SiblingNav } from "@/components/content/SiblingNav";
+import { pageMetadata } from "@/lib/page-metadata";
+import { interviewSessionMeta } from "@/lib/route-titles";
 
 interface Props {
   params: { type: string; project: string };
@@ -18,6 +21,13 @@ export function generateStaticParams() {
     project: p.slug,
   }));
 }
+
+export function generateMetadata({ params }: Props): Metadata {
+  const problem = listInterviewProblems().find((p) => p.type === params.type && p.slug === params.project);
+  if (!problem) return {};
+  return pageMetadata(`/interview/${params.type}/${params.project}`, interviewSessionMeta(problem.title, problem.type));
+}
+
 
 export default async function InterviewSessionPage({ params }: Props) {
   const problem = listInterviewProblems().find(

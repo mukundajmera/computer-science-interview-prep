@@ -10,6 +10,7 @@ import {
   articleDescriptionFromMarkdown,
   buildArticleMetadata,
 } from "@/lib/article-metadata";
+import { trackTitle } from "@/lib/route-titles";
 
 interface Props {
   params: { project: string };
@@ -37,7 +38,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!project) return {};
 
   return buildArticleMetadata({
-    title: project.title,
+    title: trackTitle(project.title, "hld"),
     href: project.href,
     description: await articleDescriptionFromMarkdown(
       leadDocPath(project),
