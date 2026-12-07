@@ -17,11 +17,14 @@ test("root layout renders a visible-on-focus skip link to #main-content", () => 
   assert.match(source, /focus:not-sr-only/);
 });
 
-test("root layout gives the AppShell <main> element the skip-link target id", () => {
-  const source = readSource("../src/app/layout.tsx");
+test("the AppShell <main> element carries the skip-link target id in server-rendered markup", () => {
+  const shell = readSource("../src/components/layout/AppShell.tsx");
+  const layout = readSource("../src/app/layout.tsx");
 
-  assert.match(source, /next\/script/);
-  assert.match(source, /setAttribute\("id", "main-content"\)/);
+  assert.match(shell, /<main id="main-content" tabIndex={-1}/);
+  // Audit step 9e (X03-F01): the id used to be added by an afterInteractive script, so the link did nothing before hydration.
+  assert.equal(/main-content-landmark/.test(layout), false);
+  assert.equal(/setAttribute\("id", "main-content"\)/.test(layout), false);
 });
 
 test("the shell keeps header and main landmarks", () => {
@@ -67,4 +70,25 @@ test("route manifest does not list the retired /start-here route", () => {
   const source = readSource("../src/content/route-manifest.ts");
 
   assert.doesNotMatch(source, /start-here/);
+});
+
+test("export: every page with the skip link has a static <main id=main-content> target", (t) => {
+  const out = fileURLToPath(new URL("../out", import.meta.url));
+  if (!fs.existsSync(out)) return t.diagnostic("apps/portal/out not built; export check skipped.");
+  const missing = [];
+  let withLink = 0;
+  const walk = (dir) => {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const p = `${dir}/${entry.name}`;
+      if (entry.isDirectory()) { if (entry.name !== "_next") walk(p); continue; }
+      if (!entry.name.endsWith(".html")) continue;
+      const html = fs.readFileSync(p, "utf-8").replace(/<script[\s\S]*?<\/script>/g, "");
+      if (!html.includes('href="#main-content"')) continue;
+      withLink++;
+      if (!/<main[^>]*\bid="main-content"/.test(html)) missing.push(p.slice(out.length));
+    }
+  };
+  walk(out);
+  assert.ok(withLink > 100, `expected many pages with the skip link, saw ${withLink}`);
+  assert.deepEqual(missing.slice(0, 10), []);
 });
