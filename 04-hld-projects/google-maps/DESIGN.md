@@ -7,10 +7,10 @@
 - Core user value: Seamless map viewing and accurate, traffic-aware navigation.
 
 ### Functional Requirements
-- [ ] FR1: Map tile rendering across zoom levels (0 to 21).
-- [ ] FR2: Route planning (fastest/shortest/avoid tolls).
-- [ ] FR3: Turn-by-turn navigation with dynamic ETA.
-- [ ] FR4: GPS location telemetry batching from mobile clients.
+- FR1: Map tile rendering across zoom levels (0 to 21).
+- FR2: Route planning (fastest/shortest/avoid tolls).
+- FR3: Turn-by-turn navigation with dynamic ETA.
+- FR4: GPS location telemetry batching from mobile clients.
 
 ### Non-Functional Requirements
 
