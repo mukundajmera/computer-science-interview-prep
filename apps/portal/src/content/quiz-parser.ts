@@ -172,7 +172,8 @@ export function parseAnswerKey(answerContent: string): Record<number, QuizAnswer
       continue;
     }
 
-    if (currentQ && collecting && line.trim() !== '') {
+    // A bare '---' under text would make the whole explanation a Setext heading, so rules are dropped.
+    if (currentQ && collecting && line.trim() !== '' && line.trim() !== '---') {
       expText.push(line);
     }
   }
