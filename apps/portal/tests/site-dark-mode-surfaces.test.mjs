@@ -14,7 +14,9 @@ const FILES = [
 const RULES = [
   [/(?:^|\s)bg-(?:white|gray-(?:50|100|200)|amber-50)(?=\s|$)/, /(?:^|\s)dark:bg-/, "bg"],
   [/(?:^|\s)border-(?:gray-(?:200|300)|amber-200)(?=\s|$)/, /(?:^|\s)dark:border-/, "border"],
-  [/(?:^|\s)text-gray-(?:500|600|700|800)(?=\s|$)/, /(?:^|\s)dark:text-/, "text"],
+  [/(?:^|\s)text-(?:gray-(?:500|600|700|800)|amber-700)(?=\s|$)/, /(?:^|\s)dark:text-/, "text"],
+  [/(?:^|\s)hover:bg-gray-\d+(?=\s|$)/, /(?:^|\s)dark:hover:bg-/, "hover:bg"],
+  [/(?:^|\s)hover:text-gray-\d+(?=\s|$)/, /(?:^|\s)dark:hover:text-/, "hover:text"],
 ];
 
 export function darkGaps(source) {
@@ -35,6 +37,10 @@ test("the rule flags a light-only class string and accepts a paired one", () => 
   assert.equal(darkGaps('x="text-gray-600 dark:text-gray-300"').length, 0);
   assert.equal(darkGaps('x="border-gray-200"').length, 1);
   assert.equal(darkGaps('x="bg-blue-100 text-blue-800"').length, 0);
+  assert.equal(darkGaps('x="bg-gray-200 dark:bg-gray-700 hover:bg-gray-300"').length, 1);
+  assert.equal(darkGaps('x="bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600"').length, 0);
+  assert.equal(darkGaps('x="hover:text-gray-900"').length, 1);
+  assert.equal(darkGaps('x="text-amber-700"').length, 1);
 });
 
 test("home, section card, progress dashboard and flashcard viewer pair every light surface/border/text colour with a dark: variant", () => {

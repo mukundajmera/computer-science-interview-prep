@@ -123,7 +123,7 @@ export function ProgressDashboard({ knownIds, registryMap, sections }: Props) {
         </div>
         <div className="flex gap-2">
           <button onClick={handleExport} className="rounded bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700">Export JSON</button>
-          <button onClick={() => fileInputRef.current?.click()} className="rounded bg-gray-200 px-4 py-2 text-sm font-medium text-gray-800 hover:bg-gray-300 dark:bg-gray-700 dark:text-gray-100">Import JSON</button>
+          <button onClick={() => fileInputRef.current?.click()} className="rounded bg-gray-200 px-4 py-2 text-sm font-medium text-gray-800 hover:bg-gray-300 dark:bg-gray-700 dark:text-gray-100 dark:hover:bg-gray-600">Import JSON</button>
           <input type="file" accept=".json" ref={fileInputRef} onChange={handleImport} className="hidden" />
         </div>
       </div>
@@ -198,7 +198,7 @@ export function ProgressDashboard({ knownIds, registryMap, sections }: Props) {
               <li key={id} className="flex items-center justify-between rounded-lg border border-amber-200 bg-amber-50 p-3 dark:bg-amber-900/30 dark:border-amber-800">
                 <div>
                   <span className="font-medium">{id}</span>
-                  <span className="ml-2 text-xs text-amber-700">{new Date(timestamp).toLocaleDateString()}</span>
+                  <span className="ml-2 text-xs text-amber-700 dark:text-amber-400">{new Date(timestamp).toLocaleDateString()}</span>
                 </div>
                 <button onClick={() => removeLegacy(id)} aria-label={`Remove ${id}`} className="text-sm text-red-600 hover:text-red-800">Remove</button>
               </li>
