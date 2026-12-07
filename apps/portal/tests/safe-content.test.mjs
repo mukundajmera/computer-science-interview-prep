@@ -43,7 +43,7 @@ async function importTypeScriptModule(relativePath) {
 
 const { resolvePathWithinRoot, resolveRevealMarkdownPath } =
   await importTypeScriptModule("../src/content/safe-content.ts");
-const { renderRevealMarkdown } = await importTypeScriptModule(
+const { renderRevealMarkdown, pointerStubTarget } = await importTypeScriptModule(
   "../src/content/reveal-markdown.ts"
 );
 
@@ -345,4 +345,71 @@ test("interview and quiz pages fetch reveal content from static routes", () => {
     assert.doesNotMatch(source, /solutionHtml|answersHtml/, pagePath);
     assert.match(source, /revealHref|answersHref/, pagePath);
   }
+});
+
+const repoRootForStubs = fileURLToPath(new URL("../../..", import.meta.url));
+
+test("pointerStubTarget: only a short file with one STRONG-ANSWER link is a pointer", () => {
+  const stub = "# T\n\nSee the [Strong Answer](../02-lld-projects/x-y/STRONG-ANSWER.md).\n";
+  assert.equal(pointerStubTarget(stub, "solutions/lld-x-y.md"), "02-lld-projects/x-y/STRONG-ANSWER.md");
+  const long = stub + Array.from({ length: 90 }, () => "word").join(" ");
+  assert.equal(pointerStubTarget(long, "solutions/lld-x-y.md"), null);
+  const link = "[a](../02-lld-projects/x-y/STRONG-ANSWER.md)";
+  const pad = (n) => link + " " + Array.from({ length: n - 1 }, () => "w").join(" ");
+  assert.equal(pointerStubTarget(pad(79), "solutions/lld-x-y.md"), "02-lld-projects/x-y/STRONG-ANSWER.md");
+  assert.equal(pointerStubTarget(pad(80), "solutions/lld-x-y.md"), null);
+  const two = stub + "[b](../02-lld-projects/z/STRONG-ANSWER.md)";
+  assert.equal(pointerStubTarget(two, "solutions/lld-x-y.md"), null);
+  const escape = "[a](../../../etc/STRONG-ANSWER.md)";
+  assert.equal(pointerStubTarget(escape, "solutions/lld-x-y.md"), null);
+  const other = "[a](../04-hld-projects/x/STRONG-ANSWER.md)";
+  assert.equal(pointerStubTarget(other, "solutions/lld-x-y.md"), null);
+  assert.equal(pointerStubTarget("# T\n\nNo link here.", "solutions/lld-x-y.md"), null);
+});
+
+test("renderRevealMarkdown shows the STRONG-ANSWER text for a pointer stub", async () => {
+  const files = {
+    "solutions/lld-x-y.md": "# T\n\nSee the [Strong Answer](../02-lld-projects/x-y/STRONG-ANSWER.md).\n",
+    "02-lld-projects/x-y/STRONG-ANSWER.md": "# Real answer\n\nThe full text.",
+  };
+  const rendered = [];
+  const root = makeFixtureRoot();
+  fs.writeFileSync(path.join(root, "solutions", "lld-x-y.md"), files["solutions/lld-x-y.md"]);
+  const html = await renderRevealMarkdown(
+    { kind: "solution", type: "lld", slug: "x-y" },
+    {
+      repoRoot: root,
+      solutionEntries: [{ type: "lld", slug: "x-y", solutionPath: "solutions/lld-x-y.md" }],
+      quizSlugs: [],
+      loadFile: (p) => files[p] ?? null,
+      renderMarkdown: async (md, p) => {
+        rendered.push([p, md]);
+        return { html: md };
+      },
+    }
+  );
+  assert.equal(html, files["02-lld-projects/x-y/STRONG-ANSWER.md"]);
+  assert.deepEqual(rendered, [["02-lld-projects/x-y/STRONG-ANSWER.md", files["02-lld-projects/x-y/STRONG-ANSWER.md"]]]);
+});
+
+test("every pointer stub in solutions/ has a STRONG-ANSWER target of real length", () => {
+  const dir = path.join(repoRootForStubs, "solutions");
+  const stubs = [];
+  for (const file of fs.readdirSync(dir).filter((f) => f.endsWith(".md")).sort()) {
+    const rel = `solutions/${file}`;
+    const target = pointerStubTarget(fs.readFileSync(path.join(dir, file), "utf-8"), rel);
+    if (!target) continue;
+    const abs = path.join(repoRootForStubs, target);
+    assert.ok(fs.existsSync(abs), `${rel} points to missing ${target}`);
+    assert.ok(fs.readFileSync(abs, "utf-8").split(/\s+/).length >= 300, `${target} is too short`);
+    stubs.push(file);
+  }
+  assert.deepEqual(stubs, [
+    "lld-ad-click-aggregator.md", "lld-car-rental.md", "lld-chess-game.md", "lld-finite-state-machine.md",
+    "lld-hotel-reservation.md", "lld-job-scheduler.md", "lld-linkedin-connection.md", "lld-live-comments.md",
+    "lld-movie-ticket-booking.md", "lld-online-shopping-cart.md", "lld-price-tracking-service.md",
+    "lld-rate-limiter.md", "lld-restaurant-management.md", "lld-ride-sharing-system.md",
+    "lld-snake-and-ladder.md", "lld-splitwise.md", "lld-web-crawler.md", "lld-webhook-dispatcher.md",
+    "lld-youtube-top-k.md",
+  ]);
 });
