@@ -5,6 +5,8 @@ import {
 import { InterviewStepper } from "@/components/interview/InterviewStepper";
 import { SolutionReveal } from "@/components/interview/SolutionReveal";
 import { listInterviewProblems } from "@/content/interviews";
+import { interviewNav } from "@/content/interview-nav";
+import { SiblingNav } from "@/components/content/SiblingNav";
 
 interface Props {
   params: { type: string; project: string };
@@ -26,11 +28,20 @@ export default async function InterviewSessionPage({ params }: Props) {
   const template = getTemplate(problem.type);
   if (!template) notFound();
 
+  const nav = interviewNav(listInterviewProblems(), problem.type, problem.slug);
+
   return (
     <div>
       <InterviewStepper template={template} problemTitle={problem.title} />
       <SolutionReveal
         revealHref={`../../../reveal/solution/${problem.type}/${problem.slug}/`}
+      />
+      <SiblingNav
+        kind="interview"
+        prev={nav.prev}
+        next={nav.next}
+        backHref="/interview"
+        backLabel="Interview Mode"
       />
     </div>
   );
