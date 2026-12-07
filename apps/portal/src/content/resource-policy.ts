@@ -1,3 +1,4 @@
+import { slugToTitle } from "@/lib/slug-title";
 const CATEGORY_SLUG_PATTERN = /^[a-z0-9][a-z0-9-]*$/;
 
 const PUBLIC_RESOURCE_CATEGORIES = new Set([
@@ -34,10 +35,7 @@ const RESOURCE_CATEGORY_DETAILS: Record<
 };
 
 function titleFromSlug(slug: string): string {
-  return slug
-    .split("-")
-    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-    .join(" ");
+  return slugToTitle(slug);
 }
 
 export function isPublicResourceCategorySlug(slug: string): boolean {

@@ -4,6 +4,7 @@ import {
 } from "@/components/interview/interview-data";
 import { listMarkdownFiles } from "@/content/loader";
 import { isBlockedBySourceProvenance } from "@/content/source-provenance";
+import { slugToTitle } from "@/lib/slug-title";
 
 const CODING_PACK_ORDER = [
   "two-pointers",
@@ -36,10 +37,7 @@ let cachedInterviewProblems: InterviewProblem[] | null = null;
 function titleFromSlug(slug: string): string {
   return (
     CODING_PACK_TITLES[slug] ??
-    slug
-      .split("-")
-      .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-      .join(" ")
+    slugToTitle(slug)
   );
 }
 

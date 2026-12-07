@@ -27,11 +27,8 @@ fs.writeFileSync(
     ['"./neighbors"', '"./neighbors.mjs"'],
   ])
 );
-// slugToTitle is the real function, cut out of utils.ts (the rest of utils.ts needs the app's path aliases).
-const utilsSrc = read("src/lib/utils.ts");
-const fn = utilsSrc.match(/export function slugToTitle[\s\S]*?\n\}\n/);
-assert.ok(fn, "slugToTitle not found in utils.ts");
-fs.writeFileSync(path.join(dir, "utils.mjs"), compile(fn[0]));
+// slugToTitle is the real function, from slug-title.ts (utils.ts only re-exports it).
+fs.writeFileSync(path.join(dir, "utils.mjs"), compile(read("src/lib/slug-title.ts")));
 fs.writeFileSync(
   path.join(dir, "breadcrumbs.mjs"),
   fix(compile(read("src/lib/breadcrumbs.ts")), [['"@/lib/utils"', '"./utils.mjs"']])
@@ -81,7 +78,7 @@ const shape = (cs) => cs.map((c) => [c.label, c.href, c.isCurrent, c.isRoute]);
 test("a quiz answer page's trail links Quizzes and the quiz, and ends on Answers", () => {
   assert.deepEqual(shape(buildCrumbs("/reveal/quiz-answer/ai-coding-interview", routes)), [
     ["Quizzes", "/quizzes", false, true],
-    ["Ai Coding Interview", "/quizzes/ai-coding-interview", false, true],
+    ["AI Coding Interview", "/quizzes/ai-coding-interview", false, true],
     ["Answers", "/reveal/quiz-answer/ai-coding-interview", true, false],
   ]);
 });
@@ -112,6 +109,6 @@ test("other paths keep the plain trail: one crumb per segment, linked when the r
 });
 
 test("reveal paths of another shape fall back to the plain trail", () => {
-  assert.deepEqual(shape(buildCrumbs("/reveal/solution/lld", routes)).map((c) => c[0]), ["Reveal", "Solution", "Lld"]);
+  assert.deepEqual(shape(buildCrumbs("/reveal/solution/lld", routes)).map((c) => c[0]), ["Reveal", "Solution", "LLD"]);
   assert.deepEqual(shape(buildCrumbs("/reveal", routes)).map((c) => c[0]), ["Reveal"]);
 });

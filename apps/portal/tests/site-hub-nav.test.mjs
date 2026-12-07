@@ -13,8 +13,7 @@ const read = (rel) => fs.readFileSync(path.join(portalRoot, rel), "utf-8");
 const compile = (src) =>
   ts.transpileModule(src, { compilerOptions: { module: ts.ModuleKind.ES2022, target: ts.ScriptTarget.ES2022 } }).outputText;
 fs.writeFileSync(path.join(dir, "hub-nav.mjs"), compile(read("src/lib/hub-nav.ts")).replace(/^import .*$/m, ""));
-const fn = read("src/lib/utils.ts").match(/export function slugToTitle[\s\S]*?\n\}\n/);
-fs.writeFileSync(path.join(dir, "utils.mjs"), compile(fn[0]));
+fs.writeFileSync(path.join(dir, "utils.mjs"), compile(read("src/lib/slug-title.ts")));
 fs.writeFileSync(
   path.join(dir, "breadcrumbs.mjs"),
   compile(read("src/lib/breadcrumbs.ts")).replace('"@/lib/utils"', '"./utils.mjs"')
@@ -51,9 +50,9 @@ const shape = (cs) => cs.map((c) => [c.label, c.href, c.isCurrent, c.isRoute]);
 
 test("the GenAI concepts crumb links to /genai when /genai is a route", () => {
   assert.deepEqual(shape(buildCrumbs("/genai/concepts/rag", routes)), [
-    ["Genai", "/genai", false, true],
+    ["GenAI", "/genai", false, true],
     ["Concepts", "/genai", false, true],
-    ["Rag", "/genai/concepts/rag", true, true],
+    ["RAG", "/genai/concepts/rag", true, true],
   ]);
 });
 
@@ -63,7 +62,7 @@ test("the alias is not applied without its target route, to the current page, or
   assert.deepEqual(shape(buildCrumbs("/genai/concepts", routes))[1], ["Concepts", "/genai/concepts", true, false]);
   assert.deepEqual(shape(buildCrumbs("/theory/os", routes)), [
     ["Theory", "/theory", false, true],
-    ["Os", "/theory/os", true, true],
+    ["OS", "/theory/os", true, true],
   ]);
 });
 

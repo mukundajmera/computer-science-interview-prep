@@ -28,9 +28,9 @@ async function importResourcesModule() {
   );
   fs.writeFileSync(
     path.join(outputRoot, "utils.mjs"),
-    `export function slugToTitle(slug) {
-      return slug.split("-").map((word) => word.charAt(0).toUpperCase() + word.slice(1)).join(" ");
-    }\n`
+    ts.transpileModule(fs.readFileSync(fileURLToPath(new URL("../src/lib/slug-title.ts", import.meta.url)), "utf-8"), {
+      compilerOptions: { module: ts.ModuleKind.ES2022, target: ts.ScriptTarget.ES2022 },
+    }).outputText
   );
   fs.writeFileSync(
     path.join(outputRoot, "source-provenance.mjs"),
@@ -56,7 +56,9 @@ async function importResourcesModule() {
     fs.writeFileSync(path.join(outputRoot, outputName), outputSource);
   }
 
-  writeTranspiled("../src/content/resource-policy.ts", "resource-policy.mjs");
+  writeTranspiled("../src/content/resource-policy.ts", "resource-policy.mjs", [
+    [/from ["']@\/lib\/slug-title["']/g, 'from "./utils.mjs"'],
+  ]);
   writeTranspiled("../src/content/resources.ts", "resources.mjs", [
     [/from ["']@\/content\/loader["']/g, 'from "./loader.mjs"'],
     [/from ["']@\/content\/resource-policy["']/g, 'from "./resource-policy.mjs"'],
