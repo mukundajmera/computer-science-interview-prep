@@ -126,19 +126,21 @@ test("CodeTabs renders every file, the first language and version active, ids re
   assert.equal(renderToStaticMarkup(React.createElement(CodeTabs, { languages: [] })), "");
 });
 
-test("wiring: the LLD page loads its folder's code and the strong answer; the article page renders it", () => {
-  const page = read("src/app/lld/[project]/page.tsx");
-  assert.match(page, /codeFiles=\{loadCodeBundle\(project\.fsPath\)\}/);
-  assert.match(page, /key: "strongAnswer"/);
+test("wiring: LLD, HLD project and HLD concept pages load their folder's code; the article page renders it", () => {
+  for (const [file, v] of [["src/app/lld/[project]/page.tsx", "project"], ["src/app/hld/[project]/page.tsx", "project"], ["src/app/hld-concepts/[concept]/page.tsx", "concept"]]) {
+    const page = read(file);
+    assert.ok(page.includes(`codeFiles={loadCodeBundle(${v}.fsPath)}`), `${file} passes its folder's code`);
+    assert.match(page, /import \{ loadCodeBundle \} from "@\/content\/code-files"/);
+  }
+  assert.match(read("src/app/lld/[project]/page.tsx"), /key: "strongAnswer"/);
+  assert.match(read("src/app/hld/[project]/page.tsx"), /key: "strongAnswer"/);
   const article = read("src/components/content/ContentArticlePage.tsx");
   assert.match(article, /codeFiles\.length > 0[\s\S]*<CodeTabs languages=\{codeFiles\}/);
 });
 
 const outDir = path.join(portalRoot, "out");
-test("export: every LLD project page shows all of its non-empty Java and Python files", (t) => {
+test("export: every LLD, HLD project and HLD concept page shows all of its non-empty Java and Python files", (t) => {
   if (!fs.existsSync(outDir)) return t.diagnostic("apps/portal/out not built; export check skipped.");
-  const root = path.resolve(portalRoot, "../..", "02-lld-projects");
-  let checked = 0;
   const count = (d, ext) => {
     let n = 0;
     if (!fs.existsSync(d)) return 0;
@@ -150,15 +152,22 @@ test("export: every LLD project page shows all of its non-empty Java and Python 
     }
     return n;
   };
-  for (const slug of fs.readdirSync(root, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name)) {
-    const f = path.join(outDir, "lld", slug, "index.html");
-    if (!fs.existsSync(f)) continue;
-    const html = fs.readFileSync(f, "utf-8");
-    const expected = count(path.join(root, slug, "java"), ".java") + count(path.join(root, slug, "python"), ".py");
-    const shown = (html.match(/<h4 class="font-mono/g) || []).length;
-    assert.equal(shown, expected, `${slug}: ${shown} files shown, ${expected} on disk`);
-    if (expected > 0) assert.ok(html.includes('<h2 class="mb-6 text-xl font-bold text-gray-800">Code</h2>'), `${slug} Code heading`);
-    checked++;
+  for (const [folder, route, min] of [["02-lld-projects", "lld", 50], ["04-hld-projects", "hld", 40], ["03-hld-concepts", "hld-concepts", 40]]) {
+    const root = path.resolve(portalRoot, "../..", folder);
+    let checked = 0;
+    let withCode = 0;
+    for (const slug of fs.readdirSync(root, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name)) {
+      const f = path.join(outDir, route, slug, "index.html");
+      if (!fs.existsSync(f)) continue;
+      const html = fs.readFileSync(f, "utf-8");
+      const expected = count(path.join(root, slug, "java"), ".java") + count(path.join(root, slug, "python"), ".py");
+      const shown = (html.match(/<h4 class="font-mono/g) || []).length;
+      assert.equal(shown, expected, `${route}/${slug}: ${shown} files shown, ${expected} on disk`);
+      assert.equal(html.includes('<h2 class="mb-6 text-xl font-bold text-gray-800">Code</h2>'), expected > 0, `${route}/${slug} Code heading`);
+      if (expected > 0) withCode++;
+      checked++;
+    }
+    assert.ok(checked >= min, `only ${checked} ${route} pages checked`);
+    assert.ok(withCode >= min - 10, `only ${withCode} ${route} pages have code`);
   }
-  assert.ok(checked >= 50, `only ${checked} LLD pages checked`);
 });
