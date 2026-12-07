@@ -137,7 +137,12 @@ test("buildSectionSummaries uses the registry and list helpers instead of static
 // Audit step 9c (P2 CORE-01-F01, X06-F09): internal build wording must not reach learners.
 test("no section description or summary says Auto-discovered, for every portal section", async () => {
   const { createSectionSummaries } = await importSectionSummaries();
-  const { PORTAL_SECTIONS } = await import("../src/lib/sections.ts");
+  // sections.ts is TypeScript and the CI Node cannot import it directly: read the entries from the source text.
+  const sectionsSrc = fs.readFileSync(new URL("../src/lib/sections.ts", import.meta.url), "utf-8");
+  const PORTAL_SECTIONS = [...sectionsSrc.matchAll(/label: "([^"]+)",\s*href: "([^"]+)",\s*emoji: "([^"]+)",\s*description: "([^"]*)"/g)].map(
+    (m) => ({ label: m[1], href: m[2], emoji: m[3], description: m[4] })
+  );
+  assert.ok(PORTAL_SECTIONS.length >= 12, `parsed ${PORTAL_SECTIONS.length} sections`);
   const sections = createSectionSummaries({
     registry: registryFixture(),
     quizCount: 4,
@@ -157,13 +162,11 @@ test("no section description or summary says Auto-discovered, for every portal s
 });
 
 test("section-summaries source has no Auto-discovered text", async () => {
-  const fs = await import("node:fs");
   const src = fs.readFileSync(new URL("../src/content/section-summaries.ts", import.meta.url), "utf-8");
   assert.equal(/auto-discovered/i.test(src), false);
 });
 
 test("export: home page and sidebar show no Auto-discovered text", async (t) => {
-  const fs = await import("node:fs");
   const file = new URL("../out/index.html", import.meta.url);
   if (!fs.existsSync(file)) return t.diagnostic("apps/portal/out not built; export check skipped.");
   const html = fs.readFileSync(file, "utf-8").replace(/<script[\s\S]*?<\/script>/g, "");
