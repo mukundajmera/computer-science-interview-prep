@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import Link from "next/link";
 import { useProgress } from "./use-progress";
 import {
   progressExportFileName,
@@ -10,7 +11,7 @@ import { CATEGORY_TO_SECTION_LABEL, type PortalSection } from "@/lib/sections";
 
 interface Props {
   knownIds: string[];
-  registryMap: Record<string, { id: string; title: string; category: string }>;
+  registryMap: Record<string, { id: string; title: string; category: string; href: string }>;
   sections: PortalSection[];
 }
 
@@ -141,7 +142,9 @@ export function ProgressDashboard({ knownIds, registryMap, sections }: Props) {
               return (
                 <div key={s.label} className="rounded-lg border p-4">
                   <div className="flex justify-between text-sm font-medium mb-2">
-                    <span>{s.emoji} {s.label}</span>
+                    <Link href={s.href} className="text-blue-700 hover:underline">
+                      {s.emoji} {s.label}
+                    </Link>
                     <span>{stat.completed} / {stat.total} ({pct}%)</span>
                   </div>
                   <div className="h-2 w-full rounded-full bg-gray-100 overflow-hidden">
@@ -156,7 +159,12 @@ export function ProgressDashboard({ knownIds, registryMap, sections }: Props) {
         <section>
           <h2 className="text-xl font-semibold mb-4">Recent Activity</h2>
           {entries.length === 0 ? (
-            <p className="text-gray-500">No topics completed yet.</p>
+            <p className="text-gray-500">
+              No topics completed yet.{" "}
+              <Link href="/start" className="text-blue-700 hover:underline">Start here</Link>
+              {" or "}
+              <Link href="/learning-paths" className="text-blue-700 hover:underline">pick a learning path</Link>.
+            </p>
           ) : (
             <ul className="space-y-2 max-h-[600px] overflow-y-auto pr-2">
               {entries.map(([id, timestamp]) => {
@@ -164,7 +172,13 @@ export function ProgressDashboard({ knownIds, registryMap, sections }: Props) {
                 return (
                   <li key={id} className="flex items-center justify-between rounded-lg border p-3 bg-white">
                     <div className="flex-1 min-w-0">
-                      <p className="font-medium truncate" title={item?.title || id}>{item?.title || id}</p>
+                      <p className="font-medium truncate" title={item?.title || id}>
+                        {item ? (
+                          <Link href={item.href} className="text-blue-700 hover:underline">{item.title}</Link>
+                        ) : (
+                          id
+                        )}
+                      </p>
                       <p className="text-xs text-gray-500">{new Date(timestamp).toLocaleDateString()} • {item?.category || "Unknown"}</p>
                     </div>
                     <button onClick={() => toggleComplete(id)} aria-label={`Remove ${item?.title || id}`} className="ml-4 shrink-0 text-sm text-red-600 hover:text-red-800">Remove</button>

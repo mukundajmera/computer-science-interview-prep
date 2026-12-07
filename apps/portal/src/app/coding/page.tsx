@@ -5,10 +5,14 @@ import { renderPortalMarkdown } from "@/content/portal-markdown";
 import { MarkdownRenderer } from "@/components/content/MarkdownRenderer";
 import { ContentList } from "@/components/content/ContentList";
 import { ContentSection } from "@/components/content/ContentSection";
+import { firstLesson } from "@/lib/hub-nav";
+import Link from "next/link";
 import { PageHeader } from "@/components/content/PageHeader";
 
 export default async function CodingPage() {
   const { codingTopics } = buildRegistry();
+
+  const first = firstLesson(codingTopics);
 
   const overviewRaw = loadFile("05-coding-problems/README.md");
   const overviewHtml = overviewRaw
@@ -27,6 +31,14 @@ export default async function CodingPage() {
         title="🔁 Coding Patterns"
         description="Algorithm pattern packs used in coding rounds that often accompany system design interviews."
       />
+
+      {first ? (
+        <p className="mt-4">
+          <Link href={first.href} className="font-medium text-accent hover:underline">
+            Start with the first lesson: {first.title}
+          </Link>
+        </p>
+      ) : null}
 
       {overviewHtml && (
         <ContentSection>

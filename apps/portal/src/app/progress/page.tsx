@@ -4,7 +4,7 @@ import { PORTAL_SECTIONS } from "@/lib/sections";
 
 export default function ProgressPage() {
   const registry = buildRegistry();
-  const registryMap: Record<string, { id: string; title: string; category: string }> = {};
+  const registryMap: Record<string, { id: string; title: string; category: string; href: string }> = {};
   
   [
     ...registry.theory,
@@ -18,7 +18,7 @@ export default function ProgressPage() {
     ...registry.codingTopics,
     ...registry.caseStudies,
   ].forEach(item => {
-    registryMap[item.id] = { id: item.id, title: item.title, category: item.category };
+    registryMap[item.id] = { id: item.id, title: item.title, category: item.category, href: item.href };
   });
 
   return <ProgressDashboard knownIds={Object.keys(registryMap)} registryMap={registryMap} sections={PORTAL_SECTIONS} />;
