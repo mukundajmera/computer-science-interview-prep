@@ -48,6 +48,7 @@ test("groupLabel turns folder names into tab labels", () => {
   assert.equal(code.groupLabel("v3-optimized"), "v3 optimized");
   assert.equal(code.groupLabel("v2_extended"), "v2 extended");
   assert.equal(code.groupLabel("tests"), "Tests");
+  assert.equal(code.groupLabel("examples"), "Examples");
   assert.equal(code.groupLabel("models"), "models");
 });
 
@@ -85,6 +86,12 @@ test("loadCodeBundle reads java and python, skips caches, other extensions, dot 
   w("p/python/v1-basic/__init__.py", "");
   w("q/java/v1-basic/Only.java", "class Only {}");
   w("empty/readme.md", "x");
+  w("x/java/v1-basic/Main.java", "class Main {}");
+  w("x/examples/java/v1-basic/Ex.java", "class Ex {}");
+  w("x/examples/python/tests/test_ex.py", "def test(): pass");
+  w("x/examples/README.md", "docs");
+  w("x/examples/java/v1-basic/Blocked.java", "class Blocked {}");
+  prov.blocked.add("x/examples/java/v1-basic/Blocked.java");
   w("r/java/v1-basic/E.java", "");
   w("r/python/v1-basic/a.py", "y = 2");
   prov.blocked.add("p/java/v1-basic/Secret.java");
@@ -96,6 +103,12 @@ test("loadCodeBundle reads java and python, skips caches, other extensions, dot 
   ]);
   assert.equal(p[0].groups[0].files[0].code, "class A {}");
   assert.deepEqual(p[1].groups.map((g) => [g.id, g.files.map((f) => f.name)]), [["v1-basic", ["a.py"]]]);
+  const x = code.loadCodeBundle("x");
+  assert.deepEqual(x.map((l) => [l.id, l.groups.map((g) => [g.id, g.files.map((f) => f.name)])]), [
+    ["java", [["v1-basic", ["Main.java"]], ["examples", ["v1-basic/Ex.java"]]]],
+    ["python", [["examples", ["tests/test_ex.py"]]]],
+  ]);
+  assert.equal(x[0].groups[1].label, "Examples");
   assert.deepEqual(code.loadCodeBundle("q").map((l) => l.id), ["java"]);
   assert.deepEqual(code.loadCodeBundle("r").map((l) => l.id), ["python"], "a language of only empty files is left out");
   assert.deepEqual(code.loadCodeBundle("empty"), []);
@@ -217,6 +230,18 @@ test("wiring: GenAI LLD and HLD pages render the depth documents the registry no
     const block = reg.slice(reg.indexOf(`href: \`/genai/${kind}/`), reg.indexOf("// ---", reg.indexOf(`href: \`/genai/${kind}/`)));
     assert.ok(block.includes(`${key}: checkDoc(base, "${file}")`), `registry reads ${file} for genai ${kind}`);
   }
+  for (const [key, file] of [["interviewGuide", "INTERVIEW-GUIDE.md"], ["interviewQA", "INTERVIEW-QA.md"]]) {
+    assert.ok(hld.includes(`key: "${key}"`), `genai hld page renders ${key}`);
+    const block = reg.slice(reg.indexOf("href: `/genai/hld/"), reg.indexOf("// ---", reg.indexOf("href: `/genai/hld/")));
+    assert.ok(block.includes(`${key}: checkDoc(base, "${file}")`), `registry reads ${file} for genai hld`);
+  }
+  const concept = read("src/app/genai/concepts/[concept]/page.tsx");
+  for (const [key, file] of [["advancedRag", "ADVANCED-RAG.md"], ["ragEvaluation", "RAG-EVALUATION.md"], ["interviewQA", "INTERVIEW-QA.md"]]) {
+    assert.ok(concept.includes(`key: "${key}"`), `genai concept page renders ${key}`);
+    const block = reg.slice(reg.indexOf("href: `/genai/concepts/"), reg.indexOf("// ---", reg.indexOf("href: `/genai/concepts/")));
+    assert.ok(block.includes(`${key}: checkDoc(base, "${file}")`), `registry reads ${file} for genai concepts`);
+  }
+  assert.match(concept, /moreSections=\{moreSections\}/);
   assert.match(lld, /moreSections=\{depthTabs\}/);
   assert.match(hld, /moreSections=\{depthTabs\}/);
 });
@@ -224,9 +249,16 @@ test("wiring: GenAI LLD and HLD pages render the depth documents the registry no
 test("export: GenAI LLD, HLD and concept pages show every document and code file on disk", (t) => {
   if (!fs.existsSync(outDir)) return t.diagnostic("apps/portal/out not built; export check skipped.");
   const base = path.resolve(portalRoot, "../..", "06-genai-systems");
-  const labels = {
-    "CODE-WALKTHROUGH.md": "Code Walkthrough", "RUBRIC.md": "📊 Scoring Rubric", "PITFALLS.md": "⚠️ Common Pitfalls",
-    "FOLLOW-UPS.md": "🔄 Follow-Up Variants", "COMPARISON.md": "🆚 Comparison with Similar Systems", "STRONG-ANSWER.md": "✅ Strong Answer Outline",
+  const L = {
+    walkthrough: ["CODE-WALKTHROUGH.md", "Code Walkthrough"], rubric: ["RUBRIC.md", "📊 Scoring Rubric"], pitfalls: ["PITFALLS.md", "⚠️ Common Pitfalls"],
+    followUps: ["FOLLOW-UPS.md", "🔄 Follow-Up Variants"], comparison: ["COMPARISON.md", "🆚 Comparison with Similar Systems"],
+    strongAnswer: ["STRONG-ANSWER.md", "✅ Strong Answer Outline"], interviewGuide: ["INTERVIEW-GUIDE.md", "🎤 Interview Guide"],
+    interviewQA: ["INTERVIEW-QA.md", "❓ Interview Q&amp;A"], advancedRag: ["ADVANCED-RAG.md", "Advanced RAG"], ragEvaluation: ["RAG-EVALUATION.md", "RAG Evaluation"],
+  };
+  const shownFor = {
+    lld: ["walkthrough", "rubric", "pitfalls", "followUps"],
+    hld: ["rubric", "pitfalls", "followUps", "comparison", "strongAnswer", "interviewGuide", "interviewQA"],
+    concepts: ["advancedRag", "ragEvaluation", "interviewQA"],
   };
   const count = (d, ext) => {
     let n = 0;
@@ -242,26 +274,67 @@ test("export: GenAI LLD, HLD and concept pages show every document and code file
   const dirs = (d) => fs.readdirSync(d, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name);
   let pages = 0;
   let docsChecked = 0;
-  for (const [folder, route, hasDocs] of [["01-llm-lld-projects", "lld", true], ["02-llm-hld-projects", "hld", true], ["00-concepts", "concepts", false]]) {
+  const seenDocs = new Set();
+  for (const [folder, route] of [["01-llm-lld-projects", "lld"], ["02-llm-hld-projects", "hld"], ["00-concepts", "concepts"]]) {
     for (const slug of dirs(path.join(base, folder))) {
       const f = path.join(outDir, "genai", route, slug, "index.html");
       if (!fs.existsSync(f)) continue;
       const html = fs.readFileSync(f, "utf-8");
       const dir = path.join(base, folder, slug);
-      const expected = count(path.join(dir, "java"), ".java") + count(path.join(dir, "python"), ".py");
+      const expected = ["java", "python"].reduce(
+        (n, l) => n + count(path.join(dir, l), l === "java" ? ".java" : ".py") + count(path.join(dir, "examples", l), l === "java" ? ".java" : ".py"),
+        0
+      );
       assert.equal((html.match(/<h4 class="font-mono/g) || []).length, expected, `genai/${route}/${slug} code files`);
-      if (hasDocs) {
-        for (const [file, label] of Object.entries(labels)) {
-          const onPage = html.includes(`>${label}</h2>`);
-          const onDisk = fs.existsSync(path.join(dir, file));
-          const allowed = route === "lld" ? file !== "COMPARISON.md" && file !== "STRONG-ANSWER.md" : file !== "CODE-WALKTHROUGH.md";
-          assert.equal(onPage, onDisk && allowed, `genai/${route}/${slug}: ${label} on page=${onPage}, on disk=${onDisk}`);
-          if (onPage) docsChecked++;
-        }
+      for (const [key, [file, label]] of Object.entries(L)) {
+        const shownLabel = route === "concepts" && key === "interviewQA" ? "Interview Q&amp;A" : label;
+        const onPage = html.includes(`>${shownLabel}</h2>`);
+        const onDisk = fs.existsSync(path.join(dir, file));
+        assert.equal(onPage, onDisk && shownFor[route].includes(key), `genai/${route}/${slug}: ${label} on page=${onPage}, on disk=${onDisk}`);
+        if (onPage) { docsChecked++; seenDocs.add(`${route}:${key}`); }
       }
       pages++;
     }
   }
   assert.ok(pages >= 40, `only ${pages} pages checked`);
-  assert.ok(docsChecked >= 100, `only ${docsChecked} documents checked`);
+  assert.ok(docsChecked >= 120, `only ${docsChecked} documents checked`);
+  for (const k of ["hld:interviewGuide", "hld:interviewQA", "concepts:advancedRag", "concepts:ragEvaluation", "concepts:interviewQA", "lld:walkthrough"]) {
+    assert.ok(seenDocs.has(k), `no page shows ${k}`);
+  }
+  // The named missing material from the audit is on the portal.
+  const page = (r) => fs.readFileSync(path.join(outDir, r, "index.html"), "utf-8");
+  assert.ok(page("genai/hld/ai-coding-copilot").includes(">Examples</button>"), "ai-coding-copilot examples tab");
+  assert.ok(page("genai/concepts/rag-architecture").includes(">Advanced RAG</h2>"));
+});
+
+test("export: LLD pages show their rubric, pitfalls, follow-ups and strong answer exactly when the files exist", (t) => {
+  if (!fs.existsSync(outDir)) return t.diagnostic("apps/portal/out not built; export check skipped.");
+  const root = path.resolve(portalRoot, "../..", "02-lld-projects");
+  const docs = [["RUBRIC.md", "📊 Scoring Rubric"], ["PITFALLS.md", "⚠️ Common Pitfalls"], ["FOLLOW-UPS.md", "🔄 Follow-Up Variants"], ["STRONG-ANSWER.md", "⭐ Strong Answer"]];
+  let pages = 0;
+  const shown = Object.fromEntries(docs.map(([f]) => [f, 0]));
+  for (const slug of fs.readdirSync(root, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name)) {
+    const f = path.join(outDir, "lld", slug, "index.html");
+    if (!fs.existsSync(f)) continue;
+    const html = fs.readFileSync(f, "utf-8");
+    for (const [file, label] of docs) {
+      const onPage = html.includes(`>${label}</h2>`);
+      assert.equal(onPage, fs.existsSync(path.join(root, slug, file)), `lld/${slug}: ${label}`);
+      if (onPage) shown[file]++;
+    }
+    pages++;
+  }
+  assert.ok(pages >= 50);
+  for (const [file, n] of Object.entries(shown)) assert.ok(n >= 20, `${file} shown on only ${n} LLD pages`);
+});
+
+test("wiring: the LLD registry block reads the depth documents the LLD page renders", () => {
+  const reg = read("src/content/registry.ts");
+  const start = reg.indexOf("href: `/lld/");
+  const block = reg.slice(start, reg.indexOf("// ---", start));
+  const page = read("src/app/lld/[project]/page.tsx");
+  for (const [key, file] of [["rubric", "RUBRIC.md"], ["pitfalls", "PITFALLS.md"], ["followUps", "FOLLOW-UPS.md"], ["walkthrough", "CODE-WALKTHROUGH.md"]]) {
+    assert.ok(page.includes(`key: "${key}"`), `lld page renders ${key}`);
+    assert.ok(block.includes(`${key}: checkDoc(base, "${file}")`), `lld registry reads ${file}`);
+  }
 });

@@ -207,6 +207,11 @@ export function buildRegistry(): ContentRegistry {
       status: fileExists(readme) ? "complete" : "coming-soon",
       fsPath: base,
       markdownFile: readme,
+      docs: {
+        interviewQA: checkDoc(base, "INTERVIEW-QA.md"),
+        advancedRag: checkDoc(base, "ADVANCED-RAG.md"),
+        ragEvaluation: checkDoc(base, "RAG-EVALUATION.md"),
+      },
     });
   }
 
@@ -255,6 +260,8 @@ export function buildRegistry(): ContentRegistry {
         followUps: checkDoc(base, "FOLLOW-UPS.md"),
         comparison: checkDoc(base, "COMPARISON.md"),
         strongAnswer: checkDoc(base, "STRONG-ANSWER.md"),
+        interviewGuide: checkDoc(base, "INTERVIEW-GUIDE.md"),
+        interviewQA: checkDoc(base, "INTERVIEW-QA.md"),
       },
     });
   }

@@ -29,6 +29,7 @@ export const CODE_LANGUAGES = [
 /** "v1-basic" -> "v1 basic", "tests" -> "Tests". */
 export function groupLabel(id: string): string {
   if (id === "tests") return "Tests";
+  if (id === "examples") return "Examples";
   const m = id.match(/^(v\d+)[-_](.+)$/);
   if (m) return `${m[1]} ${m[2].replace(/[-_]/g, " ")}`;
   return id;
@@ -86,10 +87,18 @@ export function loadCodeBundle(folder: string): CodeLanguage[] {
   const result: CodeLanguage[] = [];
   for (const lang of CODE_LANGUAGES) {
     const rel = `${folder}/${lang.id}`;
-    if (!resolveRepoDirectoryPath(rel)) continue;
     const files: { path: string; code: string }[] = [];
-    walk(path.join(REPO_ROOT, rel), "", lang.ext, files);
+    if (resolveRepoDirectoryPath(rel)) walk(path.join(REPO_ROOT, rel), "", lang.ext, files);
     const allowed = files.filter((f) => !isBlockedBySourceProvenance(`${rel}/${f.path}`));
+    // `<folder>/examples/<lang>` holds runnable examples; they become one more group, "examples".
+    const exRel = `${folder}/examples/${lang.id}`;
+    if (resolveRepoDirectoryPath(exRel)) {
+      const ex: { path: string; code: string }[] = [];
+      walk(path.join(REPO_ROOT, exRel), "", lang.ext, ex);
+      for (const f of ex) {
+        if (!isBlockedBySourceProvenance(`${exRel}/${f.path}`)) allowed.push({ path: `examples/${f.path}`, code: f.code });
+      }
+    }
     const groups = groupCodeFiles(allowed);
     if (groups.length > 0) result.push({ id: lang.id, label: lang.label, groups });
   }

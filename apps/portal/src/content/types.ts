@@ -87,6 +87,12 @@ export interface HLDProject extends ContentItem {
 export interface GenAIConcept extends ContentItem {
   category: "genai-concept";
   markdownFile: string;
+  /** Extra documents next to the concept README, shown below it. */
+  docs: {
+    interviewQA: string | null;
+    advancedRag: string | null;
+    ragEvaluation: string | null;
+  };
 }
 
 /** GenAI LLD in 06-genai-systems/01-llm-lld-projects */
@@ -115,6 +121,8 @@ export interface GenAIHLDProject extends ContentItem {
     followUps: string | null;
     comparison: string | null;
     strongAnswer: string | null;
+    interviewGuide: string | null;
+    interviewQA: string | null;
   };
 }
 

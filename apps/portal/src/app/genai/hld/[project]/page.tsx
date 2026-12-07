@@ -66,6 +66,8 @@ export default async function GenAIHLDPage({ params }: Props) {
       { key: "followUps", label: "🔄 Follow-Up Variants" },
       { key: "comparison", label: "🆚 Comparison with Similar Systems" },
       { key: "strongAnswer", label: "✅ Strong Answer Outline" },
+      { key: "interviewGuide", label: "🎤 Interview Guide" },
+      { key: "interviewQA", label: "❓ Interview Q&A" },
     ] as const,
     project.href
   );
