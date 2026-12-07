@@ -26,7 +26,7 @@ CmRDTs consume much less network bandwidth but place heavier requirements on the
 
 ## Mathematical Foundations: Join-Semilattices
 
-The magic of state-based CRDTs lies in a mathematical concept called a join-semilattice. A join-semilattice defines a framework for how different states relate to one another and how they can be combined.
+State-based CRDTs depend on a mathematical concept called a join-semilattice. A join-semilattice defines a framework for how different states relate to one another and how they can be combined.
 
 ### Partial Order and Least Upper Bound
 
