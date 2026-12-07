@@ -143,7 +143,7 @@ test("exported prev/next chains follow the explicit orders", (t) => {
     }
     assert.equal(nextOf(`${prefix}/${order[order.length - 1]}/`), after);
   };
-  check("/case-studies", CASE_STUDY_ORDER, "/case-studies/diagrams/");
+  check("/case-studies", CASE_STUDY_ORDER, null);
   const gl = GENAI_CONCEPT_ORDER;
   for (let i = 0; i < gl.length - 1; i += 1) {
     assert.equal(nextOf(`/genai/concepts/${gl[i]}/`), `/genai/concepts/${gl[i + 1]}/`, gl[i]);
