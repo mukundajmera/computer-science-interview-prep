@@ -43,3 +43,16 @@ test("home, section card, progress dashboard and flashcard viewer pair every lig
     assert.deepEqual(darkGaps(src), [], f);
   }
 });
+
+// Export check: the rendered home page (needs a built out/; skipped otherwise, CI runs the source test above).
+const HOME = new URL("../out/index.html", import.meta.url);
+test("exported home page has no light-only bg/text class lists", { skip: !fs.existsSync(HOME) }, () => {
+  const html = fs.readFileSync(HOME, "utf-8");
+  const gaps = [];
+  for (const m of html.matchAll(/class="([^"]*)"/g)) {
+    for (const [light, dark, name] of RULES) {
+      if (light.test(m[1]) && !dark.test(m[1])) gaps.push(`${name}: ${m[1]}`);
+    }
+  }
+  assert.deepEqual(gaps, []);
+});
