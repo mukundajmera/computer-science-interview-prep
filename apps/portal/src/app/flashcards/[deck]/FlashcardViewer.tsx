@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback } from "react";
 import { Flashcard } from "@/content/flashcards";
 import { MarkdownRenderer } from "@/components/content/MarkdownRenderer";
 import Link from "next/link";
+import { clampIndex, nextIndex } from "@/lib/flashcard-index";
 import {
   scheduleReview,
   dueCardIds,
@@ -102,14 +103,16 @@ export function FlashcardViewer({ deckId, cards: initialCards }: FlashcardViewer
   );
   const displayedCards = dueOnly ? cards.filter((c) => dueIds.includes(c.id)) : cards;
 
+  const displayedCount = displayedCards.length;
+
   const handleFlip = useCallback(() => {
     setIsFlipped(prev => !prev);
   }, []);
 
   const handleNext = useCallback(() => {
     setIsFlipped(false);
-    setCurrentIndex(prev => prev + 1);
-  }, []);
+    setCurrentIndex(prev => nextIndex(prev, displayedCount));
+  }, [displayedCount]);
 
   const handlePrev = useCallback(() => {
     setIsFlipped(false);
@@ -180,7 +183,7 @@ export function FlashcardViewer({ deckId, cards: initialCards }: FlashcardViewer
     );
   }
 
-  const currentCard = displayedCards[Math.min(currentIndex, displayedCards.length - 1)];
+  const currentCard = displayedCards[clampIndex(currentIndex, displayedCards.length)];
   const currentGrade = progress[currentCard.id];
 
   return (
@@ -274,7 +277,7 @@ export function FlashcardViewer({ deckId, cards: initialCards }: FlashcardViewer
             &larr; Prev
           </button>
           <div className="text-sm">
-            {currentIndex + 1} / {displayedCards.length}
+            {clampIndex(currentIndex, displayedCards.length) + 1} / {displayedCards.length}
           </div>
           <button 
             onClick={handleNext}
