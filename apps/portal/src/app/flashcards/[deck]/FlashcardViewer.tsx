@@ -4,7 +4,7 @@ import { useState, useEffect, useCallback } from "react";
 import { Flashcard } from "@/content/flashcards";
 import { MarkdownRenderer } from "@/components/content/MarkdownRenderer";
 import Link from "next/link";
-import { clampIndex, nextIndex } from "@/lib/flashcard-index";
+import { clampIndex, indexAfterGrade, nextIndex } from "@/lib/flashcard-index";
 import {
   scheduleReview,
   dueCardIds,
@@ -91,16 +91,28 @@ export function FlashcardViewer({ deckId, cards: initialCards }: FlashcardViewer
     setReviews(newReviews);
     saveReview(deckId, cardId, next);
     saveProgress(cardId, grade.charAt(0).toUpperCase() + grade.slice(1));
+    return newReviews;
+  };
+
+  /**
+   * Grade, then move on. In "Review due" mode a card graded good, hard or easy
+   * leaves the list and the next card shifts into its slot, so the position
+   * stays; "again" keeps the card due, so the position advances.
+   */
+  const gradeAndAdvance = (cardId: string, grade: ReviewGrade) => {
+    const newReviews = gradeCard(cardId, grade);
+    const newDue = dueCardIds(stripDeckPrefix(newReviews), cardIds, new Date());
+    const newCount = dueOnly ? cards.filter((c) => newDue.includes(c.id)).length : cards.length;
+    setIsFlipped(false);
+    setCurrentIndex((prev) => indexAfterGrade(prev, dueOnly, displayedCount, newCount));
   };
 
   const cardIds = cards.map((c) => c.id);
-  const dueIds = dueCardIds(
+  const stripDeckPrefix = (all: Record<string, CardReviewState>) =>
     Object.fromEntries(
-      Object.entries(reviews).map(([k, v]) => [k.replace(`flashcard:${deckId}:`, ""), v])
-    ),
-    cardIds,
-    new Date()
-  );
+      Object.entries(all).map(([k, v]) => [k.replace(`flashcard:${deckId}:`, ""), v])
+    );
+  const dueIds = dueCardIds(stripDeckPrefix(reviews), cardIds, new Date());
   const displayedCards = dueOnly ? cards.filter((c) => dueIds.includes(c.id)) : cards;
 
   const displayedCount = displayedCards.length;
@@ -116,8 +128,11 @@ export function FlashcardViewer({ deckId, cards: initialCards }: FlashcardViewer
 
   const handlePrev = useCallback(() => {
     setIsFlipped(false);
-    setCurrentIndex(prev => (prev > 0 ? prev - 1 : prev));
-  }, []);
+    setCurrentIndex(prev => {
+      const shown = clampIndex(prev, displayedCount);
+      return shown > 0 ? shown - 1 : shown;
+    });
+  }, [displayedCount]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -261,10 +276,10 @@ export function FlashcardViewer({ deckId, cards: initialCards }: FlashcardViewer
       <div className="w-full max-w-2xl mt-8 flex flex-col gap-4">
         {/* Grading Buttons - Only show when flipped */}
         <div className={`flex justify-center gap-2 sm:gap-4 transition-opacity duration-300 ${isFlipped ? "opacity-100" : "opacity-0 pointer-events-none"}`}>
-          <button onClick={(e) => { e.stopPropagation(); gradeCard(currentCard.id, "again"); handleNext(); }} className="px-4 py-2 bg-red-100 text-red-700 hover:bg-red-200 rounded-md font-medium">Again</button>
-          <button onClick={(e) => { e.stopPropagation(); gradeCard(currentCard.id, "hard"); handleNext(); }} className="px-4 py-2 bg-orange-100 text-orange-700 hover:bg-orange-200 rounded-md font-medium">Hard</button>
-          <button onClick={(e) => { e.stopPropagation(); gradeCard(currentCard.id, "good"); handleNext(); }} className="px-4 py-2 bg-blue-100 text-blue-700 hover:bg-blue-200 rounded-md font-medium">Good</button>
-          <button onClick={(e) => { e.stopPropagation(); gradeCard(currentCard.id, "easy"); handleNext(); }} className="px-4 py-2 bg-green-100 text-green-700 hover:bg-green-200 rounded-md font-medium">Easy</button>
+          <button onClick={(e) => { e.stopPropagation(); gradeAndAdvance(currentCard.id, "again"); }} className="px-4 py-2 bg-red-100 text-red-700 hover:bg-red-200 rounded-md font-medium">Again</button>
+          <button onClick={(e) => { e.stopPropagation(); gradeAndAdvance(currentCard.id, "hard"); }} className="px-4 py-2 bg-orange-100 text-orange-700 hover:bg-orange-200 rounded-md font-medium">Hard</button>
+          <button onClick={(e) => { e.stopPropagation(); gradeAndAdvance(currentCard.id, "good"); }} className="px-4 py-2 bg-blue-100 text-blue-700 hover:bg-blue-200 rounded-md font-medium">Good</button>
+          <button onClick={(e) => { e.stopPropagation(); gradeAndAdvance(currentCard.id, "easy"); }} className="px-4 py-2 bg-green-100 text-green-700 hover:bg-green-200 rounded-md font-medium">Easy</button>
         </div>
 
         {/* Navigation */}
