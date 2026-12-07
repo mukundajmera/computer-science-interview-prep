@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { getAllDecks } from "@/content/flashcards";
 import { listInterviewProblems } from "@/content/interviews";
 import { listQuizAnswerSlugs, listQuizSlugs } from "@/content/quizzes";
 import { buildRegistry } from "@/content/registry";
@@ -21,6 +22,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ...listResourceCategoryEntries(),
       ...listResourceEntries(),
     ],
+    flashcardDecks: getAllDecks(),
     quizSlugs: listQuizSlugs(),
     quizAnswerSlugs: listQuizAnswerSlugs(),
     interviewProblems: listInterviewProblems(),

@@ -43,6 +43,7 @@ export interface RouteManifestInput {
     href: string;
     category: string;
   }>;
+  flashcardDecks?: Array<{ id: string; title: string; category: string }>;
   sections?: PortalSection[];
 }
 
@@ -232,6 +233,17 @@ export function createRouteManifest(input: RouteManifestInput): RouteManifest {
       source: "resource",
       id: resource.id,
       description: resource.category,
+    });
+  }
+
+  for (const deck of input.flashcardDecks ?? []) {
+    addRoute(routes, seen, {
+      href: `/flashcards/${deck.id}`,
+      title: `${deck.title} Flashcards`,
+      section: "Flashcards",
+      source: "content",
+      id: `flashcards-${deck.id}`,
+      description: deck.category,
     });
   }
 
