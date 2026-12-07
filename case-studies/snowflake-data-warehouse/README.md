@@ -302,4 +302,5 @@ Primary sources:
 
 - "The Snowflake Elastic Data Warehouse", Dageville et al., SIGMOD 2016 <https://dl.acm.org/doi/10.1145/2882903.2903741> (author-hosted copy: <https://www.snowflake.com/resource/sigmod-2016-paper-snowflake-elastic-data-warehouse/>) — the three-layer architecture, micro-partitions, and the separation of storage and compute.
 - Snowflake documentation: Understanding Snowflake Table Structures <https://docs.snowflake.com/en/user-guide/tables-micro-partitions> — micro-partitions and per-column statistics as currently documented.
+
 *End of Case Study*
