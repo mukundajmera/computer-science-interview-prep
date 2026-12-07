@@ -154,6 +154,18 @@ export function ProgressDashboard({ knownIds, registryMap, sections }: Props) {
               );
             })}
           </div>
+          <p className="mt-4 text-sm text-gray-500 dark:text-gray-400">
+            Tracked separately:{" "}
+            {sections
+              .filter(s => ["Quizzes", "Flashcards", "Interview Mode"].includes(s.label))
+              .map((s, i) => (
+                <span key={s.label}>
+                  {i > 0 ? ", " : ""}
+                  <Link href={s.href} className="text-blue-700 hover:underline">{s.label}</Link>
+                </span>
+              ))}
+            .
+          </p>
         </section>
 
         <section>
