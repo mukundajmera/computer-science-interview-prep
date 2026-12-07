@@ -8,6 +8,8 @@ import {
 import { DifficultyBadge } from "@/components/content/DifficultyBadge";
 import { MarkdownRenderer } from "@/components/content/MarkdownRenderer";
 import { PrevNext } from "@/components/content/PrevNext";
+import { DiagramList } from "@/components/content/DiagramList";
+import type { Diagram } from "@/content/diagrams";
 import { CodeTabs } from "@/components/content/CodeTabs";
 import type { CodeLanguage } from "@/content/code-files";
 import { Toc } from "@/components/content/Toc";
@@ -24,6 +26,8 @@ interface ContentArticlePageProps {
   moreTitle?: string;
   /** Java and Python source for the page; shown in a "Code" section with tabs. */
   codeFiles?: CodeLanguage[];
+  /** Mermaid diagrams for the page; shown in a "Diagrams" section before the code. */
+  diagrams?: Diagram[];
 }
 
 /**
@@ -58,6 +62,7 @@ export function ContentArticlePage({
   moreSections = [],
   moreTitle = "More",
   codeFiles = [],
+  diagrams = [],
 }: ContentArticlePageProps) {
   // One page-scoped pass: heading ids stay unique across every Markdown file the
   // article renders, and the contents list is built from the same ids.
@@ -93,6 +98,13 @@ export function ContentArticlePage({
             <div className="mt-10 border-t pt-8">
               <h2 className="mb-6 text-xl font-bold text-gray-800">{moreTitle}</h2>
               <MarkdownSectionList sections={outline.moreSections} />
+            </div>
+          ) : null}
+
+          {diagrams.length > 0 ? (
+            <div className="mt-10 border-t pt-8" id="diagrams">
+              <h2 className="mb-6 text-xl font-bold text-gray-800">Diagrams</h2>
+              <DiagramList diagrams={diagrams} />
             </div>
           ) : null}
 

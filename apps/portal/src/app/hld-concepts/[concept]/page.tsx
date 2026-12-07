@@ -4,6 +4,7 @@ import type { HLDConcept } from "@/content/types";
 import { buildRegistry } from "@/content/registry";
 import { loadMarkdownSections } from "@/content/markdown-sections";
 import { loadCodeBundle } from "@/content/code-files";
+import { loadPageDiagrams } from "@/content/diagrams";
 import { ContentArticlePage } from "@/components/content/ContentArticlePage";
 import {
   articleDescriptionFromMarkdown,
@@ -49,11 +50,14 @@ export default async function HLDConceptPage({ params }: Props) {
   const concept = findConcept(params);
   if (!concept) notFound();
 
+  const pageDiagrams = loadPageDiagrams(concept.fsPath, Object.values(concept.docs));
+  const renderOptions = { diagramPaths: pageDiagrams.paths };
+
   const docEntries = [
     { key: "theory", label: "Theory" },
     { key: "interviewQA", label: "Interview Q&A" },
   ] as const;
-  const tabs = await loadMarkdownSections(concept.docs, docEntries, concept.href);
+  const tabs = await loadMarkdownSections(concept.docs, docEntries, concept.href, renderOptions);
 
   return (
     <ContentArticlePage
@@ -61,6 +65,7 @@ export default async function HLDConceptPage({ params }: Props) {
       difficulty={concept.difficulty}
       contentId={concept.id}
       sections={tabs}
+      diagrams={pageDiagrams.diagrams}
       codeFiles={loadCodeBundle(concept.fsPath)}
     />
   );

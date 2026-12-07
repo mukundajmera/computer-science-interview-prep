@@ -2,7 +2,8 @@ import { renderMarkdown } from "@/content/loader";
 import { createPortalHrefRewriter } from "@/content/resource-links";
 import { assertSourcePathAllowedForPortal } from "@/content/source-provenance";
 
-interface PortalMarkdownOptions {
+export interface PortalMarkdownOptions {
+  diagramPaths?: ReadonlySet<string>;
   solutionEntries?: Array<{
     type: string;
     slug: string;

@@ -4,6 +4,7 @@ import type { GenAIHLDProject } from "@/content/types";
 import { buildRegistry } from "@/content/registry";
 import { loadMarkdownSections } from "@/content/markdown-sections";
 import { loadCodeBundle } from "@/content/code-files";
+import { loadPageDiagrams } from "@/content/diagrams";
 import { ContentArticlePage } from "@/components/content/ContentArticlePage";
 import {
   articleDescriptionFromMarkdown,
@@ -49,6 +50,9 @@ export default async function GenAIHLDPage({ params }: Props) {
   const project = findProject(params);
   if (!project) notFound();
 
+  const pageDiagrams = loadPageDiagrams(project.fsPath, Object.values(project.docs));
+  const renderOptions = { diagramPaths: pageDiagrams.paths };
+
   const tabs = await loadMarkdownSections(
     project.docs,
     [
@@ -56,7 +60,8 @@ export default async function GenAIHLDPage({ params }: Props) {
       { key: "design", label: "Design" },
       { key: "approach", label: "Approach" },
     ] as const,
-    project.href
+    project.href,
+    renderOptions
   );
   const depthTabs = await loadMarkdownSections(
     project.docs,
@@ -69,7 +74,8 @@ export default async function GenAIHLDPage({ params }: Props) {
       { key: "interviewGuide", label: "🎤 Interview Guide" },
       { key: "interviewQA", label: "❓ Interview Q&A" },
     ] as const,
-    project.href
+    project.href,
+    renderOptions
   );
 
   return (
@@ -79,6 +85,7 @@ export default async function GenAIHLDPage({ params }: Props) {
       contentId={project.id}
       sections={tabs}
       moreSections={depthTabs}
+      diagrams={pageDiagrams.diagrams}
       codeFiles={loadCodeBundle(project.fsPath)}
       emptyText="Content coming soon."
     />

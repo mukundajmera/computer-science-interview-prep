@@ -4,6 +4,7 @@ import type { LLDProject } from "@/content/types";
 import { buildRegistry } from "@/content/registry";
 import { loadMarkdownSections } from "@/content/markdown-sections";
 import { loadCodeBundle } from "@/content/code-files";
+import { loadPageDiagrams } from "@/content/diagrams";
 import { ContentArticlePage } from "@/components/content/ContentArticlePage";
 import {
   articleDescriptionFromMarkdown,
@@ -49,13 +50,16 @@ export default async function LLDProjectPage({ params }: Props) {
   const project = findProject(params);
   if (!project) notFound();
 
+  const pageDiagrams = loadPageDiagrams(project.fsPath, Object.values(project.docs));
+  const renderOptions = { diagramPaths: pageDiagrams.paths };
+
   const docEntries = [
     { key: "problem", label: "Problem" },
     { key: "design", label: "Design" },
     { key: "approach", label: "Approach" },
     { key: "walkthrough", label: "Code Walkthrough" },
   ] as const;
-  const tabs = await loadMarkdownSections(project.docs, docEntries, project.href);
+  const tabs = await loadMarkdownSections(project.docs, docEntries, project.href, renderOptions);
 
   const depthEntries = [
     { key: "rubric", label: "📊 Scoring Rubric" },
@@ -66,7 +70,8 @@ export default async function LLDProjectPage({ params }: Props) {
   const depthTabs = await loadMarkdownSections(
     project.docs,
     depthEntries,
-    project.href
+    project.href,
+    renderOptions
   );
 
   return (
@@ -76,6 +81,7 @@ export default async function LLDProjectPage({ params }: Props) {
       contentId={project.id}
       sections={tabs}
       moreSections={depthTabs}
+      diagrams={pageDiagrams.diagrams}
       codeFiles={loadCodeBundle(project.fsPath)}
     />
   );

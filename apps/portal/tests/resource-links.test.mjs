@@ -29,6 +29,7 @@ async function importTypeScriptModule(relativePath) {
 
   writeTranspiled("../src/content/resource-policy.ts", "resource-policy.mjs");
   writeTranspiled("../src/content/coding-policy.ts", "coding-policy.mjs");
+  writeTranspiled("../src/content/diagram-paths.ts", "diagram-paths.mjs");
   fs.writeFileSync(
     path.join(outputRoot, "loader.mjs"),
     `export function fileExists(relativePath) {
@@ -57,6 +58,10 @@ async function importTypeScriptModule(relativePath) {
     [
       /from ["']@\/content\/source-provenance["']/g,
       'from "./source-provenance.mjs"',
+    ],
+    [
+      /from ["']@\/content\/diagram-paths["']/g,
+      'from "./diagram-paths.mjs"',
     ],
     [
       /from ["']@\/content\/loader["']/g,
@@ -347,4 +352,41 @@ test("rewritePortalHref preserves GenAI diagram artifacts as source blob URLs", 
     rewritePortalHref("./APPROACH.md", genaiSource, genaiRoute),
     "./"
   );
+});
+
+test("rewritePortalHref turns a link to a shown diagram into an in-page anchor, and only then", () => {
+  const doc = "06-genai-systems/00-concepts/agents-mcp-memory/README.md";
+  const route = "/genai/concepts/agents-mcp-memory";
+  const shared = "06-genai-systems/diagrams/agent_loop.mmd";
+  const shown = new Set([shared]);
+  assert.equal(
+    rewritePortalHref("../../diagrams/agent_loop.mmd", doc, route, { diagramPaths: shown }),
+    "#diagram-06-genai-systems-diagrams-agent-loop"
+  );
+  // a fragment on the link is dropped: the anchor is the diagram
+  assert.equal(
+    rewritePortalHref("../../diagrams/agent_loop.mmd#x", doc, route, { diagramPaths: shown }),
+    "#diagram-06-genai-systems-diagrams-agent-loop"
+  );
+  // not in the shown set: old behaviour, a link to the source (never the /genai index)
+  assert.equal(
+    rewritePortalHref("../../diagrams/agent_loop.mmd", doc, route, { diagramPaths: new Set() }),
+    `${repositoryUrl}/blob/main/06-genai-systems/diagrams/agent_loop.mmd`
+  );
+  assert.equal(
+    rewritePortalHref("../../diagrams/agent_loop.mmd", doc, route),
+    `${repositoryUrl}/blob/main/06-genai-systems/diagrams/agent_loop.mmd`
+  );
+  // other links on the same page are untouched by the set
+  assert.equal(
+    rewritePortalHref("../../01-llm-lld-projects/", doc, route, { diagramPaths: shown }),
+    "../../"
+  );
+  // a blocked source path stays blocked even if it is in the set
+  globalThis.__BLOCKED_SOURCE_PATHS__ = new Set([shared]);
+  try {
+    assert.equal(rewritePortalHref("../../diagrams/agent_loop.mmd", doc, route, { diagramPaths: shown }), "#");
+  } finally {
+    delete globalThis.__BLOCKED_SOURCE_PATHS__;
+  }
 });

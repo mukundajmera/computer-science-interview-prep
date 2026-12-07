@@ -5,6 +5,7 @@ import { loadFile } from "@/content/loader";
 import { renderPortalMarkdown } from "@/content/portal-markdown";
 import { loadCodeBundle } from "@/content/code-files";
 import { loadMarkdownSections } from "@/content/markdown-sections";
+import { loadPageDiagrams } from "@/content/diagrams";
 import { ContentArticlePage } from "@/components/content/ContentArticlePage";
 import {
   articleDescriptionFromMarkdown,
@@ -57,7 +58,9 @@ export default async function GenAIConceptPage({ params }: Props) {
     );
   }
 
-  const { html } = await renderPortalMarkdown(raw, concept.markdownFile, concept.href);
+  const pageDiagrams = loadPageDiagrams(concept.fsPath, [concept.markdownFile, ...Object.values(concept.docs)]);
+  const renderOptions = { diagramPaths: pageDiagrams.paths };
+  const { html } = await renderPortalMarkdown(raw, concept.markdownFile, concept.href, renderOptions);
 
   const moreSections = await loadMarkdownSections(
     concept.docs,
@@ -66,7 +69,8 @@ export default async function GenAIConceptPage({ params }: Props) {
       { key: "ragEvaluation", label: "RAG Evaluation" },
       { key: "interviewQA", label: "Interview Q&A" },
     ] as const,
-    concept.href
+    concept.href,
+    renderOptions
   );
 
   return (
@@ -76,6 +80,7 @@ export default async function GenAIConceptPage({ params }: Props) {
       contentId={concept.id}
       sections={[{ html }]}
       moreSections={moreSections}
+      diagrams={pageDiagrams.diagrams}
       codeFiles={loadCodeBundle(concept.fsPath)}
     />
   );
