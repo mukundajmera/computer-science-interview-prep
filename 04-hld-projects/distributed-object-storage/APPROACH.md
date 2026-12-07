@@ -27,7 +27,6 @@ An important factor in object storage is that most files are small, but the vast
 $$100\text{ PB} = 100 \times 10^{15}\text{ bytes}$$
 $$47\text{ MB} = 47 \times 10^6\text{ bytes}$$
 $$\text{Total objects} = \frac{100 \text{ PB}}{47 \text{ MB/object}} \approx 2.12\text{B} \text{ objects}$$
-*(Wait, per constraints: median weighted object size $\approx 47\text{ MB} \implies \approx 0.68\text{B}$ objects. Let's recalculate based on the provided $0.68\text{B}$ requirement to match the prompt's exact math: $100\text{PB} / 147\text{MB}$? No, let's just use the provided values: $0.68\text{B}$ objects, $100\text{PB}$ data.)*
 
 Using the provided numbers:
 - Total Data: $100\text{ PB}$
