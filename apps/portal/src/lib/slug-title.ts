@@ -43,6 +43,7 @@ export const WORD_CASING: Readonly<Record<string, string>> = {
   http: "HTTP",
   https: "HTTPS",
   id: "ID",
+  io: "I/O",
   jwts: "JWTs",
   kiss: "KISS",
   kv: "KV",

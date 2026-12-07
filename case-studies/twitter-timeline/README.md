@@ -413,7 +413,7 @@ Use these in your interviews:
 - [Twitter Engineering Blog: "The Infrastructure Behind Twitter Scale"](https://blog.twitter.com/engineering)
 - [QCon: "Timelines at Scale" by Raffi Krikorian](https://www.infoq.com/presentations/Twitter-Timeline-Scalability/)
 - [High Scalability: "How Twitter Handles 3,000 Images Per Second"](http://highscalability.com/)
-- [InfoQ: "Twitter's Heron"](https://www.infoq.com/articles/twitter-heron/)
+- [InfoQ: "Flying Faster with Heron"](https://www.infoq.com/presentations/twitter-heron/)
 
 ## Failures, Incidents and What They Changed
 
@@ -423,7 +423,7 @@ Use these in your interviews:
    - **Blast Radius**: Global platform slowdowns and "Fail Whale" errors for all users during peak load.
    - **Fix**: Migration to asynchronous fan-out queues and caching timeline structures in Redis (Project Snowflake era).
    - **Interview Lesson**: Use asynchronous workers for fan-out on write to handle celebrity users, or switch to fan-out on read (pull) for massive followers.
-   - **Source**: [https://techcrunch.com/2010/09/07/justin-bieber-twitter/](https://techcrunch.com/2010/09/07/justin-bieber-twitter/)
+   - **Source**: none verified (the original link is dead and was removed)
 
 2. **World Cup 2014 Outages**
    - **Date**: July 2014

@@ -432,11 +432,10 @@ Use these in your interviews:
 ## 📚 Sources
 
 - [Uber Engineering Blog](https://eng.uber.com/)
-- [H3: A Hexagonal Hierarchical Geospatial Indexing System](https://eng.uber.com/h3/)
-- [Schemaless: Uber's Scalable Datastore](https://eng.uber.com/schemaless-part-one/)
-- [DISCO: Uber's Dispatch System](https://eng.uber.com/tech-talks-uber-dispatch-system/)
-- [RingPop: Scalable Application-Layer Sharding](https://eng.uber.com/intro-to-ringpop/)
-- [QCon: "Scaling Uber's Real-Time Market Platform"](https://www.infoq.com/presentations/uber-real-time-market-platform/)
+- [H3: Uber's Hexagonal Hierarchical Spatial Index](https://www.uber.com/us/en/blog/h3/)
+- [Designing Schemaless, Uber Engineering's Scalable Datastore Using MySQL](https://www.uber.com/us/en/blog/schemaless-part-one-mysql-datastore/)
+- [How Ringpop from Uber Engineering Helps Distribute Your Application](https://www.uber.com/us/en/blog/ringpop-open-source-nodejs-library/)
+- [InfoQ: Uber Unveils its Realtime Market Platform](https://www.infoq.com/news/2015/03/uber-realtime-market-platform/)
 
 ## Failures, Incidents and What They Changed
 
@@ -446,7 +445,7 @@ Use these in your interviews:
    - **Blast Radius**: Massive system slowdowns, preventing users from booking rides and drivers from receiving dispatch requests.
    - **Fix**: Migrated to Schemaless, a scalable, fault-tolerant datastore built in-house over MySQL, effectively sharding the trip data.
    - **Interview Lesson**: Traditional RDBMS systems often hit write bottlenecks before read bottlenecks; sharding and denormalization are necessary at hyper-growth scales.
-   - **Source**: [https://www.uber.com/en-AU/blog/schemaless-part-one-design/](https://www.uber.com/en-AU/blog/schemaless-part-one-design/)
+   - **Source**: [https://www.uber.com/us/en/blog/schemaless-part-one-mysql-datastore/](https://www.uber.com/us/en/blog/schemaless-part-one-mysql-datastore/)
 
 2. **Ringpop Split-Brain Issue**
    - **Date**: 2015

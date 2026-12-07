@@ -435,7 +435,7 @@ Use these in your interviews:
 - [High Scalability: "Instagram Architecture"](http://highscalability.com/)
 - [Wired: "The Inside Story of How Instagram Grew to 500 Million Users"](https://www.wired.com/)
 - [PyCon: "Scaling Instagram" by Mike Krieger](https://www.youtube.com/watch?v=oNA2C1vC8FQ)
-- [QCon: "Scaling Instagram Infrastructure"](https://www.infoq.com/presentations/instagram-scale/)
+- [QCon: "How a Small Team Scales Instagram"](https://www.infoq.com/presentations/scaling-instagram/)
 
 ---
 

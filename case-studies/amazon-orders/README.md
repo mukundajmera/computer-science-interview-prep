@@ -421,7 +421,7 @@ Use these in your interviews:
    - **Blast Radius**: Shoppers experienced error pages ("dogs of Amazon") and could not complete purchases during the first few hours of Prime Day.
    - **Fix**: Re-architected auto-scaling policies to handle more extreme traffic spikes proactively and added better isolation between front-end dependencies.
    - **Interview Lesson**: Peak events require proactive scaling (not reactive auto-scaling); critical routing dependencies must have massive fallback capacity.
-   - **Source**: [https://aws.amazon.com/solutions/case-studies/amazon-retail/](https://aws.amazon.com/solutions/case-studies/amazon-retail/)
+   - **Source**: none verified (the original link is dead and was removed)
 
 2. **Dynamo Paper Outage Catalyst (2004)**
    - **Date**: December 2004 (Holiday Season)
@@ -479,7 +479,7 @@ graph TD
 ## 📚 Sources
 
 - [Dynamo: Amazon's Highly Available Key-value Store](https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf)
-- [How Amazon Handles Peak Traffic](https://aws.amazon.com/solutions/case-studies/amazon-retail/)
+- [How AWS Powered Amazon's Biggest Day Ever](https://aws.amazon.com/blogs/aws/how-aws-powered-amazons-biggest-day-ever/)
 - [Timeouts, retries, and backoff with jitter](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/)
 - [Making retries safe with idempotent APIs](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)
 - [Avoiding fallback in distributed systems](https://aws.amazon.com/builders-library/avoiding-fallback-in-distributed-systems/)

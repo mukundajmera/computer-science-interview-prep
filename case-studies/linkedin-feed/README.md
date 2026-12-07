@@ -433,7 +433,7 @@ Use these in your interviews:
    - **Blast Radius**: Noticeable UI lag when opening the LinkedIn app.
    - **Fix**: Moved to a hybrid push/pull architecture (fan-out on write for active users) using Samza for stream processing and Voldemort for serving pre-computed feed caches.
    - **Interview Lesson**: A pure pull model for feeds fails for heavily connected graphs. You must pre-compute feeds for active users asynchronously.
-   - **Source**: [https://engineering.linkedin.com/distributed-systems/log-what-every-software-engineer-should-know-about-real-time-datas-unifying](https://engineering.linkedin.com/distributed-systems/log-what-every-software-engineer-should-know-about-real-time-datas-unifying)
+   - **Source**: none verified (the original link is dead and was removed)
 
 ## Evolution Timeline
 
@@ -477,6 +477,5 @@ graph TD
 - [Kafka: A Distributed Messaging System for Log Processing](https://www.microsoft.com/en-us/research/wp-content/uploads/2017/09/Kafka.pdf)
 - [Samza: Stateful Scalable Stream Processing](https://samza.apache.org/)
 - [Pinot: Real-time Distributed OLAP](https://pinot.apache.org/)
-- [Venice: LinkedIn's Derived Data Platform](https://engineering.linkedin.com/blog/2022/venice)
-- [The Log: What every software engineer should know](https://engineering.linkedin.com/distributed-systems/log-what-every-software-engineer-should-know-about-real-time-datas-unifying)
-- [Scaling LinkedIn's feed with machine learning](https://engineering.linkedin.com/blog/2018/06/scaling-linkedin-feed-with-machine-learning)
+- [Open Sourcing Venice: LinkedIn's Derived Data Platform](https://www.linkedin.com/blog/engineering/open-source/open-sourcing-venice-linkedin-s-derived-data-platform)
+- [Engineering the next generation of LinkedIn's Feed](https://www.linkedin.com/blog/engineering/feed/engineering-the-next-generation-of-linkedins-feed)
