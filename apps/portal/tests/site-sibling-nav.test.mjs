@@ -123,3 +123,70 @@ test("the flashcard deck route takes its links from deckNav over the cached deck
   assert.ok(/deckNav\(\s*getCachedDecks\(\),\s*deckData\.id\s*\)/.test(page));
   assert.ok(/<SiblingNav[\s\S]*kind="deck"[\s\S]*prev=\{nav\.prev\}[\s\S]*next=\{nav\.next\}[\s\S]*backHref="\/flashcards"/.test(page));
 });
+
+const breadcrumbOf = (html) => (html.match(/<nav[^>]*aria-label="Breadcrumb"[\s\S]*?<\/nav>/) || [""])[0];
+const breadcrumbLinks = (html) =>
+  [...breadcrumbOf(html).matchAll(/<a [^>]*href="([^"]+)"[^>]*>([^<]*)</g)].map((m) => [m[1].slice(BASE.length), m[2]]);
+
+test("every quiz answer page links previous, next answer, back to its quiz, and a linked breadcrumb", (t) => {
+  if (!fs.existsSync(outDir)) return t.diagnostic("apps/portal/out not built; export check skipped.");
+  const index = read("/quizzes");
+  const order = [];
+  for (const m of index.matchAll(/href="[^"]*\/quizzes\/([a-z0-9-]+)\/"/g)) {
+    if (!order.includes(m[1])) order.push(m[1]);
+  }
+  const answers = order.filter((slug) => fs.existsSync(path.join(outDir, "reveal/quiz-answer", slug, "index.html")));
+  assert.ok(answers.length >= 5, `only ${answers.length} quiz answer pages found`);
+  answers.forEach((slug, i) => {
+    const html = read(`/reveal/quiz-answer/${slug}`);
+    assert.equal(anchorByLabel(html, "Previous answer: "), i > 0 ? `/reveal/quiz-answer/${answers[i - 1]}/` : null, `${slug} previous`);
+    assert.equal(anchorByLabel(html, "Next answer: "), i < answers.length - 1 ? `/reveal/quiz-answer/${answers[i + 1]}/` : null, `${slug} next`);
+    assert.ok(new RegExp(`<nav[^>]*aria-label="answer navigation"[\\s\\S]*?href="[^"]*/quizzes/${slug}/"[^>]*>Back to the `).test(html), `${slug} back to quiz`);
+    const links = breadcrumbLinks(html).map((l) => l[0]);
+    assert.ok(links.includes("/quizzes/") && links.includes(`/quizzes/${slug}/`), `${slug} breadcrumb links ${links.join(",")}`);
+  });
+});
+
+test("every solution page links previous and next in its own track, back to its session, and a linked breadcrumb", (t) => {
+  if (!fs.existsSync(outDir)) return t.diagnostic("apps/portal/out not built; export check skipped.");
+  const index = read("/interview");
+  const order = [];
+  for (const m of index.matchAll(/href="[^"]*\/interview\/([a-z0-9-]+\/[a-z0-9-]+)\/"/g)) {
+    if (!order.includes(m[1])) order.push(m[1]);
+  }
+  const tracks = new Map();
+  for (const key of order) {
+    const type = key.split("/")[0];
+    if (!tracks.has(type)) tracks.set(type, []);
+    tracks.get(type).push(key);
+  }
+  assert.ok(tracks.size >= 4 && order.length >= 10);
+  for (const [type, keys] of tracks) {
+    keys.forEach((key, i) => {
+      const html = read(`/reveal/solution/${key}`);
+      const prev = anchorByLabel(html, "Previous solution: ");
+      const next = anchorByLabel(html, "Next solution: ");
+      assert.equal(prev, i > 0 ? `/reveal/solution/${keys[i - 1]}/` : null, `${key} previous`);
+      assert.equal(next, i < keys.length - 1 ? `/reveal/solution/${keys[i + 1]}/` : null, `${key} next`);
+      for (const link of [prev, next]) {
+        if (link) assert.ok(link.startsWith(`/reveal/solution/${type}/`), `${key} crosses tracks to ${link}`);
+      }
+      assert.ok(new RegExp(`<nav[^>]*aria-label="solution navigation"[\\s\\S]*?href="[^"]*/interview/${key}/"[^>]*>Back to the interview session<`).test(html), `${key} back to session`);
+      const links = breadcrumbLinks(html).map((l) => l[0]);
+      assert.ok(links.includes("/interview/") && links.includes(`/interview/${key}/`), `${key} breadcrumb links ${links.join(",")}`);
+    });
+  }
+});
+
+test("the reveal routes and the breadcrumb take their links from the nav helpers", () => {
+  const quiz = fs.readFileSync(path.join(portalRoot, "src/app/reveal/quiz-answer/[quiz]/page.tsx"), "utf-8");
+  assert.ok(/quizAnswerNav\(\s*listQuizEntries\(\),\s*params\.quiz\s*\)/.test(quiz));
+  assert.ok(/<SiblingNav[\s\S]*kind="answer"[\s\S]*prev=\{nav\.prev\}[\s\S]*next=\{nav\.next\}[\s\S]*backHref=\{`\/quizzes\/\$\{params\.quiz\}`\}/.test(quiz));
+  assert.ok(/<\/article>[\s\S]*<SiblingNav/.test(quiz), "SiblingNav must sit outside the data-reveal-content article");
+  const sol = fs.readFileSync(path.join(portalRoot, "src/app/reveal/solution/[type]/[slug]/page.tsx"), "utf-8");
+  assert.ok(/solutionNav\(\s*listInterviewProblems\(\),\s*problem\.type,\s*problem\.slug\s*\)/.test(sol));
+  assert.ok(/<SiblingNav[\s\S]*kind="solution"[\s\S]*prev=\{nav\.prev\}[\s\S]*next=\{nav\.next\}[\s\S]*backHref=\{`\/interview\/\$\{problem\.type\}\/\$\{problem\.slug\}`\}/.test(sol));
+  assert.ok(/<\/article>[\s\S]*<SiblingNav/.test(sol), "SiblingNav must sit outside the data-reveal-content article");
+  const crumb = fs.readFileSync(path.join(portalRoot, "src/components/layout/Breadcrumb.tsx"), "utf-8");
+  assert.ok(/buildCrumbs\(\s*pathname,\s*routeHrefs\s*\)/.test(crumb));
+});

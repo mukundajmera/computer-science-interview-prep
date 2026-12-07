@@ -116,6 +116,14 @@ function mount(count) {
   const find = (pred) => { let hit = null; walk(tree, (n) => { if (!hit && pred(n)) hit = n; }); return hit; };
   return {
     html: () => text(tree),
+    flip() {
+      find((n) => n.type === "div" && String(n.props.className || "").includes("cursor-pointer")).props.onClick();
+      render();
+    },
+    isFlipped: () => {
+      const inner = find((n) => n.type === "div" && n.props.style && n.props.style.transformStyle === "preserve-3d");
+      return inner.props.style.transform === "rotateY(180deg)";
+    },
     counter: () => text(find((n) => n.type === "div" && /^\d+ \/ \d+$/.test(text(n).trim()))).trim(),
     card: () => find((n) => n.type === md && n.props.html.startsWith("F")).props.html,
     nextDisabled: () => this_button("Next →").props.disabled,

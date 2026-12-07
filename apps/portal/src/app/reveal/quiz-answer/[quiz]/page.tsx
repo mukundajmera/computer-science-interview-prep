@@ -1,6 +1,9 @@
 import { notFound } from "next/navigation";
 import { MarkdownRenderer } from "@/components/content/MarkdownRenderer";
-import { listQuizAnswerSlugs } from "@/content/quizzes";
+import { listQuizAnswerSlugs, listQuizEntries } from "@/content/quizzes";
+import { quizAnswerNav } from "@/content/reveal-nav";
+import { SiblingNav } from "@/components/content/SiblingNav";
+import { slugToTitle } from "@/lib/utils";
 import { renderStaticRevealMarkdown } from "@/content/static-reveal";
 
 interface Props {
@@ -21,9 +24,20 @@ export default async function StaticQuizAnswerRevealPage({ params }: Props) {
   );
   if (!html) notFound();
 
+  const nav = quizAnswerNav(listQuizEntries(), params.quiz);
+
   return (
-    <article data-reveal-content="">
-      <MarkdownRenderer html={html} />
-    </article>
+    <>
+      <article data-reveal-content="">
+        <MarkdownRenderer html={html} />
+      </article>
+      <SiblingNav
+        kind="answer"
+        prev={nav.prev}
+        next={nav.next}
+        backHref={`/quizzes/${params.quiz}`}
+        backLabel={`Back to the ${slugToTitle(params.quiz)} quiz`}
+      />
+    </>
   );
 }

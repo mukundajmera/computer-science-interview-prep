@@ -2,7 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import Link from "next/link";
-import { slugToTitle } from "@/lib/utils";
+import { buildCrumbs } from "@/lib/breadcrumbs";
 
 interface BreadcrumbProps {
   routeHrefs: string[];
@@ -12,17 +12,7 @@ export function Breadcrumb({ routeHrefs }: BreadcrumbProps) {
   const pathname = usePathname();
   if (pathname === "/") return null;
 
-  const knownRoutes = new Set(["/", ...routeHrefs]);
-  const segments = pathname.split("/").filter(Boolean);
-  const crumbs = segments.map((seg, i) => {
-    const href = "/" + segments.slice(0, i + 1).join("/");
-    return {
-      label: slugToTitle(seg),
-      href,
-      isCurrent: i === segments.length - 1,
-      isRoute: knownRoutes.has(href),
-    };
-  });
+  const crumbs = buildCrumbs(pathname, routeHrefs);
 
   return (
     <nav

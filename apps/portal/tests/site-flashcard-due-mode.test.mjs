@@ -116,3 +116,28 @@ test("Review due when some cards are already not due: Again still advances, Good
   assert.equal(v.card(), "F4");
   assert.equal(v.counter(), "2 / 2");
 });
+
+test("the next card is face down after grading, in normal and Review due mode, with every grade", () => {
+  for (const due of [false, true]) {
+    for (const grade of ["Again", "Hard", "Good", "Easy"]) {
+      const v = due ? dueMode(4) : mount(4);
+      assert.equal(v.isFlipped(), false);
+      v.flip();
+      assert.equal(v.isFlipped(), true, `flip works (due=${due})`);
+      v.click(grade);
+      assert.equal(v.isFlipped(), false, `face down after ${grade} (due=${due})`);
+    }
+  }
+});
+
+test("moving with Next, Prev or the arrow keys also turns the card face down", () => {
+  const v = mount(3);
+  v.flip(); v.click("Next →");
+  assert.equal(v.isFlipped(), false);
+  v.flip(); v.click("← Prev");
+  assert.equal(v.isFlipped(), false);
+  v.flip(); v.key("ArrowRight");
+  assert.equal(v.isFlipped(), false);
+  v.flip(); v.key("ArrowLeft");
+  assert.equal(v.isFlipped(), false);
+});
