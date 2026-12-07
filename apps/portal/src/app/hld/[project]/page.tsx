@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import type { HLDProject } from "@/content/types";
 import { buildRegistry } from "@/content/registry";
 import { loadMarkdownSections } from "@/content/markdown-sections";
+import { loadCodeBundle } from "@/content/code-files";
 import { ContentArticlePage } from "@/components/content/ContentArticlePage";
 import {
   articleDescriptionFromMarkdown,
@@ -74,6 +75,7 @@ export default async function HLDProjectPage({ params }: Props) {
       difficulty={project.difficulty}
       contentId={project.id}
       sections={tabs}
+      codeFiles={loadCodeBundle(project.fsPath)}
       moreSections={depthTabs}
     />
   );
