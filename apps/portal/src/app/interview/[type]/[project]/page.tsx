@@ -5,7 +5,7 @@ import {
 import { InterviewStepper } from "@/components/interview/InterviewStepper";
 import { SolutionReveal } from "@/components/interview/SolutionReveal";
 import { listInterviewProblems } from "@/content/interviews";
-import { neighborsOf } from "@/content/neighbors";
+import { interviewNav } from "@/content/interview-nav";
 import { SiblingNav } from "@/components/content/SiblingNav";
 
 interface Props {
@@ -28,10 +28,7 @@ export default async function InterviewSessionPage({ params }: Props) {
   const template = getTemplate(problem.type);
   if (!template) notFound();
 
-  const { prev, next } = neighborsOf(
-    listInterviewProblems(),
-    (p) => p.type === problem.type && p.slug === problem.slug
-  );
+  const nav = interviewNav(listInterviewProblems(), problem.type, problem.slug);
 
   return (
     <div>
@@ -41,8 +38,8 @@ export default async function InterviewSessionPage({ params }: Props) {
       />
       <SiblingNav
         kind="interview"
-        prev={prev && { href: `/interview/${prev.type}/${prev.slug}`, title: prev.title }}
-        next={next && { href: `/interview/${next.type}/${next.slug}`, title: next.title }}
+        prev={nav.prev}
+        next={nav.next}
         backHref="/interview"
         backLabel="Interview Mode"
       />
