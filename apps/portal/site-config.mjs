@@ -69,9 +69,29 @@ export function buildMetaDescription(html) {
   const text = plainTextFromHtml(html);
   if (!text) return "";
 
-  const stop = text.search(/[.!?](?=\s|$)/);
+  const stop = firstSentenceEnd(text);
   const sentence = stop > 0 ? text.slice(0, stop + 1) : text;
   return truncateDescription(sentence);
+}
+
+const NON_TERMINAL_WORDS = new Set(["vs", "etc", "e.g", "i.e", "approx", "eg", "ie", "dr", "mr", "mrs", "ms", "st", "no", "fig"]);
+
+/**
+ * Index of the punctuation that ends the first sentence. A period after an
+ * abbreviation ("Lambda vs. Fargate") or after a bare number ("Theory 1. Intro")
+ * does not end it.
+ */
+function firstSentenceEnd(text) {
+  const pattern = /[.!?](?=\s|$)/g;
+  let match;
+  while ((match = pattern.exec(text)) !== null) {
+    if (match[0] === ".") {
+      const word = text.slice(0, match.index).split(/\s+/).pop().toLowerCase();
+      if (NON_TERMINAL_WORDS.has(word) || /^\d+$/.test(word)) continue;
+    }
+    return match.index;
+  }
+  return -1;
 }
 
 function plainTextFromHtml(html) {

@@ -1,4 +1,4 @@
-# 🏆 Coach Answer: Youtube Top K — LLD
+# 🏆 Coach Answer: YouTube Top K — LLD
 
 > **Type:** Low-Level Design  
 > **Difficulty:** Intermediate  

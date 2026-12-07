@@ -27,9 +27,10 @@ async function importTypeScriptModule(relativePath) {
     fs.writeFileSync(outputPath, outputSource);
   }
 
-  writeTranspiled("../src/content/resource-policy.ts", "resource-policy.mjs");
+  writeTranspiled("../src/lib/slug-title.ts", "slug-title.mjs");
+  writeTranspiled("../src/content/resource-policy.ts", "resource-policy.mjs", [[/from ["']@\/lib\/slug-title["']/g, 'from "./slug-title.mjs"']]);
   writeTranspiled("../src/content/coding-policy.ts", "coding-policy.mjs");
-  writeTranspiled("../src/content/diagram-paths.ts", "diagram-paths.mjs");
+  writeTranspiled("../src/content/diagram-paths.ts", "diagram-paths.mjs", [[/from ["']@\/lib\/slug-title["']/g, 'from "./slug-title.mjs"']]);
   fs.writeFileSync(
     path.join(outputRoot, "loader.mjs"),
     `export function fileExists(relativePath) {
@@ -51,6 +52,7 @@ async function importTypeScriptModule(relativePath) {
       /from ["']@\/content\/coding-policy["']/g,
       'from "./coding-policy.mjs"',
     ],
+    [/from ["']@\/lib\/slug-title["']/g, 'from "./slug-title.mjs"'],
     [
       /from ["']@\/content\/resource-policy["']/g,
       'from "./resource-policy.mjs"',

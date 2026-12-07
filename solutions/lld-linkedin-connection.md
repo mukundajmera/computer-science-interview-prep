@@ -1,4 +1,4 @@
-# 🏆 Coach Answer: Linkedin Connection — LLD
+# 🏆 Coach Answer: LinkedIn Connection — LLD
 
 > **Type:** Low-Level Design  
 > **Difficulty:** Intermediate  

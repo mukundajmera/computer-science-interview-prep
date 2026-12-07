@@ -1,4 +1,4 @@
-# Hld Concepts Quiz - Answer Key
+# HLD Concepts Quiz - Answer Key
 
 > **Detailed explanations for all 74 questions**
 

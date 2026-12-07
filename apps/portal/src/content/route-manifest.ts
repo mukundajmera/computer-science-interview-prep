@@ -2,6 +2,7 @@ import type { ContentItem, ContentRegistry } from "./types";
 import type { InterviewProblem } from "@/components/interview/interview-data";
 import { isPublicResourceCategorySlug } from "@/content/resource-policy";
 import { PORTAL_SECTIONS, type PortalSection } from "@/lib/sections";
+import { slugToTitle } from "@/lib/slug-title";
 
 export type RouteSource =
   | "home"
@@ -147,10 +148,7 @@ function addRoute(
 }
 
 function slugToLabel(slug: string): string {
-  return slug
-    .split("-")
-    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-    .join(" ");
+  return slugToTitle(slug);
 }
 
 function uniqueSorted(values: string[]): string[] {
@@ -240,10 +238,7 @@ export function createRouteManifest(input: RouteManifestInput): RouteManifest {
   for (const slug of input.quizSlugs) {
     addRoute(routes, seen, {
       href: `/quizzes/${slug}`,
-      title: `${slug
-        .split("-")
-        .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-        .join(" ")} Quiz`,
+      title: `${slugToTitle(slug)} Quiz`,
       section: "Quizzes",
       source: "quiz",
       id: `quiz-${slug}`,

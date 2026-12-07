@@ -1,4 +1,4 @@
-# Linkedin Connection - Grading Rubric
+# LinkedIn Connection - Grading Rubric
 
 Weighted rubric (100%) with scale descriptors.
 

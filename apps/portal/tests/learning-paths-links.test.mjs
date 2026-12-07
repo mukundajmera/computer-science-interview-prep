@@ -13,6 +13,7 @@ const portalRoot = fileURLToPath(new URL("..", import.meta.url));
 const MODULES = {
   "sections.mjs": "src/lib/sections.ts",
   "utils.mjs": "src/lib/utils.ts",
+  "slug-title.mjs": "src/lib/slug-title.ts",
   "coding-policy.mjs": "src/content/coding-policy.ts",
   "safe-content.mjs": "src/content/safe-content.ts",
   "source-provenance.mjs": "src/content/source-provenance.ts",
@@ -31,6 +32,7 @@ const MODULES = {
 const SPECIFIER_MAP = [
   [/@\/lib\/sections/g, "./sections.mjs"],
   [/@\/lib\/utils/g, "./utils.mjs"],
+  [/@\/lib\/slug-title/g, "./slug-title.mjs"],
   [/@\/content\/coding-policy/g, "./coding-policy.mjs"],
   [/@\/content\/safe-content/g, "./safe-content.mjs"],
   [/@\/content\/source-provenance/g, "./source-provenance.mjs"],

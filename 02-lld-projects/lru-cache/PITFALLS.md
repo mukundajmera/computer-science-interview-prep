@@ -1,4 +1,4 @@
-# Lru Cache - Common Interview Pitfalls
+# LRU Cache - Common Interview Pitfalls
 
 Common failure patterns and what to do instead.
 

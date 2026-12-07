@@ -1,10 +1,4 @@
-/** Convert a slug like "parking-lot" to title case "Parking Lot" */
-export function slugToTitle(slug: string): string {
-  return slug
-    .split("-")
-    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-    .join(" ");
-}
+export { slugToTitle } from "@/lib/slug-title";
 
 import { PORTAL_SECTIONS, type PortalSection } from "@/lib/sections";
 

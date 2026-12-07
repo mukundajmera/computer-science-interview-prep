@@ -80,10 +80,17 @@ async function importInterviewsModule() {
       'from "./interview-data.mjs"'
     )
     .replace(/from ["']@\/content\/loader["']/g, 'from "./loader.mjs"')
+    .replace(/from ["']@\/lib\/slug-title["']/g, 'from "./slug-title.mjs"')
     .replace(
       /from ["']@\/content\/source-provenance["']/g,
       'from "./source-provenance.mjs"'
     );
+  fs.writeFileSync(
+    path.join(outputRoot, "slug-title.mjs"),
+    ts.transpileModule(fs.readFileSync(fileURLToPath(new URL("../src/lib/slug-title.ts", import.meta.url)), "utf-8"), {
+      compilerOptions: { module: ts.ModuleKind.ES2022, target: ts.ScriptTarget.ES2022 },
+    }).outputText
+  );
   const outputPath = path.join(outputRoot, "interviews.mjs");
   fs.writeFileSync(outputPath, outputSource);
   return import(pathToFileURL(outputPath).href);

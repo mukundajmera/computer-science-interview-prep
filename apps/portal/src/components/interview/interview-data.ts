@@ -796,7 +796,7 @@ export const INTERVIEW_PROBLEMS: InterviewProblem[] = [
   },
   {
     slug: "atm-system",
-    title: "Atm System",
+    title: "ATM System",
     type: "lld",
     difficulty: "advanced",
     solutionPath: "solutions/lld-atm-system.md",
@@ -824,7 +824,7 @@ export const INTERVIEW_PROBLEMS: InterviewProblem[] = [
   },
   {
     slug: "deck-of-cards",
-    title: "Deck Of Cards",
+    title: "Deck of Cards",
     type: "lld",
     difficulty: "advanced",
     solutionPath: "solutions/lld-deck-of-cards.md",
@@ -901,7 +901,7 @@ export const INTERVIEW_PROBLEMS: InterviewProblem[] = [
   },
   {
     slug: "key-value-store-lsm",
-    title: "Key Value Store Lsm",
+    title: "Key Value Store LSM",
     type: "lld",
     difficulty: "advanced",
     solutionPath: "solutions/lld-key-value-store-lsm.md",
@@ -915,7 +915,7 @@ export const INTERVIEW_PROBLEMS: InterviewProblem[] = [
   },
   {
     slug: "linkedin-connection",
-    title: "Linkedin Connection",
+    title: "LinkedIn Connection",
     type: "lld",
     difficulty: "advanced",
     solutionPath: "solutions/lld-linkedin-connection.md",
@@ -936,7 +936,7 @@ export const INTERVIEW_PROBLEMS: InterviewProblem[] = [
   },
   {
     slug: "lru-cache",
-    title: "Lru Cache",
+    title: "LRU Cache",
     type: "lld",
     difficulty: "advanced",
     solutionPath: "solutions/lld-lru-cache.md",
@@ -1048,7 +1048,7 @@ export const INTERVIEW_PROBLEMS: InterviewProblem[] = [
   },
   {
     slug: "snake-and-ladder",
-    title: "Snake And Ladder",
+    title: "Snake and Ladder",
     type: "lld",
     difficulty: "advanced",
     solutionPath: "solutions/lld-snake-and-ladder.md",
@@ -1097,7 +1097,7 @@ export const INTERVIEW_PROBLEMS: InterviewProblem[] = [
   },
   {
     slug: "unix-vfs",
-    title: "Unix Vfs",
+    title: "Unix VFS",
     type: "lld",
     difficulty: "advanced",
     solutionPath: "solutions/lld-unix-vfs.md",
@@ -1125,7 +1125,7 @@ export const INTERVIEW_PROBLEMS: InterviewProblem[] = [
   },
   {
     slug: "youtube-top-k",
-    title: "Youtube Top K",
+    title: "YouTube Top K",
     type: "lld",
     difficulty: "advanced",
     solutionPath: "solutions/lld-youtube-top-k.md",

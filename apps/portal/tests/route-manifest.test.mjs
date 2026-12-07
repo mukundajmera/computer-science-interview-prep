@@ -20,6 +20,12 @@ async function importTypeScriptModule(relativePath) {
     },
   });
   fs.writeFileSync(path.join(outputRoot, "sections.mjs"), sectionsTranspiled.outputText);
+  fs.writeFileSync(
+    path.join(outputRoot, "slug-title.mjs"),
+    ts.transpileModule(fs.readFileSync(fileURLToPath(new URL("../src/lib/slug-title.ts", import.meta.url)), "utf-8"), {
+      compilerOptions: { module: ts.ModuleKind.ES2022, target: ts.ScriptTarget.ES2022 },
+    }).outputText
+  );
   const resourcePolicyPath = fileURLToPath(
     new URL("../src/content/resource-policy.ts", import.meta.url)
   );
@@ -35,7 +41,7 @@ async function importTypeScriptModule(relativePath) {
   );
   fs.writeFileSync(
     path.join(outputRoot, "resource-policy.mjs"),
-    resourcePolicyTranspiled.outputText
+    resourcePolicyTranspiled.outputText.replace(/from ["']@\/lib\/slug-title["']/g, 'from "./slug-title.mjs"')
   );
 
   const transpiled = ts.transpileModule(source, {
@@ -47,6 +53,7 @@ async function importTypeScriptModule(relativePath) {
   });
   const outputSource = transpiled.outputText
     .replace(/from ["']@\/lib\/sections["']/g, 'from "./sections.mjs"')
+    .replace(/from ["']@\/lib\/slug-title["']/g, 'from "./slug-title.mjs"')
     .replace(
       /from ["']@\/content\/resource-policy["']/g,
       'from "./resource-policy.mjs"'

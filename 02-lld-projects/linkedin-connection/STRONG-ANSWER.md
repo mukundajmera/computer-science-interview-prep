@@ -1,4 +1,4 @@
-# Strong Answer: Linkedin Connection
+# Strong Answer: LinkedIn Connection
 
 **Pacing Target:** 45 minutes
 

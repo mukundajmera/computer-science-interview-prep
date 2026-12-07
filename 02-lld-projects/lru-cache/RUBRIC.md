@@ -1,4 +1,4 @@
-# Lru Cache - Grading Rubric
+# LRU Cache - Grading Rubric
 
 Weighted rubric (100%) with scale descriptors.
 
