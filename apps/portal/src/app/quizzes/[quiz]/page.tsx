@@ -44,8 +44,15 @@ export default async function QuizPage({ params }: Props) {
   let structuredQuiz = null;
   if (quiz.hasAnswers) {
       // Intentionally do not catch error so the build fails if the answer count mismatches
-      structuredQuiz = await renderQuizMarkdown(getStructuredQuiz(params.quiz), async (md) =>
-        (await renderPortalMarkdown(md, quiz.markdownFile, `/quizzes/${params.quiz}`)).html
+      const answerFile = quiz.answerMarkdownFile ?? quiz.markdownFile;
+      structuredQuiz = await renderQuizMarkdown(getStructuredQuiz(params.quiz), async (md, kind) =>
+        (
+          await renderPortalMarkdown(
+            md,
+            kind === "explanation" ? answerFile : quiz.markdownFile,
+            `/quizzes/${params.quiz}`
+          )
+        ).html
       );
   }
 

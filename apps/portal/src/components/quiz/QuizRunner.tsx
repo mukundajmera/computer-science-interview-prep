@@ -141,7 +141,9 @@ export function QuizRunner({ quiz }: Props) {
         {quiz.questions
           .filter(q => showMissedOnly ? currentAttempt?.missed.includes(q.id) : true)
           .map((q) => (
-          <div key={q.id} className="border border-gray-200 rounded-lg p-6 bg-white shadow-sm">
+          <div key={q.id} id={`question-${q.id}`} className="border border-gray-200 rounded-lg p-6 bg-white shadow-sm">
+            {/* GitHub slug of "### Question N ⭐": the lld-interview-framework answer key links to #question-N- */}
+            <span id={`question-${q.id}-`} aria-hidden="true" />
             <div className="text-xs font-semibold text-gray-500 mb-2 uppercase tracking-wider">{q.section}</div>
             <div className="mb-4 flex gap-2 text-lg font-medium text-gray-900">
               <span>{q.id}.</span>
