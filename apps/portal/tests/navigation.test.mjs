@@ -62,5 +62,11 @@ test("breadcrumb and section nav use route-aware matching", () => {
   assert.match(appShellSource, /<SectionNav sections=\{sections\}/);
   assert.match(layoutSource, /const routeHrefs = buildSearchIndex\(\)\.map\(\(entry\) => entry\.href\)/);
   assert.match(appShellSource, /<Breadcrumb routeHrefs=\{routeHrefs\}/);
-  assert.match(breadcrumbSource, /knownRoutes\.has\(href\)/);
+  // The route check moved from Breadcrumb.tsx into buildCrumbs (src/lib/breadcrumbs.ts).
+  assert.match(breadcrumbSource, /buildCrumbs\(pathname,\s*routeHrefs\)/);
+  const crumbsSource = fs.readFileSync(
+    fileURLToPath(new URL("../src/lib/breadcrumbs.ts", import.meta.url)),
+    "utf-8"
+  );
+  assert.match(crumbsSource, /known\.has\(href\)/);
 });

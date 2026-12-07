@@ -2,6 +2,8 @@ import { notFound } from "next/navigation";
 import { MarkdownRenderer } from "@/components/content/MarkdownRenderer";
 import { listInterviewProblems } from "@/content/interviews";
 import { renderStaticRevealMarkdown } from "@/content/static-reveal";
+import { solutionNav } from "@/content/reveal-nav";
+import { SiblingNav } from "@/components/content/SiblingNav";
 
 interface Props {
   params: { type: string; slug: string };
@@ -30,9 +32,20 @@ export default async function StaticSolutionRevealPage({ params }: Props) {
   );
   if (!html) notFound();
 
+  const nav = solutionNav(listInterviewProblems(), problem.type, problem.slug);
+
   return (
-    <article data-reveal-content="">
-      <MarkdownRenderer html={html} />
-    </article>
+    <>
+      <article data-reveal-content="">
+        <MarkdownRenderer html={html} />
+      </article>
+      <SiblingNav
+        kind="solution"
+        prev={nav.prev}
+        next={nav.next}
+        backHref={`/interview/${problem.type}/${problem.slug}`}
+        backLabel="Back to the interview session"
+      />
+    </>
   );
 }
