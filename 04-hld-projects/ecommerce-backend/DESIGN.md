@@ -3,11 +3,7 @@
 
 ## Requirements and Constraints
 
-### Functional Requirements
-- Core user flow for E-commerce Backend.
-
-### Non-Functional Requirements
-- High availability, low latency, fault tolerance.
+The functional and non-functional requirements for this design are in [PROBLEM.md](PROBLEM.md).
 
 ## Back-of-envelope Estimation
 
@@ -1016,7 +1012,6 @@ With GenAI Extension:
 - Use bounded retries with jitter for transient failures.
 - Route terminal failures to dead-letter handling with operator visibility.
 - Preserve backward compatibility for in-flight workflows during definition changes.
-
 
 
 ## Deep Dives

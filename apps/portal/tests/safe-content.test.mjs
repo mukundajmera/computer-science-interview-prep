@@ -420,19 +420,7 @@ test("every wrapper in solutions/ resolves to its STRONG-ANSWER and real solutio
   for (const f of ["lld-task-planner.md", "lld-deck-of-cards.md", "lld-payment-system.md", "lld-atm-system.md", "lld-lru-cache.md", "lld-parking-lot.md", "lld-library-management.md", "lld-ad-click-aggregator.md"]) {
     assert.ok(stubs.includes(f), f);
   }
-  // Audit step 8d (P1-REVEAL-07-F01): nine HLD files held a generic template outline (no
-  // problem-specific content); each is now a wrapper for its project's STRONG-ANSWER.md.
-  assert.deepEqual(
-    stubs.filter((f) => f.startsWith("hld-")),
-    ["hld-ad-click-aggregator.md", "hld-job-scheduler.md", "hld-live-comments.md", "hld-metrics-monitoring.md", "hld-online-auction.md", "hld-payment-system.md", "hld-price-tracking-service.md", "hld-social-post-search.md", "hld-web-crawler.md"]
-  );
-  assert.equal(stubs.length, 43);
-  // No remaining HLD solution carries the generic template phrases.
-  for (const file of fs.readdirSync(dir).filter((f) => f.startsWith("hld-") && f.endsWith(".md"))) {
-    const raw = fs.readFileSync(path.join(dir, file), "utf-8");
-    assert.equal(/Clarify FR\/NFR and hard constraints|Clarify core functional requirements and strict out-of-scope|Present explicit read path, write path, and async path/.test(raw), false, file);
-  }
-  // Audit step 8d (P1-REVEAL-07-F01): nine HLD files held a generic template outline (no
+  // Audit step 8f (P1-REVEAL-07-F01): nine HLD files held a generic template outline (no
   // problem-specific content); each is now a wrapper for its project's STRONG-ANSWER.md.
   assert.deepEqual(
     stubs.filter((f) => f.startsWith("hld-")),

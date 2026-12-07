@@ -7,11 +7,7 @@ Complete high-level design for a cloud file storage and sync service (like Dropb
 
 ## Requirements and Constraints
 
-### Functional Requirements
-- Core user flow for File Storage Service.
-
-### Non-Functional Requirements
-- High availability, low latency, fault tolerance.
+The functional and non-functional requirements for this design are in [PROBLEM.md](PROBLEM.md).
 
 ## Back-of-envelope Estimation
 
