@@ -24,7 +24,8 @@ const compile = (src) =>
   }).outputText;
 const w = (name, text) => fs.writeFileSync(path.join(dir, name), text);
 
-w("diagram-paths.mjs", compile(read("src/content/diagram-paths.ts")));
+w("slug-title.mjs", compile(read("src/lib/slug-title.ts")));
+w("diagram-paths.mjs", compile(read("src/content/diagram-paths.ts")).replace('"@/lib/slug-title"', '"./slug-title.mjs"'));
 w("safe-content.mjs", `export const REPO_ROOT = ${JSON.stringify(repo)};\n`);
 w("loader.mjs", `import fs from "fs"; import path from "path";
 export function loadFile(rel) { const p = path.join(${JSON.stringify(repo)}, rel); return fs.existsSync(p) ? fs.readFileSync(p, "utf-8") : null; }\n`);
@@ -79,8 +80,15 @@ test("diagramId and diagramTitle are stable and readable", () => {
   assert.equal(dp.diagramId("06-genai-systems/diagrams/agent_loop.mmd"), "diagram-06-genai-systems-diagrams-agent-loop");
   assert.equal(dp.diagramId("a/B C/d.mmd"), "diagram-a-b-c-d");
   assert.notEqual(dp.diagramId("a/x-y.mmd"), dp.diagramId("a/x/y.mmd") + "z");
-  assert.equal(dp.diagramTitle("x/gpu-cluster_topology.mmd"), "Gpu Cluster Topology");
+  assert.equal(dp.diagramTitle("x/gpu-cluster_topology.mmd"), "GPU Cluster Topology");
   assert.equal(dp.diagramTitle("x/arch.mmd"), "Arch");
+  assert.equal(dp.diagramTitle("x/_flow__a_.mmd"), "Flow A");
+  for (const [file, title] of [
+    ["rag-flow", "RAG Flow"], ["llm-eval-metrics", "LLM Eval Metrics"], ["kv-cache-paged", "KV Cache Paged"],
+    ["lora-serve", "LoRA Serve"], ["oauth-pkce-exchange", "OAuth PKCE Exchange"], ["tls-tcp-vs-quic-handshake", "TLS TCP vs QUIC Handshake"],
+    ["raft-election-fsm", "Raft Election FSM"], ["api-gateway", "API Gateway"], ["hyde_flow", "HyDE Flow"], ["lsm-compaction", "LSM Compaction"],
+    ["pacelc-tradeoff", "PACELC Tradeoff"], ["hnsw-index", "HNSW Index"], ["mtls-handshake", "mTLS Handshake"],
+  ]) assert.equal(dp.diagramTitle(`x/diagrams/${file}.mmd`), title, file);
 });
 
 const put = (rel, text) => {

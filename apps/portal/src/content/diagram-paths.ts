@@ -1,3 +1,4 @@
+import { slugToTitle } from "@/lib/slug-title";
 import path from "path";
 
 /** Markdown links to Mermaid files: `[text](../diagrams/flow.mmd)` or with a `#fragment`. */
@@ -42,12 +43,8 @@ export function diagramId(repoPath: string): string {
     .replace(/^-+|-+$/g, "")}`;
 }
 
-/** "gpu-cluster_topology.mmd" -> "Gpu Cluster Topology". */
+/** "gpu-cluster_topology.mmd" -> "GPU Cluster Topology" (same casing as page titles). */
 export function diagramTitle(repoPath: string): string {
   const base = path.posix.basename(repoPath).replace(/\.mmd$/i, "");
-  return base
-    .split(/[-_\s]+/)
-    .filter(Boolean)
-    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
-    .join(" ");
+  return slugToTitle(base.split(/[-_\s]+/).filter(Boolean).join("-"));
 }

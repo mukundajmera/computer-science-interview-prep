@@ -1,4 +1,4 @@
-# Linkedin Connection - Interview Follow-Ups
+# LinkedIn Connection - Interview Follow-Ups
 
 Junior to Staff level follow-up questions and model answers.
 

@@ -46,7 +46,7 @@ test("slugToTitle gives the audit's named rows their proper casing", () => {
     "parking-lot": "Parking Lot",
     "of-mice": "Of Mice",
     "interview-qa": "Interview Q&A",
-    "oauth-jwts": "Oauth JWTs",
+    "oauth-jwts": "OAuth JWTs",
     "2pc-vs-3pc": "2PC vs 3PC",
     DNS: "DNS",
     "Linkedin-Feed": "LinkedIn Feed",
@@ -86,8 +86,19 @@ test("small words stay lowercase except at the start; whole-slug titles win", ()
   assert.equal(slugToTitle("http-and-https"), "HTTP and HTTPS");
 });
 
+test("slugToTitle imported through utils.ts is the same function", async () => {
+  fs.writeFileSync(path.join(dir, "sections.mjs"), "export const PORTAL_SECTIONS = [];\n");
+  fs.writeFileSync(
+    path.join(dir, "utils.mjs"),
+    compile(read("src/lib/utils.ts")).replace('"@/lib/slug-title"', '"./slug-title.mjs"').replace('"@/lib/sections"', '"./sections.mjs"')
+  );
+  const utils = await import(pathToFileURL(path.join(dir, "utils.mjs")).href);
+  assert.equal(utils.slugToTitle, slugToTitle);
+  assert.equal(utils.slugToTitle("meta-memcache-tao"), "Meta Memcache TAO");
+});
+
 test("callers use the shared helper instead of their own capitalizer", () => {
-  for (const f of ["src/lib/utils.ts", "src/content/route-manifest.ts", "src/content/resource-policy.ts", "src/content/interviews.ts"]) {
+  for (const f of ["src/lib/utils.ts", "src/content/diagram-paths.ts", "src/content/route-manifest.ts", "src/content/resource-policy.ts", "src/content/interviews.ts"]) {
     const s = read(f);
     assert.match(s, /slug-title"/, `${f} imports slug-title`);
     assert.ok(!/charAt\(0\)\.toUpperCase\(\) \+ word\.slice\(1\)/.test(s), `${f} has no private capitalizer`);
@@ -188,4 +199,32 @@ test("export: no meta description stops at an abbreviation or a list number", (t
   };
   walk(outDir);
   assert.deepEqual(bad, []);
+});
+
+// Words that are also ordinary English in their capitalized form; headings written by hand may use them.
+const ENGLISH = new Set(["Cap", "Dry", "Rest", "Acid", "Kiss", "Id", "Os", "Rum", "Swim", "Aba", "Ann", "Sse", "Wal", "Qa"]);
+test("export: no h1-h4 heading, breadcrumb or label spells a technical name in its slug-title form", (t) => {
+  if (!fs.existsSync(outDir)) return t.diagnostic("apps/portal/out not built; export check skipped.");
+  const wrong = new Map(
+    Object.entries(WORD_CASING)
+      .map(([w, c]) => [w.charAt(0).toUpperCase() + w.slice(1), c])
+      .filter(([w]) => !ENGLISH.has(w))
+  );
+  const problems = [];
+  const walk = (d) => {
+    for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+      const p = path.join(d, e.name);
+      if (e.isDirectory()) walk(p);
+      else if (e.name === "index.html") {
+        const html = fs.readFileSync(p, "utf-8").replace(/<(pre|script|style)\b[\s\S]*?<\/\1>/g, "");
+        for (const m of html.matchAll(/<(h[1-4]|title|a|button|summary|label)\b[^>]*>([^<]*)</g)) {
+          for (const w of m[2].replace(/&amp;/g, "&").match(/[A-Za-z0-9]+/g) ?? []) {
+            if (wrong.has(w)) problems.push(`${path.relative(outDir, p)}: <${m[1]}> "${m[2].trim().slice(0, 60)}" has ${w}`);
+          }
+        }
+      }
+    }
+  };
+  walk(outDir);
+  assert.deepEqual(problems.slice(0, 20), []);
 });

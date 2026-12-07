@@ -1,4 +1,4 @@
-# 🏆 Coach Answer: Unix Vfs — LLD
+# 🏆 Coach Answer: Unix VFS — LLD
 
 > **Type:** Low-Level Design
 > **Difficulty:** Intermediate
@@ -8,7 +8,7 @@
 
 This is a coach wrapper. The full canonical answer and interview progression for the Unix Vfs LLD project can be found in the authoritative project directory:
 
-**[Canonical Unix Vfs Answer](../02-lld-projects/unix-vfs/STRONG-ANSWER.md)**
+**[Canonical Unix VFS Answer](../02-lld-projects/unix-vfs/STRONG-ANSWER.md)**
 
 Please refer to the link above for the complete breakdown, including:
 - 45-minute pacing and interview narrative for the Unix VFS project.

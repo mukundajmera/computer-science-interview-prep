@@ -1,4 +1,4 @@
-# Strong Answer: Lru Cache
+# Strong Answer: LRU Cache
 
 **Pacing Target:** 45 minutes
 
