@@ -4,12 +4,16 @@ export interface QuizQuestion {
   id: number;
   section: string;
   text: string;
+  /** Sanitized HTML of `text`, filled in by renderQuizMarkdown. */
+  textHtml?: string;
   options: { letter: string; text: string }[];
 }
 
 export interface QuizAnswer {
   answer: string;
   explanation: string;
+  /** Sanitized HTML of `explanation`, filled in by renderQuizMarkdown. */
+  explanationHtml?: string;
 }
 
 export interface ScoreBand {

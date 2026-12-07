@@ -8,6 +8,7 @@ import { SiblingNav } from "@/components/content/SiblingNav";
 import { slugToTitle } from "@/lib/utils";
 import { QuizViewer } from "@/components/interview/QuizViewer";
 import { getStructuredQuiz } from "@/content/quiz-parser";
+import { renderQuizMarkdown } from "@/content/quiz-render";
 import { BestScoreBadge } from "../best-score-badge";
 import { pageMetadata } from "@/lib/page-metadata";
 import { quizMeta } from "@/lib/route-titles";
@@ -43,7 +44,9 @@ export default async function QuizPage({ params }: Props) {
   let structuredQuiz = null;
   if (quiz.hasAnswers) {
       // Intentionally do not catch error so the build fails if the answer count mismatches
-      structuredQuiz = getStructuredQuiz(params.quiz);
+      structuredQuiz = await renderQuizMarkdown(getStructuredQuiz(params.quiz), async (md) =>
+        (await renderPortalMarkdown(md, quiz.markdownFile, `/quizzes/${params.quiz}`)).html
+      );
   }
 
   const { prev, next } = neighborsOf(listQuizEntries(), (entry) => entry.slug === params.quiz);

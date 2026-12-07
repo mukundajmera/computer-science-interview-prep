@@ -143,9 +143,18 @@ export function QuizRunner({ quiz }: Props) {
           .map((q) => (
           <div key={q.id} className="border border-gray-200 rounded-lg p-6 bg-white shadow-sm">
             <div className="text-xs font-semibold text-gray-500 mb-2 uppercase tracking-wider">{q.section}</div>
-            <h3 className="text-lg font-medium text-gray-900 mb-4 whitespace-pre-wrap">
-              {q.id}. {q.text}
-            </h3>
+            <div className="mb-4 flex gap-2 text-lg font-medium text-gray-900">
+              <span>{q.id}.</span>
+              {q.textHtml !== undefined ? (
+                <div
+                  className="prose prose-slate min-w-0 max-w-none prose-p:my-1"
+                  data-quiz-question-text
+                  dangerouslySetInnerHTML={{ __html: q.textHtml }}
+                />
+              ) : (
+                <div className="whitespace-pre-wrap">{q.text}</div>
+              )}
+            </div>
             <div className="space-y-2">
               {q.options.map((opt) => {
                 const isSelected = answers[q.id] === opt.letter;
@@ -173,7 +182,15 @@ export function QuizRunner({ quiz }: Props) {
             {submitted && quiz.answers[q.id] && (
                 <div className="mt-4 p-4 bg-gray-50 rounded text-sm text-gray-700">
                     <strong>Explanation:</strong>
-                    <div className="mt-1 whitespace-pre-wrap">{quiz.answers[q.id].explanation}</div>
+                    {quiz.answers[q.id].explanationHtml !== undefined ? (
+                      <div
+                        className="prose prose-sm prose-slate mt-1 max-w-none"
+                        data-quiz-explanation
+                        dangerouslySetInnerHTML={{ __html: quiz.answers[q.id].explanationHtml as string }}
+                      />
+                    ) : (
+                      <div className="mt-1 whitespace-pre-wrap">{quiz.answers[q.id].explanation}</div>
+                    )}
                 </div>
             )}
           </div>
