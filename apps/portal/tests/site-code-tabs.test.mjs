@@ -126,8 +126,8 @@ test("CodeTabs renders every file, the first language and version active, ids re
   assert.equal(renderToStaticMarkup(React.createElement(CodeTabs, { languages: [] })), "");
 });
 
-test("wiring: LLD, HLD project, HLD concept and pattern pages load their folder's code; the article page renders it", () => {
-  for (const [file, v] of [["src/app/lld/[project]/page.tsx", "project"], ["src/app/hld/[project]/page.tsx", "project"], ["src/app/hld-concepts/[concept]/page.tsx", "concept"], ["src/app/patterns/[category]/[pattern]/page.tsx", "pattern"]]) {
+test("wiring: LLD, HLD project, HLD concept, pattern and GenAI pages load their folder's code; the article page renders it", () => {
+  for (const [file, v] of [["src/app/lld/[project]/page.tsx", "project"], ["src/app/hld/[project]/page.tsx", "project"], ["src/app/hld-concepts/[concept]/page.tsx", "concept"], ["src/app/patterns/[category]/[pattern]/page.tsx", "pattern"], ["src/app/genai/lld/[project]/page.tsx", "project"], ["src/app/genai/hld/[project]/page.tsx", "project"], ["src/app/genai/concepts/[concept]/page.tsx", "concept"]]) {
     const page = read(file);
     assert.ok(page.includes(`codeFiles={loadCodeBundle(${v}.fsPath)}`), `${file} passes its folder's code`);
     assert.match(page, /import \{ loadCodeBundle \} from "@\/content\/code-files"/);
@@ -201,4 +201,67 @@ test("export: every LLD, HLD project and HLD concept page shows all of its non-e
     assert.ok(checked >= min, `only ${checked} ${route} pages checked`);
     assert.ok(withCode >= min - 10, `only ${withCode} ${route} pages have code`);
   }
+});
+
+test("wiring: GenAI LLD and HLD pages render the depth documents the registry now carries", () => {
+  const reg = read("src/content/registry.ts");
+  const lld = read("src/app/genai/lld/[project]/page.tsx");
+  const hld = read("src/app/genai/hld/[project]/page.tsx");
+  const docs = [
+    ["walkthrough", "CODE-WALKTHROUGH.md", lld, "lld"], ["rubric", "RUBRIC.md", lld, "lld"], ["pitfalls", "PITFALLS.md", lld, "lld"], ["followUps", "FOLLOW-UPS.md", lld, "lld"],
+    ["rubric", "RUBRIC.md", hld, "hld"], ["pitfalls", "PITFALLS.md", hld, "hld"], ["followUps", "FOLLOW-UPS.md", hld, "hld"],
+    ["comparison", "COMPARISON.md", hld, "hld"], ["strongAnswer", "STRONG-ANSWER.md", hld, "hld"],
+  ];
+  for (const [key, file, page, kind] of docs) {
+    assert.ok(page.includes(`key: "${key}"`), `${kind} page renders ${key}`);
+    const block = reg.slice(reg.indexOf(`href: \`/genai/${kind}/`), reg.indexOf("// ---", reg.indexOf(`href: \`/genai/${kind}/`)));
+    assert.ok(block.includes(`${key}: checkDoc(base, "${file}")`), `registry reads ${file} for genai ${kind}`);
+  }
+  assert.match(lld, /moreSections=\{depthTabs\}/);
+  assert.match(hld, /moreSections=\{depthTabs\}/);
+});
+
+test("export: GenAI LLD, HLD and concept pages show every document and code file on disk", (t) => {
+  if (!fs.existsSync(outDir)) return t.diagnostic("apps/portal/out not built; export check skipped.");
+  const base = path.resolve(portalRoot, "../..", "06-genai-systems");
+  const labels = {
+    "CODE-WALKTHROUGH.md": "Code Walkthrough", "RUBRIC.md": "📊 Scoring Rubric", "PITFALLS.md": "⚠️ Common Pitfalls",
+    "FOLLOW-UPS.md": "🔄 Follow-Up Variants", "COMPARISON.md": "🆚 Comparison with Similar Systems", "STRONG-ANSWER.md": "✅ Strong Answer Outline",
+  };
+  const count = (d, ext) => {
+    let n = 0;
+    if (!fs.existsSync(d)) return 0;
+    for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+      if (e.name.startsWith(".") || e.name === "__pycache__") continue;
+      const p = path.join(d, e.name);
+      if (e.isDirectory()) n += count(p, ext);
+      else if (e.name.endsWith(ext) && fs.readFileSync(p, "utf-8").trim()) n++;
+    }
+    return n;
+  };
+  const dirs = (d) => fs.readdirSync(d, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name);
+  let pages = 0;
+  let docsChecked = 0;
+  for (const [folder, route, hasDocs] of [["01-llm-lld-projects", "lld", true], ["02-llm-hld-projects", "hld", true], ["00-concepts", "concepts", false]]) {
+    for (const slug of dirs(path.join(base, folder))) {
+      const f = path.join(outDir, "genai", route, slug, "index.html");
+      if (!fs.existsSync(f)) continue;
+      const html = fs.readFileSync(f, "utf-8");
+      const dir = path.join(base, folder, slug);
+      const expected = count(path.join(dir, "java"), ".java") + count(path.join(dir, "python"), ".py");
+      assert.equal((html.match(/<h4 class="font-mono/g) || []).length, expected, `genai/${route}/${slug} code files`);
+      if (hasDocs) {
+        for (const [file, label] of Object.entries(labels)) {
+          const onPage = html.includes(`>${label}</h2>`);
+          const onDisk = fs.existsSync(path.join(dir, file));
+          const allowed = route === "lld" ? file !== "COMPARISON.md" && file !== "STRONG-ANSWER.md" : file !== "CODE-WALKTHROUGH.md";
+          assert.equal(onPage, onDisk && allowed, `genai/${route}/${slug}: ${label} on page=${onPage}, on disk=${onDisk}`);
+          if (onPage) docsChecked++;
+        }
+      }
+      pages++;
+    }
+  }
+  assert.ok(pages >= 40, `only ${pages} pages checked`);
+  assert.ok(docsChecked >= 100, `only ${docsChecked} documents checked`);
 });
