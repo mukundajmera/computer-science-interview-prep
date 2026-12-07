@@ -253,7 +253,10 @@ The API Gateway is a crucial architectural component in distributed systems. It 
 - [WhatsApp Messaging Case Study](../../case-studies/whatsapp-messaging/)
 - [HLD Concepts Quiz](../../quizzes/hld-concepts-quiz.md)
 - [HLD Concepts Flashcards](../../flashcards/hld-concepts.md)
-\n## Conclusion\n\nThe API Gateway is arguably the single most important architectural component in a modern, public-facing distributed system. Mastering its configuration, scaling properties, and failure modes is essential for senior backend engineers.
+
+## Conclusion
+
+The API Gateway is arguably the single most important architectural component in a modern, public-facing distributed system. Mastering its configuration, scaling properties, and failure modes is essential for senior backend engineers.
 
 ## 📊 Diagrams
 
