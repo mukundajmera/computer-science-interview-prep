@@ -18,12 +18,12 @@ While system design interviews focus on architecture, many companies also includ
 | 9. Trie | Prefix-based dictionary and suggestion indexes | [Trie](./trie/README.md) · [Pattern Pack](./14-trie/README.md) | ✅ Available |
 | 10. Union-Find | Disjoint-set connectivity and grouping | [Union-Find](./union-find/README.md) · [Pattern Pack](./17-union-find/README.md) | ✅ Available |
 | 11. Linked List | Pointer manipulation and traversal | [Linked List](./05-linked-list/README.md) | ✅ Available |
-| 12. Tree | Hierarchical data representation | Tree (no dedicated pattern folder yet; see [Problem Bank](./problem-bank/README.md)) | 🔜 Coming Soon |
+| 12. Tree | Hierarchical data representation | Tree (no lesson folder; practice problems are in the [Problem Bank](./problem-bank/README.md)) | Problem Bank only |
 | 13. Graph | Nodes and edges relationships | [Graph](./11-graphs/README.md) | ✅ Available |
 | 14. Stack | LIFO data structure and monotonic stacks | [Stack](./04-stacks/README.md) | ✅ Available |
-| 15. Hash Map | Key-value pairings for O(1) lookup | Hash Map (no dedicated pattern folder yet; see [Problem Bank](./problem-bank/README.md)) | 🔜 Coming Soon |
+| 15. Hash Map | Key-value pairings for O(1) lookup | Hash Map (no lesson folder; practice problems are in the [Problem Bank](./problem-bank/README.md)) | Problem Bank only |
 | 16. Matrix | 2D array traversal and in-place transforms | [Matrix](./16-matrices/README.md) | ✅ Available |
-| 17. Math/Geometry | Mathematical logic and shapes | Math/Geometry (no dedicated pattern folder yet; see [Problem Bank](./problem-bank/README.md)) | 🔜 Coming Soon |
+| 17. Math/Geometry | Mathematical logic and shapes | Math/Geometry (no lesson folder; practice problems are in the [Problem Bank](./problem-bank/README.md)) | Problem Bank only |
 | 18. Intervals | Sorting, merging, and scheduling overlapping ranges | [Intervals](./03-intervals/README.md) | ✅ Available |
 | 19. Prefix Sum | Precomputed cumulative sums for O(1) range queries | [Prefix Sum](./15-prefix-sum/README.md) | ✅ Available |
 
@@ -75,14 +75,14 @@ This section uses two parallel layouts. Use the numbered folders when you want t
 |--------|------|----------|
 | [problem-bank](./problem-bank/) | Canonical problem bank | Deduplicated `lc-NNNN-*` folders with Java/Python solution ladders and generated drivers |
 
-### Not yet delivered
+### Not delivered
 
-Reading-notes folders for Linked List, Stack, Matrix, Tree, Graph, Hash Map, and Math/Geometry are still 🔜 (see the pattern table above); where a numbered code-track folder already exists for the topic, use it directly.
+There are no reading-notes folders for Linked List, Stack, Matrix, Tree, Graph, Hash Map, or Math/Geometry. Where a numbered code-track folder exists for the topic, use it directly. Tree, Hash Map, and Math/Geometry have no lesson folder at all; use the Problem Bank.
 
 ## 📅 2-Week Plan
 - **Week 1 (Foundation):** Two Pointers, Sliding Window, Prefix Sum, Binary Search, Linked List, Stack, Intervals, Matrix
 - **Week 2 (Advanced):** BFS/DFS, Graph, Dynamic Programming, Greedy, Backtracking, Heap/Priority Queue, Trie, Union-Find
-- **Coming Soon (practice via [Problem Bank](./problem-bank/README.md)):** Tree, Hash Map, Math/Geometry
+- **No lesson folder (practice via [Problem Bank](./problem-bank/README.md)):** Tree, Hash Map, Math/Geometry
 
 ## 🧩 Canonical Problem Bank
 - [Problem Bank](./problem-bank/README.md) - Deduplicated canonical folders for LeetCode-aligned problems with Java/Python solution ladders and generated drivers
