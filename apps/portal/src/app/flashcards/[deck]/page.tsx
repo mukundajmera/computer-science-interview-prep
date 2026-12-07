@@ -1,5 +1,7 @@
 import { notFound } from "next/navigation";
-import { getCachedDeck, getAllDecks } from "@/content/flashcards";
+import { getCachedDeck, getCachedDecks, getAllDecks } from "@/content/flashcards";
+import { deckNav } from "@/content/deck-nav";
+import { SiblingNav } from "@/components/content/SiblingNav";
 import { renderMarkdown } from "@/content/loader";
 import { FlashcardViewer } from "./FlashcardViewer";
 
@@ -25,6 +27,8 @@ export default async function DeckPage({ params }: { params: { deck: string } })
     };
   }));
 
+  const nav = deckNav(getCachedDecks(), deckData.id);
+
   return (
     <div className="max-w-4xl mx-auto py-8 px-4 sm:px-6 lg:px-8 h-[calc(100vh-64px)] flex flex-col">
       <div className="mb-4 flex justify-between items-center">
@@ -37,6 +41,13 @@ export default async function DeckPage({ params }: { params: { deck: string } })
       <div className="flex-1 flex flex-col min-h-0">
         <FlashcardViewer deckId={deckData.id} cards={renderedCards} />
       </div>
+      <SiblingNav
+        kind="deck"
+        prev={nav.prev}
+        next={nav.next}
+        backHref="/flashcards"
+        backLabel="All decks"
+      />
     </div>
   );
 }

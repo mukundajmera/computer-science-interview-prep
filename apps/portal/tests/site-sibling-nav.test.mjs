@@ -99,3 +99,27 @@ test("the interview session route takes its links from interviewNav over the pro
   assert.ok(/interviewNav\(\s*listInterviewProblems\(\),\s*problem\.type,\s*problem\.slug\s*\)/.test(page));
   assert.ok(/<SiblingNav[\s\S]*kind="interview"[\s\S]*prev=\{nav\.prev\}[\s\S]*next=\{nav\.next\}[\s\S]*backHref="\/interview"/.test(page));
 });
+
+test("every flashcard deck links previous, next and back, in the order of the decks index", (t) => {
+  if (!fs.existsSync(outDir)) return t.diagnostic("apps/portal/out not built; export check skipped.");
+  const index = read("/flashcards");
+  const order = [];
+  for (const m of index.matchAll(/href="[^"]*\/flashcards\/([a-z0-9-]+)\/"/g)) {
+    if (!order.includes(m[1])) order.push(m[1]);
+  }
+  assert.ok(order.length >= 20, `only ${order.length} decks found on the index`);
+  order.forEach((slug, i) => {
+    const html = read(`/flashcards/${slug}`);
+    const prev = anchorByLabel(html, "Previous deck: ");
+    const next = anchorByLabel(html, "Next deck: ");
+    assert.equal(prev, i > 0 ? `/flashcards/${order[i - 1]}/` : null, `${slug} previous`);
+    assert.equal(next, i < order.length - 1 ? `/flashcards/${order[i + 1]}/` : null, `${slug} next`);
+    assert.ok(/<nav[^>]*aria-label="deck navigation"[\s\S]*?href="[^"]*\/flashcards\/"[^>]*>All decks</.test(html), `${slug} back link`);
+  });
+});
+
+test("the flashcard deck route takes its links from deckNav over the cached deck list", () => {
+  const page = fs.readFileSync(path.join(portalRoot, "src/app/flashcards/[deck]/page.tsx"), "utf-8");
+  assert.ok(/deckNav\(\s*getCachedDecks\(\),\s*deckData\.id\s*\)/.test(page));
+  assert.ok(/<SiblingNav[\s\S]*kind="deck"[\s\S]*prev=\{nav\.prev\}[\s\S]*next=\{nav\.next\}[\s\S]*backHref="\/flashcards"/.test(page));
+});
