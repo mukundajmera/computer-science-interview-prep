@@ -8,6 +8,8 @@ import {
 import { DifficultyBadge } from "@/components/content/DifficultyBadge";
 import { MarkdownRenderer } from "@/components/content/MarkdownRenderer";
 import { PrevNext } from "@/components/content/PrevNext";
+import { CodeTabs } from "@/components/content/CodeTabs";
+import type { CodeLanguage } from "@/content/code-files";
 import { Toc } from "@/components/content/Toc";
 import { MarkCompleteButton } from "@/components/progress/MarkCompleteButton";
 
@@ -20,6 +22,8 @@ interface ContentArticlePageProps {
   emptyText?: string;
   moreSections?: MarkdownSection[];
   moreTitle?: string;
+  /** Java and Python source for the page; shown in a "Code" section with tabs. */
+  codeFiles?: CodeLanguage[];
 }
 
 /**
@@ -53,6 +57,7 @@ export function ContentArticlePage({
   emptyText = "No documentation available yet.",
   moreSections = [],
   moreTitle = "More",
+  codeFiles = [],
 }: ContentArticlePageProps) {
   // One page-scoped pass: heading ids stay unique across every Markdown file the
   // article renders, and the contents list is built from the same ids.
@@ -88,6 +93,13 @@ export function ContentArticlePage({
             <div className="mt-10 border-t pt-8">
               <h2 className="mb-6 text-xl font-bold text-gray-800">{moreTitle}</h2>
               <MarkdownSectionList sections={outline.moreSections} />
+            </div>
+          ) : null}
+
+          {codeFiles.length > 0 ? (
+            <div className="mt-10 border-t pt-8" id="code">
+              <h2 className="mb-6 text-xl font-bold text-gray-800">Code</h2>
+              <CodeTabs languages={codeFiles} idPrefix="code" />
             </div>
           ) : null}
 

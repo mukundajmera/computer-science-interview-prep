@@ -23,6 +23,9 @@ const appPathRoutesManifestPath = path.join(
 const basePath = normalizeBasePath(
   process.env.BASE_PATH ?? process.env.GITHUB_PAGES_BASE_PATH ?? DEFAULT_GITHUB_PAGES_BASE_PATH
 );
+/** Inline Next.js flight-data scripts. They repeat page text as JSON strings, so source code shown on a
+ *  page (a Java string holding "<a href='x'>") looks like a link there. Real anchors are in the HTML. */
+const flightScriptPattern = /<script>self\.__next_f\.push[\s\S]*?<\/script>/g;
 const attributeUrlPattern = /\b(?:href|src)=\\?["']([^"'\\]+)\\?["']/g;
 
 const representativePages = [
@@ -186,7 +189,7 @@ export function validateInternalLinks(rootDir = outDir) {
     const relativeFile = path.relative(rootDir, filePath).split(path.sep).join("/");
     if (relativeFile.startsWith("404/") || relativeFile.startsWith("pagefind/")) continue;
 
-    const html = fs.readFileSync(filePath, "utf-8");
+    const html = fs.readFileSync(filePath, "utf-8").replace(flightScriptPattern, "");
     for (const match of html.matchAll(attributeUrlPattern)) {
       const href = match[1];
       if (/^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i.test(href)) continue;

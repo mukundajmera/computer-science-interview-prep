@@ -348,3 +348,21 @@ test("static export checks pass a clean fixture", async () => {
     }
   }
 });
+
+test("static export link check ignores link-like text inside flight data but still checks real anchors", async () => {
+  const outputRoot = fs.mkdtempSync(path.join(os.tmpdir(), "portal-flight-links-test-"));
+  const flight =
+    "<script>self.__next_f.push([1,\"\\u003ca href='not_http://bad.com'\\u003eBad\\u003c/a\\u003e\"])</script>";
+  fs.writeFileSync(path.join(outputRoot, "index.html"), `<!doctype html>${flight}<p>ok</p>`);
+  const exportCheckPath = path.join(portalRoot, "scripts/check-static-export.mjs");
+  const { validateInternalLinks } = await import(
+    `${pathToFileURL(exportCheckPath).href}?flight-links-fixture-test`
+  );
+  assert.doesNotThrow(() => validateInternalLinks(outputRoot));
+
+  fs.writeFileSync(
+    path.join(outputRoot, "index.html"),
+    `<!doctype html>${flight}<a href="/no-such-page/">x</a>${flight}`
+  );
+  assert.throws(() => validateInternalLinks(outputRoot), /Broken static export links:\nindex\.html -> \/no-such-page\//);
+});
