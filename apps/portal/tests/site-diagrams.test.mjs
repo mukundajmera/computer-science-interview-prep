@@ -82,7 +82,7 @@ test("diagramId and diagramTitle are stable and readable", () => {
   assert.notEqual(dp.diagramId("a/x-y.mmd"), dp.diagramId("a/x/y.mmd") + "z");
   assert.equal(dp.diagramTitle("x/gpu-cluster_topology.mmd"), "GPU Cluster Topology");
   assert.equal(dp.diagramTitle("x/arch.mmd"), "Arch");
-  assert.equal(dp.diagramTitle("x/_flow__a_.mmd"), "Flow A");
+  assert.equal(dp.diagramTitle("x/_flow__rag_.mmd"), "Flow RAG");
   for (const [file, title] of [
     ["rag-flow", "RAG Flow"], ["llm-eval-metrics", "LLM Eval Metrics"], ["kv-cache-paged", "KV Cache Paged"],
     ["lora-serve", "LoRA Serve"], ["oauth-pkce-exchange", "OAuth PKCE Exchange"], ["tls-tcp-vs-quic-handshake", "TLS TCP vs QUIC Handshake"],
