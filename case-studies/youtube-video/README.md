@@ -461,7 +461,7 @@ graph TD
 
 - [Vitess: YouTube's Database Scaling Story](https://vitess.io/docs/19.0/overview/)
 - [Deep Neural Networks for YouTube Recommendations](https://research.google/pubs/pub45530/)
-- [YouTube's Road to HTML5](https://youtube-eng.googleblog.com/2015/01/youtube-now-defaults-to-html5-video.html)
+- [YouTube now defaults to HTML5 video (Wayback Machine copy of the YouTube Engineering blog post)](https://web.archive.org/web/20180910204225/https://youtube-eng.googleblog.com/2015/01/youtube-now-defaults-to-html5_27.html)
 - [Content ID How It Works](https://support.google.com/youtube/answer/2797370)
 - [Argos: Video Coding Units at YouTube](https://blog.youtube/inside-youtube/new-era-video-infrastructure/)
 - [YouTube BGP Hijack Case Study](https://www.ripe.net/publications/news/industry-developments/youtube-hijacking-a-ripe-ncc-ris-case-study/)

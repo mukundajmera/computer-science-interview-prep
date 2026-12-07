@@ -469,9 +469,7 @@ graph TD
 
 ## 📚 Sources
 
-- [Spotify's Event Delivery System](https://engineering.atspotify.com/2020/03/02/how-we-improved-developer-productivity-for-our-devops-teams/)
-- [Discover Weekly: How Spotify Knows What You Want](https://engineering.atspotify.com/2015/09/08/discover-weekly-how-spotify-is-using-deep-learning-to-recommend-music/)
-- [Scaling Spotify's Backend](https://www.infoq.com/presentations/spotify-backend/)
+- [Spotify's Event Delivery: Life in the Cloud](https://engineering.atspotify.com/2019/11/spotifys-event-delivery-life-in-the-cloud)
+- [What made Discover Weekly one of our most successful feature launches to date?](https://engineering.atspotify.com/2015/11/what-made-discover-weekly-one-of-our-most-successful-feature-launches-to-date)
+- [Backend infrastructure at Spotify](https://engineering.atspotify.com/2013/03/backend-infrastructure-at-spotify)
 - [How Spotify Migrated to Google Cloud](https://cloud.google.com/customers/spotify)
-- [Reliability at Spotify](https://engineering.atspotify.com/2023/04/how-we-think-about-reliability-at-spotify/)
-- [System Design at Spotify](https://engineering.atspotify.com/2021/08/system-design-at-spotify/)

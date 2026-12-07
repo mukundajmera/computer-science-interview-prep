@@ -76,7 +76,7 @@ Client 1: Receives notification
 
 ### Consistency Guarantees and Allowed Stale Reads
 
-ZooKeeper does **not** provide strict linearizability for all operations. According to the [Apache ZooKeeper documentation](https://zookeeper.apache.org/doc/current/zookeeperProgrammers.html#ch_zkGuarantees), it provides two core guarantees:
+ZooKeeper does **not** provide strict linearizability for all operations. According to the [Apache ZooKeeper documentation](https://zookeeper.apache.org/doc/current/developer/programmers-guide/consistency-guarantees/), it provides two core guarantees:
 1. **Sequential Consistency**: Updates from a client will be applied in the order that they were sent.
 2. **Single System Image**: A client will see the same view of the service regardless of the server it connects to.
 
