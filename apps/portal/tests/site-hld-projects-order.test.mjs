@@ -71,8 +71,9 @@ test("the HLD order names every HLD project folder once", () => {
   const all = fs
     .readdirSync(base, { withFileTypes: true })
     .filter((e) => e.isDirectory() && !e.name.startsWith("__"))
-    .map((e) => e.name);
-  assert.equal(all.length, 54);
+    .map((e) => e.name)
+    .filter((n) => n !== "tools"); // helper scripts, not a lesson: the registry skips it
+  assert.equal(all.length, 53);
   assert.deepEqual([...ORDER].sort(), all.sort());
 });
 
@@ -90,7 +91,6 @@ test("every rule holds in the order, and no rule asks for a higher level first",
 const PINNED_SITE_ORDER = [
   "pastebin",
   "search-autocomplete",
-  "tools",
   "url-shortener",
   "ad-click-aggregator",
   "api-gateway",

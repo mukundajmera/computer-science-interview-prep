@@ -103,7 +103,9 @@ test("GenAI, coding and case-study pages have an explicit level, and no key is s
       (name) => name !== "problem-bank" && name !== "collections"
     )
   );
-  assert.deepEqual(Object.keys(levels.CASE_STUDY_LEVELS).sort(), projectFolders("case-studies", false));
+  assert.deepEqual(Object.keys(levels.CASE_STUDY_LEVELS).sort(),
+    projectFolders("case-studies", false).filter((name) => name !== "diagrams")
+  );
   for (const map of [
     levels.GENAI_CONCEPT_LEVELS,
     levels.GENAI_LLD_LEVELS,
@@ -134,7 +136,7 @@ test("the snapshot pins every level in every table", () => {
     "theory",
   ]);
   const total = Object.values(snapshot).reduce((n, table) => n + Object.keys(table).length, 0);
-  assert.equal(total, 61 + 53 + 77 + 23 + 64 + 20 + 17 + 16 + 27 + 19);
+  assert.equal(total, 61 + 53 + 77 + 23 + 64 + 20 + 17 + 16 + 27 + 18);
   assert.deepEqual(levels.LLD_PROJECT_LEVELS, snapshot.lld);
   assert.deepEqual(levels.HLD_PROJECT_LEVELS, snapshot.hld);
   assert.deepEqual(levels.THEORY_LEVELS, snapshot.theory);

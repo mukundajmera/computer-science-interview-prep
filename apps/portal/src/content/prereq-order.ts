@@ -419,8 +419,8 @@ export const LLD_PROJECT_ORDER: readonly string[] = [
  * to F12 F14 to F17, 04 F09). The other findings (01 F09, 02 F08, 03 F13, 05 F02,
  * 06 F10, 07 F13) ask for level and prerequisite order without naming pages, or
  * only for level order, which the level order already gives. Everything without
- * a rule keeps folder-name order. "tools" is not a project; it is removed from
- * the registry by a later fix, and sits where its default level puts it.
+ * a rule keeps folder-name order. The non-project "tools" folder is
+ * not in the registry (registry.ts skips folders with no problem or design).
  */
 export const HLD_PROJECT_ORDER: readonly string[] = [
   "ad-click-aggregator",
@@ -470,7 +470,6 @@ export const HLD_PROJECT_ORDER: readonly string[] = [
   "social-post-search",
   "stock-exchange-matching-engine",
   "ticketing-platform",
-  "tools",
   "typeahead-autocomplete",
   "unique-id-generator",
   "url-shortener",

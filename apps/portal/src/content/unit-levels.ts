@@ -400,7 +400,6 @@ export const CASE_STUDY_LEVELS: Readonly<Record<string, Difficulty>> = {
   "airbnb-search": "advanced",
   "amazon-orders": "advanced",
   "chatgpt-inference": "advanced",
-  diagrams: "advanced",
   "discord-messaging-storage": "advanced",
   "github-copilot": "advanced",
   "google-spanner-truetime": "advanced",

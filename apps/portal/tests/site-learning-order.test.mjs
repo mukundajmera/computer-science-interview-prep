@@ -145,14 +145,10 @@ function routeLevels() {
   add("/genai/hld", levels.GENAI_HLD_LEVELS);
   add("/coding", levels.CODING_TOPIC_LEVELS);
   add("/case-studies", levels.CASE_STUDY_LEVELS);
-  // Folders the registry lists although they are not lessons (fix-plan step 8
-  // removes them). They fall back to "intermediate" or keep today's level.
-  map.set("/hld/tools/", "intermediate");
   return map;
 }
 
-// A page without a content id prints no previous/next block at all.
-const NO_BACK_LINK = new Set(["/case-studies/diagrams/", "/hld/tools/"]);
+const NO_BACK_LINK = new Set();
 
 function neighbors(html) {
   const found = { prev: null, next: null };

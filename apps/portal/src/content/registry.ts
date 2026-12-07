@@ -165,6 +165,8 @@ export function buildRegistry(): ContentRegistry {
     const base = `04-hld-projects/${proj}`;
     const problem = checkDoc(base, "PROBLEM.md");
     const design = checkDoc(base, "DESIGN.md");
+    // A folder with no problem and no design is tooling (04-hld-projects/tools), not a lesson.
+    if (!problem && !design) continue;
     const approach = checkDoc(base, "APPROACH.md");
     const rubric = checkDoc(base, "RUBRIC.md");
     const pitfalls = checkDoc(base, "PITFALLS.md");
@@ -291,6 +293,8 @@ export function buildRegistry(): ContentRegistry {
   for (const study of listDirs("case-studies")) {
     const base = `case-studies/${study}`;
     const readme = `${base}/README.md`;
+    // A folder without a README is an asset folder (case-studies/diagrams), not a case study.
+    if (!fileExists(readme)) continue;
     if (isBlockedBySourceProvenance(readme)) continue;
     caseStudies.push({
       id: `case-study-${study}`,
