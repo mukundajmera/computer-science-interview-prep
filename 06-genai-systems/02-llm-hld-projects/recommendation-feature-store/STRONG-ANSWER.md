@@ -12,8 +12,6 @@ The candidate draws the Feature Store in the center of the board. They explain: 
 ## Justifying the Tech Stack
 "For retrieval, I chose Milvus over Elasticsearch because we are relying on dense embeddings, not keyword match. For the online feature store, I chose Redis Cluster because we need sub-millisecond point lookups for 1000 items simultaneously. For ranking, we deploy DLRM on NVIDIA T4 GPUs using Triton Inference Server because CPU inference would blow our latency budget. For the LLM, we don't use a massive foundational model; we use a small, fine-tuned cross-encoder."
 
-## Closing with MLOps and Evaluation
-
 
 ## Extended Technical Analysis
 

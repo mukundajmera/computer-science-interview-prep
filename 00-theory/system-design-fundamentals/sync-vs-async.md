@@ -165,8 +165,6 @@ sequenceDiagram
 4. **Client Response**: The user sees "Order processing" on the UI within 50ms.
 5. **Background Processing**: A worker thread pulls the order from the queue and spends 5 seconds processing the payment.
 
-### Synchronous - Request-Response
-
 ### Hybrid - Common Pattern
 
 ```text
