@@ -56,13 +56,15 @@ const links = (html) => [...html.matchAll(/<a [^>]*href="([^"]+)"[^>]*>([\s\S]*?
 test("each By Section card links to its section route", () => {
   stub.completed = {};
   const html = render();
-  const section = html.slice(html.indexOf("By Section"), html.indexOf("Recent Activity"));
+  const section = html.slice(html.indexOf("By Section"), html.indexOf("Tracked separately"));
   const found = links(section);
   for (const label of ["Theory", "Coding Patterns"]) {
     const s = PORTAL_SECTIONS.find((x) => x.label === label);
     assert.ok(found.some(([href, text]) => href === s.href && text.includes(label)), `${label} card links to ${s.href}`);
   }
   assert.equal(found.length, 2, "only sections that have content get a card");
+  const note = html.slice(html.indexOf("Tracked separately"), html.indexOf("Recent Activity"));
+  assert.deepEqual(links(note), [["/interview", "Interview Mode"], ["/quizzes", "Quizzes"], ["/flashcards", "Flashcards"]]);
 });
 
 test("the empty state links to Start here and the learning paths", () => {
