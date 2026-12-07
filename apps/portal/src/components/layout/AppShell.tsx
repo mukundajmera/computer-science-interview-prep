@@ -51,7 +51,7 @@ export function AppShell({
           <SectionNav sections={sections} />
         </aside>
 
-        <main className="min-w-0 flex-1 overflow-x-clip px-4 sm:px-6 py-4">
+        <main id="main-content" tabIndex={-1} className="min-w-0 flex-1 focus:outline-none overflow-x-clip px-4 sm:px-6 py-4">
           <Breadcrumb routeHrefs={routeHrefs} />
           <div className="mt-4 prose-table:block prose-table:overflow-x-auto sm:prose-pre:max-w-none prose-pre:max-w-[calc(100vw-2rem)]">
             {children}

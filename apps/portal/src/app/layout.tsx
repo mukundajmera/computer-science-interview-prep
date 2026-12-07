@@ -65,10 +65,6 @@ export default function RootLayout({
         >
           Skip to main content
         </a>
-        {/* AppShell owns the <main> element; give it the skip-link target id */}
-        <Script id="main-content-landmark" strategy="afterInteractive">
-          {`document.querySelector("main")?.setAttribute("id", "main-content");`}
-        </Script>
         {/* Set the theme class before first paint to avoid a theme flash */}
         <Script id="theme-init" strategy="beforeInteractive">
           {`(function(){try{var t=window.localStorage.getItem("sdp-theme");if(t==="dark"||(t!=="light"&&window.matchMedia("(prefers-color-scheme: dark)").matches)){document.documentElement.classList.add("dark");}}catch(e){}})()`}
