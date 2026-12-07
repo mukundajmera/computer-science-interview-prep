@@ -5,14 +5,6 @@ Complete high-level design for a scalable multi-channel notification service.
 ---
 
 
-## Requirements and Constraints
-
-### Functional Requirements
-- Core user flow for Notification Service.
-
-### Non-Functional Requirements
-- High availability, low latency, fault tolerance.
-
 ## Back-of-envelope Estimation
 
 ### Traffic

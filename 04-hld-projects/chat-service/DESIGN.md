@@ -1,14 +1,6 @@
 # Chat/Messaging Service - Design
 
 
-## Requirements and Constraints
-
-### Functional Requirements
-- Core user flow for Chat/Messaging Service.
-
-### Non-Functional Requirements
-- High availability, low latency, fault tolerance.
-
 ## Back-of-envelope Estimation
 
 ### Traffic

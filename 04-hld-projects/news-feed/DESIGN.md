@@ -5,14 +5,6 @@ Complete high-level design for a scalable social media news feed system.
 ---
 
 
-## Requirements and Constraints
-
-### Functional Requirements
-- Core user flow for News Feed System.
-
-### Non-Functional Requirements
-- High availability, low latency, fault tolerance.
-
 ## Back-of-envelope Estimation
 
 ### Traffic
