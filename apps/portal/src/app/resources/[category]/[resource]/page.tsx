@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { MarkdownRenderer } from "@/components/content/MarkdownRenderer";
 import { loadFile } from "@/content/loader";
@@ -11,6 +12,9 @@ import {
   getResourceEntryAllowedRoots,
   listResourceEntries,
 } from "@/content/resources";
+import { pageMetadata } from "@/lib/page-metadata";
+import { resourceDetailMeta } from "@/lib/route-titles";
+import { getResourceCategory } from "@/content/resources";
 
 interface Props {
   params: {
@@ -25,6 +29,14 @@ export function generateStaticParams() {
     resource: entry.markdownFile.split("/").pop()?.replace(/\.md$/, "") ?? "",
   }));
 }
+
+export function generateMetadata({ params }: Props): Metadata {
+  const entry = getResourceEntry(params.category, params.resource);
+  if (!entry) return {};
+  const category = getResourceCategory(entry.categorySlug);
+  return pageMetadata(entry.href, resourceDetailMeta(entry.title, category?.label ?? "Resource"));
+}
+
 
 export default async function ResourceDetailPage({ params }: Props) {
   const entry = getResourceEntry(params.category, params.resource);

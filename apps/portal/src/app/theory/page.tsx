@@ -3,6 +3,9 @@ import { ContentList } from "@/components/content/ContentList";
 import { ContentSection } from "@/components/content/ContentSection";
 import { PageHeader } from "@/components/content/PageHeader";
 import { slugToTitle } from "@/lib/utils";
+import { hubMetadata } from "@/lib/page-metadata";
+
+export const metadata = hubMetadata("/theory");
 
 export default function TheoryPage() {
   const { theory } = buildRegistry();

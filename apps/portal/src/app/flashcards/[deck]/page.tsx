@@ -1,14 +1,24 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getCachedDeck, getCachedDecks, getAllDecks } from "@/content/flashcards";
 import { deckNav } from "@/content/deck-nav";
 import { SiblingNav } from "@/components/content/SiblingNav";
 import { renderMarkdown } from "@/content/loader";
 import { FlashcardViewer } from "./FlashcardViewer";
+import { pageMetadata } from "@/lib/page-metadata";
+import { flashcardDeckMeta } from "@/lib/route-titles";
 
 export async function generateStaticParams() {
   const decks = getAllDecks();
   return decks.map(deck => ({ deck: deck.id }));
 }
+
+export function generateMetadata({ params }: { params: { deck: string } }): Metadata {
+  const deck = getCachedDeck(params.deck);
+  if (!deck) return {};
+  return pageMetadata(`/flashcards/${params.deck}`, flashcardDeckMeta(deck.title));
+}
+
 
 export default async function DeckPage({ params }: { params: { deck: string } }) {
   const deckData = getCachedDeck(params.deck);

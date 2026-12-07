@@ -2,6 +2,9 @@ import { ContentList } from "@/components/content/ContentList";
 import { ContentSection } from "@/components/content/ContentSection";
 import { PageHeader } from "@/components/content/PageHeader";
 import { listQuizEntries } from "@/content/quizzes";
+import { hubMetadata } from "@/lib/page-metadata";
+
+export const metadata = hubMetadata("/quizzes");
 
 export default function QuizzesPage() {
   const quizzes = listQuizEntries();

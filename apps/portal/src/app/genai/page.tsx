@@ -4,6 +4,9 @@ import { ContentSection } from "@/components/content/ContentSection";
 import { firstLesson } from "@/lib/hub-nav";
 import Link from "next/link";
 import { PageHeader } from "@/components/content/PageHeader";
+import { hubMetadata } from "@/lib/page-metadata";
+
+export const metadata = hubMetadata("/genai");
 
 export default function GenAIPage() {
   const { genaiConcepts, genaiLLD, genaiHLD } = buildRegistry();

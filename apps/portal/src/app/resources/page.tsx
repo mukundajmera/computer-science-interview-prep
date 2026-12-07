@@ -2,6 +2,9 @@ import { ContentList } from "@/components/content/ContentList";
 import { ContentSection } from "@/components/content/ContentSection";
 import { PageHeader } from "@/components/content/PageHeader";
 import { listResourceCategories, listResourceEntries } from "@/content/resources";
+import { hubMetadata } from "@/lib/page-metadata";
+
+export const metadata = hubMetadata("/resources");
 
 export default function ResourcesPage() {
   const categories = listResourceCategories();

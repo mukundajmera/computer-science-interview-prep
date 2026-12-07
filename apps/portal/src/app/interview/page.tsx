@@ -5,6 +5,7 @@ import { ContentSection } from "@/components/content/ContentSection";
 import { PageHeader } from "@/components/content/PageHeader";
 import { listInterviewProblems } from "@/content/interviews";
 import { InterviewSetup, type InterviewItem } from "@/components/interview/interview-setup";
+import { hubMetadata } from "@/lib/page-metadata";
 
 const TYPE_LABELS: Record<InterviewType, string> = {
   lld: "LLD",
@@ -23,6 +24,8 @@ const TYPE_EMOJI: Record<InterviewType, string> = {
   "salary-negotiation": "💼",
   coding: "🔁",
 };
+
+export const metadata = hubMetadata("/interview");
 
 export default function InterviewPage() {
   const interviewItems: InterviewItem[] = listInterviewProblems().map((problem) => ({

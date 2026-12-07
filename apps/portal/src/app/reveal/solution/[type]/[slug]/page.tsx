@@ -1,9 +1,12 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { MarkdownRenderer } from "@/components/content/MarkdownRenderer";
 import { listInterviewProblems } from "@/content/interviews";
 import { renderStaticRevealMarkdown } from "@/content/static-reveal";
 import { solutionNav } from "@/content/reveal-nav";
 import { SiblingNav } from "@/components/content/SiblingNav";
+import { pageMetadata } from "@/lib/page-metadata";
+import { solutionRevealMeta } from "@/lib/route-titles";
 
 interface Props {
   params: { type: string; slug: string };
@@ -15,6 +18,13 @@ export function generateStaticParams() {
     slug: problem.slug,
   }));
 }
+
+export function generateMetadata({ params }: Props): Metadata {
+  const problem = listInterviewProblems().find((p) => p.type === params.type && p.slug === params.slug);
+  if (!problem) return {};
+  return pageMetadata(`/reveal/solution/${params.type}/${params.slug}`, solutionRevealMeta(problem.title, problem.type));
+}
+
 
 export default async function StaticSolutionRevealPage({ params }: Props) {
   const problem = listInterviewProblems().find(
