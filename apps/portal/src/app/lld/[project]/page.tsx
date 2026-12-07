@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import type { LLDProject } from "@/content/types";
 import { buildRegistry } from "@/content/registry";
 import { loadMarkdownSections } from "@/content/markdown-sections";
+import { loadCodeBundle } from "@/content/code-files";
 import { ContentArticlePage } from "@/components/content/ContentArticlePage";
 import {
   articleDescriptionFromMarkdown,
@@ -60,6 +61,7 @@ export default async function LLDProjectPage({ params }: Props) {
     { key: "rubric", label: "📊 Scoring Rubric" },
     { key: "pitfalls", label: "⚠️ Common Pitfalls" },
     { key: "followUps", label: "🔄 Follow-Up Variants" },
+    { key: "strongAnswer", label: "⭐ Strong Answer" },
   ] as const;
   const depthTabs = await loadMarkdownSections(
     project.docs,
@@ -74,6 +76,7 @@ export default async function LLDProjectPage({ params }: Props) {
       contentId={project.id}
       sections={tabs}
       moreSections={depthTabs}
+      codeFiles={loadCodeBundle(project.fsPath)}
     />
   );
 }

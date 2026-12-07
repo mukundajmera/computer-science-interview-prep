@@ -1,0 +1,164 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import test from "node:test";
+import { createRequire } from "node:module";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import ts from "typescript";
+
+const portalRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const dir = fs.mkdtempSync(path.join(portalRoot, ".tmp-codetabs-"));
+const repo = fs.mkdtempSync(path.join(os.tmpdir(), "portal-coderepo-"));
+test.after(() => {
+  fs.rmSync(dir, { recursive: true, force: true });
+  fs.rmSync(repo, { recursive: true, force: true });
+});
+const require = createRequire(path.join(portalRoot, "package.json"));
+const React = require("react");
+const { renderToStaticMarkup } = require("react-dom/server");
+const read = (rel) => fs.readFileSync(path.join(portalRoot, rel), "utf-8");
+const compile = (src) =>
+  ts.transpileModule(src, {
+    compilerOptions: { module: ts.ModuleKind.ES2022, target: ts.ScriptTarget.ES2022, jsx: ts.JsxEmit.ReactJSX },
+  }).outputText;
+
+// Stubs for the two modules code-files.ts imports: a temp repo root, and a blocked-path list.
+fs.writeFileSync(
+  path.join(dir, "safe-content.mjs"),
+  `import fs from "fs"; import path from "path";
+export const REPO_ROOT = ${JSON.stringify(repo)};
+export function resolveRepoDirectoryPath(rel) { const p = path.join(REPO_ROOT, rel); return fs.existsSync(p) && fs.statSync(p).isDirectory() ? p : null; }\n`
+);
+fs.writeFileSync(
+  path.join(dir, "source-provenance.mjs"),
+  `export const blocked = new Set(); export function isBlockedBySourceProvenance(p) { return blocked.has(p); }\n`
+);
+fs.writeFileSync(
+  path.join(dir, "code-files.mjs"),
+  compile(read("src/content/code-files.ts")).replace('"./safe-content"', '"./safe-content.mjs"').replace('"./source-provenance"', '"./source-provenance.mjs"')
+);
+fs.writeFileSync(path.join(dir, "code-tabs.mjs"), compile(read("src/components/content/CodeTabs.tsx")).replace(/^import type.*$/m, ""));
+const code = await import(pathToFileURL(path.join(dir, "code-files.mjs")).href);
+const prov = await import(pathToFileURL(path.join(dir, "source-provenance.mjs")).href);
+const { CodeTabs } = await import(pathToFileURL(path.join(dir, "code-tabs.mjs")).href);
+
+test("groupLabel turns folder names into tab labels", () => {
+  assert.equal(code.groupLabel("v1-basic"), "v1 basic");
+  assert.equal(code.groupLabel("v3-optimized"), "v3 optimized");
+  assert.equal(code.groupLabel("v2_extended"), "v2 extended");
+  assert.equal(code.groupLabel("tests"), "Tests");
+  assert.equal(code.groupLabel("models"), "models");
+});
+
+test("groupCodeFiles orders versions numerically, then others, then tests, and drops empty files", () => {
+  const files = [
+    { path: "tests/v1_basic/AT.java", code: "t" },
+    { path: "v10-x/A.java", code: "a" },
+    { path: "v2-extended/B.java", code: "b" },
+    { path: "v1-basic/models/M.java", code: "m" },
+    { path: "v1-basic/A.java", code: "a" },
+    { path: "v1-basic/__init__.py", code: "  \n" },
+    { path: "common/C.java", code: "c" },
+    { path: "Top.java", code: "x" },
+  ];
+  const groups = code.groupCodeFiles(files);
+  assert.deepEqual(groups.map((g) => g.id), ["v1-basic", "v2-extended", "v10-x", "common", "source", "tests"]);
+  assert.equal(groups[4].label, "Source");
+  assert.deepEqual(groups[0].files.map((f) => f.name), ["A.java", "models/M.java"]);
+  assert.deepEqual(groups[5].files.map((f) => f.name), ["v1_basic/AT.java"]);
+  assert.deepEqual(code.groupCodeFiles([{ path: "v1-basic/__init__.py", code: "" }]), []);
+});
+
+test("loadCodeBundle reads java and python, skips caches, other extensions, dot files and blocked paths", () => {
+  const w = (rel, text) => {
+    fs.mkdirSync(path.dirname(path.join(repo, rel)), { recursive: true });
+    fs.writeFileSync(path.join(repo, rel), text);
+  };
+  w("p/java/v1-basic/A.java", "class A {}");
+  w("p/java/v1-basic/notes.txt", "no");
+  w("p/java/tests/v1_basic/ATest.java", "class ATest {}");
+  w("p/java/v1-basic/Secret.java", "class Secret {}");
+  w("p/python/v1-basic/a.py", "x = 1");
+  w("p/python/v1-basic/__pycache__/a.cpython.py", "junk");
+  w("p/python/v1-basic/.hidden.py", "junk");
+  w("p/python/v1-basic/__init__.py", "");
+  w("q/java/v1-basic/Only.java", "class Only {}");
+  w("empty/readme.md", "x");
+  w("r/java/v1-basic/E.java", "");
+  w("r/python/v1-basic/a.py", "y = 2");
+  prov.blocked.add("p/java/v1-basic/Secret.java");
+  const p = code.loadCodeBundle("p");
+  assert.deepEqual(p.map((l) => [l.id, l.label]), [["java", "Java"], ["python", "Python"]]);
+  assert.deepEqual(p[0].groups.map((g) => [g.id, g.files.map((f) => f.name)]), [
+    ["v1-basic", ["A.java"]],
+    ["tests", ["v1_basic/ATest.java"]],
+  ]);
+  assert.equal(p[0].groups[0].files[0].code, "class A {}");
+  assert.deepEqual(p[1].groups.map((g) => [g.id, g.files.map((f) => f.name)]), [["v1-basic", ["a.py"]]]);
+  assert.deepEqual(code.loadCodeBundle("q").map((l) => l.id), ["java"]);
+  assert.deepEqual(code.loadCodeBundle("r").map((l) => l.id), ["python"], "a language of only empty files is left out");
+  assert.deepEqual(code.loadCodeBundle("empty"), []);
+  assert.deepEqual(code.loadCodeBundle("missing"), []);
+});
+
+test("CodeTabs renders every file, the first language and version active, ids resolvable", () => {
+  const languages = [
+    { id: "java", label: "Java", groups: [
+      { id: "v1-basic", label: "v1 basic", files: [{ name: "A.java", code: "class <A> {}" }] },
+      { id: "tests", label: "Tests", files: [{ name: "T.java", code: "t" }] },
+    ] },
+    { id: "python", label: "Python", groups: [{ id: "v1-basic", label: "v1 basic", files: [{ name: "a.py", code: "x = 1" }] }] },
+  ];
+  const html = renderToStaticMarkup(React.createElement(CodeTabs, { languages }));
+  assert.equal((html.match(/role="tab"[^>]*>/g) || []).length, 5, "2 language tabs + 3 version tabs");
+  assert.equal((html.match(/<pre/g) || []).length, 3);
+  assert.ok(html.includes("class &lt;A&gt; {}"), "code is escaped");
+  const hiddenPanels = (html.match(/role="tabpanel"[^>]*hidden/g) || []).length;
+  assert.equal(hiddenPanels, 2, "the python panel and the java tests panel are hidden");
+  const ids = [...html.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]);
+  assert.equal(new Set(ids).size, ids.length, "ids are unique");
+  for (const m of html.matchAll(/aria-controls="([^"]+)"/g)) assert.ok(ids.includes(m[1]), `${m[1]} exists`);
+  assert.deepEqual(
+    [...html.matchAll(/role="tab"[^>]*aria-selected="(true|false)"/g)].map((m) => m[1]),
+    ["true", "false", "true", "false", "true"]
+  );
+  assert.equal(renderToStaticMarkup(React.createElement(CodeTabs, { languages: [] })), "");
+});
+
+test("wiring: the LLD page loads its folder's code and the strong answer; the article page renders it", () => {
+  const page = read("src/app/lld/[project]/page.tsx");
+  assert.match(page, /codeFiles=\{loadCodeBundle\(project\.fsPath\)\}/);
+  assert.match(page, /key: "strongAnswer"/);
+  const article = read("src/components/content/ContentArticlePage.tsx");
+  assert.match(article, /codeFiles\.length > 0[\s\S]*<CodeTabs languages=\{codeFiles\}/);
+});
+
+const outDir = path.join(portalRoot, "out");
+test("export: every LLD project page shows all of its non-empty Java and Python files", (t) => {
+  if (!fs.existsSync(outDir)) return t.diagnostic("apps/portal/out not built; export check skipped.");
+  const root = path.resolve(portalRoot, "../..", "02-lld-projects");
+  let checked = 0;
+  const count = (d, ext) => {
+    let n = 0;
+    if (!fs.existsSync(d)) return 0;
+    for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+      if (e.name.startsWith(".") || e.name === "__pycache__") continue;
+      const p = path.join(d, e.name);
+      if (e.isDirectory()) n += count(p, ext);
+      else if (e.name.endsWith(ext) && fs.readFileSync(p, "utf-8").trim()) n++;
+    }
+    return n;
+  };
+  for (const slug of fs.readdirSync(root, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name)) {
+    const f = path.join(outDir, "lld", slug, "index.html");
+    if (!fs.existsSync(f)) continue;
+    const html = fs.readFileSync(f, "utf-8");
+    const expected = count(path.join(root, slug, "java"), ".java") + count(path.join(root, slug, "python"), ".py");
+    const shown = (html.match(/<h4 class="font-mono/g) || []).length;
+    assert.equal(shown, expected, `${slug}: ${shown} files shown, ${expected} on disk`);
+    if (expected > 0) assert.ok(html.includes('<h2 class="mb-6 text-xl font-bold text-gray-800">Code</h2>'), `${slug} Code heading`);
+    checked++;
+  }
+  assert.ok(checked >= 50, `only ${checked} LLD pages checked`);
+});
