@@ -12,7 +12,20 @@ const read = (...p) => fs.readFileSync(path.join(repoRoot, ...p), "utf-8");
 test("distributed-object-storage APPROACH.md has no authoring-process note", () => {
   const s = read("04-hld-projects", "distributed-object-storage", "APPROACH.md");
   assert.equal(/Let's recalculate|\(Wait,/.test(s), false);
-  assert.match(s, /Using the provided numbers:/);
+  assert.match(s, /Using these numbers:/);
+});
+
+test("distributed-object-storage states one object count: 0.68B objects, about 147 MB average, no 2.12B or 47 MB", () => {
+  const dir = ["04-hld-projects", "distributed-object-storage"];
+  const approach = read(...dir, "APPROACH.md");
+  assert.equal(/2\.12\\text\{B\}|2\.12\s*B/.test(approach), false, "2.12B object count");
+  assert.equal(/(?<![0-9])47\\text\{ MB\}|59\.3/.test(approach), false, "47 MB median / 59.3 MB mean");
+  assert.match(approach, /fixes \$0\.68\\text\{B\}\$ objects for \$100\\text\{ PB\}\$, an average of about \$147\\text\{ MB\}\$/);
+  assert.match(approach, /680\\text\{ GB\}/);
+  for (const f of ["PROBLEM.md", "RUBRIC.md", "STRONG-ANSWER.md"]) {
+    assert.match(read(...dir, f), /0\.68/, f);
+    assert.equal(/2\.12/.test(read(...dir, f)), false, f);
+  }
 });
 
 test("google-maps requirements are plain bullets, not unchecked task boxes", () => {
