@@ -126,8 +126,8 @@ test("CodeTabs renders every file, the first language and version active, ids re
   assert.equal(renderToStaticMarkup(React.createElement(CodeTabs, { languages: [] })), "");
 });
 
-test("wiring: LLD, HLD project and HLD concept pages load their folder's code; the article page renders it", () => {
-  for (const [file, v] of [["src/app/lld/[project]/page.tsx", "project"], ["src/app/hld/[project]/page.tsx", "project"], ["src/app/hld-concepts/[concept]/page.tsx", "concept"]]) {
+test("wiring: LLD, HLD project, HLD concept and pattern pages load their folder's code; the article page renders it", () => {
+  for (const [file, v] of [["src/app/lld/[project]/page.tsx", "project"], ["src/app/hld/[project]/page.tsx", "project"], ["src/app/hld-concepts/[concept]/page.tsx", "concept"], ["src/app/patterns/[category]/[pattern]/page.tsx", "pattern"]]) {
     const page = read(file);
     assert.ok(page.includes(`codeFiles={loadCodeBundle(${v}.fsPath)}`), `${file} passes its folder's code`);
     assert.match(page, /import \{ loadCodeBundle \} from "@\/content\/code-files"/);
@@ -139,6 +139,36 @@ test("wiring: LLD, HLD project and HLD concept pages load their folder's code; t
 });
 
 const outDir = path.join(portalRoot, "out");
+test("export: every pattern page shows all of its non-empty Java and Python files", (t) => {
+  if (!fs.existsSync(outDir)) return t.diagnostic("apps/portal/out not built; export check skipped.");
+  const root = path.resolve(portalRoot, "../..", "01-design-patterns");
+  const count = (d, ext) => {
+    let n = 0;
+    if (!fs.existsSync(d)) return 0;
+    for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+      if (e.name.startsWith(".") || e.name === "__pycache__") continue;
+      const p = path.join(d, e.name);
+      if (e.isDirectory()) n += count(p, ext);
+      else if (e.name.endsWith(ext) && fs.readFileSync(p, "utf-8").trim()) n++;
+    }
+    return n;
+  };
+  let checked = 0;
+  for (const cat of ["creational", "structural", "behavioral"]) {
+    for (const slug of fs.readdirSync(path.join(root, cat), { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name)) {
+      const f = path.join(outDir, "patterns", cat, slug, "index.html");
+      if (!fs.existsSync(f)) continue;
+      const html = fs.readFileSync(f, "utf-8");
+      const base = path.join(root, cat, slug);
+      const expected = count(path.join(base, "java"), ".java") + count(path.join(base, "python"), ".py");
+      assert.equal((html.match(/<h4 class="font-mono/g) || []).length, expected, `${cat}/${slug} files shown`);
+      assert.equal(html.includes('<h2 class="mb-6 text-xl font-bold text-gray-800">Code</h2>'), expected > 0, `${cat}/${slug} Code heading`);
+      checked++;
+    }
+  }
+  assert.ok(checked >= 20, `only ${checked} pattern pages checked`);
+});
+
 test("export: every LLD, HLD project and HLD concept page shows all of its non-empty Java and Python files", (t) => {
   if (!fs.existsSync(outDir)) return t.diagnostic("apps/portal/out not built; export check skipped.");
   const count = (d, ext) => {
@@ -152,7 +182,8 @@ test("export: every LLD, HLD project and HLD concept page shows all of its non-e
     }
     return n;
   };
-  for (const [folder, route, min] of [["02-lld-projects", "lld", 50], ["04-hld-projects", "hld", 40], ["03-hld-concepts", "hld-concepts", 40]]) {
+  const targets = [["02-lld-projects", "lld", 50], ["04-hld-projects", "hld", 40], ["03-hld-concepts", "hld-concepts", 40]];
+  for (const [folder, route, min] of targets) {
     const root = path.resolve(portalRoot, "../..", folder);
     let checked = 0;
     let withCode = 0;

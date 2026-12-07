@@ -4,6 +4,7 @@ import type { DesignPattern } from "@/content/types";
 import { buildRegistry } from "@/content/registry";
 import { loadFile } from "@/content/loader";
 import { renderPortalMarkdown } from "@/content/portal-markdown";
+import { loadCodeBundle } from "@/content/code-files";
 import { ContentArticlePage } from "@/components/content/ContentArticlePage";
 import {
   articleDescriptionFromMarkdown,
@@ -67,6 +68,7 @@ export default async function PatternPage({ params }: Props) {
       difficulty={pattern.difficulty}
       contentId={pattern.id}
       sections={html ? [{ html }] : []}
+      codeFiles={loadCodeBundle(pattern.fsPath)}
       emptyText="No documentation available for this pattern yet."
     />
   );
