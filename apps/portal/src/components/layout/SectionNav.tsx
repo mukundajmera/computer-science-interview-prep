@@ -32,9 +32,11 @@ export function SectionNav({ sections }: SectionNavProps) {
           >
             <span>{section.emoji}</span>
             <span className="min-w-0 flex-1 truncate">{section.label}</span>
-            <span className="shrink-0 text-xs text-muted">
-              {section.summary}
-            </span>
+            {section.summary ? (
+              <span className="shrink-0 text-xs text-muted">
+                {section.summary}
+              </span>
+            ) : null}
           </Link>
         );
       })}

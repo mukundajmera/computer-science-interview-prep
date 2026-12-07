@@ -6,7 +6,7 @@ import type { ContentRegistry } from "@/content/types";
 import { PORTAL_SECTIONS, type PortalSection } from "@/lib/sections";
 
 export interface PortalSectionSummary extends PortalSection {
-  summary: string;
+  summary?: string;
 }
 
 interface SectionSummaryInput {
@@ -19,10 +19,6 @@ interface SectionSummaryInput {
 
 function formatCount(count: number, singular: string, plural = `${singular}s`) {
   return `${count} ${count === 1 ? singular : plural}`;
-}
-
-function countUnique(values: string[]) {
-  return new Set(values).size;
 }
 
 export function createSectionSummaries({
@@ -39,53 +35,41 @@ export function createSectionSummaries({
 
   const summaries = new Map<
     string,
-    Pick<PortalSectionSummary, "description" | "summary">
+    Partial<Pick<PortalSectionSummary, "description" | "summary">>
   >([
     [
       "/theory",
       {
-        description: `Auto-discovered from ${formatCount(
-          countUnique(registry.theory.map((article) => article.topicArea)),
-          "topic area"
-        )}`,
         summary: formatCount(registry.theory.length, "article"),
       },
     ],
     [
       "/patterns",
       {
-        description: `Auto-discovered from ${formatCount(
-          countUnique(registry.patterns.map((pattern) => pattern.patternCategory)),
-          "pattern group"
-        )}`,
         summary: formatCount(registry.patterns.length, "pattern"),
       },
     ],
     [
       "/coding",
       {
-        description: "Auto-discovered from coding problem folders",
         summary: formatCount(registry.codingTopics.length, "topic"),
       },
     ],
     [
       "/lld",
       {
-        description: "Auto-discovered from LLD project folders",
         summary: formatCount(registry.lldProjects.length, "project"),
       },
     ],
     [
       "/hld-concepts",
       {
-        description: "Auto-discovered from HLD concept folders",
         summary: formatCount(registry.hldConcepts.length, "concept"),
       },
     ],
     [
       "/hld",
       {
-        description: "Auto-discovered from HLD project folders",
         summary: formatCount(registry.hldProjects.length, "project"),
       },
     ],
@@ -102,7 +86,6 @@ export function createSectionSummaries({
     [
       "/case-studies",
       {
-        description: "Auto-discovered from case-study folders",
         summary: formatCount(registry.caseStudies.length, "study", "studies"),
       },
     ],
@@ -116,14 +99,12 @@ export function createSectionSummaries({
     [
       "/quizzes",
       {
-        description: "Auto-discovered from quiz markdown files",
         summary: formatCount(quizCount, "quiz", "quizzes"),
       },
     ],
     [
       "/resources",
       {
-        description: "Auto-discovered learner resources",
         summary: formatCount(resourceCount, "resource"),
       },
     ],
@@ -131,10 +112,7 @@ export function createSectionSummaries({
 
   return sections.map((section) => ({
     ...section,
-    ...(summaries.get(section.href) ?? {
-      description: section.description,
-      summary: "Auto-discovered",
-    }),
+    ...(summaries.get(section.href) ?? {}),
   }));
 }
 

@@ -105,12 +105,12 @@ test("section summaries derive visible UI counts from discovered content", async
       ["/patterns", "2 patterns"],
       ["/genai", "4 modules"],
       ["/quizzes", "4 quizzes"],
-      ["/custom", "Auto-discovered"],
+      ["/custom", undefined],
     ]
   );
   assert.equal(
     sections.find((section) => section.href === "/patterns")?.description,
-    "Auto-discovered from 2 pattern groups"
+    "23 GoF patterns"
   );
   assert.equal(
     sections.find((section) => section.href === "/genai")?.description,
@@ -128,10 +128,45 @@ test("buildSectionSummaries uses the registry and list helpers instead of static
   assert.equal(sections.find((section) => section.href === "/quizzes")?.summary, "1 quiz");
   assert.equal(sections.find((section) => section.href === "/resources")?.summary, "2 resources");
   assert.equal(sections.find((section) => section.href === "/interview")?.summary, "2 drills");
-  assert.notEqual(
-    sections.find((section) => section.href === "/patterns")?.description,
-    "23 GoF patterns"
-  );
+  // Descriptions are the static section descriptions; the counts live in the summary badge (step 9c).
+  assert.equal(sections.find((section) => section.href === "/patterns")?.description, "23 GoF patterns");
 
   delete globalThis.__SECTION_SUMMARY_REGISTRY__;
+});
+
+// Audit step 9c (P2 CORE-01-F01, X06-F09): internal build wording must not reach learners.
+test("no section description or summary says Auto-discovered, for every portal section", async () => {
+  const { createSectionSummaries } = await importSectionSummaries();
+  const { PORTAL_SECTIONS } = await import("../src/lib/sections.ts");
+  const sections = createSectionSummaries({
+    registry: registryFixture(),
+    quizCount: 4,
+    resourceCount: 7,
+    interviewCount: 6,
+    sections: PORTAL_SECTIONS,
+  });
+  assert.equal(sections.length, PORTAL_SECTIONS.length);
+  for (const section of sections) {
+    assert.equal(/auto-discovered/i.test(section.description ?? ""), false, `${section.href} description`);
+    assert.equal(/auto-discovered/i.test(section.summary ?? ""), false, `${section.href} summary`);
+    assert.ok(section.description && section.description.length > 3, `${section.href} keeps a description`);
+  }
+  const start = sections.find((section) => section.href === "/start");
+  assert.equal(start.summary, undefined);
+  assert.equal(start.description, "Welcome to System Design");
+});
+
+test("section-summaries source has no Auto-discovered text", async () => {
+  const fs = await import("node:fs");
+  const src = fs.readFileSync(new URL("../src/content/section-summaries.ts", import.meta.url), "utf-8");
+  assert.equal(/auto-discovered/i.test(src), false);
+});
+
+test("export: home page and sidebar show no Auto-discovered text", async (t) => {
+  const fs = await import("node:fs");
+  const file = new URL("../out/index.html", import.meta.url);
+  if (!fs.existsSync(file)) return t.diagnostic("apps/portal/out not built; export check skipped.");
+  const html = fs.readFileSync(file, "utf-8").replace(/<script[\s\S]*?<\/script>/g, "");
+  assert.equal(/auto-discovered/i.test(html), false);
+  assert.match(html, /Welcome to System Design/);
 });
