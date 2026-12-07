@@ -21,10 +21,10 @@ Provide users with seamless, fast, and accurate map viewing experiences alongsid
 3. **Connection drop mid-trip**: the client already holds the vector tiles and route it needs, so turn-by-turn continues offline until the network returns.
 
 ## 3. Functional Requirements
-- [ ] **FR1:** Map tile rendering across zoom levels (0 to 21).
-- [ ] **FR2:** Route planning (fastest/shortest/avoid tolls).
-- [ ] **FR3:** Turn-by-turn navigation with dynamic ETA.
-- [ ] **FR4:** GPS location telemetry batching from mobile clients.
+- **FR1:** Map tile rendering across zoom levels (0 to 21).
+- **FR2:** Route planning (fastest/shortest/avoid tolls).
+- **FR3:** Turn-by-turn navigation with dynamic ETA.
+- **FR4:** GPS location telemetry batching from mobile clients.
 
 ## 4. Non-Functional Requirements
 | Requirement | Target |

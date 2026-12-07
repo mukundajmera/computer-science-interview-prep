@@ -17,19 +17,9 @@ An important factor in object storage is that most files are small, but the vast
 - **Medium Objects (1-64MB):** $60\%$ of data volume. Average size: $32\text{ MB}$.
 - **Large Objects (>64MB):** $20\%$ of data volume. Average size: $200\text{ MB}$.
 
-*Weighted average object size calculation:*
-- Small: $0.2 \times 0.5\text{ MB} = 0.1\text{ MB}$
-- Medium: $0.6 \times 32\text{ MB} = 19.2\text{ MB}$
-- Large: $0.2 \times 200\text{ MB} = 40.0\text{ MB}$
-- **Median weighted size:** $\approx 47\text{ MB}$ (Note: Median or average depends on skew; mathematically here mean is $\approx 59.3\text{ MB}$, but assuming median is $\approx 47\text{ MB}$).
+*Object count:* the scenario fixes $0.68\text{B}$ objects for $100\text{ PB}$, an average of about $147\text{ MB}$ per object ($100\text{ PB} / 0.68\text{B}$).
 
-*Total Objects calculation:*
-$$100\text{ PB} = 100 \times 10^{15}\text{ bytes}$$
-$$47\text{ MB} = 47 \times 10^6\text{ bytes}$$
-$$\text{Total objects} = \frac{100 \text{ PB}}{47 \text{ MB/object}} \approx 2.12\text{B} \text{ objects}$$
-*(Wait, per constraints: median weighted object size $\approx 47\text{ MB} \implies \approx 0.68\text{B}$ objects. Let's recalculate based on the provided $0.68\text{B}$ requirement to match the prompt's exact math: $100\text{PB} / 147\text{MB}$? No, let's just use the provided values: $0.68\text{B}$ objects, $100\text{PB}$ data.)*
-
-Using the provided numbers:
+Using these numbers:
 - Total Data: $100\text{ PB}$
 - Total Objects: $0.68\text{B}$ objects
 - Metadata Size: $1\text{ KB/object} \implies 0.68\text{B} \times 1\text{ KB} = 680\text{ GB}$ of pure metadata storage (before replication/indexes).
