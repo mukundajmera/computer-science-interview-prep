@@ -10,10 +10,19 @@ const INTERVIEW_TYPE_LABELS: Record<string, string> = {
   coding: "Coding",
   behavioral: "Behavioral",
   genai: "GenAI",
+  "genai-hld": "GenAI HLD",
+  "genai-lld": "GenAI LLD",
+  "salary-negotiation": "Salary Negotiation",
 };
 
 export function interviewTypeLabel(type: string): string {
-  return INTERVIEW_TYPE_LABELS[type] ?? type.charAt(0).toUpperCase() + type.slice(1);
+  return (
+    INTERVIEW_TYPE_LABELS[type] ??
+    type
+      .split("-")
+      .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+      .join(" ")
+  );
 }
 
 export interface RouteMeta {

@@ -131,10 +131,32 @@ test("export: every page has its own title; only the home page and the /start-he
   };
   walk(outDir);
   assert.ok(titles.size > 700);
+  const slugLike = [...titles].filter(([, v]) => /\([A-Za-z]+-[A-Za-z-]+\)/.test(v));
+  assert.deepEqual(slugLike, [], "no raw type slug such as (Genai-hld) in a title");
   const site = [...titles].filter(([, v]) => v === "System Design Prep").map(([k]) => k).sort();
   assert.deepEqual(site, ["/", "start-here"]);
   const byTitle = new Map();
   for (const [k, v] of titles) if (!site.includes(k)) byTitle.set(v, [...(byTitle.get(v) ?? []), k]);
   const dups = [...byTitle].filter(([, v]) => v.length > 1);
   assert.deepEqual(dups, [], "page titles are unique");
+});
+
+test("every interview type in use has a proper label (no raw slugs such as Genai-hld)", () => {
+  const data = read("src/components/interview/interview-data.ts");
+  const union = data.slice(data.indexOf("export type InterviewType ="), data.indexOf(";", data.indexOf("export type InterviewType =")));
+  const declared = [...union.matchAll(/"([a-z-]+)"/g)].map((m) => m[1]);
+  const used = [...new Set([...data.matchAll(/^\s*type: "([a-z-]+)",/gm)].map((m) => m[1]))];
+  assert.ok(declared.length >= 6 && used.length >= 3);
+  for (const t of used) assert.ok(declared.includes(t), `${t} is a declared type`);
+  const labels = declared.map((t) => rt.interviewTypeLabel(t));
+  for (const [i, l] of labels.entries()) {
+    assert.ok(!l.includes("-") && /^[A-Z]/.test(l), `${declared[i]} -> ${l}`);
+    for (const m of [rt.interviewSessionMeta("X", declared[i]), rt.solutionRevealMeta("X", declared[i])]) assert.ok(!/-/.test(m.title), m.title);
+  }
+  assert.equal(new Set(labels).size, labels.length);
+  assert.equal(rt.interviewTypeLabel("genai-hld"), "GenAI HLD");
+  assert.equal(rt.interviewTypeLabel("genai-lld"), "GenAI LLD");
+  assert.equal(rt.interviewTypeLabel("salary-negotiation"), "Salary Negotiation");
+  assert.equal(rt.interviewTypeLabel("future-type"), "Future Type");
+  assert.equal(rt.solutionRevealMeta("AI Coding Copilot", "genai-hld").title, "AI Coding Copilot (GenAI HLD) Solution");
 });
