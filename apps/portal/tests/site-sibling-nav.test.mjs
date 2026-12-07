@@ -190,3 +190,53 @@ test("the reveal routes and the breadcrumb take their links from the nav helpers
   const crumb = fs.readFileSync(path.join(portalRoot, "src/components/layout/Breadcrumb.tsx"), "utf-8");
   assert.ok(/buildCrumbs\(\s*pathname,\s*routeHrefs\s*\)/.test(crumb));
 });
+
+test("every resource page links previous, next and back within its own category, in category page order", (t) => {
+  if (!fs.existsSync(outDir)) return t.diagnostic("apps/portal/out not built; export check skipped.");
+  const categories = fs.readdirSync(path.join(outDir, "resources"), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name);
+  assert.ok(categories.length >= 4, `only ${categories.length} resource categories`);
+  let pages = 0;
+  for (const cat of categories) {
+    const index = read(`/resources/${cat}`);
+    const order = [];
+    for (const m of index.matchAll(new RegExp(`href="[^"]*/resources/${cat}/([a-z0-9-]+)/"`, "g"))) {
+      if (!order.includes(m[1])) order.push(m[1]);
+    }
+    assert.ok(order.length >= 1, `${cat} lists no resources`);
+    order.forEach((slug, i) => {
+      pages += 1;
+      const html = read(`/resources/${cat}/${slug}`);
+      assert.equal(anchorByLabel(html, "Previous resource: "), i > 0 ? `/resources/${cat}/${order[i - 1]}/` : null, `${cat}/${slug} previous`);
+      assert.equal(anchorByLabel(html, "Next resource: "), i < order.length - 1 ? `/resources/${cat}/${order[i + 1]}/` : null, `${cat}/${slug} next`);
+      assert.ok(new RegExp(`<nav[^>]*aria-label="resource navigation"[\\s\\S]*?href="[^"]*/resources/${cat}/"[^>]*>Back to `).test(html), `${cat}/${slug} back link`);
+    });
+  }
+  assert.ok(pages >= 40, `only ${pages} resource pages checked`);
+});
+
+test("every resource category page links previous and next category and back to all resources", (t) => {
+  if (!fs.existsSync(outDir)) return t.diagnostic("apps/portal/out not built; export check skipped.");
+  // The resources page does not link its categories; its section headings give the category order.
+  const index = read("/resources");
+  const headings = [...index.matchAll(/<h2[^>]*>([^<]*)</g)].map((m) => m[1].trim());
+  const dirs = fs.readdirSync(path.join(outDir, "resources"), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name);
+  const titleOf = (cat) => ((read(`/resources/${cat}`).match(/<h1[^>]*>([^<]*)</) || [])[1] || "").trim();
+  const order = dirs.sort((a, b) => headings.indexOf(titleOf(a)) - headings.indexOf(titleOf(b)));
+  for (const cat of order) assert.ok(headings.includes(titleOf(cat)), `${cat} has no section heading on /resources`);
+  assert.ok(order.length >= 4);
+  order.forEach((cat, i) => {
+    const html = read(`/resources/${cat}`);
+    assert.equal(anchorByLabel(html, "Previous category: "), i > 0 ? `/resources/${order[i - 1]}/` : null, `${cat} previous`);
+    assert.equal(anchorByLabel(html, "Next category: "), i < order.length - 1 ? `/resources/${order[i + 1]}/` : null, `${cat} next`);
+    assert.ok(/<nav[^>]*aria-label="category navigation"[\s\S]*?href="[^"]*\/resources\/"[^>]*>All resources</.test(html), `${cat} back link`);
+  });
+});
+
+test("the resource routes take their links from resourceNav and categoryNav", () => {
+  const detail = fs.readFileSync(path.join(portalRoot, "src/app/resources/[category]/[resource]/page.tsx"), "utf-8");
+  assert.ok(/resourceNav\(\s*listResourceEntries\(\),\s*entry\.href\s*\)/.test(detail));
+  assert.ok(/<SiblingNav[\s\S]*kind="resource"[\s\S]*prev=\{nav\.prev\}[\s\S]*next=\{nav\.next\}[\s\S]*backHref=\{`\/resources\/\$\{entry\.categorySlug\}`\}/.test(detail));
+  const cat = fs.readFileSync(path.join(portalRoot, "src/app/resources/[category]/page.tsx"), "utf-8");
+  assert.ok(/categoryNav\(\s*listResourceCategories\(\),\s*category\.slug\s*\)/.test(cat));
+  assert.ok(/<SiblingNav[\s\S]*kind="category"[\s\S]*prev=\{nav\.prev\}[\s\S]*next=\{nav\.next\}[\s\S]*backHref="\/resources"/.test(cat));
+});

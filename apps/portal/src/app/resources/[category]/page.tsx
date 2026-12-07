@@ -7,6 +7,8 @@ import {
   listResourceCategories,
   listResourceEntries,
 } from "@/content/resources";
+import { categoryNav } from "@/content/resource-nav";
+import { SiblingNav } from "@/components/content/SiblingNav";
 
 interface Props {
   params: {
@@ -28,6 +30,8 @@ export default function ResourceCategoryPage({ params }: Props) {
     (resource) => resource.categorySlug === category.slug
   );
 
+  const nav = categoryNav(listResourceCategories(), category.slug);
+
   return (
     <div>
       <PageHeader title={category.label} description={category.description} />
@@ -35,6 +39,13 @@ export default function ResourceCategoryPage({ params }: Props) {
       <ContentSection>
         <ContentList items={items} />
       </ContentSection>
+      <SiblingNav
+        kind="category"
+        prev={nav.prev}
+        next={nav.next}
+        backHref="/resources"
+        backLabel="All resources"
+      />
     </div>
   );
 }
