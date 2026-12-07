@@ -413,7 +413,7 @@ Use these in your interviews:
    - **Blast Radius**: Users could see and attempt to book unavailable listings, resulting in booking failures at checkout.
    - **Fix**: Improved real-time event ingestion pipelines (Kafka) with strict monitoring for consumer lag and introduced validation checks at checkout to handle stale search results gracefully.
    - **Interview Lesson**: Search indices are inherently eventually consistent; critical transactional systems (checkout) must always verify the current state against the source of truth.
-   - **Source**: [https://medium.com/airbnb-engineering/elasticsearch-at-airbnb-7c08d55e730f](https://medium.com/airbnb-engineering/elasticsearch-at-airbnb-7c08d55e730f)
+   - **Source**: none verified (the original link is dead and was removed)
 
 3. **Machine Learning Feature Serving Latency (2020)**
    - **Date**: 2020
@@ -465,7 +465,6 @@ graph TD
 
 - [Building Services at Airbnb](https://medium.com/airbnb-engineering/building-services-at-airbnb-part-1-c4c1d8fa811b)
 - [Chronon: Airbnb's ML Feature Platform](https://medium.com/airbnb-engineering/chronon-airbnbs-ml-feature-platform-is-now-open-source-d9c4dba859e8)
-- [Elasticsearch at Airbnb](https://medium.com/airbnb-engineering/elasticsearch-at-airbnb-7c08d55e730f)
 - [Dynamic Pricing at Airbnb](https://medium.com/airbnb-engineering/learning-market-dynamics-for-optimal-pricing-97cffbcc53e3)
 - [Scaling Airbnb's Microservices](https://medium.com/airbnb-engineering/scaling-airbnb-s-microservices-c866d92ec0f3)
 - [Data Infrastructure at Airbnb](https://medium.com/airbnb-engineering/data-infrastructure-at-airbnb-8adfac34f0e0)

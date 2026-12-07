@@ -431,7 +431,7 @@ Use these in your interviews:
    - **Blast Radius**: Temporary unavailability of timelines during critical match moments.
    - **Fix**: Optimizing the connection pooling layer, rewriting Ruby core to Scala/JVM for better concurrency, and expanding Redis clusters.
    - **Interview Lesson**: Understand connection limits and memory constraints when dealing with predictable spike events.
-   - **Source**: [https://blog.twitter.com/engineering/en_us/a/2014/building-a-distributed-log-for-twitter](https://blog.twitter.com/engineering/en_us/a/2014/building-a-distributed-log-for-twitter)
+   - **Source**: none verified (the original link is dead and was removed)
 
 3. **Data Center Failover Bug**
    - **Date**: 2016

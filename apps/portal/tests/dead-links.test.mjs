@@ -5,8 +5,10 @@ import test from "node:test";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
-// External URLs the 2026-12-05 audit fetched and got HTTP 404 for (docs/audit/site-audit-2026-12-05/evidence/links.csv).
+// External URLs that returned 404 in the 2026-12-05 audit (the Medium and blog.twitter.com ones were confirmed 404 in a real browser). Matched with or without http/https, www and trailing slash (docs/audit/site-audit-2026-12-05/evidence/links.csv).
 const DEAD = [
+  "https://medium.com/airbnb-engineering/elasticsearch-at-airbnb-7c08d55e730f",
+  "https://blog.twitter.com/engineering/en_us/a/2014/building-a-distributed-log-for-twitter",
   "https://aws.amazon.com/solutions/case-studies/amazon-retail/",
   "https://eng.uber.com/h3/",
   "https://eng.uber.com/intro-to-ringpop/",
@@ -42,7 +44,11 @@ test("no content page links to a URL the audit found dead (404)", () => {
   const hits = [];
   for (const file of markdown(root)) {
     const text = fs.readFileSync(file, "utf8");
-    for (const url of DEAD) if (text.includes(url) || text.includes(url.replace(/\/$/, ""))) hits.push(path.relative(root, file) + " -> " + url);
+    const flat = text.replace(/https?:\/\/(www\.)?/g, "//").replace(/\/(?=[)\]\s"'#>]|$)/g, "");
+    for (const url of DEAD) {
+      const key = url.replace(/https?:\/\/(www\.)?/, "//").replace(/\/$/, "");
+      if (flat.includes(key)) hits.push(path.relative(root, file) + " -> " + url);
+    }
   }
   assert.deepEqual(hits, []);
 });
