@@ -4,6 +4,8 @@ import { loadFile } from "@/content/loader";
 import { demoteHeadings } from "@/content/heading-anchors";
 import { listInterviewProblems } from "@/content/interviews";
 import { renderPortalMarkdown } from "@/content/portal-markdown";
+import { resourceNav } from "@/content/resource-nav";
+import { SiblingNav } from "@/components/content/SiblingNav";
 import {
   getResourceEntry,
   getResourceEntryAllowedRoots,
@@ -42,6 +44,8 @@ export default async function ResourceDetailPage({ params }: Props) {
     }
   );
 
+  const nav = resourceNav(listResourceEntries(), entry.href);
+
   return (
     <div>
       <div className="mb-5">
@@ -49,6 +53,13 @@ export default async function ResourceDetailPage({ params }: Props) {
         <h1 className="mt-1 text-2xl font-bold">{entry.title}</h1>
       </div>
       <MarkdownRenderer html={demoteHeadings(html)} />
+      <SiblingNav
+        kind="resource"
+        prev={nav.prev}
+        next={nav.next}
+        backHref={`/resources/${entry.categorySlug}`}
+        backLabel={`Back to ${entry.category}`}
+      />
     </div>
   );
 }
