@@ -183,10 +183,6 @@ Stripe employs automated systems that continuously reconcile internal ledger ent
 - **E-commerce & Marketplaces:** Highly relevant for Amazon, Airbnb, Uber, where tracking balances, payouts, and seller accounts is critical.
 - **Distributed Systems:** A masterclass in applying exactly-once semantics, idempotency, and strict serializability to a real-world, high-stakes problem.
 
----
-
-*End of Case Study*
-
 ### Additional Context: Handling Distributed Transactions
 In a distributed microservices environment, a single user action might span multiple systems. For example, charging a credit card via the Payment Gateway and then updating the Ledger.
 1. **Saga Pattern:** Stripe heavily utilizes the Saga pattern or similar choreographed/orchestrated distributed transaction models to ensure consistency across service boundaries without relying on 2PC (Two-Phase Commit).
