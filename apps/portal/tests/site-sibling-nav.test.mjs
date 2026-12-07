@@ -63,3 +63,27 @@ test("the quiz route renders SiblingNav from the quiz index order", () => {
   assert.ok(/neighborsOf\(listQuizEntries\(\)/.test(page));
   assert.ok(/<SiblingNav[\s\S]*kind="quiz"[\s\S]*backHref="\/quizzes"/.test(page));
 });
+
+test("every interview session links previous, next and back, in the order of the interview index", (t) => {
+  if (!fs.existsSync(outDir)) return t.diagnostic("apps/portal/out not built; export check skipped.");
+  const index = read("/interview");
+  const order = [];
+  for (const m of index.matchAll(/href="[^"]*\/interview\/([a-z0-9-]+\/[a-z0-9-]+)\/"/g)) {
+    if (!order.includes(m[1])) order.push(m[1]);
+  }
+  assert.ok(order.length >= 10, `only ${order.length} interview sessions found on the index`);
+  order.forEach((key, i) => {
+    const html = read(`/interview/${key}`);
+    const prev = anchorByLabel(html, "Previous interview: ");
+    const next = anchorByLabel(html, "Next interview: ");
+    assert.equal(prev, i > 0 ? `/interview/${order[i - 1]}/` : null, `${key} previous`);
+    assert.equal(next, i < order.length - 1 ? `/interview/${order[i + 1]}/` : null, `${key} next`);
+    assert.ok(/<nav[^>]*aria-label="interview navigation"[\s\S]*?href="[^"]*\/interview\/"[^>]*>Interview Mode</.test(html), `${key} back link`);
+  });
+});
+
+test("the interview session route renders SiblingNav from the interview problem order", () => {
+  const page = fs.readFileSync(path.join(portalRoot, "src/app/interview/[type]/[project]/page.tsx"), "utf-8");
+  assert.ok(/neighborsOf\(\s*listInterviewProblems\(\)/.test(page));
+  assert.ok(/<SiblingNav[\s\S]*kind="interview"[\s\S]*backHref="\/interview"/.test(page));
+});
