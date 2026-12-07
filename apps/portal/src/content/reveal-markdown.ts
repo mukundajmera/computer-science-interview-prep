@@ -13,7 +13,7 @@ export interface RevealMarkdownDependencies extends ResolveRevealOptions {
 
 const POINTER_MAX_HEADINGS = 4;
 const STRONG_ANSWER_LINK = /\]\(([^)\s]*STRONG-ANSWER\.md)\)/g;
-const STRONG_ANSWER_TARGET = /^02-lld-projects\/[a-z0-9-]+\/STRONG-ANSWER\.md$/;
+const STRONG_ANSWER_TARGET = /^(?:02-lld-projects|04-hld-projects)\/[a-z0-9-]+\/STRONG-ANSWER\.md$/;
 
 /**
  * A solutions/ file that only wraps a project's STRONG-ANSWER.md is a pointer
