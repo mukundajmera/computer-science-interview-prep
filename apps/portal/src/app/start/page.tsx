@@ -66,6 +66,7 @@ export default function StartPage() {
               { id: "02", title: "Low-Level Design (LLD)", desc: "Object-oriented design, API design, and schema modeling.", link: "/lld", color: "bg-cyan-100 text-cyan-800 dark:bg-cyan-900/30 dark:text-cyan-300" },
               { id: "03", title: "HLD Concepts", desc: "Building blocks: load balancers, caching, message queues.", link: "/hld-concepts", color: "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-300" },
               { id: "04", title: "HLD Projects", desc: "Real-world systems: Chat apps, Ride-sharing, URL shorteners.", link: "/hld", color: "bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-300" },
+              { id: "05", title: "Coding Patterns", desc: "Algorithm templates for interviews.", link: "/coding", color: "bg-orange-100 text-orange-800 dark:bg-orange-900/30 dark:text-orange-300" },
               { id: "06", title: "GenAI Systems", desc: "LLMs, RAG architectures, Vector DBs, and agentic workflows.", link: "/genai", color: "bg-rose-100 text-rose-800 dark:bg-rose-900/30 dark:text-rose-300" },
             ].map((item, idx) => (
               <div key={item.id} className={`relative flex flex-col items-center md:flex-row ${idx % 2 === 0 ? "md:flex-row-reverse" : ""}`}>
@@ -109,17 +110,17 @@ export default function StartPage() {
           <div className="grid gap-6 sm:grid-cols-3 text-left">
             <div className="bg-white/60 dark:bg-gray-900/60 p-5 rounded-xl backdrop-blur-sm">
               <div className="text-2xl mb-2">🎙️</div>
-              <h4 className="font-semibold text-gray-900 dark:text-gray-100 mb-1">1. Speak Aloud</h4>
+              <h3 className="font-semibold text-gray-900 dark:text-gray-100 mb-1">1. Speak Aloud</h3>
               <p className="text-sm text-gray-600 dark:text-gray-400">Treat the problem statement like a real prompt. Talk through your requirements and estimates.</p>
             </div>
             <div className="bg-white/60 dark:bg-gray-900/60 p-5 rounded-xl backdrop-blur-sm">
               <div className="text-2xl mb-2">⏱️</div>
-              <h4 className="font-semibold text-gray-900 dark:text-gray-100 mb-1">2. Time Yourself</h4>
+              <h3 className="font-semibold text-gray-900 dark:text-gray-100 mb-1">2. Time Yourself</h3>
               <p className="text-sm text-gray-600 dark:text-gray-400">Aim for 45 minutes. Watch the clock and ensure you leave 15 minutes for deep dives.</p>
             </div>
             <div className="bg-white/60 dark:bg-gray-900/60 p-5 rounded-xl backdrop-blur-sm">
               <div className="text-2xl mb-2">✅</div>
-              <h4 className="font-semibold text-gray-900 dark:text-gray-100 mb-1">3. Check Solutions</h4>
+              <h3 className="font-semibold text-gray-900 dark:text-gray-100 mb-1">3. Check Solutions</h3>
               <p className="text-sm text-gray-600 dark:text-gray-400">Compare your design against the STRONG-ANSWER guides to find gaps in your knowledge.</p>
             </div>
           </div>

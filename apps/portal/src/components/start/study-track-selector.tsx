@@ -34,9 +34,9 @@ const plans = [
 export function StudyTrackSelector() {
   return (
     <div className="mt-12">
-      <h3 className="text-2xl font-bold text-gray-900 dark:text-gray-100">
+      <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100">
         Quick Links to Study Plans
-      </h3>
+      </h2>
       <p className="mt-2 text-gray-600 dark:text-gray-400">
         Have a specific timeline? Pick a structured study plan to guide your daily learning.
       </p>
@@ -51,9 +51,9 @@ export function StudyTrackSelector() {
             <div className="mb-4 inline-flex items-center rounded-full bg-blue-100 px-3 py-1 text-xs font-semibold text-blue-800 dark:bg-blue-900/30 dark:text-blue-300">
               {plan.duration}
             </div>
-            <h4 className="mb-2 text-lg font-semibold text-gray-900 group-hover:text-blue-600 dark:text-gray-100 dark:group-hover:text-blue-400">
+            <h3 className="mb-2 text-lg font-semibold text-gray-900 group-hover:text-blue-600 dark:text-gray-100 dark:group-hover:text-blue-400">
               {plan.title}
-            </h4>
+            </h3>
             <p className="text-sm text-gray-600 dark:text-gray-400 flex-1">
               {plan.desc}
             </p>
