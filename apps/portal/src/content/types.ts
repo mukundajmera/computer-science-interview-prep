@@ -96,6 +96,10 @@ export interface GenAILLDProject extends ContentItem {
     problem: string | null;
     design: string | null;
     approach: string | null;
+    walkthrough: string | null;
+    rubric: string | null;
+    pitfalls: string | null;
+    followUps: string | null;
   };
 }
 
@@ -106,6 +110,11 @@ export interface GenAIHLDProject extends ContentItem {
     problem: string | null;
     design: string | null;
     approach: string | null;
+    rubric: string | null;
+    pitfalls: string | null;
+    followUps: string | null;
+    comparison: string | null;
+    strongAnswer: string | null;
   };
 }
 

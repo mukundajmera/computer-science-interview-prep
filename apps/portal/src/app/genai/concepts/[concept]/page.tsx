@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { buildRegistry } from "@/content/registry";
 import { loadFile } from "@/content/loader";
 import { renderPortalMarkdown } from "@/content/portal-markdown";
+import { loadCodeBundle } from "@/content/code-files";
 import { ContentArticlePage } from "@/components/content/ContentArticlePage";
 import {
   articleDescriptionFromMarkdown,
@@ -63,6 +64,7 @@ export default async function GenAIConceptPage({ params }: Props) {
       difficulty={concept.difficulty}
       contentId={concept.id}
       sections={[{ html }]}
+      codeFiles={loadCodeBundle(concept.fsPath)}
     />
   );
 }

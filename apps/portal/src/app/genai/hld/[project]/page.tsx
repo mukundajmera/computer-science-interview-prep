@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import type { GenAIHLDProject } from "@/content/types";
 import { buildRegistry } from "@/content/registry";
 import { loadMarkdownSections } from "@/content/markdown-sections";
+import { loadCodeBundle } from "@/content/code-files";
 import { ContentArticlePage } from "@/components/content/ContentArticlePage";
 import {
   articleDescriptionFromMarkdown,
@@ -57,6 +58,17 @@ export default async function GenAIHLDPage({ params }: Props) {
     ] as const,
     project.href
   );
+  const depthTabs = await loadMarkdownSections(
+    project.docs,
+    [
+      { key: "rubric", label: "📊 Scoring Rubric" },
+      { key: "pitfalls", label: "⚠️ Common Pitfalls" },
+      { key: "followUps", label: "🔄 Follow-Up Variants" },
+      { key: "comparison", label: "🆚 Comparison with Similar Systems" },
+      { key: "strongAnswer", label: "✅ Strong Answer Outline" },
+    ] as const,
+    project.href
+  );
 
   return (
     <ContentArticlePage
@@ -64,6 +76,8 @@ export default async function GenAIHLDPage({ params }: Props) {
       difficulty={project.difficulty}
       contentId={project.id}
       sections={tabs}
+      moreSections={depthTabs}
+      codeFiles={loadCodeBundle(project.fsPath)}
       emptyText="Content coming soon."
     />
   );

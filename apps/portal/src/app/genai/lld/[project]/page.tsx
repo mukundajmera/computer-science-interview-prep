@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import type { GenAILLDProject } from "@/content/types";
 import { buildRegistry } from "@/content/registry";
 import { loadMarkdownSections } from "@/content/markdown-sections";
+import { loadCodeBundle } from "@/content/code-files";
 import { ContentArticlePage } from "@/components/content/ContentArticlePage";
 import {
   articleDescriptionFromMarkdown,
@@ -54,6 +55,16 @@ export default async function GenAILLDPage({ params }: Props) {
       { key: "problem", label: "Problem" },
       { key: "design", label: "Design" },
       { key: "approach", label: "Approach" },
+      { key: "walkthrough", label: "Code Walkthrough" },
+    ] as const,
+    project.href
+  );
+  const depthTabs = await loadMarkdownSections(
+    project.docs,
+    [
+      { key: "rubric", label: "📊 Scoring Rubric" },
+      { key: "pitfalls", label: "⚠️ Common Pitfalls" },
+      { key: "followUps", label: "🔄 Follow-Up Variants" },
     ] as const,
     project.href
   );
@@ -64,6 +75,8 @@ export default async function GenAILLDPage({ params }: Props) {
       difficulty={project.difficulty}
       contentId={project.id}
       sections={tabs}
+      moreSections={depthTabs}
+      codeFiles={loadCodeBundle(project.fsPath)}
       emptyText="Content coming soon."
     />
   );

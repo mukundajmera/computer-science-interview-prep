@@ -226,6 +226,10 @@ export function buildRegistry(): ContentRegistry {
         problem: checkDoc(base, "PROBLEM.md"),
         design: checkDoc(base, "DESIGN.md"),
         approach: checkDoc(base, "APPROACH.md"),
+        walkthrough: checkDoc(base, "CODE-WALKTHROUGH.md"),
+        rubric: checkDoc(base, "RUBRIC.md"),
+        pitfalls: checkDoc(base, "PITFALLS.md"),
+        followUps: checkDoc(base, "FOLLOW-UPS.md"),
       },
     });
   }
@@ -246,6 +250,11 @@ export function buildRegistry(): ContentRegistry {
         problem: checkDoc(base, "PROBLEM.md"),
         design: checkDoc(base, "DESIGN.md"),
         approach: checkDoc(base, "APPROACH.md"),
+        rubric: checkDoc(base, "RUBRIC.md"),
+        pitfalls: checkDoc(base, "PITFALLS.md"),
+        followUps: checkDoc(base, "FOLLOW-UPS.md"),
+        comparison: checkDoc(base, "COMPARISON.md"),
+        strongAnswer: checkDoc(base, "STRONG-ANSWER.md"),
       },
     });
   }
