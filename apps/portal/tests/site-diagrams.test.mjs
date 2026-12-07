@@ -37,7 +37,7 @@ w(
     .replace('"./source-provenance"', '"./source-provenance.mjs"')
     .replace('"./diagram-paths"', '"./diagram-paths.mjs"')
 );
-w("mermaid-block.mjs", `export function MermaidBlock({ children }) { return children; }\n`);
+w("mermaid-block.mjs", `import React from "react"; export function MermaidBlock({ children }) { return React.createElement("div", { "data-mermaid-block": "1" }, children); }\n`);
 w(
   "diagram-list.mjs",
   compile(read("src/components/content/DiagramList.tsx")).replace('"@/components/content/MermaidBlock"', '"./mermaid-block.mjs"').replace(/^import type.*$/m, "")
@@ -138,6 +138,11 @@ test("DiagramList renders each diagram as a mermaid code block under an anchor, 
   assert.ok(html.includes("A--&gt;B &lt;x&gt;"), "source is escaped");
   assert.ok(html.indexOf("Alpha") < html.indexOf("Beta"));
   assert.equal(renderToStaticMarkup(React.createElement(DiagramList, { diagrams: [] })), "");
+  // the diagrams are inside the Mermaid enhancer wrapper (a plain div would never be drawn)
+  assert.match(html, /^<div data-mermaid-block="1"><div class="space-y-8">/);
+  assert.ok(html.indexOf('id="diagram-b"') < html.lastIndexOf("</div></div>"));
+  assert.match(read("src/components/content/DiagramList.tsx"), /import \{ MermaidBlock \} from "@\/components\/content\/MermaidBlock"/);
+  assert.equal((html.match(/data-mermaid-block/g) || []).length, 1);
 });
 
 test("wiring: article pages load their diagrams, render links as anchors and show the section", () => {
@@ -160,6 +165,9 @@ test("wiring: article pages load their diagrams, render links as anchors and sho
   assert.match(read("src/app/hld/[project]/page.tsx"), /dirs: \[`diagrams\/04-hld-projects\/\$\{project\.fsPath\.split\("\/"\)\.pop\(\)\}`\]/);
   assert.match(read("src/app/patterns/[category]/[pattern]/page.tsx"), /files: \[`diagrams\/patterns\/\$\{pattern\.fsPath\.split\("\/"\)\.slice\(-2\)\.join\("\/"\)\}\.mmd`\]/);
   const article = read("src/components/content/ContentArticlePage.tsx");
+  // the wrapper id must not collide with the "## Diagrams" heading id the Markdown renderer generates
+  assert.ok(!/id="diagrams"/.test(article), "wrapper id must not be the heading id");
+  assert.match(article, /id="page-diagrams"/);
   assert.match(article, /diagrams\.length > 0[\s\S]*<DiagramList diagrams=\{diagrams\}/);
   assert.match(read("src/content/markdown-sections.ts"), /renderPortalMarkdown\(raw, markdownPath, currentRoute, options\)/);
   assert.match(read("src/content/resource-links.ts"), /options\.diagramPaths\?\.has\(repoPath\)/);
@@ -192,6 +200,9 @@ test("export: every diagram link on the wired pages is an anchor to a diagram on
   for (const f of htmlFiles) {
     const html = fs.readFileSync(f, "utf-8");
     const ids = new Set([...html.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]));
+    const all = [...html.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]);
+    const dup = all.filter((x, i) => all.indexOf(x) !== i);
+    assert.deepEqual(dup, [], `${path.relative(outDir, f)}: duplicate ids`);
     for (const m of html.matchAll(/<div id="(diagram-[^"]+)" class="scroll-mt-20">/g)) shown.add(m[1]);
     for (const m of html.matchAll(/href="#(diagram-[^"]+)"/g)) assert.ok(ids.has(m[1]), `${path.relative(outDir, f)}: link to missing ${m[1]}`);
   }
@@ -246,4 +257,18 @@ test("loadPageDiagrams reads every content root and nothing else", () => {
   const files = [...roots, "docs", "apps"].map((r) => `${r}/rootcheck/x.mmd`);
   const r = dg.loadPageDiagrams("nothing/here", [], { files });
   assert.deepEqual(r.diagrams.map((d) => d.path), roots.map((x) => `${x}/rootcheck/x.mmd`));
+});
+
+test("loadPageDiagrams sorts a diagram folder by name whatever order the filesystem lists it in", () => {
+  put("04-hld-projects/sortcheck/diagrams/c.mmd", "graph C");
+  put("04-hld-projects/sortcheck/diagrams/a.mmd", "graph A");
+  put("04-hld-projects/sortcheck/diagrams/b.mmd", "graph B");
+  const real = fs.readdirSync;
+  fs.readdirSync = (...args) => [...real(...args)].reverse();
+  try {
+    const r = dg.loadPageDiagrams("04-hld-projects/sortcheck", []);
+    assert.deepEqual(r.diagrams.map((d) => d.title), ["A", "B", "C"]);
+  } finally {
+    fs.readdirSync = real;
+  }
 });

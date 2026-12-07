@@ -102,7 +102,7 @@ export function ContentArticlePage({
           ) : null}
 
           {diagrams.length > 0 ? (
-            <div className="mt-10 border-t pt-8" id="diagrams">
+            <div className="mt-10 border-t pt-8" id="page-diagrams">
               <h2 className="mb-6 text-xl font-bold text-gray-800">Diagrams</h2>
               <DiagramList diagrams={diagrams} />
             </div>
