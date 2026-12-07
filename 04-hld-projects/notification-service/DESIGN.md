@@ -5,6 +5,10 @@ Complete high-level design for a scalable multi-channel notification service.
 ---
 
 
+## Requirements and Constraints
+
+The functional and non-functional requirements for this design are in [PROBLEM.md](PROBLEM.md).
+
 ## Back-of-envelope Estimation
 
 ### Traffic

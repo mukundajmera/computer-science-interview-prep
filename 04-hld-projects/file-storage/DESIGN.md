@@ -5,6 +5,10 @@ Complete high-level design for a cloud file storage and sync service (like Dropb
 ---
 
 
+## Requirements and Constraints
+
+The functional and non-functional requirements for this design are in [PROBLEM.md](PROBLEM.md).
+
 ## Back-of-envelope Estimation
 
 ### Traffic

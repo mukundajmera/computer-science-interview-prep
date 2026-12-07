@@ -10,7 +10,7 @@ const PLACEHOLDERS = [/^- Core user flow for .+\.$/m, /^- High availability, low
 const SLUGS = ["chat-service", "ecommerce-backend", "file-storage", "news-feed", "notification-service"];
 
 // Audit step 8g (P1-HLD-03-F22/F23): five DESIGN.md files carried a Requirements section that was only
-// two boilerplate bullets (the real scenarios are in PROBLEM.md). The section is removed, nothing was written.
+// two boilerplate bullets (the real requirements are in PROBLEM.md). The bullets are replaced by a one-line pointer to PROBLEM.md, because check_doc_headings.py requires the heading.
 test("no HLD project DESIGN.md carries the placeholder requirements bullets", () => {
   const dir = path.join(repoRoot, "04-hld-projects");
   let checked = 0;
@@ -28,7 +28,8 @@ test("the five cleaned designs keep their other sections and their PROBLEM.md", 
   for (const slug of SLUGS) {
     const design = fs.readFileSync(path.join(repoRoot, "04-hld-projects", slug, "DESIGN.md"), "utf-8");
     assert.match(design, /^## Back-of-envelope Estimation$/m, slug);
-    assert.equal(/^## Requirements and Constraints$/m.test(design), false, slug);
+    // check_doc_headings.py requires the heading; with no real requirements text it points at PROBLEM.md
+    assert.match(design, /^## Requirements and Constraints\n\nThe functional and non-functional requirements for this design are in \[PROBLEM\.md\]\(PROBLEM\.md\)\.\n\n## Back-of-envelope Estimation$/m, slug);
     const problem = fs.readFileSync(path.join(repoRoot, "04-hld-projects", slug, "PROBLEM.md"), "utf-8");
     assert.ok(problem.split(/\s+/).length > 300, `${slug}: PROBLEM.md should hold the real scenarios`);
   }
