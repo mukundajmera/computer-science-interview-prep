@@ -319,8 +319,6 @@ flowchart TD
     end
 ```
 
-### Stateless Web Tier + Stateful Data Tier
-
 ---
 
 ## 🎯 Interview Questions

@@ -195,8 +195,6 @@ classDiagram
 
 ---
 
-## 🛠️ Usage Tips
-
 ## 📦 Asset Policy
 
 - Commit Mermaid `.mmd` source files as the canonical diagram artifacts.
