@@ -5,6 +5,7 @@ import { buildRegistry } from "@/content/registry";
 import { loadFile } from "@/content/loader";
 import { renderPortalMarkdown } from "@/content/portal-markdown";
 import { loadCodeBundle } from "@/content/code-files";
+import { loadPageDiagrams } from "@/content/diagrams";
 import { ContentArticlePage } from "@/components/content/ContentArticlePage";
 import {
   articleDescriptionFromMarkdown,
@@ -57,8 +58,11 @@ export default async function PatternPage({ params }: Props) {
 
   const mdPath = patternDocPath(pattern);
   const raw = mdPath ? loadFile(mdPath) : null;
+  const pageDiagrams = loadPageDiagrams(pattern.fsPath, [mdPath], {
+    files: [`diagrams/patterns/${pattern.fsPath.split("/").slice(-2).join("/")}.mmd`],
+  });
   const html = raw && mdPath
-    ? (await renderPortalMarkdown(raw, mdPath, pattern.href)).html
+    ? (await renderPortalMarkdown(raw, mdPath, pattern.href, { diagramPaths: pageDiagrams.paths })).html
     : null;
 
   return (
@@ -68,6 +72,7 @@ export default async function PatternPage({ params }: Props) {
       difficulty={pattern.difficulty}
       contentId={pattern.id}
       sections={html ? [{ html }] : []}
+      diagrams={pageDiagrams.diagrams}
       codeFiles={loadCodeBundle(pattern.fsPath)}
       emptyText="No documentation available for this pattern yet."
     />

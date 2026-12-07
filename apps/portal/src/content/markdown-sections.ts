@@ -1,5 +1,5 @@
 import { loadFile } from "@/content/loader";
-import { renderPortalMarkdown } from "@/content/portal-markdown";
+import { renderPortalMarkdown, type PortalMarkdownOptions } from "@/content/portal-markdown";
 import { isBlockedBySourceProvenance } from "@/content/source-provenance";
 
 export interface MarkdownSection {
@@ -15,7 +15,8 @@ interface MarkdownSectionEntry<TDocs extends object> {
 export async function loadMarkdownSections<TDocs extends object>(
   docs: TDocs,
   entries: readonly MarkdownSectionEntry<TDocs>[],
-  currentRoute: string
+  currentRoute: string,
+  options: PortalMarkdownOptions = {}
 ): Promise<MarkdownSection[]> {
   const sections: Array<MarkdownSection | null> = await Promise.all(
     entries.map(async ({ key, label }) => {
@@ -26,7 +27,7 @@ export async function loadMarkdownSections<TDocs extends object>(
       const raw = loadFile(markdownPath);
       if (!raw) return null;
 
-      const { html } = await renderPortalMarkdown(raw, markdownPath, currentRoute);
+      const { html } = await renderPortalMarkdown(raw, markdownPath, currentRoute, options);
       return { label, html };
     })
   );

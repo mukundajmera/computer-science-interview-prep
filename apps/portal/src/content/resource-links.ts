@@ -6,6 +6,7 @@ import {
   isBlockedPortalRoutePath,
 } from "@/content/source-provenance";
 import { fileExists } from "@/content/loader";
+import { diagramId } from "@/content/diagram-paths";
 
 interface SolutionRouteEntry {
   type: string;
@@ -15,6 +16,8 @@ interface SolutionRouteEntry {
 
 interface ResourceHrefOptions {
   solutionEntries?: SolutionRouteEntry[];
+  /** `.mmd` repo paths the page shows; a link to one becomes an in-page `#diagram-...` anchor. */
+  diagramPaths?: ReadonlySet<string>;
 }
 
 const EXTERNAL_OR_SPECIAL_HREF = /^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i;
@@ -201,6 +204,10 @@ function repoPathToPortalRoute(
   repoPath: string,
   solutionEntries: SolutionRouteEntry[]
 ): string | null {
+  // A diagram file is never a page. Without this, the GenAI fallthrough below sent
+  // `06-genai-systems/diagrams/*.mmd` links to the /genai index.
+  if (/\.mmd$/i.test(repoPath)) return null;
+
   const routePath = stripMarkdownExtension(repoPath);
   const segments = routePath.split("/").filter(Boolean);
   const [root, second, third, fourth] = segments;
@@ -393,6 +400,7 @@ export function rewritePortalHref(
   if (repoPath.startsWith("../")) return href;
   assertAllowedPortalSourcePath(repoPath);
   if (isBlockedBySourceProvenance(repoPath)) return BLOCKED_PORTAL_LINK_HREF;
+  if (options.diagramPaths?.has(repoPath)) return `#${diagramId(repoPath)}`;
 
   const targetRoute = repoPathToPortalRoute(
     repoPath,

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { buildRegistry } from "@/content/registry";
 import { loadFile } from "@/content/loader";
 import { renderPortalMarkdown } from "@/content/portal-markdown";
+import { loadPageDiagrams } from "@/content/diagrams";
 import { ContentArticlePage } from "@/components/content/ContentArticlePage";
 import {
   articleDescriptionFromMarkdown,
@@ -55,7 +56,10 @@ export default async function CaseStudyPage({ params }: Props) {
     );
   }
 
-  const { html } = await renderPortalMarkdown(raw, study.markdownFile, study.href);
+  const pageDiagrams = loadPageDiagrams(study.fsPath, [study.markdownFile]);
+  const { html } = await renderPortalMarkdown(raw, study.markdownFile, study.href, {
+    diagramPaths: pageDiagrams.paths,
+  });
 
   return (
     <ContentArticlePage
@@ -63,6 +67,7 @@ export default async function CaseStudyPage({ params }: Props) {
       difficulty={study.difficulty}
       contentId={study.id}
       sections={[{ html }]}
+      diagrams={pageDiagrams.diagrams}
     />
   );
 }
