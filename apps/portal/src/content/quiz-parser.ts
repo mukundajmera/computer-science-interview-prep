@@ -4,12 +4,16 @@ export interface QuizQuestion {
   id: number;
   section: string;
   text: string;
+  /** Sanitized HTML of `text`, filled in by renderQuizMarkdown. */
+  textHtml?: string;
   options: { letter: string; text: string }[];
 }
 
 export interface QuizAnswer {
   answer: string;
   explanation: string;
+  /** Sanitized HTML of `explanation`, filled in by renderQuizMarkdown. */
+  explanationHtml?: string;
 }
 
 export interface ScoreBand {
@@ -33,6 +37,9 @@ export function parseQuizFile(quizContent: string): { questions: QuizQuestion[];
   let currentSection = 'General';
   let currentQ: QuizQuestion | null = null;
   let qText: string[] = [];
+  // A heading that is not a question ends the current question: the next section title, its
+  // italic subtitle, "Written Drills" and the scoring footer are page furniture, not question text.
+  let collecting = false;
   let timeStr = '60 minutes';
 
   for (let i = 0; i < lines.length; i++) {
@@ -66,6 +73,12 @@ export function parseQuizFile(quizContent: string): { questions: QuizQuestion[];
       }
       currentQ = { id: parseInt(qMatch[1], 10), section: currentSection, options: [], text: '' };
       qText = [];
+      collecting = true;
+      continue;
+    }
+
+    if (/^#{2,6}\s/.test(line)) {
+      collecting = false;
       continue;
     }
 
@@ -75,7 +88,7 @@ export function parseQuizFile(quizContent: string): { questions: QuizQuestion[];
       continue;
     }
 
-    if (currentQ) {
+    if (currentQ && collecting) {
       if (line.trim() !== '---' && line.trim() !== '') {
         qText.push(line);
       }
@@ -93,6 +106,7 @@ export function parseAnswerKey(answerContent: string): Record<number, QuizAnswer
   const answers: Record<number, QuizAnswer> = {};
   let currentQ: number | null = null;
   let expText: string[] = [];
+  let collecting = false; // see parseQuizFile: a non-question heading ends the explanation
   let tableHeaders: string[] = [];
 
   for (let i = 0; i < lines.length; i++) {
@@ -133,6 +147,7 @@ export function parseAnswerKey(answerContent: string): Record<number, QuizAnswer
       }
       currentQ = parseInt(qMatch1[1], 10);
       expText = [];
+      collecting = true;
       answers[currentQ] = { answer: '', explanation: '' };
       continue;
     } else if (qMatch2) {
@@ -142,6 +157,12 @@ export function parseAnswerKey(answerContent: string): Record<number, QuizAnswer
       currentQ = parseInt(qMatch2[1], 10);
       answers[currentQ] = { answer: qMatch2[2].toUpperCase(), explanation: '' };
       expText = [];
+      collecting = true;
+      continue;
+    }
+
+    if (/^#{2,6}\s/.test(line)) {
+      collecting = false;
       continue;
     }
 
@@ -151,7 +172,8 @@ export function parseAnswerKey(answerContent: string): Record<number, QuizAnswer
       continue;
     }
 
-    if (currentQ && line.trim() !== '') {
+    // A bare '---' under text would make the whole explanation a Setext heading, so rules are dropped.
+    if (currentQ && collecting && line.trim() !== '' && line.trim() !== '---') {
       expText.push(line);
     }
   }
