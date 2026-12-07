@@ -30,7 +30,7 @@ const flat = [
   P("behavioral", "b1"), P("behavioral", "b2"),
   P("hld", "h4"),
   P("genai-hld", "g1"), P("genai-hld", "g2"),
-  P("coding", "c1"),
+  P("coding", "c1"), P("coding", "c2"),
 ];
 const slugs = (r) => [r.prev && r.prev.href, r.next && r.next.href];
 
@@ -44,7 +44,8 @@ test("the first and last session of a track have no previous or no next", () => 
   assert.deepEqual(slugs(interviewNav(flat, "hld", "h4")), ["/interview/hld/h3", null]);
   assert.deepEqual(slugs(interviewNav(flat, "lld", "l1")), [null, "/interview/lld/l2"]);
   assert.deepEqual(slugs(interviewNav(flat, "genai-hld", "g2")), ["/interview/genai-hld/g1", null]);
-  assert.deepEqual(slugs(interviewNav(flat, "coding", "c1")), [null, null]);
+  assert.deepEqual(slugs(interviewNav(flat, "coding", "c1")), [null, "/interview/coding/c2"]);
+  assert.deepEqual(slugs(interviewNav(flat, "coding", "c2")), ["/interview/coding/c1", null]);
 });
 
 test("no link ever crosses into another track, and links carry the title", () => {
