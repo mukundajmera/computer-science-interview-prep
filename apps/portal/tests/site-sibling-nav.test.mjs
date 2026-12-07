@@ -1,0 +1,65 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import test from "node:test";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import ts from "typescript";
+
+const portalRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const dir = fs.mkdtempSync(path.join(os.tmpdir(), "portal-sibnav-"));
+async function load(name) {
+  const src = fs.readFileSync(path.join(portalRoot, `src/content/${name}.ts`), "utf-8");
+  fs.writeFileSync(
+    path.join(dir, `${name}.mjs`),
+    ts.transpileModule(src, {
+      compilerOptions: { module: ts.ModuleKind.ES2022, target: ts.ScriptTarget.ES2022 },
+    }).outputText
+  );
+  return import(pathToFileURL(path.join(dir, `${name}.mjs`)).href);
+}
+const { neighborsOf } = await load("neighbors");
+const BASE = "/computer-science-interview-prep";
+const outDir = path.join(portalRoot, "out");
+
+test("neighborsOf gives the first, middle, last and only item the right links", () => {
+  const items = ["a", "b", "c"];
+  assert.deepEqual(neighborsOf(items, (x) => x === "a"), { prev: null, next: "b" });
+  assert.deepEqual(neighborsOf(items, (x) => x === "b"), { prev: "a", next: "c" });
+  assert.deepEqual(neighborsOf(items, (x) => x === "c"), { prev: "b", next: null });
+  assert.deepEqual(neighborsOf(["only"], (x) => x === "only"), { prev: null, next: null });
+  assert.deepEqual(neighborsOf(items, (x) => x === "zzz"), { prev: null, next: null });
+  assert.deepEqual(neighborsOf([], () => true), { prev: null, next: null });
+});
+
+function anchorByLabel(html, label) {
+  const re = new RegExp(`<a [^>]*aria-label="${label}[^"]*"[^>]*>`);
+  const m = html.match(re);
+  const href = m && (m[0].match(/href="([^"]+)"/) || [])[1];
+  return href ? href.slice(BASE.length) : null;
+}
+const read = (route) => fs.readFileSync(path.join(outDir, route, "index.html"), "utf-8");
+
+test("every quiz page links previous, next and back, in the order of the quiz index", (t) => {
+  if (!fs.existsSync(outDir)) return t.diagnostic("apps/portal/out not built; export check skipped.");
+  const index = read("/quizzes");
+  const order = [];
+  for (const m of index.matchAll(/href="[^"]*\/quizzes\/([a-z0-9-]+)\/"/g)) {
+    if (!order.includes(m[1])) order.push(m[1]);
+  }
+  assert.ok(order.length >= 20, `only ${order.length} quizzes found on the index`);
+  order.forEach((slug, i) => {
+    const html = read(`/quizzes/${slug}`);
+    const prev = anchorByLabel(html, "Previous quiz: ");
+    const next = anchorByLabel(html, "Next quiz: ");
+    assert.equal(prev, i > 0 ? `/quizzes/${order[i - 1]}/` : null, `${slug} previous`);
+    assert.equal(next, i < order.length - 1 ? `/quizzes/${order[i + 1]}/` : null, `${slug} next`);
+    assert.ok(/<nav[^>]*aria-label="quiz navigation"[\s\S]*?href="[^"]*\/quizzes\/"[^>]*>All quizzes</.test(html), `${slug} back link`);
+  });
+});
+
+test("the quiz route renders SiblingNav from the quiz index order", () => {
+  const page = fs.readFileSync(path.join(portalRoot, "src/app/quizzes/[quiz]/page.tsx"), "utf-8");
+  assert.ok(/neighborsOf\(listQuizEntries\(\)/.test(page));
+  assert.ok(/<SiblingNav[\s\S]*kind="quiz"[\s\S]*backHref="\/quizzes"/.test(page));
+});

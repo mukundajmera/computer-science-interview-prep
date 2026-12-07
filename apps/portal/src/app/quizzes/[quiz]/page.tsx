@@ -1,7 +1,9 @@
 import { notFound } from "next/navigation";
 import { loadFile } from "@/content/loader";
 import { renderPortalMarkdown } from "@/content/portal-markdown";
-import { getQuizEntry, listQuizSlugs } from "@/content/quizzes";
+import { getQuizEntry, listQuizEntries, listQuizSlugs } from "@/content/quizzes";
+import { neighborsOf } from "@/content/neighbors";
+import { SiblingNav } from "@/components/content/SiblingNav";
 import { slugToTitle } from "@/lib/utils";
 import { QuizViewer } from "@/components/interview/QuizViewer";
 import { getStructuredQuiz } from "@/content/quiz-parser";
@@ -34,6 +36,8 @@ export default async function QuizPage({ params }: Props) {
       structuredQuiz = getStructuredQuiz(params.quiz);
   }
 
+  const { prev, next } = neighborsOf(listQuizEntries(), (entry) => entry.slug === params.quiz);
+
   return (
     <div>
       <h1 className="mb-4 text-2xl font-bold">
@@ -48,6 +52,13 @@ export default async function QuizPage({ params }: Props) {
         quizHtml={quizHtml}
         answersHref={quiz.hasAnswers ? `../../reveal/quiz-answer/${params.quiz}/` : null}
         structuredQuiz={structuredQuiz}
+      />
+      <SiblingNav
+        kind="quiz"
+        prev={prev && { href: prev.href, title: prev.title }}
+        next={next && { href: next.href, title: next.title }}
+        backHref="/quizzes"
+        backLabel="All quizzes"
       />
     </div>
   );
