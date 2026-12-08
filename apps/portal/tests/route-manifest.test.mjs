@@ -363,3 +363,33 @@ test("createRouteManifest rejects unsafe route inputs", () => {
     /Unsafe portal route/
   );
 });
+
+// Audit step 9k (FLASHCARDS-01-F15, 03-F12): /flashcards/<deck> routes were missing from search and sitemap.
+test("flashcard decks are registered as /flashcards/<id> routes in the Flashcards section", () => {
+  const emptyRegistry = new Proxy({}, { get: () => [] });
+  const manifest = createRouteManifest({
+    registry: emptyRegistry,
+    quizSlugs: [],
+    interviewProblems: [],
+    flashcardDecks: [
+      { id: "trie", title: "Trie", category: "Coding" },
+      { id: "database-internals", title: "Database Internals", category: "HLD" },
+    ],
+  });
+  const decks = manifest.routes.filter((r) => r.href.startsWith("/flashcards/"));
+  assert.deepEqual(
+    decks.map((r) => [r.href, r.title, r.section, r.description]),
+    [
+      ["/flashcards/trie", "Trie Flashcards", "Flashcards", "Coding"],
+      ["/flashcards/database-internals", "Database Internals Flashcards", "Flashcards", "HLD"],
+    ]
+  );
+  assert.equal(manifest.counts.bySection.Flashcards, 2);
+});
+
+test("search index and sitemap pass the flashcard decks to the manifest", () => {
+  for (const f of ["../src/content/search-index.ts", "../src/app/sitemap.ts"]) {
+    const src = fs.readFileSync(new URL(f, import.meta.url), "utf-8");
+    assert.match(src, /flashcardDecks: getAllDecks\(\)/, f);
+  }
+});

@@ -25,7 +25,7 @@ export interface FlashcardDeck {
 const FLASHCARDS_DIR = path.join(REPO_ROOT, "flashcards");
 
 export function getFlashcardsCategory(id: string): string {
-  if (id.includes("hld") || id.includes("distributed") || id.includes("infra") || id.includes("applied-ml")) return "HLD";
+  if (id.includes("hld") || id.includes("distributed") || id.includes("infra") || id.includes("database") || id.includes("networking")) return "HLD";
   if (id.includes("lld") || id.includes("design-patterns")) return "LLD";
   if (id.includes("ai") || id.includes("genai") || id.includes("ml")) return "GenAI";
   if (id.includes("behavioral") || id.includes("salary")) return "Behavioral";

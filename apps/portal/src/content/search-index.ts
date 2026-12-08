@@ -1,3 +1,4 @@
+import { getAllDecks } from "@/content/flashcards";
 import { listInterviewProblems } from "@/content/interviews";
 import { listQuizAnswerSlugs, listQuizSlugs } from "@/content/quizzes";
 import { buildRegistry, getDraftHrefs } from "@/content/registry";
@@ -26,6 +27,7 @@ export function buildSearchIndex(): SearchEntry[] {
       ...listResourceCategoryEntries(),
       ...listResourceEntries(),
     ],
+    flashcardDecks: getAllDecks(),
     quizSlugs: listQuizSlugs(),
     quizAnswerSlugs: listQuizAnswerSlugs(),
     interviewProblems: listInterviewProblems(),
