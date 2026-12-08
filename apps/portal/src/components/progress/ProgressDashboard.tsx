@@ -117,18 +117,18 @@ export function ProgressDashboard({ knownIds, registryMap, sections }: Props) {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold">📈 Progress Dashboard</h1>
-          <p className="mt-1 text-gray-600">
+          <p className="mt-1 text-gray-600 dark:text-gray-300">
             {completedCount} of {totalKnown} completed ({overallPct}%)
           </p>
         </div>
         <div className="flex gap-2">
           <button onClick={handleExport} className="rounded bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700">Export JSON</button>
-          <button onClick={() => fileInputRef.current?.click()} className="rounded bg-gray-200 px-4 py-2 text-sm font-medium text-gray-800 hover:bg-gray-300">Import JSON</button>
+          <button onClick={() => fileInputRef.current?.click()} className="rounded bg-gray-200 px-4 py-2 text-sm font-medium text-gray-800 hover:bg-gray-300 dark:bg-gray-700 dark:text-gray-100 dark:hover:bg-gray-600">Import JSON</button>
           <input type="file" accept=".json" ref={fileInputRef} onChange={handleImport} className="hidden" />
         </div>
       </div>
       
-      <div className="mt-4 h-4 w-full rounded-full bg-gray-200 overflow-hidden">
+      <div className="mt-4 h-4 w-full rounded-full bg-gray-200 overflow-hidden dark:bg-gray-700">
         <div className="h-full bg-blue-600 transition-all duration-500" style={{ width: `${overallPct}%` }} />
       </div>
 
@@ -147,7 +147,7 @@ export function ProgressDashboard({ knownIds, registryMap, sections }: Props) {
                     </Link>
                     <span>{stat.completed} / {stat.total} ({pct}%)</span>
                   </div>
-                  <div className="h-2 w-full rounded-full bg-gray-100 overflow-hidden">
+                  <div className="h-2 w-full rounded-full bg-gray-100 overflow-hidden dark:bg-gray-800">
                     <div className="h-full bg-green-500 transition-all duration-500" style={{ width: `${pct}%` }} />
                   </div>
                 </div>
@@ -171,7 +171,7 @@ export function ProgressDashboard({ knownIds, registryMap, sections }: Props) {
         <section>
           <h2 className="text-xl font-semibold mb-4">Recent Activity</h2>
           {entries.length === 0 ? (
-            <p className="text-gray-500">
+            <p className="text-gray-500 dark:text-gray-400">
               No topics completed yet.{" "}
               <Link href="/start" className="text-blue-700 hover:underline">Start here</Link>
               {" or "}
@@ -182,7 +182,7 @@ export function ProgressDashboard({ knownIds, registryMap, sections }: Props) {
               {entries.map(([id, timestamp]) => {
                 const item = registryMap[id];
                 return (
-                  <li key={id} className="flex items-center justify-between rounded-lg border p-3 bg-white">
+                  <li key={id} className="flex items-center justify-between rounded-lg border p-3 bg-white dark:bg-gray-900">
                     <div className="flex-1 min-w-0">
                       <p className="font-medium truncate" title={item?.title || id}>
                         {item ? (
@@ -191,7 +191,7 @@ export function ProgressDashboard({ knownIds, registryMap, sections }: Props) {
                           id
                         )}
                       </p>
-                      <p className="text-xs text-gray-500">{new Date(timestamp).toLocaleDateString()} • {item?.category || "Unknown"}</p>
+                      <p className="text-xs text-gray-500 dark:text-gray-400">{new Date(timestamp).toLocaleDateString()} • {item?.category || "Unknown"}</p>
                     </div>
                     <button onClick={() => toggleComplete(id)} aria-label={`Remove ${item?.title || id}`} className="ml-4 shrink-0 text-sm text-red-600 hover:text-red-800">Remove</button>
                   </li>
@@ -207,10 +207,10 @@ export function ProgressDashboard({ knownIds, registryMap, sections }: Props) {
           <h2 className="text-lg font-semibold">Legacy or Unmapped Progress</h2>
           <ul className="mt-3 space-y-2 max-h-64 overflow-y-auto">
             {legacyEntries.map(([id, timestamp]) => (
-              <li key={id} className="flex items-center justify-between rounded-lg border border-amber-200 bg-amber-50 p-3">
+              <li key={id} className="flex items-center justify-between rounded-lg border border-amber-200 bg-amber-50 p-3 dark:bg-amber-900/30 dark:border-amber-800">
                 <div>
                   <span className="font-medium">{id}</span>
-                  <span className="ml-2 text-xs text-amber-700">{new Date(timestamp).toLocaleDateString()}</span>
+                  <span className="ml-2 text-xs text-amber-700 dark:text-amber-400">{new Date(timestamp).toLocaleDateString()}</span>
                 </div>
                 <button onClick={() => removeLegacy(id)} aria-label={`Remove ${id}`} className="text-sm text-red-600 hover:text-red-800">Remove</button>
               </li>

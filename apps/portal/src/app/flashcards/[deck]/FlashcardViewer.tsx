@@ -187,7 +187,7 @@ export function FlashcardViewer({ deckId, cards: initialCards }: FlashcardViewer
   if (displayedCards.length === 0) {
     return (
       <div className="flex flex-col h-full items-center justify-center gap-4">
-        <p className="text-gray-600">No cards due today in this deck.</p>
+        <p className="text-gray-600 dark:text-gray-300">No cards due today in this deck.</p>
         <button
           onClick={() => { setDueOnly(false); setCurrentIndex(0); }}
           className="px-4 py-2 bg-blue-600 text-white rounded-md"
@@ -210,24 +210,24 @@ export function FlashcardViewer({ deckId, cards: initialCards }: FlashcardViewer
           &larr; Back to Decks
         </Link>
         <div className="flex gap-2 items-center">
-          <span className="text-sm text-gray-500" aria-label="cards due today">
+          <span className="text-sm text-gray-500 dark:text-gray-400" aria-label="cards due today">
             {dueIds.length} due today
           </span>
           <button
             onClick={() => { setDueOnly(prev => !prev); setCurrentIndex(0); setIsFlipped(false); }}
-            className={`px-3 py-1 text-sm rounded ${dueOnly ? "bg-blue-100 text-blue-800" : "bg-gray-100 text-gray-700"}`}
+            className={`px-3 py-1 text-sm rounded ${dueOnly ? "bg-blue-100 text-blue-800" : "bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-200"}`}
           >
             {dueOnly ? "Reviewing due" : "Review due"}
           </button>
           <button 
             onClick={toggleShuffle} 
-            className={`px-3 py-1 text-sm rounded ${isShuffled ? "bg-blue-100 text-blue-800" : "bg-gray-100 text-gray-700"}`}
+            className={`px-3 py-1 text-sm rounded ${isShuffled ? "bg-blue-100 text-blue-800" : "bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-200"}`}
           >
             {isShuffled ? "🔀 Shuffled" : "Shuffle"}
           </button>
           <button 
             onClick={exportToAnki}
-            className="px-3 py-1 text-sm bg-gray-100 text-gray-700 rounded hover:bg-gray-200"
+            className="px-3 py-1 text-sm bg-gray-100 text-gray-700 rounded hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-200 dark:hover:bg-gray-600"
           >
             Export Anki TSV
           </button>
@@ -245,12 +245,12 @@ export function FlashcardViewer({ deckId, cards: initialCards }: FlashcardViewer
         >
           {/* Front */}
           <div 
-            className="absolute inset-0 bg-white border-2 border-gray-200 rounded-xl shadow-lg p-8 flex flex-col justify-center items-center text-center"
+            className="absolute inset-0 bg-white border-2 border-gray-200 rounded-xl shadow-lg p-8 flex flex-col justify-center items-center text-center dark:bg-gray-900 dark:border-gray-700"
             style={{ backfaceVisibility: "hidden" }}
           >
             <div className="text-sm text-gray-400 absolute top-4 left-4">Question</div>
             {currentGrade && (
-              <div className="absolute top-4 right-4 text-xs font-bold uppercase tracking-wider text-gray-500">
+              <div className="absolute top-4 right-4 text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">
                 Last: {currentGrade}
               </div>
             )}
@@ -261,7 +261,7 @@ export function FlashcardViewer({ deckId, cards: initialCards }: FlashcardViewer
 
           {/* Back */}
           <div 
-            className="absolute inset-0 bg-gray-50 border-2 border-gray-300 rounded-xl shadow-lg p-8 flex flex-col justify-center items-center text-center"
+            className="absolute inset-0 bg-gray-50 border-2 border-gray-300 rounded-xl shadow-lg p-8 flex flex-col justify-center items-center text-center dark:bg-gray-800 dark:border-gray-600"
             style={{ backfaceVisibility: "hidden", transform: "rotateY(180deg)" }}
           >
             <div className="text-sm text-gray-400 absolute top-4 left-4">Answer</div>
@@ -283,11 +283,11 @@ export function FlashcardViewer({ deckId, cards: initialCards }: FlashcardViewer
         </div>
 
         {/* Navigation */}
-        <div className="flex justify-between items-center w-full px-4 text-gray-500">
+        <div className="flex justify-between items-center w-full px-4 text-gray-500 dark:text-gray-400">
           <button 
             onClick={handlePrev}
             disabled={currentIndex === 0}
-            className="px-4 py-2 disabled:opacity-50 hover:text-gray-900"
+            className="px-4 py-2 disabled:opacity-50 hover:text-gray-900 dark:hover:text-gray-100"
           >
             &larr; Prev
           </button>
@@ -297,7 +297,7 @@ export function FlashcardViewer({ deckId, cards: initialCards }: FlashcardViewer
           <button 
             onClick={handleNext}
             disabled={currentIndex >= displayedCards.length - 1}
-            className="px-4 py-2 disabled:opacity-50 hover:text-gray-900"
+            className="px-4 py-2 disabled:opacity-50 hover:text-gray-900 dark:hover:text-gray-100"
           >
             Next &rarr;
           </button>

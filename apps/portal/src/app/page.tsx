@@ -37,7 +37,7 @@ export default function HomePage() {
       <h1 className="text-3xl font-bold">
         🎯 System Design Interview Prep
       </h1>
-      <p className="mt-2 text-lg text-gray-600">
+      <p className="mt-2 text-lg text-gray-600 dark:text-gray-300">
         Master LLD, HLD, Design Patterns, and GenAI system design — all in one
         place.
       </p>
@@ -51,7 +51,7 @@ export default function HomePage() {
         </Link>
         <Link
           href="/progress"
-          className="rounded-lg border bg-white px-6 py-2 font-semibold text-gray-700 hover:bg-gray-50"
+          className="rounded-lg border bg-white px-6 py-2 font-semibold text-gray-700 hover:bg-gray-50 dark:bg-gray-900 dark:text-gray-200 dark:hover:bg-gray-800"
         >
           Continue Learning
         </Link>

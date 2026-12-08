@@ -30,14 +30,14 @@ export function SectionCard({
             <SectionProgressBadge itemIds={progressItemIds} />
           ) : null}
           {summary ? (
-            <span className="rounded-full bg-gray-100 px-2 py-0.5 text-xs font-medium text-gray-600">
+            <span className="rounded-full bg-gray-100 px-2 py-0.5 text-xs font-medium text-gray-600 dark:bg-gray-800 dark:text-gray-300">
               {summary}
             </span>
           ) : null}
         </div>
       </div>
       <h2 className="mt-2 font-semibold group-hover:text-blue-600">{label}</h2>
-      <p className="mt-1 text-sm text-gray-500">{description}</p>
+      <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">{description}</p>
     </Link>
   );
 }
