@@ -123,7 +123,7 @@ export const LEARNING_PATHS_DATA: LearningPath[] = [
     subtitle: "High-Scale Distributed Systems, Consensus & Fault Tolerance",
     targetRole: "Senior Engineers (5+ years) targeting Staff/Senior interview loops",
     durationWeeks: 10,
-    description: "Master consensus protocols, global distributed transactions, resilient streaming pipelines, payment architectures, and GenAI RAG systems.",
+    description: "Master consensus protocols, global distributed transactions, resilient streaming pipelines, and payment architectures.",
     milestones: [
       {
         category: "1. Consensus & Distributed Data Foundations",
@@ -185,7 +185,7 @@ export const LEARNING_PATHS_DATA: LearningPath[] = [
     subtitle: "Multi-Region Active-Active, Failure Domains & System Architecture",
     targetRole: "Staff+, Principal Engineers, Technical Architects, VP/Directors of Engineering",
     durationWeeks: 12,
-    description: "Lead enterprise-scale technical decisions: active-active multi-region replication, zero-downtime database migrations, storage engine internals, and autonomous agent orchestration.",
+    description: "Lead enterprise-scale technical decisions: active-active multi-region replication, zero-downtime database migrations, and storage engine internals.",
     milestones: [
       {
         category: "1. Global Multi-Region & High Availability",
