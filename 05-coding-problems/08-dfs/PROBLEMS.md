@@ -19,7 +19,7 @@
 ## 3. Path Sum
 
 **Summary:** Decide whether some root-to-leaf path in a binary tree adds up to a target.
-**Practice:** [lc-0064-minimum-path-sum](../problem-bank/lc-0064-minimum-path-sum/README.md)
+**Practice:** [lc-0112-path-sum](../problem-bank/lc-0112-path-sum/README.md)
 
 **Hints:** 1. Keep track of current sum. 2. Check at leaf nodes. 3. Subtract value from target.
 **Complexity:** Time: O(N), Space: O(H)
