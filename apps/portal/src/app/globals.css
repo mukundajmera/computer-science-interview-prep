@@ -61,6 +61,14 @@ body {
   border-color: var(--border);
 }
 
+/* Long unbreakable tokens (inline code, link URLs, bold and span runs) overflow
+   a 390px column and get clipped at the right edge, so let them wrap. pre keeps
+   its own horizontal scroll, and table cells are excluded: anywhere-wrapping
+   shrinks min-content widths, which would collapse columns to one letter. */
+.prose :where(code, a, strong, b, span):not(pre *):not(table *) {
+  overflow-wrap: anywhere;
+}
+
 /* Heading anchor links (SITE-03). The element carries a class, so the
    class-excluding prose rules above deliberately leave it unstyled. Muted keeps
    the marker above 4.5:1 in both themes. */
