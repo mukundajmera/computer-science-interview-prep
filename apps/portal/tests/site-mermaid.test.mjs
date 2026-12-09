@@ -78,6 +78,7 @@ async function importMermaidUtils() {
 const { renderMarkdown } = await importLoaderModule();
 const {
   MERMAID_FALLBACK_NOTICE,
+  excludeFromJson,
   findMermaidBlocks,
   hasMermaidBlocks,
   pickMermaidTheme,
@@ -130,6 +131,23 @@ test("helper ignores non-mermaid code blocks and reports false when no diagram e
   );
   assert.equal(hasMermaidBlocks(plainHtml), false);
   assert.deepEqual(findMermaidBlocks(plainHtml), []);
+});
+
+test("a React-owned element no longer breaks JSON.stringify inside Mermaid", () => {
+  const html = {};
+  html.__reactFiber = { stateNode: html };
+  const selection = { _parents: [html] };
+  assert.throws(() => JSON.stringify(selection), /circular/);
+
+  excludeFromJson(html);
+  excludeFromJson(html);
+  assert.equal(JSON.stringify(selection), '{"_parents":[null]}');
+  assert.deepEqual(Object.keys(html), ["__reactFiber"]);
+
+  assert.match(
+    readSource("src/components/content/MermaidBlock.tsx"),
+    /excludeFromJson\(document\.documentElement\);/
+  );
 });
 
 test("pickMermaidTheme maps the html dark class to dark or default", () => {

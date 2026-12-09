@@ -160,3 +160,27 @@ test("every Markdown file renders without a KaTeX parse error", async () => {
   assert.ok(typeset > 1000, `only ${typeset} formulas rendered; math is not wired up`);
   assert.deepEqual(offenders, []);
 });
+
+test("math in a heading reads once in the contents list, without TeX source", async () => {
+  const source = fs.readFileSync(
+    fileURLToPath(new URL("../src/content/heading-anchors.ts", import.meta.url)),
+    "utf-8"
+  );
+  const out = ts.transpileModule(source, {
+    compilerOptions: { module: ts.ModuleKind.ES2022, target: ts.ScriptTarget.ES2022 },
+  });
+  fs.writeFileSync(path.join(tempDir, "heading-anchors.mjs"), out.outputText);
+  const { buildArticleOutline } = await import(
+    pathToFileURL(path.join(tempDir, "heading-anchors.mjs")).href
+  );
+  const { html } = await renderMarkdown(
+    "## Replication for $100\\text{PB}$ Scale\n\n## Trees ($\\text{B}^\\varepsilon$-Trees)\n\n## CFT: $n<3$ & more\n"
+  );
+  const { sections, headings } = buildArticleOutline([{ html }]);
+  assert.deepEqual(
+    headings.map((h) => h.text),
+    ["Replication for 100PB Scale", "Trees (Bε-Trees)", "CFT: n<3 & more"]
+  );
+  assert.equal(headings[0].id, "replication-for-100pb-scale");
+  assert.match(sections[0].html, /class="katex"/);
+});
