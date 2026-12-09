@@ -113,6 +113,20 @@ export function hasMermaidBlocks(html: string): boolean {
   return findMermaidBlocks(html).length > 0;
 }
 
+/**
+ * Mermaid's block-beta layout runs JSON.stringify over d3 selections for its
+ * debug log, and those hold `<html>`. React hangs a circular fiber graph on that
+ * element, so every block diagram would throw. A non-enumerable `toJSON` keeps
+ * the element out of serialisation.
+ */
+export function excludeFromJson(element: object): void {
+  if ("toJSON" in element) return;
+  Object.defineProperty(element, "toJSON", {
+    configurable: true,
+    value: () => null,
+  });
+}
+
 /** Picks Mermaid's theme from the `<html>` class list or class string. */
 export function pickMermaidTheme(
   classSource: string | ClassListLike | null | undefined

@@ -48,14 +48,48 @@ const ESCAPED_ENTITIES: Record<string, string> = {
   "&quot;": '"',
   "&#39;": "'",
   "&#x27;": "'",
+  "&#x26;": "&",
+  "&#x3C;": "<",
   "&nbsp;": " ",
 };
 
+const KATEX_OPEN = '<span class="katex">';
+
+/**
+ * KaTeX writes every formula three times: MathML tokens, the TeX source in an
+ * <annotation>, and the visual spans. Keep only the MathML tokens, so a heading
+ * like "$100\\text{PB}$" reads "100PB" instead of leaking its TeX source.
+ */
+function collapseKatex(html: string): string {
+  let out = html;
+  let start = out.indexOf(KATEX_OPEN);
+  while (start !== -1) {
+    const spanTags = /<(\/?)span\b[^>]*>/g;
+    spanTags.lastIndex = start;
+    let depth = 0;
+    let end = out.length;
+    for (let tag = spanTags.exec(out); tag; tag = spanTags.exec(out)) {
+      depth += tag[1] ? -1 : 1;
+      if (depth === 0) {
+        end = spanTags.lastIndex;
+        break;
+      }
+    }
+    const math = /<math[\s\S]*?<\/math>/.exec(out.slice(start, end))?.[0] ?? "";
+    const tokens = math
+      .replace(/<annotation[\s\S]*?<\/annotation>/g, "")
+      .replace(/<[^>]*>/g, "");
+    out = out.slice(0, start) + tokens + out.slice(end);
+    start = out.indexOf(KATEX_OPEN);
+  }
+  return out;
+}
+
 /** Heading markup into the plain text used for the slug and the contents list. */
 export function headingPlainText(inlineHtml: string): string {
-  const withoutTags = inlineHtml.replace(/<[^>]*>/g, " ");
+  const withoutTags = collapseKatex(inlineHtml).replace(/<[^>]*>/g, " ");
   const decoded = withoutTags.replace(
-    /&(?:amp|lt|gt|quot|nbsp|#39|#x27);/g,
+    /&(?:amp|lt|gt|quot|nbsp|#39|#x27|#x26|#x3C);/g,
     (entity) => ESCAPED_ENTITIES[entity] ?? entity
   );
   return decoded.replace(/\s+/g, " ").trim();

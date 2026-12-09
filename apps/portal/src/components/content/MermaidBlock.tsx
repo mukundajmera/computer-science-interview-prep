@@ -7,6 +7,7 @@ import {
   MERMAID_FALLBACK_NOTICE,
   MERMAID_NOTICE_ATTR,
   MERMAID_SOURCE_ATTR,
+  excludeFromJson,
   pickMermaidTheme,
   renderMermaidSource,
   type MermaidBlockRenderResult,
@@ -113,6 +114,7 @@ export function MermaidBlock({ children }: { children: ReactNode }) {
           const mermaidModule = await import("mermaid");
           if (cancelled) return;
           const mermaid = mermaidModule.default;
+          excludeFromJson(document.documentElement);
           mermaid.initialize({
             startOnLoad: false,
             securityLevel: "strict",
