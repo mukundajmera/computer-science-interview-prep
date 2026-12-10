@@ -428,7 +428,7 @@ zk = new ZooKeeper(connectionString, sessionTimeout, event -> {
 - [System Design Fundamentals](../../00-theory/system-design-fundamentals/) - Consensus and distributed systems foundations
 - [Message Queues](../message-queues/) - Kafka coordination
 
-## ZooKeeper Overview
+**ZooKeeper Overview**
 
 ## Why do we need it?
 

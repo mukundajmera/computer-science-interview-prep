@@ -204,7 +204,7 @@ If the system must ingest an astronomical volume of writes—such as millions of
 - [Database Replication](../database-replication/)
 - [Relational Databases](../relational-databases/)
 
-## Cassandra Overview
+**Cassandra Overview**
 
 ## Why do we need it?
 - Handle sustained high-ingest workloads across many nodes.
@@ -286,7 +286,7 @@ If the system must ingest an astronomical volume of writes—such as millions of
 - [HLD Concepts Quiz](../../quizzes/hld-concepts-quiz.md)
 - [HLD Concepts Flashcards](../../flashcards/hld-concepts.md)
 
-## DynamoDB Overview
+**DynamoDB Overview**
 
 ## Why do we need it?
 

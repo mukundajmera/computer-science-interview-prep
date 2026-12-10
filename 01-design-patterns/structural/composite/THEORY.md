@@ -117,7 +117,7 @@ graph TD
 
 ## 🎤 Interview Q&A
 
-### Junior Level
+**Junior Level**
 
 ### Q1: What kind of structure is the Composite pattern designed for?
 **A:** It is designed for tree-like object structures (part-whole hierarchies) where you want clients to treat individual objects and compositions of objects uniformly.
@@ -125,7 +125,7 @@ graph TD
 ### Q2: What are the main components of the Composite pattern?
 **A:** Component (the common interface), Leaf (the end nodes that do the work), and Composite/Container (the branch nodes that contain children and delegate work to them).
 
-### Mid Level
+**Mid Level**
 
 ### Q3: How do you handle operations only valid for composites, like `addChild()`?
 **A:** There are two main approaches:
@@ -144,7 +144,7 @@ Most frameworks prefer Transparency, throwing exceptions for Leaves.
 ### Q5: How do you optimize traversal in large composites?
 **A:** You can use caching. If the `getSize()` of a large directory takes a long time, the `Composite` can cache the total size. The cache is invalidated when a child is added or removed. You can also implement parent references to propagate invalidation up the tree.
 
-### Senior Level
+**Senior Level**
 
 ### Q6: How does the Visitor pattern work with Composite?
 **A:** The Composite pattern's structure makes it an ideal candidate for the Visitor pattern. Since adding new operations to the `Component` interface requires changing all classes, you can use the Visitor pattern to execute operations over a Composite tree without changing the component classes. The `Component` interface just needs an `accept(Visitor v)` method.
@@ -152,7 +152,7 @@ Most frameworks prefer Transparency, throwing exceptions for Leaves.
 ### Q7: What are the memory implications of deep Composite trees?
 **A:** Deep trees can cause `StackOverflowError` if traversed recursively. In large-scale systems (like rendering a complex DOM tree), it's often better to convert recursive traversal into iterative traversal using an explicit Stack or Queue data structure to manage the tree exploration.
 
-### Staff Level
+**Staff Level**
 
 ### Q8: How would you store and query a Composite structure in a relational database?
 **A:** Storing trees in an RDBMS is notoriously tricky. Common patterns include:

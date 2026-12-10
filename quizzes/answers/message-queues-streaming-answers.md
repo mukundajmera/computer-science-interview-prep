@@ -1,6 +1,6 @@
 # Message Queues and Streaming Quiz - Answer Key
 
-## Answers
+**Answers**
 
 ## Question 1
 

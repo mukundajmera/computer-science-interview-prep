@@ -205,7 +205,7 @@ Understanding the deep internal mechanisms—from B+Trees and MVCC to query opti
 - [NoSQL Databases](../nosql-databases/)
 - [Redis](../redis/)
 
-## PostgreSQL Overview
+**PostgreSQL Overview**
 
 ## Why do we need it?
 

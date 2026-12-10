@@ -118,7 +118,7 @@ graph LR
 
 ## 🎤 Interview Q&A
 
-### Junior Level
+**Junior Level**
 
 ### Q1: What is the main goal of the Facade pattern?
 **A:** The main goal is to provide a simplified, higher-level interface to a complex subsystem, making it easier for clients to use while decoupling them from the subsystem's internal details.
@@ -126,7 +126,7 @@ graph LR
 ### Q2: Does the Facade prevent clients from accessing the subsystem directly?
 **A:** No, it doesn't. A Facade provides a simplified interface for common tasks, but it does not encapsulate or hide the subsystem classes completely. Power users who need fine-grained control can still bypass the Facade and use the subsystem classes directly.
 
-### Mid Level
+**Mid Level**
 
 ### Q3: When would you NOT use a Facade?
 **A:** You should avoid it when:
@@ -146,7 +146,7 @@ graph LR
 ### Q5: Can a Facade be harmful?
 **A:** Yes, the primary risk is that the Facade can become a "God Object" coupled to every single class of an app. If a Facade gets too large and does too many things, it violates the Single Responsibility Principle.
 
-### Senior Level
+**Senior Level**
 
 ### Q6: How do you prevent a Facade from becoming a God Object?
 **A:** If a Facade gets too large, you should split it into multiple, smaller, more cohesive Facades. For example, instead of a single `SystemFacade`, you might have a `BillingFacade` and a `ShippingFacade`. You can also ensure the Facade only does orchestration and delegates all actual business logic to the underlying subsystem.
@@ -154,7 +154,7 @@ graph LR
 ### Q7: How does Facade relate to the API Gateway pattern in microservices?
 **A:** An API Gateway is essentially the Facade pattern applied at the distributed system level (Network/Architecture level). Like a class-level Facade, an API Gateway provides a single, unified entry point for clients, hiding the complexity of the underlying microservices (routing, aggregation, authentication) and reducing client-to-service chatter.
 
-### Staff Level
+**Staff Level**
 
 ### Q8: How would you use a Facade to migrate a monolithic legacy system to microservices?
 **A:** This is the core of the **Strangler Fig Pattern**.

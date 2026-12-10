@@ -14,7 +14,7 @@ This document describes the actual merged code and tests for the counter. The sy
 | **v2-extended** | Fixed-size array of `Cell` objects (striped counter). | Time: O(1) increment, O(N) get<br>Space: O(N) | Reduces contention by N. Unused cells waste memory. |
 | **v3-optimized** | Dynamically resizing array with contention detection and probe hashing. | Time: O(1) increment, O(N) get<br>Space: O(N) | Scales near-linearly with CPUs. Complex resize logic and false sharing risks. |
 
-## Code Paths
+**Code Paths**
 ## v1-basic
 The basic implementation uses a single `synchronized` block or `ReentrantLock`. Any call to `increment()` or `get()` must acquire this lock, guaranteeing mutual exclusion. The result is total accuracy but strict serialization.
 
