@@ -71,7 +71,7 @@ export default function StartPage() {
             ].map((item, idx) => (
               <div key={item.id} className={`relative flex flex-col items-center md:flex-row ${idx % 2 === 0 ? "md:flex-row-reverse" : ""}`}>
                 <div className="absolute left-1/2 flex h-8 w-8 -translate-x-1/2 items-center justify-center rounded-full border-4 border-white bg-gray-200 dark:border-gray-950 dark:bg-gray-800 hidden md:flex">
-                  <span className="text-xs font-bold text-gray-500">{item.id}</span>
+                  <span className="text-xs font-bold text-gray-500 dark:text-gray-400">{item.id}</span>
                 </div>
                 
                 <div className={`w-full md:w-1/2 ${idx % 2 === 0 ? "md:pl-12" : "md:pr-12"}`}>

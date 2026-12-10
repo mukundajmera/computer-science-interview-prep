@@ -21,16 +21,16 @@ const toneClasses: Record<RevealTone, {
   button: string;
 }> = {
   amber: {
-    panel: "border-amber-300 bg-amber-50",
-    title: "text-amber-900",
-    text: "text-amber-700",
-    button: "bg-amber-200 text-amber-900 hover:bg-amber-300",
+    panel: "border-amber-300 bg-amber-50 dark:border-amber-800 dark:bg-amber-900",
+    title: "text-amber-900 dark:text-amber-100",
+    text: "text-amber-700 dark:text-amber-300",
+    button: "bg-amber-200 text-amber-900 hover:bg-amber-300 dark:bg-amber-800 dark:text-amber-100 dark:hover:bg-amber-700",
   },
   green: {
-    panel: "border-green-300 bg-green-50",
-    title: "text-green-900",
-    text: "text-green-700",
-    button: "bg-green-200 text-green-900 hover:bg-green-300",
+    panel: "border-green-300 bg-green-50 dark:border-green-800 dark:bg-green-900",
+    title: "text-green-900 dark:text-green-100",
+    text: "text-green-700 dark:text-green-300",
+    button: "bg-green-200 text-green-900 hover:bg-green-300 dark:bg-green-800 dark:text-green-100 dark:hover:bg-green-700",
   },
 };
 
@@ -98,7 +98,7 @@ export function RevealPanel({
       {!revealed && !error ? (
         <p className={`mt-2 text-sm ${classes.text}`}>{description}</p>
       ) : null}
-      {error ? <p className="mt-2 text-sm text-red-700">{error}</p> : null}
+      {error ? <p className="mt-2 text-sm text-red-700 dark:text-red-300">{error}</p> : null}
       <div
         id={contentId}
         role="region"

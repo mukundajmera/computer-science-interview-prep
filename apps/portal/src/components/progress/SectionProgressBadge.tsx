@@ -18,7 +18,7 @@ export function SectionProgressBadge({ itemIds }: SectionProgressBadgeProps) {
 
   return (
     <span
-      className="rounded-full bg-blue-50 px-2 py-0.5 text-xs font-medium text-blue-700"
+      className="rounded-full bg-blue-50 px-2 py-0.5 text-xs font-medium text-blue-700 dark:bg-blue-950 dark:text-blue-200"
       title={`${completed} of ${itemIds.length} completed`}
     >
       {pct}% done

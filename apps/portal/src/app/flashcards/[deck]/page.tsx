@@ -43,8 +43,8 @@ export default async function DeckPage({ params }: { params: { deck: string } })
     <div className="max-w-4xl mx-auto py-8 px-4 sm:px-6 lg:px-8 h-[calc(100vh-64px)] flex flex-col">
       <div className="mb-4 flex justify-between items-center">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">{deckData.title}</h1>
-          <p className="text-sm text-gray-500">{deckData.cardCount} cards • {deckData.category}</p>
+          <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100">{deckData.title}</h1>
+          <p className="text-sm text-gray-500 dark:text-gray-400">{deckData.cardCount} cards • {deckData.category}</p>
         </div>
       </div>
       
