@@ -2,7 +2,7 @@ flowchart TB
   %% 64-bit Snowflake ID, most significant bit first: 1 + 41 + 5 + 5 + 12 = 64.
   %% Stacked top to bottom so the labels stay readable on a phone.
   S["Bit 63<br/>Sign, 1 bit<br/>always 0"]
-  T["Bits 62 to 22<br/>Timestamp in ms<br/>41 bits"]
+  T["Bits 62 to 22<br/>Timestamp<br/>41 bits, in ms"]
   DC["Bits 21 to 17<br/>Datacenter ID<br/>5 bits"]
   W["Bits 16 to 12<br/>Worker ID<br/>5 bits"]
   SEQ["Bits 11 to 0<br/>Sequence<br/>12 bits"]
