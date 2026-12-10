@@ -433,7 +433,7 @@ orders.join(shipments)
 - [Time-Series Databases](../time-series-databases/) - Output destination
 - [Distributed Coordination](../distributed-coordination/) - Cluster coordination
 
-## Flink Overview
+**Flink Overview**
 
 ## Why do we need it?
 

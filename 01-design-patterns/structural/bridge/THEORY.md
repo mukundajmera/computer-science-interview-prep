@@ -120,7 +120,7 @@ graph TD
 
 ## 🎤 Interview Q&A
 
-### Junior Level
+**Junior Level**
 
 ### Q1: What is the main purpose of the Bridge pattern?
 **A:** The main purpose is to decouple an abstraction from its implementation so that the two can vary independently. It prevents a "Cartesian product" explosion of subclasses when a system varies along two independent dimensions.
@@ -131,7 +131,7 @@ graph TD
 - **Strategy**: Behavioral pattern used to swap algorithms at runtime.
 Both use composition, but their intent is different. Strategy is about behavior, Bridge is about structure.
 
-### Mid Level
+**Mid Level**
 
 ### Q3: Bridge vs Adapter - what's the difference?
 **A:** 
@@ -151,7 +151,7 @@ Both use composition, but their intent is different. Strategy is about behavior,
 ### Q5: Can the Bridge pattern have more than two dimensions?
 **A:** Yes, but it becomes complex. You would have an abstraction that holds references to multiple implementation interfaces. For example, a `Shape` might hold a `Color` (implementation 1) and a `BorderType` (implementation 2). This is just extending the principle of composition over inheritance.
 
-### Senior Level
+**Senior Level**
 
 ### Q6: How does Dependency Injection (DI) relate to the Bridge pattern?
 **A:** DI is the modern way to wire up a Bridge pattern. Instead of hardcoding the implementation object within the abstraction's constructor, a DI container injects the specific `Implementation` (e.g., `WindowsRenderer`) into the `Abstraction` (e.g., `Button`) at runtime. This maximizes the decoupling the pattern aims to achieve.
@@ -162,7 +162,7 @@ Both use composition, but their intent is different. Strategy is about behavior,
 - Database drivers (JDBC: `java.sql.Connection` is the abstraction, driver-specific implementations are the bridge).
 - Messaging systems (Abstraction: UserMessage, SystemMessage; Implementation: SMS, Email, Push).
 
-### Staff Level
+**Staff Level**
 
 ### Q8: How would you evolve a system from tangled inheritance to a Bridge architecture without downtime or breaking clients?
 **A:** Refactoring a tangled `O(N*M)` hierarchy requires careful steps:

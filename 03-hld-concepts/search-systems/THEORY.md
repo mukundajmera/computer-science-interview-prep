@@ -444,7 +444,7 @@ Books: avg_price $15 (2000 items)
 - [Caching](../caching/) - Search result caching strategies
 - [Database Sharding](../database-sharding/) - Horizontal partitioning patterns
 
-## Elasticsearch Overview
+**Elasticsearch Overview**
 
 ## Why do we need it?
 - Provide relevance-ranked search beyond exact database indexing.
