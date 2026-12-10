@@ -471,6 +471,10 @@ export function validateRevealRoutePairs(
 const codingSourceDir = path.join(repoRoot, "05-coding-problems");
 
 /** React escapes text nodes as &, <, >, " and ' - match the rendered HTML exactly. */
+function escapeRegExp(text) {
+  return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
 function escapeHtmlText(text) {
   return text
     .replace(/&/g, "&amp;")
@@ -539,7 +543,8 @@ export function validateCodingTopicContent(
     const html = fs
       .readFileSync(pagePath, "utf-8")
       .replace(flightScriptPattern, "");
-    const titles = problemTitles(fs.readFileSync(problemsPath, "utf-8"));
+    const problemsMarkdown = fs.readFileSync(problemsPath, "utf-8");
+    const titles = problemTitles(problemsMarkdown);
     if (titles.length === 0) {
       failures.push(`${topic}: PROBLEMS.md lists no problems`);
     }
@@ -549,6 +554,31 @@ export function validateCodingTopicContent(
     if (missingTitles.length > 0) {
       failures.push(
         `${topic}: problems missing from the page: ${missingTitles.slice(0, 3).join("; ")}`
+      );
+    }
+
+    // Titles alone prove little: the README, the nav and the code also mention
+    // problem names. These two only hold when the problems article itself is on
+    // the page - its own H1 (rendered as the article's h2 heading) and its
+    // problem-bank Practice links.
+    const heading = problemsMarkdown.match(/^#\s+(.+?)\s*$/m);
+    if (!heading) {
+      failures.push(`${topic}: PROBLEMS.md has no H1 heading`);
+    } else {
+      const headingPattern = new RegExp(
+        `<h2 id="[^"]*">${escapeRegExp(escapeHtmlText(heading[1]))}<a `
+      );
+      if (!headingPattern.test(html)) {
+        failures.push(
+          `${topic}: the problems section heading "${heading[1]}" is not on the page`
+        );
+      }
+    }
+    const practiceLinks = (problemsMarkdown.match(/problem-bank\//g) ?? []).length;
+    const practiceAnchors = (html.match(/problem-bank\//g) ?? []).length;
+    if (practiceAnchors < practiceLinks) {
+      failures.push(
+        `${topic}: ${practiceAnchors} problem-bank links on the page, ${practiceLinks} in PROBLEMS.md`
       );
     }
 

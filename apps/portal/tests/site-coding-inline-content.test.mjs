@@ -80,7 +80,7 @@ const TOPIC = {
   problemsFile: "05-coding-problems/08-dfs/PROBLEMS.md",
 };
 
-test("a topic page renders README, then PROBLEMS.md under a Problems heading, plus its code", async () => {
+test("a topic page renders the README, then its PROBLEMS.md, plus its code", async () => {
   const harness = loadAssembly({
     files: {
       [TOPIC.markdownFile]: "# Pattern 08\n\nTheory text.",
@@ -140,6 +140,74 @@ test("problems still render when the topic has no README yet", async () => {
   const page = await loadCodingTopicContent(TOPIC);
   assert.equal(page.sections.length, 1);
   assert.match(page.sections[0].html, /Maximum Depth/);
+});
+
+// --- part 1b: the registry hands each topic its PROBLEMS.md ------------------
+
+/** Compiles the portal's src tree into one temp dir and resolves "@/x" imports there. */
+function buildPortalModules() {
+  // Inside node_modules so the compiled modules resolve the portal's real packages.
+  const dir = fs.mkdtempSync(path.join(portalRoot, "node_modules", ".tmp-codingregistry-"));
+  test.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const srcRoot = path.join(portalRoot, "src");
+  const files = [];
+  const walk = (d) => {
+    for (const entry of fs.readdirSync(d, { withFileTypes: true })) {
+      const full = path.join(d, entry.name);
+      if (entry.isDirectory()) walk(full);
+      else if (/\.tsx?$/.test(entry.name)) files.push(full);
+    }
+  };
+  walk(srcRoot);
+
+  for (const file of files) {
+    const rel = path.relative(srcRoot, file).split(path.sep).join("/");
+    const outRel = rel.replace(/\.tsx?$/, ".mjs");
+    const outPath = path.join(dir, outRel);
+    fs.mkdirSync(path.dirname(outPath), { recursive: true });
+    const src = fs
+      .readFileSync(file, "utf-8")
+      .replace(/(from\s+|import\()"(@\/|\.{1,2}\/)([^"]+)"/g, (whole, prefix, kind, spec) => {
+        const target =
+          kind === "@/" ? spec : path.posix.join(path.posix.dirname(rel), spec);
+        const clean = target.replace(/\.(tsx?|jsx?)$/, "");
+        const relative = path.posix.relative(
+          path.posix.dirname(rel),
+          `${clean}.mjs`
+        );
+        return `${prefix}"${relative.startsWith(".") ? relative : `./${relative}`}"`;
+      });
+    fs.writeFileSync(
+      outPath,
+      ts.transpileModule(src, {
+        compilerOptions: {
+          module: ts.ModuleKind.ES2022,
+          target: ts.ScriptTarget.ES2022,
+          jsx: ts.JsxEmit.ReactJSX,
+        },
+      }).outputText
+    );
+  }
+  return dir;
+}
+
+test("the registry gives every numbered coding topic its PROBLEMS.md", async () => {
+  const dir = buildPortalModules();
+  const { buildRegistry } = await import(
+    pathToFileURL(path.join(dir, "content/registry.mjs")).href
+  );
+  const { codingTopics } = buildRegistry();
+  const byTopic = new Map(codingTopics.map((topic) => [topic.topic, topic]));
+
+  for (const topic of topicDirs) {
+    const entry = byTopic.get(topic);
+    assert.ok(entry, `${topic}: in the registry`);
+    assert.equal(
+      entry.problemsFile,
+      `05-coding-problems/${topic}/PROBLEMS.md`,
+      `${topic}: problemsFile points at its PROBLEMS.md`
+    );
+  }
 });
 
 // --- part 2: the real solution files reach the page -------------------------
