@@ -175,7 +175,9 @@ test("export: every pattern page shows all of its non-empty Java and Python file
       const base = path.join(root, cat, slug);
       const expected = count(path.join(base, "java"), ".java") + count(path.join(base, "python"), ".py");
       assert.equal((html.match(/<h4 class="font-mono/g) || []).length, expected, `${cat}/${slug} files shown`);
-      assert.equal(html.includes('<h2 class="mb-6 text-xl font-bold text-gray-800">Code</h2>'), expected > 0, `${cat}/${slug} Code heading`);
+      // Match on the heading text, not the class list: the heading picked up a dark: text
+      // variant in the dark-mode sweep and pinning the literal class breaks on cosmetic changes.
+      assert.equal(/<h2[^>]*>Code<\/h2>/.test(html), expected > 0, `${cat}/${slug} Code heading`);
       checked++;
     }
   }
@@ -207,7 +209,7 @@ test("export: every LLD, HLD project and HLD concept page shows all of its non-e
       const expected = count(path.join(root, slug, "java"), ".java") + count(path.join(root, slug, "python"), ".py");
       const shown = (html.match(/<h4 class="font-mono/g) || []).length;
       assert.equal(shown, expected, `${route}/${slug}: ${shown} files shown, ${expected} on disk`);
-      assert.equal(html.includes('<h2 class="mb-6 text-xl font-bold text-gray-800">Code</h2>'), expected > 0, `${route}/${slug} Code heading`);
+      assert.equal(/<h2[^>]*>Code<\/h2>/.test(html), expected > 0, `${route}/${slug} Code heading`);
       if (expected > 0) withCode++;
       checked++;
     }

@@ -93,7 +93,7 @@ export function FlashcardCatalog({ decks }: { decks: FlashcardDeck[] }) {
             <Link key={deck.id} href={`/flashcards/${deck.id}`}>
               <div className="border rounded-lg p-5 hover:shadow-lg transition-shadow bg-white h-full flex flex-col cursor-pointer dark:border-gray-800 dark:bg-gray-900">
                 <div className="flex justify-between items-start mb-2">
-                  <h3 className="text-lg font-bold text-gray-900">{deck.title}</h3>
+                  <h3 className="text-lg font-bold text-gray-900 dark:text-gray-100">{deck.title}</h3>
                   <span className="text-xs bg-gray-100 px-2 py-1 rounded-md text-gray-600 font-semibold dark:bg-gray-800 dark:text-gray-300">{deck.category}</span>
                 </div>
                 <div className="mt-auto pt-4 space-y-3">

@@ -55,7 +55,7 @@ export function InterviewStepper({ template, problemTitle }: Props) {
       {/* Header */}
       <div className="flex flex-wrap items-center gap-3">
         <h1 className="text-2xl font-bold">{problemTitle}</h1>
-        <span className="rounded-full bg-blue-100 px-3 py-1 text-xs font-semibold text-blue-800">
+        <span className="rounded-full bg-blue-100 px-3 py-1 text-xs font-semibold text-blue-800 dark:bg-blue-900 dark:text-blue-200">
           {template.label} · {template.totalMin} min
         </span>
       </div>
@@ -92,7 +92,7 @@ export function InterviewStepper({ template, problemTitle }: Props) {
           <div className="text-right">
             <div
               className={`text-2xl font-mono font-bold ${
-                overTime ? "text-red-600 dark:text-red-400" : "text-gray-900"
+                overTime ? "text-red-600 dark:text-red-400" : "text-gray-900 dark:text-gray-100"
               }`}
             >
               {timerDisplay(overTime, elapsedSec, stepDurationSec, remaining, formatTime)}
@@ -109,8 +109,8 @@ export function InterviewStepper({ template, problemTitle }: Props) {
             onClick={() => setRunning(!running)}
             className={`rounded-lg px-4 py-2 text-sm font-medium transition-colors ${
               running
-                ? "bg-yellow-100 text-yellow-800 hover:bg-yellow-200"
-                : "bg-green-100 text-green-800 hover:bg-green-200"
+                ? "bg-yellow-100 text-yellow-800 hover:bg-yellow-200 dark:bg-yellow-900 dark:text-yellow-200 dark:hover:bg-yellow-800"
+                : "bg-green-100 text-green-800 hover:bg-green-200 dark:bg-green-900 dark:text-green-200 dark:hover:bg-green-800"
             }`}
           >
             {running ? "⏸ Pause" : "▶ Start Timer"}
@@ -182,7 +182,7 @@ export function InterviewStepper({ template, problemTitle }: Props) {
             Next →
           </button>
         ) : (
-          <span className="rounded-lg bg-green-100 px-4 py-2 text-sm font-semibold text-green-800">
+          <span className="rounded-lg bg-green-100 px-4 py-2 text-sm font-semibold text-green-800 dark:bg-green-900 dark:text-green-200">
             ✅ Interview Complete
           </span>
         )}

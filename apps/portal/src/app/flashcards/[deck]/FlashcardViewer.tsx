@@ -215,13 +215,13 @@ export function FlashcardViewer({ deckId, cards: initialCards }: FlashcardViewer
           </span>
           <button
             onClick={() => { setDueOnly(prev => !prev); setCurrentIndex(0); setIsFlipped(false); }}
-            className={`px-3 py-1 text-sm rounded ${dueOnly ? "bg-blue-100 text-blue-800" : "bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-200"}`}
+            className={`px-3 py-1 text-sm rounded ${dueOnly ? "bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200" : "bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-200"}`}
           >
             {dueOnly ? "Reviewing due" : "Review due"}
           </button>
           <button 
             onClick={toggleShuffle} 
-            className={`px-3 py-1 text-sm rounded ${isShuffled ? "bg-blue-100 text-blue-800" : "bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-200"}`}
+            className={`px-3 py-1 text-sm rounded ${isShuffled ? "bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200" : "bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-200"}`}
           >
             {isShuffled ? "🔀 Shuffled" : "Shuffle"}
           </button>
@@ -277,9 +277,9 @@ export function FlashcardViewer({ deckId, cards: initialCards }: FlashcardViewer
         {/* Grading Buttons - Only show when flipped */}
         <div className={`flex justify-center gap-2 sm:gap-4 transition-opacity duration-300 ${isFlipped ? "opacity-100" : "opacity-0 pointer-events-none"}`}>
           <button onClick={(e) => { e.stopPropagation(); gradeAndAdvance(currentCard.id, "again"); }} className="px-4 py-2 bg-red-100 text-red-700 hover:bg-red-200 rounded-md font-medium dark:bg-red-900 dark:text-red-200 dark:hover:bg-red-800">Again</button>
-          <button onClick={(e) => { e.stopPropagation(); gradeAndAdvance(currentCard.id, "hard"); }} className="px-4 py-2 bg-orange-100 text-orange-700 hover:bg-orange-200 rounded-md font-medium">Hard</button>
-          <button onClick={(e) => { e.stopPropagation(); gradeAndAdvance(currentCard.id, "good"); }} className="px-4 py-2 bg-blue-100 text-blue-700 hover:bg-blue-200 rounded-md font-medium">Good</button>
-          <button onClick={(e) => { e.stopPropagation(); gradeAndAdvance(currentCard.id, "easy"); }} className="px-4 py-2 bg-green-100 text-green-700 hover:bg-green-200 rounded-md font-medium">Easy</button>
+          <button onClick={(e) => { e.stopPropagation(); gradeAndAdvance(currentCard.id, "hard"); }} className="px-4 py-2 bg-orange-100 text-orange-700 hover:bg-orange-200 rounded-md font-medium dark:bg-orange-900 dark:text-orange-200 dark:hover:bg-orange-800">Hard</button>
+          <button onClick={(e) => { e.stopPropagation(); gradeAndAdvance(currentCard.id, "good"); }} className="px-4 py-2 bg-blue-100 text-blue-700 hover:bg-blue-200 rounded-md font-medium dark:bg-blue-900 dark:text-blue-200 dark:hover:bg-blue-800">Good</button>
+          <button onClick={(e) => { e.stopPropagation(); gradeAndAdvance(currentCard.id, "easy"); }} className="px-4 py-2 bg-green-100 text-green-700 hover:bg-green-200 rounded-md font-medium dark:bg-green-900 dark:text-green-200 dark:hover:bg-green-800">Easy</button>
         </div>
 
         {/* Navigation */}

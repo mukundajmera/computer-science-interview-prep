@@ -107,7 +107,7 @@ export function QuizRunner({ quiz }: Props) {
             Score: {currentAttempt.score} / {currentAttempt.total} ({Math.round((currentAttempt.score / currentAttempt.total) * 100)}%)
           </h2>
           <div className="mb-4">
-            <span className="inline-block bg-blue-200 text-blue-800 px-3 py-1 rounded-full font-semibold mr-2">{band.assessment}</span>
+            <span className="inline-block bg-blue-200 text-blue-800 px-3 py-1 rounded-full font-semibold mr-2 dark:bg-blue-900 dark:text-blue-200">{band.assessment}</span>
             <span className="text-blue-700">{band.recommendation}</span>
           </div>
           
@@ -145,7 +145,7 @@ export function QuizRunner({ quiz }: Props) {
             {/* GitHub slug of "### Question N ⭐": the lld-interview-framework answer key links to #question-N- */}
             <span id={`question-${q.id}-`} aria-hidden="true" />
             <div className="text-xs font-semibold text-gray-500 mb-2 uppercase tracking-wider dark:text-gray-400">{q.section}</div>
-            <div className="mb-4 flex gap-2 text-lg font-medium text-gray-900">
+            <div className="mb-4 flex gap-2 text-lg font-medium text-gray-900 dark:text-gray-100">
               <span>{q.id}.</span>
               {q.textHtml !== undefined ? (
                 <div
@@ -165,7 +165,7 @@ export function QuizRunner({ quiz }: Props) {
                 
                 let bgClass = "bg-white hover:bg-gray-50 border-gray-300 dark:bg-gray-900 dark:hover:bg-gray-800 dark:border-gray-700";
                 if (isSelected && !submitted) bgClass = "bg-blue-50 border-blue-500 text-blue-700";
-                if (submitted && isCorrect) bgClass = "bg-green-100 border-green-500 text-green-800";
+                if (submitted && isCorrect) bgClass = "bg-green-100 border-green-500 text-green-800 dark:bg-green-900 dark:border-green-700 dark:text-green-200";
                 if (submitted && isWrongSelected) bgClass = "bg-red-100 border-red-500 text-red-800 dark:bg-red-900 dark:border-red-700 dark:text-red-200";
 
                 return (

@@ -30,9 +30,9 @@ const FILES = [
 // Audit step 9i (P2 CORE-01-F04, F19; P1 FLASHCARDS-03-F04): light-only surface and text colours with no dark: variant,
 // so light text (--foreground) sat on white in dark mode.
 const RULES = [
-  [/(?:^|\s)bg-(?:white|gray-(?:50|100|200)|amber-50)(?=\s|$)/, /(?:^|\s)dark:bg-/, "bg"],
+  [/(?:^|\s)bg-(?:white|gray-(?:50|100|200)|amber-(?:50|100|200)|green-100|blue-100|yellow-100|orange-100)(?=\s|$)/, /(?:^|\s)dark:bg-/, "bg"],
   [/(?:^|\s)border-(?:gray-(?:200|300)|amber-200)(?=\s|$)/, /(?:^|\s)dark:border-/, "border"],
-  [/(?:^|\s)text-(?:gray-(?:500|600|700|800)|amber-700)(?=\s|$)/, /(?:^|\s)dark:text-/, "text"],
+  [/(?:^|\s)text-(?:gray-(?:500|600|700|800|900)|amber-(?:700|900)|green-(?:700|800|900)|blue-800|yellow-800|orange-700)(?=\s|$)/, /(?:^|\s)dark:text-/, "text"],
   [/(?:^|\s)hover:bg-gray-\d+(?=\s|$)/, /(?:^|\s)dark:hover:bg-/, "hover:bg"],
   [/(?:^|\s)hover:text-gray-\d+(?=\s|$)/, /(?:^|\s)dark:hover:text-/, "hover:text"],
   [/(?:^|\s)text-red-(?:600|700|800)(?=\s|$)/, /(?:^|\s)dark:text-red-/, "text-red"],
@@ -56,7 +56,10 @@ test("the rule flags a light-only class string and accepts a paired one", () => 
   assert.equal(darkGaps('x="text-gray-600"').length, 1);
   assert.equal(darkGaps('x="text-gray-600 dark:text-gray-300"').length, 0);
   assert.equal(darkGaps('x="border-gray-200"').length, 1);
-  assert.equal(darkGaps('x="bg-blue-100 text-blue-800"').length, 0);
+  assert.equal(darkGaps('x="bg-blue-100 text-blue-800"').length, 2);
+  assert.equal(darkGaps('x="bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200"').length, 0);
+  assert.equal(darkGaps('x="text-gray-900"').length, 1);
+  assert.equal(darkGaps('x="text-amber-900 dark:text-amber-100"').length, 0);
   assert.equal(darkGaps('x="bg-gray-200 dark:bg-gray-700 hover:bg-gray-300"').length, 1);
   assert.equal(darkGaps('x="bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600"').length, 0);
   assert.equal(darkGaps('x="hover:text-gray-900"').length, 1);
@@ -101,7 +104,17 @@ const PALETTE = {
   "emerald-300": "#6ee7b7",
   "indigo-100": "#e0e7ff",
   "indigo-200": "#c7d2fe",
+  "orange-200": "#fed7aa",
   "orange-300": "#fdba74",
+  "orange-900": "#7c2d12",
+  "amber-100": "#fef3c7",
+  "green-100": "#dcfce7",
+  "green-200": "#bbf7d0",
+  "green-300": "#86efac",
+  "green-900": "#14532d",
+  "yellow-200": "#fef08a",
+  "yellow-900": "#713f12",
+  "blue-900": "#1e3a8a",
   "purple-300": "#d8b4fe",
   "rose-300": "#fda4af",
 };
