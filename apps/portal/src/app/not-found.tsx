@@ -14,7 +14,7 @@ export default function NotFound() {
   return (
     <div className="mx-auto max-w-3xl py-12 text-center">
       <h1 className="text-3xl font-bold">404 - Page not found</h1>
-      <p className="mt-2 text-lg text-gray-600">
+      <p className="mt-2 text-lg text-gray-600 dark:text-gray-300">
         This URL does not match any page, but every study section is one click
         away.
       </p>
@@ -33,12 +33,12 @@ export default function NotFound() {
           <Link
             key={section.href}
             href={section.href}
-            className="rounded-lg border bg-white px-4 py-3 hover:bg-gray-50"
+            className="rounded-lg border bg-white px-4 py-3 hover:bg-gray-50 dark:border-gray-800 dark:bg-gray-900 dark:hover:bg-gray-800"
           >
-            <span className="font-semibold text-gray-700">
+            <span className="font-semibold text-gray-700 dark:text-gray-200">
               {section.emoji} {section.label}
             </span>
-            <span className="mt-1 block text-sm text-gray-600">
+            <span className="mt-1 block text-sm text-gray-600 dark:text-gray-300">
               {section.description}
             </span>
           </Link>

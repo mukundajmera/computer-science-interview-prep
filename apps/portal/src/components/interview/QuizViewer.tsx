@@ -19,7 +19,7 @@ export function QuizViewer({ quizHtml, answersHref, structuredQuiz }: Props) {
   return (
     <div>
       {structuredQuiz && (
-        <div className="flex border-b border-gray-200 mb-6">
+        <div className="flex border-b border-gray-200 mb-6 dark:border-gray-800">
           <button
             className={`py-2 px-4 font-medium text-sm border-b-2 transition-colors ${viewMode === 'interactive' ? 'border-blue-500 text-blue-600' : 'border-transparent text-gray-500 hover:text-gray-700'}`}
             onClick={() => setViewMode('interactive')}

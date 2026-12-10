@@ -7,6 +7,24 @@ const FILES = [
   "../src/components/content/SectionCard.tsx",
   "../src/components/progress/ProgressDashboard.tsx",
   "../src/app/flashcards/[deck]/FlashcardViewer.tsx",
+  // Leftovers from the same sweep: breadcrumb, article shell, quiz and interview
+  // surfaces, flashcard catalog, progress and setup controls.
+  "../src/components/layout/Breadcrumb.tsx",
+  "../src/app/flashcards/[deck]/page.tsx",
+  "../src/app/flashcards/FlashcardCatalog.tsx",
+  "../src/app/flashcards/page.tsx",
+  "../src/components/quiz/QuizRunner.tsx",
+  "../src/components/interview/QuizViewer.tsx",
+  "../src/components/interview/InterviewStepper.tsx",
+  "../src/components/interview/interview-setup.tsx",
+  "../src/components/content/ContentArticlePage.tsx",
+  "../src/components/content/DiagramList.tsx",
+  "../src/components/content/DifficultyBadge.tsx",
+  "../src/components/content/RevealPanel.tsx",
+  "../src/components/progress/MarkCompleteButton.tsx",
+  "../src/app/interview/page.tsx",
+  "../src/app/not-found.tsx",
+  "../src/app/start/page.tsx",
 ];
 
 // Audit step 9i (P2 CORE-01-F04, F19; P1 FLASHCARDS-03-F04): light-only surface and text colours with no dark: variant,
@@ -17,6 +35,8 @@ const RULES = [
   [/(?:^|\s)text-(?:gray-(?:500|600|700|800)|amber-700)(?=\s|$)/, /(?:^|\s)dark:text-/, "text"],
   [/(?:^|\s)hover:bg-gray-\d+(?=\s|$)/, /(?:^|\s)dark:hover:bg-/, "hover:bg"],
   [/(?:^|\s)hover:text-gray-\d+(?=\s|$)/, /(?:^|\s)dark:hover:text-/, "hover:text"],
+  [/(?:^|\s)text-red-(?:600|700|800)(?=\s|$)/, /(?:^|\s)dark:text-red-/, "text-red"],
+  [/(?:^|\s)hover:text-red-(?:700|800)(?=\s|$)/, /(?:^|\s)dark:hover:text-red-/, "hover:text-red"],
 ];
 
 export function darkGaps(source) {
@@ -48,6 +68,110 @@ test("home, section card, progress dashboard and flashcard viewer pair every lig
     const src = fs.readFileSync(new URL(f, import.meta.url), "utf-8");
     assert.deepEqual(darkGaps(src), [], f);
   }
+});
+
+// Contrast: every dark-mode text colour has to stay readable on the dark surfaces.
+// Tailwind v3 palette values; the two surfaces are --background and --surface from
+// globals.css `.dark`.
+const DARK_SURFACE_WORST_CASE = "#111827";
+const PALETTE = {
+  white: "#ffffff",
+  "gray-100": "#f3f4f6",
+  "gray-200": "#e5e7eb",
+  "gray-300": "#d1d5db",
+  "gray-400": "#9ca3af",
+  "gray-700": "#374151",
+  "gray-800": "#1f2937",
+  "gray-900": "#111827",
+  "gray-950": "#030712",
+  "red-200": "#fecaca",
+  "red-300": "#fca5a5",
+  "red-400": "#f87171",
+  "red-700": "#b91c1c",
+  "red-900": "#7f1d1d",
+  "amber-300": "#fcd34d",
+  "amber-400": "#fbbf24",
+  "amber-800": "#92400e",
+  "amber-900": "#78350f",
+  "blue-100": "#dbeafe",
+  "blue-200": "#bfdbfe",
+  "blue-300": "#93c5fd",
+  "blue-400": "#60a5fa",
+  "cyan-300": "#67e8f9",
+  "emerald-300": "#6ee7b7",
+  "indigo-100": "#e0e7ff",
+  "indigo-200": "#c7d2fe",
+  "orange-300": "#fdba74",
+  "purple-300": "#d8b4fe",
+  "rose-300": "#fda4af",
+};
+
+function luminance(hex) {
+  const [r, g, b] = hex
+    .replace("#", "")
+    .match(/../g)
+    .map((pair) => {
+      const value = parseInt(pair, 16) / 255;
+      return value <= 0.03928 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+    });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+export function contrastRatio(a, b) {
+  const [light, dark] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+  return (light + 0.05) / (dark + 0.05);
+}
+
+function classStrings(dir) {
+  const out = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = `${dir}/${entry.name}`;
+    if (entry.isDirectory()) {
+      if (entry.name === "node_modules" || entry.name.startsWith(".")) continue;
+      out.push(...classStrings(full));
+      continue;
+    }
+    if (!/\.(tsx|ts)$/.test(entry.name)) continue;
+    for (const m of fs.readFileSync(full, "utf-8").matchAll(/"([^"\n]*)"/g)) out.push(m[1]);
+  }
+  return out;
+}
+
+test("every dark-mode text colour reaches 4.5:1 on the dark surface", () => {
+  const failures = [];
+  for (const classes of classStrings(new URL("../src", import.meta.url).pathname)) {
+    for (const m of classes.matchAll(/(?:^|\s)dark:text-([a-z]+-\d+|white)(?=\s|$)/g)) {
+      const hex = PALETTE[m[1]];
+      if (!hex) {
+        failures.push(`dark:text-${m[1]}: no palette value in this test`);
+        continue;
+      }
+      const ratio = contrastRatio(hex, DARK_SURFACE_WORST_CASE);
+      if (ratio < 4.5) failures.push(`dark:text-${m[1]} is ${ratio.toFixed(2)}:1 on ${DARK_SURFACE_WORST_CASE}`);
+    }
+  }
+  assert.deepEqual([...new Set(failures)], []);
+});
+
+test("dark-mode text on a dark-mode tinted chip stays readable", () => {
+  const failures = [];
+  for (const classes of classStrings(new URL("../src", import.meta.url).pathname)) {
+    const bg = classes.match(/(?:^|\s)dark:bg-([a-z]+-\d+)(?=\s|$)/);
+    const text = classes.match(/(?:^|\s)dark:text-([a-z]+-\d+|white)(?=\s|$)/);
+    if (!bg || !text) continue;
+    const bgHex = PALETTE[bg[1]];
+    const textHex = PALETTE[text[1]];
+    if (!bgHex || !textHex) continue;
+    const ratio = contrastRatio(textHex, bgHex);
+    if (ratio < 4.5) failures.push(`${text[0].trim()} on ${bg[0].trim()} is ${ratio.toFixed(2)}:1`);
+  }
+  assert.deepEqual([...new Set(failures)], []);
+});
+
+test("contrastRatio matches known values", () => {
+  assert.ok(Math.abs(contrastRatio("#ffffff", "#000000") - 21) < 0.01);
+  assert.ok(Math.abs(contrastRatio("#9ca3af", "#111827") - 6.99) < 0.02);
+  assert.ok(Math.abs(contrastRatio("#f87171", "#111827") - 6.41) < 0.02);
 });
 
 // Export check: the rendered home page (needs a built out/; skipped otherwise, CI runs the source test above).

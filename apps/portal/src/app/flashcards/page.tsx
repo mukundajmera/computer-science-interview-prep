@@ -15,7 +15,7 @@ export default function FlashcardsPage() {
         <h1 className="text-3xl font-extrabold text-gray-900 tracking-tight mb-2">
           🧠 Interview Flashcards
         </h1>
-        <p className="text-lg text-gray-600">
+        <p className="text-lg text-gray-600 dark:text-gray-300">
           Review core concepts across High-Level Design, Low-Level Design, and GenAI.
         </p>
       </div>

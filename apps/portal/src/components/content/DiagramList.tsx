@@ -14,7 +14,7 @@ export function DiagramList({ diagrams }: { diagrams: Pick<Diagram, "id" | "titl
       <div className="space-y-8">
         {diagrams.map((d) => (
           <div key={d.id} id={d.id} className="scroll-mt-20">
-            <h3 className="mb-2 text-base font-semibold text-gray-700">{d.title}</h3>
+            <h3 className="mb-2 text-base font-semibold text-gray-700 dark:text-gray-200">{d.title}</h3>
             <pre>
               <code className="language-mermaid">{d.source}</code>
             </pre>

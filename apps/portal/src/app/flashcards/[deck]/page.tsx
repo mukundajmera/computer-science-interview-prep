@@ -44,7 +44,7 @@ export default async function DeckPage({ params }: { params: { deck: string } })
       <div className="mb-4 flex justify-between items-center">
         <div>
           <h1 className="text-2xl font-bold text-gray-900">{deckData.title}</h1>
-          <p className="text-sm text-gray-500">{deckData.cardCount} cards • {deckData.category}</p>
+          <p className="text-sm text-gray-500 dark:text-gray-400">{deckData.cardCount} cards • {deckData.category}</p>
         </div>
       </div>
       

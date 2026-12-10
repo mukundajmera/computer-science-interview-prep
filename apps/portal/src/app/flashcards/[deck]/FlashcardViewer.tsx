@@ -276,7 +276,7 @@ export function FlashcardViewer({ deckId, cards: initialCards }: FlashcardViewer
       <div className="w-full max-w-2xl mt-8 flex flex-col gap-4">
         {/* Grading Buttons - Only show when flipped */}
         <div className={`flex justify-center gap-2 sm:gap-4 transition-opacity duration-300 ${isFlipped ? "opacity-100" : "opacity-0 pointer-events-none"}`}>
-          <button onClick={(e) => { e.stopPropagation(); gradeAndAdvance(currentCard.id, "again"); }} className="px-4 py-2 bg-red-100 text-red-700 hover:bg-red-200 rounded-md font-medium">Again</button>
+          <button onClick={(e) => { e.stopPropagation(); gradeAndAdvance(currentCard.id, "again"); }} className="px-4 py-2 bg-red-100 text-red-700 hover:bg-red-200 rounded-md font-medium dark:bg-red-900 dark:text-red-200 dark:hover:bg-red-800">Again</button>
           <button onClick={(e) => { e.stopPropagation(); gradeAndAdvance(currentCard.id, "hard"); }} className="px-4 py-2 bg-orange-100 text-orange-700 hover:bg-orange-200 rounded-md font-medium">Hard</button>
           <button onClick={(e) => { e.stopPropagation(); gradeAndAdvance(currentCard.id, "good"); }} className="px-4 py-2 bg-blue-100 text-blue-700 hover:bg-blue-200 rounded-md font-medium">Good</button>
           <button onClick={(e) => { e.stopPropagation(); gradeAndAdvance(currentCard.id, "easy"); }} className="px-4 py-2 bg-green-100 text-green-700 hover:bg-green-200 rounded-md font-medium">Easy</button>

@@ -41,7 +41,7 @@ function MarkdownSectionList({ sections }: { sections: MarkdownSection[] }) {
       {sections.map((section, index) => (
         <section key={section.label ?? index}>
           {section.label ? (
-            <h2 className="mb-3 text-lg font-semibold text-gray-700">
+            <h2 className="mb-3 text-lg font-semibold text-gray-700 dark:text-gray-200">
               {section.label}
             </h2>
           ) : null}
@@ -77,7 +77,7 @@ export function ContentArticlePage({
         <DifficultyBadge difficulty={difficulty} />
       </div>
       {subtitle ? (
-        <p className="mt-1 text-sm text-gray-500">{subtitle}</p>
+        <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">{subtitle}</p>
       ) : null}
 
       {contentId ? (
@@ -91,26 +91,26 @@ export function ContentArticlePage({
           {outline.sections.length > 0 ? (
             <MarkdownSectionList sections={outline.sections} />
           ) : (
-            <p className="text-gray-500">{emptyText}</p>
+            <p className="text-gray-500 dark:text-gray-400">{emptyText}</p>
           )}
 
           {outline.moreSections.length > 0 ? (
             <div className="mt-10 border-t pt-8">
-              <h2 className="mb-6 text-xl font-bold text-gray-800">{moreTitle}</h2>
+              <h2 className="mb-6 text-xl font-bold text-gray-800 dark:text-gray-100">{moreTitle}</h2>
               <MarkdownSectionList sections={outline.moreSections} />
             </div>
           ) : null}
 
           {diagrams.length > 0 ? (
             <div className="mt-10 border-t pt-8" id="page-diagrams">
-              <h2 className="mb-6 text-xl font-bold text-gray-800">Diagrams</h2>
+              <h2 className="mb-6 text-xl font-bold text-gray-800 dark:text-gray-100">Diagrams</h2>
               <DiagramList diagrams={diagrams} />
             </div>
           ) : null}
 
           {codeFiles.length > 0 ? (
             <div className="mt-10 border-t pt-8" id="code">
-              <h2 className="mb-6 text-xl font-bold text-gray-800">Code</h2>
+              <h2 className="mb-6 text-xl font-bold text-gray-800 dark:text-gray-100">Code</h2>
               <CodeTabs languages={codeFiles} idPrefix="code" />
             </div>
           ) : null}

@@ -90,12 +90,12 @@ export function QuizRunner({ quiz }: Props) {
 
   return (
     <div className="max-w-3xl mx-auto py-8">
-      <div className="mb-6 flex justify-between items-center bg-gray-50 p-4 rounded-lg">
+      <div className="mb-6 flex justify-between items-center bg-gray-50 p-4 rounded-lg dark:bg-gray-900">
         <div>
-          <p className="font-semibold text-gray-700">⏱️ Time suggested: {quiz.timeStr}</p>
+          <p className="font-semibold text-gray-700 dark:text-gray-200">⏱️ Time suggested: {quiz.timeStr}</p>
         </div>
         {attempts.length > 0 && !submitted && (
-          <div className="text-sm text-gray-500">
+          <div className="text-sm text-gray-500 dark:text-gray-400">
             Previous best: {Math.max(...attempts.map(a => a.score))}/{quiz.questions.length}
           </div>
         )}
@@ -141,10 +141,10 @@ export function QuizRunner({ quiz }: Props) {
         {quiz.questions
           .filter(q => showMissedOnly ? currentAttempt?.missed.includes(q.id) : true)
           .map((q) => (
-          <div key={q.id} id={`question-${q.id}`} className="border border-gray-200 rounded-lg p-6 bg-white shadow-sm">
+          <div key={q.id} id={`question-${q.id}`} className="border border-gray-200 rounded-lg p-6 bg-white shadow-sm dark:border-gray-800 dark:bg-gray-900">
             {/* GitHub slug of "### Question N ⭐": the lld-interview-framework answer key links to #question-N- */}
             <span id={`question-${q.id}-`} aria-hidden="true" />
-            <div className="text-xs font-semibold text-gray-500 mb-2 uppercase tracking-wider">{q.section}</div>
+            <div className="text-xs font-semibold text-gray-500 mb-2 uppercase tracking-wider dark:text-gray-400">{q.section}</div>
             <div className="mb-4 flex gap-2 text-lg font-medium text-gray-900">
               <span>{q.id}.</span>
               {q.textHtml !== undefined ? (
@@ -163,10 +163,10 @@ export function QuizRunner({ quiz }: Props) {
                 const isCorrect = submitted && quiz.answers[q.id]?.answer === opt.letter;
                 const isWrongSelected = submitted && isSelected && !isCorrect;
                 
-                let bgClass = "bg-white hover:bg-gray-50 border-gray-300";
+                let bgClass = "bg-white hover:bg-gray-50 border-gray-300 dark:bg-gray-900 dark:hover:bg-gray-800 dark:border-gray-700";
                 if (isSelected && !submitted) bgClass = "bg-blue-50 border-blue-500 text-blue-700";
                 if (submitted && isCorrect) bgClass = "bg-green-100 border-green-500 text-green-800";
-                if (submitted && isWrongSelected) bgClass = "bg-red-100 border-red-500 text-red-800";
+                if (submitted && isWrongSelected) bgClass = "bg-red-100 border-red-500 text-red-800 dark:bg-red-900 dark:border-red-700 dark:text-red-200";
 
                 return (
                   <button
@@ -182,7 +182,7 @@ export function QuizRunner({ quiz }: Props) {
               })}
             </div>
             {submitted && quiz.answers[q.id] && (
-                <div className="mt-4 p-4 bg-gray-50 rounded text-sm text-gray-700">
+                <div className="mt-4 p-4 bg-gray-50 rounded text-sm text-gray-700 dark:bg-gray-900 dark:text-gray-200">
                     <strong>Explanation:</strong>
                     {quiz.answers[q.id].explanationHtml !== undefined ? (
                       <div

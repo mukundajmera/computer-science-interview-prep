@@ -49,9 +49,9 @@ export default function InterviewPage() {
         <InterviewSetup items={interviewItems} />
       </ContentSection>
 
-      <div className="mt-8 rounded-lg bg-gray-50 p-4">
-        <h2 className="font-semibold text-gray-700">💡 How It Works</h2>
-        <ol className="mt-2 space-y-1 text-sm text-gray-600">
+      <div className="mt-8 rounded-lg bg-gray-50 p-4 dark:bg-gray-900">
+        <h2 className="font-semibold text-gray-700 dark:text-gray-200">💡 How It Works</h2>
+        <ol className="mt-2 space-y-1 text-sm text-gray-600 dark:text-gray-300">
           <li>1. Choose a problem above to start an interview session.</li>
           <li>2. Follow the guided steps — each has a prompt and time target.</li>
           <li>3. Use the built-in timer to pace yourself.</li>

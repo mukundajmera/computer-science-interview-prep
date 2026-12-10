@@ -74,7 +74,7 @@ export function InterviewStepper({ template, problemTitle }: Props) {
                 ? "bg-green-500"
                 : i === currentStep
                 ? "bg-blue-600"
-                : "bg-gray-200"
+                : "bg-gray-200 dark:bg-gray-700"
             }`}
           />
         ))}
@@ -84,7 +84,7 @@ export function InterviewStepper({ template, problemTitle }: Props) {
       <div className="rounded-xl border p-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <span className="text-sm text-gray-500">
+            <span className="text-sm text-gray-500 dark:text-gray-400">
               Step {currentStep + 1} of {template.steps.length}
             </span>
             <h2 className="text-xl font-semibold">{step.title}</h2>
@@ -92,12 +92,12 @@ export function InterviewStepper({ template, problemTitle }: Props) {
           <div className="text-right">
             <div
               className={`text-2xl font-mono font-bold ${
-                overTime ? "text-red-600" : "text-gray-900"
+                overTime ? "text-red-600 dark:text-red-400" : "text-gray-900"
               }`}
             >
               {timerDisplay(overTime, elapsedSec, stepDurationSec, remaining, formatTime)}
             </div>
-            <span className="text-xs text-gray-500">
+            <span className="text-xs text-gray-500 dark:text-gray-400">
               {step.durationMin} min allotted
             </span>
           </div>
@@ -120,7 +120,7 @@ export function InterviewStepper({ template, problemTitle }: Props) {
               setElapsedSec(0);
               setRunning(false);
             }}
-            className="rounded-lg bg-gray-100 px-4 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-200"
+            className="rounded-lg bg-gray-100 px-4 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-200 dark:hover:bg-gray-700"
           >
             ↻ Reset
           </button>
@@ -133,10 +133,10 @@ export function InterviewStepper({ template, problemTitle }: Props) {
 
         {/* Tips */}
         <div className="mt-4">
-          <h3 className="text-sm font-semibold text-gray-600">💡 Tips</h3>
+          <h3 className="text-sm font-semibold text-gray-600 dark:text-gray-300">💡 Tips</h3>
           <ul className="mt-1 space-y-1">
             {step.tips.map((tip, i) => (
-              <li key={i} className="flex items-start gap-2 text-sm text-gray-600">
+              <li key={i} className="flex items-start gap-2 text-sm text-gray-600 dark:text-gray-300">
                 <span className="mt-0.5 text-gray-400">•</span>
                 {tip}
               </li>
@@ -146,7 +146,7 @@ export function InterviewStepper({ template, problemTitle }: Props) {
 
         {/* Notes area */}
         <div className="mt-4">
-          <label htmlFor="step-notes" className="text-sm font-semibold text-gray-600">
+          <label htmlFor="step-notes" className="text-sm font-semibold text-gray-600 dark:text-gray-300">
             📝 Your Notes
           </label>
           <textarea
@@ -170,7 +170,7 @@ export function InterviewStepper({ template, problemTitle }: Props) {
         <button
           disabled={currentStep === 0}
           onClick={() => goToStep(currentStep - 1)}
-          className="rounded-lg bg-gray-100 px-4 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-200 disabled:opacity-40"
+          className="rounded-lg bg-gray-100 px-4 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-200 disabled:opacity-40 dark:bg-gray-800 dark:text-gray-200 dark:hover:bg-gray-700"
         >
           ← Previous
         </button>

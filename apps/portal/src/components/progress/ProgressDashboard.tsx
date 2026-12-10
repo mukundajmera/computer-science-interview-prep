@@ -193,7 +193,7 @@ export function ProgressDashboard({ knownIds, registryMap, sections }: Props) {
                       </p>
                       <p className="text-xs text-gray-500 dark:text-gray-400">{new Date(timestamp).toLocaleDateString()} • {item?.category || "Unknown"}</p>
                     </div>
-                    <button onClick={() => toggleComplete(id)} aria-label={`Remove ${item?.title || id}`} className="ml-4 shrink-0 text-sm text-red-600 hover:text-red-800">Remove</button>
+                    <button onClick={() => toggleComplete(id)} aria-label={`Remove ${item?.title || id}`} className="ml-4 shrink-0 text-sm text-red-600 hover:text-red-800 dark:text-red-400 dark:hover:text-red-300">Remove</button>
                   </li>
                 );
               })}
@@ -212,7 +212,7 @@ export function ProgressDashboard({ knownIds, registryMap, sections }: Props) {
                   <span className="font-medium">{id}</span>
                   <span className="ml-2 text-xs text-amber-700 dark:text-amber-400">{new Date(timestamp).toLocaleDateString()}</span>
                 </div>
-                <button onClick={() => removeLegacy(id)} aria-label={`Remove ${id}`} className="text-sm text-red-600 hover:text-red-800">Remove</button>
+                <button onClick={() => removeLegacy(id)} aria-label={`Remove ${id}`} className="text-sm text-red-600 hover:text-red-800 dark:text-red-400 dark:hover:text-red-300">Remove</button>
               </li>
             ))}
           </ul>
