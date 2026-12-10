@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { buildRegistry } from "@/content/registry";
-import { loadFile } from "@/content/loader";
-import { renderPortalMarkdown } from "@/content/portal-markdown";
+import { loadCodingTopicContent } from "@/content/coding-topic";
 import { ContentArticlePage } from "@/components/content/ContentArticlePage";
 import {
   articleDescriptionFromMarkdown,
@@ -44,26 +43,16 @@ export default async function CodingTopicPage({ params }: Props) {
   const topic = findTopic(params);
   if (!topic) notFound();
 
-  const raw = loadFile(topic.markdownFile);
-  if (!raw) {
-    return (
-      <ContentArticlePage
-        title={topic.title}
-        difficulty={topic.difficulty}
-        sections={[]}
-        emptyText="Content coming soon."
-      />
-    );
-  }
-
-  const { html } = await renderPortalMarkdown(raw, topic.markdownFile, topic.href);
+  const { sections, codeFiles } = await loadCodingTopicContent(topic);
 
   return (
     <ContentArticlePage
       title={topic.title}
       difficulty={topic.difficulty}
       contentId={topic.id}
-      sections={[{ html }]}
+      sections={sections}
+      emptyText="Content coming soon."
+      codeFiles={codeFiles}
     />
   );
 }

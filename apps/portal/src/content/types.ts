@@ -131,6 +131,8 @@ export interface CodingTopic extends ContentItem {
   category: "coding-topic";
   topic: string;
   markdownFile: string;
+  /** The topic's problem list (`PROBLEMS.md`), rendered under the article. */
+  problemsFile: string | null;
 }
 
 /** Case study in case-studies/ */
