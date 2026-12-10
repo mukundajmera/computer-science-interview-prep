@@ -3,7 +3,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import java.util.*;
 
-public class IndexedQueryEngineTest {
+public class IndexedQueryEngineV2Test {
 
     private static Map<String, Object> row(Object... kv) {
         Map<String, Object> m = new HashMap<>();
