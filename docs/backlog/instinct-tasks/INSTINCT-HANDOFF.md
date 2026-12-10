@@ -1,4 +1,6 @@
-# Instinct handoff (2026-12-10): nothing left to run from the 116-task pack
+# Instinct handoff (2026-12-10)
+
+The 116-task pack is already done on `main`. Only the held-unit pack below is left to run.
 
 Verified on `main` after the PR that adds this file. The checkers the 116 tasks were written against now read:
 
@@ -13,10 +15,21 @@ Verified on `main` after the PR that adds this file. The checkers the 116 tasks 
 
 So IT-001 to IT-115 and IT-900 are done in effect. Do not paste the task files into Instinct: their finding lists describe a `main` that no longer exists, and running them would only add padding.
 
-## What is still open
+## What is still open: held-unit pack (5 tasks, owner approved 2026-12-10)
 
-1. `02-lld-projects/api-gateway-middleware` and `02-lld-projects/circuit-breaker-engine` miss v2 and v3 tracks (8 findings), and `api-gateway-middleware/PITFALLS.md` has 303 words (floor 400). Held for an owner decision: they overlap the finished `api-gateway` and `circuit-breaker` units. If you want them built, say so and a new task pack is written from live checker output.
-2. Nothing else. The older `gemini-prompts` backlog (AT-081 and later) is a separate list and was not re-verified here.
+`api-gateway-middleware` and `circuit-breaker-engine` have only v1. They now have tasks for v2 and v3 (the checker counts v2 and v3 as the missing tracks). Run them in this order, one PR at a time, a human merges each before the next:
+
+| Order | Task | What |
+|---:|---|---|
+| 1 | [IT-116](tasks/IT-116-held-api-gateway-middleware-v2.md) | api-gateway-middleware v2 (route-scoped ordered filters) and PITFALLS.md deepened past 400 words |
+| 2 | [IT-117](tasks/IT-117-held-api-gateway-middleware-v3.md) | api-gateway-middleware v3 (bounded TTL response cache filter) |
+| 3 | [IT-118](tasks/IT-118-held-circuit-breaker-engine-v2.md) | circuit-breaker-engine v2 (backoff with jitter, fallback chain) |
+| 4 | [IT-119](tasks/IT-119-held-circuit-breaker-engine-v3.md) | circuit-breaker-engine v3 (bulkhead and named registry with listeners) |
+| 5 | [IT-120](tasks/IT-120-held-lower-baseline.md) | lower the version-tracks CI ceiling from 8 to 0 |
+
+Instruction to give Instinct for each step: update local `main` first, then open `docs/backlog/instinct-tasks/INSTINCT-HANDOFF.md` and the task file for that step, branch from `main`, do exactly what the task says in its allowed files, run every check, paste real output in the PR body, open one PR, stop.
+
+Each task file is self-contained (allowed files, input, steps, checks). Give Instinct one task file at a time, not the whole folder. The older 116-task files in `tasks/` stay as a record; do not run them.
 
 ## If a future pack is needed
 
