@@ -4,7 +4,7 @@ SQL databases store rows in tables, enforce keys and constraints, and answer que
 
 ## Code versions
 
-The small relational engine in `java/` and `python/` has one folder per version, and each compiles and runs on its own. Tests live in `java/tests/` and `python/tests/`: v1 is `RelationalQueryEngineTest` / `test_relational_query_engine.py`, v2 is `IndexedQueryEngineTest` / `test_indexed_query_engine_v2.py`, v3 is `TransactionalEngineV3Test` / `test_transactional_engine_v3.py`.
+The small relational engine in `java/` and `python/` has one folder per version, and each compiles and runs on its own. Tests live in `java/tests/` and `python/tests/`: v1 is `RelationalQueryEngineTest` / `test_relational_query_engine.py`, v2 is `IndexedQueryEngineV2Test` / `test_indexed_query_engine_v2.py`, v3 is `TransactionalEngineV3Test` / `test_transactional_engine_v3.py`.
 
 | Version | Folder | What it adds |
 |---------|--------|--------------|
