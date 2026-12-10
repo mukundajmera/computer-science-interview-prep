@@ -102,13 +102,13 @@ export function QuizRunner({ quiz }: Props) {
       </div>
 
       {submitted && currentAttempt && (
-        <div className="mb-8 p-6 bg-blue-50 border border-blue-200 rounded-lg">
-          <h2 className="text-2xl font-bold text-blue-900 mb-2">
+        <div className="mb-8 p-6 bg-blue-50 border border-blue-200 rounded-lg dark:bg-blue-950 dark:border-blue-800">
+          <h2 className="text-2xl font-bold text-blue-900 mb-2 dark:text-blue-100">
             Score: {currentAttempt.score} / {currentAttempt.total} ({Math.round((currentAttempt.score / currentAttempt.total) * 100)}%)
           </h2>
           <div className="mb-4">
             <span className="inline-block bg-blue-200 text-blue-800 px-3 py-1 rounded-full font-semibold mr-2 dark:bg-blue-900 dark:text-blue-200">{band.assessment}</span>
-            <span className="text-blue-700">{band.recommendation}</span>
+            <span className="text-blue-700 dark:text-blue-300">{band.recommendation}</span>
           </div>
           
           <h3 className="font-semibold mb-2">Section Breakdown:</h3>
@@ -164,7 +164,7 @@ export function QuizRunner({ quiz }: Props) {
                 const isWrongSelected = submitted && isSelected && !isCorrect;
                 
                 let bgClass = "bg-white hover:bg-gray-50 border-gray-300 dark:bg-gray-900 dark:hover:bg-gray-800 dark:border-gray-700";
-                if (isSelected && !submitted) bgClass = "bg-blue-50 border-blue-500 text-blue-700";
+                if (isSelected && !submitted) bgClass = "bg-blue-50 border-blue-500 text-blue-700 dark:bg-blue-950 dark:border-blue-400 dark:text-blue-200";
                 if (submitted && isCorrect) bgClass = "bg-green-100 border-green-500 text-green-800 dark:bg-green-900 dark:border-green-700 dark:text-green-200";
                 if (submitted && isWrongSelected) bgClass = "bg-red-100 border-red-500 text-red-800 dark:bg-red-900 dark:border-red-700 dark:text-red-200";
 

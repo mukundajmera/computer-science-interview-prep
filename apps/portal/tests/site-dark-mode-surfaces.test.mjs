@@ -22,6 +22,7 @@ const FILES = [
   "../src/components/content/DifficultyBadge.tsx",
   "../src/components/content/RevealPanel.tsx",
   "../src/components/progress/MarkCompleteButton.tsx",
+  "../src/components/progress/SectionProgressBadge.tsx",
   "../src/app/interview/page.tsx",
   "../src/app/not-found.tsx",
   "../src/app/start/page.tsx",
@@ -30,13 +31,14 @@ const FILES = [
 // Audit step 9i (P2 CORE-01-F04, F19; P1 FLASHCARDS-03-F04): light-only surface and text colours with no dark: variant,
 // so light text (--foreground) sat on white in dark mode.
 const RULES = [
-  [/(?:^|\s)bg-(?:white|gray-(?:50|100|200)|amber-(?:50|100|200)|green-100|blue-100|yellow-100|orange-100)(?=\s|$)/, /(?:^|\s)dark:bg-/, "bg"],
-  [/(?:^|\s)border-(?:gray-(?:200|300)|amber-200)(?=\s|$)/, /(?:^|\s)dark:border-/, "border"],
-  [/(?:^|\s)text-(?:gray-(?:500|600|700|800|900)|amber-(?:700|900)|green-(?:700|800|900)|blue-800|yellow-800|orange-700)(?=\s|$)/, /(?:^|\s)dark:text-/, "text"],
+  [/(?:^|\s)bg-(?:white|gray-(?:50|100|200)|amber-(?:50|100|200)|green-100|blue-(?:50|100)|yellow-100|orange-100)(?=\s|$)/, /(?:^|\s)dark:bg-/, "bg"],
+  [/(?:^|\s)border-(?:gray-(?:200|300)|amber-200|blue-(?:200|500))(?=\s|$)/, /(?:^|\s)dark:border-/, "border"],
+  [/(?:^|\s)text-(?:gray-(?:500|600|700|800|900)|amber-(?:700|900)|green-(?:700|800|900)|blue-(?:800|900)|yellow-800|orange-700)(?=\s|$)/, /(?:^|\s)dark:text-/, "text"],
   [/(?:^|\s)hover:bg-gray-\d+(?=\s|$)/, /(?:^|\s)dark:hover:bg-/, "hover:bg"],
   [/(?:^|\s)hover:text-gray-\d+(?=\s|$)/, /(?:^|\s)dark:hover:text-/, "hover:text"],
   [/(?:^|\s)text-red-(?:600|700|800)(?=\s|$)/, /(?:^|\s)dark:text-red-/, "text-red"],
   [/(?:^|\s)hover:text-red-(?:700|800)(?=\s|$)/, /(?:^|\s)dark:hover:text-red-/, "hover:text-red"],
+  [/(?:^|\s)placeholder:text-/, /(?:^|\s)dark:placeholder:text-/, "placeholder"],
 ];
 
 export function darkGaps(source) {
@@ -71,6 +73,26 @@ test("home, section card, progress dashboard and flashcard viewer pair every lig
     const src = fs.readFileSync(new URL(f, import.meta.url), "utf-8");
     assert.deepEqual(darkGaps(src), [], f);
   }
+});
+
+test("every form field in these files pairs its background, text and placeholder for dark mode", () => {
+  // A bare <input>/<textarea> keeps the browser's white background in dark mode, which
+  // no class-string rule can see. interview-setup's search box and the stepper's notes
+  // box were both left like that.
+  const failures = [];
+  for (const f of FILES) {
+    const src = fs.readFileSync(new URL(f, import.meta.url), "utf-8");
+    for (const m of src.matchAll(/<(input|textarea|select)\b[\s\S]*?\/>/g)) {
+      const tag = m[0];
+      const cls = tag.match(/className=("[^"]*"|\{[^}]*\})/);
+      if (!cls) continue;
+      const classes = cls[1];
+      if (classes.includes('"hidden"')) continue;
+      if (!/(?:^|[\s"{`])dark:bg-/.test(classes)) failures.push(`${f}: ${m[1]} has no dark:bg- (${classes.slice(0, 70)})`);
+      if (/placeholder=/.test(tag) && !/dark:placeholder:/.test(classes)) failures.push(`${f}: ${m[1]} has no dark:placeholder:`);
+    }
+  }
+  assert.deepEqual([...new Set(failures)], []);
 });
 
 // Contrast: every dark-mode text colour has to stay readable on the dark surfaces.

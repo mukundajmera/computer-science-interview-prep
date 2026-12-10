@@ -127,8 +127,8 @@ export function InterviewStepper({ template, problemTitle }: Props) {
         </div>
 
         {/* Prompt */}
-        <div className="mt-5 rounded-lg bg-blue-50 p-4">
-          <p className="font-medium text-blue-900">{step.prompt}</p>
+        <div className="mt-5 rounded-lg bg-blue-50 p-4 dark:bg-blue-950">
+          <p className="font-medium text-blue-900 dark:text-blue-100">{step.prompt}</p>
         </div>
 
         {/* Tips */}
@@ -160,7 +160,7 @@ export function InterviewStepper({ template, problemTitle }: Props) {
             }
             placeholder="Jot down your thoughts for this step..."
             rows={4}
-            className="mt-1 w-full rounded-lg border p-3 text-sm focus:border-blue-400 focus:outline-none focus:ring-1 focus:ring-blue-400"
+            className="mt-1 w-full rounded-lg border p-3 text-sm text-gray-900 placeholder:text-gray-500 focus:border-blue-400 focus:outline-none focus:ring-1 focus:ring-blue-400 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100 dark:placeholder:text-gray-400"
           />
         </div>
       </div>
