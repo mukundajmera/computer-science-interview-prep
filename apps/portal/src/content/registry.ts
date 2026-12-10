@@ -285,6 +285,7 @@ export function buildRegistry(): ContentRegistry {
       fsPath: base,
       topic,
       markdownFile: readme ?? `${base}/README.md`,
+      problemsFile: checkDoc(base, "PROBLEMS.md"),
     });
   }
 

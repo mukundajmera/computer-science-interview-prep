@@ -30,6 +30,7 @@ const attributeUrlPattern = /\b(?:href|src)=\\?["']([^"'\\]+)\\?["']/g;
 
 const representativePages = [
   "index.html",
+  "coding/08-dfs/index.html",
   "coding/sliding-window/index.html",
   "coding/bfs-dfs/index.html",
   "coding/dynamic-programming/index.html",
@@ -464,6 +465,148 @@ export function validateRevealRoutePairs(
   }
 }
 
+// --- Coding topic pages carry their own problem list and solutions ---------
+// Audit rows P1-CODING-01-F10 and P1-CODING-02-F05..F12: /coding/<topic> used to
+// render README.md only, so PROBLEMS.md and the Java/Python files stayed on GitHub.
+const codingSourceDir = path.join(repoRoot, "05-coding-problems");
+
+/** React escapes text nodes as &, <, >, " and ' - match the rendered HTML exactly. */
+function escapeRegExp(text) {
+  return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function escapeHtmlText(text) {
+  return text
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#x27;");
+}
+
+function listNumberedCodingTopics(sourceDir = codingSourceDir) {
+  if (!fs.existsSync(sourceDir)) return [];
+  return fs
+    .readdirSync(sourceDir, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory() && /^\d\d-/.test(entry.name))
+    .map((entry) => entry.name)
+    .sort();
+}
+
+/** Problem titles from either PROBLEMS.md shape: "## 1. Title" or a numbered bold list. */
+export function problemTitles(markdown) {
+  return [
+    ...[...markdown.matchAll(/^##\s+(?:\d+\.\s*|Problem\s+\d+:\s*)?(.+?)\s*$/gm)].map((m) => m[1]),
+    ...[...markdown.matchAll(/^\d+\.\s+\*\*(.+?)\*\*\s*$/gm)].map((m) => m[1]),
+  ];
+}
+
+function sourceFiles(dir) {
+  if (!fs.existsSync(dir)) return [];
+  return fs
+    .readdirSync(dir, { withFileTypes: true })
+    .filter((entry) => entry.isFile())
+    .map((entry) => path.join(dir, entry.name))
+    .sort();
+}
+
+/** Fails when a coding topic page leaves out its PROBLEMS.md problems or its solution files. */
+export function validateCodingTopicContent(
+  rootDir = outDir,
+  sourceDir = codingSourceDir
+) {
+  const failures = [];
+  const topics = listNumberedCodingTopics(sourceDir);
+
+  if (topics.length === 0) {
+    throw new Error(`No coding topic folders found under ${sourceDir}`);
+  }
+
+  for (const topic of topics) {
+    const topicDir = path.join(sourceDir, topic);
+    const problemsPath = path.join(topicDir, "PROBLEMS.md");
+    const codeFiles = ["java", "python"].flatMap((language) =>
+      sourceFiles(path.join(topicDir, language)).map((file) => ({
+        language,
+        file,
+        code: fs.readFileSync(file, "utf-8"),
+      }))
+    );
+    if (!fs.existsSync(problemsPath) || codeFiles.length === 0) continue;
+
+    const pagePath = path.join(rootDir, "coding", topic, "index.html");
+    if (!fs.existsSync(pagePath)) {
+      failures.push(`${topic}: no exported page at coding/${topic}/`);
+      continue;
+    }
+
+    const html = fs
+      .readFileSync(pagePath, "utf-8")
+      .replace(flightScriptPattern, "");
+    const problemsMarkdown = fs.readFileSync(problemsPath, "utf-8");
+    const titles = problemTitles(problemsMarkdown);
+    if (titles.length === 0) {
+      failures.push(`${topic}: PROBLEMS.md lists no problems`);
+    }
+    const missingTitles = titles.filter(
+      (title) => !html.includes(escapeHtmlText(title))
+    );
+    if (missingTitles.length > 0) {
+      failures.push(
+        `${topic}: problems missing from the page: ${missingTitles.slice(0, 3).join("; ")}`
+      );
+    }
+
+    // Titles alone prove little: the README, the nav and the code also mention
+    // problem names. These two only hold when the problems article itself is on
+    // the page - its own H1 (rendered as the article's h2 heading) and its
+    // problem-bank Practice links.
+    const heading = problemsMarkdown.match(/^#\s+(.+?)\s*$/m);
+    if (!heading) {
+      failures.push(`${topic}: PROBLEMS.md has no H1 heading`);
+    } else {
+      const headingPattern = new RegExp(
+        `<h2 id="[^"]*">${escapeRegExp(escapeHtmlText(heading[1]))}<a `
+      );
+      if (!headingPattern.test(html)) {
+        failures.push(
+          `${topic}: the problems section heading "${heading[1]}" is not on the page`
+        );
+      }
+    }
+    const practiceLinks = (problemsMarkdown.match(/problem-bank\//g) ?? []).length;
+    const practiceAnchors = (html.match(/problem-bank\//g) ?? []).length;
+    if (practiceAnchors < practiceLinks) {
+      failures.push(
+        `${topic}: ${practiceAnchors} problem-bank links on the page, ${practiceLinks} in PROBLEMS.md`
+      );
+    }
+
+    for (const language of ["Java", "Python"]) {
+      if (!html.includes(`>${language}</button>`)) {
+        failures.push(`${topic}: no ${language} code tab`);
+      }
+    }
+
+    for (const { language, file, code } of codeFiles) {
+      if (!code.trim()) continue;
+      if (!html.includes(escapeHtmlText(code))) {
+        failures.push(
+          `${topic}: ${language}/${path.basename(file)} is not shown on the page`
+        );
+      }
+    }
+  }
+
+  if (failures.length > 0) {
+    throw new Error(
+      `Coding topic pages are missing their problem list or code:\n${failures
+        .slice(0, 120)
+        .join("\n")}`
+    );
+  }
+}
+
 function main() {
   const rebaseline = process.argv.includes("--rebaseline");
 
@@ -473,6 +616,7 @@ function main() {
   validateManifestRoutes();
   validateRevealRoutePairs();
   validateInternalLinks();
+  validateCodingTopicContent();
   validateJsBudget();
 
   if (rebaseline) {
