@@ -16,6 +16,15 @@ A rename is exactly when this breaks, and a broken reference is invisible until
 a reader follows it, so this runs as a hard check. Standard library only,
 read-only.
 
+Known limits, stated rather than hidden:
+- The prose rule only catches a rename when the sentence links the file it is
+  talking about, or when the old title appears nowhere else in the repository.
+  A doc that quotes a stale title with no link, while another file still has a
+  heading by that name, is not reported.
+- Anchors are compared in a loose form (letters and digits only), so two
+  headings that differ only in punctuation share an anchor here and a link to
+  either is accepted.
+
 Usage:
     python3 -B scripts/check_doc_section_refs.py [--root .] [--json]
 """
@@ -31,15 +40,19 @@ from typing import Dict, List, Sequence, Set, Tuple
 
 SKIP_DIRS = {".git", "node_modules", "__pycache__", ".next", "out", "site-packages"}
 HEADING_RE = re.compile(r"^(#{1,6})\s+(.+?)\s*#*\s*$")
+HTML_ANCHOR_RE = re.compile(r"<a\s[^>]*?(?:id|name)\s*=\s*[\"']([^\"']+)[\"']", re.IGNORECASE)
+NUMBERING_RE = re.compile(r"^\s*\d+[.)]\s*")
 ANCHOR_LINK_RE = re.compile(r"\]\(\s*([^)\s]+\.md)#([^)\s]+)\s*\)")
+MD_LINK_RE = re.compile(r"\]\(\s*([^)\s]+\.md)(?:#[^)\s]*)?\s*\)")
 SECTION_QUOTED_RE = re.compile(r'section\s+["\u201c]([^"\u201d]+)["\u201d]')
 QUOTED_SECTION_RE = re.compile(r'["\u201c]([^"\u201d]+)["\u201d]\s+section\b')
 
 
 def normalize_title(title: str) -> str:
-    """Compare titles after dropping backticks, markdown emphasis and extra spaces."""
+    """Compare titles after dropping numbering, backticks, emphasis and extra spaces."""
     text = title.replace("`", "").replace("*", "").replace("_", "")
-    return " ".join(text.split()).strip().lower()
+    text = " ".join(text.split()).strip()
+    return NUMBERING_RE.sub("", text).strip().lower()
 
 
 def slugify(title: str) -> str:
@@ -74,6 +87,11 @@ def headings_of(text: str) -> Tuple[Set[str], Set[str]]:
         title = match.group(2)
         titles.add(normalize_title(title))
         slugs.add(slugify(title))
+        slugs.add(slugify(NUMBERING_RE.sub("", title)))
+    # An explicit HTML anchor is a real target even though it is not a heading:
+    # authors add one exactly so a stable anchor survives a heading rename.
+    for anchor in HTML_ANCHOR_RE.findall(text):
+        slugs.add(slugify(anchor))
     return titles, slugs
 
 
@@ -143,7 +161,34 @@ def check(root: Path) -> List[str]:
                 title = normalize_title(match.group(1))
                 if not title:
                     continue
-                if title not in global_titles:
+                line_start = text.rfind("\n", 0, match.start()) + 1
+                line_end = text.find("\n", match.end())
+                line = text[line_start:line_end if line_end != -1 else len(text)]
+                targets = [
+                    (path.parent / linked).resolve()
+                    for linked in MD_LINK_RE.findall(line)
+                    if "://" not in linked
+                ]
+                if targets:
+                    # The sentence links the doc it is talking about, so the title
+                    # must be a heading in that file. A twin unit with a
+                    # same-named heading must not excuse it.
+                    missing = []
+                    for target in targets:
+                        slugs = per_file_slugs.get(target)
+                        if slugs is None:
+                            try:
+                                _, slugs = headings_of(target.read_text(encoding="utf-8"))
+                            except (OSError, UnicodeDecodeError):
+                                continue
+                        if slugify(match.group(1)) not in slugs:
+                            missing.append(target.relative_to(root).as_posix())
+                    if missing:
+                        findings.append(
+                            '%s: names the section "%s", which is not a heading in %s'
+                            % (relative, match.group(1).strip(), ", ".join(sorted(missing)))
+                        )
+                elif title not in global_titles:
                     findings.append(
                         '%s: names the section "%s", which is not a heading anywhere in the repository'
                         % (relative, match.group(1).strip())

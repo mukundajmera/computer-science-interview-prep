@@ -16,7 +16,7 @@ def write(root: Path, relative: str, text: str) -> None:
     path.write_text(text, encoding="utf-8")
 
 
-TARGET = "# Target\n\n## What v2 Adds\n\nbody\n\n## 🎯 Design Patterns Summary\n\nbody\n"
+TARGET = "# Target\n\n## What v2 Adds\n\nbody\n\n## 🎯 Design Patterns Summary\n\nbody\n\n## 4. Scale & Performance Tradeoffs\n\nbody\n\n<a id=\"creational-patterns\"></a>\n\n### Creational Patterns (5)\n\nbody\n"
 
 
 class DocSectionRefsTest(unittest.TestCase):
@@ -64,6 +64,36 @@ class DocSectionRefsTest(unittest.TestCase):
             write(root, "unit/OTHER.md", "[target](./TARGET.md#-design-patterns-summary)\n")
             result = self.run_script(root)
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_an_explicit_html_anchor_is_a_valid_target(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            write(root, "unit/TARGET.md", TARGET)
+            write(root, "unit/OTHER.md", "[target](./TARGET.md#creational-patterns)\n")
+            result = self.run_script(root)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_a_numbered_heading_matches_an_unnumbered_reference(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            write(root, "unit/TARGET.md", TARGET)
+            write(root, "unit/OTHER.md", 'See the "Scale & Performance Tradeoffs" section.\n')
+            result = self.run_script(root)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_a_linked_file_decides_the_title_even_if_a_twin_has_it(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            write(root, "unit/TARGET.md", TARGET)
+            write(root, "twin/TWIN.md", "# Twin\n\n## Roadmap: What v2 Adds\n\nbody\n")
+            write(
+                root,
+                "unit/FOLLOW-UPS.md",
+                'The unit\'s [CODE-WALKTHROUGH](./TARGET.md) section "Roadmap: What v2 Adds" lists these.\n',
+            )
+            result = self.run_script(root)
+            self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+            self.assertIn("is not a heading in unit/TARGET.md", result.stdout)
 
     def test_an_allowlisted_path_is_counted_and_a_stale_entry_fails(self) -> None:
         with tempfile.TemporaryDirectory() as temp:
