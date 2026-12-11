@@ -99,7 +99,7 @@ This repository contains two related projects that emphasize different interview
 | Resilience Composition | Dedicated `ExecutionWrapper` decorator combining `CircuitBreaker`, `RetryStrategy`, and `FallbackStrategy` | Direct `CircuitBreaker.execute(callable, fallback)` without a retry strategy |
 | When to Prefer | Choose this variant when an interviewer emphasizes GoF patterns (State + Decorator/Proxy + Strategy), clean separation of retries vs breaker failures, and deterministic clock injection. | Choose `circuit-breaker` when an interviewer emphasizes failure-rate math, circular time-bucket sliding windows, and slow-call rate tracking. |
 
-## Roadmap: What `v2-extended` and `v3-optimized` Add
+## What `v2-extended` and `v3-optimized` Add
 
-- **`v2-extended`:** Selective exception classification (ignore client 4xx errors while counting 5xx/timeouts), exponential backoff with jitter in `RetryStrategy`, configurable `successThreshold` in `HalfOpenState` (requiring `K` consecutive probe successes before closing), and observer/listener hooks for state-change events.
-- **`v3-optimized`:** Sliding-window failure-rate metrics alongside consecutive-failure tripping, per-dependency named registry with isolated breakers, call timeout/bulkhead decorators, and lock-free striped metrics counters for high-core-count workloads.
+- **`v2-extended`:** Retries with exponential backoff and capped jitter inside `ExecutionWrapper`, with the clock, the random source and the wait itself all injected; a retry is never spent on an OPEN breaker; and an ordered fallback chain whose named steps run until one answers, skipping a step that throws.
+- **`v3-optimized`:** A bulkhead that caps concurrent calls and rejects the rest fast with its own exception, counted apart from breaker failures so shedding load never moves a breaker toward OPEN; and a registry of isolated named breakers with listeners for state-change events, including the lazy OPEN to HALF-OPEN promotion.

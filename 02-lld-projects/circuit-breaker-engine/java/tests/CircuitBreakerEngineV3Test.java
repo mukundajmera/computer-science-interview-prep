@@ -196,6 +196,21 @@ public class CircuitBreakerEngineV3Test {
     }
 
     @Test
+    void testDirectBreakerSwallowsAThrowingListener() throws Exception {
+        CircuitBreaker direct = new CircuitBreaker(new CircuitBreakerConfig(1, 5_000L), fakeClock,
+                "direct", (name, from, to) -> {
+                    throw new IllegalStateException("listener is broken");
+                });
+
+        IllegalStateException failure = assertThrows(IllegalStateException.class,
+                () -> direct.execute(failing()));
+
+        assertEquals("downstream is down", failure.getMessage(),
+                "the call must surface the downstream failure, not the listener's");
+        assertEquals("OPEN", direct.getStateName(), "the transition still happened");
+    }
+
+    @Test
     void testBadArgumentsAreRejected() {
         assertThrows(IllegalArgumentException.class, () -> new Bulkhead(0));
         assertThrows(IllegalArgumentException.class, () -> registry.get(" "));

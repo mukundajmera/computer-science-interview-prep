@@ -20,6 +20,8 @@ if V3_DIR not in sys.path:
 backoff_policy_v3 = importlib.import_module("backoff_policy_v3")
 bulkhead_v3 = importlib.import_module("bulkhead_v3")
 circuit_breaker_config_v3 = importlib.import_module("circuit_breaker_config_v3")
+circuit_breaker_v3 = importlib.import_module("circuit_breaker_v3")
+circuit_breaker_listener_v3 = importlib.import_module("circuit_breaker_listener_v3")
 circuit_breaker_listener_v3 = importlib.import_module("circuit_breaker_listener_v3")
 circuit_breaker_registry_v3 = importlib.import_module("circuit_breaker_registry_v3")
 clock_v3 = importlib.import_module("clock_v3")
@@ -30,6 +32,7 @@ BackoffPolicy = backoff_policy_v3.BackoffPolicy
 Bulkhead = bulkhead_v3.Bulkhead
 BulkheadFullError = bulkhead_v3.BulkheadFullError
 CircuitBreakerConfig = circuit_breaker_config_v3.CircuitBreakerConfig
+CircuitBreakerListener = circuit_breaker_listener_v3.CircuitBreakerListener
 CircuitBreakerListener = circuit_breaker_listener_v3.CircuitBreakerListener
 CircuitBreakerRegistry = circuit_breaker_registry_v3.CircuitBreakerRegistry
 ExecutionWrapper = execution_wrapper_v3.ExecutionWrapper
@@ -208,6 +211,25 @@ class TestCircuitBreakerEngineV3(unittest.TestCase):
             "every attempt was either admitted or rejected, never lost",
         )
         self.assertEqual(bulkhead.in_flight, 0)
+
+    def test_direct_breaker_swallows_a_throwing_listener(self) -> None:
+        direct = circuit_breaker_v3.CircuitBreaker(
+            CircuitBreakerConfig(1, 5000),
+            self.clock,
+            name="direct",
+            listener=CircuitBreakerListener.of(
+                lambda name, from_state, to_state: (_ for _ in ()).throw(
+                    RuntimeError("listener is broken")
+                )
+            ),
+        )
+
+        with self.assertRaises(RuntimeError) as caught:
+            direct.execute(self._failing())
+
+        self.assertEqual(str(caught.exception), "downstream is down",
+                         "the call must surface the downstream failure, not the listener's")
+        self.assertEqual(direct.get_state_name(), "OPEN", "the transition still happened")
 
     def test_bad_arguments_are_rejected(self) -> None:
         with self.assertRaises(ValueError):

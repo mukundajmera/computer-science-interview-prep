@@ -25,9 +25,9 @@ The order below is fixed for these reasons:
 - If a step ends without a merged PR (the agent stopped, or the task was split), the human splits it or records an exception before the next step. Do not run IT-900 until every step is merged or an exception is written in the IT-900 PR.
 - Every step runs a regression guard (check C8): the three closed checkers must read 0 and no other count may rise. That is how a mistake in one step is caught before the next.
 
-## Held units (decision made)
+## Held units (built in the 2026-12-11 pack)
 
-`02-lld-projects/api-gateway-middleware` and `02-lld-projects/circuit-breaker-engine` stay docs-only. They overlap the finished `api-gateway` and `circuit-breaker` units, so building v2 and v3 would duplicate content. No task builds or deepens them. Their 8 missing-track findings remain and IT-900 keeps the version-tracks ceiling at 8. If the owner later wants them built, that is a new task after IT-900.
+`02-lld-projects/api-gateway-middleware` and `02-lld-projects/circuit-breaker-engine` were held docs-only because they overlap the finished `api-gateway` and `circuit-breaker` units. The owner approved building them, and IT-116 to IT-119 did: both units now have `v2-extended` and `v3-optimized` in Java and Python, merged as #774, #775, #777 and #778, and each one adds a capability the finished unit does not have. The version-tracks checker reads 0 findings and IT-120 lowered its ceiling to 0, so a unit that ships without a track now fails CI.
 
 ## Instruction to give Instinct for each step
 
