@@ -1,0 +1,6 @@
+# Docs that name a section which no longer exists, found when the check was
+# added on 2026-12-11. None of them belongs to the held-unit cleanup, so they
+# are recorded here rather than rewritten in that PR.
+resources/study-plans/1-week-plan.md | points at a #creational-patterns anchor in a CONCEPTS.md that has since been split; the link text and target need re-pointing
+resources/study-plans/topic-based-plan.md | same stale #creational-patterns anchor as 1-week-plan.md
+docs/audit/site-audit-2026-12-05/theory/P2-THEORY-09.md | the audit quotes a section title from the audited file's older revision, kept as historical evidence

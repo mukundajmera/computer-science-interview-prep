@@ -50,12 +50,11 @@ Once a candidate has completed the core implementation, these follow-up question
 
 ## Variants and Extensions
 
-The unit's [CODE-WALKTHROUGH](./CODE-WALKTHROUGH.md) section "Roadmap: What `v2-extended` and `v3-optimized` Add" lists these as the next steps:
-- Classify exceptions so client 4xx errors are ignored while 5xx errors and timeouts count.
-- Retry with exponential backoff and jitter, and require a configurable `successThreshold` of consecutive probe successes in `HalfOpenState` before closing.
-- Add listener hooks for state-change events.
-- Trip on a sliding-window failure rate as well as consecutive failures, keep a named registry of isolated breakers per dependency, and add timeout and bulkhead decorators.
-- Use lock-free striped counters for metrics on machines with many cores.
+The unit's [CODE-WALKTHROUGH](./CODE-WALKTHROUGH.md) section "What `v2-extended` and `v3-optimized` Add" describes what those folders actually contain:
+- `v2-extended` retries with exponential backoff and capped jitter, keeps a retry off an OPEN breaker, and runs an ordered fallback chain.
+- `v3-optimized` adds a bulkhead that rejects excess calls with its own exception, and a registry of isolated named breakers with listeners for state-change events.
+
+Two ideas from an earlier version of this doc were never built and are not promises of work in progress: classifying exceptions so client 4xx errors are ignored while 5xx errors and timeouts count, and requiring a configurable `successThreshold` of consecutive probe successes in `HalfOpenState` before closing. Sliding-window failure-rate tripping and striped metrics counters were dropped when v3 shipped the bulkhead and the registry instead.
 
 ## Probes Worth Volunteering
 - Consecutive-failure counting blinds the breaker to high error rates interleaved with successes; the sliding window is the fix and the added complexity is in thread-safe bucket aggregation.

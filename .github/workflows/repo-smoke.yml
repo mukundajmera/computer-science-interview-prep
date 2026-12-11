@@ -65,6 +65,12 @@ jobs:
         if: always()
         run: PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/check_content_inventory.py
 
+      # A doc that names a section which no longer exists is invisible until a
+      # reader follows it, and a renamed heading is exactly when that happens.
+      - name: Run doc section reference check
+        if: always()
+        run: PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/check_doc_section_refs.py
+
       # Count ratchet for the advisory content checkers. These scripts exit 0 by
       # default because the repository still carries known debt, so a plain run
       # proves nothing. This step records the debt measured on main as explicit
