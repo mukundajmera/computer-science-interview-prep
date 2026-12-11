@@ -41,11 +41,11 @@ If a candidate finishes the core design quickly, use these follow-up questions t
 
 ## Variants and Extensions
 
-The unit's [CODE-WALKTHROUGH](./CODE-WALKTHROUGH.md) section "Planned Progression (`v2-extended` and `v3-optimized`)" lists these:
-- Register filters in priority order, and let a route skip or replace the global filters.
-- Add payload transformation and response caching as pluggable filters.
-- Route by prefix tree so a lookup costs `O(P)` instead of `O(R * P)`.
-- Run the filter chain without blocking, bound the log with a ring buffer, use sliding-window buckets for the circuit breaker, and keep metrics in atomic or lock-free counters.
+The unit's [CODE-WALKTHROUGH](./CODE-WALKTHROUGH.md) section "What `v2-extended` and `v3-optimized` Add" describes what those folders actually contain:
+- `v2-extended` orders every filter by an explicit integer, merges the global and route filters once at registration, and freezes the result on the route.
+- `v3-optimized` adds a bounded response-cache filter: a size cap with least-recently-used eviction, a per-entry TTL, an injectable clock, and a key of method, path and the configured Vary-style headers.
+
+Neither folder changes route matching, and neither adds payload transformation. Those were sketched in an earlier version of this doc and were never built; they are not promises of work in progress.
 
 ## Probes Worth Volunteering
 - Filter order is a security property: authentication before routing, rate limiting before expensive work, logging on every exit including short-circuits.

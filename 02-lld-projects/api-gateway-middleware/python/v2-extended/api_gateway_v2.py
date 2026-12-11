@@ -1,7 +1,7 @@
 """API gateway whose filter pipeline is ordered by explicit integers."""
 
 import threading
-from typing import List, Optional, Sequence, Union
+from typing import List, Optional, Sequence
 
 from context_v2 import HttpContext, RequestContext, ResponseContext
 from filter_chain_v2 import Filter, FilterChain, HandlerLike
@@ -57,11 +57,22 @@ class ApiGateway:
         route_filters: Optional[Sequence[OrderedFilter]] = None,
         route: Optional[Route] = None,
     ) -> Route:
-        """Register a route and freeze its merged pipeline immediately."""
+        """Register a route and freeze its merged pipeline immediately.
+
+        A caller that passes a ready-made ``route`` gets the same treatment as a
+        path prefix: the gateway merges the current global filters with the
+        filters that route declared and registers a route holding the merged
+        pipeline. The pipeline object on the supplied route is replaced, because a
+        route added with no global filters would silently skip authentication and
+        rate limiting.
+        """
         if route is not None:
+            declared = list(route.declared_filters)
             with self._lock:
-                self._routes.append(route)
-            return route
+                merged = merge(self._global_filters, declared)
+                merged_route = Route(route.path_prefix, route.handler, declared, merged)
+                self._routes.append(merged_route)
+            return merged_route
         if handler is None:
             raise ValueError("handler must not be None when registering a path prefix")
         declared = list(route_filters) if route_filters else []

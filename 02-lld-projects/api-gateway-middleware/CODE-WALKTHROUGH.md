@@ -88,7 +88,7 @@ python3 -m unittest discover 02-lld-projects/api-gateway-middleware/python/tests
 python3 -m pytest 02-lld-projects/api-gateway-middleware/python/tests -v
 ```
 
-## Planned Progression (`v2-extended` and `v3-optimized`)
+## What `v2-extended` and `v3-optimized` Add
 
-- **`v2-extended`**: Priority-ordered filter registration, per-route filter overrides (skip or replace global filters), pluggable payload transformation and response-caching filters, and radix-tree/trie prefix routing to reduce route lookup from `O(R * P)` to `O(P)`.
-- **`v3-optimized`**: Non-blocking/async filter chain execution, bounded ring-buffer logging to avoid `O(L)` memory growth, sliding-window time buckets for the circuit breaker, and atomic/lock-free metrics counters for high-concurrency throughput.
+- **`v2-extended`**: Ordered route pipelines. Every filter carries an explicit integer order, the gateway merges the global filters with a route's own filters once when the route is registered, and the merged list is frozen on the route. The tie-breakers are lower order first, global before route at the same order, and registration order inside one list. Route matching stays prefix-based on path-segment boundaries, so a lookup costs `O(R * P)` for `R` routes of maximum prefix length `P`.
+- **`v3-optimized`**: A bounded response-cache filter in the same pipeline. It keeps at most `N` entries, gives each entry a time-to-live, evicts the least recently used entry when full, takes an injectable clock, and keys entries by method, path and the configured Vary-style headers. A hit writes the stored snapshot into the live response and returns without calling the rest of the chain, so the backend is skipped. Only `GET` and only `200` responses are stored.

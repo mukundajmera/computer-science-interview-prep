@@ -34,6 +34,7 @@ Tying the system too closely to a specific transport protocol or framework imple
 ## 5. Unhandled Exceptions Breaking the Chain
 If a filter or the target handler throws an unexpected exception, it might crash the thread or the entire gateway if not caught properly.
 *   **Correction**: The gateway engine (or a specialized top-level Error Filter) must wrap the execution chain in a `try/catch` and translate exceptions into standard 500 HTTP responses.
+
 ## 6. Treating Registration Order as the Design
 Once filters can be registered from several places, the order they run in becomes an accident of who registered first.
 *   **Anti-Pattern**: Concatenating a global list with a route list and hoping the result is sensible, so moving one line in startup code silently puts logging after the backend call.

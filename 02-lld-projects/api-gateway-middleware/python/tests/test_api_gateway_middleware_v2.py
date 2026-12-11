@@ -187,6 +187,29 @@ class TestApiGatewayMiddlewareV2(unittest.TestCase):
         ctx.response.status_code = 200
         ctx.response.body = '{"service":"orders"}'
 
+    def test_a_ready_made_route_still_gets_the_global_filters(self) -> None:
+        route_module = importlib.import_module("route_v2")
+        trace: List[str] = []
+        gateway = ApiGateway()
+        gateway.add_global_filter(Tracer("global", trace), 10, "global")
+
+        # A caller-built route whose pipeline holds only its own filter, as a
+        # hand-assembled route would: without the merge it would skip auth.
+        hand_built = route_module.Route(
+            "/api/orders",
+            lambda ctx: self._ok(ctx),
+            [OrderedFilter("orders-only", 20, Tracer("orders-only", trace))],
+            [Tracer("orders-only", trace)],
+        )
+        registered = gateway.add_route("/api/orders", route=hand_built)
+
+        response = gateway.handle(RequestContext("/api/orders/1"))
+
+        self.assertEqual(200, response.status_code)
+        self.assertEqual(["global", "orders-only"], trace, "the global filter must run")
+        self.assertEqual(2, len(registered.pipeline))
+        self.assertIsNot(registered, hand_built, "the registered route carries the merged pipeline")
+
 
 if __name__ == "__main__":
     unittest.main()
