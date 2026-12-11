@@ -21,7 +21,7 @@ Coverage terms:
 | [car-rental](./car-rental/) | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
 | [chess-game](./chess-game/) | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
 | [circuit-breaker](./circuit-breaker/) | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
-| [circuit-breaker-engine](./circuit-breaker-engine/) | Yes | Yes | Yes | Yes | Yes | No | No | Yes | Yes | No | No | Yes |
+| [circuit-breaker-engine](./circuit-breaker-engine/) | Yes | Yes | Yes | Yes | Yes | Yes | No | Yes | Yes | Yes | No | Yes |
 | [connect-four](./connect-four/) | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
 | [deck-of-cards](./deck-of-cards/) | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
 | [distributed-counter](./distributed-counter/) | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
