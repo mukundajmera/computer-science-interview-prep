@@ -24,6 +24,9 @@ Known limits, stated rather than hidden:
 - Anchors are compared in a loose form (letters and digits only), so two
   headings that differ only in punctuation share an anchor here and a link to
   either is accepted.
+- Every Markdown link on the sentence's line counts as a target, so a line that
+  links two files while naming one section will flag the other. Nothing in the
+  tree does that today; it is a latent false failure, not a defect being fixed.
 
 Usage:
     python3 -B scripts/check_doc_section_refs.py [--root .] [--json]
