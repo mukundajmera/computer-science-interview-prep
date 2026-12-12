@@ -1,6 +1,8 @@
 # Instinct task index
 
-Generated from the live checker output on `main` after PRs 319, 320, 354 and 356. 116 tasks.
+Generated from the live checker output on `main` after PRs 319, 320, 354 and 356, and updated on 2026-12-12.
+
+**Status: every task in this folder is complete on `main`.** The 116 tasks below (IT-001 to IT-115 and IT-900) closed in December 2026. The five held-unit tasks added afterwards, IT-116 to IT-120, merged as #774, #775, #777, #778 and #779, and the follow-up cleanup as #780. Every ceiling in `.github/workflows/repo-smoke.yml` is 0. Nothing here is left to run.
 
 | Step | ID | Type | Size | Depends on | Title | File |
 |---:|---|---|---|---|---|---|
@@ -121,4 +123,4 @@ Generated from the live checker output on `main` after PRs 319, 320, 354 and 356
 | 115 | IT-115 | feat | L | IT-114 merged | Add the missing v2 and v3 code tracks to voice-assistant | [file](tasks/IT-115-tracks-voice-assistant.md) |
 | 116 | IT-900 | chore | S | all steps above, PRs 366, 367, 368 | Lower the CI ratchet baselines to the live counts | [file](tasks/IT-900-lower-baselines.md) |
 
-Held for an owner decision (not tasks): `02-lld-projects/api-gateway-middleware`, `02-lld-projects/circuit-breaker-engine`.
+Built after this index was generated, as their own task files: `02-lld-projects/api-gateway-middleware` and `02-lld-projects/circuit-breaker-engine` (IT-116 to IT-120, merged as #774, #775, #777, #778 and #779).
