@@ -1,6 +1,6 @@
 # Instinct runbook: close every remaining content gap, one task at a time
 
-This is the one file to give Instinct. It lists 116 tasks in the only safe order. Each task file under `tasks/` is self-contained: exact input, allowed files, steps, check commands.
+This is the one file to give Instinct. It listed 116 tasks in the only safe order, and the five held-unit tasks that followed used the same rules. All of them are merged and every ceiling is 0, so there is nothing left to run; the rules stay because they are what made the pack safe. Each task file under `tasks/` is self-contained: exact input, allowed files, steps, check commands.
 
 ## The rule that prevents every conflict
 

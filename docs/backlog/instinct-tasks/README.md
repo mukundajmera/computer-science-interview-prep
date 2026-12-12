@@ -1,24 +1,24 @@
 # Instinct tasks: closing the remaining content gaps
 
-This folder holds 116 self-contained tasks for an AI coding agent (Instinct AI). Each task closes a named set of findings from the repository's own checkers. A task file lists its exact input, the files it may edit, the steps, the commands that prove it is done, and the rules to follow. Nothing depends on chat history or on files outside this repository.
+This folder holds 121 self-contained task files for an AI coding agent (Instinct AI): 116 that closed the content gaps listed below, and 5 (IT-116 to IT-120) that built the two held units afterwards. All of them are complete on `main` as of 2026-12-12. Each task closes a named set of findings from the repository's own checkers. A task file lists its exact input, the files it may edit, the steps, the commands that prove it is done, and the rules to follow. Nothing depends on chat history or on files outside this repository.
 
 Start with [RUNBOOK.md](./RUNBOOK.md) (the order and the rules). [INDEX.md](./INDEX.md) is the same list with sizes. Open one task file at a time.
 
-## What is open (on `main` after PRs 319, 320, 354, 356)
+## What was open, and where it stands (checked on `main` at 26f42ae)
 
-| Gap | Live count | Checker | Tasks |
-|---|---:|---|---|
-| Docs missing standard headings | 22 files | `scripts/check_doc_headings.py` | IT-001 to IT-006 |
-| Thin docs under the 400-word floor | 266 docs (265 in tasks; `02-lld-projects/api-gateway-middleware/PITFALLS.md` is held on purpose) | `scripts/check_doc_depth.py` | the `deepen` tasks |
-| Repeated paragraphs in more than two docs | 174 | `scripts/check_doc_duplication.py` | the `dedupe` tasks and the ai-search-engine task |
-| Version-track findings | 469 (338 missing tests, 131 missing tracks) | `scripts/check_version_tracks.py` | the `tests` and `tracks` tasks |
-| CI baselines | 8 ceilings | `.github/workflows/repo-smoke.yml` | IT-900 (last) |
+The gaps this folder was written against, the count on `main` when the tasks were written, and the count today:
 
-Already closed in unmerged PRs: code fences (PR 366), quiz format (PR 366), coding-problem complexity (PR 367). Those PRs and this folder's PR merge before step 1 (RUNBOOK Step 0). IT-900 then sets their ceilings to 0 (it stops if they have not merged).
+| Gap | Count when the tasks were written | Checker | Today |
+|---|---:|---|---:|
+| Docs missing standard headings | 22 files | `scripts/check_doc_headings.py` | 0 with gaps |
+| Thin docs under the 400-word floor | 266 docs | `scripts/check_doc_depth.py` | 0 thin |
+| Repeated paragraphs in more than two docs | 174 | `scripts/check_doc_duplication.py` | 0 repeated |
+| Version-track findings | 469 (338 missing tests, 131 missing tracks) | `scripts/check_version_tracks.py` | 0 findings |
+| CI baselines | 8 ceilings | `.github/workflows/repo-smoke.yml` | every ceiling 0 |
 
-Not tasks, waiting for an owner decision: `02-lld-projects/api-gateway-middleware` and `02-lld-projects/circuit-breaker-engine` miss v2 and v3 because they overlap the finished `api-gateway` and `circuit-breaker` units. Do not build or deepen them until the owner says merge or keep. Their 8 missing-track findings are the only version-track findings left when every `tests` and `tracks` task is merged, so IT-900 expects that ceiling to be 8, not 0.
+The PRs this folder depended on (366 for code fences and quiz format, 367 for coding-problem headings, 368 for the folder itself) merged before step 1, as the runbook planned. IT-900 then lowered each ceiling to the live count.
 
-Also out of scope: the `check_duplicate_version_tracks.py` warnings for `restaurant-management` (v1 and v2 identical in Python, v2 and v3 identical in Java). They are warnings, not ceilinged findings. A tracks task only has to keep its own unit silent.
+The two held units were built afterwards, as IT-116 to IT-120, merged as #774, #775, #777, #778 and #779. Their 8 missing-track findings are gone, which is why the version-tracks ceiling is 0 rather than 8.
 
 The 111 `ADVISE` lines from `check_unit_structure.py` are recommendations (CAPACITY.md, CODE-WALKTHROUGH.md), not gaps. They are out of scope.
 
