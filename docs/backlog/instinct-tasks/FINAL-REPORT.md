@@ -1,6 +1,6 @@
 # Gap closing report, 2026-12-02
 
-> Snapshot, kept as the record of that day. Every gap it lists has since closed: on `main` at 26f42ae each row of the counts table below reads 0, and the two held units were built afterwards as IT-116 to IT-120 (merged as #774, #775, #777, #778 and #779, cleanup as #780). [INDEX.md](./INDEX.md) has the current state.
+> Snapshot, kept as the record of that day. Every gap in it now reads 0 on `main` at 26f42ae, including the version-track row the table projected as 8: the two held units were built afterwards as IT-116 to IT-120 (merged as #774, #775, #777, #778 and #779, cleanup as #780), so that row closed too. The counts in the table below are the 2026-12-02 figures and are left as they were. [INDEX.md](./INDEX.md) has the current state.
 
 ## What is merged
 PRs 319 (terminology and headings), 320 (Java compile fixes), 354 (15 unit-structure gaps) and 356 (33 diagrams) were merged on the owner's word. Repo Smoke and Portal Pages were green on `main` after 319; each later PR had green CI before merge.
