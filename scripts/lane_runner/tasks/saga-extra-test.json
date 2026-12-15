@@ -1,0 +1,19 @@
+{
+ "id": "saga-extra-test",
+ "repo": "~/Projects/computer-science-interview-prep",
+ "base": "origin/main",
+ "brief": "TASK: Add a new JUnit 5 (Jupiter) test class named SagaStepRunnerExtraTest.\nFile to create (the ONLY file you may create or change): 03-hld-concepts/workflow-orchestration/java/tests/SagaStepRunnerExtraTest.java\nNo package declaration (default package, like the other tests).\nIt contains exactly one @Test: running SagaStepRunner with an empty step list returns success == true, message equal to \"completed\", and an empty compensatedSteps list.\nDo not modify any existing file.",
+ "context_files": [
+  "03-hld-concepts/workflow-orchestration/java/v1-simple/SagaStepRunner.java"
+ ],
+ "allowed_files": [
+  "03-hld-concepts/workflow-orchestration/java/tests/SagaStepRunnerExtraTest.java"
+ ],
+ "checks": [
+  [
+   "bash",
+   "-c",
+   "set -e; o=$(mktemp -d); trap 'rm -rf \"$o\"' EXIT; javac -Xlint:all -Werror -d \"$o\" -cp \"$LANE_JUNIT_JAR\" 03-hld-concepts/workflow-orchestration/java/v1-simple/SagaStepRunner.java 03-hld-concepts/workflow-orchestration/java/tests/SagaStepRunnerExtraTest.java; r=$(java -jar \"$LANE_JUNIT_JAR\" execute --class-path \"$o\" --select-class SagaStepRunnerExtraTest 2>&1); echo \"$r\" | tail -15; echo \"$r\" | grep -q \"1 tests successful\" && echo \"$r\" | grep -q \"0 tests failed\""
+  ]
+ ]
+}

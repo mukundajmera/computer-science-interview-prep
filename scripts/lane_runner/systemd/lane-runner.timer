@@ -1,0 +1,11 @@
+[Unit]
+Description=Run the lane runner every 20 minutes (steady, sequential pace)
+
+[Timer]
+OnBootSec=5min
+OnUnitInactiveSec=20min
+Persistent=true
+RandomizedDelaySec=60
+
+[Install]
+WantedBy=timers.target
