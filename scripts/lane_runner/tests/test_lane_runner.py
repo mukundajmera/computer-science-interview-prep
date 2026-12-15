@@ -1,0 +1,97 @@
+import json
+import os
+import random
+import sys
+import tempfile
+import unittest
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import lane_runner as lr  # noqa: E402
+
+
+class ClassifyTest(unittest.TestCase):
+    def test_causes(self):
+        self.assertEqual(lr.classify("You've hit your usage limit")[0], "quota")
+        self.assertEqual(lr.classify("", http_status=429)[0], "rate_limit")
+        self.assertEqual(lr.classify("exceeded your current quota", http_status=429)[0], "quota")
+        self.assertEqual(lr.classify("", http_status=401), ("auth", False))
+        self.assertEqual(lr.classify("", http_status=404), ("model_not_found", False))
+        self.assertEqual(lr.classify("", http_status=503), ("server_error", True))
+        self.assertEqual(lr.classify("", timed_out=True), ("timeout", True))
+        self.assertEqual(lr.classify("boom"), ("error", True))
+
+
+class ResetTest(unittest.TestCase):
+    def test_codex_reset_line(self):
+        secs = lr.parse_reset_seconds("usage limit. try again at Jan 1st, 2027 2:34 AM.")
+        self.assertIsNotNone(secs)
+        self.assertGreater(secs, 3600)
+
+    def test_no_time_found(self):
+        self.assertIsNone(lr.parse_reset_seconds("some other error"))
+
+
+class BackoffTest(unittest.TestCase):
+    def test_grows_and_caps(self):
+        rng = random.Random(1)
+        waits = [lr.backoff_seconds(n, base=5, cap=60, rng=rng) for n in range(8)]
+        self.assertTrue(2.5 <= waits[0] <= 5)
+        self.assertTrue(all(w <= 60 for w in waits))
+        self.assertTrue(waits[4] > waits[0])
+
+
+class ParseTest(unittest.TestCase):
+    def test_file_blocks_strip_fences(self):
+        text = "chatter\n=== FILE: a/B.java ===\n```java\nclass B {}\n```\n=== END ===\n"
+        self.assertEqual(lr.parse_file_blocks(text), {"a/B.java": "class B {}\n"})
+
+    def test_no_blocks(self):
+        self.assertEqual(lr.parse_file_blocks("just prose"), {})
+
+
+class ScopeTest(unittest.TestCase):
+    def test_apply_refuses_paths_outside_allow_list(self):
+        task = {"allowed_files": ["ok/A.txt"]}
+        with tempfile.TemporaryDirectory() as wt:
+            lr.apply_chat_files({"ok/A.txt": "x\n", "../evil": "y", "other.txt": "z"}, task, wt)
+            self.assertTrue(os.path.isfile(os.path.join(wt, "ok", "A.txt")))
+            self.assertFalse(os.path.exists(os.path.join(wt, "other.txt")))
+            self.assertFalse(os.path.exists(os.path.join(os.path.dirname(wt), "evil")))
+
+
+class StateTest(unittest.TestCase):
+    def test_cooldown_persists_across_restart(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, "state.json")
+            s = lr.State(p)
+            s.cool("laneA", 100, "quota")
+            s.task("t1")["status"] = "running"
+            s.save()
+            again = lr.State(p)
+            self.assertGreater(again.cooling("laneA"), 90)
+            lr.reset_stale(again)
+            self.assertEqual(again.task("t1")["status"], "pending")
+            again.heal("laneA")
+            self.assertEqual(again.cooling("laneA"), 0)
+
+    def test_corrupt_state_is_preserved_not_fatal(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, "state.json")
+            with open(p, "w") as fh:
+                fh.write("{not json")
+            s = lr.State(p)
+            self.assertEqual(s.data["tasks"], {})
+            self.assertTrue(any(n.startswith("state.json.corrupt") for n in os.listdir(d)))
+
+
+class ConfigTest(unittest.TestCase):
+    def test_shipped_config_is_valid(self):
+        cfg = lr.load_config(os.path.join(os.path.dirname(lr.__file__), "lanes.json"))
+        names = [l["name"] for l in cfg["lanes"]]
+        self.assertEqual(len(names), len(set(names)))
+        for l in cfg["lanes"]:
+            self.assertIn(l["kind"], ("agent", "gemini", "openai"))
+
+
+if __name__ == "__main__":
+    unittest.main()
