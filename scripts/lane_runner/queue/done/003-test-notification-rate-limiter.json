@@ -1,0 +1,28 @@
+{
+ "id": "test-02-notification-service-ratelimiter",
+ "repo": "~/Projects/computer-science-interview-prep",
+ "base": "origin/main",
+ "brief": "TASK: write a JUnit 5 (Jupiter) test class named RateLimiterTest for the Java class RateLimiter.\n\nCreate exactly one new file: 02-lld-projects/notification-service/java/tests/RateLimiterTest.java\nDo not create, edit or delete any other file. Do not change 02-lld-projects/notification-service/java/v3-optimized/RateLimiter.java.\n\nRules:\n1. No package declaration (the other tests in that folder use the default package).\n2. Imports only from java.* and org.junit.jupiter.api (Test, Assertions). No other libraries.\n3. Write at least 3 @Test methods: one normal case, one edge case (empty, zero or boundary input), and one case that checks an error or rejection if the class has one. Use only methods and fields that really exist in the source shown below. Do not guess names.\n4. Every test must be deterministic: no sleeping, no random numbers without a fixed seed, no clock.\n5. Give each test a clear method name that says what it checks.\n6. Java 11 syntax only (no records, no switch expressions, no text blocks).",
+ "context_files": [
+  "02-lld-projects/notification-service/java/v3-optimized/Channel.java",
+  "02-lld-projects/notification-service/java/v3-optimized/Dispatcher.java",
+  "02-lld-projects/notification-service/java/v3-optimized/EmailChannel.java",
+  "02-lld-projects/notification-service/java/v3-optimized/Notification.java",
+  "02-lld-projects/notification-service/java/v3-optimized/NotificationService.java",
+  "02-lld-projects/notification-service/java/v3-optimized/PushChannel.java",
+  "02-lld-projects/notification-service/java/v3-optimized/RateLimiter.java",
+  "02-lld-projects/notification-service/java/v3-optimized/SMSChannel.java",
+  "02-lld-projects/notification-service/java/v3-optimized/SlackChannel.java",
+  "02-lld-projects/notification-service/java/v3-optimized/UserPreferenceMatrix.java"
+ ],
+ "allowed_files": [
+  "02-lld-projects/notification-service/java/tests/RateLimiterTest.java"
+ ],
+ "checks": [
+  [
+   "bash",
+   "-c",
+   "set -e; o=$(mktemp -d); trap 'rm -rf \"$o\"' EXIT; javac -Xlint:all -Werror -d \"$o\" -cp \"$LANE_JUNIT_JAR\" 02-lld-projects/notification-service/java/v3-optimized/*.java 02-lld-projects/notification-service/java/tests/RateLimiterTest.java; r=$(java -jar \"$LANE_JUNIT_JAR\" execute --class-path \"$o\" --select-class RateLimiterTest 2>&1); echo \"$r\" | tail -15; n=$(echo \"$r\" | sed -n 's/.*\\([0-9][0-9]*\\) tests successful.*/\\1/p' | head -1); echo \"$r\" | grep -q \"0 tests failed\" && [ \"${n:-0}\" -ge 3 ]"
+  ]
+ ]
+}

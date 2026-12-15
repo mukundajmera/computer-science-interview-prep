@@ -1,0 +1,25 @@
+{
+ "id": "test-02-multi-policy-cache-cacheentry",
+ "repo": "~/Projects/computer-science-interview-prep",
+ "base": "origin/main",
+ "brief": "TASK: write a JUnit 5 (Jupiter) test class named CacheEntryTest for the Java class CacheEntry.\n\nCreate exactly one new file: 02-lld-projects/multi-policy-cache/java/tests/CacheEntryTest.java\nDo not create, edit or delete any other file. Do not change 02-lld-projects/multi-policy-cache/java/v1-basic/CacheEntry.java.\n\nRules:\n1. The first line of the file must be exactly: package v1_basic;  (the class under test is in that package, so the test must be in it too). Do not use reflection.\n2. Imports only from java.* and org.junit.jupiter.api (Test, Assertions). No other libraries.\n3. Write at least 2 @Test methods: one normal case, one edge case (empty, zero or boundary input), and one case that checks an error or rejection if the class has one. Use only methods and fields that really exist in the source shown below. Do not guess names.\n4. Every test must be deterministic: no sleeping, no random numbers without a fixed seed, no clock.\n5. Give each test a clear method name that says what it checks.\n6. Java 11 syntax only (no records, no switch expressions, no text blocks).",
+ "context_files": [
+  "02-lld-projects/multi-policy-cache/java/v1-basic/CacheEntry.java",
+  "02-lld-projects/multi-policy-cache/java/v1-basic/EvictionPolicy.java",
+  "02-lld-projects/multi-policy-cache/java/v1-basic/EvictionStrategy.java",
+  "02-lld-projects/multi-policy-cache/java/v1-basic/FifoStrategy.java",
+  "02-lld-projects/multi-policy-cache/java/v1-basic/LfuStrategy.java",
+  "02-lld-projects/multi-policy-cache/java/v1-basic/LruStrategy.java",
+  "02-lld-projects/multi-policy-cache/java/v1-basic/MultiPolicyCache.java"
+ ],
+ "allowed_files": [
+  "02-lld-projects/multi-policy-cache/java/tests/CacheEntryTest.java"
+ ],
+ "checks": [
+  [
+   "bash",
+   "-c",
+   "set -e; o=$(mktemp -d); trap 'rm -rf \"$o\"' EXIT; javac -Xlint:all -d \"$o\" -cp \"$LANE_JUNIT_JAR\" 02-lld-projects/multi-policy-cache/java/v1-basic/*.java 02-lld-projects/multi-policy-cache/java/tests/CacheEntryTest.java 2>\"$o/javac.log\" || { cat \"$o/javac.log\"; exit 1; }; ! grep -q \"CacheEntryTest.java.*warning\" \"$o/javac.log\" || { cat \"$o/javac.log\"; exit 1; }; r=$(java -jar \"$LANE_JUNIT_JAR\" execute --class-path \"$o\" --select-class v1_basic.CacheEntryTest 2>&1); echo \"$r\" | tail -15; n=$(echo \"$r\" | sed -n 's/.*\\([0-9][0-9]*\\) tests successful.*/\\1/p' | head -1); echo \"$r\" | grep -q \"0 tests failed\" && [ \"${n:-0}\" -ge 2 ]"
+  ]
+ ]
+}

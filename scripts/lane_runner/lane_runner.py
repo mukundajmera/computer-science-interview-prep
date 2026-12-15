@@ -230,16 +230,25 @@ class LaneResult(object):
         self.retry_after = None
 
 
-FILE_BLOCK = re.compile(r"^=== FILE: (.+?) ===\n(.*?)\n=== END ===", re.S | re.M)
+FILE_HEADER = re.compile(r"^=== FILE: (.+?)(?: ===)?\s*$", re.M)
+FILE_END = re.compile(r"^=== END(?: ===)?\s*$", re.M)
 
 
 def parse_file_blocks(text):
+    """Tolerant parser: header may lack the closing ' ===', the END marker may be missing."""
     files = {}
-    for m in FILE_BLOCK.finditer(text):
-        body = m.group(2)
+    heads = list(FILE_HEADER.finditer(text))
+    for i, m in enumerate(heads):
+        stop = heads[i + 1].start() if i + 1 < len(heads) else len(text)
+        body = text[m.end():stop]
+        end = FILE_END.search(body)
+        if end:
+            body = body[:end.start()]
+        body = body.strip("\n")
         body = re.sub(r"^```[a-zA-Z]*\n", "", body)
         body = re.sub(r"\n```\s*$", "", body)
-        files[m.group(1).strip()] = body + "\n"
+        if body.strip():
+            files[m.group(1).strip()] = body + "\n"
     return files
 
 
@@ -404,6 +413,9 @@ def remove_worktree(repo, wt):
     git(["worktree", "prune"], repo, check=False)
 
 
+IGNORED_PREFIXES = (".omc/", ".pytest_cache/", ".claude/")
+
+
 def changed_files(wt):
     out = git(["status", "--porcelain", "--untracked-files=all"], wt)
     files = []
@@ -412,7 +424,8 @@ def changed_files(wt):
             path = line[3:].strip().strip('"')
             if " -> " in path:
                 path = path.split(" -> ")[-1]
-            files.append(path)
+            if not path.startswith(IGNORED_PREFIXES) and "__pycache__" not in path:
+                files.append(path)
     return sorted(files)
 
 

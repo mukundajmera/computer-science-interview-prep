@@ -45,6 +45,10 @@ class ParseTest(unittest.TestCase):
         text = "chatter\n=== FILE: a/B.java ===\n```java\nclass B {}\n```\n=== END ===\n"
         self.assertEqual(lr.parse_file_blocks(text), {"a/B.java": "class B {}\n"})
 
+    def test_header_without_closing_marks_and_no_end(self):
+        text = "=== FILE: a/B.java\nclass B {}\n=== FILE: c.txt ===\nhi\n=== END ===\n"
+        self.assertEqual(lr.parse_file_blocks(text), {"a/B.java": "class B {}\n", "c.txt": "hi\n"})
+
     def test_no_blocks(self):
         self.assertEqual(lr.parse_file_blocks("just prose"), {})
 
