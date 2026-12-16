@@ -1,0 +1,31 @@
+{
+ "id": "test-02-payment-gateway-router-stripegatewayadapter",
+ "repo": "~/Projects/computer-science-interview-prep",
+ "base": "origin/main",
+ "brief": "TASK: write a JUnit 5 (Jupiter) test class named StripeGatewayAdapterTest for the Java class StripeGatewayAdapter.\n\nCreate exactly one new file: 02-lld-projects/payment-gateway-router/java/tests/StripeGatewayAdapterTest.java\nDo not create, edit or delete any other file. Do not change 02-lld-projects/payment-gateway-router/java/v2-extended/StripeGatewayAdapter.java.\n\nRules:\n1. No package declaration (the class under test is in the default package, like the other tests in that folder).\n2. Imports only from java.* and org.junit.jupiter.api (Test, Assertions). No other libraries.\n3. Write at least 2 @Test methods: one normal case, one edge case (empty, zero or boundary input), and one case that checks an error or rejection if the class has one. Use only methods and fields that really exist in the source shown below. Do not guess names.\n4. Every test must be deterministic: no sleeping, no random numbers without a fixed seed, no clock.\n5. Give each test a clear method name that says what it checks.\n6. Java 11 syntax only (no records, no switch expressions, no text blocks).",
+ "context_files": [
+  "02-lld-projects/payment-gateway-router/java/v2-extended/AbstractPaymentGateway.java",
+  "02-lld-projects/payment-gateway-router/java/v2-extended/CircuitBreaker.java",
+  "02-lld-projects/payment-gateway-router/java/v2-extended/DynamicMetricsRoutingStrategy.java",
+  "02-lld-projects/payment-gateway-router/java/v2-extended/GatewayRouter.java",
+  "02-lld-projects/payment-gateway-router/java/v2-extended/HealthBasedRoutingStrategy.java",
+  "02-lld-projects/payment-gateway-router/java/v2-extended/IdempotencyStore.java",
+  "02-lld-projects/payment-gateway-router/java/v2-extended/PaymentGateway.java",
+  "02-lld-projects/payment-gateway-router/java/v2-extended/PaymentRequest.java",
+  "02-lld-projects/payment-gateway-router/java/v2-extended/PaymentResponse.java",
+  "02-lld-projects/payment-gateway-router/java/v2-extended/PaymentRouterDemo.java",
+  "02-lld-projects/payment-gateway-router/java/v2-extended/RazorpayGatewayAdapter.java",
+  "02-lld-projects/payment-gateway-router/java/v2-extended/RoutingStrategy.java",
+  "02-lld-projects/payment-gateway-router/java/v2-extended/StripeGatewayAdapter.java"
+ ],
+ "allowed_files": [
+  "02-lld-projects/payment-gateway-router/java/tests/StripeGatewayAdapterTest.java"
+ ],
+ "checks": [
+  [
+   "bash",
+   "-c",
+   "set -e; o=$(mktemp -d); trap 'rm -rf \"$o\"' EXIT; javac -Xlint:all -d \"$o\" -cp \"$LANE_JUNIT_JAR\" 02-lld-projects/payment-gateway-router/java/v2-extended/*.java 02-lld-projects/payment-gateway-router/java/tests/StripeGatewayAdapterTest.java 2>\"$o/javac.log\" || { cat \"$o/javac.log\"; exit 1; }; ! grep -q \"StripeGatewayAdapterTest.java.*warning\" \"$o/javac.log\" || { cat \"$o/javac.log\"; exit 1; }; r=$(java -jar \"$LANE_JUNIT_JAR\" execute --class-path \"$o\" --select-class StripeGatewayAdapterTest 2>&1); echo \"$r\" | tail -15; n=$(echo \"$r\" | sed -n 's/.*\\([0-9][0-9]*\\) tests successful.*/\\1/p' | head -1); echo \"$r\" | grep -q \"0 tests failed\" && [ \"${n:-0}\" -ge 2 ]"
+  ]
+ ]
+}

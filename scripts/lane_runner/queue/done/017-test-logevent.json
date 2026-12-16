@@ -1,0 +1,29 @@
+{
+ "id": "test-02-logging-framework-logevent",
+ "repo": "~/Projects/computer-science-interview-prep",
+ "base": "origin/main",
+ "brief": "TASK: write a JUnit 5 (Jupiter) test class named LogEventTest for the Java class LogEvent.\n\nCreate exactly one new file: 02-lld-projects/logging-framework/java/tests/LogEventTest.java\nDo not create, edit or delete any other file. Do not change 02-lld-projects/logging-framework/java/v1-basic/LogEvent.java.\n\nRules:\n1. The first line of the file must be exactly: package v1_basic;  (the class under test is in that package, so the test must be in it too). Do not use reflection.\n2. Imports only from java.* and org.junit.jupiter.api (Test, Assertions). No other libraries.\n3. Write at least 2 @Test methods: one normal case, one edge case (empty, zero or boundary input), and one case that checks an error or rejection if the class has one. Use only methods and fields that really exist in the source shown below. Do not guess names.\n4. Every test must be deterministic: no sleeping, no random numbers without a fixed seed, no clock.\n5. Give each test a clear method name that says what it checks.\n6. Java 11 syntax only (no records, no switch expressions, no text blocks).",
+ "context_files": [
+  "02-lld-projects/logging-framework/java/v1-basic/Appender.java",
+  "02-lld-projects/logging-framework/java/v1-basic/AsyncLogProcessor.java",
+  "02-lld-projects/logging-framework/java/v1-basic/ConsoleAppender.java",
+  "02-lld-projects/logging-framework/java/v1-basic/Formatter.java",
+  "02-lld-projects/logging-framework/java/v1-basic/InMemoryAppender.java",
+  "02-lld-projects/logging-framework/java/v1-basic/LogEvent.java",
+  "02-lld-projects/logging-framework/java/v1-basic/LogLevel.java",
+  "02-lld-projects/logging-framework/java/v1-basic/Logger.java",
+  "02-lld-projects/logging-framework/java/v1-basic/LoggerFactory.java",
+  "02-lld-projects/logging-framework/java/v1-basic/LoggingFrameworkDemo.java",
+  "02-lld-projects/logging-framework/java/v1-basic/PatternFormatter.java"
+ ],
+ "allowed_files": [
+  "02-lld-projects/logging-framework/java/tests/LogEventTest.java"
+ ],
+ "checks": [
+  [
+   "bash",
+   "-c",
+   "set -e; o=$(mktemp -d); trap 'rm -rf \"$o\"' EXIT; javac -Xlint:all -d \"$o\" -cp \"$LANE_JUNIT_JAR\" 02-lld-projects/logging-framework/java/v1-basic/*.java 02-lld-projects/logging-framework/java/tests/LogEventTest.java 2>\"$o/javac.log\" || { cat \"$o/javac.log\"; exit 1; }; ! grep -q \"LogEventTest.java.*warning\" \"$o/javac.log\" || { cat \"$o/javac.log\"; exit 1; }; r=$(java -jar \"$LANE_JUNIT_JAR\" execute --class-path \"$o\" --select-class v1_basic.LogEventTest 2>&1); echo \"$r\" | tail -15; n=$(echo \"$r\" | sed -n 's/.*\\([0-9][0-9]*\\) tests successful.*/\\1/p' | head -1); echo \"$r\" | grep -q \"0 tests failed\" && [ \"${n:-0}\" -ge 2 ]"
+  ]
+ ]
+}

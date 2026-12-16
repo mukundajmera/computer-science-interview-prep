@@ -1,0 +1,32 @@
+{
+ "id": "test-02-web-crawler-recrawlscheduler",
+ "repo": "~/Projects/computer-science-interview-prep",
+ "base": "origin/main",
+ "brief": "TASK: write a JUnit 5 (Jupiter) test class named RecrawlSchedulerTest for the Java class RecrawlScheduler.\n\nCreate exactly one new file: 02-lld-projects/web-crawler/java/tests/RecrawlSchedulerTest.java\nDo not create, edit or delete any other file. Do not change 02-lld-projects/web-crawler/java/v3-optimized/RecrawlScheduler.java.\n\nRules:\n1. The first line of the file must be exactly: package v3_optimized;  (the class under test is in that package, so the test must be in it too). Do not use reflection.\n2. Imports only from java.* and org.junit.jupiter.api (Test, Assertions). No other libraries.\n3. Write at least 2 @Test methods: one normal case, one edge case (empty, zero or boundary input), and one case that checks an error or rejection if the class has one. Use only methods and fields that really exist in the source shown below. Do not guess names.\n4. Every test must be deterministic: no sleeping, no random numbers without a fixed seed, no clock.\n5. Give each test a clear method name that says what it checks.\n6. Java 11 syntax only (no records, no switch expressions, no text blocks).",
+ "context_files": [
+  "02-lld-projects/web-crawler/java/v3-optimized/BackpressureController.java",
+  "02-lld-projects/web-crawler/java/v3-optimized/CheckpointManager.java",
+  "02-lld-projects/web-crawler/java/v3-optimized/CrawlCoordinator.java",
+  "02-lld-projects/web-crawler/java/v3-optimized/CrawlRequest.java",
+  "02-lld-projects/web-crawler/java/v3-optimized/Crawler.java",
+  "02-lld-projects/web-crawler/java/v3-optimized/FingerprintStore.java",
+  "02-lld-projects/web-crawler/java/v3-optimized/HtmlParser.java",
+  "02-lld-projects/web-crawler/java/v3-optimized/PolitenessPolicy.java",
+  "02-lld-projects/web-crawler/java/v3-optimized/RecrawlScheduler.java",
+  "02-lld-projects/web-crawler/java/v3-optimized/RobotsPolicy.java",
+  "02-lld-projects/web-crawler/java/v3-optimized/ShardQueue.java",
+  "02-lld-projects/web-crawler/java/v3-optimized/UrlCanonicalizer.java",
+  "02-lld-projects/web-crawler/java/v3-optimized/UrlFetcher.java",
+  "02-lld-projects/web-crawler/java/v3-optimized/WebCrawlerDemo.java"
+ ],
+ "allowed_files": [
+  "02-lld-projects/web-crawler/java/tests/RecrawlSchedulerTest.java"
+ ],
+ "checks": [
+  [
+   "bash",
+   "-c",
+   "set -e; o=$(mktemp -d); trap 'rm -rf \"$o\"' EXIT; javac -Xlint:all -d \"$o\" -cp \"$LANE_JUNIT_JAR\" 02-lld-projects/web-crawler/java/v3-optimized/*.java 02-lld-projects/web-crawler/java/tests/RecrawlSchedulerTest.java 2>\"$o/javac.log\" || { cat \"$o/javac.log\"; exit 1; }; ! grep -q \"RecrawlSchedulerTest.java.*warning\" \"$o/javac.log\" || { cat \"$o/javac.log\"; exit 1; }; r=$(java -jar \"$LANE_JUNIT_JAR\" execute --class-path \"$o\" --select-class v3_optimized.RecrawlSchedulerTest 2>&1); echo \"$r\" | tail -15; n=$(echo \"$r\" | sed -n 's/.*\\([0-9][0-9]*\\) tests successful.*/\\1/p' | head -1); echo \"$r\" | grep -q \"0 tests failed\" && [ \"${n:-0}\" -ge 2 ]"
+  ]
+ ]
+}
