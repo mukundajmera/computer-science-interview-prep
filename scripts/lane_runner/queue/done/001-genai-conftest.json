@@ -1,0 +1,11 @@
+{
+ "id": "genai-pytest-conftest",
+ "repo": "~/Projects/computer-science-interview-prep",
+ "base": "origin/main",
+ "brief": "TASK: create the file 06-genai-systems/conftest.py so that pytest can collect every GenAI project test in one run.\n\nProblem: running `python3 -m pytest 06-genai-systems --collect-only -q` fails with 94 collection errors because many projects have a tests/ folder with the same module names.\n\nFix: create exactly one new file, 06-genai-systems/conftest.py, containing exactly these two lines and nothing else (no comments, no imports, no extra blank lines):\n\ndef pytest_configure(config):\n    config.option.importmode = \"importlib\"\n\nDo not create, edit or delete any other file.",
+ "context_files": [],
+ "allowed_files": ["06-genai-systems/conftest.py"],
+ "checks": [
+  ["bash", "-c", "set -e; test \"$(cat 06-genai-systems/conftest.py)\" = \"$(printf 'def pytest_configure(config):\\n    config.option.importmode = \"importlib\"')\"; r=$(PYTHONDONTWRITEBYTECODE=1 python3 -B -m pytest 06-genai-systems --collect-only -q -p no:cacheprovider 2>&1 | tail -3); echo \"$r\"; echo \"$r\" | grep -q 'tests collected' && ! echo \"$r\" | grep -qi 'error'"]
+ ]
+}

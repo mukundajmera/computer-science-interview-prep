@@ -5,7 +5,7 @@ whichever free or cheap AI lane is healthy, and leaves each result as a local co
 branch. It never pushes and never opens a pull request; a person does that (see "Getting results
 to main").
 
-Python 3.8+, standard library only. Tests: `python3 -m unittest discover -s scripts/lane_runner/tests`.
+Python 3.8+, standard library only. Tests (13, including a real git fallback run): `python3 -m unittest discover -s scripts/lane_runner/tests`.
 
 ## How a task is fed
 
@@ -35,6 +35,9 @@ One JSON file per task in `scripts/lane_runner/queue/`, processed in file-name o
 5. On failure: retry the same lane with exponential backoff and jitter, then move to the next
    lane. A quota answer cools the lane until its stated reset (codex prints it, `agy usage`
    prints it); auth and unknown-model answers cool it for an hour.
+   A lane that merely gave a wrong answer (checks failed, no diff, wrong files) is skipped for
+   that task only and is not cooled, so it stays available for the next task. If every lane has
+   failed a task, the task is marked `failed` for a person to look at and the queue moves on.
 6. If every lane is cooling, exit 75 ("try later"), or with `--sleep-until-reset` sleep until the
    earliest reset. The queue never skips ahead past a stuck task, so order is preserved.
 

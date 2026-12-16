@@ -11,6 +11,67 @@
  },
  "lanes": [
   {
+   "name": "gemini-3.1-flash-lite",
+   "kind": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "key_env": "GEMINI_API_KEY",
+   "backoff": 15
+  },
+  {
+   "name": "omni-coding-free",
+   "kind": "openai",
+   "base_url": "http://localhost:20128/v1",
+   "key_env": "OMNIROUTE_API_KEY",
+   "model": "auto/coding:free",
+   "timeout": 240
+  },
+  {
+   "name": "groq-gpt-oss",
+   "kind": "openai",
+   "base_url": "https://api.groq.com/openai/v1",
+   "key_env": "GROQ_API_KEY",
+   "model": "openai/gpt-oss-120b"
+  },
+  {
+   "name": "omni-muse-free",
+   "kind": "openai",
+   "base_url": "http://localhost:20128/v1",
+   "key_env": "OMNIROUTE_API_KEY",
+   "model": "openrouter/meta/muse-ember-1.1:free",
+   "timeout": 240
+  },
+  {
+   "name": "openrouter-muse-free",
+   "kind": "openai",
+   "base_url": "https://openrouter.ai/api/v1",
+   "key_env": "OPENROUTER_API_KEY",
+   "model": "meta/muse-ember-1.1:free",
+   "timeout": 240
+  },
+  {
+   "name": "gemini-3.7-flash",
+   "kind": "gemini",
+   "model": "gemini-3.7-flash",
+   "key_env": "GEMINI_API_KEY",
+   "backoff": 15
+  },
+  {
+   "name": "omni-best-free",
+   "kind": "openai",
+   "base_url": "http://localhost:20128/v1",
+   "key_env": "OMNIROUTE_API_KEY",
+   "model": "auto/best-free",
+   "timeout": 240
+  },
+  {
+   "name": "gemini-3.8-flash",
+   "kind": "gemini",
+   "model": "gemini-3.8-flash",
+   "key_env": "GEMINI_API_KEY",
+   "backoff": 15,
+   "quota_cooldown": 3600
+  },
+  {
    "name": "agy-medium",
    "kind": "agent",
    "model": "gemini-4-hydrogen-medium",
@@ -27,115 +88,6 @@
    ],
    "timeout": 660,
    "quota_cooldown": 10800
-  },
-  {
-   "name": "gemini-3.8-flash",
-   "kind": "gemini",
-   "model": "gemini-3.8-flash",
-   "key_env": "GEMINI_API_KEY",
-   "backoff": 15,
-   "quota_cooldown": 3600
-  },
-  {
-   "name": "gemini-3.7-flash",
-   "kind": "gemini",
-   "model": "gemini-3.7-flash",
-   "key_env": "GEMINI_API_KEY",
-   "backoff": 15
-  },
-  {
-   "name": "gemini-3.1-flash-lite",
-   "kind": "gemini",
-   "model": "gemini-3.1-flash-lite",
-   "key_env": "GEMINI_API_KEY",
-   "backoff": 15
-  },
-  {
-   "name": "omni-coding-free",
-   "kind": "openai",
-   "base_url": "http://localhost:20128/v1",
-   "key_env": "OMNIROUTE_API_KEY",
-   "model": "auto/coding:free",
-   "timeout": 240
-  },
-  {
-   "name": "omni-muse-free",
-   "kind": "openai",
-   "base_url": "http://localhost:20128/v1",
-   "key_env": "OMNIROUTE_API_KEY",
-   "model": "openrouter/meta/muse-ember-1.1:free",
-   "timeout": 240
-  },
-  {
-   "name": "omni-best-free",
-   "kind": "openai",
-   "base_url": "http://localhost:20128/v1",
-   "key_env": "OMNIROUTE_API_KEY",
-   "model": "auto/best-free",
-   "timeout": 240
-  },
-  {
-   "name": "openrouter-muse-free",
-   "kind": "openai",
-   "base_url": "https://openrouter.ai/api/v1",
-   "key_env": "OPENROUTER_API_KEY",
-   "model": "meta/muse-ember-1.1:free",
-   "timeout": 240
-  },
-  {
-   "name": "cerebras-gpt-oss",
-   "kind": "openai",
-   "base_url": "https://api.cerebras.ai/v1",
-   "key_env": "CEREBRAS_API_KEY",
-   "model": "gpt-oss-120b"
-  },
-  {
-   "name": "groq-gpt-oss",
-   "kind": "openai",
-   "base_url": "https://api.groq.com/openai/v1",
-   "key_env": "GROQ_API_KEY",
-   "model": "openai/gpt-oss-120b"
-  },
-  {
-   "name": "mistral-codestral",
-   "kind": "openai",
-   "base_url": "https://api.mistral.ai/v1",
-   "key_env": "MISTRAL_API_KEY",
-   "model": "codestral-latest"
-  },
-  {
-   "name": "opencode-deepseek-free",
-   "kind": "agent",
-   "model": "opencode/deepseek-v4.1-flash-free",
-   "argv": [
-    "opencode",
-    "run",
-    "--standalone",
-    "--auto",
-    "-m",
-    "opencode/deepseek-v4.1-flash-free",
-    "{PROMPT}"
-   ],
-   "timeout": 600,
-   "isolation": "export",
-   "enabled": false,
-   "note": "disabled: edits landed in the main checkout and runs hit 'Nothing to compact yet'; bench only"
-  },
-  {
-   "name": "codex-chatgpt",
-   "kind": "agent",
-   "model": "chatgpt-login default",
-   "argv": [
-    "codex",
-    "exec",
-    "--skip-git-repo-check",
-    "--sandbox",
-    "workspace-write",
-    "--ephemeral",
-    "{PROMPT}"
-   ],
-   "timeout": 600,
-   "quota_cooldown": 21600
   },
   {
    "name": "codex-omni",
@@ -158,6 +110,54 @@
     "{PROMPT}"
    ],
    "timeout": 600
+  },
+  {
+   "name": "cerebras-gpt-oss",
+   "kind": "openai",
+   "base_url": "https://api.cerebras.ai/v1",
+   "key_env": "CEREBRAS_API_KEY",
+   "model": "gpt-oss-120b"
+  },
+  {
+   "name": "mistral-codestral",
+   "kind": "openai",
+   "base_url": "https://api.mistral.ai/v1",
+   "key_env": "MISTRAL_API_KEY",
+   "model": "codestral-latest"
+  },
+  {
+   "name": "codex-chatgpt",
+   "kind": "agent",
+   "model": "chatgpt-login default",
+   "argv": [
+    "codex",
+    "exec",
+    "--skip-git-repo-check",
+    "--sandbox",
+    "workspace-write",
+    "--ephemeral",
+    "{PROMPT}"
+   ],
+   "timeout": 600,
+   "quota_cooldown": 21600
+  },
+  {
+   "name": "opencode-deepseek-free",
+   "kind": "agent",
+   "model": "opencode/deepseek-v4.1-flash-free",
+   "argv": [
+    "opencode",
+    "run",
+    "--standalone",
+    "--auto",
+    "-m",
+    "opencode/deepseek-v4.1-flash-free",
+    "{PROMPT}"
+   ],
+   "timeout": 600,
+   "isolation": "export",
+   "enabled": false,
+   "note": "disabled: edits landed in the main checkout and runs hit 'Nothing to compact yet'; bench only"
   }
  ]
 }
