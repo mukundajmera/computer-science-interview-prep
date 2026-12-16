@@ -1,0 +1,21 @@
+[Unit]
+Description=Unattended lane runner (one task at a time, low priority)
+StartLimitIntervalSec=0
+
+[Service]
+Type=notify
+NotifyAccess=main
+ExecStart=/usr/bin/python3 %h/.lane-runner/repo/scripts/lane_runner/supervisor.py
+EnvironmentFile=%h/.lane-runner/service.env
+Restart=always
+RestartSec=30
+WatchdogSec=300
+Nice=15
+IOSchedulingClass=idle
+CPUWeight=20
+MemoryHigh=3G
+KillMode=control-group
+OOMPolicy=continue
+
+[Install]
+WantedBy=default.target

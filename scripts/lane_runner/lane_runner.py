@@ -441,12 +441,27 @@ def apply_chat_files(files, task, wt):
             fh.write(content)
 
 
-def run_checks(task, wt, extra_env):
+def sandbox_argv(argv, wt, extra_env):
+    """Run a check of model-written code with no network, no home directory and no secrets."""
+    env = {k: os.path.expanduser(v) for k, v in extra_env.items()}
+    box = ["bwrap", "--die-with-parent", "--unshare-net", "--unshare-pid", "--ro-bind", "/", "/", "--dev", "/dev",
+           "--proc", "/proc", "--tmpfs", "/run", "--tmpfs", "/tmp", "--tmpfs", HOME, "--clearenv",
+           "--setenv", "PATH", "/usr/local/bin:/usr/bin:/bin", "--setenv", "HOME", "/tmp"]
+    for name, value in env.items():
+        box += ["--setenv", name, value]
+        if os.path.isfile(value):
+            box += ["--ro-bind", value, value]
+    return box + ["--ro-bind", wt, wt, "--chdir", wt] + argv
+
+
+def run_checks(task, wt, extra_env, sandbox=False):
+    extra_env = {k: os.path.expanduser(v) for k, v in extra_env.items()}
     results = []
     for chk in task.get("checks", []):
         argv = chk if isinstance(chk, list) else shlex.split(chk)
         argv = [a.replace("{WT}", wt) for a in argv]
-        out = run_cmd(argv, cwd=wt, timeout=task.get("check_timeout", 300), env=extra_env)
+        full = sandbox_argv(argv, wt, extra_env) if sandbox else argv  # no bwrap means the check fails, not runs bare
+        out = run_cmd(full, cwd=wt, timeout=task.get("check_timeout", 300), env=extra_env)
         results.append({"cmd": " ".join(argv)[:120], "code": out["code"], "secs": out["secs"], "tail": out["out"][-300:]})
         if out["code"] != 0:
             return False, results
@@ -455,7 +470,7 @@ def run_checks(task, wt, extra_env):
 
 # --------------------------------------------------------------------------- one attempt
 
-def attempt(task, lane, state_dir, tag, extra_env):
+def attempt(task, lane, state_dir, tag, extra_env, sandbox=False):
     """Run one lane once in a fresh worktree. Returns a result record (dict)."""
     repo = os.path.expanduser(task["repo"])
     rec = {"task": task["id"], "lane": lane["name"], "model": lane.get("model", lane.get("model_label", "")),
@@ -496,7 +511,7 @@ def attempt(task, lane, state_dir, tag, extra_env):
         if extra:
             rec.update(verdict="OUT_OF_SCOPE", cause="touched " + ",".join(extra)[:150], retryable=True)
             return rec
-        ok, results = run_checks(task, wt, extra_env)
+        ok, results = run_checks(task, wt, extra_env, sandbox)
         rec["checks_ok"] = ok
         rec["check_results"] = results
         if not ok:
@@ -551,7 +566,7 @@ def try_lane(task, lane, state, state_dir, cfg, round_no=None, sleeper=time.slee
     retries = lane.get("retries", cfg.get("retries", 2))
     rec = None
     for n in range(retries + 1):
-        rec = attempt(task, lane, state_dir, "r%s-%d" % (round_no if round_no is not None else 0, n), cfg.get("env", {}))
+        rec = attempt(task, lane, state_dir, "r%s-%d" % (round_no if round_no is not None else 0, n), cfg.get("env", {}), cfg.get("sandbox_checks", False))
         rec["try"] = n + 1
         if round_no is not None:
             rec["round"] = round_no
@@ -772,7 +787,7 @@ def main(argv=None):
         cmd_health(cfg, state)
         return 0
     _lock = lock(args.state_dir)  # noqa: F841 - held for the process lifetime
-    reset_stale(state, args.state_dir, cfg.get("repo", "~/Projects/computer-science-interview-prep"))
+    reset_stale(state, args.state_dir, os.environ.get("LANE_REPO") or cfg.get("repo", "~/Projects/computer-science-interview-prep"))
 
     if args.cmd == "run":
         ok = run_task(load_task(args.task), cfg, state, args.state_dir, args.sleep_until_reset)
