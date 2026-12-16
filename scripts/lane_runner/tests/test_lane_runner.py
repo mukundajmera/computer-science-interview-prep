@@ -97,5 +97,47 @@ class ConfigTest(unittest.TestCase):
             self.assertIn(l["kind"], ("agent", "gemini", "openai"))
 
 
+class EndToEndTest(unittest.TestCase):
+    """Real git worktrees, fake agent lanes that are just shell one-liners."""
+
+    def setUp(self):
+        import subprocess
+        self.tmp = tempfile.mkdtemp()
+        self.repo = os.path.join(self.tmp, "repo")
+        os.makedirs(self.repo)
+        for cmd in (["git", "init", "-q", "-b", "main"], ["git", "-c", "user.name=t", "-c", "user.email=t@t", "commit",
+                    "-q", "--allow-empty", "-m", "init"]):
+            subprocess.check_call(cmd, cwd=self.repo)
+        self.state_dir = os.path.join(self.tmp, "state")
+        os.makedirs(self.state_dir)
+
+    def tearDown(self):
+        import shutil
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def lane(self, name, script):
+        return {"name": name, "kind": "agent", "argv": ["bash", "-c", script, "x", "{PROMPT}"], "retries": 0}
+
+    def task(self, tid):
+        return {"id": tid, "repo": self.repo, "base": "HEAD", "brief": "do it", "allowed_files": ["ok.txt"],
+                "checks": [["bash", "-c", "grep -q fine ok.txt"]]}
+
+    def test_falls_back_past_out_of_scope_and_wrong_content(self):
+        cfg = {"lanes": [self.lane("scope", "echo x > other.txt"), self.lane("wrong", "echo bad > ok.txt"),
+                         self.lane("good", "echo fine > ok.txt")], "retries": 0}
+        state = lr.State(os.path.join(self.state_dir, "s.json"))
+        self.assertTrue(lr.run_task(self.task("t1"), cfg, state, self.state_dir, sleeper=lambda s: None))
+        ts = state.task("t1")
+        self.assertEqual((ts["status"], ts["lane"]), ("done", "good"))
+        self.assertEqual(ts["failed_lanes"], ["scope", "wrong"])
+        self.assertEqual(state.cooling("scope"), 0)  # a bad answer does not cool a healthy lane
+
+    def test_task_fails_when_every_lane_fails(self):
+        cfg = {"lanes": [self.lane("a", "true"), self.lane("b", "echo bad > ok.txt")], "retries": 0}
+        state = lr.State(os.path.join(self.state_dir, "s.json"))
+        self.assertFalse(lr.run_task(self.task("t2"), cfg, state, self.state_dir, sleeper=lambda s: None))
+        self.assertEqual(state.task("t2")["status"], "failed")
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -539,6 +539,13 @@ def append_result(state_dir, rec):
         fh.write(json.dumps(rec) + "\n")
 
 
+TASK_QUALITY_CAUSES = ("checks", "no_diff", "no_output", "touched")
+
+
+def is_task_quality(cause):
+    return bool(cause) and (cause in TASK_QUALITY_CAUSES or cause.startswith("touched"))
+
+
 def try_lane(task, lane, state, state_dir, cfg, round_no=None, sleeper=time.sleep):
     """All retries for one lane. Returns the last record."""
     retries = lane.get("retries", cfg.get("retries", 2))
@@ -573,6 +580,8 @@ def try_lane(task, lane, state, state_dir, cfg, round_no=None, sleeper=time.slee
                                                              cap=cfg.get("backoff_cap", 300))
             log("%s backoff %.0fs" % (lane["name"], wait))
             sleeper(wait)
+    if is_task_quality((rec or {}).get("cause")):
+        return rec  # the lane is healthy, this task was just too hard for it: do not punish later tasks
     state.cool(lane["name"], cfg.get("fail_cooldown", 600), (rec or {}).get("cause", "failed"))
     return rec
 
@@ -583,6 +592,7 @@ def run_task(task, cfg, state, state_dir, sleep_until_reset=False, sleeper=time.
         log("%s already done (%s)" % (task["id"], ts.get("lane")))
         return True
     ts["status"] = "running"
+    ts.setdefault("failed_lanes", [])
     state.save()
     deadline = now() + cfg.get("max_wait", 6 * 3600)
     while True:
@@ -590,6 +600,8 @@ def run_task(task, cfg, state, state_dir, sleep_until_reset=False, sleeper=time.
         for lane in cfg["lanes"]:
             if not lane.get("enabled", True):
                 continue
+            if lane["name"] in ts["failed_lanes"]:
+                continue  # already tried and failed on this very task
             wait = state.cooling(lane["name"])
             if wait > 0:
                 log("skip %s (cooling %.0fs: %s)" % (lane["name"], wait, state.lane(lane["name"]).get("reason")))
@@ -600,7 +612,17 @@ def run_task(task, cfg, state, state_dir, sleep_until_reset=False, sleeper=time.
                 ts.update(status="done", lane=lane["name"], branch=rec.get("branch"), commit=rec.get("commit"), finished=iso())
                 state.save()
                 return True
-        pending = [state.cooling(l["name"]) for l in cfg["lanes"] if l.get("enabled", True) and state.cooling(l["name"]) > 0]
+            if rec and is_task_quality(rec.get("cause")):
+                ts["failed_lanes"].append(lane["name"])
+                state.save()
+        usable = [l for l in cfg["lanes"] if l.get("enabled", True) and l["name"] not in ts["failed_lanes"]]
+        if not usable:
+            ts["status"] = "failed"  # every lane tried and failed this task: a person must look; queue moves on
+            ts["finished"] = iso()
+            state.save()
+            log("%s FAILED on every lane; needs a person" % task["id"])
+            return False
+        pending = [state.cooling(l["name"]) for l in usable if state.cooling(l["name"]) > 0]
         if not sleep_until_reset or not pending or now() > deadline:
             ts["status"] = "waiting"
             ts["retry_at"] = iso(now() + (min(pending) if pending else cfg.get("fail_cooldown", 600)))
@@ -758,9 +780,14 @@ def main(argv=None):
     if args.cmd == "queue":
         rc = 0
         for name in sorted(f for f in os.listdir(args.dir) if f.endswith(".json")):
-            if not run_task(load_task(os.path.join(args.dir, name)), cfg, state, args.state_dir, args.sleep_until_reset):
-                rc = EXIT_TEMPFAIL
-                break  # keep order: never skip ahead past a stuck task
+            task = load_task(os.path.join(args.dir, name))
+            if not run_task(task, cfg, state, args.state_dir, args.sleep_until_reset):
+                if state.task(task["id"])["status"] == "failed":
+                    rc = 1  # report at the end, keep going
+                    continue
+                if rc == 0:
+                    rc = EXIT_TEMPFAIL
+                break  # lanes are cooling: keep order and wait, never skip ahead
             if args.pace:
                 time.sleep(args.pace)
         return rc
