@@ -53,15 +53,19 @@ def main():
         "4. Every test must be deterministic: no sleeping, no random numbers without a fixed seed, no clock.",
         "5. Give each test a clear method name that says what it checks.",
         "6. Java 11 syntax only (no records, no switch expressions, no text blocks).",
+        "7. Call at least %d assert methods (Assertions.assertEquals, assertThrows and so on) that check real "
+        "values. Never write assertTrue(true)." % args.min_tests,
+        "8. Do not use files, network, processes, System.getenv, System.exit or reflection.",
     ])
     check = (
         'set -e; o=$(mktemp -d); trap \'rm -rf "$o"\' EXIT; '
         'javac -Xlint:all -d "$o" -cp "%s" %s/*.java %s 2>"$o/javac.log" || { cat "$o/javac.log"; exit 1; }; '
         '! grep -q "%sTest.java.*warning" "$o/javac.log" || { cat "$o/javac.log"; exit 1; }; '
         'r=$(java -jar "%s" execute --class-path "$o" --select-class %s%sTest 2>&1); echo "$r" | tail -15; '
+        '[ "$(grep -oE "assert[A-Za-z]+ *\\(" "%s" | wc -l)" -ge %d ] || { echo "need more assert calls"; exit 1; }; '
         'n=$(echo "$r" | sed -n \'s/.*\\([0-9][0-9]*\\) tests successful.*/\\1/p\' | head -1); '
         'echo "$r" | grep -q "0 tests failed" && [ "${n:-0}" -ge %d ]'
-    ) % (JUNIT, vdir, test_rel, cls, JUNIT, (pkg + ".") if pkg else "", cls, args.min_tests)
+    ) % (JUNIT, vdir, test_rel, cls, JUNIT, (pkg + ".") if pkg else "", cls, test_rel, args.min_tests, args.min_tests)
     task = {"id": "test-%s-%s" % (vdir.split("/")[0].split("-")[0] + "-" + vdir.split("/")[1], cls.lower()),
             "repo": args.repo, "base": "origin/main", "brief": brief, "context_files": context,
             "allowed_files": [test_rel], "checks": [["bash", "-c", check]]}
