@@ -2,10 +2,10 @@
 
 A small, deterministic runner that works through a queue of coding tasks one at a time, using
 whichever free or cheap AI lane is healthy, and leaves each result as a local commit on its own
-branch. It never pushes and never opens a pull request; a person does that (see "Getting results
-to main").
+branch. `lane_runner.py` never pushes; `supervisor.py` publishes its own test tasks (see "Running
+unattended").
 
-Python 3.8+, standard library only. Tests (13, including a real git fallback run): `python3 -m unittest discover -s scripts/lane_runner/tests`.
+Python 3.8+, standard library only. Tests (including a real git fallback run): `python3 -m unittest discover -s scripts/lane_runner/tests`.
 
 ## How a task is fed
 
@@ -53,20 +53,44 @@ back into `pending`. Cooldowns survive restarts. `results.jsonl` has one line pe
 `agy usage`, `opencode models`, `codex login status` for CLIs) and cools the ones that are down.
 Codex's login check cannot see a usage limit; the first real call does.
 
-## Running it on a schedule (not enabled)
+## Running unattended
 
-`systemd/lane-runner.service` and `.timer` run one queue pass every 20 minutes with 2 minutes
-between tasks, which gives a steady one-after-another pace. To turn it on, a person runs:
+`supervisor.py` runs the queue around the clock as the user service `lane-supervisor`, from its own
+clone in `~/.lane-runner/repo`, so it never touches your checkout. Install or update:
 
 ```bash
-mkdir -p ~/.config/systemd/user && cp scripts/lane_runner/systemd/lane-runner.* ~/.config/systemd/user/ && systemctl --user daemon-reload && systemctl --user enable --now lane-runner.timer
+bash scripts/lane_runner/install_supervisor.sh
 ```
+
+One cycle: follow the open PR (squash merge only when every check is green), open a PR for finished
+work (3 tasks, or fewer after an hour), top the queue up with tests for untested Java classes, run one
+task, write `~/.lane-runner/STATUS.md`, rest 3 minutes. At most 40 tasks a day.
+
+| Failure | What happens |
+|---|---|
+| Lane error or quota | Retry with backoff, cool the lane, use the next one |
+| Every lane cooling | Sleep until the first reset; park the task after 3 hours |
+| Task runs over 40 minutes | Its processes are killed; parked after the second time |
+| Supervisor hangs | systemd watchdog restarts it after 5 minutes |
+| Crash or reboot | Service restarts (needs linger); state on disk says where to resume |
+| CI red | One rerun, then publishing pauses and STATUS.md names the blocker |
+| OmniRoute down | Started again on 127.0.0.1 |
+
+Pause with `touch ~/.lane-runner/PAUSE`. Stop for good with
+`systemctl --user disable --now lane-supervisor`.
+
+Safety: model-written code is compiled and run in `bwrap` with no network, an empty home directory
+and no API keys. Only new `*/java/tests/*Test.java` files are published, and files using processes,
+network, file system, environment or reflection APIs are refused.
+
+Limits: a task is the unit of checkpointing (a killed task restarts from its beginning). After a
+reboot with nobody logged in, `gh` may be unable to read its token from the login keyring; tasks keep
+running and PRs wait until someone logs in.
 
 ## Getting results to main
 
-The runner leaves `lane/<task>-<lane>` branches locally. Per branch, a person (or an approved
-agent) reviews the diff, pushes the branch, opens a PR, and merges when CI is green. The runner
-stays out of that on purpose: branch protection and merging are outside its authority.
+The supervisor does this for the Java test tasks it generates. Tasks you queue by hand with
+`lane_runner.py` stay as local `lane/*` branches for review.
 
 ## Secrets
 

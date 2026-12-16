@@ -7,7 +7,7 @@
  "hard_fail_cooldown": 3600,
  "max_wait": 21600,
  "env": {
-  "LANE_JUNIT_JAR": "/home/mukund/lane-test/junit-platform-console-standalone-1.10.2.jar"
+  "LANE_JUNIT_JAR": "~/.lane-runner/lib/junit-console.jar"
  },
  "lanes": [
   {
@@ -116,14 +116,18 @@
    "kind": "openai",
    "base_url": "https://api.cerebras.ai/v1",
    "key_env": "CEREBRAS_API_KEY",
-   "model": "gpt-oss-120b"
+   "model": "gpt-oss-120b",
+   "enabled": false,
+   "note": "HTTP 402: no free allowance (2026-12-16)"
   },
   {
    "name": "mistral-codestral",
    "kind": "openai",
    "base_url": "https://api.mistral.ai/v1",
    "key_env": "MISTRAL_API_KEY",
-   "model": "codestral-latest"
+   "model": "codestral-latest",
+   "enabled": false,
+   "note": "HTTP 402: no free allowance (2026-12-16)"
   },
   {
    "name": "codex-chatgpt",
@@ -159,5 +163,6 @@
    "enabled": false,
    "note": "disabled: edits landed in the main checkout and runs hit 'Nothing to compact yet'; bench only"
   }
- ]
+ ],
+ "sandbox_checks": true
 }
