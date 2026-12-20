@@ -11,7 +11,7 @@ The build is green (788 static pages, 490 of 490 tests, lint clean, export check
 - **Resets and progress:** there is no reset anywhere, a bad stored value crashes a page, export leaves data out, the header percentage is stale.
 - **Study content:** 336 flashcards show a filler answer first, 113 quiz explanations never appear, and links inside revealed solutions lead to 404.
 - **Scroll and navigation:** the contents list never sticks, long pages have a flat 192-item list and none on phones, several sub-levels have no index or link.
-- **Content mapping:** 367 problem and pack files and several guides have no page; 443 links leave the site for GitHub.
+- **Content mapping:** 357 problem and pack files and several guides have no page; 443 links leave the site for GitHub.
 - **Planners:** no Mid path, two long plans with no links, stale coming-soon marks, 927 checkboxes that cannot be ticked.
 
 ## How to use this file (for the worker who picks up a task)
@@ -19,8 +19,9 @@ The build is green (788 static pages, 490 of 490 tests, lint clean, export check
 1. Take one `WG-` section. It is meant to be enough on its own.
 2. Read `AGENTS.md` and `apps/portal/AGENTS.md` first. No new dependencies without owner approval; TypeScript strict; keep route paths, `localStorage` keys and registry schema backward compatible; scripts must run on Python 3.8 with the standard library only.
 3. One task per branch and PR. Commit format `<type>: <description>`.
-4. Run the check commands at the end of the section. Every command must exit 0. Line numbers refer to commit `189c662a`; search for the quoted code if they moved.
-5. Model tiers: **T1** cheap/worker model, **T2** mid model, **T3** strong model plans first.
+4. Many tests in `apps/portal/tests` pin exact source strings and routes. Before editing a file, run `grep -rln <FileName> apps/portal/tests`. If your change breaks such a contract on purpose, update the test in the same PR; never delete a test to get green.
+5. Run the check commands at the end of the section. Every command must exit 0. Line numbers refer to commit `189c662a`; search for the quoted code if they moved.
+6. Model tiers: **T1** cheap/worker model, **T2** mid model, **T3** strong model plans first.
 
 ## Counts
 
@@ -49,7 +50,7 @@ The build is green (788 static pages, 490 of 490 tests, lint clean, export check
 | [WG-011](#wg-011) | P1 | Headings on resource and reveal pages have no ids, so in-page links do nothing | Links | T1 | 3 h | Open |
 | [WG-012](#wg-012) | P1 | CONCEPTS.md links land on the Theory hub at anchors that do not exist | Content mapping | T2 | 3 h | Open |
 | [WG-013](#wg-013) | P1 | Hundreds of in-site document links leave the site for GitHub | Content mapping | T1 | 4 h | Open |
-| [WG-014](#wg-014) | P1 | Coding problem bank and topic deep-dive packs are not on the site | Content mapping | T3 | 1-2 days | Open |
+| [WG-014](#wg-014) | P1 | Coding problem bank and topic-pack sub-pages are not on the site | Content mapping | T3 | 1-2 days | Open |
 | [WG-015](#wg-015) | P1 | Section guides and extra project documents are not rendered | Content mapping | T2 | 1 day | Open |
 | [WG-016](#wg-016) | P1 | Long project pages have no document-level navigation | Sub-content navigation | T2 | 1 day | Open |
 | [WG-017](#wg-017) | P1 | Theory area pages are not linked from the Theory hub, and GenAI sub-index URLs are 404 | Navigation | T2 | 4 h | Open |
@@ -74,7 +75,7 @@ The build is green (788 static pages, 490 of 490 tests, lint clean, export check
 | [WG-036](#wg-036) | P2 | Planner entry points are disconnected | Planners | T1 | 3 h | Open |
 | [WG-037](#wg-037) | P2 | Learning-path progress is isolated and its checkboxes are unlabelled | Planners | T2 | 4 h | Open |
 | [WG-038](#wg-038) | P2 | Checklists in study plans and resources cannot be ticked | Planners | T2 | 4 h | Open |
-| [WG-039](#wg-039) | P2 | Seven coding topics are stubs listed as live topics | Content | T1 | 3 h | Open |
+| [WG-039](#wg-039) | P2 | Seven coding topics have stub overviews but look like finished topics | Content | T1 | 3 h | Open |
 | [WG-040](#wg-040) | P2 | Deprecated GenAI projects appear as "coming soon" cards | Content | T1 | 2 h | Open |
 | [WG-041](#wg-041) | P2 | No browser test runs the hydrated site | CI | T2 | 1 day | Open |
 | [WG-042](#wg-042) | P2 | Hubs, quizzes and interview drills cannot be found by search | Search and SEO | T1 | 3 h | Open |
@@ -101,9 +102,12 @@ Work wave by wave. Inside a wave go P0, P1, P2, P3. Tasks that edit the same fil
 - `ProgressDashboard.tsx`: WG-005, WG-009, WG-033, WG-037
 - `QuizRunner.tsx`: WG-005, WG-007, WG-008, WG-025
 - `AppShell.tsx`: WG-027, WG-031, WG-042, WG-045
+- `reset-storage.ts`: WG-005, WG-033, WG-038
 - `FlashcardViewer.tsx`: WG-005, WG-028, WG-054
+- `progress-schema.ts`: WG-009, WG-033, WG-038
 - `heading-anchors.ts`: WG-011, WG-016, WG-029
 - `registry.ts`: WG-014, WG-015, WG-040
+- `ContentArticlePage.tsx`: WG-016, WG-021, WG-052
 
 | Wave | Tasks |
 |---|---|
@@ -194,6 +198,7 @@ Do not treat these as tasks until someone reproduces them.
 | 1 | AGY CLI (read-only plan mode), 5 parallel scans | routing and content mapping; progress and reset; scroll, mobile, accessibility, dark mode; planners; production readiness. Plus `npm ci`, build, tests, lint, export check, and a Playwright run against the served export |
 | 2 | Claude, by hand | re-tested findings in the browser and by scanning all 783 exported pages; dropped or downgraded what did not reproduce |
 | 3 | AGY CLI gap hunt plus Claude | 12 leads from a gap-hunt scan told what was already known. All were checked against source, the export or the browser; 10 became tasks or extended them, 2 repeated gaps already found (answer parsing, score bands) |
+| 4 | AGY CLI review plus Claude | two passes over the task steps, acting as the cheap worker: 12 corrections for P0/P1 and 20 for P2/P3, mostly existing tests and route guards that a step would break. Applied to the tasks. I spot-checked several against source; not every correction was re-run |
 
 Quota: no scan stopped for quota.
 
@@ -203,7 +208,7 @@ Missed by the five round 1 scans and found by running the site: the clipped mobi
 
 **How far the fixes were tried.** On scratch copies or live in the browser, without changing the repo: the quiz parser changes (WG-003, WG-004, WG-046, WG-022) on all 41 quizzes, the drawer (WG-002), the sticky contents list (WG-010) and the header width (WG-027). Other approaches are reasoned from the code and not yet tried.
 
-**Self-rating: 9 / 10.** Every P0 and most P1 gaps were reproduced in a browser or by scanning the export. Points off for: no Qwen scan, Chromium only, no real device or screen reader, and many P2 approaches untried.
+**Self-rating: 9 / 10.** Every P0 and most P1 gaps were reproduced in a browser or by scanning the export. Points off for: no Qwen scan, Chromium only, no real device or screen reader, and many P2 approaches untried. Task steps were corrected after review but most have not been executed.
 
 ## Gaps
 
@@ -481,8 +486,9 @@ Severity P1 | Tier T1 | Effort 2 h | Area: Quizzes | Depends on: WG-003
 2. On press: `setRetryIds(currentAttempt.missed); setSubmitted(false);` and clear only the answers for those ids.
 3. Filter questions with `retryIds === null || retryIds.includes(q.id)`.
 4. Show a `Show all questions` button above the list whenever `retryIds !== null`; it sets `retryIds` to null.
-5. A retry submission must not be saved as a full attempt: skip the `localStorage` write when `retryIds !== null` and show `x of y missed now correct`.
-6. Update `handleSelect`, `handleSubmit` and the `disabled=` props that referenced `showMissedOnly`.
+5. A retry submission must not be saved as a full attempt. Add `const [retryResult, setRetryResult] = useState<{correct: number; total: number} | null>(null)`. In `handleSubmit`, when `retryIds !== null`, set `retryResult` and do not push to `attempts` or `localStorage`.
+6. The score panel reads `attempts[attempts.length - 1]`, so without a change it would show the old full score: when `retryResult` is set, render `x of y missed now correct` instead of that panel. Clear `retryResult` when a retry starts and on `Show all questions`.
+7. Update `handleSelect`, `handleSubmit` and the `disabled=` props that referenced `showMissedOnly`.
 
 **Acceptance.**
 
@@ -517,13 +523,13 @@ Severity P1 | Tier T1 | Effort 2 h | Area: Quizzes | Depends on: none
 
 **Root cause.** Bands are matched as closed integer ranges against a fractional percentage, and the `N%+` form is not parsed.
 
-**Files.** `apps/portal/src/app/quizzes/quiz-results.ts`, `apps/portal/src/components/quiz/QuizRunner.tsx`, `apps/portal/tests/quiz-results.test.mjs` (existing or new)
+**Files.** `apps/portal/src/app/quizzes/quiz-results.ts`, `apps/portal/src/components/quiz/QuizRunner.tsx`, `apps/portal/tests/quiz-results.test.mjs` (new) (existing or new)
 
 **Approach.** Read `AGENTS.md` and `apps/portal/AGENTS.md` first. Paths starting `src/` or `tests/` are inside `apps/portal/`.
 
 1. In `bandForScore`, derive each band's lower bound with `parseFloat(band.percentage)` (works for `90-100%` and `90%+`).
 2. Pick the band with the largest lower bound that is `<= percentage`; if none, the band with the smallest lower bound.
-3. Delete the duplicate loop in `QuizRunner.tsx` and call `bandForScore(quiz.bands, score, total)`.
+3. Delete the duplicate loop in `QuizRunner.tsx` and use `const band = currentAttempt ? bandForScore(quiz.bands, currentAttempt.score, currentAttempt.total) : null`. It can be null, so render the band label only inside `{band && (...)}` (TypeScript strict).
 
 **Acceptance.**
 
@@ -562,7 +568,7 @@ Severity P1 | Tier T2 | Effort 4 h | Area: Progress and reset | Depends on: WG-0
 
 1. Keep `version: 1` files importable. Add an optional field `extras: Record<string,string>` holding raw values of keys that start with `flashcard-progress-`, `quiz-progress-`, `learning_path_progress_`. (`reviews` is already exported by `serializeProgressExport`, `progress-schema.ts:313`.)
 2. On import accept only those prefixes, only string values that `JSON.parse`, and cap total size (for example 2 MB). Merge = imported key wins only if the key is missing locally; Replace = remove local keys of those prefixes first.
-3. Also count `extras` when deciding whether to show the merge/replace confirm (`ProgressDashboard.tsx:87`), so reviews-only users are asked too.
+3. Show the merge/replace confirm (`ProgressDashboard.tsx:87`) when there is anything to lose: `completedCount > 0 || Object.keys(progress.reviews?.cards ?? {}).length > 0 || <any local extras key exists>`.
 
 **Acceptance.**
 
@@ -636,14 +642,15 @@ Severity P1 | Tier T1 | Effort 3 h | Area: Links | Depends on: none
 
 **Root cause.** Heading ids are added only inside `buildArticleOutline` (`src/content/heading-anchors.ts`), which resource, reveal and quiz Markdown views do not use.
 
-**Files.** `apps/portal/src/content/heading-anchors.ts`, `apps/portal/src/app/resources/[category]/[resource]/page.tsx`, `apps/portal/src/app/reveal/quiz-answer/[quiz]/page.tsx`, `apps/portal/src/app/reveal/solution/[type]/[slug]/page.tsx`, `apps/portal/tests/site-anchors.test.mjs` (new)
+**Files.** `apps/portal/src/content/heading-anchors.ts`, `apps/portal/src/app/resources/[category]/[resource]/page.tsx`, `apps/portal/src/app/reveal/quiz-answer/[quiz]/page.tsx`, `apps/portal/src/app/reveal/solution/[type]/[slug]/page.tsx`, `apps/portal/tests/site-anchors.test.mjs` (new), `apps/portal/tests/site-reading-layout.test.mjs`
 
 **Approach.** Read `AGENTS.md` and `apps/portal/AGENTS.md` first. Paths starting `src/` or `tests/` are inside `apps/portal/`.
 
-1. In resource pages replace the `demoteHeadings(html)` call with `buildArticleOutline([{ html }])` and render the returned html (copy the call shape from `ContentArticlePage.tsx:69`).
-2. Do the same for the two reveal pages.
-3. Emoji headings: authors write anchors the GitHub way (`#-design-patterns-deep-dive`, leading hyphen; `%EF%B8%8F` variants). Those are fixed by WG-029, which runs after this task.
-4. Add a test over `out/resources/` and `out/reveal/` that each heading has an `id`, and that plain (non-emoji) `#x` links match one (skip with a clear message only when `out/` is absent).
+1. In resource pages replace the `demoteHeadings(html)` call with `buildArticleOutline([{ html }])` and render the returned html (copy the call shape from `ContentArticlePage.tsx:69`). `buildArticleOutline` already demotes headings.
+2. Reveal pages print no `h1` of their own, so they must not demote: add an option `{ demote: false }` (default `true`) to `buildArticleOutline` and pass it from both reveal pages.
+3. `tests/site-reading-layout.test.mjs:113-121` asserts that the resource page calls `demoteHeadings(`; update that contract to accept `buildArticleOutline(`.
+4. Emoji headings: authors write anchors the GitHub way (`#-design-patterns-deep-dive`, leading hyphen; `%EF%B8%8F` variants). Those are fixed by WG-029, which runs after this task.
+5. Add a test over `out/resources/` and `out/reveal/` that each heading has an `id`, and that plain (non-emoji) `#x` links match one (skip with a clear message only when `out/` is absent).
 
 **Acceptance.**
 
@@ -677,13 +684,14 @@ Severity P1 | Tier T2 | Effort 3 h | Area: Content mapping | Depends on: WG-011,
 
 **Root cause.** Root document `CONCEPTS.md` has no page of its own.
 
-**Files.** `apps/portal/src/app/resources/concepts/page.tsx` (new) or a resources entry, `apps/portal/src/content/resource-links.ts`, `apps/portal/src/content/route-manifest.ts`, `apps/portal/tests/resource-links.test.mjs`
+**Files.** `apps/portal/src/app/concepts/page.tsx` (new), `apps/portal/src/content/resource-links.ts`, `apps/portal/src/content/route-manifest.ts`, `apps/portal/tests/resource-links.test.mjs`
 
 **Approach.** Read `AGENTS.md` and `apps/portal/AGENTS.md` first. Paths starting `src/` or `tests/` are inside `apps/portal/`.
 
-1. Add a route that renders root `CONCEPTS.md` with heading ids (reuse the resource page loader and `buildArticleOutline`). Suggested path `/resources/concepts`; check it cannot collide with a resource category folder named `concepts`.
-2. Point `rootDocRoute("CONCEPTS")` to that route.
-3. Register the route in `route-manifest.ts` so sitemap, search and breadcrumbs know it. Link it from the Resources hub.
+1. Add a route `/concepts` that renders root `CONCEPTS.md` with heading ids (reuse the resource page loader and `buildArticleOutline`). Do not put it under `/resources/`: `assertSafeRoute` (`route-manifest.ts`) and `forbiddenResourcePath` (`resource-links.ts:134-144`) reject any `/resources/<x>` that is not a public category.
+2. Add `concepts` to `PUBLIC_ROUTE_ROOTS` in `route-manifest.ts` and `PORTAL_ROUTE_ROOTS` in `resource-links.ts`.
+3. Point `rootDocRoute("CONCEPTS")` to that route.
+4. Register the route in `route-manifest.ts` so sitemap, search and breadcrumbs know it. Link it from the Resources hub.
 
 **Acceptance.**
 
@@ -722,9 +730,10 @@ Severity P1 | Tier T1 | Effort 4 h | Area: Content mapping | Depends on: none
 **Approach.** Read `AGENTS.md` and `apps/portal/AGENTS.md` first. Paths starting `src/` or `tests/` are inside `apps/portal/`.
 
 1. Add `STRONG-ANSWER` to `LLD_PROJECT_DOC_NAMES`.
-2. Make `GENAI_PROJECT_DOCS` match the `key` lists in `app/genai/lld/[project]/page.tsx` and `app/genai/hld/[project]/page.tsx`; do the same for genai concepts (`ADVANCED-RAG`, `RAG-EVALUATION`, `INTERVIEW-QA`) and coding topic `PROBLEMS.md`.
-3. Map `flashcards/<deck>.md` to `/flashcards/<deck>` and `quizzes/answers/<slug>-answers.md` to `/reveal/quiz-answer/<slug>` when that route exists in the manifest; add `flashcards`, `learning-paths`, `reveal`, `start` to `PORTAL_ROUTE_ROOTS`.
-4. Add a test that, for every document rendered by a page loader, `repoPathToPortalRoute` returns a route (not null).
+2. Make `GENAI_PROJECT_DOCS` (include `CODE-WALKTHROUGH`) match the `key` lists in `app/genai/lld/[project]/page.tsx` and `app/genai/hld/[project]/page.tsx`; do the same for genai concepts (`ADVANCED-RAG`, `RAG-EVALUATION`, `INTERVIEW-QA`) and coding topic `PROBLEMS.md`.
+3. Map `flashcards/README.md` to `/flashcards`, `flashcards/AGENTS.md` to null, `flashcards/<deck>.md` to `/flashcards/<deck>` when `fileExists` says the deck file exists, and `quizzes/answers/<slug>-answers.md` to `/reveal/quiz-answer/<slug>` when both the quiz and the answer file exist. Use only `fileExists`: tests transpile `resource-links.ts` alone with a stubbed loader, so it cannot import the route manifest. Add `flashcards`, `learning-paths`, `reveal`, `start` to `PORTAL_ROUTE_ROOTS`.
+4. `tests/resource-links.test.mjs:257-275` expects the flashcard link to go to GitHub; update it.
+5. Add a test that, for every document rendered by a page loader, `repoPathToPortalRoute` returns a route (not null).
 
 **Acceptance.**
 
@@ -745,24 +754,25 @@ PORT=4173 node scripts/serve-static.mjs
 
 ### WG-014
 
-**Coding problem bank and topic deep-dive packs are not on the site**
+**Coding problem bank and topic-pack sub-pages are not on the site**
 
 Severity P1 | Tier T3 | Effort 1-2 days | Area: Content mapping | Depends on: WG-013
 
-**Problem.** The largest block of coding content has no page: 277 Markdown files in `05-coding-problems/problem-bank` and 9 files in each of 10 topic packs (90 files: backtracking, bfs-dfs, binary-search, dynamic-programming, greedy, heap-priority-queue, sliding-window, trie, two-pointers, union-find).
+**Problem.** The largest block of coding content has no page: 277 Markdown files in `05-coding-problems/problem-bank`, and the 8 numbered sub-pages in each of 10 topic packs (80 files: backtracking, bfs-dfs, binary-search, dynamic-programming, greedy, heap-priority-queue, sliding-window, trie, two-pointers, union-find).
 
 **Evidence and repro.**
 
 - `find 05-coding-problems/problem-bank -name '*.md' | wc -l` gives 277.
+- Each pack already has a page at `/coding/<pack>/` that shows only its `README.md`; `01-*.md` to `08-*.md` have no route.
 - The built site links to problem-bank files on GitHub 99 times.
 
-**Root cause.** `registry.ts` scans numbered coding topic folders only; no route exists for the other folders.
+**Root cause.** `registry.ts` creates one page per topic folder from `README.md` and `PROBLEMS.md` only, and skips `CODING_SUPPORT_DIRS` (`problem-bank`, `collections`).
 
 **Files.** `apps/portal/src/content/registry.ts`, `apps/portal/src/content/coding-topic.ts`, `apps/portal/src/app/coding/` (new nested routes), `apps/portal/src/content/route-manifest.ts`, `apps/portal/src/content/resource-links.ts`, `apps/portal/tests/`
 
 **Approach.** Read `AGENTS.md` and `apps/portal/AGENTS.md` first. Paths starting `src/` or `tests/` are inside `apps/portal/`.
 
-1. Plan first (T3): decide URL shape (suggested `/coding/practice/<topic>/<problem>` for problem-bank and `/coding/guides/<pack>/<page>` for packs). Do not change existing `/coding/<topic>` paths.
+1. Plan first (T3): decide URL shape (suggested `/coding/practice/<topic>/<problem>` for problem-bank and `/coding/<pack>/<page>` for pack sub-pages). Keep the existing `/coding/<topic>` pages; do not create a second page for a pack README.
 2. Merge duplicates in the UI: where a numbered topic and an unnumbered pack cover the same subject, link the pack from the numbered topic page as `Deep dive`.
 3. Then (T1/T2) add loaders, `generateStaticParams`, index pages with prev/next, manifest and link mapping.
 4. Watch the export size (`out/` is already 261 MB); GitHub Pages limit is 1 GB.
@@ -799,12 +809,12 @@ Severity P1 | Tier T2 | Effort 1 day | Area: Content mapping | Depends on: WG-01
 
 **Root cause.** Only files inside subfolders with fixed names are discovered (root `AGENTS.md`, Portal Sync).
 
-**Files.** `apps/portal/src/content/registry.ts`, `apps/portal/src/app/hld/[project]/page.tsx`, section hub pages under src/app/{lld,hld,hld-concepts,genai}/page.tsx, a new guide route, `apps/portal/src/content/resource-links.ts`, `apps/portal/src/content/route-manifest.ts`
+**Files.** `apps/portal/src/content/registry.ts`, `apps/portal/src/app/hld/[project]/page.tsx`, section hub pages under src/app/{lld,hld,hld-concepts,genai}/page.tsx, a new guide route under src/app/guides, `apps/portal/src/content/types.ts`, `apps/portal/src/content/resource-links.ts`, `apps/portal/src/content/route-manifest.ts`
 
 **Approach.** Read `AGENTS.md` and `apps/portal/AGENTS.md` first. Paths starting `src/` or `tests/` are inside `apps/portal/`.
 
-1. HLD first (small): add `walkthrough` and `capacity` to the HLD registry `docs` (copy the LLD `walkthrough` line at `registry.ts:132`) and to the HLD page `docEntries`/`depthEntries`.
-2. Add one route `/resources/guides/<name>` that renders an explicit list of guide files; add a `Guides` card block at the top of each section hub.
+1. HLD first (small): add `walkthrough: string | null;` and `capacity: string | null;` to `HLDProject["docs"]` in `src/content/types.ts:68-79`, fill them in the HLD registry `docs` (copy the LLD `walkthrough` line at `registry.ts:132`), show them in the HLD page `docEntries`/`depthEntries`, and add `CAPACITY` to `HLD_PROJECT_DOCS` in `resource-links.ts`.
+2. Add one route `/guides/<name>` (not under `/resources/`, which the route guards reject) that renders an explicit list of guide files; add `guides` to `PUBLIC_ROUTE_ROOTS` and `PORTAL_ROUTE_ROOTS`; add a `Guides` card block at the top of each section hub.
 3. Extend `resource-links.ts` so links to these files stay in the portal.
 
 **Acceptance.**
@@ -839,7 +849,7 @@ Severity P1 | Tier T2 | Effort 1 day | Area: Sub-content navigation | Depends on
 
 **Root cause.** `buildArticleOutline` returns headings only; document sections are not outline entries, and there is no small-screen variant.
 
-**Files.** `apps/portal/src/content/heading-anchors.ts`, `apps/portal/src/components/content/ContentArticlePage.tsx`, `apps/portal/src/components/content/Toc.tsx`
+**Files.** `apps/portal/src/content/heading-anchors.ts`, `apps/portal/src/components/content/ContentArticlePage.tsx`, `apps/portal/src/components/content/Toc.tsx`, `apps/portal/tests/site-reading-layout.test.mjs`
 
 **Approach.** Read `AGENTS.md` and `apps/portal/AGENTS.md` first. Paths starting `src/` or `tests/` are inside `apps/portal/`.
 
@@ -847,6 +857,7 @@ Severity P1 | Tier T2 | Effort 1 day | Area: Sub-content navigation | Depends on
 2. In `Toc`, group headings under their document entry; keep only the active group expanded.
 3. Below `lg`, render the same data as a `<details><summary>On this page</summary>...</details>` block above the article (no new dependency).
 4. Add `scroll-margin-top: 5rem` for `#code`, `#page-diagrams` and section containers in `globals.css`.
+5. `tests/site-reading-layout.test.mjs` pins this contract (lines 174-184, 222-251, 290-296): every contents link must point at an `h3`/`h4` id, and exact strings such as `<Toc items={tocHeadings} />` and `hidden lg:block` are asserted. Put each new section id on a heading element, and update those assertions on purpose for grouped entries and the `<details>` block.
 
 **Acceptance.**
 
@@ -880,13 +891,13 @@ Severity P1 | Tier T2 | Effort 4 h | Area: Navigation | Depends on: none
 
 **Root cause.** Hub pages list leaf articles only; no index routes exist for the three GenAI groups.
 
-**Files.** `apps/portal/src/app/theory/page.tsx`, `apps/portal/src/app/patterns/page.tsx`, `apps/portal/src/app/resources/page.tsx`, `apps/portal/src/app/genai/{concepts,lld,hld}/page.tsx` (new), `apps/portal/src/components/layout/Breadcrumb.tsx`, `apps/portal/src/content/route-manifest.ts`
+**Files.** `apps/portal/src/app/theory/page.tsx`, `apps/portal/src/app/patterns/page.tsx`, `apps/portal/src/app/resources/page.tsx`, `apps/portal/src/app/genai/{concepts,lld,hld}/page.tsx` (new), `apps/portal/src/lib/breadcrumbs.ts`, `apps/portal/src/components/content/ContentSection.tsx`, `apps/portal/src/content/route-manifest.ts`
 
 **Approach.** Read `AGENTS.md` and `apps/portal/AGENTS.md` first. Paths starting `src/` or `tests/` are inside `apps/portal/`.
 
-1. Make each area heading on the Theory hub a link to its area page. Check the Patterns and Resources hubs the same way and fix if they also lack links.
+1. Make each area heading on the Theory hub a link to its area page. `ContentSection` takes `title?: string`, so add an optional `titleHref?: string` prop and wrap the title in a `Link` when it is set. Check the Patterns and Resources hubs the same way.
 2. Add three GenAI index pages (copy the list part of `app/genai/page.tsx`).
-3. Once they exist, make the breadcrumb `Concepts`/`LLD`/`HLD` crumbs link to them.
+3. Once they exist, remove the `"/genai/concepts": "/genai"` entry from `CRUMB_ALIASES` in `src/lib/breadcrumbs.ts`; update breadcrumb tests if they expect the alias.
 
 **Acceptance.**
 
@@ -921,12 +932,13 @@ Severity P1 | Tier T2 | Effort 4 h | Area: Planners | Depends on: none
 
 **Root cause.** The path data was never extended for Mid.
 
-**Files.** `apps/portal/src/components/learning-paths/LearningPathData.ts`, `apps/portal/src/components/start/level-assessment.tsx`, `apps/portal/tests/learning-paths.test.mjs` (new)
+**Files.** `apps/portal/src/components/learning-paths/LearningPathData.ts`, `apps/portal/src/components/start/level-assessment.tsx`, `apps/portal/tests/learning-paths.test.mjs` (new), `apps/portal/tests/site-learning-paths-claims.test.mjs`, `apps/portal/src/app/learning-paths/page.tsx`
 
 **Approach.** Read `AGENTS.md` and `apps/portal/AGENTS.md` first. Paths starting `src/` or `tests/` are inside `apps/portal/`.
 
 1. Add a `mid` path between junior and senior with the same object shape; choose items from existing routes only (theory, patterns, mid-level LLD and HLD from `unit-levels.ts`).
 2. Make each level result on `/start` link to `/learning-paths/#<id>` and give each card that `id`.
+3. `tests/site-learning-paths-claims.test.mjs` asserts the ids are exactly `junior, senior, staff, genai` (two tests, lines 8-36) and that the page never says `Mid`. Update those assertions to include `mid`, and mention Mid in the blurb of `src/app/learning-paths/page.tsx`.
 
 **Acceptance.**
 
@@ -1039,13 +1051,15 @@ Severity P1 | Tier T1 | Effort 3 h | Area: Search and SEO | Depends on: none
 
 **Root cause.** `MarkdownRenderer` always marks its content searchable; the sitemap has no exclusion list.
 
-**Files.** `apps/portal/src/components/content/MarkdownRenderer.tsx`, `apps/portal/src/app/reveal/**/page.tsx`, `apps/portal/src/app/sitemap.ts`, `apps/portal/src/content/search-index.ts`, `apps/portal/tests/site-search.test.mjs`
+**Files.** `apps/portal/src/components/content/MarkdownRenderer.tsx`, `apps/portal/src/app/reveal/**/page.tsx`, `apps/portal/src/app/sitemap.ts`, `apps/portal/src/content/search-index.ts`, `apps/portal/tests/site-search.test.mjs`, `apps/portal/tests/site-seo.test.mjs`, `apps/portal/src/components/content/ContentArticlePage.tsx`, `apps/portal/src/lib/page-metadata.ts`, `apps/portal/src/lib/article-metadata.ts`
 
 **Approach.** Read `AGENTS.md` and `apps/portal/AGENTS.md` first. Paths starting `src/` or `tests/` are inside `apps/portal/`.
 
 1. Add a prop `searchable = true` to `MarkdownRenderer`; when false, do not set `data-pagefind-body` (note `RevealPanel` must still find the article; check its selector).
-2. Pass `searchable={false}` on reveal pages and draft pages and add `robots: { index: false, follow: true }` to their metadata.
-3. Filter reveal, draft and coming-soon routes out of `sitemap.ts` (reuse the draft list that `search-index.ts` uses).
+2. Pass `searchable={false}` on reveal pages. Draft pages render `ContentArticlePage`, so give that component a `searchable` prop that it forwards to `MarkdownRenderer`.
+3. `pageMetadata` (`src/lib/page-metadata.ts`) and `buildArticleMetadata` (`src/lib/article-metadata.ts`) have no `robots` argument: add an optional one and pass `{ index: false, follow: true }` for reveal, draft and coming-soon pages.
+4. Filter reveal, draft and coming-soon routes out of `sitemap.ts` (reuse the draft list that `search-index.ts` uses).
+5. `tests/site-seo.test.mjs:438-503` samples exported pages and expects each canonical URL in the sitemap; make that loop skip `noindex` pages and assert they carry the robots meta instead.
 
 **Acceptance.**
 
@@ -1080,7 +1094,7 @@ Severity P1 | Tier T1 | Effort 2 h | Area: Quizzes | Depends on: WG-004
 
 **Root cause.** The numbered-answer pattern `^(\d+)[.\-)]\s*\*{0,2}([A-Z])\b` also matches prose that starts with the word A, and it discards the rest of the matching line.
 
-**Files.** `apps/portal/src/content/quiz-parser.ts`, `apps/portal/tests/quiz-answers.test.mjs`
+**Files.** `apps/portal/src/content/quiz-parser.ts`, `apps/portal/tests/quiz-answers.test.mjs` (new)
 
 **Approach.** Read `AGENTS.md` and `apps/portal/AGENTS.md` first. Paths starting `src/` or `tests/` are inside `apps/portal/`.
 
@@ -1307,6 +1321,7 @@ Severity P2 | Tier T1 | Effort 2 h | Area: Layout | Depends on: WG-002
 1. Change the three header links from `hidden sm:inline-flex` to `hidden md:inline-flex`. The drawer already has them.
 2. Give the search wrapper `min-w-11`.
 3. Change the sidebar to `top-[61px] h-[calc(100vh-61px)]`.
+4. At 320 px the header items may not fit on one row: make `ProgressBadge` and the header gaps smaller below `sm`, and check 320 px and 700 px in a browser.
 
 **Acceptance.**
 
@@ -1339,11 +1354,11 @@ Severity P2 | Tier T1 | Effort 1 h | Area: Flashcards | Depends on: none
 
 **Root cause.** The handler does not check the event target.
 
-**Files.** `apps/portal/src/app/flashcards/[deck]/FlashcardViewer.tsx`
+**Files.** `apps/portal/src/app/flashcards/[deck]/FlashcardViewer.tsx`, `apps/portal/tests/site-flashcard-viewer.test.mjs`, `apps/portal/tests/helpers/viewer-harness.mjs`
 
 **Approach.** Read `AGENTS.md` and `apps/portal/AGENTS.md` first. Paths starting `src/` or `tests/` are inside `apps/portal/`.
 
-1. At the start of the handler return when `e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey`, or when the target matches `input, textarea, select, button, a, [contenteditable="true"]` or is inside `[role="dialog"]`.
+1. At the start of the handler return when `e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey`, or when the target is a control. `e.target` is `EventTarget | null`, and the test harness runs without DOM globals and sends events with no target, so write: `const el = e.target as { closest?: (s: string) => unknown } | null | undefined; if (el?.closest?.('input, textarea, select, button, a, [contenteditable="true"], [role="dialog"]')) return;`.
 
 **Acceptance.**
 
@@ -1376,13 +1391,15 @@ Severity P2 | Tier T2 | Effort 3 h | Area: Links | Depends on: WG-011
 
 **Root cause.** Two different slug algorithms.
 
-**Files.** `apps/portal/src/content/heading-anchors.ts`, `apps/portal/src/content/resource-links.ts`, `apps/portal/tests/`
+**Files.** `apps/portal/src/content/heading-anchors.ts`, `apps/portal/src/content/resource-links.ts`, `apps/portal/tests/`, `apps/portal/tests/resource-links.test.mjs`, `apps/portal/tests/site-quiz-markdown.test.mjs`
 
 **Approach.** Read `AGENTS.md` and `apps/portal/AGENTS.md` first. Paths starting `src/` or `tests/` are inside `apps/portal/`.
 
 1. Do not change existing portal ids (bookmarks).
 2. When rewriting an href that has a `#fragment`, map a GitHub-style fragment to the portal id: compute both slugs for each heading of the target document and translate. A simple equivalent is to normalise the fragment with `slugifyHeading(decodeURIComponent(fragment).replace(/-+/g," "))`; for dotted numbers (`21-...` for `2.1`) use the heading-based map.
 3. Apply the same to same-page fragments.
+4. `rewritePortalHref` returns early on `EXTERNAL_OR_SPECIAL_HREF` (`resource-links.ts:25,392`), which matches `#`: handle same-page fragments before that line, or in a page pass after `buildArticleOutline`.
+5. `resource-links.test.mjs` and `site-quiz-markdown.test.mjs` load `resource-links.ts` with stubs that export only `fileExists`: a new import there needs both stubs updated. Keep `heading-anchors.ts` free of imports (a test requires it).
 
 **Acceptance.**
 
@@ -1415,12 +1432,12 @@ Severity P2 | Tier T1 | Effort 2 h | Area: Dark mode | Depends on: none
 
 **Root cause.** Authors set only `fill`; the dark theme supplies light text.
 
-**Files.** `apps/portal/src/components/content/MermaidBlock.tsx`
+**Files.** `apps/portal/src/components/content/MermaidBlock.tsx`, `apps/portal/tests/site-mermaid.test.mjs`
 
 **Approach.** Read `AGENTS.md` and `apps/portal/AGENTS.md` first. Paths starting `src/` or `tests/` are inside `apps/portal/`.
 
-1. Fix in the renderer, not the content: before `mermaid.render`, when the page is dark, append `,color:#111827` to every `style`/`classDef` line that has `fill:` and no `color:`.
-2. Keep the light theme source unchanged; re-render on theme change is already handled by the observer.
+1. Fix in the renderer, not the content: when the page is dark, add `,color:#111827` to every `style`/`classDef` line that has `fill:` and no `color:`. Many of those lines end with `;`, so insert before it: `line.replace(/(\s*;?\s*)$/, ",color:#111827$1")`.
+2. Pass the changed text only to `mermaid.render`; keep `item.source` and `data-mermaid-source` unchanged. Re-render on theme change is already handled by the observer. Add a unit test.
 
 **Acceptance.**
 
@@ -1452,12 +1469,12 @@ Severity P2 | Tier T1 | Effort 1 h | Area: Navigation | Depends on: WG-027
 
 **Root cause.** Missing states.
 
-**Files.** `apps/portal/src/components/layout/SectionNav.tsx`, `apps/portal/src/components/layout/AppShell.tsx`
+**Files.** `apps/portal/src/components/layout/SectionNav.tsx`, `apps/portal/src/components/layout/AppShell.tsx`, `apps/portal/tests/site-mobile-contract.test.mjs`, `apps/portal/tests/navigation.test.mjs`
 
 **Approach.** Read `AGENTS.md` and `apps/portal/AGENTS.md` first. Paths starting `src/` or `tests/` are inside `apps/portal/`.
 
-1. Add `dark:bg-blue-950 dark:text-blue-200` and `aria-current={active ? "page" : undefined}` (use `"true"` for a parent section).
-2. Move the three header links into a small client component that uses `usePathname()` to style the active one.
+1. Add `dark:bg-blue-950 dark:text-blue-200` and `aria-current={pathname.replace(/\/+$/, "") === section.href ? "page" : active ? "true" : undefined}`.
+2. Move the three header links into a small client component that uses `usePathname()` to style the active one. Every `<Link>` in `src/components/layout/` must keep `min-h-11` (a test requires it).
 
 **Acceptance.**
 
@@ -1489,12 +1506,12 @@ Severity P2 | Tier T1 | Effort 3 h | Area: Flashcards | Depends on: WG-006
 
 **Root cause.** Grade values and current card ids are ignored.
 
-**Files.** `apps/portal/src/app/flashcards/FlashcardCatalog.tsx`, `apps/portal/tests/`
+**Files.** `apps/portal/src/app/flashcards/FlashcardCatalog.tsx`, `apps/portal/tests/`, `apps/portal/tests/site-dark-mode-surfaces.test.mjs`
 
 **Approach.** Read `AGENTS.md` and `apps/portal/AGENTS.md` first. Paths starting `src/` or `tests/` are inside `apps/portal/`.
 
-1. Count only entries whose value is not `Again`, cap with `Math.min(100, ...)`.
-2. Label the number `learned`.
+1. Count only entries whose card id is in the current deck (`new Set(deck.cards.map(c => c.id))`; check the `deck` shape in `FlashcardCatalog.tsx`) and whose grade is not `Again`. Guard `deck.cardCount > 0`.
+2. The card shows only a bar today: add `{progress}% learned` with text classes the dark-mode test accepts, for example `text-gray-600 dark:text-gray-300`.
 
 **Acceptance.**
 
@@ -1527,13 +1544,15 @@ Severity P2 | Tier T1 | Effort 3 h | Area: Interview mode | Depends on: WG-006
 
 **Root cause.** No persistence.
 
-**Files.** `apps/portal/src/components/interview/InterviewStepper.tsx`, `apps/portal/src/components/progress/ProgressDashboard.tsx`
+**Files.** `apps/portal/src/components/interview/InterviewStepper.tsx`, `apps/portal/src/components/progress/ProgressDashboard.tsx`, `apps/portal/src/app/interview/[type]/[project]/page.tsx`, `apps/portal/src/components/progress/reset-storage.ts` (created by WG-005), `apps/portal/src/lib/progress-schema.ts`, `apps/portal/tests/site-start-progress-structure.test.mjs`, `apps/portal/tests/site-progress-links.test.mjs`
 
 **Approach.** Read `AGENTS.md` and `apps/portal/AGENTS.md` first. Paths starting `src/` or `tests/` are inside `apps/portal/`.
 
 1. Save `{step, elapsedSec, notes}` under a new key `interview-session-<type>-<slug>` on change (debounced) and restore on mount using the safe helpers from WG-006.
 2. Make Reset clear timer, step and notes after a confirm.
 3. Correct the dashboard sentence to say what is really stored, and add the new prefix to WG-005 reset and WG-009 export.
+4. `InterviewStepper` receives only `template` and `problemTitle`: pass `type` and `slug` from `src/app/interview/[type]/[project]/page.tsx`.
+5. Two tests slice the dashboard HTML on the words `Tracked separately`: keep those words and the three links, and add the clarification after them.
 
 **Acceptance.**
 
@@ -1644,12 +1663,12 @@ Severity P2 | Tier T1 | Effort 3 h | Area: Planners | Depends on: WG-018
 
 **Root cause.** Hard-coded list.
 
-**Files.** `apps/portal/src/components/start/study-track-selector.tsx`, `apps/portal/src/app/resources/page.tsx`
+**Files.** `apps/portal/src/components/start/study-track-selector.tsx`, `apps/portal/tests/site-start-progress-structure.test.mjs`
 
 **Approach.** Read `AGENTS.md` and `apps/portal/AGENTS.md` first. Paths starting `src/` or `tests/` are inside `apps/portal/`.
 
-1. Add the four missing plans grouped as `GenAI` and `By topic`, and a `Prefer a level-based path?` link to `/learning-paths`.
-2. Add a `Study plans` block on the Resources hub that lists all 8.
+1. In `study-track-selector.tsx` add the four missing plans grouped as `GenAI` and `By topic`, and a `Prefer a level-based path?` link to `/learning-paths`. Use `<h3>` under the existing `<h2>` (a test forbids `<h4>` there).
+2. Do not add a block to the Resources hub: it already lists the `Study Plans` category with all 8 plans.
 
 **Acceptance.**
 
@@ -1682,13 +1701,13 @@ Severity P2 | Tier T2 | Effort 4 h | Area: Planners | Depends on: WG-026, WG-006
 
 **Root cause.** Separate store with no join to content ids.
 
-**Files.** `apps/portal/src/components/learning-paths/LearningPathCard.tsx`, `apps/portal/src/components/progress/ProgressDashboard.tsx`
+**Files.** `apps/portal/src/components/learning-paths/LearningPathCard.tsx`, `apps/portal/src/components/progress/ProgressDashboard.tsx`, `apps/portal/tests/site-progress-links.test.mjs`
 
 **Approach.** Read `AGENTS.md` and `apps/portal/AGENTS.md` first. Paths starting `src/` or `tests/` are inside `apps/portal/`.
 
 1. Show a path item as done when either its stored tick or the matching content id in `sdp-progress` is set (map by `href`).
-2. Add a `Learning paths` block to the dashboard with x/y per path.
-3. Wrap each checkbox and its text in a `<label>`.
+2. Add a `Learning paths` block to the dashboard with x/y per path, placed after `Recent Activity`. `tests/site-progress-links.test.mjs` compiles `ProgressDashboard.tsx` with a fixed list of stubbed imports and slices its HTML: stub any new import there and end its `Recent Activity` slice before the new block.
+3. Label each checkbox with `<input id={...}>` and `<label htmlFor={...}>` around non-link text. Do not put a `<Link>` inside a `<label>`.
 
 **Acceptance.**
 
@@ -1721,12 +1740,13 @@ Severity P2 | Tier T2 | Effort 4 h | Area: Planners | Depends on: WG-005, WG-006
 
 **Root cause.** GitHub task lists render as disabled inputs.
 
-**Files.** `apps/portal/src/app/resources/[category]/[resource]/page.tsx`, `apps/portal/src/components/content/TaskListProgress.tsx` (new)
+**Files.** `apps/portal/src/app/resources/[category]/[resource]/page.tsx`, `apps/portal/src/components/content/TaskListProgress.tsx` (new), `apps/portal/src/components/progress/reset-storage.ts` (created by WG-005), `apps/portal/src/lib/progress-schema.ts`, `apps/portal/tests/reset-storage.test.mjs` (created by WG-005), `apps/portal/tests/progress-export-import.test.mjs`
 
 **Approach.** Read `AGENTS.md` and `apps/portal/AGENTS.md` first. Paths starting `src/` or `tests/` are inside `apps/portal/`.
 
 1. Add a client component that, after mount, enables `li.task-list-item input[type=checkbox]` inside the resource article, restores state from `tasklist-<route>` in `localStorage` (index by position plus item text hash) and saves changes.
 2. Add `aria-label` from the item text, a `Reset this checklist` button, and include the prefix in WG-005 and WG-009.
+3. Show `Reset this checklist` only when at least one checkbox is found after mount: cheatsheets and templates have none.
 
 **Acceptance.**
 
@@ -1746,11 +1766,11 @@ PORT=4173 node scripts/serve-static.mjs
 
 ### WG-039
 
-**Seven coding topics are stubs listed as live topics**
+**Seven coding topics have stub overviews but look like finished topics**
 
 Severity P2 | Tier T1 | Effort 3 h | Area: Content | Depends on: WG-014
 
-**Problem.** Intervals, Linked List, Binary Search, Heap, DFS, Matrices and Union Find open near-empty pages.
+**Problem.** Intervals, Linked List, Binary Search, Heap, DFS, Matrices and Union Find have only a stub overview. Their problem lists and code are there.
 
 **Evidence and repro.**
 
@@ -1758,11 +1778,11 @@ Severity P2 | Tier T1 | Effort 3 h | Area: Content | Depends on: WG-014
 
 **Root cause.** Content not written; the hub does not mark them.
 
-**Files.** `apps/portal/src/app/coding/page.tsx`, `05-coding-problems/*/README.md`
+**Files.** `apps/portal/src/app/coding/page.tsx`, `05-coding-problems/*/README.md`, `apps/portal/tests/site-coding-soon.test.mjs`, `apps/portal/tests/site-draft-gating.test.mjs`
 
 **Approach.** Read `AGENTS.md` and `apps/portal/AGENTS.md` first. Paths starting `src/` or `tests/` are inside `apps/portal/`.
 
-1. Short term: show a `Coming soon` badge on draft topics on `/coding` and link to the matching deep-dive pack once WG-014 is done.
+1. These seven pages already show `PROBLEMS.md` and code, so they are not empty; their README is a stub. `tests/site-coding-soon.test.mjs` forbids `coming soon` text on `/coding`: label them `Overview stub` instead, and link a deep-dive pack only where one exists (`06-binary-search`, `07-heap`, `08-dfs`, `17-union-find`).
 2. Long term: write the seven READMEs to the structure of a finished numbered topic (read `05-coding-problems/AGENTS.md` if present).
 
 **Acceptance.**
@@ -1795,12 +1815,14 @@ Severity P2 | Tier T1 | Effort 2 h | Area: Content | Depends on: WG-021
 
 **Root cause.** `registry.ts` treats a folder without `PROBLEM.md` as coming soon.
 
-**Files.** `apps/portal/src/content/registry.ts`, `apps/portal/src/content/route-manifest.ts`, `apps/portal/tests/`
+**Files.** `apps/portal/src/content/registry.ts`, `apps/portal/src/content/route-manifest.ts`, `apps/portal/tests/`, `apps/portal/src/app/genai/hld/[project]/page.tsx`, `apps/portal/tests/site-seo.test.mjs`
 
 **Approach.** Read `AGENTS.md` and `apps/portal/AGENTS.md` first. Paths starting `src/` or `tests/` are inside `apps/portal/`.
 
 1. Skip folders whose README starts with the `Deprecated` heading in the GenAI HLD scan.
 2. Route paths must stay compatible (`apps/portal/AGENTS.md`): keep the two URLs building as short pages that say deprecated and link to `llm-eval-benchmark-platform`, but remove them from lists, sitemap and search.
+3. `genai/hld/[project]/page.tsx` builds its pages from `buildRegistry().genaiHLD`, so emit the two deprecated routes there explicitly as `noindex, follow` pointer pages; keep both folders in `unit-levels.ts`.
+4. `tests/site-seo.test.mjs:465-504` expects every sampled page in the sitemap: exclude `noindex` pages there.
 
 **Acceptance.**
 
@@ -1873,8 +1895,8 @@ Severity P2 | Tier T1 | Effort 3 h | Area: Search and SEO | Depends on: WG-021
 
 **Approach.** Read `AGENTS.md` and `apps/portal/AGENTS.md` first. Paths starting `src/` or `tests/` are inside `apps/portal/`.
 
-1. Add `data-pagefind-body` to the main wrapper of quiz pages, interview pages and hubs (title plus summary), and `data-pagefind-ignore` on answer content and navigation.
-2. Do not add it to `/reveal`, `/progress`, `/start-here` or 404.
+1. Add `data-pagefind-body` to the page wrapper of each quiz page, interview page, flashcard page and hub (title plus summary), and `data-pagefind-ignore` on answer content, reveal panels and `SiblingNav`.
+2. Do not add it in `AppShell.tsx`: that would also index `/reveal`, `/progress`, `/start-here`, 404 and the breadcrumbs.
 
 **Acceptance.**
 
@@ -1906,13 +1928,13 @@ Severity P2 | Tier T1 | Effort 3 h | Area: Search and SEO | Depends on: none
 
 **Root cause.** These routes bypass the metadata helpers in `src/lib/article-metadata.ts`.
 
-**Files.** `apps/portal/src/app/layout.tsx`, `apps/portal/src/app/{page,start/page,learning-paths/page,flashcards/page,start-here/page}.tsx`, `apps/portal/src/app/opengraph-image.png` (new), `apps/portal/tests/site-seo.test.mjs`
+**Files.** `apps/portal/src/app/layout.tsx`, `apps/portal/src/app/{page,start/page,learning-paths/page,flashcards/page,start-here/page}.tsx`, `apps/portal/src/app/opengraph-image.png` (new), `apps/portal/tests/site-seo.test.mjs`, `apps/portal/tests/site-titles.test.mjs`, `apps/portal/tests/site-a11y-nav-cleanup.test.mjs`
 
 **Approach.** Read `AGENTS.md` and `apps/portal/AGENTS.md` first. Paths starting `src/` or `tests/` are inside `apps/portal/`.
 
-1. Use the same helper the hub pages use for the four routes.
-2. Make `start-here` a server page exporting `robots: {index:false}` and canonical to `/start/`, keeping the client redirect in a child component.
-3. Add one 1200x630 PNG and reference it in root metadata.
+1. Use `pageMetadata(href, ...)` from `src/lib/page-metadata.ts` (not `hubMetadata`; a test pins `HUB_META` to 12 hubs) for `/`, `/start`, `/learning-paths` and `/flashcards`. `/` keeps the title `SITE_TITLE`.
+2. For `start-here`, export `robots: {index:false}` and canonical `/start/`. If you move the redirect into a client child component, update `tests/site-a11y-nav-cleanup.test.mjs:39-47` to read that file.
+3. Add one 1200x630 `src/app/opengraph-image.png`. Next.js adds the tag from the file name: do not also set `openGraph.images`.
 
 **Acceptance.**
 
@@ -1981,11 +2003,12 @@ Severity P2 | Tier T1 | Effort 2 h | Area: Production basics | Depends on: none
 
 **Root cause.** Never built.
 
-**Files.** `apps/portal/src/components/layout/AppShell.tsx`
+**Files.** `apps/portal/src/components/layout/AppShell.tsx`, `apps/portal/tests/site-mobile-contract.test.mjs`
 
 **Approach.** Read `AGENTS.md` and `apps/portal/AGENTS.md` first. Paths starting `src/` or `tests/` are inside `apps/portal/`.
 
 1. Add a small footer inside `<main>` after `{children}`: MIT licence link, repository link, `Report a problem` link to GitHub Issues, and `Progress is saved only in this browser.` linking to `/progress`.
+2. Give every footer link `inline-flex min-h-11 items-center` (`tests/site-mobile-contract.test.mjs:78-92` requires it).
 
 **Acceptance.**
 
@@ -2017,7 +2040,7 @@ Severity P2 | Tier T1 | Effort 30 min | Area: Quizzes | Depends on: WG-003
 
 **Root cause.** `quiz-parser.ts` stops collecting question text at a heading but still collects option lines.
 
-**Files.** `apps/portal/src/content/quiz-parser.ts`, `apps/portal/tests/quiz-options.test.mjs`
+**Files.** `apps/portal/src/content/quiz-parser.ts`, `apps/portal/tests/quiz-options.test.mjs` (new)
 
 **Approach.** Read `AGENTS.md` and `apps/portal/AGENTS.md` first. Paths starting `src/` or `tests/` are inside `apps/portal/`.
 
@@ -2093,12 +2116,13 @@ Severity P2 | Tier T1 | Effort 2 h | Area: Content | Depends on: none
 
 **Root cause.** Two sources of truth.
 
-**Files.** `apps/portal/src/content/interviews.ts`, `apps/portal/tests/`
+**Files.** `apps/portal/src/content/interviews.ts`, `apps/portal/tests/`, `apps/portal/tests/interview-data.test.mjs`
 
 **Approach.** Read `AGENTS.md` and `apps/portal/AGENTS.md` first. Paths starting `src/` or `tests/` are inside `apps/portal/`.
 
 1. For `lld`, `hld` and `genai-hld` problems take the level from `projectLevel` / `lessonLevel` as `registry.ts` does; ignore the curated field.
 2. Add a test comparing interview levels with registry levels.
+3. `tests/interview-data.test.mjs` transpiles `interviews.ts` alone with four rewritten imports: add `unit-levels.ts` to that test when you import it.
 
 **Acceptance.**
 
@@ -2131,12 +2155,12 @@ Severity P2 | Tier T1 | Effort 2 h | Area: Content | Depends on: none
 
 **Root cause.** Grouping assumes versions are top-level folders.
 
-**Files.** `apps/portal/src/content/code-files.ts`, `apps/portal/tests/`
+**Files.** `apps/portal/src/content/code-files.ts`, `apps/portal/tests/`, `apps/portal/tests/site-code-tabs.test.mjs`
 
 **Approach.** Read `AGENTS.md` and `apps/portal/AGENTS.md` first. Paths starting `src/` or `tests/` are inside `apps/portal/`.
 
-1. In `groupCodeFiles`, when `parts[0]` is `src` or `examples` and `parts[1]` matches `^(v\d|main|test)`, group by `parts[1]` (keep the existing order function).
-2. Add a test with those path shapes.
+1. In `groupCodeFiles`, when `parts[0]` is `src` and `parts[1]` matches `^(v\d|main|tests?)$`, group by `parts[1]` and name the file `parts.slice(2).join("/")` (keep the existing order function).
+2. Do the same for `examples` only when the project has no other group: `tests/site-code-tabs.test.mjs:102-106` requires `examples/...` files to stay in the `Examples` group otherwise. Add a test with those path shapes.
 
 **Acceptance.**
 
@@ -2173,7 +2197,7 @@ Severity P2 | Tier T2 | Effort 2 days | Area: Content | Depends on: none
 
 **Approach.** Read `AGENTS.md` and `apps/portal/AGENTS.md` first. Paths starting `src/` or `tests/` are inside `apps/portal/`.
 
-1. Read `02-lld-projects/AGENTS.md` if present. Implement Java 11+ and Python 3.8+ with parity and tests (root `AGENTS.md`), or hide the unfinished version until written.
+1. Read `02-lld-projects/AGENTS.md` if present. Implement the unfinished versions in Java 11+ and Python 3.8+ with parity and tests (root `AGENTS.md`). Do not hide or delete the `v2`/`v3` folders: `tests/site-code-tabs.test.mjs:176-200` and `scripts/check_version_tracks.py` require them.
 2. Expand the study plan into a checklist that links to portal pages.
 
 **Acceptance.**
@@ -2242,11 +2266,12 @@ Severity P3 | Tier T3 | Effort 1 day | Area: Performance | Depends on: WG-016
 
 **Root cause.** All documents and all code versions are inline, and client component props repeat the code in the page payload.
 
-**Files.** `apps/portal/src/components/content/CodeTabs.tsx`, `apps/portal/src/components/content/ContentArticlePage.tsx`, `apps/portal/src/components/content/MermaidBlock.tsx`
+**Files.** `apps/portal/src/components/content/CodeTabs.tsx`, `apps/portal/src/components/content/ContentArticlePage.tsx`, `apps/portal/tests/site-code-tabs.test.mjs`
 
 **Approach.** Read `AGENTS.md` and `apps/portal/AGENTS.md` first. Paths starting `src/` or `tests/` are inside `apps/portal/`.
 
-1. Measure first. Keep code panels server-rendered and pass only tab state to the client; render Mermaid diagrams when near the viewport (`IntersectionObserver`).
+1. Measure first. Render the code `<pre>` panels on the server and keep only tab switching in a small client component.
+2. `tests/site-code-tabs.test.mjs:110-142` renders `<CodeTabs languages={...} />` and checks how `ContentArticlePage.tsx` calls it: update those assertions on purpose. Lazy-rendering Mermaid does not shrink the HTML, so it is not part of this task.
 
 **Acceptance.**
 
@@ -2278,11 +2303,13 @@ Severity P3 | Tier T1 | Effort 2 h | Area: Content | Depends on: WG-024
 
 **Root cause.** `src/content/static-reveal.ts` does not call `loadPageDiagrams`.
 
-**Files.** `apps/portal/src/content/static-reveal.ts`, `apps/portal/src/app/reveal/solution/[type]/[slug]/page.tsx`
+**Files.** `apps/portal/src/content/static-reveal.ts`, `apps/portal/src/app/reveal/solution/[type]/[slug]/page.tsx`, `apps/portal/src/content/reveal-markdown.ts`, `apps/portal/tests/site-diagrams.test.mjs`
 
 **Approach.** Read `AGENTS.md` and `apps/portal/AGENTS.md` first. Paths starting `src/` or `tests/` are inside `apps/portal/`.
 
 1. Load page diagrams as `app/lld/[project]/page.tsx` does and render `DiagramList` inside the `data-reveal-content` element.
+2. `static-reveal.ts` returns only the HTML, so the page cannot tell which file a pointer stub resolved to: return `{ html, sourcePath }` through `reveal-markdown.ts` and pass the source folder to `loadPageDiagrams`.
+3. `tests/site-diagrams.test.mjs:230-249` asserts `diagrams/arch.mmd` is shown nowhere outside reveal pages: update its `notShown` list on purpose.
 
 **Acceptance.**
 
