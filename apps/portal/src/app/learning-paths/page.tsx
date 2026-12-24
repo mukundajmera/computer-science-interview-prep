@@ -17,14 +17,16 @@ export default function LearningPathsPage() {
           Role-Based Learning Paths
         </h1>
         <p className="mx-auto mt-4 max-w-2xl text-lg text-gray-600 dark:text-gray-400">
-          Targeted curriculum roadmaps tailored for Junior, Senior, Staff+ engineers, and GenAI specialists.
+          Targeted curriculum roadmaps tailored for Junior, Mid, Senior, Staff+ engineers, and GenAI specialists.
           Track your milestone progress and master the topics relevant to your target tier.
         </p>
       </header>
 
       <div className="space-y-12">
         {LEARNING_PATHS_DATA.map((path) => (
-          <LearningPathCard key={path.id} path={path} />
+          <div key={path.id} id={path.id}>
+            <LearningPathCard path={path} />
+          </div>
         ))}
       </div>
       <SiblingNav kind="page" {...onboardingNav("learning-paths")} />
