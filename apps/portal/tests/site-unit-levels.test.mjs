@@ -235,6 +235,8 @@ test("the registry takes project levels from the unit table", () => {
   assert.match(registry, /difficulty: projectLevel\("hld", proj\)/);
 });
 
+const RETIRED_GENAI_HLD = new Set(["llm-evaluation-safety-platform", "llm-safety-eval-platform"]);
+
 test("exported project pages show the level from the unit table", (t) => {
   const outDir = path.join(portalRoot, "out");
   if (!fs.existsSync(outDir)) {
@@ -255,6 +257,8 @@ test("exported project pages show the level from the unit table", (t) => {
     ["case-studies", levels.CASE_STUDY_LEVELS],
   ]) {
     for (const [folder, level] of Object.entries(map)) {
+      // Retired projects answer with a pointer page that carries no level badge.
+      if (section === "genai/hld" && RETIRED_GENAI_HLD.has(folder)) continue;
       const file = path.join(outDir, section, folder, "index.html");
       if (!fs.existsSync(file)) {
         wrong.push(`${section}/${folder}: no page`);

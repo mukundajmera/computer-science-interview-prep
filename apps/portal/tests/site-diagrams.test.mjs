@@ -218,6 +218,8 @@ test("export: every diagram link on the wired pages is an anchor to a diagram on
   // the diagram folder of a case study step 8 removes, and an unlinked top-level diagram.
   const notShown = mmd.filter((p) => !shown.has(dp.diagramId(p))).sort();
   assert.deepEqual(notShown, [
+    // The two retired evaluation projects now answer with a pointer page, so their diagram is not shown.
+    "06-genai-systems/02-llm-hld-projects/llm-evaluation-safety-platform/diagrams/legacy-to-successor-map.mmd",
     "06-genai-systems/diagrams/tool_call.mmd",
     "case-studies/diagrams/stripe-ledger-engine-architecture.mmd",
     "diagrams/arch.mmd",
