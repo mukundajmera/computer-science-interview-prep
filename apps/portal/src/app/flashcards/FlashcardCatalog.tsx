@@ -31,8 +31,11 @@ export function FlashcardCatalog({ decks }: { decks: FlashcardDeck[] }) {
     const newProgressMap: Record<string, number> = {};
     for (const deck of decks) {
       const parsed = readRecord(`flashcard-progress-${deck.id}`);
-      const completed = Object.keys(parsed).length;
-      if (completed > 0 && deck.cardCount > 0) {
+      const currentCardIds = new Set(deck.cards.map(card => card.id));
+      const completed = Object.entries(parsed).filter(
+        ([cardId, grade]) => currentCardIds.has(cardId) && grade !== "Again"
+      ).length;
+      if (deck.cardCount > 0) {
         newProgressMap[deck.id] = Math.round((completed / deck.cardCount) * 100);
       }
     }
@@ -105,6 +108,7 @@ export function FlashcardCatalog({ decks }: { decks: FlashcardDeck[] }) {
                       {dueMap[deck.id]} due today
                     </div>
                   )}
+                  <span className="text-gray-600 dark:text-gray-300">{progress}% learned</span>
                   {progress > 0 && (
                     <div className="w-full bg-gray-200 rounded-full h-2 dark:bg-gray-700">
                       <div className="bg-blue-600 h-2 rounded-full" style={{ width: `${progress}%` }}></div>
