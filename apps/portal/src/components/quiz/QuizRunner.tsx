@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { StructuredQuiz } from "@/content/quiz-parser";
 import { bandForScore, loadQuizAttempts } from "@/app/quizzes/quiz-results";
+import { browserStorage, resetQuiz } from "@/components/progress/reset-storage";
 
 interface Props {
   quiz: StructuredQuiz;
@@ -68,7 +69,25 @@ export function QuizRunner({ quiz }: Props) {
 
     const newAttempts = [...attempts, attempt];
     setAttempts(newAttempts);
-    localStorage.setItem(`quiz-progress-${quiz.slug}`, JSON.stringify(newAttempts));
+    try {
+      localStorage.setItem(`quiz-progress-${quiz.slug}`, JSON.stringify(newAttempts));
+    } catch {}
+  };
+
+  const handleClearAttempts = () => {
+    if (
+      typeof window !== "undefined" &&
+      !window.confirm(
+        "Clear all saved attempts for this quiz? This cannot be undone."
+      )
+    ) {
+      return;
+    }
+    resetQuiz(browserStorage(), quiz.slug);
+    setAttempts([]);
+    setSubmitted(false);
+    setAnswers({});
+    setShowMissedOnly(false);
   };
 
   const currentAttempt = submitted ? attempts[attempts.length - 1] : null;
@@ -78,13 +97,24 @@ export function QuizRunner({ quiz }: Props) {
 
   return (
     <div className="max-w-3xl mx-auto py-8">
-      <div className="mb-6 flex justify-between items-center bg-gray-50 p-4 rounded-lg dark:bg-gray-900">
+      <div className="mb-6 flex flex-wrap justify-between items-center gap-3 bg-gray-50 p-4 rounded-lg dark:bg-gray-900">
         <div>
           <p className="font-semibold text-gray-700 dark:text-gray-200">⏱️ Time suggested: {quiz.timeStr}</p>
         </div>
-        {attempts.length > 0 && !submitted && (
-          <div className="text-sm text-gray-500 dark:text-gray-400">
-            Previous best: {Math.max(...attempts.map(a => a.score))}/{quiz.questions.length}
+        {attempts.length > 0 && (
+          <div className="flex flex-wrap items-center gap-3">
+            {!submitted && (
+              <div className="text-sm text-gray-500 dark:text-gray-400">
+                Previous best: {Math.max(...attempts.map(a => a.score))}/{quiz.questions.length}
+              </div>
+            )}
+            <button
+              type="button"
+              onClick={handleClearAttempts}
+              className="rounded px-3 py-1 text-sm font-medium bg-red-100 text-red-700 hover:bg-red-200 dark:bg-red-900 dark:text-red-200 dark:hover:bg-red-800"
+            >
+              Clear attempts
+            </button>
           </div>
         )}
       </div>

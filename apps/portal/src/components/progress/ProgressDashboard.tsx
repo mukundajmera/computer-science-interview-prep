@@ -8,6 +8,7 @@ import {
   serializeProgressExport,
 } from "@/lib/progress-schema";
 import { CATEGORY_TO_SECTION_LABEL, type PortalSection } from "@/lib/sections";
+import { browserStorage, resetAll } from "./reset-storage";
 
 interface Props {
   knownIds: string[];
@@ -112,18 +113,31 @@ export function ProgressDashboard({ knownIds, registryMap, sections }: Props) {
     }
   };
 
+  const handleResetAll = () => {
+    const confirmed = window.confirm(
+      "Reset all progress, flashcard review schedules, quiz attempts, and learning path ticks? This cannot be undone. Consider using Export JSON first to back up your progress."
+    );
+    if (!confirmed) return;
+    resetAll(browserStorage());
+    // Notify mounted useProgress hooks (including this dashboard) to re-read cleared storage.
+    if (typeof window !== "undefined") {
+      window.dispatchEvent(new CustomEvent("sdp-progress-changed"));
+    }
+  };
+
   return (
     <div className="max-w-4xl">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold">📈 Progress Dashboard</h1>
           <p className="mt-1 text-gray-600 dark:text-gray-300">
             {completedCount} of {totalKnown} completed ({overallPct}%)
           </p>
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <button onClick={handleExport} className="rounded bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700">Export JSON</button>
           <button onClick={() => fileInputRef.current?.click()} className="rounded bg-gray-200 px-4 py-2 text-sm font-medium text-gray-800 hover:bg-gray-300 dark:bg-gray-700 dark:text-gray-100 dark:hover:bg-gray-600">Import JSON</button>
+          <button onClick={handleResetAll} className="rounded bg-red-100 px-4 py-2 text-sm font-medium text-red-700 hover:bg-red-200 dark:bg-red-900 dark:text-red-200 dark:hover:bg-red-800">Reset all progress</button>
           <input type="file" accept=".json" ref={fileInputRef} onChange={handleImport} className="hidden" />
         </div>
       </div>

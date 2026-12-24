@@ -55,6 +55,11 @@ write("flashcard-index.mjs", fs.existsSync(path.join(portalRoot, "src/lib/flashc
   ? compile(fs.readFileSync(path.join(portalRoot, "src/lib/flashcard-index.ts"), "utf-8"))
   : "");
 write("safe-storage.mjs", compile(fs.readFileSync(path.join(portalRoot, "src/lib/safe-storage.ts"), "utf-8")));
+write(
+  "reset-storage.mjs",
+  compile(fs.readFileSync(path.join(portalRoot, "src/components/progress/reset-storage.ts"), "utf-8"))
+    .replace('"@/lib/progress-schema"', '"./ps.mjs"')
+);
 const viewerSrc = fs.readFileSync(path.join(portalRoot, "src/app/flashcards/[deck]/FlashcardViewer.tsx"), "utf-8");
 const map = {
   react: "./react.mjs",
@@ -65,6 +70,7 @@ const map = {
   "@/lib/progress-schema": "./ps.mjs",
   "@/lib/flashcard-index": "./flashcard-index.mjs",
   "@/lib/safe-storage": "./safe-storage.mjs",
+  "@/components/progress/reset-storage": "./reset-storage.mjs",
 };
 let js = compile(viewerSrc);
 js = js.replace(/from "([^"]+)"/g, (m, spec) => {
