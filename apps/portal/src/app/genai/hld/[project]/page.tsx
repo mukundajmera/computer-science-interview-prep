@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { GenAIHLDProject } from "@/content/types";
 import { buildRegistry } from "@/content/registry";
@@ -15,9 +16,40 @@ interface Props {
   params: { project: string };
 }
 
-function findProject(params: Props["params"]) {
+interface DeprecatedProject {
+  kind: "deprecated";
+  title: string;
+  href: string;
+  successorHref: string;
+  successorTitle: string;
+}
+
+const DEPRECATED_PROJECTS: Record<string, DeprecatedProject> = {
+  "llm-evaluation-safety-platform": {
+    kind: "deprecated",
+    title: "LLM Evaluation Safety Platform",
+    href: "/genai/hld/llm-evaluation-safety-platform",
+    successorHref: "/genai/hld/llm-eval-benchmark-platform",
+    successorTitle: "LLM Evaluation & Benchmark Platform",
+  },
+  "llm-safety-eval-platform": {
+    kind: "deprecated",
+    title: "LLM Safety Eval Platform",
+    href: "/genai/hld/llm-safety-eval-platform",
+    successorHref: "/genai/hld/llm-eval-benchmark-platform",
+    successorTitle: "LLM Evaluation & Benchmark Platform",
+  },
+};
+
+type ProjectMatch =
+  | (GenAIHLDProject & { kind?: "active" })
+  | DeprecatedProject;
+
+function findProject(params: Props["params"]): ProjectMatch | undefined {
   const { genaiHLD } = buildRegistry();
-  return genaiHLD.find((p) => p.id === `genai-hld-${params.project}`);
+  const active = genaiHLD.find((p) => p.id === `genai-hld-${params.project}`);
+  if (active) return active;
+  return DEPRECATED_PROJECTS[params.project];
 }
 
 /** Description source: the first tab the page actually renders. */
@@ -27,14 +59,26 @@ function leadDocPath(project: GenAIHLDProject) {
 
 export function generateStaticParams() {
   const { genaiHLD } = buildRegistry();
-  return genaiHLD.map((p) => ({
-    project: p.id.replace("genai-hld-", ""),
-  }));
+  return [
+    ...genaiHLD.map((p) => ({
+      project: p.id.replace("genai-hld-", ""),
+    })),
+    ...Object.keys(DEPRECATED_PROJECTS).map((project) => ({ project })),
+  ];
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const project = findProject(params);
   if (!project) return {};
+
+  if (project.kind === "deprecated") {
+    return buildArticleMetadata({
+      title: `${project.title} (Deprecated)`,
+      href: project.href,
+      description: `Deprecated: consolidated into ${project.successorTitle}.`,
+      robots: { index: false, follow: true },
+    });
+  }
 
   return buildArticleMetadata({
     title: project.title,
@@ -49,6 +93,32 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function GenAIHLDPage({ params }: Props) {
   const project = findProject(params);
   if (!project) notFound();
+
+  if (project.kind === "deprecated") {
+    return (
+      <article className="mx-auto max-w-2xl py-12">
+        <h1 className="text-3xl font-bold">{project.title}</h1>
+        <p className="mt-4 text-muted">
+          This legacy project is deprecated and has been consolidated into{" "}
+          <Link
+            href={project.successorHref}
+            className="font-medium text-accent hover:underline"
+          >
+            {project.successorTitle}
+          </Link>
+          .
+        </p>
+        <p className="mt-6">
+          <Link
+            href={project.successorHref}
+            className="inline-block rounded-lg border px-4 py-2 font-medium text-accent hover:bg-surface"
+          >
+            Go to {project.successorTitle} →
+          </Link>
+        </p>
+      </article>
+    );
+  }
 
   const pageDiagrams = loadPageDiagrams(project.fsPath, Object.values(project.docs));
   const renderOptions = { diagramPaths: pageDiagrams.paths };

@@ -41,6 +41,14 @@ function checkDoc(base: string, name: string): string | null {
   return fileExists(p) ? filterAllowedPortalSourcePath(p) : null;
 }
 
+function isDeprecatedReadme(readmePath: string): boolean {
+  const raw = loadFile(readmePath);
+  if (!raw) return false;
+  const firstLine =
+    raw.split(/\r?\n/).find((line) => line.trim().length > 0) ?? "";
+  return /^#\s+(?:⚠️\s*)?Deprecated\b/i.test(firstLine.trim());
+}
+
 /** Memoized registry — computed once per process (build or dev server) */
 let _cachedRegistry: ContentRegistry | null = null;
 
@@ -245,6 +253,7 @@ export function buildRegistry(): ContentRegistry {
   const genaiHLD: GenAIHLDProject[] = [];
   for (const proj of listDirs("06-genai-systems/02-llm-hld-projects")) {
     const base = `06-genai-systems/02-llm-hld-projects/${proj}`;
+    if (isDeprecatedReadme(`${base}/README.md`)) continue;
     genaiHLD.push({
       id: `genai-hld-${proj}`,
       title: slugToTitle(proj),
