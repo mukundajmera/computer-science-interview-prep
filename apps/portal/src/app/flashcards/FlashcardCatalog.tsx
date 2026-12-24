@@ -62,7 +62,8 @@ export function FlashcardCatalog({ decks }: { decks: FlashcardDeck[] }) {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row gap-4 items-center justify-between">
         <input 
-          type="text" 
+          type="text"
+          aria-label="Search flashcards"
           placeholder="Search flashcards..." 
           className="border rounded-md px-4 py-2 w-full sm:w-64 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100 dark:placeholder:text-gray-400"
           value={search}
