@@ -280,3 +280,4 @@ test("loadPageDiagrams sorts a diagram folder by name whatever order the filesys
     fs.readdirSync = real;
   }
 });
+import "./require-export.mjs";

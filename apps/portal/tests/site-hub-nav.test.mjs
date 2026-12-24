@@ -105,3 +105,4 @@ test("export: hub pages carry the new links", (t) => {
   const crumb = concept.match(/<nav[^>]*aria-label="Breadcrumb"[\s\S]*?<\/nav>/);
   assert.ok(crumb && /href="[^"]*\/genai\/"[^>]*>Concepts</.test(crumb[0]), "concepts crumb links to /genai");
 });
+import "./require-export.mjs";

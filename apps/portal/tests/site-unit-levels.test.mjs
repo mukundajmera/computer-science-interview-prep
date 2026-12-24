@@ -269,3 +269,4 @@ test("exported project pages show the level from the unit table", (t) => {
   }
   assert.deepEqual(wrong, []);
 });
+import "./require-export.mjs";

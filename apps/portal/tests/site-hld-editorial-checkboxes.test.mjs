@@ -45,3 +45,4 @@ test("export: /hld/google-maps shows no checkbox inputs and no editorial note", 
   const dos = strip(fs.readFileSync(path.join(out, "distributed-object-storage", "index.html"), "utf-8"));
   assert.equal(/Let(&#x27;|')s recalculate/.test(dos), false);
 });
+import "./require-export.mjs";

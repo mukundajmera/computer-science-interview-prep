@@ -40,14 +40,16 @@ jobs:
       - name: Install portal dependencies
         run: npm --prefix apps/portal ci
 
-      - name: Run portal tests
-        run: npm --prefix apps/portal run test
-
       - name: Run portal lint
         run: npm --prefix apps/portal run lint
 
       - name: Build portal static export
         run: GITHUB_PAGES=true npm --prefix apps/portal run build
+
+      - name: Run portal tests
+        env:
+          PORTAL_REQUIRE_EXPORT: "1"
+        run: npm --prefix apps/portal run test
 
       - name: Check portal static export
         run: npm --prefix apps/portal run check:export

@@ -48,3 +48,4 @@ test("export: /learning-paths text no longer promises GenAI RAG to Senior or age
   assert.equal(html.includes("GenAI RAG systems"), false);
   assert.equal(html.includes("autonomous agent orchestration"), false);
 });
+import "./require-export.mjs";

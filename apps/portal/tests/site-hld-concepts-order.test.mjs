@@ -249,3 +249,4 @@ test("exported HLD concept chain is level first, then the editorial order", (t) 
     );
   }
 });
+import "./require-export.mjs";

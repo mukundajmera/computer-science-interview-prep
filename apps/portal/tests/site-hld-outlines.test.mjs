@@ -19,3 +19,4 @@ test("export: the nine HLD reveal pages show the strong answer, not the generic 
     assert.ok(main.split(/\s+/).filter(Boolean).length >= 250, `${slug}: reveal text is too short`);
   }
 });
+import "./require-export.mjs";

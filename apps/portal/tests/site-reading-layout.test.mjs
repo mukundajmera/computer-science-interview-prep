@@ -434,3 +434,4 @@ test("the export scanner catches duplicated ids and dangling contents links", ()
   assertReadingContract("empty/index.html", '<div class="prose">text</div>', empty);
   assert.deepEqual(empty, []);
 });
+import "./require-export.mjs";

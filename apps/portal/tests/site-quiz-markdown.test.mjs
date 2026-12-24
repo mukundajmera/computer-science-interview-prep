@@ -221,3 +221,4 @@ test("export: every internal link in quiz questions and explanations resolves to
   assert.ok(checked > 100, `expected many internal links, saw ${checked}`);
   assert.deepEqual(unresolved, []);
 });
+import "./require-export.mjs";

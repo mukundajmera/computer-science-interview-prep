@@ -31,3 +31,4 @@ test("export: /coding/08-dfs shows the new heading and no Done label", (t) => {
   assert.equal(/Recursion-Tree Mermaid/.test(html), false);
   assert.equal(/\(\(Done\)\)/.test(html), false);
 });
+import "./require-export.mjs";

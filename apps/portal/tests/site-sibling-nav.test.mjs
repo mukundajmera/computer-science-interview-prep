@@ -240,3 +240,4 @@ test("the resource routes take their links from resourceNav and categoryNav", ()
   assert.ok(/categoryNav\(\s*listResourceCategories\(\),\s*category\.slug\s*\)/.test(cat));
   assert.ok(/<SiblingNav[\s\S]*kind="category"[\s\S]*prev=\{nav\.prev\}[\s\S]*next=\{nav\.next\}[\s\S]*backHref="\/resources"/.test(cat));
 });
+import "./require-export.mjs";

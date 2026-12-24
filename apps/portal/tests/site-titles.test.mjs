@@ -160,3 +160,4 @@ test("every interview type in use has a proper label (no raw slugs such as Genai
   assert.equal(rt.interviewTypeLabel("future-type"), "Future Type");
   assert.equal(rt.solutionRevealMeta("AI Coding Copilot", "genai-hld").title, "AI Coding Copilot (GenAI HLD) Solution");
 });
+import "./require-export.mjs";

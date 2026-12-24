@@ -384,3 +384,4 @@ test("exported pages without mermaid blocks reference no mermaid chunk while Mer
     }
   }
 });
+import "./require-export.mjs";

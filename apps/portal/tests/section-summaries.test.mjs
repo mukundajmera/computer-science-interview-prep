@@ -173,3 +173,4 @@ test("export: home page and sidebar show no Auto-discovered text", async (t) => 
   assert.equal(/auto-discovered/i.test(html), false);
   assert.match(html, /Welcome to System Design/);
 });
+import "./require-export.mjs";

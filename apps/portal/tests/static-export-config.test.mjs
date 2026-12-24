@@ -61,6 +61,8 @@ test("GitHub Pages workflow builds and deploys exported portal artifact", () => 
   assert.doesNotMatch(source, /uses:\s+actions\/[^\s@]+@v\d+/);
   assert.match(source, /npm --prefix apps\/portal run build/);
   assert.match(source, /npm --prefix apps\/portal run check:export/);
+  assert.ok(source.indexOf("Build portal static export") < source.indexOf("Run portal tests"));
+  assert.match(source, /Run portal tests[\s\S]*?PORTAL_REQUIRE_EXPORT:\s*["']1["']/);
   assert.match(source, /apps\/portal\/out/);
   assert.match(source, /SHOULD_DEPLOY:/);
   assert.match(source, /vars\.ENABLE_GITHUB_PAGES_DEPLOYMENT == 'true'/);
@@ -89,6 +91,8 @@ test("repo smoke workflow pins third-party actions and checks portal export", ()
   assert.match(source, /actions\/setup-java@[a-f0-9]{40}\s*# v4/g);
   assert.doesNotMatch(source, /uses:\s+actions\/[^\s@]+@v\d+/);
   assert.match(source, /npm --prefix apps\/portal run check:export/);
+  assert.ok(source.indexOf("Build portal") < source.indexOf("Run portal tests"));
+  assert.match(source, /Run portal tests[\s\S]*?PORTAL_REQUIRE_EXPORT:\s*["']1["']/);
 });
 
 test("static export start script serves the exported out directory", () => {
