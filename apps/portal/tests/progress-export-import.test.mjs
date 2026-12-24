@@ -64,6 +64,15 @@ function fakeStorage(initial = {}, options = {}) {
       if (options.throwOnWrite) throw new Error("quota exceeded");
       values[key] = value;
     },
+    get length() {
+      return Object.keys(values).length;
+    },
+    key(index) {
+      return Object.keys(values)[index] ?? null;
+    },
+    removeItem(key) {
+      delete values[key];
+    },
     values,
   };
 }
@@ -147,6 +156,47 @@ test("serialization is stable across an export/import/export cycle", () => {
   const parsed = parseProgressExportFile(first);
   assert.equal(parsed.ok, true);
   assert.equal(serializeProgressExport(parsed.state), first);
+});
+
+test("export, clear, and import restores progress and prefixed raw storage values", () => {
+  const initial = fakeStorage({
+    [STORAGE_KEY]: JSON.stringify(SAMPLE),
+    "flashcard-progress-x": JSON.stringify({ percent: 75 }),
+    "quiz-progress-y": JSON.stringify({ score: 8 }),
+    "learning_path_progress_z": JSON.stringify(["a", "b"]),
+  });
+  const exported = serializeProgressExport(readProgressFromStorage(initial));
+  for (const key of Object.keys(initial.values)) initial.removeItem(key);
+
+  const result = importProgressFile(exported, emptyProgressState(), "replace", {
+    storage: initial,
+  });
+
+  assert.equal(result.ok, true);
+  assert.equal(initial.values["flashcard-progress-x"], JSON.stringify({ percent: 75 }));
+  assert.equal(initial.values["quiz-progress-y"], JSON.stringify({ score: 8 }));
+  assert.equal(initial.values["learning_path_progress_z"], JSON.stringify(["a", "b"]));
+  assert.deepEqual(readProgressFromStorage(initial), JSON.parse(initial.values[STORAGE_KEY]));
+});
+
+test("v1 without extras stays importable and unapproved extras are ignored", () => {
+  const plain = parseProgressExportFile(JSON.stringify({ version: 1, completed: {}, legacyCompleted: {} }));
+  assert.equal(plain.ok, true);
+  assert.deepEqual(plain.state.extras, undefined);
+
+  const filtered = parseProgressExportFile(JSON.stringify({
+    version: 1,
+    completed: {},
+    legacyCompleted: {},
+    extras: {
+      "flashcard-progress-good": "{\"ok\":true}",
+      "sdp-theme": "dark",
+      evil: "{\"x\":1}",
+      "quiz-progress-bad": "not json",
+    },
+  }));
+  assert.equal(filtered.ok, true);
+  assert.deepEqual(filtered.state.extras, { "flashcard-progress-good": "{\"ok\":true}" });
 });
 
 // --- import validation: nothing reaches storage ------------------------------
