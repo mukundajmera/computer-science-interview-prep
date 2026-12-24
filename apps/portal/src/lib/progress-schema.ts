@@ -31,7 +31,7 @@ export interface ProgressState {
   /** Present only once a review has been recorded; v1 data without it is
    *  preserved as-is (lazy, lossless migration). */
   reviews?: ReviewsState;
-  /** Raw JSON values stored by the flashcard, quiz, and learning-path views. */
+  /** Raw JSON values stored by the flashcard, quiz, learning-path, and interview views. */
   extras?: Record<string, string>;
 }
 
@@ -185,7 +185,12 @@ function isStringRecord(value: unknown): value is Record<string, string> {
   );
 }
 
-const EXTRA_KEY_PREFIXES = ["flashcard-progress-", "quiz-progress-", "learning_path_progress_"];
+const EXTRA_KEY_PREFIXES = [
+  "flashcard-progress-",
+  "quiz-progress-",
+  "learning_path_progress_",
+  "interview-session-",
+];
 const MAX_EXTRAS_SIZE = 2 * 1024 * 1024;
 
 function isExtraKey(key: string): boolean {

@@ -119,7 +119,7 @@ export function ProgressDashboard({ knownIds, registryMap, sections }: Props) {
 
   const handleResetAll = () => {
     const confirmed = window.confirm(
-      "Reset all progress, flashcard review schedules, quiz attempts, and learning path ticks? This cannot be undone. Consider using Export JSON first to back up your progress."
+      "Reset all progress, flashcard review schedules, quiz attempts, learning path ticks, and interview sessions? This cannot be undone. Consider using Export JSON first to back up your progress."
     );
     if (!confirmed) return;
     resetAll(browserStorage());
@@ -182,7 +182,7 @@ export function ProgressDashboard({ knownIds, registryMap, sections }: Props) {
                   <Link href={s.href} className="text-blue-700 dark:text-blue-400 hover:underline">{s.label}</Link>
                 </span>
               ))}
-            .
+            {" "}— quiz attempts, flashcard grades, and interview step notes/timers are saved locally in this browser.
           </p>
         </section>
 

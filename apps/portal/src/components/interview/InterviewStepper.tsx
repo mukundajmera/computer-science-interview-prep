@@ -1,11 +1,15 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
+import { browserStorage, resetInterviewSession } from "@/components/progress/reset-storage";
+import { readRecord } from "@/lib/safe-storage";
 import type { InterviewTemplate } from "./interview-data";
 
 interface Props {
   template: InterviewTemplate;
   problemTitle: string;
+  type: string;
+  slug: string;
 }
 
 function timerDisplay(
@@ -19,19 +23,109 @@ function timerDisplay(
   return formatTime(remaining);
 }
 
-export function InterviewStepper({ template, problemTitle }: Props) {
+export function InterviewStepper({ template, problemTitle, type, slug }: Props) {
+  const storageKey = `interview-session-${type}-${slug}`;
   const [currentStep, setCurrentStep] = useState(0);
   const [elapsedSec, setElapsedSec] = useState(0);
   const [running, setRunning] = useState(false);
   const [stepNotes, setStepNotes] = useState<Record<number, string>>({});
+  const [hydrated, setHydrated] = useState(false);
+  const dirtyRef = useRef(false);
+  const latestSessionRef = useRef({
+    storageKey,
+    step: currentStep,
+    elapsedSec,
+    notes: stepNotes,
+  });
+  latestSessionRef.current = {
+    storageKey,
+    step: currentStep,
+    elapsedSec,
+    notes: stepNotes,
+  };
 
   const step = template.steps[currentStep];
   const stepDurationSec = step.durationMin * 60;
 
+  // Restore saved session on mount or route change
+  useEffect(() => {
+    const saved = readRecord(storageKey);
+    const restoredStep =
+      typeof saved.step === "number" &&
+      Number.isInteger(saved.step) &&
+      saved.step >= 0 &&
+      saved.step < template.steps.length
+        ? saved.step
+        : 0;
+    const restoredElapsedSec =
+      typeof saved.elapsedSec === "number" &&
+      Number.isFinite(saved.elapsedSec) &&
+      saved.elapsedSec >= 0
+        ? Math.floor(saved.elapsedSec)
+        : 0;
+    const restoredNotes: Record<number, string> = {};
+    if (
+      saved.notes !== null &&
+      typeof saved.notes === "object" &&
+      !Array.isArray(saved.notes)
+    ) {
+      for (const [key, value] of Object.entries(saved.notes as Record<string, unknown>)) {
+        const idx = Number(key);
+        if (
+          Number.isInteger(idx) &&
+          idx >= 0 &&
+          idx < template.steps.length &&
+          typeof value === "string"
+        ) {
+          restoredNotes[idx] = value;
+        }
+      }
+    }
+
+    setCurrentStep(restoredStep);
+    setElapsedSec(restoredElapsedSec);
+    setStepNotes(restoredNotes);
+    setRunning(false);
+    dirtyRef.current = false;
+    setHydrated(true);
+  }, [storageKey, template.steps.length]);
+
+  const flushSession = useCallback(() => {
+    if (!dirtyRef.current) return;
+    const storage = browserStorage();
+    if (!storage) return;
+    const { storageKey: key, step: savedStep, elapsedSec: sec, notes } = latestSessionRef.current;
+    try {
+      storage.setItem(key, JSON.stringify({ step: savedStep, elapsedSec: sec, notes }));
+      dirtyRef.current = false;
+    } catch {
+      // Ignore blocked or quota-exceeded storage.
+    }
+  }, []);
+
+  // Debounced persistence on change
+  useEffect(() => {
+    if (!hydrated || !dirtyRef.current) return;
+    const timeoutId = window.setTimeout(flushSession, 250);
+    return () => window.clearTimeout(timeoutId);
+  }, [hydrated, flushSession, currentStep, elapsedSec, stepNotes]);
+
+  useEffect(() => {
+    window.addEventListener("pagehide", flushSession);
+    window.addEventListener("beforeunload", flushSession);
+    return () => {
+      window.removeEventListener("pagehide", flushSession);
+      window.removeEventListener("beforeunload", flushSession);
+    };
+  }, [flushSession]);
+
   // Timer tick
   useEffect(() => {
     if (!running) return;
-    const id = setInterval(() => setElapsedSec((s) => s + 1), 1000);
+    const id = setInterval(() => {
+      dirtyRef.current = true;
+      setElapsedSec((s) => s + 1);
+    }, 1000);
     return () => clearInterval(id);
   }, [running]);
 
@@ -45,9 +139,23 @@ export function InterviewStepper({ template, problemTitle }: Props) {
   const remaining = Math.max(0, stepDurationSec - elapsedSec);
 
   function goToStep(idx: number) {
+    dirtyRef.current = true;
     setCurrentStep(idx);
     setElapsedSec(0);
     setRunning(false);
+  }
+
+  function handleReset() {
+    const confirmed = window.confirm(
+      "Reset timer, step, and notes for this interview session?"
+    );
+    if (!confirmed) return;
+    dirtyRef.current = false;
+    setRunning(false);
+    setElapsedSec(0);
+    setCurrentStep(0);
+    setStepNotes({});
+    resetInterviewSession(browserStorage(), type, slug);
   }
 
   return (
@@ -116,10 +224,7 @@ export function InterviewStepper({ template, problemTitle }: Props) {
             {running ? "⏸ Pause" : "▶ Start Timer"}
           </button>
           <button
-            onClick={() => {
-              setElapsedSec(0);
-              setRunning(false);
-            }}
+            onClick={handleReset}
             className="rounded-lg bg-gray-100 px-4 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-200 dark:hover:bg-gray-700"
           >
             ↻ Reset
@@ -152,12 +257,14 @@ export function InterviewStepper({ template, problemTitle }: Props) {
           <textarea
             id="step-notes"
             value={stepNotes[currentStep] ?? ""}
-            onChange={(e) =>
+            onChange={(e) => {
+              const value = e.target.value;
+              dirtyRef.current = true;
               setStepNotes((prev) => ({
                 ...prev,
-                [currentStep]: e.target.value,
-              }))
-            }
+                [currentStep]: value,
+              }));
+            }}
             placeholder="Jot down your thoughts for this step..."
             rows={4}
             className="mt-1 w-full rounded-lg border p-3 text-sm text-gray-900 placeholder:text-gray-500 focus:border-blue-400 focus:outline-none focus:ring-1 focus:ring-blue-400 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100 dark:placeholder:text-gray-400"

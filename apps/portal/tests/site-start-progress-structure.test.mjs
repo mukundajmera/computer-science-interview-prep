@@ -36,6 +36,7 @@ test("progress dashboard links to the separately tracked sections", () => {
   const src = read("../src/components/progress/ProgressDashboard.tsx");
   assert.match(src, /Tracked separately/);
   for (const l of ["Quizzes", "Flashcards", "Interview Mode"]) assert.ok(src.includes(`"${l}"`), l);
+  assert.match(src, /interview step notes\/timers/);
 });
 
 const START = new URL("../out/start/index.html", import.meta.url);

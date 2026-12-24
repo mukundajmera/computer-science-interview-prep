@@ -67,6 +67,7 @@ test("each By Section card links to its section route", () => {
   assert.equal(found.length, 2, "only sections that have content get a card");
   const note = html.slice(html.indexOf("Tracked separately"), html.indexOf("Recent Activity"));
   assert.deepEqual(links(note), [["/interview", "Interview Mode"], ["/quizzes", "Quizzes"], ["/flashcards", "Flashcards"]]);
+  assert.match(note, /interview step notes\/timers/);
 });
 
 test("the empty state links to Start here and the learning paths", () => {
