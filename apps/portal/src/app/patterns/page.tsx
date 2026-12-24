@@ -31,7 +31,7 @@ export default function PatternsPage() {
       {order.map((cat) => {
         const items = grouped[cat] ?? [];
         return (
-          <ContentSection key={cat} title={slugToTitle(cat)}>
+          <ContentSection key={cat} title={slugToTitle(cat)} titleHref={`/patterns/${cat}`}>
             <ContentList items={items} />
           </ContentSection>
         );

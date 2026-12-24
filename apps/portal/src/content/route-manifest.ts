@@ -161,6 +161,16 @@ function addGroupingRoutes(
   seen: Set<string>,
   input: RouteManifestInput
 ) {
+  for (const group of ["concepts", "lld", "hld"] as const) {
+    addRoute(routes, seen, {
+      href: `/genai/${group}`,
+      title: `GenAI ${slugToLabel(group)}`,
+      section: "GenAI Systems",
+      source: "section",
+      description: `GenAI ${slugToLabel(group)} index`,
+    });
+  }
+
   for (const topicArea of uniqueSorted(
     input.registry.theory.map((article) => article.topicArea)
   )) {

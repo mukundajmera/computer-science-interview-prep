@@ -49,14 +49,14 @@ const routes = ["/genai", "/genai/concepts/rag", "/theory", "/theory/os"];
 const shape = (cs) => cs.map((c) => [c.label, c.href, c.isCurrent, c.isRoute]);
 
 test("the GenAI concepts crumb links to /genai when /genai is a route", () => {
-  assert.deepEqual(shape(buildCrumbs("/genai/concepts/rag", routes)), [
+  assert.deepEqual(shape(buildCrumbs("/genai/concepts/rag", [...routes, "/genai/concepts"])), [
     ["GenAI", "/genai", false, true],
-    ["Concepts", "/genai", false, true],
+    ["Concepts", "/genai/concepts", false, true],
     ["RAG", "/genai/concepts/rag", true, true],
   ]);
 });
 
-test("the alias is not applied without its target route, to the current page, or elsewhere", () => {
+test("group crumbs link to their own route when available", () => {
   assert.deepEqual(shape(buildCrumbs("/genai/concepts/rag", [])).map((c) => c[3]), [false, false, false]);
   assert.deepEqual(buildCrumbs("/genai/concepts/rag", []).map((c) => c.href), ["/genai", "/genai/concepts", "/genai/concepts/rag"]);
   assert.deepEqual(shape(buildCrumbs("/genai/concepts", routes))[1], ["Concepts", "/genai/concepts", true, false]);

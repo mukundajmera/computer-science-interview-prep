@@ -196,6 +196,9 @@ test("createRouteManifest preserves stable routes for content, quizzes, and inte
       "/flashcards",
       "/resources",
       "/progress",
+      "/genai/concepts",
+      "/genai/lld",
+      "/genai/hld",
       "/theory/oop",
       "/patterns/creational",
       "/theory/oop/solid",
@@ -220,11 +223,11 @@ test("createRouteManifest preserves stable routes for content, quizzes, and inte
   assert.equal(manifest.counts.bySection["Interview Mode"], 2);
   assert.equal(manifest.counts.bySection.Resources, 1);
   assert.equal(manifest.counts.bySection.Quizzes, 2);
-  assert.equal(manifest.counts.total, 31);
+  assert.equal(manifest.counts.total, 34);
 
   const hrefs = new Set(manifest.routes.map((route) => route.href));
   assert.equal(hrefs.has("/interview/lld"), false);
-  assert.equal(hrefs.has("/genai/lld"), false);
+  assert.equal(hrefs.has("/genai/lld"), true);
   assert.equal(hrefs.has("/reveal/quiz-answer/missing-answer"), false);
   assert.equal(
     manifest.routes.find((route) => route.href === "/reveal/solution/lld/parking-lot")?.source,
