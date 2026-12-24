@@ -71,6 +71,57 @@ test("groupCodeFiles orders versions numerically, then others, then tests, and d
   assert.deepEqual(code.groupCodeFiles([{ path: "v1-basic/__init__.py", code: "" }]), []);
 });
 
+test("groupCodeFiles unwraps src/<version|main|test(s)> and examples/<version|main|test(s)> when alone", () => {
+  const srcGroups = code.groupCodeFiles([
+    { path: "src/v3_optimized/TaoV3.java", code: "v3" },
+    { path: "src/v1_basic/Tao.java", code: "v1" },
+    { path: "src/v2_extended/TaoV2.java", code: "v2" },
+    { path: "src/main/java/App.java", code: "m" },
+    { path: "src/test/java/AppTest.java", code: "t1" },
+    { path: "src/models/M.java", code: "mod" },
+    { path: "src/v1.java", code: "top" },
+    { path: "tests/v1_basic/TaoTest.java", code: "t2" },
+  ]);
+  assert.deepEqual(
+    srcGroups.map((g) => [g.id, g.label, g.files.map((f) => f.name)]),
+    [
+      ["v1_basic", "v1 basic", ["Tao.java"]],
+      ["v2_extended", "v2 extended", ["TaoV2.java"]],
+      ["v3_optimized", "v3 optimized", ["TaoV3.java"]],
+      ["main", "main", ["java/App.java"]],
+      ["src", "src", ["models/M.java", "v1.java"]],
+      ["test", "test", ["java/AppTest.java"]],
+      ["tests", "Tests", ["v1_basic/TaoTest.java"]],
+    ]
+  );
+
+  const exAlone = code.groupCodeFiles([
+    { path: "examples/v2-extended/B.py", code: "b" },
+    { path: "examples/v1-basic/A.py", code: "a" },
+    { path: "examples/tests/test_a.py", code: "t" },
+  ]);
+  assert.deepEqual(
+    exAlone.map((g) => [g.id, g.files.map((f) => f.name)]),
+    [
+      ["v1-basic", ["A.py"]],
+      ["v2-extended", ["B.py"]],
+      ["tests", ["test_a.py"]],
+    ]
+  );
+
+  const exWithOther = code.groupCodeFiles([
+    { path: "v1-basic/Main.py", code: "m" },
+    { path: "examples/v1-basic/A.py", code: "a" },
+  ]);
+  assert.deepEqual(
+    exWithOther.map((g) => [g.id, g.files.map((f) => f.name)]),
+    [
+      ["v1-basic", ["Main.py"]],
+      ["examples", ["v1-basic/A.py"]],
+    ]
+  );
+});
+
 test("loadCodeBundle reads java and python, skips caches, other extensions, dot files and blocked paths", () => {
   const w = (rel, text) => {
     fs.mkdirSync(path.dirname(path.join(repo, rel)), { recursive: true });
@@ -113,6 +164,34 @@ test("loadCodeBundle reads java and python, skips caches, other extensions, dot 
   assert.deepEqual(code.loadCodeBundle("r").map((l) => l.id), ["python"], "a language of only empty files is left out");
   assert.deepEqual(code.loadCodeBundle("empty"), []);
   assert.deepEqual(code.loadCodeBundle("missing"), []);
+
+  w("tao/java/src/v1_basic/Tao.java", "class Tao {}");
+  w("tao/java/src/v2_extended/TaoV2.java", "class TaoV2 {}");
+  w("tao/java/src/v3_optimized/TaoV3.java", "class TaoV3 {}");
+  w("tao/java/tests/v1_basic/TaoTest.java", "class TaoTest {}");
+  w("tao/python/src/v1_basic/tao.py", "x = 1");
+  w("tao/python/src/v2_extended/tao_v2.py", "x = 2");
+  w("tao/python/src/v3_optimized/tao_v3.py", "x = 3");
+  w("tao/python/tests/v1_basic/test_tao.py", "def test(): pass");
+  const tao = code.loadCodeBundle("tao");
+  assert.deepEqual(
+    tao.map((l) => [l.id, l.groups.map((g) => [g.id, g.files.map((f) => f.name)])]),
+    [
+      ["java", [["v1_basic", ["Tao.java"]], ["v2_extended", ["TaoV2.java"]], ["v3_optimized", ["TaoV3.java"]], ["tests", ["v1_basic/TaoTest.java"]]]],
+      ["python", [["v1_basic", ["tao.py"]], ["v2_extended", ["tao_v2.py"]], ["v3_optimized", ["tao_v3.py"]], ["tests", ["v1_basic/test_tao.py"]]]],
+    ]
+  );
+
+  w("exonly/examples/java/v1-basic/Ex.java", "class Ex {}");
+  w("exonly/examples/python/tests/test_ex.py", "def test(): pass");
+  const exonly = code.loadCodeBundle("exonly");
+  assert.deepEqual(
+    exonly.map((l) => [l.id, l.groups.map((g) => [g.id, g.files.map((f) => f.name)])]),
+    [
+      ["java", [["v1-basic", ["Ex.java"]]]],
+      ["python", [["tests", ["test_ex.py"]]]],
+    ]
+  );
 });
 
 test("CodeTabs renders every file, the first language and version active, ids resolvable", () => {

@@ -41,19 +41,35 @@ function groupRank(id: string): number {
   return id === "tests" ? 1000 : 500;
 }
 
+const SUBGROUP_RE = /^(?:v\d.*|main|tests?)$/;
+
+function isUnwrappedRoot(root: string, unwrapExamples: boolean): boolean {
+  return root === "src" || (unwrapExamples && root === "examples");
+}
+
 /**
  * Group files (paths relative to the language folder) by their first folder:
- * versions first in numeric order, other folders next, tests last. Files that
- * sit directly in the language folder form a group called "Source". Empty files
- * (such as an empty __init__.py) are dropped, and empty groups never appear.
+ * versions first in numeric order, other folders next, tests last. Files under
+ * `src/<subgroup>/...` (or `examples/<subgroup>/...` when there is no other
+ * group) unwrap one level when `<subgroup>` is a version, `main`, or `test(s)`.
+ * Files that sit directly in the language folder form a group called "Source".
+ * Empty files (such as an empty __init__.py) are dropped, and empty groups
+ * never appear.
  */
-export function groupCodeFiles(files: readonly { path: string; code: string }[]): CodeGroup[] {
+export function groupCodeFiles(
+  files: readonly { path: string; code: string }[],
+  options?: { unwrapExamples?: boolean },
+): CodeGroup[] {
+  const nonEmpty = files.filter((f) => f.code.trim().length > 0);
+  const unwrapExamples =
+    options?.unwrapExamples ??
+    !nonEmpty.some((f) => f.path.split("/").filter(Boolean)[0] !== "examples");
   const groups = new Map<string, CodeFile[]>();
-  for (const f of files) {
-    if (!f.code.trim()) continue;
+  for (const f of nonEmpty) {
     const parts = f.path.split("/").filter(Boolean);
-    const id = parts.length > 1 ? parts[0] : "source";
-    const name = parts.length > 1 ? parts.slice(1).join("/") : parts[0];
+    const unwrap = parts.length > 2 && isUnwrappedRoot(parts[0], unwrapExamples) && SUBGROUP_RE.test(parts[1]);
+    const id = unwrap ? parts[1] : parts.length > 1 ? parts[0] : "source";
+    const name = unwrap ? parts.slice(2).join("/") : parts.length > 1 ? parts.slice(1).join("/") : parts[0];
     if (!groups.has(id)) groups.set(id, []);
     groups.get(id)!.push({ name, code: f.code });
   }
@@ -84,8 +100,7 @@ function walk(dir: string, rel: string, ext: string, out: { path: string; code: 
  * source provenance are skipped.
  */
 export function loadCodeBundle(folder: string): CodeLanguage[] {
-  const result: CodeLanguage[] = [];
-  for (const lang of CODE_LANGUAGES) {
+  const perLang = CODE_LANGUAGES.map((lang) => {
     const rel = `${folder}/${lang.id}`;
     const files: { path: string; code: string }[] = [];
     if (resolveRepoDirectoryPath(rel)) walk(path.join(REPO_ROOT, rel), "", lang.ext, files);
@@ -99,7 +114,14 @@ export function loadCodeBundle(folder: string): CodeLanguage[] {
         if (!isBlockedBySourceProvenance(`${exRel}/${f.path}`)) allowed.push({ path: `examples/${f.path}`, code: f.code });
       }
     }
-    const groups = groupCodeFiles(allowed);
+    return { lang, allowed };
+  });
+  const projectHasOtherGroup = perLang.some(({ allowed }) =>
+    allowed.some((f) => f.code.trim().length > 0 && f.path.split("/").filter(Boolean)[0] !== "examples"),
+  );
+  const result: CodeLanguage[] = [];
+  for (const { lang, allowed } of perLang) {
+    const groups = groupCodeFiles(allowed, { unwrapExamples: !projectHasOtherGroup });
     if (groups.length > 0) result.push({ id: lang.id, label: lang.label, groups });
   }
   return result;
