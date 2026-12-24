@@ -54,6 +54,7 @@ write("flashcards.mjs", ``);
 write("flashcard-index.mjs", fs.existsSync(path.join(portalRoot, "src/lib/flashcard-index.ts"))
   ? compile(fs.readFileSync(path.join(portalRoot, "src/lib/flashcard-index.ts"), "utf-8"))
   : "");
+write("safe-storage.mjs", compile(fs.readFileSync(path.join(portalRoot, "src/lib/safe-storage.ts"), "utf-8")));
 const viewerSrc = fs.readFileSync(path.join(portalRoot, "src/app/flashcards/[deck]/FlashcardViewer.tsx"), "utf-8");
 const map = {
   react: "./react.mjs",
@@ -63,6 +64,7 @@ const map = {
   "@/lib/spaced-repetition": "./sr.mjs",
   "@/lib/progress-schema": "./ps.mjs",
   "@/lib/flashcard-index": "./flashcard-index.mjs",
+  "@/lib/safe-storage": "./safe-storage.mjs",
 };
 let js = compile(viewerSrc);
 js = js.replace(/from "([^"]+)"/g, (m, spec) => {

@@ -3,20 +3,16 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { LearningPath } from "./LearningPathData";
+import { readRecord } from "@/lib/safe-storage";
 
 export function LearningPathCard({ path }: { path: LearningPath }) {
   const STORAGE_KEY = `learning_path_progress_${path.id}`;
   const [completedItems, setCompletedItems] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        setCompletedItems(JSON.parse(saved));
-      }
-    } catch (e) {
-      console.error("Failed to load progress from localStorage", e);
-    }
+    setCompletedItems(
+      readRecord(STORAGE_KEY, (v): v is boolean => typeof v === "boolean")
+    );
   }, [STORAGE_KEY]);
 
   const toggleItem = (id: string) => {
