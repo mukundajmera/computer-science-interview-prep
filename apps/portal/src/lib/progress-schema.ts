@@ -31,6 +31,8 @@ export interface ProgressState {
   /** Present only once a review has been recorded; v1 data without it is
    *  preserved as-is (lazy, lossless migration). */
   reviews?: ReviewsState;
+  /** Raw JSON values stored by the flashcard, quiz, and learning-path views. */
+  extras?: Record<string, string>;
 }
 
 export interface NormalizeProgressOptions {
@@ -156,6 +158,8 @@ export function normalizeProgressState(
   }
   const reviews = normalizeReviewsState(raw.reviews);
   if (reviews) state.reviews = reviews;
+  const extras = normalizeExtras(raw.extras);
+  if (Object.keys(extras).length > 0) state.extras = extras;
   return state;
 }
 
@@ -179,6 +183,32 @@ function isStringRecord(value: unknown): value is Record<string, string> {
   return (
     isRecord(value) && Object.values(value).every((v) => typeof v === "string")
   );
+}
+
+const EXTRA_KEY_PREFIXES = ["flashcard-progress-", "quiz-progress-", "learning_path_progress_"];
+const MAX_EXTRAS_SIZE = 2 * 1024 * 1024;
+
+function isExtraKey(key: string): boolean {
+  return EXTRA_KEY_PREFIXES.some((prefix) => key.startsWith(prefix));
+}
+
+function normalizeExtras(raw: unknown): Record<string, string> {
+  if (!isRecord(raw)) return {};
+  const extras: Record<string, string> = {};
+  let size = 0;
+  for (const [key, value] of Object.entries(raw)) {
+    if (!isExtraKey(key) || typeof value !== "string") continue;
+    try {
+      JSON.parse(value);
+    } catch {
+      continue;
+    }
+    const entrySize = key.length + value.length;
+    if (size + entrySize > MAX_EXTRAS_SIZE) break;
+    extras[key] = value;
+    size += entrySize;
+  }
+  return extras;
 }
 
 /**
@@ -249,6 +279,21 @@ export function parseProgressExportFile(
     }
   }
 
+  if (parsed.extras !== undefined) {
+    if (!isRecord(parsed.extras)) {
+      return { ok: false, error: "The extras field is not a key-to-string map." };
+    }
+    const rawSize = Object.entries(parsed.extras).reduce(
+      (total, [key, value]) =>
+        total + key.length + (typeof value === "string" ? value.length : 0),
+      0
+    );
+    if (rawSize > MAX_EXTRAS_SIZE) {
+      return { ok: false, error: "The extras field is larger than the 2 MB import limit." };
+    }
+    parsed.extras = normalizeExtras(parsed.extras);
+  }
+
   return { ok: true, state: normalizeProgressState(parsed, options) };
 }
 
@@ -287,6 +332,8 @@ export function mergeProgressStates(
     }
     merged.reviews = { version: REVIEWS_VERSION, cards };
   }
+  const extras = { ...(incoming.extras ?? {}), ...(current.extras ?? {}) };
+  if (Object.keys(extras).length > 0) merged.extras = extras;
   return merged;
 }
 
@@ -323,6 +370,9 @@ export function serializeProgressExport(state: ProgressState): string {
     }
     payload.reviews = { version: REVIEWS_VERSION, cards };
   }
+  if (state.extras && Object.keys(state.extras).length > 0) {
+    payload.extras = sortedRecord(state.extras);
+  }
   return JSON.stringify(payload, null, 2);
 }
 
@@ -331,6 +381,25 @@ export function serializeProgressExport(state: ProgressState): string {
 export interface ProgressStorage {
   getItem(key: string): string | null;
   setItem(key: string, value: string): void;
+  readonly length?: number;
+  key?(index: number): string | null;
+  removeItem?(key: string): void;
+}
+
+function readStoredExtras(storage: ProgressStorage): Record<string, string> {
+  if (typeof storage.key !== "function" || typeof storage.length !== "number") return {};
+  const values: Record<string, string> = {};
+  try {
+    for (let index = 0; index < storage.length; index += 1) {
+      const key = storage.key(index);
+      if (!key || !isExtraKey(key)) continue;
+      const value = storage.getItem(key);
+      if (value !== null) values[key] = value;
+    }
+  } catch {
+    return {};
+  }
+  return normalizeExtras(values);
 }
 
 /**
@@ -344,7 +413,10 @@ export function readProgressFromStorage(
 ): ProgressState {
   if (!storage) return emptyProgressState();
   try {
-    return parseProgressState(storage.getItem(STORAGE_KEY), options);
+    const state = parseProgressState(storage.getItem(STORAGE_KEY), options);
+    const extras = readStoredExtras(storage);
+    if (Object.keys(extras).length > 0) state.extras = extras;
+    return state;
   } catch {
     console.warn("sdp-progress: unreadable storage, starting from empty");
     return emptyProgressState();
@@ -391,6 +463,25 @@ export function importProgressFile(
 
   const next =
     mode === "merge" ? mergeProgressStates(current, parsed.state) : parsed.state;
+  const localExtras = readStoredExtras(storage);
+  const importedExtras = parsed.state.extras ?? {};
+  const extras = mode === "merge"
+    ? { ...importedExtras, ...(current.extras ?? {}), ...localExtras }
+    : importedExtras;
+  if (mode === "replace" && storage.removeItem && typeof storage.key === "function") {
+    try {
+      const localKeys: string[] = [];
+      for (let index = 0; index < (storage.length ?? 0); index += 1) {
+        const key = storage.key(index);
+        if (key && isExtraKey(key)) localKeys.push(key);
+      }
+      for (const key of localKeys) storage.removeItem(key);
+    } catch {
+      return { ok: false, error: "This browser refused to replace stored progress." };
+    }
+  }
+  if (Object.keys(extras).length > 0) next.extras = extras;
+  else delete next.extras;
   const normalized = normalizeProgressState(next, normalizeOptions);
   if (!writeProgressToStorage(storage, normalized)) {
     return {
@@ -398,6 +489,13 @@ export function importProgressFile(
       error:
         "The file is valid but this browser refused to store the imported progress.",
     };
+  }
+  for (const [key, value] of Object.entries(extras)) {
+    try {
+      storage.setItem(key, value);
+    } catch {
+      return { ok: false, error: "The file is valid but this browser refused to store all progress." };
+    }
   }
   return { ok: true, state: normalized };
 }

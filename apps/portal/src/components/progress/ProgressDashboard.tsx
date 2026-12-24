@@ -85,7 +85,11 @@ export function ProgressDashboard({ knownIds, registryMap, sections }: Props) {
       }
 
       let mode: "merge" | "replace" = "replace";
-      if (completedCount > 0) {
+      const hasLocalProgress =
+        completedCount > 0 ||
+        Object.keys(progress.reviews?.cards ?? {}).length > 0 ||
+        Object.keys(progress.extras ?? {}).length > 0;
+      if (hasLocalProgress) {
         const merge = window.confirm(
           "Press OK to merge the file into your current progress (the newer timestamp wins per topic). Press Cancel to replace your current progress with the file instead."
         );
