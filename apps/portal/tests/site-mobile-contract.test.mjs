@@ -139,6 +139,21 @@ test("AppShell clips horizontal overflow on main and MobileNav exposes utility r
   assert.match(mobileNav, /href="\/resources"/);
 });
 
+test("AppShell keeps header single-row across tablet/mobile widths and offsets sidebar by 61px", () => {
+  const appShell = readSource("../src/components/layout/AppShell.tsx");
+
+  for (const href of ["/progress", "/flashcards", "/resources"]) {
+    const linkPattern = new RegExp(`<Link\\s+href="${href}"[^>]*\\bhidden md:inline-flex\\b`);
+    assert.match(appShell, linkPattern, `Expected ${href} header link to use hidden md:inline-flex`);
+  }
+
+  assert.match(appShell, /\bmin-w-11\b[^>]*>\s*<SearchBox\b/);
+  assert.match(appShell, /<aside[^>]*\btop-\[61px\][^>]*\bh-\[calc\(100vh-61px\)\]/);
+
+  const mobileNav = readSource("../src/components/layout/MobileNav.tsx");
+  assert.match(mobileNav, /\bmd:hidden\b/);
+});
+
 test("AppShell footer provides source, licence, feedback, and browser-only progress links", () => {
   const appShell = readSource("../src/components/layout/AppShell.tsx");
   const footer = appShell.match(/<footer\b[\s\S]*?<\/footer>/)?.[0];
