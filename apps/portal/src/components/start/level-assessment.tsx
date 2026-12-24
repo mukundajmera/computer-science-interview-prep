@@ -86,6 +86,7 @@ export function LevelAssessment() {
           title: "Foundations Track",
           desc: "Start with 00 Theory, then move to 01 Patterns. Once comfortable, tackle 02 LLD.",
           links: [
+            { label: "View Junior Learning Path", href: "/learning-paths/#junior" },
             { label: "00 Theory", href: "/theory" },
             { label: "01 Patterns", href: "/patterns" },
           ],
@@ -95,6 +96,7 @@ export function LevelAssessment() {
           title: "Builder Track",
           desc: "Review 01 Patterns quickly, then dive deep into 02 LLD and start with basic 03 HLD Concepts.",
           links: [
+            { label: "View Mid Learning Path", href: "/learning-paths/#mid" },
             { label: "02 LLD Projects", href: "/lld" },
             { label: "03 HLD Concepts", href: "/hld-concepts" },
           ],
@@ -104,6 +106,7 @@ export function LevelAssessment() {
           title: "Architect Track",
           desc: "Skim 03 HLD Concepts, focus heavily on 04 HLD Projects, and try Mock Interviews.",
           links: [
+            { label: "View Senior Learning Path", href: "/learning-paths/#senior" },
             { label: "03 HLD Concepts", href: "/hld-concepts" },
             { label: "04 HLD Projects", href: "/hld" },
           ],
@@ -113,6 +116,7 @@ export function LevelAssessment() {
           title: "Principal Track",
           desc: "Focus on edge cases in 04 HLD Projects, system scaling limits, and explore 06 GenAI Systems.",
           links: [
+            { label: "View Staff Learning Path", href: "/learning-paths/#staff" },
             { label: "04 HLD Projects", href: "/hld" },
             { label: "06 GenAI Systems", href: "/genai" },
           ],

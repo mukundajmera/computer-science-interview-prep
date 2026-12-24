@@ -118,6 +118,92 @@ export const LEARNING_PATHS_DATA: LearningPath[] = [
     ],
   },
   {
+    id: "mid",
+    title: "Mid-Level SDE (SDE II)",
+    subtitle: "Practical Design Patterns, LLD & HLD",
+    targetRole: "Mid-level engineers preparing for independent design interviews",
+    durationWeeks: 8,
+    description: "Strengthen core design skills with intermediate theory, reusable patterns, realistic low-level designs, and foundational high-level architecture.",
+    milestones: [
+      {
+        category: "1. Intermediate Theory",
+        items: [
+          {
+            id: "mid-th-concurrency-lld",
+            title: "Concurrency in Low-Level Design",
+            href: "/theory/system-design-fundamentals/concurrency-in-lld",
+            description: "Apply concurrency concepts to object-oriented designs and reason about synchronization boundaries.",
+            estimatedHours: 4,
+          },
+          {
+            id: "mid-th-solid",
+            title: "SOLID Principles",
+            href: "/theory/oop-principles/solid-principles",
+            description: "Use SOLID principles to keep evolving systems modular, testable, and maintainable.",
+            estimatedHours: 4,
+          },
+        ],
+      },
+      {
+        category: "2. Design Patterns",
+        items: [
+          {
+            id: "mid-pat-observer",
+            title: "Observer Pattern",
+            href: "/patterns/behavioral/observer",
+            description: "Model event-driven updates while keeping publishers and subscribers decoupled.",
+            estimatedHours: 3,
+          },
+          {
+            id: "mid-pat-decorator",
+            title: "Decorator Pattern",
+            href: "/patterns/structural/decorator",
+            description: "Extend behavior through composition without changing existing implementations.",
+            estimatedHours: 3,
+          },
+        ],
+      },
+      {
+        category: "3. Mid-Level LLD Projects",
+        items: [
+          {
+            id: "mid-lld-elevator",
+            title: "Elevator System",
+            href: "/lld/elevator-system",
+            description: "Design elevator state, request dispatch, and scheduling across multiple cars.",
+            estimatedHours: 6,
+          },
+          {
+            id: "mid-lld-food-delivery",
+            title: "Food Delivery System",
+            href: "/lld/food-delivery-system",
+            description: "Model order lifecycles, courier assignment, and extensible delivery pricing.",
+            estimatedHours: 6,
+          },
+        ],
+      },
+      {
+        category: "4. Mid-Level HLD Projects",
+        items: [
+          {
+            id: "mid-hld-url-shortener",
+            title: "URL Shortener",
+            href: "/hld/url-shortener",
+            description: "Design key generation, redirection, caching, and analytics for a URL shortening service.",
+            estimatedHours: 6,
+          },
+          {
+            id: "mid-hld-search-autocomplete",
+            title: "Search Autocomplete",
+            href: "/hld/search-autocomplete",
+            description: "Build a responsive autocomplete system with ranked suggestions and scalable query handling.",
+            estimatedHours: 6,
+          },
+        ],
+      },
+    ],
+  },
+  {
     id: "senior",
     title: "Senior SDE (SDE III)",
     subtitle: "High-Scale Distributed Systems, Consensus & Fault Tolerance",
