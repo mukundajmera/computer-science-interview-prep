@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { ArticleHeading } from "@/content/heading-anchors";
 
 /**
@@ -10,6 +10,7 @@ import type { ArticleHeading } from "@/content/heading-anchors";
  */
 export function Toc({ items }: { items: ArticleHeading[] }) {
   const [activeId, setActiveId] = useState<string | null>(null);
+  const asideRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     if (typeof IntersectionObserver === "undefined") return;
@@ -23,6 +24,19 @@ export function Toc({ items }: { items: ArticleHeading[] }) {
     });
     if (targets.length === 0) return;
 
+    const activateHeading = (id: string) => {
+      setActiveId(id);
+      const activeLink = Array.from(
+        asideRef.current?.querySelectorAll<HTMLAnchorElement>("a") ?? []
+      ).find((link) => link.getAttribute("href") === `#${id}`);
+      activeLink?.scrollIntoView({ block: "nearest" });
+    };
+    const activateLastHeadingAtBottom = () => {
+      if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 2) {
+        activateHeading(items[items.length - 1].id);
+      }
+    };
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -32,23 +46,36 @@ export function Toc({ items }: { items: ArticleHeading[] }) {
             visible.delete(entry.target.id);
           }
         });
-        const current = items.find((item) => visible.has(item.id));
-        if (current) setActiveId(current.id);
+        const current =
+          window.innerHeight + window.scrollY >= document.body.scrollHeight - 2
+            ? items[items.length - 1]
+            : items.find((item) => visible.has(item.id));
+        if (current) activateHeading(current.id);
       },
       // A heading counts as current once it sits in the top third of the
       // viewport, so the highlight moves before the heading leaves the screen.
       { rootMargin: "0px 0px -65% 0px", threshold: 0 }
     );
     targets.forEach((target) => observer.observe(target));
+    window.addEventListener("scroll", activateLastHeadingAtBottom);
+    window.addEventListener("resize", activateLastHeadingAtBottom);
+    activateLastHeadingAtBottom();
 
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", activateLastHeadingAtBottom);
+      window.removeEventListener("resize", activateLastHeadingAtBottom);
+    };
   }, [items]);
 
   if (items.length === 0) return null;
 
   return (
-    <aside className="hidden lg:block lg:w-44 lg:shrink-0 lg:self-start xl:w-56">
-      <div className="sticky top-16 max-h-[calc(100vh-5rem)] overflow-y-auto border-l border-border pl-4">
+    <aside
+      ref={asideRef}
+      className="hidden lg:block lg:w-44 lg:shrink-0 lg:self-stretch xl:w-56"
+    >
+      <div className="sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto border-l border-border pl-4">
         <nav aria-label="On this page">
           <p className="text-xs font-semibold uppercase tracking-wide text-muted">
             Contents
