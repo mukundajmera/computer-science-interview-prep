@@ -102,7 +102,7 @@ export function FlashcardCatalog({ decks }: { decks: FlashcardDeck[] }) {
                     <DifficultyBadge difficulty={deck.difficulty} />
                   </div>
                   {(dueMap[deck.id] ?? 0) > 0 && (
-                    <div className="text-sm text-blue-700 font-medium" aria-label={`${dueMap[deck.id]} cards due today`}>
+                    <div className="text-sm text-blue-700 dark:text-blue-400 font-medium" aria-label={`${dueMap[deck.id]} cards due today`}>
                       {dueMap[deck.id]} due today
                     </div>
                   )}

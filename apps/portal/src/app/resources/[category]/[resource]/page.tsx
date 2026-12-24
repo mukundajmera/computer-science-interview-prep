@@ -61,7 +61,7 @@ export default async function ResourceDetailPage({ params }: Props) {
   return (
     <div>
       <div className="mb-5">
-        <p className="text-sm font-medium text-blue-700">{entry.category}</p>
+        <p className="text-sm font-medium text-blue-700 dark:text-blue-400">{entry.category}</p>
         <h1 className="mt-1 text-2xl font-bold">{entry.title}</h1>
       </div>
       <MarkdownRenderer html={demoteHeadings(html)} />

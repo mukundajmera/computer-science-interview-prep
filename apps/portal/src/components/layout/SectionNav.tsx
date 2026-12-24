@@ -26,7 +26,7 @@ export function SectionNav({ sections }: SectionNavProps) {
             href={section.href}
             className={`flex min-h-11 items-center gap-2 rounded-lg px-3 py-2 text-sm transition-colors ${
               active
-                ? "bg-blue-50 font-semibold text-blue-700"
+                ? "bg-blue-50 font-semibold text-blue-700 dark:bg-blue-950 dark:text-blue-400"
                 : "text-muted hover:bg-surface hover:text-foreground"
             }`}
           >
