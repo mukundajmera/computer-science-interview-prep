@@ -74,9 +74,8 @@ async function importTypeScriptModule(relativePath) {
   return import(pathToFileURL(path.join(outputRoot, outputName)).href);
 }
 
-const { rewritePortalHref, rewriteResourceHref } = await importTypeScriptModule(
-  "../src/content/resource-links.ts"
-);
+const { repoPathToPortalRoute, rewritePortalHref, rewriteResourceHref } =
+  await importTypeScriptModule("../src/content/resource-links.ts");
 
 const source = "resources/study-plans/1-week-plan.md";
 const repositoryUrl = "https://github.com/mukundajmera/computer-science-interview-prep";
@@ -272,7 +271,7 @@ test("rewritePortalHref preserves GitHub-only practice assets as source links", 
       codingSource,
       codingRoute
     ),
-    `${repositoryUrl}/blob/main/flashcards/bfs-dfs.md`
+    "../../flashcards/bfs-dfs/"
   );
   assert.equal(
     rewritePortalHref(
@@ -282,6 +281,66 @@ test("rewritePortalHref preserves GitHub-only practice assets as source links", 
     ),
     "../../quizzes/bfs-dfs/"
   );
+});
+
+test("rewritePortalHref maps flashcards, quiz answers, and new portal route roots", () => {
+  const sourceDoc = "05-coding-problems/bfs-dfs/README.md";
+  const sourceRoute = "/coding/bfs-dfs";
+
+  assert.equal(
+    rewritePortalHref("../../flashcards/README.md", sourceDoc, sourceRoute),
+    "../../flashcards/"
+  );
+  assert.equal(
+    rewritePortalHref("../../flashcards/AGENTS.md", sourceDoc, sourceRoute),
+    `${repositoryUrl}/blob/main/flashcards/AGENTS.md`
+  );
+  assert.equal(
+    rewritePortalHref(
+      "../../quizzes/answers/bfs-dfs-answers.md",
+      sourceDoc,
+      sourceRoute
+    ),
+    "../../reveal/quiz-answer/bfs-dfs/"
+  );
+
+  assert.equal(rewritePortalHref("/flashcards", sourceDoc, sourceRoute), "../../flashcards/");
+  assert.equal(rewritePortalHref("/learning-paths", sourceDoc, sourceRoute), "../../learning-paths/");
+  assert.equal(
+    rewritePortalHref("/reveal/quiz-answer/bfs-dfs", sourceDoc, sourceRoute),
+    "../../reveal/quiz-answer/bfs-dfs/"
+  );
+  assert.equal(rewritePortalHref("/start", sourceDoc, sourceRoute), "../../start/");
+
+  globalThis.__MISSING_PORTAL_FILES__ = new Set([
+    "flashcards/missing-deck.md",
+    "quizzes/answers/no-answer-answers.md",
+    "quizzes/no-quiz-quiz.md",
+  ]);
+  try {
+    assert.equal(
+      rewritePortalHref("../../flashcards/missing-deck.md", sourceDoc, sourceRoute),
+      `${repositoryUrl}/blob/main/flashcards/missing-deck.md`
+    );
+    assert.equal(
+      rewritePortalHref(
+        "../../quizzes/answers/no-answer-answers.md",
+        sourceDoc,
+        sourceRoute
+      ),
+      `${repositoryUrl}/blob/main/quizzes/answers/no-answer-answers.md`
+    );
+    assert.equal(
+      rewritePortalHref(
+        "../../quizzes/answers/no-quiz-answers.md",
+        sourceDoc,
+        sourceRoute
+      ),
+      `${repositoryUrl}/blob/main/quizzes/answers/no-quiz-answers.md`
+    );
+  } finally {
+    delete globalThis.__MISSING_PORTAL_FILES__;
+  }
 });
 
 test("rewritePortalHref preserves non-routed coding support directories as source links", () => {
@@ -390,5 +449,102 @@ test("rewritePortalHref turns a link to a shown diagram into an in-page anchor, 
     assert.equal(rewritePortalHref("../../diagrams/agent_loop.mmd", doc, route, { diagramPaths: shown }), "#");
   } finally {
     delete globalThis.__BLOCKED_SOURCE_PATHS__;
+  }
+});
+
+test("repoPathToPortalRoute returns a route for every document rendered by a page loader", () => {
+  const solutionEntries = [
+    {
+      type: "lld",
+      slug: "parking-lot",
+      solutionPath: "solutions/lld-parking-lot.md",
+    },
+  ];
+  const renderedDocs = [
+    // Root docs
+    "README.md",
+    "CONCEPTS.md",
+    "QUICK-START.md",
+    // 00-theory
+    "00-theory/README.md",
+    "00-theory/system-design-fundamentals/README.md",
+    "00-theory/system-design-fundamentals/cap-theorem.md",
+    // 01-design-patterns
+    "01-design-patterns/README.md",
+    "01-design-patterns/creational/README.md",
+    "01-design-patterns/creational/builder/README.md",
+    "01-design-patterns/creational/builder/THEORY.md",
+    // 02-lld-projects
+    "02-lld-projects/README.md",
+    "02-lld-projects/parking-lot/PROBLEM.md",
+    "02-lld-projects/parking-lot/DESIGN.md",
+    "02-lld-projects/parking-lot/APPROACH.md",
+    "02-lld-projects/parking-lot/CODE-WALKTHROUGH.md",
+    "02-lld-projects/parking-lot/RUBRIC.md",
+    "02-lld-projects/parking-lot/PITFALLS.md",
+    "02-lld-projects/parking-lot/FOLLOW-UPS.md",
+    "02-lld-projects/parking-lot/STRONG-ANSWER.md",
+    // 03-hld-concepts
+    "03-hld-concepts/README.md",
+    "03-hld-concepts/cap-theorem/THEORY.md",
+    "03-hld-concepts/cap-theorem/INTERVIEW-QA.md",
+    // 04-hld-projects
+    "04-hld-projects/README.md",
+    "04-hld-projects/url-shortener/PROBLEM.md",
+    "04-hld-projects/url-shortener/DESIGN.md",
+    "04-hld-projects/url-shortener/APPROACH.md",
+    "04-hld-projects/url-shortener/RUBRIC.md",
+    "04-hld-projects/url-shortener/PITFALLS.md",
+    "04-hld-projects/url-shortener/FOLLOW-UPS.md",
+    "04-hld-projects/url-shortener/COMPARISON.md",
+    "04-hld-projects/url-shortener/STRONG-ANSWER.md",
+    // 05-coding-problems
+    "05-coding-problems/README.md",
+    "05-coding-problems/bfs-dfs/README.md",
+    "05-coding-problems/bfs-dfs/PROBLEMS.md",
+    // 06-genai-systems/00-concepts
+    "06-genai-systems/00-concepts/rag-fundamentals/README.md",
+    "06-genai-systems/00-concepts/rag-fundamentals/ADVANCED-RAG.md",
+    "06-genai-systems/00-concepts/rag-fundamentals/RAG-EVALUATION.md",
+    "06-genai-systems/00-concepts/rag-fundamentals/INTERVIEW-QA.md",
+    // 06-genai-systems/01-llm-lld-projects
+    "06-genai-systems/01-llm-lld-projects/prompt-registry/PROBLEM.md",
+    "06-genai-systems/01-llm-lld-projects/prompt-registry/DESIGN.md",
+    "06-genai-systems/01-llm-lld-projects/prompt-registry/APPROACH.md",
+    "06-genai-systems/01-llm-lld-projects/prompt-registry/CODE-WALKTHROUGH.md",
+    "06-genai-systems/01-llm-lld-projects/prompt-registry/RUBRIC.md",
+    "06-genai-systems/01-llm-lld-projects/prompt-registry/PITFALLS.md",
+    "06-genai-systems/01-llm-lld-projects/prompt-registry/FOLLOW-UPS.md",
+    // 06-genai-systems/02-llm-hld-projects
+    "06-genai-systems/02-llm-hld-projects/semantic-retrieval-platform/PROBLEM.md",
+    "06-genai-systems/02-llm-hld-projects/semantic-retrieval-platform/DESIGN.md",
+    "06-genai-systems/02-llm-hld-projects/semantic-retrieval-platform/APPROACH.md",
+    "06-genai-systems/02-llm-hld-projects/semantic-retrieval-platform/RUBRIC.md",
+    "06-genai-systems/02-llm-hld-projects/semantic-retrieval-platform/PITFALLS.md",
+    "06-genai-systems/02-llm-hld-projects/semantic-retrieval-platform/FOLLOW-UPS.md",
+    "06-genai-systems/02-llm-hld-projects/semantic-retrieval-platform/COMPARISON.md",
+    "06-genai-systems/02-llm-hld-projects/semantic-retrieval-platform/STRONG-ANSWER.md",
+    "06-genai-systems/02-llm-hld-projects/semantic-retrieval-platform/INTERVIEW-GUIDE.md",
+    "06-genai-systems/02-llm-hld-projects/semantic-retrieval-platform/INTERVIEW-QA.md",
+    // case-studies
+    "case-studies/README.md",
+    "case-studies/netflix-streaming.md",
+    // quizzes & answers
+    "quizzes/hld-concepts-quiz.md",
+    "quizzes/answers/hld-concepts-answers.md",
+    // flashcards
+    "flashcards/README.md",
+    "flashcards/bfs-dfs.md",
+    // resources
+    "resources/README.md",
+    "resources/study-plans/README.md",
+    "resources/study-plans/1-week-plan.md",
+    // solutions
+    "solutions/lld-parking-lot.md",
+  ];
+
+  for (const docPath of renderedDocs) {
+    const route = repoPathToPortalRoute(docPath, solutionEntries);
+    assert.notEqual(route, null, `Expected portal route for ${docPath}`);
   }
 });

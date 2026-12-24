@@ -28,15 +28,19 @@ const SOURCE_REPOSITORY_BRANCH = "main";
 const PORTAL_ROUTE_ROOTS = new Set([
   "case-studies",
   "coding",
+  "flashcards",
   "genai",
   "hld",
   "hld-concepts",
   "interview",
+  "learning-paths",
   "lld",
   "patterns",
   "progress",
   "quizzes",
   "resources",
+  "reveal",
+  "start",
   "theory",
 ]);
 const SOURCE_REPOSITORY_ROOTS = new Set([
@@ -68,15 +72,27 @@ const LLD_PROJECT_DOC_NAMES = [
   "RUBRIC",
   "PITFALLS",
   "FOLLOW-UPS",
+  "STRONG-ANSWER",
 ];
 const LLD_PROJECT_DOCS = new Set(LLD_PROJECT_DOC_NAMES);
 const HLD_PROJECT_DOCS = new Set([
   ...LLD_PROJECT_DOC_NAMES,
   "COMPARISON",
-  "STRONG-ANSWER",
 ]);
 const HLD_CONCEPT_DOCS = new Set(["README", "THEORY", "INTERVIEW-QA"]);
-const GENAI_PROJECT_DOCS = new Set(["README", "PROBLEM", "DESIGN", "APPROACH"]);
+const CODING_TOPIC_DOCS = new Set(["README", "PROBLEMS"]);
+const GENAI_CONCEPT_DOCS = new Set([
+  "README",
+  "ADVANCED-RAG",
+  "RAG-EVALUATION",
+  "INTERVIEW-QA",
+]);
+const GENAI_PROJECT_DOCS = new Set([
+  ...LLD_PROJECT_DOC_NAMES,
+  "COMPARISON",
+  "INTERVIEW-GUIDE",
+  "INTERVIEW-QA",
+]);
 const BLOCKED_PORTAL_LINK_HREF = "#";
 
 function splitHref(href: string): { pathname: string; suffix: string } {
@@ -200,9 +216,9 @@ function solutionRoute(
   return entry ? `/interview/${entry.type}/${entry.slug}` : null;
 }
 
-function repoPathToPortalRoute(
+export function repoPathToPortalRoute(
   repoPath: string,
-  solutionEntries: SolutionRouteEntry[]
+  solutionEntries: SolutionRouteEntry[] = []
 ): string | null {
   // A diagram file is never a page. Without this, the GenAI fallthrough below sent
   // `06-genai-systems/diagrams/*.mmd` links to the /genai index.
@@ -279,7 +295,7 @@ function repoPathToPortalRoute(
     if (segments.length === 2) {
       return isSectionDoc(second) ? "/coding" : `/coding/${second}`;
     }
-    if (segments.length === 3 && third === "README") {
+    if (segments.length === 3 && CODING_TOPIC_DOCS.has(third)) {
       return `/coding/${second}`;
     }
     return null;
@@ -290,7 +306,7 @@ function repoPathToPortalRoute(
     if (second === "00-concepts") {
       if (!third || isSectionDoc(third)) return "/genai";
       if (segments.length === 3) return `/genai/concepts/${third}`;
-      if (segments.length === 4 && fourth === "README") {
+      if (segments.length === 4 && GENAI_CONCEPT_DOCS.has(fourth)) {
         return `/genai/concepts/${third}`;
       }
       return null;
@@ -323,7 +339,19 @@ function repoPathToPortalRoute(
   }
 
   if (root === "quizzes") {
-    if (!second || second === "answers") return "/quizzes";
+    if (!second) return "/quizzes";
+    if (second === "answers") {
+      if (segments.length === 2) return "/quizzes";
+      if (segments.length === 3 && third.endsWith("-answers")) {
+        if (hasPathExtension(repoPath) && !/\.md$/i.test(repoPath)) return null;
+        const quizSlug = third.replace(/-answers$/i, "");
+        return fileExists(`quizzes/${quizSlug}-quiz.md`) &&
+          fileExists(`quizzes/answers/${quizSlug}-answers.md`)
+          ? `/reveal/quiz-answer/${quizSlug}`
+          : null;
+      }
+      return null;
+    }
     if (segments.length === 2) {
       const quizSlug = second.replace(/-(?:quiz|answers)$/i, "");
       return fileExists(`quizzes/${quizSlug}-quiz.md`)
@@ -347,6 +375,15 @@ function repoPathToPortalRoute(
   }
 
   if (root === "flashcards") {
+    if (segments.length === 1) return "/flashcards";
+    if (segments.length === 2) {
+      if (hasPathExtension(repoPath) && !/\.md$/i.test(repoPath)) return null;
+      if (second === "README") return "/flashcards";
+      if (second === "AGENTS") return null;
+      return fileExists(`flashcards/${second}.md`)
+        ? `/flashcards/${second}`
+        : null;
+    }
     return null;
   }
 
