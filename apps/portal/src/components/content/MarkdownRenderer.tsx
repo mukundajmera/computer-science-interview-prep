@@ -6,7 +6,7 @@ export function MarkdownRenderer({ html }: { html: string }) {
     <MermaidBlock>
       <article
         data-pagefind-body
-        className="prose prose-slate max-w-[70ch] prose-headings:scroll-mt-20 prose-a:text-blue-600 prose-code:rounded prose-code:bg-gray-100 prose-code:px-1 prose-code:py-0.5 prose-pre:bg-gray-900"
+        className="prose prose-slate max-w-[70ch] prose-headings:scroll-mt-20 prose-a:text-blue-600 prose-code:rounded prose-code:bg-gray-100 dark:prose-code:bg-gray-800 prose-code:px-1 prose-code:py-0.5 prose-pre:bg-gray-900"
         dangerouslySetInnerHTML={{ __html: html }}
       />
     </MermaidBlock>
