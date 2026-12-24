@@ -28,7 +28,7 @@ export default function TheoryPage() {
       />
 
       {Object.entries(grouped).map(([area, articles]) => (
-        <ContentSection key={area} title={slugToTitle(area)}>
+        <ContentSection key={area} title={slugToTitle(area)} titleHref={`/theory/${area}`}>
           <ContentList items={articles} columns="one" />
         </ContentSection>
       ))}

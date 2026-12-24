@@ -66,7 +66,7 @@ test("trackTitle labels each track so twin titles differ", () => {
   assert.equal(new Set(all).size, 5);
 });
 
-const HUBS = ["/lld", "/hld", "/hld-concepts", "/coding", "/case-studies", "/genai", "/interview", "/quizzes", "/resources", "/theory", "/patterns", "/progress"];
+const HUBS = ["/lld", "/hld", "/hld-concepts", "/coding", "/case-studies", "/genai", "/genai/concepts", "/genai/lld", "/genai/hld", "/interview", "/quizzes", "/resources", "/theory", "/patterns", "/progress"];
 test("every hub has its own title and description, and its page exports them", () => {
   const titles = new Set();
   const descs = new Set();

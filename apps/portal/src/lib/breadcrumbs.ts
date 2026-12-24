@@ -16,15 +16,6 @@ export interface Crumb {
  *   /reveal/solution/<type>/<slug>  -> Interview Mode / <Slug> / Solution
  * The quiz and session crumbs link only when that route is known.
  */
-/**
- * Middle crumbs with no route of their own, mapped to the page that lists them.
- * /genai/concepts/<slug> has no /genai/concepts index; the concepts are the
- * first list on /genai, so the crumb links there.
- */
-const CRUMB_ALIASES: Readonly<Record<string, string>> = {
-  "/genai/concepts": "/genai",
-};
-
 export function buildCrumbs(pathname: string, routeHrefs: readonly string[]): Crumb[] {
   const known = new Set(["/", ...routeHrefs]);
   const segments = pathname.split("/").filter(Boolean);
@@ -51,8 +42,7 @@ export function buildCrumbs(pathname: string, routeHrefs: readonly string[]): Cr
   return segments.map((seg, i) => {
     const own = "/" + segments.slice(0, i + 1).join("/");
     const isCurrent = i === segments.length - 1;
-    const alias = !isCurrent && !known.has(own) ? CRUMB_ALIASES[own] : undefined;
-    const href = alias && known.has(alias) ? alias : own;
+    const href = own;
     return {
       label: slugToTitle(seg),
       href,
