@@ -60,10 +60,17 @@ test("all shipped answer keys yield answers for their quiz questions", () => {
       const answer = answers[question.id]?.answer;
       assert.ok(answer, `${slug} question ${question.id} should have a parsed answer`);
       assert.ok(
+        answers[question.id]?.explanation?.trim(),
+        `${slug} question ${question.id} should have a non-empty explanation`
+      );
+      assert.ok(
         question.options.some((option) => option.letter === answer),
         `${slug} question ${question.id} answer ${answer} should be one of its options`
       );
       checked++;
+    }
+    if (slug === "ai-coding-interviews") {
+      assert.equal(answers[9]?.answer, "B", "ai-coding-interviews question 9 should use the answer key letter");
     }
   }
   assert.ok(checked > 0, "expected quiz questions with answer files");

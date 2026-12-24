@@ -108,6 +108,7 @@ export function parseAnswerKey(answerContent: string): Record<number, QuizAnswer
   let expText: string[] = [];
   let collecting = false; // see parseQuizFile: a non-question heading ends the explanation
   let tableHeaders: string[] = [];
+  let inExplanations = false;
 
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
@@ -139,7 +140,16 @@ export function parseAnswerKey(answerContent: string): Record<number, QuizAnswer
     }
 
     const qMatch1 = line.match(/^###\s+Question\s+(\d+)/i);
-    const qMatch2 = line.match(/^(\d+)[.\-)]\s*\*{0,2}([A-Z])\b/i);
+    const sec = line.match(/^##\s+(.*)/);
+    if (sec) inExplanations = /explanation/i.test(sec[1]);
+    const prose = inExplanations ? line.match(/^(\d+)\.\s+(.*)$/) : null;
+    if (prose && answers[parseInt(prose[1], 10)]?.answer && !/^\*{0,2}[A-Z](\*\*|[):]|\s+-|\s*$)/.test(prose[2])) {
+      answers[parseInt(prose[1], 10)].explanation = prose[2].trim();
+      currentQ = null; expText = [];
+      continue;
+    }
+    const qMatch2 = line.match(/^(\d+)[.\-)]\s*\*{0,2}([A-Z])(?=\*\*|[):]|\s+-|\s*$)/i);
+    const inline = line.match(/^\d+[.\-)]\s*\*\*[A-Z]\*\*\s*(?::|-\s*(?=Explanation:))\s*(?:Explanation:\s*)?(.+)$/);
 
     if (qMatch1) {
       if (currentQ) {
@@ -158,6 +168,7 @@ export function parseAnswerKey(answerContent: string): Record<number, QuizAnswer
       answers[currentQ] = { answer: qMatch2[2].toUpperCase(), explanation: '' };
       expText = [];
       collecting = true;
+      if (inline) expText.push(inline[1]);
       continue;
     }
 
