@@ -56,6 +56,32 @@ export function AppShell({
           <div className="mt-4 prose-table:block prose-table:overflow-x-auto sm:prose-pre:max-w-none prose-pre:max-w-[calc(100vw-2rem)]">
             {children}
           </div>
+          <footer className="mt-10 flex flex-wrap gap-x-5 gap-y-1 border-t border-border pt-3 text-sm text-muted">
+            <a
+              href="https://github.com/mukundajmera/computer-science-interview-prep/blob/main/LICENSE"
+              className="inline-flex min-h-11 items-center hover:text-foreground"
+            >
+              MIT License
+            </a>
+            <a
+              href="https://github.com/mukundajmera/computer-science-interview-prep"
+              className="inline-flex min-h-11 items-center hover:text-foreground"
+            >
+              Source
+            </a>
+            <a
+              href="https://github.com/mukundajmera/computer-science-interview-prep/issues"
+              className="inline-flex min-h-11 items-center hover:text-foreground"
+            >
+              Report a problem
+            </a>
+            <Link
+              href="/progress"
+              className="inline-flex min-h-11 items-center hover:text-foreground"
+            >
+              Progress is saved only in this browser.
+            </Link>
+          </footer>
           <style>{`
             .prose pre { overflow-x: auto; }
             @media (max-width: 640px) {
