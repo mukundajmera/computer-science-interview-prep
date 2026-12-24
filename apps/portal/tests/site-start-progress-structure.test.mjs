@@ -32,6 +32,26 @@ test("start page and study-track-selector source use no h4 directly under h2 sec
   assert.match(sel, /<h2 className="text-2xl/);
 });
 
+test("start study plans expose all eight plans by timeline, GenAI, and topic", () => {
+  const sel = read("../src/components/start/study-track-selector.tsx");
+  for (const plan of [
+    "1-week-plan",
+    "1-month-plan",
+    "60-day-plan",
+    "90-day-plan",
+    "genai-crash-track",
+    "genai-deep-dive",
+    "system-design-in-a-hurry",
+    "topic-based-plan",
+  ]) {
+    assert.ok(sel.includes(`/resources/study-plans/${plan}`), plan);
+  }
+  assert.match(sel, /title: "GenAI"/);
+  assert.match(sel, /title: "By topic"/);
+  assert.match(sel, /Prefer a level-based path\?/);
+  assert.match(sel, /href="\/learning-paths"/);
+});
+
 test("progress dashboard links to the separately tracked sections", () => {
   const src = read("../src/components/progress/ProgressDashboard.tsx");
   assert.match(src, /Tracked separately/);
