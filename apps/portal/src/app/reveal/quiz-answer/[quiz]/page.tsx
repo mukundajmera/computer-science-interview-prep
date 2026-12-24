@@ -20,7 +20,11 @@ export function generateStaticParams() {
 export function generateMetadata({ params }: Props): Metadata {
   const quiz = listQuizEntries().find((q) => q.slug === params.quiz);
   if (!quiz) return {};
-  return pageMetadata(`/reveal/quiz-answer/${params.quiz}`, quizAnswersMeta(quiz.title));
+  return pageMetadata(
+    `/reveal/quiz-answer/${params.quiz}`,
+    quizAnswersMeta(quiz.title),
+    { index: false, follow: true }
+  );
 }
 
 
@@ -39,7 +43,7 @@ export default async function StaticQuizAnswerRevealPage({ params }: Props) {
   return (
     <>
       <article data-reveal-content="">
-        <MarkdownRenderer html={html} />
+        <MarkdownRenderer html={html} searchable={false} />
       </article>
       <SiblingNav
         kind="answer"

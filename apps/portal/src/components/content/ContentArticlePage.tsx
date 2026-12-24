@@ -14,6 +14,7 @@ import { CodeTabs } from "@/components/content/CodeTabs";
 import type { CodeLanguage } from "@/content/code-files";
 import { Toc } from "@/components/content/Toc";
 import { MarkCompleteButton } from "@/components/progress/MarkCompleteButton";
+import { buildRegistry, getDraftHrefs } from "@/content/registry";
 
 interface ContentArticlePageProps {
   title: string;
@@ -21,6 +22,7 @@ interface ContentArticlePageProps {
   difficulty: Difficulty;
   contentId?: string;
   sections: MarkdownSection[];
+  searchable?: boolean;
   emptyText?: string;
   moreSections?: MarkdownSection[];
   moreTitle?: string;
@@ -35,7 +37,13 @@ interface ContentArticlePageProps {
  * (see `src/lib/article-metadata.ts`) — tags rendered here would be hoisted
  * next to the root layout defaults instead of replacing them.
  */
-function MarkdownSectionList({ sections }: { sections: MarkdownSection[] }) {
+function MarkdownSectionList({
+  sections,
+  searchable,
+}: {
+  sections: MarkdownSection[];
+  searchable: boolean;
+}) {
   return (
     <div className="space-y-8">
       {sections.map((section, index) => (
@@ -45,7 +53,7 @@ function MarkdownSectionList({ sections }: { sections: MarkdownSection[] }) {
               {section.label}
             </h2>
           ) : null}
-          <MarkdownRenderer html={section.html} />
+          <MarkdownRenderer html={section.html} searchable={searchable} />
         </section>
       ))}
     </div>
@@ -58,12 +66,31 @@ export function ContentArticlePage({
   difficulty,
   contentId,
   sections,
+  searchable = true,
   emptyText = "No documentation available yet.",
   moreSections = [],
   moreTitle = "More",
   codeFiles = [],
   diagrams = [],
 }: ContentArticlePageProps) {
+  const registry = buildRegistry();
+  const item = [
+    ...registry.theory,
+    ...registry.patterns,
+    ...registry.lldProjects,
+    ...registry.hldConcepts,
+    ...registry.hldProjects,
+    ...registry.genaiConcepts,
+    ...registry.genaiLLD,
+    ...registry.genaiHLD,
+    ...registry.codingTopics,
+    ...registry.caseStudies,
+  ].find((candidate) => candidate.id === contentId);
+  const articleSearchable =
+    searchable &&
+    (!item ||
+      (item.status !== "coming-soon" && !getDraftHrefs().has(item.href)));
+
   // One page-scoped pass: heading ids stay unique across every Markdown file the
   // article renders, and the contents list is built from the same ids.
   const outline = buildArticleOutline(sections, moreSections);
@@ -89,15 +116,20 @@ export function ContentArticlePage({
       <div className="mt-6 lg:flex lg:items-start lg:gap-6 xl:gap-10">
         <div className="min-w-0 flex-1">
           {outline.sections.length > 0 ? (
-            <MarkdownSectionList sections={outline.sections} />
+            <MarkdownSectionList
+              sections={outline.sections}
+              searchable={articleSearchable}
+            />
           ) : (
             <p className="text-gray-500 dark:text-gray-400">{emptyText}</p>
           )}
 
           {outline.moreSections.length > 0 ? (
             <div className="mt-10 border-t pt-8">
-              <h2 className="mb-6 text-xl font-bold text-gray-800 dark:text-gray-100">{moreTitle}</h2>
-              <MarkdownSectionList sections={outline.moreSections} />
+              <h2 className="mb-6 text-xl font-bold text-gray-800 dark:text-gray-100">
+                {moreTitle}
+              </h2>
+              <MarkdownSectionList sections={outline.moreSections} searchable={articleSearchable} />
             </div>
           ) : null}
 

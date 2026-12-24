@@ -39,6 +39,7 @@ export function buildSearchIndex(): SearchEntry[] {
     .filter((route) => route.source !== "reveal")
     // Drafts stay reachable by direct URL but out of search results
     .filter((route) => !draftHrefs.has(route.href))
+    .filter((route) => route.status !== "coming-soon")
     .map((route) => {
       const description =
         route.description ?? route.difficulty ?? route.status ?? "";

@@ -213,7 +213,7 @@ test("buildMetaDescription stays within the 160 character budget", () => {
 
 // --- source contracts ------------------------------------------------------
 
-test("sitemap.ts lists every route manifest entry", () => {
+test("sitemap.ts excludes reveal, draft and coming-soon route entries", () => {
   const source = readSource("src/app/sitemap.ts");
 
   assert.match(source, /import type \{ MetadataRoute \} from "next"/);
@@ -223,6 +223,10 @@ test("sitemap.ts lists every route manifest entry", () => {
   assert.match(source, /listQuizSlugs\(\)/);
   assert.match(source, /listResourceEntries\(\)/);
   assert.match(source, /listInterviewProblems\(\)/);
+  assert.match(source, /getDraftHrefs\(\)/);
+  assert.match(source, /route\.source !== "reveal"/);
+  assert.match(source, /!draftHrefs\.has\(route\.href\)/);
+  assert.match(source, /route\.status !== "coming-soon"/);
   assert.match(source, /publicPageUrl\(route\.href, siteUrl\)/);
   assert.match(source, /resolveSiteUrl\(\)/);
   assert.doesNotMatch(source, /mukundajmera|github\.io|localhost/, "no hard-coded host");
@@ -274,11 +278,9 @@ test("the article shell renders no head tags of its own", () => {
     /buildMetaDescription|publicPageUrl|resolveSiteUrl|site-config/,
     "the shell no longer computes metadata, so it must not import the config"
   );
-  assert.doesNotMatch(
-    source,
-    /buildRegistry/,
-    "the registry href lookup moved to the route files"
-  );
+  assert.match(source, /buildRegistry/);
+  assert.match(source, /getDraftHrefs/);
+  assert.match(source, /searchable = true/);
 });
 
 test("article metadata goes through the Next.js metadata API", () => {
@@ -294,6 +296,10 @@ test("article metadata goes through the Next.js metadata API", () => {
   assert.match(source, /type: "article"/);
   assert.match(source, /url: canonical/);
   assert.match(source, /twitter: \{/);
+  assert.match(source, /robots\?: Metadata\["robots"\]/);
+  assert.match(source, /href\.startsWith\("\/reveal\/"\)/);
+  assert.match(source, /item\?\.status === "coming-soon"/);
+  assert.match(source, /index: false, follow: true/);
   assert.match(
     source,
     /publicPageUrl\(href, resolveSiteUrl\(\)\)/,
@@ -310,6 +316,16 @@ test("article metadata goes through the Next.js metadata API", () => {
   );
   assert.doesNotMatch(source, /<meta\b|<link\b/, "no hand-rendered head tags");
   assert.doesNotMatch(source, /mukundajmera|github\.io|localhost/);
+});
+
+test("reveal routes explicitly opt out of indexing", () => {
+  for (const route of [
+    "src/app/reveal/quiz-answer/[quiz]/page.tsx",
+    "src/app/reveal/solution/[type]/[slug]/page.tsx",
+  ]) {
+    const source = readSource(route);
+    assert.match(source, /\{ index: false, follow: true \}/, route);
+  }
 });
 
 test("every article route exports generateMetadata for its registry item", () => {
@@ -476,15 +492,25 @@ test("article pages carry one canonical, description and og:title each", (t) => 
   for (const indexFile of sampled) {
     const html = fs.readFileSync(indexFile, "utf-8");
     const route = routePathOf(indexFile);
+    const robots = tagsWithAttribute(html, "meta", "name", "robots")[0];
     const canonical = tagsWithAttribute(html, "link", "rel", "canonical");
     const href = canonical[0]?.match(/href=(?:"|')?([^"'\s>]+)/)?.[1] ?? "";
 
-    if (canonical.length !== 1) {
-      failures.push(`${route}: ${canonical.length} canonical tags`);
-    } else if (href !== locByRoute.get(route)) {
-      failures.push(
-        `${route}: canonical ${href} is not the sitemap URL ${locByRoute.get(route)}`
-      );
+    if (/noindex/i.test(robots ?? "")) {
+      if (!/follow/i.test(robots ?? "")) {
+        failures.push(`${route}: noindex page is missing follow`);
+      }
+      if (locByRoute.has(route)) {
+        failures.push(`${route}: noindex page remains in the sitemap`);
+      }
+    } else {
+      if (canonical.length !== 1) {
+        failures.push(`${route}: ${canonical.length} canonical tags`);
+      } else if (href !== locByRoute.get(route)) {
+        failures.push(
+          `${route}: canonical ${href} is not the sitemap URL ${locByRoute.get(route)}`
+        );
+      }
     }
 
     for (const [label, count] of [

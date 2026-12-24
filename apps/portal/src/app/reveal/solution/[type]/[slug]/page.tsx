@@ -22,7 +22,11 @@ export function generateStaticParams() {
 export function generateMetadata({ params }: Props): Metadata {
   const problem = listInterviewProblems().find((p) => p.type === params.type && p.slug === params.slug);
   if (!problem) return {};
-  return pageMetadata(`/reveal/solution/${params.type}/${params.slug}`, solutionRevealMeta(problem.title, problem.type));
+  return pageMetadata(
+    `/reveal/solution/${params.type}/${params.slug}`,
+    solutionRevealMeta(problem.title, problem.type),
+    { index: false, follow: true }
+  );
 }
 
 
@@ -47,7 +51,7 @@ export default async function StaticSolutionRevealPage({ params }: Props) {
   return (
     <>
       <article data-reveal-content="">
-        <MarkdownRenderer html={html} />
+        <MarkdownRenderer html={html} searchable={false} />
       </article>
       <SiblingNav
         kind="solution"
