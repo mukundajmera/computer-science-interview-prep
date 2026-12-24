@@ -137,7 +137,12 @@ function mount(count) {
     nextDisabled: () => this_button("Next →").props.disabled,
     button: (label) => find((n) => n.type === "button" && text(n).trim() === label),
     click(label) { this.button(label).props.onClick({ stopPropagation() {} }); render(); },
-    key(code) { listeners.slice().forEach((fn) => fn({ code, preventDefault() {} })); render(); },
+    key(code, eventInit = {}) {
+      let prevented = false;
+      listeners.slice().forEach((fn) => fn({ code, preventDefault() { prevented = true; }, ...eventInit }));
+      render();
+      return { prevented };
+    },
   };
 }
 
