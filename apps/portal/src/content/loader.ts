@@ -7,6 +7,8 @@ import type { Options as KatexOptions } from "rehype-katex";
 import rehypePrettyCode from "rehype-pretty-code";
 import rehypeSanitize, { defaultSchema } from "rehype-sanitize";
 import type { Options as SanitizeSchema } from "rehype-sanitize";
+import githubLight from "shiki/themes/github-light.mjs";
+import githubDark from "shiki/themes/github-dark.mjs";
 import { unified } from "unified";
 import type { Element, Properties, Root, RootContent } from "hast";
 import type { Plugin } from "unified";
@@ -102,9 +104,27 @@ export function listMarkdownFiles(
     .sort();
 }
 
+function withTokenColor(
+  theme: typeof githubLight,
+  scope: string,
+  originalColor: string,
+  accessibleColor: string
+) {
+  return {
+    ...theme,
+    tokenColors: (theme.tokenColors ?? []).map((token) =>
+      token.scope?.includes(scope) && token.settings.foreground === originalColor
+        ? { ...token, settings: { ...token.settings, foreground: accessibleColor } }
+        : token
+    ),
+  };
+}
+
 const HIGHLIGHT_THEMES = {
-  light: "github-light",
-  dark: "github-dark",
+  // Keep GitHub's palettes; only repair the orange variable and muted comment
+  // colors that fall below 4.5:1 on their respective editor backgrounds.
+  light: withTokenColor(githubLight, "variable", "#e36209", "#b54708"),
+  dark: withTokenColor(githubDark, "comment", "#6a737d", "#959da5"),
 } as const;
 
 const HIGHLIGHT_SANITIZE_SCHEMA: SanitizeSchema = {

@@ -43,6 +43,37 @@ async function importLoaderModule() {
 
 const { renderMarkdown } = await importLoaderModule();
 
+function relativeLuminance(hex) {
+  const channels = hex.length === 4
+    ? [...hex.slice(1)].map((channel) => Number.parseInt(channel + channel, 16))
+    : hex.slice(1).match(/../g).map((channel) => Number.parseInt(channel, 16));
+  const [red, green, blue] = channels.map((channel) => {
+    const value = channel / 255;
+    return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
+}
+
+function contrastRatio(foreground, background) {
+  const values = [relativeLuminance(foreground), relativeLuminance(background)].sort((a, b) => b - a);
+  return (values[0] + 0.05) / (values[1] + 0.05);
+}
+
+test("adjusted Shiki token colors meet WCAG AA on their code backgrounds", () => {
+  const loaderPath = fileURLToPath(new URL("../src/content/loader.ts", import.meta.url));
+  const loader = fs.readFileSync(loaderPath, "utf-8");
+  const chosenColors = [
+    { color: "#b54708", background: "#fff", scope: '"variable", "#e36209", "#b54708"' },
+    { color: "#959da5", background: "#24292e", scope: '"comment", "#6a737d", "#959da5"' },
+  ];
+
+  for (const { color, background, scope } of chosenColors) {
+    assert.ok(loader.includes(scope), `loader applies ${color} to the intended token scope`);
+    assert.ok(contrastRatio(color, background) >= 4.5, `${color} on ${background} is below 4.5:1`);
+  }
+
+});
+
 test("Java and Python fenced blocks receive dual-theme token spans", async () => {
   const md = [
     "```java",
