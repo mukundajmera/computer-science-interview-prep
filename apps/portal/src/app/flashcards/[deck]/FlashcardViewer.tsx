@@ -138,6 +138,9 @@ export function FlashcardViewer({ deckId, cards: initialCards }: FlashcardViewer
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
+      const el = e.target as { closest?: (s: string) => unknown } | null | undefined;
+      if (el?.closest?.('input, textarea, select, button, a, [contenteditable="true"], [role="dialog"]')) return;
       if (e.code === "Space") {
         e.preventDefault();
         handleFlip();

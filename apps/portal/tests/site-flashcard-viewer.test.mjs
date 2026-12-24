@@ -86,3 +86,41 @@ test("the card shown follows the counter through the whole deck and Next is disa
   }
   assert.equal(v.card(), "F1");
 });
+
+test("Space on the card page prevents default and flips the card", () => {
+  const v = mount(2);
+  assert.equal(v.isFlipped(), false);
+  const res = v.key("Space", { target: { closest: () => null } });
+  assert.equal(res.prevented, true);
+  assert.equal(v.isFlipped(), true);
+  v.key("Space");
+  assert.equal(v.isFlipped(), false);
+});
+
+test("keyboard shortcuts do not capture Space or arrows when target is an input or dialog", () => {
+  const v = mount(3);
+  const inputTarget = { closest: (sel) => (sel.includes("input") ? {} : null) };
+  const dialogTarget = { closest: (sel) => (sel.includes('[role="dialog"]') ? {} : null) };
+
+  const spaceInInput = v.key("Space", { target: inputTarget });
+  assert.equal(spaceInInput.prevented, false);
+  assert.equal(v.isFlipped(), false);
+
+  const spaceInDialog = v.key("Space", { target: dialogTarget });
+  assert.equal(spaceInDialog.prevented, false);
+  assert.equal(v.isFlipped(), false);
+
+  v.key("ArrowRight", { target: inputTarget });
+  assert.equal(v.counter(), "1 / 3");
+});
+
+test("keyboard shortcuts ignore modified or already defaultPrevented key events", () => {
+  const v = mount(3);
+  assert.equal(v.key("Space", { metaKey: true }).prevented, false);
+  assert.equal(v.key("Space", { ctrlKey: true }).prevented, false);
+  assert.equal(v.key("Space", { altKey: true }).prevented, false);
+  assert.equal(v.key("Space", { defaultPrevented: true }).prevented, false);
+  assert.equal(v.isFlipped(), false);
+  v.key("ArrowRight", { ctrlKey: true });
+  assert.equal(v.counter(), "1 / 3");
+});
