@@ -7,6 +7,7 @@ import {
 } from "@/content/source-provenance";
 import { fileExists } from "@/content/loader";
 import { diagramId } from "@/content/diagram-paths";
+import { slugifyHeading } from "@/content/heading-anchors";
 
 interface SolutionRouteEntry {
   type: string;
@@ -402,6 +403,24 @@ function toRelativePortalHref(currentRoute: string, targetRoute: string): string
   return relative === "" ? "./" : `${relative}/`;
 }
 
+function rewriteHeadingFragment(href: string): string {
+  const hashIndex = href.indexOf("#");
+  if (hashIndex === -1) return href;
+
+  const fragment = href.slice(hashIndex + 1);
+  let decodedFragment = fragment;
+  try {
+    decodedFragment = decodeURIComponent(fragment);
+  } catch {
+    // Keep malformed authored fragments intact enough to produce a stable slug.
+  }
+  const normalized = slugifyHeading(decodedFragment.replace(/-+/g, " "));
+  // GitHub drops the dot in numeric section labels (2.1 -> 21), while the
+  // existing portal id preserves it as a word boundary (2-1).
+  const portalFragment = normalized.replace(/^(\d)(\d)-/, "$1-$2-");
+  return `${href.slice(0, hashIndex + 1)}${portalFragment}`;
+}
+
 export function rewriteResourceHref(
   href: string,
   sourceMarkdownFile: string,
@@ -421,7 +440,9 @@ export function rewritePortalHref(
   currentRoute: string,
   options: ResourceHrefOptions = {}
 ): string {
-  if (!href || EXTERNAL_OR_SPECIAL_HREF.test(href)) return href;
+  if (!href) return href;
+  if (href.startsWith("#")) return rewriteHeadingFragment(href);
+  if (EXTERNAL_OR_SPECIAL_HREF.test(href)) return href;
 
   const { pathname, suffix } = splitHref(href);
   if (!pathname) return href;
@@ -430,7 +451,9 @@ export function rewritePortalHref(
 
   if (isPortalRoutePathname(pathname)) {
     if (isBlockedPortalRoutePath(pathname)) return BLOCKED_PORTAL_LINK_HREF;
-    return `${toRelativePortalHref(currentRoute, pathname)}${suffix}`;
+    return rewriteHeadingFragment(
+      `${toRelativePortalHref(currentRoute, pathname)}${suffix}`
+    );
   }
 
   const repoPath = normalizeRepoPath(sourceMarkdownFile, pathname);
@@ -452,7 +475,7 @@ export function rewritePortalHref(
   return `${toRelativePortalHref(
     currentRoute,
     targetRoute
-  )}${suffix}`;
+  )}${rewriteHeadingFragment(suffix)}`;
 }
 
 export function createPortalHrefRewriter(
