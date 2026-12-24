@@ -126,6 +126,7 @@ With option A, Access can identify the signed-in email, and a small Worker plus 
 | D4 | Do you want a login area at all, and what would go in it? | Not yet. Public site first; add Access only when you have private material |
 | D5 | Add visitor analytics? | No analytics by default; revisit if you want reach numbers |
 | D6 | Create a Cloudflare account (needed only for D1/D4 path) | Later |
+| D7 | WG-051: How should search engines discover the project-site sitemap when its `robots.txt` is below the origin root? | **Chosen:** submit the site's `sitemap.xml` URL (under the project path) in Google Search Console. Do not add a `robots.txt` to the separate user-site repository for this gap. The owner still needs to submit the sitemap. |
 
 Nothing in this plan changes any hosting account. Account steps are written as owner steps in the runbook task.
 
