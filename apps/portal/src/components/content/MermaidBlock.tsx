@@ -22,6 +22,37 @@ interface DiagramItem {
 
 let nextDiagramId = 0;
 
+const DARK_FILL_TEXT_COLOR = ",color:#111827";
+const STYLE_OR_CLASSDEF_LINE = /^\s*(?:style|classDef)\b/;
+const FILL_PROPERTY = /(?:^|[\s,;])fill\s*:/i;
+const COLOR_PROPERTY = /(?:^|[\s,;])color\s*:/i;
+
+/**
+ * Adds dark text (`color:#111827`) to `style`/`classDef` lines that specify
+ * `fill:` without `color:` when rendering in dark mode, so pastel node fills
+ * remain readable against the dark theme's default light text.
+ */
+export function prepareMermaidSource(
+  source: string,
+  theme: MermaidTheme
+): string {
+  if (theme !== "dark") return source;
+
+  return source
+    .split("\n")
+    .map((line) => {
+      if (
+        !STYLE_OR_CLASSDEF_LINE.test(line) ||
+        !FILL_PROPERTY.test(line) ||
+        COLOR_PROPERTY.test(line)
+      ) {
+        return line;
+      }
+      return line.replace(/(\s*;?\s*)$/, `${DARK_FILL_TEXT_COLOR}$1`);
+    })
+    .join("\n");
+}
+
 function buildFallbackPre(source: string): HTMLPreElement {
   const pre = document.createElement("pre");
   const code = document.createElement("code");
@@ -124,7 +155,11 @@ export function MermaidBlock({ children }: { children: ReactNode }) {
           for (const item of items) {
             if (cancelled) return;
             const id = `mermaid-diagram-${++nextDiagramId}`;
-            const result = await renderMermaidSource(mermaid, id, item.source);
+            const result = await renderMermaidSource(
+              mermaid,
+              id,
+              prepareMermaidSource(item.source, theme)
+            );
             if (cancelled) return;
 
             if (!result.ok) {
