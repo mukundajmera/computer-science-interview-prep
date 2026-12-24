@@ -33,6 +33,20 @@ async function importInterviewsModule() {
         difficulty: "intermediate",
         solutionPath: "solutions/coding-legacy.md",
       },
+      {
+        slug: "url-shortener",
+        title: "URL Shortener",
+        type: "hld",
+        difficulty: "advanced",
+        solutionPath: "solutions/hld-url-shortener.md",
+      },
+      {
+        slug: "text-to-sql-assistant",
+        title: "Text to SQL Assistant",
+        type: "genai-hld",
+        difficulty: "advanced",
+        solutionPath: "solutions/genai-hld-text-to-sql-assistant.md",
+      },
     ];\n`
   );
   fs.writeFileSync(
@@ -84,7 +98,26 @@ async function importInterviewsModule() {
     .replace(
       /from ["']@\/content\/source-provenance["']/g,
       'from "./source-provenance.mjs"'
+    )
+    .replace(
+      /from ["']@\/content\/unit-levels["']/g,
+      'from "./unit-levels.mjs"'
     );
+  fs.writeFileSync(
+    path.join(outputRoot, "unit-levels.mjs"),
+    ts.transpileModule(
+      fs.readFileSync(
+        fileURLToPath(new URL("../src/content/unit-levels.ts", import.meta.url)),
+        "utf-8"
+      ),
+      {
+        compilerOptions: {
+          module: ts.ModuleKind.ES2022,
+          target: ts.ScriptTarget.ES2022,
+        },
+      }
+    ).outputText
+  );
   fs.writeFileSync(
     path.join(outputRoot, "slug-title.mjs"),
     ts.transpileModule(fs.readFileSync(fileURLToPath(new URL("../src/lib/slug-title.ts", import.meta.url)), "utf-8"), {
@@ -93,7 +126,11 @@ async function importInterviewsModule() {
   );
   const outputPath = path.join(outputRoot, "interviews.mjs");
   fs.writeFileSync(outputPath, outputSource);
-  return import(pathToFileURL(outputPath).href);
+  const interviews = await import(pathToFileURL(outputPath).href);
+  const unitLevels = await import(
+    pathToFileURL(path.join(outputRoot, "unit-levels.mjs")).href
+  );
+  return { ...interviews, unitLevels };
 }
 
 test("Interview Mode discovers coding packs from solution markdown", async () => {
@@ -189,6 +226,8 @@ test("Interview Mode discovers coding packs from solution markdown", async () =>
       "heap-priority-queue-pack",
       "trie-pack",
       "union-find-pack",
+      "url-shortener",
+      "text-to-sql-assistant",
     ]
   );
 
@@ -197,4 +236,23 @@ test("Interview Mode discovers coding packs from solution markdown", async () =>
     false
   );
   delete globalThis.__BLOCKED_INTERVIEW_SOURCES__;
+});
+
+test("Interview Mode uses the hub level for LLD, HLD, and GenAI HLD problems", async () => {
+  const { listInterviewProblems, unitLevels } = await importInterviewsModule();
+  const { lessonLevel, projectLevel } = unitLevels;
+
+  const expectedLevel = (problem) => {
+    if (problem.type === "lld") return projectLevel("lld", problem.slug);
+    if (problem.type === "hld") return projectLevel("hld", problem.slug);
+    return lessonLevel("genai-hld", problem.slug);
+  };
+  const problems = listInterviewProblems().filter((problem) =>
+    ["lld", "hld", "genai-hld"].includes(problem.type)
+  );
+
+  assert.ok(problems.length > 0);
+  for (const problem of problems) {
+    assert.equal(problem.difficulty, expectedLevel(problem), problem.slug);
+  }
 });
