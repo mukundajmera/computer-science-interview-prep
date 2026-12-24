@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { StructuredQuiz } from "@/content/quiz-parser";
-import { loadQuizAttempts } from "@/app/quizzes/quiz-results";
+import { bandForScore, loadQuizAttempts } from "@/app/quizzes/quiz-results";
 
 interface Props {
   quiz: StructuredQuiz;
@@ -72,18 +72,9 @@ export function QuizRunner({ quiz }: Props) {
   };
 
   const currentAttempt = submitted ? attempts[attempts.length - 1] : null;
-  
-  let band = quiz.bands[quiz.bands.length - 1]; // Default to lowest
-  if (currentAttempt) {
-      const percentage = (currentAttempt.score / currentAttempt.total) * 100;
-      for (const b of quiz.bands) {
-          const [min, max] = b.percentage.replace('%', '').split('-').map(Number);
-          if (percentage >= min && percentage <= max) {
-              band = b;
-              break;
-          }
-      }
-  }
+  const band = currentAttempt
+    ? bandForScore(quiz.bands, currentAttempt.score, currentAttempt.total)
+    : null;
 
   return (
     <div className="max-w-3xl mx-auto py-8">
@@ -103,10 +94,12 @@ export function QuizRunner({ quiz }: Props) {
           <h2 className="text-2xl font-bold text-blue-900 mb-2 dark:text-blue-100">
             Score: {currentAttempt.score} / {currentAttempt.total} ({Math.round((currentAttempt.score / currentAttempt.total) * 100)}%)
           </h2>
-          <div className="mb-4">
-            <span className="inline-block bg-blue-200 text-blue-800 px-3 py-1 rounded-full font-semibold mr-2 dark:bg-blue-900 dark:text-blue-200">{band.assessment}</span>
-            <span className="text-blue-700 dark:text-blue-300">{band.recommendation}</span>
-          </div>
+          {band && (
+            <div className="mb-4">
+              <span className="inline-block bg-blue-200 text-blue-800 px-3 py-1 rounded-full font-semibold mr-2 dark:bg-blue-900 dark:text-blue-200">{band.assessment}</span>
+              <span className="text-blue-700 dark:text-blue-300">{band.recommendation}</span>
+            </div>
+          )}
           
           <h3 className="font-semibold mb-2">Section Breakdown:</h3>
           <ul className="text-sm space-y-1 mb-4">
