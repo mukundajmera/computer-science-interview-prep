@@ -25,12 +25,22 @@ function currentStorage(): ProgressStorage | null {
   }
 }
 
+const PROGRESS_CHANGED_EVENT = "sdp-progress-changed";
+
+function notifyProgressChanged() {
+  if (typeof window === "undefined") return;
+  queueMicrotask(() => {
+    window.dispatchEvent(new CustomEvent(PROGRESS_CHANGED_EVENT));
+  });
+}
+
 function loadProgress(knownIds?: readonly string[]): ProgressState {
   return readProgressFromStorage(currentStorage(), { knownIds });
 }
 
 function saveProgress(state: ProgressState) {
   writeProgressToStorage(currentStorage(), state);
+  notifyProgressChanged();
 }
 
 export function useProgress(knownIds?: readonly string[]) {
@@ -50,7 +60,11 @@ export function useProgress(knownIds?: readonly string[]) {
       }
     };
     window.addEventListener("storage", handleStorage);
-    return () => window.removeEventListener("storage", handleStorage);
+    window.addEventListener(PROGRESS_CHANGED_EVENT, loadAndSet);
+    return () => {
+      window.removeEventListener("storage", handleStorage);
+      window.removeEventListener(PROGRESS_CHANGED_EVENT, loadAndSet);
+    };
   }, [loadAndSet]);
 
   const isCompleted = useCallback((id: string) => !!progress.completed[id], [progress]);
@@ -103,7 +117,10 @@ export function useProgress(knownIds?: readonly string[]) {
         storage,
         ...normalizeOptions,
       });
-      if (result.ok) setProgress(result.state);
+      if (result.ok) {
+        setProgress(result.state);
+        notifyProgressChanged();
+      }
       return result;
     },
     [normalizeOptions, progress]
