@@ -34,6 +34,24 @@ const toneClasses: Record<RevealTone, {
   },
 };
 
+export function rewriteRevealLinks(
+  container: Pick<Element, "querySelectorAll">,
+  revealHref: string,
+  pageHref: string
+): void {
+  const base = new URL(revealHref, pageHref);
+  if (!base.pathname.endsWith("/")) {
+    base.pathname += "/";
+  }
+  container.querySelectorAll("a[href]").forEach((a) => {
+    const href = a.getAttribute("href") ?? "";
+    if (href.startsWith(".")) {
+      const url = new URL(href, base);
+      a.setAttribute("href", url.pathname + url.search + url.hash);
+    }
+  });
+}
+
 export function RevealPanel({
   title,
   description,
@@ -68,6 +86,7 @@ export function RevealPanel({
         const revealContent = document.querySelector("[data-reveal-content]");
         if (!revealContent) throw new Error("Reveal content was not found");
 
+        rewriteRevealLinks(revealContent, revealHref, window.location.href);
         setHtml(revealContent.innerHTML);
       } catch {
         setError("Unable to load the reveal content.");
