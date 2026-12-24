@@ -103,6 +103,6 @@ test("export: hub pages carry the new links", (t) => {
   assert.ok(fs.existsSync(path.join(outDir, g.slice(BASE.length), "index.html")), "genai first lesson resolves");
   const concept = page(g.slice(BASE.length));
   const crumb = concept.match(/<nav[^>]*aria-label="Breadcrumb"[\s\S]*?<\/nav>/);
-  assert.ok(crumb && /href="[^"]*\/genai\/"[^>]*>Concepts</.test(crumb[0]), "concepts crumb links to /genai");
+  assert.ok(crumb && /href="[^"]*\/genai\/concepts\/"[^>]*>Concepts</.test(crumb[0]), "concepts crumb links to /genai/concepts");
 });
 import "./require-export.mjs";
