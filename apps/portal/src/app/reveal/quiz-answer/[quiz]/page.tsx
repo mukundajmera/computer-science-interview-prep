@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { MarkdownRenderer } from "@/components/content/MarkdownRenderer";
+import { buildArticleOutline } from "@/content/heading-anchors";
 import { listQuizAnswerSlugs, listQuizEntries } from "@/content/quizzes";
 import { quizAnswerNav } from "@/content/reveal-nav";
 import { SiblingNav } from "@/components/content/SiblingNav";
@@ -38,12 +39,13 @@ export default async function StaticQuizAnswerRevealPage({ params }: Props) {
   );
   if (!html) notFound();
 
+  const outline = buildArticleOutline([{ html }], [], { demote: false });
   const nav = quizAnswerNav(listQuizEntries(), params.quiz);
 
   return (
     <>
       <article data-reveal-content="">
-        <MarkdownRenderer html={html} searchable={false} />
+        <MarkdownRenderer html={outline.sections[0]?.html ?? html} searchable={false} />
       </article>
       <SiblingNav
         kind="answer"

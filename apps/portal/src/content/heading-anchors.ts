@@ -26,6 +26,15 @@ export interface ArticleSection {
   html: string;
 }
 
+/** Options for {@link buildArticleOutline}. */
+export interface ArticleOutlineOptions {
+  /**
+   * Demote Markdown headings one level (`h1` to `h2`, `h6` stays `h6`) when the
+   * enclosing page prints its own `h1`. Defaults to `true`.
+   */
+  demote?: boolean;
+}
+
 /** Sections with anchors applied, plus the headings collected across them. */
 export interface ArticleOutline {
   sections: ArticleSection[];
@@ -159,7 +168,8 @@ export function wrapWideTables(html: string): string {
 function annotateSections(
   sections: readonly ArticleSection[],
   used: Record<string, boolean>,
-  headings: ArticleHeading[]
+  headings: ArticleHeading[],
+  demote: boolean
 ): ArticleSection[] {
   return sections.map((section) => {
     const html = section.html.replace(
@@ -174,9 +184,10 @@ function annotateSections(
         if (/(?:^|\s)id=/.test(attributes)) {
           return match;
         }
-        // The page prints its own title as the only h1, so Markdown headings sit
-        // one level lower (a "#" title becomes h2, "##" becomes h3, h6 stays h6).
-        const level = Math.min(Number(levelText) + 1, 6);
+        // When the page prints its own h1, Markdown headings sit one level
+        // lower (a "#" title becomes h2, "##" becomes h3, h6 stays h6).
+        const rawLevel = Number(levelText);
+        const level = demote ? Math.min(rawLevel + 1, 6) : rawLevel;
         const text = headingPlainText(innerHtml);
         const id = uniqueHeadingId(text, used);
         headings.push({ id, text, level });
@@ -201,13 +212,15 @@ function annotateSections(
  */
 export function buildArticleOutline(
   sections: readonly ArticleSection[],
-  moreSections: readonly ArticleSection[] = []
+  moreSections: readonly ArticleSection[] = [],
+  options: ArticleOutlineOptions = {}
 ): ArticleOutline {
+  const demote = options.demote ?? true;
   const used: Record<string, boolean> = {};
   const headings: ArticleHeading[] = [];
   return {
-    sections: annotateSections(sections, used, headings),
-    moreSections: annotateSections(moreSections, used, headings),
+    sections: annotateSections(sections, used, headings, demote),
+    moreSections: annotateSections(moreSections, used, headings, demote),
     headings,
   };
 }

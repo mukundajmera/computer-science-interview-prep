@@ -140,7 +140,7 @@ test("article wrapper conditionally carries data-pagefind-body and layout stops 
     "src/app/reveal/solution/[type]/[slug]/page.tsx",
   ]) {
     const revealPage = readSource(route);
-    assert.match(revealPage, /<MarkdownRenderer html=\{html\} searchable=\{false\} \/>/);
+    assert.match(revealPage, /<MarkdownRenderer html=\{[^}]*\} searchable=\{false\} \/>/);
     assert.match(revealPage, /<article data-reveal-content="">/);
   }
 
