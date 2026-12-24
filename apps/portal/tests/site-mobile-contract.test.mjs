@@ -139,6 +139,28 @@ test("AppShell clips horizontal overflow on main and MobileNav exposes utility r
   assert.match(mobileNav, /href="\/resources"/);
 });
 
+test("AppShell footer provides source, licence, feedback, and browser-only progress links", () => {
+  const appShell = readSource("../src/components/layout/AppShell.tsx");
+  const footer = appShell.match(/<footer\b[\s\S]*?<\/footer>/)?.[0];
+  assert.ok(footer, "Expected a footer inside the main content");
+  assert.match(appShell, /<main[\s\S]*?\{children\}[\s\S]*?<footer/);
+  assert.match(footer, /href="https:\/\/github\.com\/mukundajmera\/computer-science-interview-prep\/blob\/main\/LICENSE"/);
+  assert.match(footer, /href="https:\/\/github\.com\/mukundajmera\/computer-science-interview-prep"/);
+  assert.match(footer, /href="https:\/\/github\.com\/mukundajmera\/computer-science-interview-prep\/issues"/);
+  assert.match(footer, /href="\/progress"/);
+  assert.match(footer, /MIT License/);
+  assert.match(footer, /Report a problem/);
+  assert.match(footer, /Progress is saved only in this browser\./);
+
+  const links = extractJsxOpeningTags(footer, ["Link", "a"]);
+  assert.equal(links.length, 4, "Expected all four footer links");
+  for (const link of links) {
+    assert.match(link, /\binline-flex\b/);
+    assert.match(link, /\bmin-h-11\b/);
+    assert.match(link, /\bitems-center\b/);
+  }
+});
+
 test("globals.css prevents horizontal page overflow and wraps tables and pre in scroll containers", () => {
   const css = readSource("../src/app/globals.css");
 
