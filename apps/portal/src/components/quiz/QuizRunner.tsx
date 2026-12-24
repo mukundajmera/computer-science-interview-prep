@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { StructuredQuiz } from "@/content/quiz-parser";
+import { loadQuizAttempts } from "@/app/quizzes/quiz-results";
 
 interface Props {
   quiz: StructuredQuiz;
@@ -22,14 +23,10 @@ export function QuizRunner({ quiz }: Props) {
   const [showMissedOnly, setShowMissedOnly] = useState(false);
 
   useEffect(() => {
-    const stored = localStorage.getItem(`quiz-progress-${quiz.slug}`);
-    if (stored) {
-      try {
-        setAttempts(JSON.parse(stored));
-      } catch {
-        // ignore JSON parse error
-      }
-    }
+    const loaded = loadQuizAttempts(quiz.slug).filter(
+      (attempt): attempt is Attempt => Array.isArray(attempt.missed)
+    );
+    setAttempts(loaded);
   }, [quiz.slug]);
 
   const handleSelect = (qId: number, letter: string) => {

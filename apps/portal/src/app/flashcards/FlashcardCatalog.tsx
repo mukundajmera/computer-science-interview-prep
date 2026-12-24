@@ -6,6 +6,7 @@ import { FlashcardDeck } from "@/content/flashcards";
 import { DifficultyBadge } from "@/components/content/DifficultyBadge";
 import { isDue, type CardReviewState } from "@/lib/spaced-repetition";
 import { parseProgressState, STORAGE_KEY } from "@/lib/progress-schema";
+import { readRecord } from "@/lib/safe-storage";
 
 /** Due count for a deck: never-reviewed cards plus reviews due now */
 function dueCountForDeck(deckId: string, cardCount: number, cards: Record<string, CardReviewState>, now: Date): number {
@@ -29,14 +30,11 @@ export function FlashcardCatalog({ decks }: { decks: FlashcardDeck[] }) {
   useEffect(() => {
     const newProgressMap: Record<string, number> = {};
     for (const deck of decks) {
-      try {
-        const data = localStorage.getItem(`flashcard-progress-${deck.id}`);
-        if (data) {
-          const parsed = JSON.parse(data);
-          const completed = Object.keys(parsed).length;
-          newProgressMap[deck.id] = Math.round((completed / deck.cardCount) * 100);
-        }
-      } catch { }
+      const parsed = readRecord(`flashcard-progress-${deck.id}`);
+      const completed = Object.keys(parsed).length;
+      if (completed > 0 && deck.cardCount > 0) {
+        newProgressMap[deck.id] = Math.round((completed / deck.cardCount) * 100);
+      }
     }
     setProgressMap(newProgressMap);
 

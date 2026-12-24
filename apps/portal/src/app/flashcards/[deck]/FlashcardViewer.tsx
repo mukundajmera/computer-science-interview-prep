@@ -15,6 +15,7 @@ import {
   parseProgressState,
   STORAGE_KEY,
 } from "@/lib/progress-schema";
+import { readRecord } from "@/lib/safe-storage";
 
 /** Reviews are keyed per card inside the shared progress object */
 export function reviewKey(deckId: string, cardId: string): string {
@@ -66,12 +67,12 @@ export function FlashcardViewer({ deckId, cards: initialCards }: FlashcardViewer
   const [dueOnly, setDueOnly] = useState(false);
 
   useEffect(() => {
-    try {
-      const data = localStorage.getItem(`flashcard-progress-${deckId}`);
-      if (data) {
-        setProgress(JSON.parse(data));
-      }
-    } catch {}
+    setProgress(
+      readRecord(
+        `flashcard-progress-${deckId}`,
+        (v): v is string => typeof v === "string"
+      )
+    );
     setReviews(loadReviews(deckId));
   }, [deckId]);
 
