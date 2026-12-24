@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { MarkdownRenderer } from "@/components/content/MarkdownRenderer";
 import { loadFile } from "@/content/loader";
-import { demoteHeadings } from "@/content/heading-anchors";
+import { buildArticleOutline } from "@/content/heading-anchors";
 import { listInterviewProblems } from "@/content/interviews";
 import { renderPortalMarkdown } from "@/content/portal-markdown";
 import { resourceNav } from "@/content/resource-nav";
@@ -56,6 +56,7 @@ export default async function ResourceDetailPage({ params }: Props) {
     }
   );
 
+  const outline = buildArticleOutline([{ html }]);
   const nav = resourceNav(listResourceEntries(), entry.href);
 
   return (
@@ -64,7 +65,7 @@ export default async function ResourceDetailPage({ params }: Props) {
         <p className="text-sm font-medium text-blue-700 dark:text-blue-400">{entry.category}</p>
         <h1 className="mt-1 text-2xl font-bold">{entry.title}</h1>
       </div>
-      <MarkdownRenderer html={demoteHeadings(html)} />
+      <MarkdownRenderer html={outline.sections[0]?.html ?? html} />
       <SiblingNav
         kind="resource"
         prev={nav.prev}

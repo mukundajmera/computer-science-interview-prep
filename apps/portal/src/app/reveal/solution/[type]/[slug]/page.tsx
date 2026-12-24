@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { MarkdownRenderer } from "@/components/content/MarkdownRenderer";
+import { buildArticleOutline } from "@/content/heading-anchors";
 import { listInterviewProblems } from "@/content/interviews";
 import { renderStaticRevealMarkdown } from "@/content/static-reveal";
 import { solutionNav } from "@/content/reveal-nav";
@@ -46,12 +47,13 @@ export default async function StaticSolutionRevealPage({ params }: Props) {
   );
   if (!html) notFound();
 
+  const outline = buildArticleOutline([{ html }], [], { demote: false });
   const nav = solutionNav(listInterviewProblems(), problem.type, problem.slug);
 
   return (
     <>
       <article data-reveal-content="">
-        <MarkdownRenderer html={html} searchable={false} />
+        <MarkdownRenderer html={outline.sections[0]?.html ?? html} searchable={false} />
       </article>
       <SiblingNav
         kind="solution"

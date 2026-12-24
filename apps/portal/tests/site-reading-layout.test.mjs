@@ -102,6 +102,20 @@ test("every Markdown heading is demoted one level so the page keeps one h1", () 
   assert.match(html, /<h6 id="e">E/);
 });
 
+test("buildArticleOutline({ demote: false }) adds ids without shifting heading levels", () => {
+  const outline = buildArticleOutline(
+    [{ html: "<h1>Title</h1><h2>Section</h2>" }],
+    [],
+    { demote: false }
+  );
+  assert.deepEqual(
+    outline.headings.map((heading) => heading.level),
+    [1, 2]
+  );
+  assert.match(outline.sections[0].html, /<h1 id="title">Title/);
+  assert.match(outline.sections[0].html, /<h2 id="section">Section/);
+});
+
 test("demoteHeadings moves h1-h6 down one level and leaves other tags alone", () => {
   assert.equal(
     demoteHeadings('<h1 id="a">T</h1><h2>U</h2><h5 class="x">V</h5><h6>W</h6><header>H</header><hr><p>h1</p>'),
@@ -115,7 +129,7 @@ test("pages that render Markdown outside the article outline demote its headings
     "../src/app/resources/[category]/[resource]/page.tsx",
   ]) {
     const source = readSource(file);
-    assert.match(source, /demoteHeadings\(/, file);
+    assert.match(source, /(?:demoteHeadings|buildArticleOutline)\(/, file);
     assert.equal((source.match(/<h1\b/g) || []).length <= 1, true, file);
   }
 });
