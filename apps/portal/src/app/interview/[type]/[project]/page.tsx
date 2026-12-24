@@ -42,7 +42,12 @@ export default async function InterviewSessionPage({ params }: Props) {
 
   return (
     <div>
-      <InterviewStepper template={template} problemTitle={problem.title} />
+      <InterviewStepper
+        template={template}
+        problemTitle={problem.title}
+        type={problem.type}
+        slug={problem.slug}
+      />
       <SolutionReveal
         revealHref={`../../../reveal/solution/${problem.type}/${problem.slug}/`}
       />

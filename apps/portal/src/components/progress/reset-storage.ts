@@ -4,6 +4,7 @@ const THEME_KEY = "sdp-theme";
 const FLASHCARD_PROGRESS_PREFIX = "flashcard-progress-";
 const QUIZ_PROGRESS_PREFIX = "quiz-progress-";
 const LEARNING_PATH_PROGRESS_PREFIX = "learning_path_progress_";
+const INTERVIEW_SESSION_PREFIX = "interview-session-";
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -15,7 +16,8 @@ function isPortalResettableKey(key: string): boolean {
     key === STORAGE_KEY ||
     key.startsWith(FLASHCARD_PROGRESS_PREFIX) ||
     key.startsWith(QUIZ_PROGRESS_PREFIX) ||
-    key.startsWith(LEARNING_PATH_PROGRESS_PREFIX)
+    key.startsWith(LEARNING_PATH_PROGRESS_PREFIX) ||
+    key.startsWith(INTERVIEW_SESSION_PREFIX)
   );
 }
 
@@ -31,8 +33,8 @@ export function browserStorage(): Storage | null {
 
 /**
  * Remove every portal progress key (`sdp-progress`, `flashcard-progress-*`,
- * `quiz-progress-*`, `learning_path_progress_*`) while keeping `sdp-theme` and
- * any unrelated keys untouched.
+ * `quiz-progress-*`, `learning_path_progress_*`, `interview-session-*`) while
+ * keeping `sdp-theme` and any unrelated keys untouched.
  */
 export function resetAll(storage: Storage | null | undefined): void {
   if (!storage) return;
@@ -129,6 +131,20 @@ export function resetPath(
   if (!storage) return;
   try {
     storage.removeItem(`${LEARNING_PATH_PROGRESS_PREFIX}${pathId}`);
+  } catch {
+    // Ignore blocked or read-only storage.
+  }
+}
+
+/** Clear saved step, timer, and notes for one interview session (`interview-session-<type>-<slug>`). */
+export function resetInterviewSession(
+  storage: Storage | null | undefined,
+  type: string,
+  slug: string
+): void {
+  if (!storage) return;
+  try {
+    storage.removeItem(`${INTERVIEW_SESSION_PREFIX}${type}-${slug}`);
   } catch {
     // Ignore blocked or read-only storage.
   }
