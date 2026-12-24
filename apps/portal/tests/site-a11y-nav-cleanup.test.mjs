@@ -37,8 +37,10 @@ test("the shell keeps header and main landmarks", () => {
 test("/start-here is a static-export-friendly redirect to /start", () => {
   const source = readSource("../src/app/start-here/page.tsx");
 
-  assert.match(source, /router\.replace\("\/start"\)/);
+  assert.match(source, /httpEquiv="refresh" content="0;url=\.\.\/start\/"/);
   assert.match(source, /href="\/start"/);
+  assert.match(source, /index: false/);
+  assert.match(source, /pageMetadata\(\s*"\/start"/);
   assert.doesNotMatch(source, /LevelAssessment/);
   assert.doesNotMatch(source, /StudyTrackSelector/);
   assert.doesNotMatch(source, /redirect\(/); // no server redirect

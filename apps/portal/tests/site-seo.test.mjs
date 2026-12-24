@@ -266,6 +266,25 @@ test("root layout sets the shared metadata defaults from the site URL", () => {
   assert.doesNotMatch(source, /mukundajmera|github\.io|localhost/);
 });
 
+test("main entry pages use page metadata and share the app Open Graph image", () => {
+  for (const [route, href] of [
+    ["src/app/page.tsx", "/"],
+    ["src/app/start/page.tsx", "/start"],
+    ["src/app/learning-paths/page.tsx", "/learning-paths"],
+    ["src/app/flashcards/page.tsx", "/flashcards"],
+  ]) {
+    const source = readSource(route);
+    assert.match(source, /import \{ pageMetadata \} from "@\/lib\/page-metadata"/, route);
+    assert.ok(source.includes(`pageMetadata("${href}"`), `${route} has its canonical href`);
+  }
+});
+
+test("start-here redirects to the canonical start page and opts out of indexing", () => {
+  const source = readSource("src/app/start-here/page.tsx");
+  assert.match(source, /pageMetadata\(\s*"\/start"/);
+  assert.match(source, /\{ index: false \}/);
+});
+
 test("the article shell renders no head tags of its own", () => {
   const source = readSource("src/components/content/ContentArticlePage.tsx");
 

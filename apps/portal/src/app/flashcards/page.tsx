@@ -1,10 +1,11 @@
 import { getCachedDecks } from "@/content/flashcards";
 import { FlashcardCatalog } from "./FlashcardCatalog";
+import { pageMetadata } from "@/lib/page-metadata";
 
-export const metadata = {
+export const metadata = pageMetadata("/flashcards", {
   title: "Flashcards - System Design Prep",
   description: "Test your knowledge with spaced repetition flashcards for HLD, LLD, and GenAI.",
-};
+});
 
 export default function FlashcardsPage() {
   const decks = getCachedDecks();

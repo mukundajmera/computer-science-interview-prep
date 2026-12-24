@@ -1,22 +1,19 @@
-"use client";
-
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useEffect } from "react";
+import { pageMetadata } from "@/lib/page-metadata";
 
-/**
- * /start-here was an orphan duplicate of /start. Redirect to /start
- * client-side so the page still exports statically (no server redirect).
- */
+export const metadata = pageMetadata(
+  "/start",
+  {
+    title: "Start Here Redirect | System Design Prep",
+    description: "The onboarding page has moved to the Start Here page.",
+  },
+  { index: false }
+);
+
 export default function StartHereRedirect() {
-  const router = useRouter();
-
-  useEffect(() => {
-    router.replace("/start");
-  }, [router]);
-
   return (
     <div className="mx-auto max-w-2xl py-16 text-center">
+      <meta httpEquiv="refresh" content="0;url=../start/" />
       <h1 className="mb-4 text-2xl font-bold text-gray-900 dark:text-white">
         This page has moved
       </h1>
