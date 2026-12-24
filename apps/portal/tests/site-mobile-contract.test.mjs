@@ -132,6 +132,8 @@ test("AppShell clips horizontal overflow on main and MobileNav exposes utility r
   assert.match(appShell, /<main[^>]*\bmin-w-0\b[^>]*\boverflow-x-clip\b/);
 
   const mobileNav = readSource("../src/components/layout/MobileNav.tsx");
+  assert.match(mobileNav, /createPortal\(/);
+  assert.match(mobileNav, /document\.body/);
   assert.match(mobileNav, /href="\/progress"/);
   assert.match(mobileNav, /href="\/flashcards"/);
   assert.match(mobileNav, /href="\/resources"/);

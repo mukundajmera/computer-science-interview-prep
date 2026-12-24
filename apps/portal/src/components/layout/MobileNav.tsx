@@ -1,7 +1,8 @@
 "use client";
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { createPortal } from "react-dom";
 import { SectionNav } from "./SectionNav";
 import type { PortalSectionSummary } from "@/content/section-summaries";
 
@@ -9,14 +10,30 @@ export function MobileNav({ sections }: { sections: PortalSectionSummary[] }) {
   const [isOpen, setIsOpen] = useState(false);
   const pathname = usePathname();
   const drawerRef = useRef<HTMLDivElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+
+  const closeDrawer = useCallback(() => {
+    setIsOpen(false);
+    toggleRef.current?.focus();
+  }, []);
 
   useEffect(() => {
     setIsOpen(false);
   }, [pathname]);
 
   useEffect(() => {
+    if (!isOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [isOpen]);
+
+  useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setIsOpen(false);
+      if (e.key === "Escape" && isOpen) closeDrawer();
       if (e.key === "Tab" && isOpen && drawerRef.current) {
         const focusableElements = drawerRef.current.querySelectorAll(
           'a[href], button, textarea, input[type="text"], input[type="radio"], input[type="checkbox"], select'
@@ -39,7 +56,7 @@ export function MobileNav({ sections }: { sections: PortalSectionSummary[] }) {
     };
     document.addEventListener("keydown", handleKeyDown);
     return () => document.removeEventListener("keydown", handleKeyDown);
-  }, [isOpen]);
+  }, [isOpen, closeDrawer]);
 
   useEffect(() => {
     if (isOpen && drawerRef.current) {
@@ -56,6 +73,7 @@ export function MobileNav({ sections }: { sections: PortalSectionSummary[] }) {
     <>
       <button
         type="button"
+        ref={toggleRef}
         aria-expanded={isOpen}
         aria-controls="mobile-drawer"
         aria-label="Toggle navigation"
@@ -71,19 +89,22 @@ export function MobileNav({ sections }: { sections: PortalSectionSummary[] }) {
         </svg>
       </button>
 
-      {isOpen && (
+      {isOpen && createPortal(
         <div className="fixed inset-0 z-40 md:hidden">
-          <div className="fixed inset-0 bg-black/20" aria-hidden="true" onClick={() => setIsOpen(false)} />
+          <div className="fixed inset-0 bg-black/20" aria-hidden="true" onClick={closeDrawer} />
           <div
             id="mobile-drawer"
             ref={drawerRef}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Site menu"
             className="fixed inset-y-0 left-0 z-40 w-64 max-w-[85vw] bg-background border-r border-border shadow-xl overflow-y-auto"
           >
             <div className="p-4 border-b border-border flex justify-between items-center">
               <span className="font-bold">Menu</span>
               <button
                 type="button"
-                onClick={() => setIsOpen(false)}
+                onClick={closeDrawer}
                 aria-label="Close navigation"
                 className="inline-flex min-h-11 min-w-11 items-center justify-center p-2 -mr-2 rounded-md hover:bg-surface"
               >
@@ -116,7 +137,8 @@ export function MobileNav({ sections }: { sections: PortalSectionSummary[] }) {
               </nav>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </>
   );
