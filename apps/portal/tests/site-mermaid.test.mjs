@@ -85,6 +85,29 @@ const {
   renderMermaidSource,
 } = await importMermaidUtils();
 
+async function importMermaidBlock() {
+  const modulePath = path.join(
+    portalRoot,
+    "src/components/content/MermaidBlock.tsx"
+  );
+  const source = fs
+    .readFileSync(modulePath, "utf-8")
+    .replace('"@/components/content/mermaid-utils"', '"./mermaid-utils.mjs"');
+  const transpiled = ts.transpileModule(source, {
+    compilerOptions: {
+      esModuleInterop: true,
+      jsx: ts.JsxEmit.ReactJSX,
+      module: ts.ModuleKind.ES2022,
+      target: ts.ScriptTarget.ES2022,
+    },
+  });
+  const outputPath = path.join(tempDir, "MermaidBlock.mjs");
+  fs.writeFileSync(outputPath, transpiled.outputText);
+  return import(pathToFileURL(outputPath).href);
+}
+
+const { prepareMermaidSource } = await importMermaidBlock();
+
 test("helper detects flowchart and sequence diagram blocks while preserving .mmd links", async () => {
   const flowchartMd = readFixture("mermaid-flowchart.md");
   const sequenceMd = readFixture("mermaid-sequence.md");
@@ -162,7 +185,35 @@ test("pickMermaidTheme maps the html dark class to dark or default", () => {
     pickMermaidTheme({ contains: (token) => token === "dark" }),
     "dark"
   );
-  assert.equal(pickMermaidTheme({ contains: () => false }), "default");
+  assert.equal(
+    pickMermaidTheme({ contains: () => false }),
+    "default"
+  );
+});
+
+test("prepareMermaidSource adds dark text color to fill-only style/classDef lines only in dark mode", () => {
+  const source = [
+    "graph LR",
+    "    P1 --> R1",
+    "    style P1 fill:#e3f2fd,stroke:#1565c0",
+    "    classDef store fill:#f9f,stroke:#333,stroke-width:2px;",
+    "    classDef bad fill:#5a2727,stroke:#e74c3c,stroke-width:1px,color:#fff;",
+    "    style Note stroke:#333",
+  ].join("\n");
+
+  assert.equal(prepareMermaidSource(source, "default"), source);
+
+  assert.equal(
+    prepareMermaidSource(source, "dark"),
+    [
+      "graph LR",
+      "    P1 --> R1",
+      "    style P1 fill:#e3f2fd,stroke:#1565c0,color:#111827",
+      "    classDef store fill:#f9f,stroke:#333,stroke-width:2px,color:#111827;",
+      "    classDef bad fill:#5a2727,stroke:#e74c3c,stroke-width:1px,color:#fff;",
+      "    style Note stroke:#333",
+    ].join("\n")
+  );
 });
 
 test("deliberately broken diagram falls back to source with notice", async () => {
