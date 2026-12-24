@@ -47,10 +47,10 @@ Lanes: AGY = `agy --print ... --mode accept-edits` (shell denied, I run checks);
 | WG-017 | AGY | Copilot | src/app/theory/page.tsx, src/app/patterns/page.tsx, src/app/resources/page.tsx | none | All three URLs return 200 and list their items. | Merged #916 |
 | WG-018 | Copilot | Luna | src/components/learning-paths/LearningPathData.ts, src/components/start/level-assessment.tsx, tests/learning-paths.test.mjs | none | Test: every level returned by the assessment has a path, and every href in the path data exists in the route m… | Merged #919 |
 | WG-022 | Luna | AGY | src/content/quiz-parser.ts, tests/quiz-answers.test.mjs | WG-004 | Test: every question of every quiz has a non-empty explanation, and ai-coding-interviews question 9 is B. | Merged #920 |
-| WG-009 | AGY | Copilot | src/lib/progress-schema.ts, src/components/progress/use-progress.ts, src/components/progress/ProgressDashboard.tsx | WG-006 | Test: export, clear, import gives identical storage. A version 1 file without extras still imports. A file wit… | Queued |
-| WG-013 | Copilot | Luna | src/content/resource-links.ts, tests/resource-links.test.mjs | none | After build, grep -rho 'blob/main/[^"#]*STRONG-ANSWER.md' apps/portal/out --include=index.html | wc -l prints … | Queued |
+| WG-009 | AGY | Copilot | src/lib/progress-schema.ts, src/components/progress/use-progress.ts, src/components/progress/ProgressDashboard.tsx | WG-006 | Test: export, clear, import gives identical storage. A version 1 file without extras still imports. A file wit… | Merged #923 |
+| WG-013 | Copilot | Luna | src/content/resource-links.ts, tests/resource-links.test.mjs | none | After build, grep -rho 'blob/main/[^"#]*STRONG-ANSWER.md' apps/portal/out --include=index.html | wc -l prints … | Partly merged #924: 361 of 443 GitHub links remain, rest wait for WG-014 and WG-015 |
 | WG-044 | Luna | AGY | src/app/error.tsx, src/app/global-error.tsx | none | Temporarily throw in a client component: the friendly screen appears and Home works. Remove the throw. | Merged #914 |
-| WG-043 | AGY | Copilot | src/app/layout.tsx, src/app/{page,start/page,learning-paths/page,flashcards/page,start-here/page}.tsx, src/app/opengraph-image.png | none | Each of the four pages has one canonical and og tags; view source of any page shows og:image. | Queued |
+| WG-043 | AGY | Copilot | src/app/layout.tsx, src/app/{page,start/page,learning-paths/page,flashcards/page,start-here/page}.tsx, src/app/opengraph-image.png | none | Each of the four pages has one canonical and og tags; view source of any page shows og:image. | Partly merged #922: canonical and social tags done; the share image is not (needs a designed 1200x630 image) |
 | WG-045 | Copilot | Luna | src/components/layout/AppShell.tsx, tests/site-mobile-contract.test.mjs | none | Footer visible on every page at 360 and 1280 px; links work. | Queued |
 | WG-051 | Luna | AGY | docs | none | Decision recorded. | Merged #917 |
 | WG-028 | AGY | Copilot | src/app/flashcards/[deck]/FlashcardViewer.tsx, tests/site-flashcard-viewer.test.mjs, tests/helpers/viewer-harness.mjs | none | Typing spaces in search works. Space on the card page still flips the card. | Queued |
@@ -122,3 +122,11 @@ Rules:
 ```
 
 Lesson from batch 1: workers can leave tool state files in the tree, and one test pinned an old bug. Check `git status` for strays and read any test a worker edits.
+
+## Status on 25 Dec
+
+- 4 P0s and 19 more gaps are merged or partly merged (PR numbers in the table). Cumulative checks per batch: lint, a clean build, `check:export`, the full test suite with 0 skipped, and a Chromium run of the changed behaviour.
+- The Copilot lane hit its monthly quota during batch 7. Tasks moved to AGY or Luna; Copilot can resume after its reset.
+- Not yet started: the rest of waves 1 to 3 in the table, in the order shown. WG-023 is held for the owner decision on flashcard answers.
+- Browser coverage: Chromium for everything, Firefox for the P0s and WG-001/002 behaviour. WebKit is not installed, so Safari is untested.
+- Lessons: an export-reading test file passes silently when `out/` is missing, so build before testing (WG-020 now makes CI do that); workers sometimes rewrite shared files (a first WG-009 attempt rewrote `use-progress.ts`) and sometimes pin old behaviour in tests, so read every test a worker edits.
