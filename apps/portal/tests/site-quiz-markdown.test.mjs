@@ -54,6 +54,7 @@ async function importTypeScriptModule(relativePath) {
   writeTranspiled("../src/lib/slug-title.ts", "slug-title.mjs");
   writeTranspiled("../src/content/resource-policy.ts", "resource-policy.mjs", [[/from ["']@\/lib\/slug-title["']/g, 'from "./slug-title.mjs"']]);
   writeTranspiled("../src/content/coding-policy.ts", "coding-policy.mjs");
+  writeTranspiled("../src/content/heading-anchors.ts", "heading-anchors.mjs");
   writeTranspiled("../src/content/diagram-paths.ts", "diagram-paths.mjs", [[/from ["']@\/lib\/slug-title["']/g, 'from "./slug-title.mjs"']]);
   fs.writeFileSync(
     path.join(outputRoot, "loader.mjs"),
@@ -92,6 +93,10 @@ async function importTypeScriptModule(relativePath) {
     [
       /from ["']@\/content\/loader["']/g,
       'from "./loader.mjs"',
+    ],
+    [
+      /from ["']@\/content\/heading-anchors["']/g,
+      'from "./heading-anchors.mjs"',
     ],
   ]);
 
