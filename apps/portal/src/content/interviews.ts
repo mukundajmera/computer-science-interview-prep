@@ -4,6 +4,7 @@ import {
 } from "@/components/interview/interview-data";
 import { listMarkdownFiles } from "@/content/loader";
 import { isBlockedBySourceProvenance } from "@/content/source-provenance";
+import { lessonLevel, projectLevel } from "@/content/unit-levels";
 import { slugToTitle } from "@/lib/slug-title";
 
 const CODING_PACK_ORDER = [
@@ -82,7 +83,7 @@ export function listLldInterviewProblems(): InterviewProblem[] {
         slug,
         title: curated ? curated.title : titleFromSlug(slug),
         type: "lld" as const,
-        difficulty: curated ? curated.difficulty : "advanced",
+        difficulty: projectLevel("lld", slug),
         solutionPath: `solutions/${file}`,
       };
     })
@@ -97,8 +98,18 @@ export function listInterviewProblems(): InterviewProblem[] {
       problem.type !== "coding" &&
       !isBlockedBySourceProvenance(problem.solutionPath)
   );
-  
-  const nonLldCurated = curatedProblems.filter(p => p.type !== "lld");
+
+  const nonLldCurated = curatedProblems
+    .filter((problem) => problem.type !== "lld")
+    .map((problem) => ({
+      ...problem,
+      difficulty:
+        problem.type === "hld"
+          ? projectLevel("hld", problem.slug)
+          : problem.type === "genai-hld"
+            ? lessonLevel("genai-hld", problem.slug)
+            : problem.difficulty,
+    }));
   
   const firstLldProblemIndex = curatedProblems.findIndex(
     (problem) => problem.type === "lld"
