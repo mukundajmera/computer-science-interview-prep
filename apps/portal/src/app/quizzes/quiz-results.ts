@@ -11,8 +11,8 @@ export interface QuizAttempt {
 
 /**
  * Pick the scoring band for a score, using the scoring table parsed from the
- * quiz files (see extractScoreBands in quiz-parser). Bands are checked in
- * order; a score outside every range falls back to the last (lowest) band.
+ * quiz files (see extractScoreBands in quiz-parser). The highest band threshold
+ * not exceeding the score is selected, or the lowest threshold if none match.
  */
 export function bandForScore(
   bands: ScoreBand[],
@@ -21,16 +21,25 @@ export function bandForScore(
 ): ScoreBand | null {
   if (bands.length === 0 || total <= 0) return null;
   const percentage = (score / total) * 100;
+  let lowestBand: ScoreBand | null = null;
+  let matchingBand: ScoreBand | null = null;
+  let lowestThreshold = Number.POSITIVE_INFINITY;
+  let matchingThreshold = Number.NEGATIVE_INFINITY;
+
   for (const band of bands) {
-    const [min, max] = band.percentage
-      .replace("%", "")
-      .split("-")
-      .map(Number);
-    if (Number.isFinite(min) && Number.isFinite(max) && percentage >= min && percentage <= max) {
-      return band;
+    const threshold = parseFloat(band.percentage);
+    if (!Number.isFinite(threshold)) continue;
+    if (threshold < lowestThreshold) {
+      lowestBand = band;
+      lowestThreshold = threshold;
+    }
+    if (threshold <= percentage && threshold > matchingThreshold) {
+      matchingBand = band;
+      matchingThreshold = threshold;
     }
   }
-  return bands[bands.length - 1];
+
+  return matchingBand ?? lowestBand;
 }
 
 /** The attempt with the highest score (first one wins ties), or null */
