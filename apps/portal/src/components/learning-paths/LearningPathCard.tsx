@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { LearningPath } from "./LearningPathData";
 import { readRecord } from "@/lib/safe-storage";
+import { browserStorage, resetPath } from "@/components/progress/reset-storage";
 
 export function LearningPathCard({ path }: { path: LearningPath }) {
   const STORAGE_KEY = `learning_path_progress_${path.id}`;
@@ -25,6 +26,19 @@ export function LearningPathCard({ path }: { path: LearningPath }) {
       }
       return next;
     });
+  };
+
+  const handleResetPath = () => {
+    if (
+      typeof window !== "undefined" &&
+      !window.confirm(
+        `Reset all completed items in "${path.title}"? This cannot be undone.`
+      )
+    ) {
+      return;
+    }
+    resetPath(browserStorage(), path.id);
+    setCompletedItems({});
   };
 
   const allItems = path.milestones.flatMap((m) => m.items);
@@ -65,16 +79,25 @@ export function LearningPathCard({ path }: { path: LearningPath }) {
           />
         </div>
 
-        <div className="mt-4 flex flex-wrap items-center gap-4 text-xs text-gray-500 dark:text-gray-400 border-t border-gray-100 pt-3 dark:border-gray-800/80">
-          <div>
-            <span className="font-semibold text-gray-700 dark:text-gray-300">Target Role:</span>{" "}
-            {path.targetRole}
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-4 text-xs text-gray-500 dark:text-gray-400 border-t border-gray-100 pt-3 dark:border-gray-800/80">
+          <div className="flex flex-wrap items-center gap-4">
+            <div>
+              <span className="font-semibold text-gray-700 dark:text-gray-300">Target Role:</span>{" "}
+              {path.targetRole}
+            </div>
+            <div>•</div>
+            <div>
+              <span className="font-semibold text-gray-700 dark:text-gray-300">Pacing:</span> ~
+              {path.durationWeeks} weeks
+            </div>
           </div>
-          <div>•</div>
-          <div>
-            <span className="font-semibold text-gray-700 dark:text-gray-300">Pacing:</span> ~
-            {path.durationWeeks} weeks
-          </div>
+          <button
+            type="button"
+            onClick={handleResetPath}
+            className="rounded px-3 py-1 text-xs font-medium bg-red-100 text-red-700 hover:bg-red-200 dark:bg-red-900 dark:text-red-200 dark:hover:bg-red-800"
+          >
+            Reset path
+          </button>
         </div>
       </div>
 

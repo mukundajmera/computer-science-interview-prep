@@ -16,6 +16,7 @@ import {
   STORAGE_KEY,
 } from "@/lib/progress-schema";
 import { readRecord } from "@/lib/safe-storage";
+import { browserStorage, resetDeck } from "@/components/progress/reset-storage";
 
 /** Reviews are keyed per card inside the shared progress object */
 export function reviewKey(deckId: string, cardId: string): string {
@@ -184,17 +185,44 @@ export function FlashcardViewer({ deckId, cards: initialCards }: FlashcardViewer
     URL.revokeObjectURL(url);
   };
 
+  const handleResetDeck = () => {
+    if (
+      typeof window !== "undefined" &&
+      !window.confirm(
+        "Reset all grades and review schedules for this deck? This cannot be undone."
+      )
+    ) {
+      return;
+    }
+    resetDeck(browserStorage(), deckId);
+    setProgress({});
+    setReviews({});
+    setCards(initialCards);
+    setIsShuffled(false);
+    setDueOnly(false);
+    setCurrentIndex(0);
+    setIsFlipped(false);
+  };
+
   if (cards.length === 0) return <div>No cards in this deck.</div>;
   if (displayedCards.length === 0) {
     return (
       <div className="flex flex-col h-full items-center justify-center gap-4">
         <p className="text-gray-600 dark:text-gray-300">No cards due today in this deck.</p>
-        <button
-          onClick={() => { setDueOnly(false); setCurrentIndex(0); }}
-          className="px-4 py-2 bg-blue-600 text-white rounded-md"
-        >
-          Review all cards
-        </button>
+        <div className="flex flex-wrap gap-2">
+          <button
+            onClick={() => { setDueOnly(false); setCurrentIndex(0); }}
+            className="px-4 py-2 bg-blue-600 text-white rounded-md"
+          >
+            Review all cards
+          </button>
+          <button
+            onClick={handleResetDeck}
+            className="px-4 py-2 bg-red-100 text-red-700 hover:bg-red-200 rounded-md font-medium dark:bg-red-900 dark:text-red-200 dark:hover:bg-red-800"
+          >
+            Reset this deck
+          </button>
+        </div>
       </div>
     );
   }
@@ -206,11 +234,11 @@ export function FlashcardViewer({ deckId, cards: initialCards }: FlashcardViewer
     <div className="flex flex-col h-full items-center relative" style={{ perspective: "1000px" }}>
       
       {/* Top Bar */}
-      <div className="w-full flex justify-between items-center mb-6">
+      <div className="w-full flex flex-wrap justify-between items-center gap-2 mb-6">
         <Link href="/flashcards" className="text-blue-600 dark:text-blue-400 hover:underline">
           &larr; Back to Decks
         </Link>
-        <div className="flex gap-2 items-center">
+        <div className="flex flex-wrap gap-2 items-center">
           <span className="text-sm text-gray-500 dark:text-gray-400" aria-label="cards due today">
             {dueIds.length} due today
           </span>
@@ -231,6 +259,12 @@ export function FlashcardViewer({ deckId, cards: initialCards }: FlashcardViewer
             className="px-3 py-1 text-sm bg-gray-100 text-gray-700 rounded hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-200 dark:hover:bg-gray-600"
           >
             Export Anki TSV
+          </button>
+          <button
+            onClick={handleResetDeck}
+            className="px-3 py-1 text-sm rounded bg-red-100 text-red-700 hover:bg-red-200 dark:bg-red-900 dark:text-red-200 dark:hover:bg-red-800"
+          >
+            Reset this deck
           </button>
         </div>
       </div>

@@ -30,12 +30,14 @@ export function useProgress() {
   };
 }\n`);
 write("schema.mjs", `export const progressExportFileName = () => "p.json";\nexport const serializeProgressExport = () => "{}";\n`);
+write("reset-storage.mjs", `export function browserStorage() { return null; }\nexport function resetAll() {}\n`);
 write("sections.mjs", compile("src/lib/sections.ts"));
 write(
   "dash.mjs",
   compile("src/components/progress/ProgressDashboard.tsx")
     .replace('"next/link"', '"./link.mjs"')
     .replace('"./use-progress"', '"./use-progress.mjs"')
+    .replace('"./reset-storage"', '"./reset-storage.mjs"')
     .replace('"@/lib/progress-schema"', '"./schema.mjs"')
     .replace('"@/lib/sections"', '"./sections.mjs"')
 );
