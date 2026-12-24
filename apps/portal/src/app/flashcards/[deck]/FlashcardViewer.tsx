@@ -207,7 +207,7 @@ export function FlashcardViewer({ deckId, cards: initialCards }: FlashcardViewer
       
       {/* Top Bar */}
       <div className="w-full flex justify-between items-center mb-6">
-        <Link href="/flashcards" className="text-blue-600 hover:underline">
+        <Link href="/flashcards" className="text-blue-600 dark:text-blue-400 hover:underline">
           &larr; Back to Decks
         </Link>
         <div className="flex gap-2 items-center">

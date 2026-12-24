@@ -36,7 +36,7 @@ export function SectionCard({
           ) : null}
         </div>
       </div>
-      <h2 className="mt-2 font-semibold group-hover:text-blue-600">{label}</h2>
+      <h2 className="mt-2 font-semibold group-hover:text-blue-600 dark:group-hover:text-blue-400">{label}</h2>
       <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">{description}</p>
     </Link>
   );

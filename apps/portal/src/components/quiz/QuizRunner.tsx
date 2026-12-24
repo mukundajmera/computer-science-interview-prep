@@ -126,7 +126,7 @@ export function QuizRunner({ quiz }: Props) {
                     setSubmitted(false); // Un-submit so they can re-answer the missed ones
                   }
                 }}
-                className="text-sm font-medium text-blue-600 hover:text-blue-800 underline"
+                className="text-sm font-medium text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-400 underline"
               >
                   {showMissedOnly ? "Show all questions" : "Retry/Review missed only"}
               </button>

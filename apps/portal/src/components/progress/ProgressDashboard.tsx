@@ -142,7 +142,7 @@ export function ProgressDashboard({ knownIds, registryMap, sections }: Props) {
               return (
                 <div key={s.label} className="rounded-lg border p-4">
                   <div className="flex justify-between text-sm font-medium mb-2">
-                    <Link href={s.href} className="text-blue-700 hover:underline">
+                    <Link href={s.href} className="text-blue-700 dark:text-blue-400 hover:underline">
                       {s.emoji} {s.label}
                     </Link>
                     <span>{stat.completed} / {stat.total} ({pct}%)</span>
@@ -161,7 +161,7 @@ export function ProgressDashboard({ knownIds, registryMap, sections }: Props) {
               .map((s, i) => (
                 <span key={s.label}>
                   {i > 0 ? ", " : ""}
-                  <Link href={s.href} className="text-blue-700 hover:underline">{s.label}</Link>
+                  <Link href={s.href} className="text-blue-700 dark:text-blue-400 hover:underline">{s.label}</Link>
                 </span>
               ))}
             .
@@ -173,9 +173,9 @@ export function ProgressDashboard({ knownIds, registryMap, sections }: Props) {
           {entries.length === 0 ? (
             <p className="text-gray-500 dark:text-gray-400">
               No topics completed yet.{" "}
-              <Link href="/start" className="text-blue-700 hover:underline">Start here</Link>
+              <Link href="/start" className="text-blue-700 dark:text-blue-400 hover:underline">Start here</Link>
               {" or "}
-              <Link href="/learning-paths" className="text-blue-700 hover:underline">pick a learning path</Link>.
+              <Link href="/learning-paths" className="text-blue-700 dark:text-blue-400 hover:underline">pick a learning path</Link>.
             </p>
           ) : (
             <ul className="space-y-2 max-h-[600px] overflow-y-auto pr-2">
@@ -186,7 +186,7 @@ export function ProgressDashboard({ knownIds, registryMap, sections }: Props) {
                     <div className="flex-1 min-w-0">
                       <p className="font-medium truncate" title={item?.title || id}>
                         {item ? (
-                          <Link href={item.href} className="text-blue-700 hover:underline">{item.title}</Link>
+                          <Link href={item.href} className="text-blue-700 dark:text-blue-400 hover:underline">{item.title}</Link>
                         ) : (
                           id
                         )}
