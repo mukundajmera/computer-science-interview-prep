@@ -114,7 +114,7 @@ test("dynamic routes export generateMetadata with the right title helper", () =>
 });
 
 const outDir = path.join(portalRoot, "out");
-test("export: every page has its own title; only the home page and the /start-here redirect use the site title", (t) => {
+test("export: every page has its own title; only the home page uses the site title", (t) => {
   if (!fs.existsSync(outDir)) return t.diagnostic("apps/portal/out not built; export check skipped.");
   const titles = new Map();
   const walk = (d) => {
@@ -134,7 +134,7 @@ test("export: every page has its own title; only the home page and the /start-he
   const slugLike = [...titles].filter(([, v]) => /\([A-Za-z]+-[A-Za-z-]+\)/.test(v));
   assert.deepEqual(slugLike, [], "no raw type slug such as (Genai-hld) in a title");
   const site = [...titles].filter(([, v]) => v === "System Design Prep").map(([k]) => k).sort();
-  assert.deepEqual(site, ["/", "start-here"]);
+  assert.deepEqual(site, ["/"]);
   const byTitle = new Map();
   for (const [k, v] of titles) if (!site.includes(k)) byTitle.set(v, [...(byTitle.get(v) ?? []), k]);
   const dups = [...byTitle].filter(([, v]) => v.length > 1);

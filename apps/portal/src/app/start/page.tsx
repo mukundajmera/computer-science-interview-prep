@@ -1,14 +1,14 @@
-import { Metadata } from "next";
 import Link from "next/link";
 import { LevelAssessment } from "@/components/start/level-assessment";
 import { SiblingNav } from "@/components/content/SiblingNav";
 import { onboardingNav } from "@/lib/hub-nav";
 import { StudyTrackSelector } from "@/components/start/study-track-selector";
+import { pageMetadata } from "@/lib/page-metadata";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata("/start", {
   title: "Start Here - Onboarding | System Design Prep",
   description: "Get started with your system design interview preparation.",
-};
+});
 
 export default function StartPage() {
   return (

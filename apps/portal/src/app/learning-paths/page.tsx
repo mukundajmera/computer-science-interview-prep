@@ -1,13 +1,13 @@
-import { Metadata } from "next";
 import { LEARNING_PATHS_DATA } from "@/components/learning-paths/LearningPathData";
 import { SiblingNav } from "@/components/content/SiblingNav";
 import { onboardingNav } from "@/lib/hub-nav";
 import { LearningPathCard } from "@/components/learning-paths/LearningPathCard";
+import { pageMetadata } from "@/lib/page-metadata";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata("/learning-paths", {
   title: "Structured Learning Paths | System Design Prep",
   description: "Curated learning roadmaps from Junior to Staff Engineer levels with milestone tracking.",
-};
+});
 
 export default function LearningPathsPage() {
   return (

@@ -2,7 +2,15 @@ import { SectionCard } from "@/components/content/SectionCard";
 import { buildRegistry } from "@/content/registry";
 import { buildSectionSummaries } from "@/content/section-summaries";
 import { CATEGORY_TO_SECTION_LABEL } from "@/lib/sections";
+import { pageMetadata } from "@/lib/page-metadata";
+import { SITE_TITLE } from "../../site-config.mjs";
 import Link from "next/link";
+
+export const metadata = pageMetadata("/", {
+  title: SITE_TITLE,
+  description:
+    "Prepare for system design interviews with structured theory, design patterns, LLD, HLD, GenAI systems, and practice.",
+});
 
 function buildSectionItemIds(): Record<string, string[]> {
   const registry = buildRegistry();
