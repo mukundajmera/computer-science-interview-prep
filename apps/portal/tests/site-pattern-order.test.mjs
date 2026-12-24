@@ -86,3 +86,4 @@ test("exported pattern pages: each category chain is level first, then the edito
     }
   }
 });
+import "./require-export.mjs";

@@ -124,13 +124,15 @@ jobs:
           sys.exit(1 if failed else 0)
           PYEOF
 
-      - name: Run portal tests
-        if: always()
-        run: npm --prefix apps/portal run test
-
       - name: Build portal
         if: always()
         run: npm --prefix apps/portal run build
+
+      - name: Run portal tests
+        if: always()
+        env:
+          PORTAL_REQUIRE_EXPORT: "1"
+        run: npm --prefix apps/portal run test
 
       - name: Check portal static export
         if: always()

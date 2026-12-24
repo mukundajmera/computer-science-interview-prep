@@ -521,3 +521,4 @@ test("the exported 404 page is marked noindex", (t) => {
     );
   }
 });
+import "./require-export.mjs";

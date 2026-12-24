@@ -50,3 +50,4 @@ test("export: the five /hld pages show no placeholder bullets and no empty secti
     assert.deepEqual(empty, [], `${slug}: empty section`);
   }
 });
+import "./require-export.mjs";

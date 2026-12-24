@@ -167,3 +167,4 @@ test("exported HLD chain follows the pinned order", (t) => {
     );
   }
 });
+import "./require-export.mjs";

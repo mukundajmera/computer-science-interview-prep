@@ -314,3 +314,4 @@ test("exported coding chain follows the pinned order", (t) => {
     );
   }
 });
+import "./require-export.mjs";

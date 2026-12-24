@@ -326,3 +326,4 @@ test("exported theory chain follows the pinned order inside each topic area", (t
     assert.equal(nextOf(`/theory/${here}/`), `/theory/${next}/`, here);
   }
 });
+import "./require-export.mjs";

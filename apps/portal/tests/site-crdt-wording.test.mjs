@@ -42,3 +42,4 @@ test("export: the crdt page shows the new sentence and no 'magic'", (t) => {
   assert.match(html, /State-based CRDTs depend on a mathematical concept called a join-semilattice/);
   assert.equal(/magic of state-based/i.test(html), false);
 });
+import "./require-export.mjs";

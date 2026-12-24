@@ -41,3 +41,4 @@ test("export: no page, link or search entry for case-studies/diagrams or hld/too
   }
   assert.deepEqual(bad.slice(0, 10), []);
 });
+import "./require-export.mjs";

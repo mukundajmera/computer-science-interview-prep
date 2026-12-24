@@ -44,3 +44,4 @@ test("export: the snowflake End of Case Study marker is its own paragraph, not i
   assert.match(html, /<p><em>End of Case Study<\/em><\/p>/);
   assert.equal(/<em>End of Case Study<\/em><\/li>/.test(html), false);
 });
+import "./require-export.mjs";

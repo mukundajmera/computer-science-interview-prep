@@ -26,3 +26,4 @@ test("export: /coding/ and /hld/ do not say coming soon", (t) => {
     assert.equal(MARKER.test(main), false, `${route} still says coming soon`);
   }
 });
+import "./require-export.mjs";

@@ -233,3 +233,4 @@ test("export: no h1-h4 heading, breadcrumb or label spells a technical name in i
   walk(outDir);
   assert.deepEqual(problems.slice(0, 20), []);
 });
+import "./require-export.mjs";

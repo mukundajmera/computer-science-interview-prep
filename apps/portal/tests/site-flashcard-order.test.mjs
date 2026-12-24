@@ -130,3 +130,4 @@ test("the exported flashcards index lists decks in curriculum order", (t) => {
   }
   assert.deepEqual(seen, [...ORDER]);
 });
+import "./require-export.mjs";

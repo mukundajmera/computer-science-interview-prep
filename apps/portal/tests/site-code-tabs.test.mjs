@@ -340,3 +340,4 @@ test("wiring: the LLD registry block reads the depth documents the LLD page rend
     assert.ok(block.includes(`${key}: checkDoc(base, "${file}")`), `lld registry reads ${file}`);
   }
 });
+import "./require-export.mjs";

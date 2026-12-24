@@ -152,3 +152,4 @@ test("exported LLD chain follows the pinned order", (t) => {
     );
   }
 });
+import "./require-export.mjs";

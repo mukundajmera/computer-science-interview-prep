@@ -223,3 +223,4 @@ test("section index lists follow the learning order", (t) => {
   }
   assert.deepEqual(wrong, []);
 });
+import "./require-export.mjs";

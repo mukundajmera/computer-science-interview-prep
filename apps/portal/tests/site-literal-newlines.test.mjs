@@ -45,3 +45,4 @@ test("export: /hld-concepts/api-gateway has a Conclusion heading and no literal 
   assert.match(html, /<h[2-6][^>]*id="conclusion"/);
   assert.equal(/\\n## Conclusion/.test(html), false);
 });
+import "./require-export.mjs";

@@ -149,3 +149,4 @@ test("exported prev/next chains follow the explicit orders", (t) => {
     assert.equal(nextOf(`/genai/concepts/${gl[i]}/`), `/genai/concepts/${gl[i + 1]}/`, gl[i]);
   }
 });
+import "./require-export.mjs";

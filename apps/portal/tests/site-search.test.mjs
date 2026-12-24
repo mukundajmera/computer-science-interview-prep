@@ -218,3 +218,4 @@ test("exported site includes Pagefind index and omits embedded search entries", 
     "exported article page should not embed the serialized SearchEntry list"
   );
 });
+import "./require-export.mjs";

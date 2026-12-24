@@ -92,3 +92,4 @@ test("export: every page with the skip link has a static <main id=main-content> 
   assert.ok(withLink > 100, `expected many pages with the skip link, saw ${withLink}`);
   assert.deepEqual(missing.slice(0, 10), []);
 });
+import "./require-export.mjs";
