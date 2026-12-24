@@ -82,9 +82,9 @@ export function parseQuizFile(quizContent: string): { questions: QuizQuestion[];
       continue;
     }
 
-    const optMatch = line.match(/^([A-Z])[\)\.]\s+(.*)/);
+    const optMatch = line.match(/^(?:[-*]\s+)?(?:\*\*)?([A-Z])[\)\.](?:\*\*)?\s+(.*)/);
     if (optMatch && currentQ) {
-      currentQ.options.push({ letter: optMatch[1], text: optMatch[2].trim() });
+      currentQ.options.push({ letter: optMatch[1], text: optMatch[2].replace(/\*\*$/, "").trim() });
       continue;
     }
 
@@ -166,7 +166,7 @@ export function parseAnswerKey(answerContent: string): Record<number, QuizAnswer
       continue;
     }
 
-    const ansMatch = line.match(/^\*\*Answer:\s*([A-Z])\*\*/i) || line.match(/^\*\*Answer:\s*([A-Z])\)\*\*/i);
+    const ansMatch = line.match(/^\*\*Answer:?(?:\*\*)?\s*:?\s*(?:\*\*)?([A-Z])(?:[\)\.:]|\*\*|\s*$)/i);
     if (ansMatch && currentQ) {
       answers[currentQ].answer = ansMatch[1].toUpperCase();
       continue;

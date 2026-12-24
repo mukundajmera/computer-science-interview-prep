@@ -155,8 +155,10 @@ Because two is right.
 ---
 `;
   const answers = parser.parseAnswerKey(key);
-  assert.equal(answers[1].explanation, "**Answer: B) two**\nBecause two is right.");
-  assert.equal(answers[2].explanation, "**Answer: A) one**");
+  assert.equal(answers[1].answer, "B");
+  assert.equal(answers[1].explanation, "Because two is right.");
+  assert.equal(answers[2].answer, "A");
+  assert.equal(answers[2].explanation, "");
 });
 
 test("every shipped quiz question and explanation renders without headings, rules or stray Markdown", async () => {
