@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { getAllDecks } from "@/content/flashcards";
 import { listInterviewProblems } from "@/content/interviews";
 import { listQuizAnswerSlugs, listQuizSlugs } from "@/content/quizzes";
-import { buildRegistry } from "@/content/registry";
+import { buildRegistry, getDraftHrefs } from "@/content/registry";
 import { createRouteManifest } from "@/content/route-manifest";
 import {
   listResourceCategoryEntries,
@@ -28,7 +28,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     interviewProblems: listInterviewProblems(),
   });
 
-  return manifest.routes.map((route) => ({
-    url: publicPageUrl(route.href, siteUrl),
-  }));
+  const draftHrefs = getDraftHrefs();
+
+  return manifest.routes
+    .filter((route) => route.source !== "reveal")
+    .filter((route) => !draftHrefs.has(route.href))
+    .filter((route) => route.status !== "coming-soon")
+    .map((route) => ({
+      url: publicPageUrl(route.href, siteUrl),
+    }));
 }

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { loadFile } from "@/content/loader";
 import { renderPortalMarkdown } from "@/content/portal-markdown";
+import { buildRegistry, getDraftHrefs } from "@/content/registry";
 import { isBlockedBySourceProvenance } from "@/content/source-provenance";
 import {
   buildMetaDescription,
@@ -17,6 +18,7 @@ interface ArticleMetadataInput {
   href: string;
   /** First sentence of the article; omit it to inherit the site default. */
   description?: string;
+  robots?: Metadata["robots"];
 }
 
 /**
@@ -32,11 +34,29 @@ export function buildArticleMetadata({
   title,
   href,
   description,
+  robots,
 }: ArticleMetadataInput): Metadata {
   const summary = description || SITE_DESCRIPTION;
   // Same URL the sitemap emits for this route: both are built from the registry
   // href through `publicPageUrl`, so canonical and sitemap can't drift.
   const canonical = publicPageUrl(href, resolveSiteUrl());
+  const registry = buildRegistry();
+  const item = [
+    ...registry.theory,
+    ...registry.patterns,
+    ...registry.lldProjects,
+    ...registry.hldConcepts,
+    ...registry.hldProjects,
+    ...registry.genaiConcepts,
+    ...registry.genaiLLD,
+    ...registry.genaiHLD,
+    ...registry.codingTopics,
+    ...registry.caseStudies,
+  ].find((candidate) => candidate.href === href);
+  const noindex =
+    href.startsWith("/reveal/") ||
+    getDraftHrefs().has(href) ||
+    item?.status === "coming-soon";
 
   return {
     title,
@@ -52,6 +72,9 @@ export function buildArticleMetadata({
       title: `${title} | ${SITE_TITLE}`,
       description: summary,
     },
+    ...(robots || noindex
+      ? { robots: robots ?? { index: false, follow: true } }
+      : {}),
   };
 }
 

@@ -127,9 +127,29 @@ test("SearchBox loads Pagefind dynamically with webpackIgnore and renders a dial
   assert.doesNotMatch(source, /dangerouslySetInnerHTML/);
 });
 
-test("article wrapper carries data-pagefind-body and layout stops embedding search entries", () => {
+test("article wrapper conditionally carries data-pagefind-body and layout stops embedding search entries", () => {
   const renderer = readSource("src/components/content/MarkdownRenderer.tsx");
-  assert.match(renderer, /<article\b[^>]*\bdata-pagefind-body\b/);
+  assert.match(renderer, /searchable = true/);
+  assert.match(
+    renderer,
+    /searchable \? \{ "data-pagefind-body": "" \} : \{\}/
+  );
+
+  for (const route of [
+    "src/app/reveal/quiz-answer/[quiz]/page.tsx",
+    "src/app/reveal/solution/[type]/[slug]/page.tsx",
+  ]) {
+    const revealPage = readSource(route);
+    assert.match(revealPage, /<MarkdownRenderer html=\{html\} searchable=\{false\} \/>/);
+    assert.match(revealPage, /<article data-reveal-content="">/);
+  }
+
+  const revealPanel = readSource("src/components/content/RevealPanel.tsx");
+  assert.match(revealPanel, /querySelector\("\[data-reveal-content\]"\)/);
+
+  const articlePage = readSource("src/components/content/ContentArticlePage.tsx");
+  assert.match(articlePage, /getDraftHrefs\(\)\.has\(item\.href\)/);
+  assert.match(articlePage, /item\.status !== "coming-soon"/);
 
   const layout = readSource("src/app/layout.tsx");
   assert.match(layout, /data-base-path=\{basePath\}/);
