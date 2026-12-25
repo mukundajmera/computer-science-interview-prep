@@ -42,6 +42,7 @@ const {
   resetDeck,
   resetQuiz,
   resetPath,
+  resetTaskList,
 } = await import(pathToFileURL(path.join(tempDir, "reset-storage.mjs")).href);
 
 function createFakeStorage(initial = {}, options = {}) {
@@ -112,6 +113,7 @@ test("resetAll removes every progress key family while keeping sdp-theme and unr
       { date: "2026-01-01T00:00:00.000Z", score: 18, total: 20 },
     ]),
     learning_path_progress_junior: JSON.stringify({ "jun-th-big-o": true }),
+    "tasklist-/resources/study-plans/12-week-plan": JSON.stringify({ "0:abc": true }),
     "sdp-theme": "dark",
     "unrelated-preference": "keep-me",
   });
@@ -125,6 +127,7 @@ test("resetAll removes every progress key family while keeping sdp-theme and unr
   assert.equal(storage.getItem("flashcard-progress-hld-core"), null);
   assert.equal(storage.getItem("quiz-progress-distributed-systems-core"), null);
   assert.equal(storage.getItem("learning_path_progress_junior"), null);
+  assert.equal(storage.getItem("tasklist-/resources/study-plans/12-week-plan"), null);
 });
 
 test("resetAll removes multiple keys across each progress family", () => {
@@ -136,6 +139,8 @@ test("resetAll removes multiple keys across each progress family", () => {
     "quiz-progress-quiz-b": "[]",
     learning_path_progress_junior: "{}",
     learning_path_progress_senior: "{}",
+    "tasklist-/resources/a": "{}",
+    "tasklist-/resources/b": "{}",
     "sdp-theme": "light",
   });
 
@@ -227,12 +232,26 @@ test("resetQuiz and resetPath remove only the targeted key", () => {
   assert.ok(storage.getItem("sdp-progress"));
 });
 
+test("resetTaskList removes only the targeted checklist key", () => {
+  const storage = createFakeStorage({
+    "tasklist-/resources/study-plans/12-week-plan": '{"0:abc":true}',
+    "tasklist-/resources/checklists/system-design": '{"0:def":true}',
+    "sdp-theme": "system",
+  });
+
+  resetTaskList(storage, "/resources/study-plans/12-week-plan");
+  assert.equal(storage.getItem("tasklist-/resources/study-plans/12-week-plan"), null);
+  assert.equal(storage.getItem("tasklist-/resources/checklists/system-design"), '{"0:def":true}');
+  assert.equal(storage.getItem("sdp-theme"), "system");
+});
+
 test("reset helpers handle null, undefined, and hostile storage without throwing", () => {
   for (const target of [null, undefined]) {
     assert.doesNotThrow(() => resetAll(target));
     assert.doesNotThrow(() => resetDeck(target, "d1"));
     assert.doesNotThrow(() => resetQuiz(target, "q1"));
     assert.doesNotThrow(() => resetPath(target, "p1"));
+    assert.doesNotThrow(() => resetTaskList(target, "/resources/a"));
   }
 
   const throwing = createFakeStorage(
@@ -241,6 +260,7 @@ test("reset helpers handle null, undefined, and hostile storage without throwing
       "flashcard-progress-d1": "{}",
       "quiz-progress-q1": "[]",
       learning_path_progress_p1: "{}",
+      "tasklist-/resources/a": "{}",
     },
     {
       throwOnLength: true,
@@ -255,6 +275,7 @@ test("reset helpers handle null, undefined, and hostile storage without throwing
   assert.doesNotThrow(() => resetDeck(throwing, "d1"));
   assert.doesNotThrow(() => resetQuiz(throwing, "q1"));
   assert.doesNotThrow(() => resetPath(throwing, "p1"));
+  assert.doesNotThrow(() => resetTaskList(throwing, "/resources/a"));
 });
 
 test("browserStorage guards missing and blocked window.localStorage", () => {
@@ -307,4 +328,9 @@ test("UI components expose reset actions with confirmations and in-memory resets
   assert.match(pathCard, /window\.confirm/);
   assert.match(pathCard, /resetPath\(/);
   assert.match(pathCard, /setCompletedItems\(\{\}\)/);
+
+  const taskList = readSource("src/components/content/TaskListProgress.tsx");
+  assert.match(taskList, /Reset this checklist/);
+  assert.match(taskList, /resetTaskList\(/);
+  assert.match(taskList, /aria-label/);
 });

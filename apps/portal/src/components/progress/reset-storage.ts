@@ -5,6 +5,7 @@ const FLASHCARD_PROGRESS_PREFIX = "flashcard-progress-";
 const QUIZ_PROGRESS_PREFIX = "quiz-progress-";
 const LEARNING_PATH_PROGRESS_PREFIX = "learning_path_progress_";
 const INTERVIEW_SESSION_PREFIX = "interview-session-";
+const TASKLIST_PROGRESS_PREFIX = "tasklist-";
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -17,7 +18,8 @@ function isPortalResettableKey(key: string): boolean {
     key.startsWith(FLASHCARD_PROGRESS_PREFIX) ||
     key.startsWith(QUIZ_PROGRESS_PREFIX) ||
     key.startsWith(LEARNING_PATH_PROGRESS_PREFIX) ||
-    key.startsWith(INTERVIEW_SESSION_PREFIX)
+    key.startsWith(INTERVIEW_SESSION_PREFIX) ||
+    key.startsWith(TASKLIST_PROGRESS_PREFIX)
   );
 }
 
@@ -33,8 +35,8 @@ export function browserStorage(): Storage | null {
 
 /**
  * Remove every portal progress key (`sdp-progress`, `flashcard-progress-*`,
- * `quiz-progress-*`, `learning_path_progress_*`, `interview-session-*`) while
- * keeping `sdp-theme` and any unrelated keys untouched.
+ * `quiz-progress-*`, `learning_path_progress_*`, `interview-session-*`,
+ * `tasklist-*`) while keeping `sdp-theme` and any unrelated keys untouched.
  */
 export function resetAll(storage: Storage | null | undefined): void {
   if (!storage) return;
@@ -145,6 +147,19 @@ export function resetInterviewSession(
   if (!storage) return;
   try {
     storage.removeItem(`${INTERVIEW_SESSION_PREFIX}${type}-${slug}`);
+  } catch {
+    // Ignore blocked or read-only storage.
+  }
+}
+
+/** Clear all checked items for one resource checklist (`tasklist-<route>`). */
+export function resetTaskList(
+  storage: Storage | null | undefined,
+  route: string
+): void {
+  if (!storage) return;
+  try {
+    storage.removeItem(`${TASKLIST_PROGRESS_PREFIX}${route}`);
   } catch {
     // Ignore blocked or read-only storage.
   }

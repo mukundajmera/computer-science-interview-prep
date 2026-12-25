@@ -190,6 +190,7 @@ const EXTRA_KEY_PREFIXES = [
   "quiz-progress-",
   "learning_path_progress_",
   "interview-session-",
+  "tasklist-",
 ];
 const MAX_EXTRAS_SIZE = 2 * 1024 * 1024;
 
