@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { MarkdownRenderer } from "@/components/content/MarkdownRenderer";
+import { TaskListProgress } from "@/components/content/TaskListProgress";
 import { loadFile } from "@/content/loader";
 import { buildArticleOutline } from "@/content/heading-anchors";
 import { listInterviewProblems } from "@/content/interviews";
@@ -65,7 +66,9 @@ export default async function ResourceDetailPage({ params }: Props) {
         <p className="text-sm font-medium text-blue-700 dark:text-blue-400">{entry.category}</p>
         <h1 className="mt-1 text-2xl font-bold">{entry.title}</h1>
       </div>
-      <MarkdownRenderer html={outline.sections[0]?.html ?? html} />
+      <TaskListProgress route={entry.href}>
+        <MarkdownRenderer html={outline.sections[0]?.html ?? html} />
+      </TaskListProgress>
       <SiblingNav
         kind="resource"
         prev={nav.prev}

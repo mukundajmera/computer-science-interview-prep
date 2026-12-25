@@ -164,6 +164,7 @@ test("export, clear, and import restores progress and prefixed raw storage value
     "flashcard-progress-x": JSON.stringify({ percent: 75 }),
     "quiz-progress-y": JSON.stringify({ score: 8 }),
     "learning_path_progress_z": JSON.stringify(["a", "b"]),
+    "tasklist-/resources/study-plans/test": JSON.stringify({ "0:abc": true }),
   });
   const exported = serializeProgressExport(readProgressFromStorage(initial));
   for (const key of Object.keys(initial.values)) initial.removeItem(key);
@@ -176,6 +177,7 @@ test("export, clear, and import restores progress and prefixed raw storage value
   assert.equal(initial.values["flashcard-progress-x"], JSON.stringify({ percent: 75 }));
   assert.equal(initial.values["quiz-progress-y"], JSON.stringify({ score: 8 }));
   assert.equal(initial.values["learning_path_progress_z"], JSON.stringify(["a", "b"]));
+  assert.equal(initial.values["tasklist-/resources/study-plans/test"], JSON.stringify({ "0:abc": true }));
   assert.deepEqual(readProgressFromStorage(initial), JSON.parse(initial.values[STORAGE_KEY]));
 });
 
