@@ -54,6 +54,15 @@ jobs:
       - name: Check portal static export
         run: npm --prefix apps/portal run check:export
 
+      - name: Install browsers for the end-to-end suite
+        run: npx --prefix apps/portal playwright install --with-deps chromium webkit
+
+      - name: Run end-to-end smoke suite (Chromium and WebKit)
+        env:
+          CI: "true"
+          E2E_BROWSERS: chromium,webkit
+        run: npm --prefix apps/portal run test:e2e
+
       - name: Upload static portal artifact
         if: env.SHOULD_DEPLOY == 'true'
         uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
