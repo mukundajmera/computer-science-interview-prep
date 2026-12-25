@@ -1,4 +1,5 @@
 import { buildRegistry } from "@/content/registry";
+import { listGuidesForSection } from "@/content/route-manifest";
 import { ContentList } from "@/components/content/ContentList";
 import { ContentSection } from "@/components/content/ContentSection";
 import { firstLesson } from "@/lib/hub-nav";
@@ -10,6 +11,12 @@ export const metadata = hubMetadata("/genai");
 
 export default function GenAIPage() {
   const { genaiConcepts, genaiLLD, genaiHLD } = buildRegistry();
+  const guides = listGuidesForSection("/genai").map((guide) => ({
+    id: `guide-${guide.slug}`,
+    href: guide.href,
+    title: guide.title,
+    description: guide.description,
+  }));
 
   const first = firstLesson(genaiConcepts);
 
@@ -19,6 +26,10 @@ export default function GenAIPage() {
         title="🤖 GenAI Systems"
         description="Generative AI / LLM system design"
       />
+
+      <ContentSection title="Guides">
+        <ContentList items={guides} />
+      </ContentSection>
 
       {first ? (
         <p className="mt-4">
