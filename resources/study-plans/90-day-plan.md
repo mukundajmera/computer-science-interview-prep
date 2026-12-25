@@ -57,7 +57,7 @@ A rigorous 12-13 week plan (~18 hrs/week) tailored specifically for Staff, Princ
 **Day 10-11: Coordination Services (ZooKeeper / etcd)**
 - **Reading List:**
   - [03-hld-concepts/distributed-coordination/THEORY.md](../../03-hld-concepts/distributed-coordination/THEORY.md)
-  - etcd and Raft-based coordination services 🔜
+  - [etcd and Raft-based coordination services](../../03-hld-concepts/distributed-coordination/THEORY.md)
 - **Milestone Deliverable:** Design a distributed lock manager using ZooKeeper's ephemeral nodes.
 
 **Day 12-13: Gossip Protocols & Failure Detection**
@@ -96,7 +96,7 @@ A rigorous 12-13 week plan (~18 hrs/week) tailored specifically for Staff, Princ
 
 **Day 20-21: Columnar Storage & Data Warehouses**
 - **Reading List:**
-  - Columnar storage and data warehouses 🔜
+  - [Columnar storage and data warehouses](../../00-theory/database-concepts/columnar-storage.md)
 - **Milestone Deliverable:** Design an analytics pipeline utilizing Parquet files and an OLAP engine.
 
 ### Week 4: Replication & Partitioning
@@ -148,7 +148,7 @@ A rigorous 12-13 week plan (~18 hrs/week) tailored specifically for Staff, Princ
 **Day 34-35: Outbox Pattern & Change Data Capture (CDC)**
 - **Reading List:**
   - [03-hld-concepts/distributed-transactions-saga-outbox/THEORY.md](../../03-hld-concepts/distributed-transactions-saga-outbox/THEORY.md)
-  - Change Data Capture (CDC) standalone guide 🔜
+  - [Change Data Capture (CDC) standalone guide](../../00-theory/database-concepts/change-data-capture.md)
 - **Milestone Deliverable:** Architect a reliable messaging system using Debezium (CDC) and the Outbox pattern to prevent dual-write failures.
 
 ### Week 6: Idempotency & Resiliency
@@ -203,7 +203,7 @@ A rigorous 12-13 week plan (~18 hrs/week) tailored specifically for Staff, Princ
 
 **Day 50-52: Lambda vs Kappa Architectures**
 - **Reading List:**
-  - Lambda vs. Kappa architectures 🔜
+  - [Lambda vs. Kappa architectures](../../00-theory/system-design-fundamentals/lambda-vs-kappa-architecture.md)
 - **Milestone Deliverable:** Compare the operational overhead of Lambda vs Kappa for a billion-event-per-day analytics platform.
 
 **Day 53-54: Handling Out-of-Order Events & Watermarks**
@@ -231,29 +231,29 @@ A rigorous 12-13 week plan (~18 hrs/week) tailored specifically for Staff, Princ
 
 **Day 57-58: The Architecture Review Board (ARB)**
 - **Reading List:**
-  - Architecture Review Board (ARB) defense guide 🔜
+  - [Architecture Review Board (ARB) defense guide](../interview-tips/architecture-review-defense.md)
 - **Milestone Deliverable:** Prepare a 2-page pre-read document for an ARB defending a migration from a monolith to microservices.
 
 **Day 59-61: Cost Optimization & Capacity Planning**
 - **Reading List:**
-  - Capacity planning and cloud cost optimization 🔜
+  - [Capacity planning and cloud cost optimization](../interview-tips/capacity-planning-and-cost.md)
 - **Milestone Deliverable:** Create a cost-model for a multi-petabyte storage system comparing AWS S3, Glacier, and custom on-prem solutions.
 
 **Day 62-63: Build vs. Buy Decisions**
 - **Reading List:**
-  - Build vs. buy decision framework 🔜
+  - [Build vs. buy decision framework](../interview-tips/build-vs-buy.md)
 - **Milestone Deliverable:** Evaluate whether to use managed Kafka (Confluent Cloud) or self-hosted Kafka for a team of 10 engineers.
 
 ### Week 10: Organizational Leadership
 
 **Day 64-66: Engineering Strategy & Roadmapping**
 - **Reading List:**
-  - Engineering strategy and technical roadmapping 🔜
+  - [Engineering strategy and technical roadmapping](../interview-tips/engineering-strategy.md)
 - **Milestone Deliverable:** Draft a 6-month technical roadmap to deprecate a legacy billing system without disrupting revenue.
 
 **Day 67-68: Mentorship, Culture, & Conflict Resolution**
 - **Reading List:**
-  - Staff engineer archetypes, mentorship, and conflict resolution 🔜
+  - [Staff engineer archetypes, mentorship, and conflict resolution](../interview-tips/staff-engineer-archetypes.md)
 - **Milestone Deliverable:** Write a STAR response for a time you resolved a deep technical disagreement between two senior engineers.
 
 **Day 69-70: Phase 5 Assessment**

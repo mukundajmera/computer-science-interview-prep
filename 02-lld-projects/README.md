@@ -21,12 +21,12 @@ Practical LLD interview problems with progressive Java and Python implementation
 | [Ad Click Aggregator](./ad-click-aggregator/) | ⭐⭐⭐ | ✅ |
 | [Amazon Locker](./amazon-locker/) | ⭐⭐⭐ | ✅ |
 | [API Gateway](./api-gateway/) | ⭐⭐⭐ | ✅ |
-| [API Gateway Middleware](./api-gateway-middleware/) | ⭐⭐⭐ | 🔜 |
+| [API Gateway Middleware](./api-gateway-middleware/) | ⭐⭐⭐ | ✅ |
 | [ATM System](./atm-system/) | ⭐⭐⭐ | ✅ |
 | [Car Rental](./car-rental/) | ⭐⭐⭐ | ✅ |
 | [Chess Game](./chess-game/) | ⭐⭐⭐ | ✅ |
 | [Circuit Breaker](./circuit-breaker/) | ⭐⭐⭐ | ✅ |
-| [Circuit Breaker Engine](./circuit-breaker-engine/) | ⭐⭐⭐ | 🔜 |
+| [Circuit Breaker Engine](./circuit-breaker-engine/) | ⭐⭐⭐ | ✅ |
 | [Connect Four](./connect-four/) | ⭐⭐⭐ | ✅ |
 | [Deck of Cards](./deck-of-cards/) | ⭐⭐⭐ | ✅ |
 | [Distributed Counter](./distributed-counter/) | ⭐⭐⭐ | ✅ |

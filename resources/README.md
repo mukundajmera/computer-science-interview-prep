@@ -22,7 +22,7 @@ Choose based on your timeline:
 
 | Plan | Duration | Best For | Link |
 |------|----------|----------|------|
-| **1-Week Crash Course** | 7 days | Interview coming soon | [→](./study-plans/1-week-plan.md) |
+| **1-Week Crash Course** | 7 days | Last-minute interview preparation | [→](./study-plans/1-week-plan.md) |
 | **1-Month Deep Dive** | 4 weeks | Comprehensive preparation | [→](./study-plans/1-month-plan.md) |
 | **60-Day SDE II to Senior** | 8-9 weeks | Comprehensive senior-level preparation | [→](./study-plans/60-day-plan.md) |
 | **90-Day Staff / Principal / Architect** | 12-13 weeks | Staff+ architecture preparation | [→](./study-plans/90-day-plan.md) |

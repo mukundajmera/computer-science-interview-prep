@@ -95,7 +95,7 @@ system-design-interview-prep/
 │   ├── 01-llm-lld-projects/    # GenAI component LLD exercises
 │   └── 02-llm-hld-projects/    # Full GenAI system designs
 │
-├── 📊 case-studies/            # 12 Real Company Case Studies
+├── 📊 case-studies/            # 18 Real Company Case Studies
 │   ├── twitter-timeline/       # Twitter feed architecture
 │   ├── netflix-streaming/      # Netflix CDN and streaming
 │   ├── uber-realtime/          # Uber real-time matching
