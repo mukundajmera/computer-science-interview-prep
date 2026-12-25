@@ -83,7 +83,7 @@ export function parseQuizFile(quizContent: string): { questions: QuizQuestion[];
     }
 
     const optMatch = line.match(/^(?:[-*]\s+)?(?:\*\*)?([A-Z])[\)\.](?:\*\*)?\s+(.*)/);
-    if (optMatch && currentQ) {
+    if (optMatch && currentQ && collecting) {
       currentQ.options.push({ letter: optMatch[1], text: optMatch[2].replace(/\*\*$/, "").trim() });
       continue;
     }
