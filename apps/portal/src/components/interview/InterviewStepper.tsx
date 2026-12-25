@@ -26,26 +26,34 @@ function timerDisplay(
 export function InterviewStepper({ template, problemTitle, type, slug }: Props) {
   const storageKey = `interview-session-${type}-${slug}`;
   const [currentStep, setCurrentStep] = useState(0);
-  const [elapsedSec, setElapsedSec] = useState(0);
+  const [elapsedByStep, setElapsedByStep] = useState<number[]>(() =>
+    template.steps.map(() => 0)
+  );
   const [running, setRunning] = useState(false);
+  const [finished, setFinished] = useState(false);
   const [stepNotes, setStepNotes] = useState<Record<number, string>>({});
   const [hydrated, setHydrated] = useState(false);
   const dirtyRef = useRef(false);
+  const startedAtRef = useRef<number | null>(null);
+  const baseElapsedRef = useRef(0);
   const latestSessionRef = useRef({
     storageKey,
     step: currentStep,
-    elapsedSec,
+    elapsedByStep,
+    finished,
     notes: stepNotes,
   });
   latestSessionRef.current = {
     storageKey,
     step: currentStep,
-    elapsedSec,
+    elapsedByStep,
+    finished,
     notes: stepNotes,
   };
 
   const step = template.steps[currentStep];
   const stepDurationSec = step.durationMin * 60;
+  const elapsedSec = elapsedByStep[currentStep] ?? 0;
 
   // Restore saved session on mount or route change
   useEffect(() => {
@@ -63,6 +71,15 @@ export function InterviewStepper({ template, problemTitle, type, slug }: Props) 
       saved.elapsedSec >= 0
         ? Math.floor(saved.elapsedSec)
         : 0;
+    const restoredElapsedByStep = Array.isArray(saved.elapsedByStep)
+      ? template.steps.map((_, i) => {
+          const val = (saved.elapsedByStep as unknown[])[i];
+          return typeof val === "number" && Number.isFinite(val) && val >= 0
+            ? Math.floor(val)
+            : 0;
+        })
+      : template.steps.map((_, i) => (i === restoredStep ? restoredElapsedSec : 0));
+    const restoredFinished = saved.finished === true;
     const restoredNotes: Record<number, string> = {};
     if (
       saved.notes !== null &&
@@ -83,32 +100,64 @@ export function InterviewStepper({ template, problemTitle, type, slug }: Props) 
     }
 
     setCurrentStep(restoredStep);
-    setElapsedSec(restoredElapsedSec);
+    setElapsedByStep(restoredElapsedByStep);
+    setFinished(restoredFinished);
     setStepNotes(restoredNotes);
     setRunning(false);
+    startedAtRef.current = null;
+    baseElapsedRef.current = restoredElapsedByStep[restoredStep] ?? 0;
     dirtyRef.current = false;
     setHydrated(true);
   }, [storageKey, template.steps.length]);
 
+  const commitRunningElapsed = useCallback((): number[] | null => {
+    if (startedAtRef.current === null) return null;
+    const nextSec =
+      baseElapsedRef.current +
+      Math.max(0, Math.floor((Date.now() - startedAtRef.current) / 1000));
+    const { step: activeStep, elapsedByStep: prev } = latestSessionRef.current;
+    if (prev[activeStep] === nextSec) return prev;
+    dirtyRef.current = true;
+    const next = [...prev];
+    next[activeStep] = nextSec;
+    setElapsedByStep(next);
+    return next;
+  }, []);
+
   const flushSession = useCallback(() => {
+    const committed = running ? commitRunningElapsed() : null;
     if (!dirtyRef.current) return;
     const storage = browserStorage();
     if (!storage) return;
-    const { storageKey: key, step: savedStep, elapsedSec: sec, notes } = latestSessionRef.current;
+    const {
+      storageKey: key,
+      step: savedStep,
+      elapsedByStep: savedElapsedByStep,
+      finished: savedFinished,
+      notes,
+    } = latestSessionRef.current;
     try {
-      storage.setItem(key, JSON.stringify({ step: savedStep, elapsedSec: sec, notes }));
+      storage.setItem(
+        key,
+        JSON.stringify({
+          step: savedStep,
+          elapsedByStep: committed ?? savedElapsedByStep,
+          finished: savedFinished,
+          notes,
+        })
+      );
       dirtyRef.current = false;
     } catch {
       // Ignore blocked or quota-exceeded storage.
     }
-  }, []);
+  }, [running, commitRunningElapsed]);
 
   // Debounced persistence on change
   useEffect(() => {
     if (!hydrated || !dirtyRef.current) return;
     const timeoutId = window.setTimeout(flushSession, 250);
     return () => window.clearTimeout(timeoutId);
-  }, [hydrated, flushSession, currentStep, elapsedSec, stepNotes]);
+  }, [hydrated, flushSession, currentStep, elapsedByStep, finished, stepNotes]);
 
   useEffect(() => {
     window.addEventListener("pagehide", flushSession);
@@ -119,15 +168,19 @@ export function InterviewStepper({ template, problemTitle, type, slug }: Props) 
     };
   }, [flushSession]);
 
-  // Timer tick
+  // Timer tick (wall-clock based so background tab throttling does not lose time)
   useEffect(() => {
     if (!running) return;
-    const id = setInterval(() => {
-      dirtyRef.current = true;
-      setElapsedSec((s) => s + 1);
-    }, 1000);
-    return () => clearInterval(id);
-  }, [running]);
+    if (startedAtRef.current === null) {
+      startedAtRef.current = Date.now();
+    }
+    const syncElapsed = () => {
+      commitRunningElapsed();
+    };
+    syncElapsed();
+    const id = window.setInterval(syncElapsed, 250);
+    return () => window.clearInterval(id);
+  }, [running, commitRunningElapsed]);
 
   const formatTime = useCallback((sec: number) => {
     const m = Math.floor(sec / 60);
@@ -138,11 +191,38 @@ export function InterviewStepper({ template, problemTitle, type, slug }: Props) 
   const overTime = elapsedSec > stepDurationSec;
   const remaining = Math.max(0, stepDurationSec - elapsedSec);
 
+  function toggleTimer() {
+    if (running) {
+      commitRunningElapsed();
+      startedAtRef.current = null;
+      setRunning(false);
+    } else {
+      baseElapsedRef.current = elapsedByStep[currentStep] ?? 0;
+      startedAtRef.current = Date.now();
+      setRunning(true);
+    }
+  }
+
   function goToStep(idx: number) {
+    if (idx === currentStep) return;
+    if (running) {
+      commitRunningElapsed();
+      startedAtRef.current = null;
+      setRunning(false);
+    }
     dirtyRef.current = true;
     setCurrentStep(idx);
-    setElapsedSec(0);
-    setRunning(false);
+    baseElapsedRef.current = elapsedByStep[idx] ?? 0;
+  }
+
+  function handleFinish() {
+    if (running) {
+      commitRunningElapsed();
+      startedAtRef.current = null;
+      setRunning(false);
+    }
+    dirtyRef.current = true;
+    setFinished(true);
   }
 
   function handleReset() {
@@ -151,8 +231,11 @@ export function InterviewStepper({ template, problemTitle, type, slug }: Props) 
     );
     if (!confirmed) return;
     dirtyRef.current = false;
+    startedAtRef.current = null;
+    baseElapsedRef.current = 0;
     setRunning(false);
-    setElapsedSec(0);
+    setFinished(false);
+    setElapsedByStep(template.steps.map(() => 0));
     setCurrentStep(0);
     setStepNotes({});
     resetInterviewSession(browserStorage(), type, slug);
@@ -214,7 +297,7 @@ export function InterviewStepper({ template, problemTitle, type, slug }: Props) 
         {/* Timer controls */}
         <div className="mt-4 flex gap-2">
           <button
-            onClick={() => setRunning(!running)}
+            onClick={toggleTimer}
             className={`rounded-lg px-4 py-2 text-sm font-medium transition-colors ${
               running
                 ? "bg-yellow-100 text-yellow-800 hover:bg-yellow-200 dark:bg-yellow-900 dark:text-yellow-200 dark:hover:bg-yellow-800"
@@ -288,10 +371,18 @@ export function InterviewStepper({ template, problemTitle, type, slug }: Props) 
           >
             Next →
           </button>
-        ) : (
+        ) : finished ? (
           <span className="rounded-lg bg-green-100 px-4 py-2 text-sm font-semibold text-green-800 dark:bg-green-900 dark:text-green-200">
             ✅ Interview Complete
           </span>
+        ) : (
+          <button
+            type="button"
+            onClick={handleFinish}
+            className="rounded-lg bg-green-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-green-700"
+          >
+            Finish interview
+          </button>
         )}
       </div>
     </div>
