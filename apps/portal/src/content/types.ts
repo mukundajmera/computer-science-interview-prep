@@ -75,6 +75,8 @@ export interface HLDProject extends ContentItem {
     problem: string | null;
     design: string | null;
     approach: string | null;
+    walkthrough: string | null;
+    capacity: string | null;
     rubric: string | null;
     pitfalls: string | null;
     followUps: string | null;
