@@ -104,11 +104,31 @@ test("rewriteResourceHref maps repo-relative content links to basePath-safe port
   );
   assert.equal(
     rewriteResourceHref("../../02-lld-projects/HOW-TO-APPROACH.md", source),
-    "../../../lld/"
+    "../../../guides/how-to-approach/"
+  );
+  assert.equal(
+    rewriteResourceHref("../../02-lld-projects/INTERVIEW-QA.md", source),
+    "../../../guides/interview-qa/"
+  );
+  assert.equal(
+    rewriteResourceHref("../../03-hld-concepts/TECHNOLOGY-SELECTION.md", source),
+    "../../../guides/technology-selection/"
   );
   assert.equal(
     rewriteResourceHref("../../04-hld-projects/DESIGN-TEMPLATE.md", source),
-    "../../../hld/"
+    "../../../guides/design-template/"
+  );
+  assert.equal(
+    rewriteResourceHref("../../06-genai-systems/GENAI-SD-FRAMEWORK.md", source),
+    "../../../guides/genai-sd-framework/"
+  );
+  assert.equal(
+    rewriteResourceHref("../../06-genai-systems/CLASSIC-VS-GENAI.md", source),
+    "../../../guides/classic-vs-genai/"
+  );
+  assert.equal(
+    rewriteResourceHref("../../06-genai-systems/PITFALLS.md", source),
+    "../../../guides/pitfalls/"
   );
   assert.equal(
     rewriteResourceHref(

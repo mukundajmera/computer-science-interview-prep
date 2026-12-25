@@ -32,6 +32,7 @@ const PORTAL_ROUTE_ROOTS = new Set([
   "concepts",
   "flashcards",
   "genai",
+  "guides",
   "hld",
   "hld-concepts",
   "interview",
@@ -44,6 +45,15 @@ const PORTAL_ROUTE_ROOTS = new Set([
   "reveal",
   "start",
   "theory",
+]);
+const GUIDE_FILE_TO_ROUTE = new Map<string, string>([
+  ["02-lld-projects/HOW-TO-APPROACH", "/guides/how-to-approach"],
+  ["02-lld-projects/INTERVIEW-QA", "/guides/interview-qa"],
+  ["03-hld-concepts/TECHNOLOGY-SELECTION", "/guides/technology-selection"],
+  ["04-hld-projects/DESIGN-TEMPLATE", "/guides/design-template"],
+  ["06-genai-systems/GENAI-SD-FRAMEWORK", "/guides/genai-sd-framework"],
+  ["06-genai-systems/CLASSIC-VS-GENAI", "/guides/classic-vs-genai"],
+  ["06-genai-systems/PITFALLS", "/guides/pitfalls"],
 ]);
 const SOURCE_REPOSITORY_ROOTS = new Set([
   "00-theory",
@@ -236,6 +246,9 @@ export function repoPathToPortalRoute(
 
   const rootRoute = segments.length === 1 ? rootDocRoute(root) : null;
   if (rootRoute) return rootRoute;
+
+  const guideRoute = GUIDE_FILE_TO_ROUTE.get(routePath);
+  if (guideRoute) return guideRoute;
 
   if (root === "00-theory") {
     if (segments.length === 1) return "/theory";

@@ -75,6 +75,7 @@ const PUBLIC_ROUTE_ROOTS = new Set([
   "concepts",
   "flashcards",
   "genai",
+  "guides",
   "hld",
   "hld-concepts",
   "interview",
@@ -88,6 +89,99 @@ const PUBLIC_ROUTE_ROOTS = new Set([
   "start",
   "theory",
 ]);
+
+export type GuideSectionHub = "/lld" | "/hld-concepts" | "/hld" | "/genai";
+
+export interface PortalGuide {
+  slug: string;
+  href: string;
+  title: string;
+  description: string;
+  markdownFile: string;
+  section: string;
+  sectionHref: GuideSectionHub;
+}
+
+export const PORTAL_GUIDES: PortalGuide[] = [
+  {
+    slug: "how-to-approach",
+    href: "/guides/how-to-approach",
+    title: "How to Approach LLD Problems",
+    description:
+      "A structured 7-step framework for tackling Low-Level Design interview problems.",
+    markdownFile: "02-lld-projects/HOW-TO-APPROACH.md",
+    section: "LLD Projects",
+    sectionHref: "/lld",
+  },
+  {
+    slug: "interview-qa",
+    href: "/guides/interview-qa",
+    title: "LLD Interview Q&A",
+    description:
+      "Focused follow-up bank with 40+ graded low-level design interview questions.",
+    markdownFile: "02-lld-projects/INTERVIEW-QA.md",
+    section: "LLD Projects",
+    sectionHref: "/lld",
+  },
+  {
+    slug: "technology-selection",
+    href: "/guides/technology-selection",
+    title: "Technology Selection Guide",
+    description:
+      "How to pick a storage engine, queue, or cache by workload and justify trade-offs aloud.",
+    markdownFile: "03-hld-concepts/TECHNOLOGY-SELECTION.md",
+    section: "HLD Concepts",
+    sectionHref: "/hld-concepts",
+  },
+  {
+    slug: "design-template",
+    href: "/guides/design-template",
+    title: "HLD Design Template",
+    description:
+      "Reusable step-by-step template for practicing high-level system design interviews.",
+    markdownFile: "04-hld-projects/DESIGN-TEMPLATE.md",
+    section: "HLD Projects",
+    sectionHref: "/hld",
+  },
+  {
+    slug: "genai-sd-framework",
+    href: "/guides/genai-sd-framework",
+    title: "GenAI System Design Framework",
+    description:
+      "A reusable 6-step structure for answering any GenAI/LLM system design question.",
+    markdownFile: "06-genai-systems/GENAI-SD-FRAMEWORK.md",
+    section: "GenAI Systems",
+    sectionHref: "/genai",
+  },
+  {
+    slug: "classic-vs-genai",
+    href: "/guides/classic-vs-genai",
+    title: "Classic vs GenAI System Design",
+    description:
+      "What stays the same, what changes with LLMs, and how to bridge the two in interviews.",
+    markdownFile: "06-genai-systems/CLASSIC-VS-GENAI.md",
+    section: "GenAI Systems",
+    sectionHref: "/genai",
+  },
+  {
+    slug: "pitfalls",
+    href: "/guides/pitfalls",
+    title: "GenAI System Design Pitfalls",
+    description:
+      "The 10 most common GenAI system design interview mistakes and how to fix each.",
+    markdownFile: "06-genai-systems/PITFALLS.md",
+    section: "GenAI Systems",
+    sectionHref: "/genai",
+  },
+];
+
+export function getPortalGuide(slug: string): PortalGuide | undefined {
+  return PORTAL_GUIDES.find((guide) => guide.slug === slug);
+}
+
+export function listGuidesForSection(sectionHref: GuideSectionHub): PortalGuide[] {
+  return PORTAL_GUIDES.filter((guide) => guide.sectionHref === sectionHref);
+}
 
 function assertSafeRoute(href: string) {
   if (
@@ -230,6 +324,25 @@ export function createRouteManifest(input: RouteManifestInput): RouteManifest {
     source: "section",
     description: "Quick reference cheatsheet for all major concepts",
   });
+
+  addRoute(routes, seen, {
+    href: "/guides",
+    title: "Guides",
+    section: "Guides",
+    source: "section",
+    description: "Frameworks, templates, and reference guides for LLD, HLD, and GenAI interviews",
+  });
+
+  for (const guide of PORTAL_GUIDES) {
+    addRoute(routes, seen, {
+      href: guide.href,
+      title: guide.title,
+      section: "Guides",
+      source: "resource",
+      id: `guide-${guide.slug}`,
+      description: guide.description,
+    });
+  }
 
   for (const group of CONTENT_GROUPS) {
     for (const item of group.select(input.registry)) {
