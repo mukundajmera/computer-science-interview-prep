@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useProgress } from "./use-progress";
 import {
@@ -8,6 +8,8 @@ import {
   serializeProgressExport,
 } from "@/lib/progress-schema";
 import { CATEGORY_TO_SECTION_LABEL, type PortalSection } from "@/lib/sections";
+import { LEARNING_PATHS_DATA } from "@/components/learning-paths/LearningPathData";
+import { readRecord } from "@/lib/safe-storage";
 import { browserStorage, resetAll } from "./reset-storage";
 
 interface Props {
@@ -19,6 +21,37 @@ interface Props {
 export function ProgressDashboard({ knownIds, registryMap, sections }: Props) {
   const { progress, completedCount, toggleComplete, removeLegacy, validateProgressFile, importProgress } = useProgress(knownIds);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const [pathTicks, setPathTicks] = useState<Record<string, Record<string, boolean>>>({});
+
+  useEffect(() => {
+    const loadTicks = () => {
+      const next: Record<string, Record<string, boolean>> = {};
+      for (const path of LEARNING_PATHS_DATA) {
+        next[path.id] = readRecord(
+          `learning_path_progress_${path.id}`,
+          (v): v is boolean => typeof v === "boolean"
+        );
+      }
+      setPathTicks(next);
+    };
+    loadTicks();
+    const handleStorage = (e: StorageEvent) => {
+      if (e.key === null || e.key.startsWith("learning_path_progress_")) {
+        loadTicks();
+      }
+    };
+    window.addEventListener("storage", handleStorage);
+    window.addEventListener("sdp-progress-changed", loadTicks);
+    return () => {
+      window.removeEventListener("storage", handleStorage);
+      window.removeEventListener("sdp-progress-changed", loadTicks);
+    };
+  }, []);
+
+  const idByHref = new Map<string, string>();
+  Object.values(registryMap).forEach((item) => {
+    idByHref.set(item.href, item.id);
+  });
 
   const entries = Object.entries(progress.completed).sort(
     ([, a], [, b]) => new Date(b).getTime() - new Date(a).getTime()
@@ -219,6 +252,36 @@ export function ProgressDashboard({ knownIds, registryMap, sections }: Props) {
           )}
         </section>
       </div>
+
+      <section className="mt-8 border-t pt-6 dark:border-gray-800">
+        <h2 className="text-xl font-semibold mb-4">Learning paths</h2>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {LEARNING_PATHS_DATA.map((path) => {
+            const items = path.milestones.flatMap((m) => m.items);
+            const ticks = pathTicks[path.id] ?? {};
+            const done = items.filter((item) => {
+              if (ticks[item.id]) return true;
+              const contentId = idByHref.get(item.href);
+              return Boolean(contentId && progress.completed[contentId]);
+            }).length;
+            const total = items.length;
+            const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+            return (
+              <div key={path.id} className="rounded-lg border p-4 dark:border-gray-800">
+                <div className="flex justify-between gap-2 text-sm font-medium mb-2">
+                  <Link href={`/learning-paths#${path.id}`} className="text-blue-700 dark:text-blue-400 hover:underline">
+                    {path.title}
+                  </Link>
+                  <span className="shrink-0">{done} / {total} ({pct}%)</span>
+                </div>
+                <div className="h-2 w-full rounded-full bg-gray-100 overflow-hidden dark:bg-gray-800">
+                  <div className="h-full bg-blue-600 transition-all duration-500" style={{ width: `${pct}%` }} />
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
 
       {legacyEntries.length > 0 && (
         <section className="mt-8 border-t pt-6">
