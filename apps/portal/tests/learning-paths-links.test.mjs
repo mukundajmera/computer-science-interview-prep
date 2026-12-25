@@ -37,6 +37,7 @@ const SPECIFIER_MAP = [
   [/@\/content\/safe-content/g, "./safe-content.mjs"],
   [/@\/content\/source-provenance/g, "./source-provenance.mjs"],
   [/@\/content\/resource-policy/g, "./resource-policy.mjs"],
+  [/@\/content\/registry/g, "./registry.mjs"],
   ["from \"./loader\"", 'from "./loader.mjs"'],
   ["from \"./safe-content\"", 'from "./safe-content.mjs"'],
   ["from \"./coding-policy\"", 'from "./coding-policy.mjs"'],

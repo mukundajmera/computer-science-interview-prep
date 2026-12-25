@@ -83,6 +83,7 @@ const HLD_PROJECT_DOCS = new Set([
 ]);
 const HLD_CONCEPT_DOCS = new Set(["README", "THEORY", "INTERVIEW-QA"]);
 const CODING_TOPIC_DOCS = new Set(["README", "PROBLEMS"]);
+const CODING_PACK_PAGE_DOC = /^\d{2}-[a-z0-9-]+$/;
 const GENAI_CONCEPT_DOCS = new Set([
   "README",
   "ADVANCED-RAG",
@@ -297,8 +298,17 @@ export function repoPathToPortalRoute(
     if (segments.length === 2) {
       return isSectionDoc(second) ? "/coding" : `/coding/${second}`;
     }
-    if (segments.length === 3 && CODING_TOPIC_DOCS.has(third)) {
-      return `/coding/${second}`;
+    if (segments.length === 3) {
+      if (CODING_TOPIC_DOCS.has(third)) {
+        return `/coding/${second}`;
+      }
+      if (
+        CODING_PACK_PAGE_DOC.test(third) &&
+        (!hasPathExtension(repoPath) || /\.md$/i.test(repoPath)) &&
+        fileExists(`05-coding-problems/${second}/${third}.md`)
+      ) {
+        return `/coding/${second}/${third}`;
+      }
     }
     return null;
   }

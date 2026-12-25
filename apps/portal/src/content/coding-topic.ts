@@ -1,4 +1,5 @@
 import type { CodingTopic } from "./types";
+import type { CodingPackPage } from "./registry";
 import { loadFile } from "./loader";
 import { renderPortalMarkdown } from "./portal-markdown";
 import { loadCodeBundle, type CodeLanguage } from "./code-files";
@@ -8,6 +9,26 @@ import type { MarkdownSection } from "./markdown-sections";
 export interface CodingTopicContent {
   sections: MarkdownSection[];
   codeFiles: CodeLanguage[];
+}
+
+/**
+ * Render one numbered sub-page (`01-*.md` .. `08-*.md`) of a coding topic pack.
+ * Returns `null` when the file is missing or blocked by provenance.
+ */
+export async function loadCodingPackPageContent(
+  page: CodingPackPage
+): Promise<MarkdownSection | null> {
+  if (isBlockedBySourceProvenance(page.markdownFile)) return null;
+
+  const raw = loadFile(page.markdownFile);
+  if (!raw) return null;
+
+  const { html } = await renderPortalMarkdown(
+    raw,
+    page.markdownFile,
+    page.href
+  );
+  return { html };
 }
 
 /**

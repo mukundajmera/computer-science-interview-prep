@@ -44,6 +44,10 @@ async function importTypeScriptModule(relativePath) {
     resourcePolicyTranspiled.outputText.replace(/from ["']@\/lib\/slug-title["']/g, 'from "./slug-title.mjs"')
   );
 
+  fs.writeFileSync(
+    path.join(outputRoot, "registry.mjs"),
+    `export function listCodingPackPages() { return []; }\n`
+  );
   const transpiled = ts.transpileModule(source, {
     compilerOptions: {
       esModuleInterop: true,
@@ -57,6 +61,10 @@ async function importTypeScriptModule(relativePath) {
     .replace(
       /from ["']@\/content\/resource-policy["']/g,
       'from "./resource-policy.mjs"'
+    )
+    .replace(
+      /from ["']@\/content\/registry["']/g,
+      'from "./registry.mjs"'
     );
   const outputPath = path.join(
     outputRoot,
