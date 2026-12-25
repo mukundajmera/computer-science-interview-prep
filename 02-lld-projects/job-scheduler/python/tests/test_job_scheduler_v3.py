@@ -90,5 +90,42 @@ class TestV3(unittest.TestCase):
         
         self.assertEqual(len(completed_tasks), 5)
 
+    def test_v3_distributed_components(self) -> None:
+        v3_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), "../v3-optimized"))
+        if v3_dir not in sys.path:
+            sys.path.insert(0, v3_dir)
+        from dead_letter_queue import DeadLetterQueue
+        from idempotency_store import IdempotencyStore
+        from lease_manager import LeaseManager
+        from recovery_manager import RecoveryManager
+        from shard_manager import ShardManager
+
+        shards = ShardManager(num_shards=8)
+        owner = shards.owner_for("job-1", ["node-b", "node-a"])
+        self.assertEqual(owner, shards.owner_for("job-1", ["node-a", "node-b"]))
+        assignments = shards.assign_shards(["node-a", "node-b"])
+        self.assertEqual(len(assignments["node-a"]) + len(assignments["node-b"]), 8)
+
+        idem = IdempotencyStore()
+        self.assertTrue(idem.try_acquire("run-1", now_ms=10))
+        self.assertFalse(idem.try_acquire("run-1", now_ms=11))
+        idem.mark_completed("run-1", "done")
+        self.assertTrue(idem.is_completed("run-1"))
+        self.assertEqual(idem.get_result("run-1"), "done")
+
+        leases = LeaseManager()
+        self.assertTrue(leases.acquire_lease("job-1", "w1", now_ms=100, ttl_ms=50))
+        self.assertFalse(leases.acquire_lease("job-1", "w2", now_ms=120, ttl_ms=50))
+        self.assertTrue(leases.renew_lease("job-1", "w1", now_ms=120, ttl_ms=50))
+        self.assertEqual(leases.get_holder("job-1", now_ms=160), "w1")
+
+        dlq = DeadLetterQueue()
+        recovery = RecoveryManager(leases, dlq, max_recoveries=1)
+        self.assertEqual(recovery.recover_expired(now_ms=200), ["job-1"])
+        self.assertTrue(leases.acquire_lease("job-1", "w2", now_ms=200, ttl_ms=10))
+        self.assertEqual(recovery.recover_expired(now_ms=250), [])
+        self.assertEqual(dlq.size(), 1)
+        self.assertEqual(dlq.get("job-1").reason, "lease_expired_max_recoveries")
+
 if __name__ == "__main__":
     unittest.main()

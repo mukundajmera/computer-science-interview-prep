@@ -1,18 +1,28 @@
 /**
  * OneTimeTrigger for job-scheduler (v2-extended).
  */
-public class OneTimeTrigger {
-    private final String id;
+public class OneTimeTrigger implements Trigger {
+    private final long fireAtMs;
 
-    public OneTimeTrigger() {
-        this.id = "OneTimeTrigger";
+    public OneTimeTrigger(long fireAtMs) {
+        if (fireAtMs < 0) {
+            throw new IllegalArgumentException("fireAtMs must be non-negative");
+        }
+        this.fireAtMs = fireAtMs;
     }
 
-    public String getId() {
-        return id;
+    @Override
+    public Long nextFireTime(long afterMs) {
+        return afterMs < fireAtMs ? fireAtMs : null;
     }
 
+    @Override
+    public boolean isRecurring() {
+        return false;
+    }
+
+    @Override
     public String describe() {
-        return "OneTimeTrigger:" + id;
+        return "OneTimeTrigger:fireAtMs=" + fireAtMs;
     }
 }

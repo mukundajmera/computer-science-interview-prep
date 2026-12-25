@@ -1,5 +1,3 @@
-package v3_optimized;
-
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;

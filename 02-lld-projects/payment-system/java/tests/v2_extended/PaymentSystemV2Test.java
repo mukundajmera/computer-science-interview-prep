@@ -79,4 +79,27 @@ public class PaymentSystemV2Test {
         webhookHandler.handleWebhook(txId, PaymentOrchestrator.TransactionState.DECLINED);
         assertEquals(PaymentOrchestrator.TransactionState.COMPLETED, orchestrator.getTransaction(txId).state);
     }
+
+    @Test
+    void testRiskRuleRetryPolicyAndServiceFacade() {
+        java.util.Set<String> blocked = new java.util.HashSet<>();
+        blocked.add("tok_blocked");
+        RiskRule rule = new RiskRule(5000L, blocked, null);
+        RetryPolicy policy = new RetryPolicy(2, 50L, 2.0);
+        PaymentService service = new PaymentService(new PaymentOrchestrator(), rule, policy);
+
+        assertTrue(policy.shouldRetry(1, true));
+        assertFalse(policy.shouldRetry(1, false));
+        assertEquals(100L, policy.nextDelayMs(2));
+
+        PaymentOrchestrator.PaymentResponse blockedResp = service.processPayment(
+                new PaymentOrchestrator.PaymentRequest("uuid-blk", 1000, "USD", "tok_blocked")
+        );
+        assertEquals("REJECTED", blockedResp.status);
+
+        PaymentOrchestrator.PaymentResponse okResp = service.processPayment(
+                new PaymentOrchestrator.PaymentRequest("uuid-ok", 1000, "USD", "tok_1")
+        );
+        assertEquals("SUCCESS", okResp.status);
+    }
 }
