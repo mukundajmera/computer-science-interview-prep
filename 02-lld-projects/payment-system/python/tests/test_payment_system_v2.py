@@ -3,9 +3,16 @@ import sys
 import os
 
 # Add v2-extended to sys.path
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '../v2-extended')))
+_V2_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), '../v2-extended'))
+if _V2_DIR not in sys.path:
+    sys.path.insert(0, _V2_DIR)
+for _mod in ("payment_service", "payment_orchestrator", "webhook_handler", "retry_policy", "risk_rule"):
+    sys.modules.pop(_mod, None)
 
 from payment_orchestrator import PaymentOrchestrator, PaymentRequest, TransactionState
+from payment_service import PaymentService
+from retry_policy import RetryPolicy
+from risk_rule import RiskRule
 from webhook_handler import WebhookHandler
 
 class TestV2(unittest.TestCase):
@@ -71,6 +78,24 @@ class TestV2(unittest.TestCase):
         
         self.webhook_handler.handle_webhook(tx_id, "DECLINED")
         self.assertEqual(self.orchestrator.transactions[tx_id].state, TransactionState.COMPLETED)
+
+    def test_risk_rule_retry_policy_and_service_facade(self):
+        rule = RiskRule(max_amount_cents=5000, blocked_tokens={"tok_blocked"})
+        policy = RetryPolicy(max_retries=2, base_delay_ms=50, multiplier=2.0)
+        service = PaymentService(risk_rule=rule, retry_policy=policy)
+
+        self.assertTrue(policy.should_retry(1, transient=True))
+        self.assertFalse(policy.should_retry(1, transient=False))
+        self.assertEqual(policy.next_delay_ms(2), 100)
+
+        blocked = service.process_payment(PaymentRequest("uuid-blk", 1000, "USD", "tok_blocked"))
+        self.assertEqual(blocked["status"], "REJECTED")
+
+        over_limit = service.process_payment(PaymentRequest("uuid-big", 9000, "USD", "tok_1"))
+        self.assertEqual(over_limit["status"], "REJECTED")
+
+        ok = service.process_payment(PaymentRequest("uuid-ok", 1000, "USD", "tok_1"))
+        self.assertEqual(ok["status"], "SUCCESS")
 
 if __name__ == "__main__":
     unittest.main()

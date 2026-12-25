@@ -1,18 +1,12 @@
 /**
- * RetryPolicy for job-scheduler (v2-extended).
+ * RetryPolicy interface for job-scheduler (v2-extended).
  */
-public class RetryPolicy {
-    private final String id;
+public interface RetryPolicy {
+    boolean shouldRetry(int attempt);
 
-    public RetryPolicy() {
-        this.id = "RetryPolicy";
-    }
+    long nextDelayMs(int attempt);
 
-    public String getId() {
-        return id;
-    }
-
-    public String describe() {
-        return "RetryPolicy:" + id;
+    default String describe() {
+        return "RetryPolicy:" + getClass().getSimpleName();
     }
 }

@@ -1,18 +1,18 @@
 /**
- * Trigger for job-scheduler (v2-extended).
+ * Trigger interface for job-scheduler (v2-extended).
  */
-public class Trigger {
-    private final String id;
+public interface Trigger {
+    /**
+     * Return the next fire timestamp in epoch ms strictly after afterMs, or null.
+     */
+    Long nextFireTime(long afterMs);
 
-    public Trigger() {
-        this.id = "Trigger";
-    }
+    /**
+     * Return true if this trigger can fire more than once.
+     */
+    boolean isRecurring();
 
-    public String getId() {
-        return id;
-    }
-
-    public String describe() {
-        return "Trigger:" + id;
+    default String describe() {
+        return "Trigger:" + getClass().getSimpleName();
     }
 }

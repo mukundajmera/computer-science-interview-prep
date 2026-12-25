@@ -85,4 +85,35 @@ public class PaymentSystemV3Test {
         service.handleWebhook(txId, PaymentService.TransactionState.DECLINED);
         assertEquals(PaymentService.TransactionState.COMPLETED, service.getTransaction(txId).state);
     }
+
+    @Test
+    void testV3LedgerOutboxDisputeAndVault() {
+        TokenVault vault = new TokenVault();
+        String token = vault.tokenize("4111-1111-1111-4242");
+        assertEquals("4242", vault.getLast4(token));
+        assertTrue(vault.isActive(token));
+        assertTrue(vault.revoke(token));
+        assertFalse(vault.isActive(token));
+
+        LedgerService ledger = new LedgerService();
+        ledger.recordTransfer("tx_1", "buyer", "merchant", 1500L, "USD");
+        assertTrue(ledger.isBalanced());
+        assertEquals(-1500L, ledger.getBalance("buyer"));
+        assertEquals(1500L, ledger.getBalance("merchant"));
+
+        OutboxPublisher outbox = new OutboxPublisher();
+        assertTrue(outbox.enqueue("evt_1", "payment.completed", "tx_1"));
+        assertFalse(outbox.enqueue("evt_1", "payment.completed", "tx_1"));
+        java.util.List<String> seen = new java.util.ArrayList<>();
+        assertEquals(1, outbox.publishPending(e -> seen.add(e.eventId)));
+        assertEquals(1, seen.size());
+        assertEquals(0, outbox.pendingCount());
+        assertEquals(1, outbox.publishedCount());
+
+        DisputeManager disputes = new DisputeManager();
+        DisputeManager.Dispute disp = disputes.openDispute("tx_1", "fraud", 1500L);
+        assertEquals("OPEN", disp.status);
+        disputes.resolveDispute(disp.disputeId, true);
+        assertEquals("WON", disputes.getDispute(disp.disputeId).status);
+    }
 }

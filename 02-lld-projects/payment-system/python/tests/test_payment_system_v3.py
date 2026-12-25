@@ -3,9 +3,24 @@ import sys
 import os
 
 # Add v3-optimized to sys.path
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '../v3-optimized')))
+_V3_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), '../v3-optimized'))
+if _V3_DIR not in sys.path:
+    sys.path.insert(0, _V3_DIR)
+for _mod in (
+    "payment_service",
+    "ledger_entry",
+    "ledger_service",
+    "outbox_publisher",
+    "dispute_manager",
+    "token_vault",
+):
+    sys.modules.pop(_mod, None)
 
+from dispute_manager import DisputeManager
+from ledger_service import LedgerService
+from outbox_publisher import OutboxPublisher
 from payment_service import PaymentService, PaymentRequest, TransactionState
+from token_vault import TokenVault
 
 class TestV3(unittest.TestCase):
     def setUp(self):
@@ -85,6 +100,35 @@ class TestV3(unittest.TestCase):
         
         self.service.handle_webhook(tx_id, "DECLINED")
         self.assertEqual(self.service.transactions[tx_id].state, TransactionState.COMPLETED)
+
+    def test_v3_ledger_outbox_dispute_and_vault(self):
+        vault = TokenVault()
+        token = vault.tokenize("4111-1111-1111-4242")
+        self.assertEqual(vault.get_last4(token), "4242")
+        self.assertTrue(vault.is_active(token))
+        self.assertTrue(vault.revoke(token))
+        self.assertFalse(vault.is_active(token))
+
+        ledger = LedgerService()
+        ledger.record_transfer("tx_1", "buyer", "merchant", 1500, "USD")
+        self.assertTrue(ledger.is_balanced())
+        self.assertEqual(ledger.get_balance("buyer"), -1500)
+        self.assertEqual(ledger.get_balance("merchant"), 1500)
+
+        outbox = OutboxPublisher()
+        self.assertTrue(outbox.enqueue("evt_1", "payment.completed", {"tx_id": "tx_1"}))
+        self.assertFalse(outbox.enqueue("evt_1", "payment.completed", {"tx_id": "tx_1"}))
+        seen = []
+        self.assertEqual(outbox.publish_pending(lambda e: seen.append(e.event_id)), 1)
+        self.assertEqual(seen, ["evt_1"])
+        self.assertEqual(outbox.pending_count(), 0)
+        self.assertEqual(outbox.published_count(), 1)
+
+        disputes = DisputeManager()
+        disp = disputes.open_dispute("tx_1", "fraud", 1500)
+        self.assertEqual(disp.status, "OPEN")
+        disputes.resolve_dispute(disp.dispute_id, merchant_won=True)
+        self.assertEqual(disputes.get_dispute(disp.dispute_id).status, "WON")
 
 if __name__ == "__main__":
     unittest.main()
