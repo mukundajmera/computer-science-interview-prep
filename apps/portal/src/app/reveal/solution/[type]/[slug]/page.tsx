@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { MarkdownRenderer } from "@/components/content/MarkdownRenderer";
+import { DiagramList } from "@/components/content/DiagramList";
 import { buildArticleOutline } from "@/content/heading-anchors";
 import { listInterviewProblems } from "@/content/interviews";
 import { renderStaticRevealMarkdown } from "@/content/static-reveal";
@@ -37,7 +38,7 @@ export default async function StaticSolutionRevealPage({ params }: Props) {
   );
   if (!problem) notFound();
 
-  const html = await renderStaticRevealMarkdown(
+  const reveal = await renderStaticRevealMarkdown(
     {
       kind: "solution",
       type: problem.type,
@@ -45,15 +46,16 @@ export default async function StaticSolutionRevealPage({ params }: Props) {
     },
     `/reveal/solution/${problem.type}/${problem.slug}`
   );
-  if (!html) notFound();
+  if (!reveal) notFound();
 
-  const outline = buildArticleOutline([{ html }], [], { demote: false });
+  const outline = buildArticleOutline([{ html: reveal.html }], [], { demote: false });
   const nav = solutionNav(listInterviewProblems(), problem.type, problem.slug);
 
   return (
     <>
       <article data-reveal-content="">
-        <MarkdownRenderer html={outline.sections[0]?.html ?? html} searchable={false} />
+        <MarkdownRenderer html={outline.sections[0]?.html ?? reveal.html} searchable={false} />
+        <DiagramList diagrams={reveal.diagrams} />
       </article>
       <SiblingNav
         kind="solution"

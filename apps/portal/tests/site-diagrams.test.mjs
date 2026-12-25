@@ -179,6 +179,8 @@ test("wiring: article pages load their diagrams, render links as anchors and sho
   assert.match(article, /diagrams\.length > 0[\s\S]*<DiagramList diagrams=\{diagrams\}/);
   assert.match(read("src/content/markdown-sections.ts"), /renderPortalMarkdown\(raw, markdownPath, currentRoute, options\)/);
   assert.match(read("src/content/resource-links.ts"), /options\.diagramPaths\?\.has\(repoPath\)/);
+  assert.match(read("src/content/static-reveal.ts"), /loadPageDiagrams/);
+  assert.match(read("src/app/reveal/solution/[type]/[slug]/page.tsx"), /<DiagramList diagrams=\{reveal\.diagrams\}/);
 });
 
 const outDir = path.join(portalRoot, "out");
@@ -222,7 +224,6 @@ test("export: every diagram link on the wired pages is an anchor to a diagram on
     "06-genai-systems/02-llm-hld-projects/llm-evaluation-safety-platform/diagrams/legacy-to-successor-map.mmd",
     "06-genai-systems/diagrams/tool_call.mmd",
     "case-studies/diagrams/stripe-ledger-engine-architecture.mmd",
-    "diagrams/arch.mmd",
     "diagrams/components/cache-layer.mmd",
     "diagrams/components/cdn-network.mmd",
     "diagrams/components/database-cluster.mmd",
@@ -230,6 +231,13 @@ test("export: every diagram link on the wired pages is an anchor to a diagram on
     "diagrams/components/message-queue.mmd",
   ]);
   assert.ok(mmd.length - notShown.length >= 330);
+  const textToSqlReveal = fs.readFileSync(
+    path.join(outDir, "reveal/solution/genai-hld/text-to-sql-assistant/index.html"),
+    "utf-8"
+  );
+  for (const diagram of ["diagrams/arch.mmd", "diagrams/corr.mmd", "diagrams/exec.mmd"]) {
+    assert.ok(textToSqlReveal.includes(`id=\"${dp.diagramId(diagram)}\"`), `${diagram} is shown on the Text-to-SQL reveal`);
+  }
   // The audit's named cases: shared GenAI diagrams linked from concept READMEs now point at the page.
   const concept = fs.readFileSync(path.join(outDir, "genai/concepts/agents-mcp-memory/index.html"), "utf-8");
   assert.ok(concept.includes('href="#diagram-06-genai-systems-diagrams-agent-loop"'));

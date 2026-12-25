@@ -63,6 +63,11 @@ function checkPageAnchors(relativeFile, html, violations) {
     headingIds.add(id);
   }
 
+  // Diagram blocks sit outside the prose box but are valid in-page targets.
+  for (const diagram of dom.matchAll(/<div id="(diagram-[^"]+)"/g)) {
+    headingIds.add(diagram[1]);
+  }
+
   for (const link of proseHtml.matchAll(/<a\b[^>]*\shref="#([^"]*)"[^>]*>/g)) {
     const fragment = link[1];
     if (!isPlainFragment(fragment)) continue;

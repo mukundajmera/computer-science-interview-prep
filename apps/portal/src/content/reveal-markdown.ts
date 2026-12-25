@@ -4,11 +4,17 @@ import {
 } from "./safe-content";
 
 export interface RevealMarkdownDependencies extends ResolveRevealOptions {
+  includeSourcePath?: boolean;
   loadFile: (relativePath: string) => string | null;
   renderMarkdown: (
     markdown: string,
     relativePath: string
   ) => Promise<{ html: string }>;
+}
+
+export interface RevealMarkdownResult {
+  html: string;
+  sourcePath: string;
 }
 
 const POINTER_MAX_HEADINGS = 4;
@@ -42,7 +48,7 @@ export function pointerStubTarget(raw: string, relativePath: string): string | n
 export async function renderRevealMarkdown(
   request: unknown,
   dependencies: RevealMarkdownDependencies
-): Promise<string | null> {
+): Promise<string | RevealMarkdownResult | null> {
   const relativePath = resolveRevealMarkdownPath(request, dependencies);
   if (!relativePath) return null;
 
@@ -54,5 +60,5 @@ export async function renderRevealMarkdown(
   const { html } = targetRaw
     ? await dependencies.renderMarkdown(targetRaw, target as string)
     : await dependencies.renderMarkdown(raw, relativePath);
-  return html;
+  return dependencies.includeSourcePath ? { html, sourcePath: target ?? relativePath } : html;
 }
