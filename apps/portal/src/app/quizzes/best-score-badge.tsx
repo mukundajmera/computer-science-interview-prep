@@ -23,7 +23,14 @@ export function BestScoreBadge({ slug, total, bands }: Props) {
   const [best, setBest] = useState<QuizAttempt | null>(null);
 
   useEffect(() => {
-    setBest(getBestAttempt(loadQuizAttempts(slug)));
+    const refreshBest = () => setBest(getBestAttempt(loadQuizAttempts(slug)));
+    refreshBest();
+    window.addEventListener("sdp-quiz-updated", refreshBest);
+    window.addEventListener("storage", refreshBest);
+    return () => {
+      window.removeEventListener("sdp-quiz-updated", refreshBest);
+      window.removeEventListener("storage", refreshBest);
+    };
   }, [slug]);
 
   if (!best) return null;

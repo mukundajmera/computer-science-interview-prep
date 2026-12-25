@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { StructuredQuiz } from "@/content/quiz-parser";
 import { bandForScore, loadQuizAttempts } from "@/app/quizzes/quiz-results";
 import { browserStorage, resetQuiz } from "@/components/progress/reset-storage";
@@ -23,6 +23,7 @@ export function QuizRunner({ quiz }: Props) {
   const [attempts, setAttempts] = useState<Attempt[]>([]);
   const [retryIds, setRetryIds] = useState<number[] | null>(null);
   const [retryResult, setRetryResult] = useState<{ correct: number; total: number } | null>(null);
+  const scorePanelRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const loaded = loadQuizAttempts(quiz.slug).filter(
@@ -30,6 +31,12 @@ export function QuizRunner({ quiz }: Props) {
     );
     setAttempts(loaded);
   }, [quiz.slug]);
+
+  useEffect(() => {
+    if (!submitted) return;
+    scorePanelRef.current?.focus({ preventScroll: true });
+    scorePanelRef.current?.scrollIntoView({ block: "start" });
+  }, [submitted]);
 
   const handleSelect = (qId: number, letter: string) => {
     // If submitted, don't allow selecting unless we are in retry mode
@@ -80,6 +87,7 @@ export function QuizRunner({ quiz }: Props) {
     try {
       localStorage.setItem(`quiz-progress-${quiz.slug}`, JSON.stringify(newAttempts));
     } catch {}
+    window.dispatchEvent(new CustomEvent("sdp-quiz-updated"));
   };
 
   const handleClearAttempts = () => {
@@ -129,13 +137,13 @@ export function QuizRunner({ quiz }: Props) {
       </div>
 
       {retryResult && submitted ? (
-        <div className="mb-8 p-6 bg-blue-50 border border-blue-200 rounded-lg dark:bg-blue-950 dark:border-blue-800">
+        <div ref={scorePanelRef} tabIndex={-1} className="mb-8 scroll-mt-20 p-6 bg-blue-50 border border-blue-200 rounded-lg dark:bg-blue-950 dark:border-blue-800">
           <h2 className="text-2xl font-bold text-blue-900 mb-2 dark:text-blue-100">
             {retryResult.correct} of {retryResult.total} missed now correct
           </h2>
         </div>
       ) : submitted && currentAttempt && (
-        <div className="mb-8 p-6 bg-blue-50 border border-blue-200 rounded-lg dark:bg-blue-950 dark:border-blue-800">
+        <div ref={scorePanelRef} tabIndex={-1} className="mb-8 scroll-mt-20 p-6 bg-blue-50 border border-blue-200 rounded-lg dark:bg-blue-950 dark:border-blue-800">
           <h2 className="text-2xl font-bold text-blue-900 mb-2 dark:text-blue-100">
             Score: {currentAttempt.score} / {currentAttempt.total} ({Math.round((currentAttempt.score / currentAttempt.total) * 100)}%)
           </h2>
