@@ -36,12 +36,22 @@ export function generateStaticParams() {
   }));
 }
 
+const JOINING_WORDS = new Set(["And", "Of", "Vs", "To", "For", "The", "In", "On", "Or"]);
+
+/** Lower-cases joining words after the first word so titles read "Search in Rotated Array". */
+function practiceTitle(title: string): string {
+  return title
+    .split(" ")
+    .map((word, index) => (index > 0 && JOINING_WORDS.has(word) ? word.toLowerCase() : word))
+    .join(" ");
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const found = findProblem(params);
   if (!found) return {};
 
   return buildArticleMetadata({
-    title: trackTitle(found.problem.title, "coding"),
+    title: trackTitle(`${practiceTitle(found.problem.title)} Practice`, "coding"),
     href: found.problem.href,
     description: await articleDescriptionFromMarkdown(
       found.problem.markdownFile,
