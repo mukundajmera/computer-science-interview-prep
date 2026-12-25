@@ -56,7 +56,7 @@ test("coding hub labels every README stub as coming soon without a completion ti
   }
   const html = fs.readFileSync(exportPath, "utf-8");
   for (const topic of stubs) {
-    const card = html.match(new RegExp(`<a[^>]+href="[^"]*/coding/${topic}"[^>]*>[\\s\\S]*?<\\/a>`));
+    const card = html.match(new RegExp(`<a[^>]+href="[^"]*/coding/${topic}/?"[^>]*>[\\s\\S]*?<\\/a>`));
     assert.ok(card, `${topic} must remain linked from the coding hub`);
     assert.match(card[0], /Coming soon/i, `${topic} is missing its Coming soon badge`);
     assert.doesNotMatch(card[0], /✅|✓/, `${topic} must not show a completion tick`);
