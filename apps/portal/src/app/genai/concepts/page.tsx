@@ -9,7 +9,7 @@ export default function GenAIConceptsPage() {
   const { genaiConcepts } = buildRegistry();
 
   return (
-    <div>
+    <div data-pagefind-body="">
       <PageHeader title="🤖 GenAI Concepts" description="Core concepts for generative AI and LLM systems" />
       <ContentList items={genaiConcepts} />
     </div>

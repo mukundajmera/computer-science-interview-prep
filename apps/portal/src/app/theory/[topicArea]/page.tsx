@@ -28,7 +28,7 @@ export default function TopicAreaPage({ params }: Props) {
   if (articles.length === 0) notFound();
 
   return (
-    <div>
+    <div data-pagefind-body="">
       <PageHeader title={slugToTitle(params.topicArea)} />
       <ContentSection>
         <ContentList items={articles} columns="one" />

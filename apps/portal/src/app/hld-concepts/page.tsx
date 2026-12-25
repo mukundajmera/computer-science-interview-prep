@@ -10,7 +10,7 @@ export default function HLDConceptsPage() {
   const { hldConcepts } = buildRegistry();
 
   return (
-    <div>
+    <div data-pagefind-body="">
       <PageHeader
         title="⚙️ HLD Concepts"
         description={`${hldConcepts.length} system design building blocks`}

@@ -53,7 +53,7 @@ export default async function StaticSolutionRevealPage({ params }: Props) {
 
   return (
     <>
-      <article data-reveal-content="">
+      <article data-pagefind-ignore="" data-reveal-content="">
         <MarkdownRenderer html={outline.sections[0]?.html ?? reveal.html} searchable={false} />
         <DiagramList diagrams={reveal.diagrams} />
       </article>

@@ -43,7 +43,7 @@ export default function ResourceCategoryPage({ params }: Props) {
   const nav = categoryNav(listResourceCategories(), category.slug);
 
   return (
-    <div>
+    <div data-pagefind-body="">
       <PageHeader title={category.label} description={category.description} />
 
       <ContentSection>

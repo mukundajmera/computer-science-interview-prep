@@ -33,7 +33,7 @@ export default function PatternCategoryPage({ params }: Props) {
   if (items.length === 0) notFound();
 
   return (
-    <div>
+    <div data-pagefind-body="">
       <PageHeader title={`${slugToTitle(params.category)} Patterns`} />
       <ContentSection>
         <ContentList items={items} />

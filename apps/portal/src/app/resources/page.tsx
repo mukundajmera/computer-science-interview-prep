@@ -11,7 +11,7 @@ export default function ResourcesPage() {
   const resources = listResourceEntries();
 
   return (
-    <div>
+    <div data-pagefind-body="">
       <PageHeader
         title="🧭 Resources"
         description="Study plans, cheatsheets, interview tips, and templates for focused practice."

@@ -21,7 +21,7 @@ export default function TheoryPage() {
   );
 
   return (
-    <div>
+    <div data-pagefind-body="">
       <PageHeader
         title="📚 Theory"
         description="Core CS fundamentals for system design"

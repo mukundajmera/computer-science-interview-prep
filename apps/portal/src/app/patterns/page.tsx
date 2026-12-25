@@ -22,7 +22,7 @@ export default function PatternsPage() {
   const order = ["creational", "structural", "behavioral"] as const;
 
   return (
-    <div>
+    <div data-pagefind-body="">
       <PageHeader
         title="🎨 Design Patterns"
         description={`${patterns.length} GoF patterns in Java & Python`}

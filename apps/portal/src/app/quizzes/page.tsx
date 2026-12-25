@@ -10,7 +10,7 @@ export default function QuizzesPage() {
   const quizzes = listQuizEntries();
 
   return (
-    <div>
+    <div data-pagefind-body="">
       <PageHeader
         title="📝 Quizzes"
         description="Test your knowledge with quizzes covering design patterns, LLD projects, and more. Answers are hidden by default — attempt the quiz first!"

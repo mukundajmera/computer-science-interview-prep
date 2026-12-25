@@ -11,7 +11,7 @@ export default function FlashcardsPage() {
   const decks = getCachedDecks();
 
   return (
-    <div className="max-w-6xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
+    <div data-pagefind-body="" className="max-w-6xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
       <div className="mb-8">
         <h1 className="text-3xl font-extrabold text-gray-900 dark:text-gray-100 tracking-tight mb-2">
           🧠 Interview Flashcards

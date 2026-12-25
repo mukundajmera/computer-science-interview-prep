@@ -39,7 +39,7 @@ export default function InterviewPage() {
   }));
 
   return (
-    <div>
+    <div data-pagefind-body="">
       <PageHeader
         title="🎯 Interview Mode"
         description="Practice system design and behavioral interviews with a step-by-step guided walkthrough. Each session follows a time-boxed template with prompts, tips, and a built-in timer."

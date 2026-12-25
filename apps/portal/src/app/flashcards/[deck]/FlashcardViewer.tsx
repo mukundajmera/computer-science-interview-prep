@@ -306,6 +306,7 @@ export function FlashcardViewer({ deckId, cards: initialCards }: FlashcardViewer
 
           {/* Back */}
           <div 
+            data-pagefind-ignore=""
             className="absolute inset-0 bg-gray-50 border-2 border-gray-300 rounded-xl shadow-lg p-8 flex flex-col justify-center items-center text-center dark:bg-gray-800 dark:border-gray-600"
             style={{ backfaceVisibility: "hidden", transform: "rotateY(180deg)" }}
           >

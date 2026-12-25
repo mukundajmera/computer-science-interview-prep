@@ -100,7 +100,7 @@ export function RevealPanel({
   };
 
   return (
-    <div className={`mt-8 rounded-xl border border-dashed p-6 ${classes.panel}`}>
+    <div data-pagefind-ignore="" className={`mt-8 rounded-xl border border-dashed p-6 ${classes.panel}`}>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 className={`text-lg font-semibold ${classes.title}`}>{title}</h2>
         <button

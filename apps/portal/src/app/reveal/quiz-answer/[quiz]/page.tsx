@@ -44,7 +44,7 @@ export default async function StaticQuizAnswerRevealPage({ params }: Props) {
 
   return (
     <>
-      <article data-reveal-content="">
+      <article data-pagefind-ignore="" data-reveal-content="">
         <MarkdownRenderer html={outline.sections[0]?.html ?? reveal.html} searchable={false} />
       </article>
       <SiblingNav

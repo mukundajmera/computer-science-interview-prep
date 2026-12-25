@@ -29,7 +29,7 @@ export default async function CodingPage() {
     : "";
 
   return (
-    <div>
+    <div data-pagefind-body="">
       <PageHeader
         title="🔁 Coding Patterns"
         description="Algorithm pattern packs used in coding rounds that often accompany system design interviews."

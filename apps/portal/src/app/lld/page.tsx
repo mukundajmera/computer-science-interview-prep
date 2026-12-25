@@ -16,7 +16,7 @@ export default function LLDPage() {
   };
 
   return (
-    <div>
+    <div data-pagefind-body="">
       <PageHeader
         title="🏗️ LLD Projects"
         description={`${lldProjects.length} low-level design projects with Java & Python`}
