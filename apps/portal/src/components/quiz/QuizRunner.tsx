@@ -21,7 +21,8 @@ export function QuizRunner({ quiz }: Props) {
   const [answers, setAnswers] = useState<Record<number, string>>({});
   const [submitted, setSubmitted] = useState(false);
   const [attempts, setAttempts] = useState<Attempt[]>([]);
-  const [showMissedOnly, setShowMissedOnly] = useState(false);
+  const [retryIds, setRetryIds] = useState<number[] | null>(null);
+  const [retryResult, setRetryResult] = useState<{ correct: number; total: number } | null>(null);
 
   useEffect(() => {
     const loaded = loadQuizAttempts(quiz.slug).filter(
@@ -32,19 +33,21 @@ export function QuizRunner({ quiz }: Props) {
 
   const handleSelect = (qId: number, letter: string) => {
     // If submitted, don't allow selecting unless we are in retry mode
-    if (submitted && !showMissedOnly) return;
+    if (submitted && retryIds === null) return;
     setAnswers((prev) => ({ ...prev, [qId]: letter }));
   };
 
   const handleSubmit = () => {
     setSubmitted(true);
-    setShowMissedOnly(false); // Reset this on a fresh submit
-    
     let correct = 0;
     const sections: Record<string, { correct: number; total: number }> = {};
     const missed: number[] = [];
 
-    quiz.questions.forEach((q) => {
+    const questionsToScore = retryIds === null
+      ? quiz.questions
+      : quiz.questions.filter((q) => retryIds.includes(q.id));
+
+    questionsToScore.forEach((q) => {
       if (!sections[q.section]) {
         sections[q.section] = { correct: 0, total: 0 };
       }
@@ -59,10 +62,15 @@ export function QuizRunner({ quiz }: Props) {
       }
     });
 
+    if (retryIds !== null) {
+      setRetryResult({ correct, total: questionsToScore.length });
+      return;
+    }
+
     const attempt: Attempt = {
       date: new Date().toISOString(),
       score: correct,
-      total: quiz.questions.length,
+      total: questionsToScore.length,
       sections,
       missed,
     };
@@ -87,7 +95,8 @@ export function QuizRunner({ quiz }: Props) {
     setAttempts([]);
     setSubmitted(false);
     setAnswers({});
-    setShowMissedOnly(false);
+    setRetryIds(null);
+    setRetryResult(null);
   };
 
   const currentAttempt = submitted ? attempts[attempts.length - 1] : null;
@@ -119,7 +128,13 @@ export function QuizRunner({ quiz }: Props) {
         )}
       </div>
 
-      {submitted && currentAttempt && (
+      {retryResult && submitted ? (
+        <div className="mb-8 p-6 bg-blue-50 border border-blue-200 rounded-lg dark:bg-blue-950 dark:border-blue-800">
+          <h2 className="text-2xl font-bold text-blue-900 mb-2 dark:text-blue-100">
+            {retryResult.correct} of {retryResult.total} missed now correct
+          </h2>
+        </div>
+      ) : submitted && currentAttempt && (
         <div className="mb-8 p-6 bg-blue-50 border border-blue-200 rounded-lg dark:bg-blue-950 dark:border-blue-800">
           <h2 className="text-2xl font-bold text-blue-900 mb-2 dark:text-blue-100">
             Score: {currentAttempt.score} / {currentAttempt.total} ({Math.round((currentAttempt.score / currentAttempt.total) * 100)}%)
@@ -142,24 +157,44 @@ export function QuizRunner({ quiz }: Props) {
           </ul>
           
           {currentAttempt.missed.length > 0 && (
-              <button 
-                onClick={() => {
-                  setShowMissedOnly(!showMissedOnly);
-                  if (!showMissedOnly) {
-                    setSubmitted(false); // Un-submit so they can re-answer the missed ones
-                  }
+            <button
+              onClick={() => {
+                  const missed = currentAttempt.missed;
+                  setRetryIds(missed);
+                  setRetryResult(null);
+                  setAnswers((previous) => {
+                    const next = { ...previous };
+                    missed.forEach((id) => delete next[id]);
+                    return next;
+                  });
+                  setSubmitted(false);
                 }}
                 className="text-sm font-medium text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-400 underline"
               >
-                  {showMissedOnly ? "Show all questions" : "Retry/Review missed only"}
-              </button>
+              Retry/Review missed only
+            </button>
           )}
+        </div>
+      )}
+
+      {retryIds !== null && (
+        <div className="mb-4">
+          <button
+            type="button"
+            onClick={() => {
+              setRetryIds(null);
+              setRetryResult(null);
+            }}
+            className="text-sm font-medium text-blue-600 dark:text-blue-400 hover:text-blue-800 underline"
+          >
+            Show all questions
+          </button>
         </div>
       )}
 
       <div className="space-y-8">
         {quiz.questions
-          .filter(q => showMissedOnly ? currentAttempt?.missed.includes(q.id) : true)
+          .filter((q) => retryIds === null || retryIds.includes(q.id))
           .map((q) => (
           <div key={q.id} id={`question-${q.id}`} className="border border-gray-200 rounded-lg p-6 bg-white shadow-sm dark:border-gray-800 dark:bg-gray-900">
             {/* GitHub slug of "### Question N ⭐": the lld-interview-framework answer key links to #question-N- */}
@@ -192,7 +227,7 @@ export function QuizRunner({ quiz }: Props) {
                   <button
                     key={opt.letter}
                     onClick={() => handleSelect(q.id, opt.letter)}
-                    disabled={submitted && !showMissedOnly}
+                    disabled={submitted && retryIds === null}
                     className={`w-full text-left p-3 rounded border transition-colors flex items-start ${bgClass}`}
                   >
                     <span className="font-bold mr-3">{opt.letter})</span>
