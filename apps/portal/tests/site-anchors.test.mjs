@@ -74,7 +74,78 @@ function checkPageAnchors(relativeFile, html, violations) {
   }
 }
 
-test("exported resource and reveal pages have heading ids and valid plain #x anchors", (t) => {
+function collectAllIds(dom) {
+  const ids = new Set();
+  for (const match of dom.matchAll(/\sid="([^"]+)"/g)) {
+    ids.add(match[1]);
+  }
+  return ids;
+}
+
+function resolveCrossPageTarget(relativeFile, hrefPath) {
+  const basePath = "/computer-science-interview-prep";
+  let cleanPath = hrefPath;
+  if (cleanPath === basePath) {
+    cleanPath = "/";
+  } else if (cleanPath.startsWith(`${basePath}/`)) {
+    cleanPath = cleanPath.slice(basePath.length);
+  }
+
+  const currentDir = path.posix.dirname(`/${relativeFile}`);
+  const resolved = cleanPath.startsWith("/")
+    ? path.posix.normalize(cleanPath)
+    : path.posix.resolve(currentDir, cleanPath);
+  const trimmed = resolved.replace(/^\/+|\/+$/g, "");
+  return trimmed ? `${trimmed}/index.html` : "index.html";
+}
+
+function checkCrossPageAnchors(rootDir, relativeFile, html, idCache, violations) {
+  const dom = stripDynamicMarkup(html);
+  const proseHtml = extractProseHtml(dom);
+  if (!proseHtml) return;
+
+  for (const link of proseHtml.matchAll(/<a\b[^>]*\shref="([^"]*)"[^>]*>/g)) {
+    const href = link[1];
+    if (!href || href.startsWith("#")) continue;
+    if (/^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(href)) continue;
+
+    const hashIndex = href.indexOf("#");
+    if (hashIndex === -1) continue;
+
+    const hrefPath = href.slice(0, hashIndex).split("?")[0];
+    const fragment = href.slice(hashIndex + 1);
+    if (!hrefPath || !isPlainFragment(fragment)) continue;
+
+    const targetRelative = resolveCrossPageTarget(relativeFile, hrefPath);
+    let targetIds = idCache.get(targetRelative);
+    if (targetIds === undefined) {
+      const targetFile = path.join(rootDir, targetRelative);
+      if (!fs.existsSync(targetFile)) {
+        targetIds = null;
+      } else {
+        targetIds = collectAllIds(
+          stripDynamicMarkup(fs.readFileSync(targetFile, "utf-8"))
+        );
+      }
+      idCache.set(targetRelative, targetIds);
+    }
+
+    if (targetIds === null) {
+      violations.push(
+        `${relativeFile}: cross-page link ${href} target ${targetRelative} does not exist`
+      );
+      continue;
+    }
+
+    if (!targetIds.has(fragment)) {
+      violations.push(
+        `${relativeFile}: cross-page link ${href} has no matching id #${fragment} in ${targetRelative}`
+      );
+    }
+  }
+}
+
+test("exported resource, concepts, theory, and reveal pages have valid in-page and cross-page #x anchors", (t) => {
   if (!fs.existsSync(outDir)) {
     t.diagnostic(
       "apps/portal/out not built yet — run GITHUB_PAGES=true npm --prefix apps/portal run build " +
@@ -86,16 +157,64 @@ test("exported resource and reveal pages have heading ids and valid plain #x anc
   const files = [
     ...walkIndexHtml(path.join(outDir, "resources")),
     ...walkIndexHtml(path.join(outDir, "reveal")),
+    ...walkIndexHtml(path.join(outDir, "concepts")),
+    ...walkIndexHtml(path.join(outDir, "theory")),
   ].sort();
 
-  assert.ok(files.length > 0, `no resource or reveal pages found under ${outDir}`);
+  assert.ok(files.length > 0, `no resource, concepts, theory, or reveal pages found under ${outDir}`);
 
   const violations = [];
+  const idCache = new Map();
   for (const file of files) {
     const relative = path.relative(outDir, file).split(path.sep).join("/");
-    checkPageAnchors(relative, fs.readFileSync(file, "utf-8"), violations);
+    const html = fs.readFileSync(file, "utf-8");
+    checkPageAnchors(relative, html, violations);
+    checkCrossPageAnchors(outDir, relative, html, idCache, violations);
   }
   assert.deepEqual(violations, []);
+});
+
+test("cross-page anchor checker resolves valid targets and catches missing ids or pages", () => {
+  const tmpDir = fs.mkdtempSync(path.join(path.dirname(outDir), ".tmp-cross-anchors-"));
+  try {
+    fs.mkdirSync(path.join(tmpDir, "concepts"), { recursive: true });
+    fs.mkdirSync(path.join(tmpDir, "resources/study-plans/1-month-plan"), {
+      recursive: true,
+    });
+    fs.writeFileSync(
+      path.join(tmpDir, "concepts/index.html"),
+      '<article class="prose max-w-[70ch]"><span id="creational-patterns"></span><h3 id="choosing-a-database">Choosing a Database</h3></article>'
+    );
+
+    const validSource =
+      '<article class="prose max-w-[70ch]"><a href="../../../concepts/#creational-patterns">Creational</a><a href="../../../concepts/#choosing-a-database">DB</a></article>';
+    const clean = [];
+    checkCrossPageAnchors(
+      tmpDir,
+      "resources/study-plans/1-month-plan/index.html",
+      validSource,
+      new Map(),
+      clean
+    );
+    assert.deepEqual(clean, []);
+
+    const brokenSource =
+      '<article class="prose max-w-[70ch]"><a href="../../../concepts/#missing-anchor">Missing</a><a href="../../../no-such-page/#sec">Gone</a></article>';
+    const found = [];
+    checkCrossPageAnchors(
+      tmpDir,
+      "resources/study-plans/1-month-plan/index.html",
+      brokenSource,
+      new Map(),
+      found
+    );
+    assert.deepEqual(found, [
+      "resources/study-plans/1-month-plan/index.html: cross-page link ../../../concepts/#missing-anchor has no matching id #missing-anchor in concepts/index.html",
+      "resources/study-plans/1-month-plan/index.html: cross-page link ../../../no-such-page/#sec target no-such-page/index.html does not exist",
+    ]);
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
 });
 
 test("anchor checker catches missing heading ids, broken plain links, and skips emoji links", () => {

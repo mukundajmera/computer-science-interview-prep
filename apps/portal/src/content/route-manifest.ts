@@ -71,6 +71,7 @@ const ROUTE_SEGMENT_PATTERN = /^[A-Za-z0-9][A-Za-z0-9-]*$/;
 const PUBLIC_ROUTE_ROOTS = new Set([
   "case-studies",
   "coding",
+  "concepts",
   "flashcards",
   "genai",
   "hld",
@@ -220,6 +221,14 @@ export function createRouteManifest(input: RouteManifestInput): RouteManifest {
   }
 
   addGroupingRoutes(routes, seen, input);
+
+  addRoute(routes, seen, {
+    href: "/concepts",
+    title: "Concepts Quick Reference",
+    section: "Resources",
+    source: "section",
+    description: "Quick reference cheatsheet for all major concepts",
+  });
 
   for (const group of CONTENT_GROUPS) {
     for (const item of group.select(input.registry)) {

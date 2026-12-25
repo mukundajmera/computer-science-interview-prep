@@ -201,6 +201,7 @@ test("createRouteManifest preserves stable routes for content, quizzes, and inte
       "/genai/hld",
       "/theory/oop",
       "/patterns/creational",
+      "/concepts",
       "/theory/oop/solid",
       "/patterns/creational/factory",
       "/coding/bfs-dfs",
@@ -223,7 +224,7 @@ test("createRouteManifest preserves stable routes for content, quizzes, and inte
   assert.equal(manifest.counts.bySection["Interview Mode"], 2);
   assert.equal(manifest.counts.bySection.Resources, 1);
   assert.equal(manifest.counts.bySection.Quizzes, 2);
-  assert.equal(manifest.counts.total, 34);
+  assert.equal(manifest.counts.total, 35);
 
   const hrefs = new Set(manifest.routes.map((route) => route.href));
   assert.equal(hrefs.has("/interview/lld"), false);

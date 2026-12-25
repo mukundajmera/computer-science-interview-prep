@@ -131,6 +131,28 @@ test("rewriteResourceHref maps repo-relative content links to basePath-safe port
   );
   assert.equal(rewriteResourceHref("../../README.md", source), "../../../");
   assert.equal(
+    rewriteResourceHref("../../CONCEPTS.md#choosing-a-database", source),
+    "../../../concepts/#choosing-a-database"
+  );
+  assert.equal(
+    rewriteResourceHref(
+      "../../CONCEPTS.md#-design-patterns-summary",
+      "resources/cheatsheets/pattern-decision-tree.md"
+    ),
+    "../../../concepts/#design-patterns-summary"
+  );
+  assert.equal(
+    rewriteResourceHref(
+      "../../CONCEPTS.md#️-system-design-components-map",
+      "resources/cheatsheets/hld-components-map.md"
+    ),
+    "../../../concepts/#system-design-components-map"
+  );
+  assert.equal(
+    rewritePortalHref("/concepts", source, "/resources/study-plans/1-week-plan"),
+    "../../../concepts/"
+  );
+  assert.equal(
     rewriteResourceHref("/02-lld-projects/parking-lot/README.md", source),
     "../../../lld/parking-lot/"
   );

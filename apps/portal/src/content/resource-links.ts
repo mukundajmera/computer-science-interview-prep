@@ -29,6 +29,7 @@ const SOURCE_REPOSITORY_BRANCH = "main";
 const PORTAL_ROUTE_ROOTS = new Set([
   "case-studies",
   "coding",
+  "concepts",
   "flashcards",
   "genai",
   "hld",
@@ -125,7 +126,7 @@ function normalizeRepoPath(sourceMarkdownFile: string, hrefPathname: string): st
 
 function rootDocRoute(segment: string): string | null {
   if (segment === "README") return "/";
-  if (segment === "CONCEPTS") return "/theory";
+  if (segment === "CONCEPTS") return "/concepts";
   if (segment === "QUICK-START") return "/resources";
   return null;
 }
