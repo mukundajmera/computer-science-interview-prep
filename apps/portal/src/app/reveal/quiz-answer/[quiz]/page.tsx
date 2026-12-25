@@ -30,22 +30,22 @@ export function generateMetadata({ params }: Props): Metadata {
 
 
 export default async function StaticQuizAnswerRevealPage({ params }: Props) {
-  const html = await renderStaticRevealMarkdown(
+  const reveal = await renderStaticRevealMarkdown(
     {
       kind: "quiz-answer",
       slug: params.quiz,
     },
     `/reveal/quiz-answer/${params.quiz}`
   );
-  if (!html) notFound();
+  if (!reveal) notFound();
 
-  const outline = buildArticleOutline([{ html }], [], { demote: false });
+  const outline = buildArticleOutline([{ html: reveal.html }], [], { demote: false });
   const nav = quizAnswerNav(listQuizEntries(), params.quiz);
 
   return (
     <>
       <article data-reveal-content="">
-        <MarkdownRenderer html={outline.sections[0]?.html ?? html} searchable={false} />
+        <MarkdownRenderer html={outline.sections[0]?.html ?? reveal.html} searchable={false} />
       </article>
       <SiblingNav
         kind="answer"
