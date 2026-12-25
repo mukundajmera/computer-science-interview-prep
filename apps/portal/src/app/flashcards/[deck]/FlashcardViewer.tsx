@@ -207,24 +207,64 @@ export function FlashcardViewer({ deckId, cards: initialCards }: FlashcardViewer
     setIsFlipped(false);
   };
 
+  const toolbar = (
+    <div className="w-full flex flex-wrap justify-between items-center gap-2 mb-6">
+      <Link href="/flashcards" className="text-blue-600 dark:text-blue-400 hover:underline">
+        &larr; Back to Decks
+      </Link>
+      <div className="flex flex-wrap gap-2 items-center">
+        <span className="text-sm text-gray-500 dark:text-gray-400" aria-label="cards due today">
+          {dueIds.length} due today
+        </span>
+        <button
+          onClick={() => { setDueOnly(prev => !prev); setCurrentIndex(0); setIsFlipped(false); }}
+          className={`px-3 py-1 text-sm rounded ${dueOnly ? "bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200" : "bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-200"}`}
+        >
+          {dueOnly ? "Reviewing due" : "Review due"}
+        </button>
+        <button
+          onClick={toggleShuffle}
+          className={`px-3 py-1 text-sm rounded ${isShuffled ? "bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200" : "bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-200"}`}
+        >
+          {isShuffled ? "🔀 Shuffled" : "Shuffle"}
+        </button>
+        <button
+          onClick={exportToAnki}
+          className="px-3 py-1 text-sm bg-gray-100 text-gray-700 rounded hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-200 dark:hover:bg-gray-600"
+        >
+          Export Anki TSV
+        </button>
+        <button
+          onClick={handleResetDeck}
+          className="px-3 py-1 text-sm rounded bg-red-100 text-red-700 hover:bg-red-200 dark:bg-red-900 dark:text-red-200 dark:hover:bg-red-800"
+        >
+          Reset this deck
+        </button>
+      </div>
+    </div>
+  );
+
   if (cards.length === 0) return <div>No cards in this deck.</div>;
   if (displayedCards.length === 0) {
     return (
-      <div className="flex flex-col h-full items-center justify-center gap-4">
-        <p className="text-gray-600 dark:text-gray-300">No cards due today in this deck.</p>
-        <div className="flex flex-wrap gap-2">
-          <button
-            onClick={() => { setDueOnly(false); setCurrentIndex(0); }}
-            className="px-4 py-2 bg-blue-600 text-white rounded-md"
-          >
-            Review all cards
-          </button>
-          <button
-            onClick={handleResetDeck}
-            className="px-4 py-2 bg-red-100 text-red-700 hover:bg-red-200 rounded-md font-medium dark:bg-red-900 dark:text-red-200 dark:hover:bg-red-800"
-          >
-            Reset this deck
-          </button>
+      <div className="flex flex-col h-full">
+        {toolbar}
+        <div className="flex flex-1 flex-col items-center justify-center gap-4">
+          <p className="text-gray-600 dark:text-gray-300">No cards due today in this deck.</p>
+          <div className="flex flex-wrap gap-2">
+            <button
+              onClick={() => { setDueOnly(false); setCurrentIndex(0); }}
+              className="px-4 py-2 bg-blue-600 text-white rounded-md"
+            >
+              Review all cards
+            </button>
+            <button
+              onClick={handleResetDeck}
+              className="px-4 py-2 bg-red-100 text-red-700 hover:bg-red-200 rounded-md font-medium dark:bg-red-900 dark:text-red-200 dark:hover:bg-red-800"
+            >
+              Reset this deck
+            </button>
+          </div>
         </div>
       </div>
     );
@@ -237,40 +277,7 @@ export function FlashcardViewer({ deckId, cards: initialCards }: FlashcardViewer
     <div className="flex flex-col h-full items-center relative" style={{ perspective: "1000px" }}>
       
       {/* Top Bar */}
-      <div className="w-full flex flex-wrap justify-between items-center gap-2 mb-6">
-        <Link href="/flashcards" className="text-blue-600 dark:text-blue-400 hover:underline">
-          &larr; Back to Decks
-        </Link>
-        <div className="flex flex-wrap gap-2 items-center">
-          <span className="text-sm text-gray-500 dark:text-gray-400" aria-label="cards due today">
-            {dueIds.length} due today
-          </span>
-          <button
-            onClick={() => { setDueOnly(prev => !prev); setCurrentIndex(0); setIsFlipped(false); }}
-            className={`px-3 py-1 text-sm rounded ${dueOnly ? "bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200" : "bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-200"}`}
-          >
-            {dueOnly ? "Reviewing due" : "Review due"}
-          </button>
-          <button 
-            onClick={toggleShuffle} 
-            className={`px-3 py-1 text-sm rounded ${isShuffled ? "bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200" : "bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-200"}`}
-          >
-            {isShuffled ? "🔀 Shuffled" : "Shuffle"}
-          </button>
-          <button 
-            onClick={exportToAnki}
-            className="px-3 py-1 text-sm bg-gray-100 text-gray-700 rounded hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-200 dark:hover:bg-gray-600"
-          >
-            Export Anki TSV
-          </button>
-          <button
-            onClick={handleResetDeck}
-            className="px-3 py-1 text-sm rounded bg-red-100 text-red-700 hover:bg-red-200 dark:bg-red-900 dark:text-red-200 dark:hover:bg-red-800"
-          >
-            Reset this deck
-          </button>
-        </div>
-      </div>
+      {toolbar}
 
       {/* Card Area */}
       <div 
