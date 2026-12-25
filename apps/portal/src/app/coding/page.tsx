@@ -1,4 +1,4 @@
-import { buildRegistry } from "@/content/registry";
+import { buildRegistry, getDraftHrefs } from "@/content/registry";
 import { loadFile } from "@/content/loader";
 import { demoteHeadings } from "@/content/heading-anchors";
 import { renderPortalMarkdown } from "@/content/portal-markdown";
@@ -14,6 +14,15 @@ export const metadata = hubMetadata("/coding");
 
 export default async function CodingPage() {
   const { codingTopics } = buildRegistry();
+  const draftHrefs = getDraftHrefs();
+  const codingListItems = codingTopics.map((topic) => {
+    const isDraft = draftHrefs.has(topic.href);
+    return {
+      ...topic,
+      difficulty: isDraft ? undefined : topic.difficulty,
+      status: isDraft ? "Coming soon" : undefined,
+    };
+  });
 
   const first = firstLesson(codingTopics);
 
@@ -50,7 +59,7 @@ export default async function CodingPage() {
       )}
 
       <ContentSection title="Available Pattern Packs" className="mt-8">
-        <ContentList items={codingTopics} />
+        <ContentList items={codingListItems} />
       </ContentSection>
     </div>
   );
