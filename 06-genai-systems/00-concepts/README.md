@@ -24,6 +24,10 @@ Core concepts and trade-offs for designing LLM-powered systems. Each topic build
 | [RoPE Positional Embedding](./rope-positional-embedding/) | Absolute vs relative position, rotation matrix, NTK/YaRN context scaling | [Streaming & KV-Cache](./streaming-kv-cache/) | ✅ |
 | [Attention Variants: MHA, MQA & GQA](./attention-variants-gqa-mqa/) | What K/V heads are shared, KV-cache sizing per variant with worked math, quality vs memory trade-off | [Caching](../../03-hld-concepts/caching/) | ✅ |
 | [Preference Alignment: RLHF, PPO & DPO](./dpo-preference-optimization/) | Reward modeling from preference pairs, PPO-based RLHF, DPO loss with worked math, failure modes | [Monitoring](../../03-hld-concepts/monitoring-observability/) | ✅ |
+| [Agents, MCP, and Memory Architectures](./agents-mcp-memory/) | Stateful, autonomous, tool-augmented agents, MCP, and memory architectures | [API Gateway](../../03-hld-concepts/api-gateway/), [Message Queues](../../03-hld-concepts/message-queues/) | ✅ |
+| [Fine-Tuning and Adaptation](./fine-tuning-and-adaptation/) | Choosing between RAG, prompting, and fine-tuning, with SFT, LoRA, and QLoRA memory calculations | [Monitoring](../../03-hld-concepts/monitoring-observability/) | ✅ |
+| [LLM Inference Serving](./inference-serving/) | Production deployment of large language models with attention to efficient request serving | [Load Balancing](../../03-hld-concepts/load-balancing/), [Caching](../../03-hld-concepts/caching/) | ✅ |
+| [LLMOps, Observability, Multi-Tenancy, and Cost Budgets](./llmops-observability/) | Operating foundation models with tracing, metrics, tenant boundaries, and cost controls | [Monitoring](../../03-hld-concepts/monitoring-observability/), [Rate Limiting](../../03-hld-concepts/rate-limiting/) | ✅ |
 
 ---
 
@@ -58,4 +62,4 @@ Core concepts and trade-offs for designing LLM-powered systems. Each topic build
 
 ---
 
-*Sixteen core concepts are live (✅). Check back or contribute! 🚀*
+*Twenty core concepts are live (✅). Check back or contribute! 🚀*
