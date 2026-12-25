@@ -141,11 +141,17 @@ test("AppShell clips horizontal overflow on main and MobileNav exposes utility r
 
 test("AppShell keeps header single-row across tablet/mobile widths and offsets sidebar by 61px", () => {
   const appShell = readSource("../src/components/layout/AppShell.tsx");
+  const sectionNav = readSource("../src/components/layout/SectionNav.tsx");
 
+  assert.match(appShell, /<UtilityNav\s*\/>/);
   for (const href of ["/progress", "/flashcards", "/resources"]) {
-    const linkPattern = new RegExp(`<Link\\s+href="${href}"[^>]*\\bhidden md:inline-flex\\b`);
-    assert.match(appShell, linkPattern, `Expected ${href} header link to use hidden md:inline-flex`);
+    assert.match(
+      sectionNav,
+      new RegExp(`href:\\s*"${href}"`),
+      `Expected ${href} in UtilityNav`
+    );
   }
+  assert.match(sectionNav, /function UtilityNav[\s\S]*\bhidden md:inline-flex\b/);
 
   assert.match(appShell, /\bmin-w-11\b[^>]*>\s*<SearchBox\b/);
   assert.match(appShell, /<aside[^>]*\btop-\[61px\][^>]*\bh-\[calc\(100vh-61px\)\]/);
