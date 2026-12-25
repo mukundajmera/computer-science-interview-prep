@@ -24,6 +24,7 @@ interface Props {
 export function SiblingNav({ kind, prev, next, backHref, backLabel }: Props) {
   return (
     <nav
+      data-pagefind-ignore=""
       aria-label={`${kind} navigation`}
       className="mt-12 flex flex-wrap items-stretch justify-between gap-3 border-t border-border pt-6"
     >

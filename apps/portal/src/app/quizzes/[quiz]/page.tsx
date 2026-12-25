@@ -59,7 +59,7 @@ export default async function QuizPage({ params }: Props) {
   const { prev, next } = neighborsOf(listQuizEntries(), (entry) => entry.slug === params.quiz);
 
   return (
-    <div>
+    <div data-pagefind-body="">
       <h1 className="mb-4 text-2xl font-bold">
         📋 {slugToTitle(params.quiz)} Quiz
       </h1>

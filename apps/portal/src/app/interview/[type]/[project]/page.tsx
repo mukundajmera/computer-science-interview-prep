@@ -41,7 +41,7 @@ export default async function InterviewSessionPage({ params }: Props) {
   const nav = interviewNav(listInterviewProblems(), problem.type, problem.slug);
 
   return (
-    <div>
+    <div data-pagefind-body="">
       <InterviewStepper
         template={template}
         problemTitle={problem.title}

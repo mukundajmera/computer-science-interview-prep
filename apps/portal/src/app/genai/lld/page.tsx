@@ -9,7 +9,7 @@ export default function GenAILLDPage() {
   const { genaiLLD } = buildRegistry();
 
   return (
-    <div>
+    <div data-pagefind-body="">
       <PageHeader title="🤖 GenAI LLD Components" description="Low-level design components for GenAI systems" />
       <ContentList items={genaiLLD} />
     </div>

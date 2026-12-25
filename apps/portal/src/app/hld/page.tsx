@@ -12,7 +12,7 @@ export default function HLDProjectsPage() {
   const comingSoonProjects = hldProjects.filter((p) => p.status !== "complete");
 
   return (
-    <div>
+    <div data-pagefind-body="">
       <PageHeader
         title="🌐 HLD Projects"
         description={`${completeProjects.length} complete system designs`}

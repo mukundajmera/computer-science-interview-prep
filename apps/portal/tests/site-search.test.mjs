@@ -141,7 +141,7 @@ test("article wrapper conditionally carries data-pagefind-body and layout stops 
   ]) {
     const revealPage = readSource(route);
     assert.match(revealPage, /<MarkdownRenderer html=\{[^}]*\} searchable=\{false\} \/>/);
-    assert.match(revealPage, /<article data-reveal-content="">/);
+    assert.match(revealPage, /<article data-pagefind-ignore="" data-reveal-content="">/);
   }
 
   const revealPanel = readSource("src/components/content/RevealPanel.tsx");
@@ -155,6 +155,47 @@ test("article wrapper conditionally carries data-pagefind-body and layout stops 
   assert.match(layout, /data-base-path=\{basePath\}/);
   assert.match(layout, /searchEntries=\{\[\]\}/);
   assert.doesNotMatch(layout, /searchEntries=\{searchEntries\}/);
+});
+
+test("quiz, interview, flashcard, and hub pages expose searchable page content", () => {
+  for (const route of [
+    "src/app/quizzes/page.tsx",
+    "src/app/quizzes/[quiz]/page.tsx",
+    "src/app/interview/page.tsx",
+    "src/app/interview/[type]/[project]/page.tsx",
+    "src/app/flashcards/page.tsx",
+    "src/app/flashcards/[deck]/page.tsx",
+    "src/app/theory/page.tsx",
+    "src/app/theory/[topicArea]/page.tsx",
+    "src/app/patterns/page.tsx",
+    "src/app/patterns/[category]/page.tsx",
+    "src/app/lld/page.tsx",
+    "src/app/hld/page.tsx",
+    "src/app/hld-concepts/page.tsx",
+    "src/app/genai/page.tsx",
+    "src/app/genai/concepts/page.tsx",
+    "src/app/genai/lld/page.tsx",
+    "src/app/genai/hld/page.tsx",
+    "src/app/resources/page.tsx",
+    "src/app/resources/[category]/page.tsx",
+    "src/app/case-studies/page.tsx",
+    "src/app/coding/page.tsx",
+  ]) {
+    assert.match(readSource(route), /data-pagefind-body/, route);
+  }
+
+  assert.match(
+    readSource("src/components/content/RevealPanel.tsx"),
+    /data-pagefind-ignore/
+  );
+  assert.match(
+    readSource("src/components/content/SiblingNav.tsx"),
+    /data-pagefind-ignore/
+  );
+  assert.match(
+    readSource("src/app/flashcards/[deck]/FlashcardViewer.tsx"),
+    /data-pagefind-ignore/
+  );
 });
 
 test("package.json postbuild runs pagefind over out/", () => {

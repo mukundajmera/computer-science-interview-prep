@@ -14,7 +14,7 @@ export default function GenAIPage() {
   const first = firstLesson(genaiConcepts);
 
   return (
-    <div>
+    <div data-pagefind-body="">
       <PageHeader
         title="🤖 GenAI Systems"
         description="Generative AI / LLM system design"

@@ -40,7 +40,7 @@ export default async function DeckPage({ params }: { params: { deck: string } })
   const nav = deckNav(getCachedDecks(), deckData.id);
 
   return (
-    <div className="max-w-4xl mx-auto py-8 px-4 sm:px-6 lg:px-8 min-h-[calc(100vh-64px)] flex flex-col">
+    <div data-pagefind-body="" className="max-w-4xl mx-auto py-8 px-4 sm:px-6 lg:px-8 min-h-[calc(100vh-64px)] flex flex-col">
       <div className="mb-4 flex justify-between items-center">
         <div>
           <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100">{deckData.title}</h1>

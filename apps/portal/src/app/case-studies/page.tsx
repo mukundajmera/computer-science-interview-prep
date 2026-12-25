@@ -10,7 +10,7 @@ export default function CaseStudiesPage() {
   const { caseStudies } = buildRegistry();
 
   return (
-    <div>
+    <div data-pagefind-body="">
       <PageHeader
         title="📊 Case Studies"
         description="Real company architecture deep-dives"
