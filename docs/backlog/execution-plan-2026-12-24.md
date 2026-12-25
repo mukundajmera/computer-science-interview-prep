@@ -17,8 +17,8 @@ Scanned on the built site at 1280 px in light and dark: contrast of text, form l
 | ID | Sev | Gap (reproduced) |
 |---|---|---|
 | WG-055 | P2 | Blue link colours have no dark-mode variant (article links 3.9:1, progress section links 3.0:1) |
-| WG-056 | P3 | Flashcard search box has no label (placeholder only) |
-| WG-057 | P3 | Code comments and some variable tokens fall below 4.5:1 (dark 3.05, light 3.49) |
+| WG-056 | P3 | Merged #932 |
+| WG-057 | P3 | Merged #933 |
 
 Reproduction: dark scheme, article links measure 3.90:1 and the progress-page section links 3.00:1; light scheme variable names in code measure 3.49:1 and dark comments 3.05:1; `/flashcards/` has one input with only a placeholder. Not yet reproduced and so not added: technical correctness of page content and beginner-to-advanced coverage were sampled only through the register; a content-accuracy pass needs its own task after the code fixes.
 
@@ -43,7 +43,7 @@ Lanes: AGY = `agy --print ... --mode accept-edits` (shell denied, I run checks);
 | WG-023 | Luna | AGY | flashcards/{ai-coding-interview,ai-coding-interviews,applied-ml-system-design,behavioral-interviews,genai-system-design,infra-technologies,salary-negotiation}.md, tests/ | none | The test passes; card counts per deck are unchanged. | Held: needs the owner decision on flashcard answers (see the register) |
 | WG-011 | AGY | Copilot | src/content/heading-anchors.ts, src/app/resources/[category]/[resource]/page.tsx, src/app/reveal/quiz-answer/[quiz]/page.tsx | none | After build the test passes. | Merged #918 |
 | WG-024 | Copilot | Luna | src/components/content/RevealPanel.tsx, tests/ | none | Manual: repeat both repro steps; every revealed link opens a page inside the site. | Merged #912 |
-| WG-056 | Luna | AGY | app/flashcards/FlashcardCatalog.tsx | none | The input has an accessible name; Playwright getByLabel finds it | Queued |
+| WG-056 | Luna | AGY | app/flashcards/FlashcardCatalog.tsx | none | The input has an accessible name; Playwright getByLabel finds it | Merged #932 |
 | WG-017 | AGY | Copilot | src/app/theory/page.tsx, src/app/patterns/page.tsx, src/app/resources/page.tsx | none | All three URLs return 200 and list their items. | Merged #916 |
 | WG-018 | Copilot | Luna | src/components/learning-paths/LearningPathData.ts, src/components/start/level-assessment.tsx, tests/learning-paths.test.mjs | none | Test: every level returned by the assessment has a path, and every href in the path data exists in the route m… | Merged #919 |
 | WG-022 | Luna | AGY | src/content/quiz-parser.ts, tests/quiz-answers.test.mjs | WG-004 | Test: every question of every quiz has a non-empty explanation, and ai-coding-interviews question 9 is B. | Merged #920 |
@@ -51,40 +51,40 @@ Lanes: AGY = `agy --print ... --mode accept-edits` (shell denied, I run checks);
 | WG-013 | Copilot | Luna | src/content/resource-links.ts, tests/resource-links.test.mjs | none | After build, grep -rho 'blob/main/[^"#]*STRONG-ANSWER.md' apps/portal/out --include=index.html | wc -l prints … | Partly merged #924: 361 of 443 GitHub links remain, rest wait for WG-014 and WG-015 |
 | WG-044 | Luna | AGY | src/app/error.tsx, src/app/global-error.tsx | none | Temporarily throw in a client component: the friendly screen appears and Home works. Remove the throw. | Merged #914 |
 | WG-043 | AGY | Copilot | src/app/layout.tsx, src/app/{page,start/page,learning-paths/page,flashcards/page,start-here/page}.tsx, src/app/opengraph-image.png | none | Each of the four pages has one canonical and og tags; view source of any page shows og:image. | Partly merged #922: canonical and social tags done; the share image is not (needs a designed 1200x630 image) |
-| WG-045 | Copilot | Luna | src/components/layout/AppShell.tsx, tests/site-mobile-contract.test.mjs | none | Footer visible on every page at 360 and 1280 px; links work. | Queued |
+| WG-045 | Copilot | Luna | src/components/layout/AppShell.tsx, tests/site-mobile-contract.test.mjs | none | Footer visible on every page at 360 and 1280 px; links work. | Merged #929 |
 | WG-051 | Luna | AGY | docs | none | Decision recorded. | Merged #917 |
-| WG-028 | AGY | Copilot | src/app/flashcards/[deck]/FlashcardViewer.tsx, tests/site-flashcard-viewer.test.mjs, tests/helpers/viewer-harness.mjs | none | Typing spaces in search works. Space on the card page still flips the card. | Queued |
-| WG-030 | Copilot | Luna | src/components/content/MermaidBlock.tsx, tests/site-mermaid.test.mjs | none | The page above is readable in both themes; toggling theme re-renders correctly. | Queued |
-| WG-048 | Luna | AGY | src/content/interviews.ts, tests/, tests/interview-data.test.mjs | none | Each interview card shows the same level as its hub card. | Queued |
-| WG-049 | AGY | Copilot | src/content/code-files.ts, tests/, tests/site-code-tabs.test.mjs | none | /hld/social-graph-engine-tao/ shows separate v1, v2, v3 tabs for Java and Python. | Queued |
-| WG-050 | Copilot | Luna | 02-lld-projects/job-scheduler, 02-lld-projects/payment-system, resources/study-plans/system-design-in-a-hurry.md | none | python3 -m unittest discover 02-lld-projects/<project>/python/tests passes and no published version is describ… | Queued |
-| WG-057 | Luna | AGY | app/globals.css or the shiki theme choice (cause to confirm) | none | Sampled code spans on /theory/oop-principles/encapsulation-abstraction/ reach 4.5:1 in both themes | Queued |
+| WG-028 | AGY | Copilot | src/app/flashcards/[deck]/FlashcardViewer.tsx, tests/site-flashcard-viewer.test.mjs, tests/helpers/viewer-harness.mjs | none | Typing spaces in search works. Space on the card page still flips the card. | Merged #927 |
+| WG-030 | Copilot | Luna | src/components/content/MermaidBlock.tsx, tests/site-mermaid.test.mjs | none | The page above is readable in both themes; toggling theme re-renders correctly. | Merged #928 |
+| WG-048 | Luna | AGY | src/content/interviews.ts, tests/, tests/interview-data.test.mjs | none | Each interview card shows the same level as its hub card. | Merged #930 |
+| WG-049 | AGY | Copilot | src/content/code-files.ts, tests/, tests/site-code-tabs.test.mjs | none | /hld/social-graph-engine-tao/ shows separate v1, v2, v3 tabs for Java and Python. | Merged #931 |
+| WG-050 | Copilot | Luna | 02-lld-projects/job-scheduler, 02-lld-projects/payment-system, resources/study-plans/system-design-in-a-hurry.md | none | python3 -m unittest discover 02-lld-projects/<project>/python/tests passes and no published version is describ… | Merged #955 |
+| WG-057 | Luna | AGY | app/globals.css or the shiki theme choice (cause to confirm) | none | Sampled code spans on /theory/oop-principles/encapsulation-abstraction/ reach 4.5:1 in both themes | Merged #933 |
 | WG-014 | AGY | Copilot | src/content/registry.ts, src/content/coding-topic.ts, src/app/coding/ | WG-013 | Every problem-bank and pack Markdown file has a route and appears in an index page. (T3: split into small tasks before assigning) | Queued (later wave) |
 | WG-015 | Copilot | Luna | src/content/registry.ts, src/app/hld/[project]/page.tsx, src/content/types.ts | WG-013 | Each listed file opens inside the site and is linked from its section hub. | Queued (later wave) |
-| WG-016 | Luna | AGY | src/content/heading-anchors.ts, src/components/content/ContentArticlePage.tsx, src/components/content/Toc.tsx | WG-010 | At 1280 px the list shows document groups; clicking Code jumps to the code block below the header. | Queued (later wave) |
-| WG-019 | AGY | Copilot | resources/study-plans/60-day-plan.md, resources/study-plans/90-day-plan.md, resources/README.md | WG-013 | Link check passes. | Queued (later wave) |
-| WG-027 | Copilot | Luna | src/components/layout/AppShell.tsx, src/components/layout/MobileNav.tsx, tests/site-mobile-contract.test.mjs | WG-002 | Header is a single row (70 px or less) at 320, 640, 700, 767, 768 and 1024 px (tried: hiding the three links g… | Queued (later wave) |
-| WG-029 | Luna | AGY | src/content/heading-anchors.ts, src/content/resource-links.ts, tests/ | WG-011 | The anchor test from WG-011 reports 0 broken anchors. | Queued (later wave) |
-| WG-032 | AGY | Copilot | src/app/flashcards/FlashcardCatalog.tsx, tests/, tests/site-dark-mode-surfaces.test.mjs | WG-006 | Grade all cards Again: 0 %. Grade 2 of 10 Good: 20 %. | Queued (later wave) |
-| WG-033 | Copilot | Luna | src/components/interview/InterviewStepper.tsx, src/components/progress/ProgressDashboard.tsx, src/app/interview/[type]/[project]/page.tsx | WG-006 | Type a note, reload: note and timer are back. Reset clears them. | Queued (later wave) |
-| WG-036 | Luna | AGY | src/components/start/study-track-selector.tsx, tests/site-start-progress-structure.test.mjs | WG-018 | All 8 plans are reachable within two clicks from /start. | Queued (later wave) |
-| WG-037 | AGY | Copilot | src/components/learning-paths/LearningPathCard.tsx, src/components/progress/ProgressDashboard.tsx, tests/site-progress-links.test.mjs | WG-026, WG-006 | Mark an article complete: the path item shows done. | Queued (later wave) |
-| WG-040 | Copilot | Luna | src/content/registry.ts, src/content/route-manifest.ts, tests/ | WG-021 | /genai/ no longer lists them; old URLs still answer with the pointer. | Queued (later wave) |
+| WG-016 | Luna | AGY | src/content/heading-anchors.ts, src/components/content/ContentArticlePage.tsx, src/components/content/Toc.tsx | WG-010 | At 1280 px the list shows document groups; clicking Code jumps to the code block below the header. | Merged #956 |
+| WG-019 | AGY | Copilot | resources/study-plans/60-day-plan.md, resources/study-plans/90-day-plan.md, resources/README.md | WG-013 | Link check passes. | Merged #953 |
+| WG-027 | Copilot | Luna | src/components/layout/AppShell.tsx, src/components/layout/MobileNav.tsx, tests/site-mobile-contract.test.mjs | WG-002 | Header is a single row (70 px or less) at 320, 640, 700, 767, 768 and 1024 px (tried: hiding the three links g… | Merged #934 |
+| WG-029 | Luna | AGY | src/content/heading-anchors.ts, src/content/resource-links.ts, tests/ | WG-011 | The anchor test from WG-011 reports 0 broken anchors. | Merged #939 |
+| WG-032 | AGY | Copilot | src/app/flashcards/FlashcardCatalog.tsx, tests/, tests/site-dark-mode-surfaces.test.mjs | WG-006 | Grade all cards Again: 0 %. Grade 2 of 10 Good: 20 %. | Merged #935 |
+| WG-033 | Copilot | Luna | src/components/interview/InterviewStepper.tsx, src/components/progress/ProgressDashboard.tsx, src/app/interview/[type]/[project]/page.tsx | WG-006 | Type a note, reload: note and timer are back. Reset clears them. | Merged #936 |
+| WG-036 | Luna | AGY | src/components/start/study-track-selector.tsx, tests/site-start-progress-structure.test.mjs | WG-018 | All 8 plans are reachable within two clicks from /start. | Merged #937 |
+| WG-037 | AGY | Copilot | src/components/learning-paths/LearningPathCard.tsx, src/components/progress/ProgressDashboard.tsx, tests/site-progress-links.test.mjs | WG-026, WG-006 | Mark an article complete: the path item shows done. | Merged #947 |
+| WG-040 | Copilot | Luna | src/content/registry.ts, src/content/route-manifest.ts, tests/ | WG-021 | /genai/ no longer lists them; old URLs still answer with the pointer. | Merged #938 |
 | WG-041 | Luna | AGY | package.json, tests-e2e/, .github/workflows/portal-pages.yml | WG-020 | The suite fails on current main for WG-001/002/003 and passes after their fixes. | Queued (later wave) |
-| WG-042 | AGY | Copilot | src/components/layout/AppShell.tsx, tests/site-search.test.mjs | WG-021 | Searching a quiz name returns the quiz page; searching a drill name returns the interview page. | Queued (later wave) |
-| WG-053 | Copilot | Luna | src/content/static-reveal.ts, src/app/reveal/solution/[type]/[slug]/page.tsx, src/content/reveal-markdown.ts | WG-024 | The reveal shows three diagrams. | Queued (later wave) |
-| WG-007 | Luna | AGY | src/components/quiz/QuizRunner.tsx, tests/quiz-retry.test.mjs | WG-003 | Manual: answer a quiz with 2 wrong answers, submit, press retry: exactly 2 cards, both selectable; submit: fee… | Queued (later wave) |
-| WG-012 | AGY | Copilot | src/app/concepts/page.tsx, src/content/resource-links.ts, src/content/route-manifest.ts | WG-011, WG-029 | Clicking each of the 16 links lands on the named section. | Queued (later wave) |
-| WG-031 | Copilot | Luna | src/components/layout/SectionNav.tsx, src/components/layout/AppShell.tsx, tests/site-mobile-contract.test.mjs | WG-027 | Active item is readable in both themes; exactly one sidebar item has aria-current. | Queued (later wave) |
-| WG-034 | Luna | AGY | resources/study-plans/90-day-plan.md, 02-lld-projects/README.md, README.md | WG-019 | No coming-soon marker sits next to a topic that has a page. | Queued (later wave) |
-| WG-038 | AGY | Copilot | src/app/resources/[category]/[resource]/page.tsx, src/components/content/TaskListProgress.tsx, src/components/progress/reset-storage.ts | WG-005, WG-006 | Tick two boxes, reload: still ticked. Reset clears them. | Queued (later wave) |
+| WG-042 | AGY | Copilot | src/components/layout/AppShell.tsx, tests/site-search.test.mjs | WG-021 | Searching a quiz name returns the quiz page; searching a drill name returns the interview page. | Merged #951 |
+| WG-053 | Copilot | Luna | src/content/static-reveal.ts, src/app/reveal/solution/[type]/[slug]/page.tsx, src/content/reveal-markdown.ts | WG-024 | The reveal shows three diagrams. | Merged #949 |
+| WG-007 | Luna | AGY | src/components/quiz/QuizRunner.tsx, tests/quiz-retry.test.mjs | WG-003 | Manual: answer a quiz with 2 wrong answers, submit, press retry: exactly 2 cards, both selectable; submit: fee… | Merged #943 |
+| WG-012 | AGY | Copilot | src/app/concepts/page.tsx, src/content/resource-links.ts, src/content/route-manifest.ts | WG-011, WG-029 | Clicking each of the 16 links lands on the named section. | Merged #948 |
+| WG-031 | Copilot | Luna | src/components/layout/SectionNav.tsx, src/components/layout/AppShell.tsx, tests/site-mobile-contract.test.mjs | WG-027 | Active item is readable in both themes; exactly one sidebar item has aria-current. | Merged #954 |
+| WG-034 | Luna | AGY | resources/study-plans/90-day-plan.md, 02-lld-projects/README.md, README.md | WG-019 | No coming-soon marker sits next to a topic that has a page. | Merged #957 |
+| WG-038 | AGY | Copilot | src/app/resources/[category]/[resource]/page.tsx, src/components/content/TaskListProgress.tsx, src/components/progress/reset-storage.ts | WG-005, WG-006 | Tick two boxes, reload: still ticked. Reset clears them. | Merged #946 |
 | WG-039 | Copilot | Luna | src/app/coding/page.tsx, 05-coding-problems/*/README.md, tests/site-coding-soon.test.mjs | WG-014 | The hub never presents a stub as finished. | Queued (later wave) |
-| WG-046 | Luna | AGY | src/content/quiz-parser.ts, tests/quiz-options.test.mjs | WG-003 | Question 32 on both quizzes shows exactly 4 options. | Queued (later wave) |
-| WG-047 | AGY | Copilot | src/components/interview/InterviewStepper.tsx | WG-033 | Open the last step: no Complete text until Finish is pressed. Go back and forth: each step keeps its time. | Queued (later wave) |
+| WG-046 | Luna | AGY | src/content/quiz-parser.ts, tests/quiz-options.test.mjs | WG-003 | Question 32 on both quizzes shows exactly 4 options. | Merged #944 |
+| WG-047 | AGY | Copilot | src/components/interview/InterviewStepper.tsx | WG-033 | Open the last step: no Complete text until Finish is pressed. Go back and forth: each step keeps its time. | Merged #945 |
 | WG-052 | Copilot | Luna | src/components/content/CodeTabs.tsx, src/components/content/ContentArticlePage.tsx, tests/site-code-tabs.test.mjs | WG-016 | The two pages are at least 30 % smaller; code tabs and diagrams still work. (T3: split into small tasks before assigning) | Queued (later wave) |
-| WG-054 | Luna | AGY | src/app/flashcards/[deck]/FlashcardViewer.tsx, src/app/flashcards/[deck]/page.tsx | WG-032 | Grade all due cards: the toolbar stays. At 800x500 the page scrolls normally. | Queued (later wave) |
-| WG-025 | AGY | Copilot | src/components/quiz/QuizRunner.tsx, src/app/quizzes/best-score-badge.tsx | WG-007 | Submit: the score is visible below the header. | Queued (later wave) |
-| WG-035 | Copilot | Luna | scripts/check_planner_freshness.py, .github/workflows/repo-smoke.yml | WG-034 | Script reports 0 after WG-034. | Queued (later wave) |
+| WG-054 | Luna | AGY | src/app/flashcards/[deck]/FlashcardViewer.tsx, src/app/flashcards/[deck]/page.tsx | WG-032 | Grade all due cards: the toolbar stays. At 800x500 the page scrolls normally. | Merged #950 |
+| WG-025 | AGY | Copilot | src/components/quiz/QuizRunner.tsx, src/app/quizzes/best-score-badge.tsx | WG-007 | Submit: the score is visible below the header. | Merged #952 |
+| WG-035 | Copilot | Luna | scripts/check_planner_freshness.py, .github/workflows/repo-smoke.yml | WG-034 | Script reports 0 after WG-034. | Merged #958 |
 
 ## Where the older RW work fits
 
@@ -130,3 +130,9 @@ Lesson from batch 1: workers can leave tool state files in the tree, and one tes
 - Not yet started: the rest of waves 1 to 3 in the table, in the order shown. WG-023 is held for the owner decision on flashcard answers.
 - Browser coverage: Chromium for everything, Firefox for the P0s and WG-001/002 behaviour. WebKit is not installed, so Safari is untested.
 - Lessons: an export-reading test file passes silently when `out/` is missing, so build before testing (WG-020 now makes CI do that); workers sometimes rewrite shared files (a first WG-009 attempt rewrote `use-progress.ts`) and sometimes pin old behaviour in tests, so read every test a worker edits.
+
+## Status on 25 Dec, evening
+
+Merged since the last status: WG-007, 012, 016, 019, 025, 027, 028, 029, 030, 031, 032, 033, 034, 035, 036, 037, 038, 040, 042, 045, 046, 047, 048, 049, 050, 053, 054, 056 and 057 (PRs 927 to 958). WG-014 and WG-015 were split: 014a (80 numbered pack pages, PR 960), 014b (277 problem-bank pages, PR 962), 015a (HLD walkthrough and capacity documents, PR 959) and 015b (seven guide pages, PR 961); WG-039 is PR 963.
+
+Still open: WG-023 (waits for the owner decision on flashcard answers), WG-041 (an end-to-end suite needs a browser-test dependency, which the rules rule out until the owner agrees), WG-052 (page weight; needs a split before any lane sees it) and the share image for WG-043. The planner script from WG-035 reports 19 stale README counts and unlisted folders for GenAI; they are a ratchet in CI and need a content pass.
