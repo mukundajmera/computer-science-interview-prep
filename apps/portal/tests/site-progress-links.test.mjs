@@ -32,6 +32,8 @@ export function useProgress() {
 write("schema.mjs", `export const progressExportFileName = () => "p.json";\nexport const serializeProgressExport = () => "{}";\n`);
 write("reset-storage.mjs", `export function browserStorage() { return null; }\nexport function resetAll() {}\n`);
 write("sections.mjs", compile("src/lib/sections.ts"));
+write("learning-path-data.mjs", compile("src/components/learning-paths/LearningPathData.ts"));
+write("safe-storage.mjs", compile("src/lib/safe-storage.ts"));
 write(
   "dash.mjs",
   compile("src/components/progress/ProgressDashboard.tsx")
@@ -40,6 +42,8 @@ write(
     .replace('"./reset-storage"', '"./reset-storage.mjs"')
     .replace('"@/lib/progress-schema"', '"./schema.mjs"')
     .replace('"@/lib/sections"', '"./sections.mjs"')
+    .replace('"@/components/learning-paths/LearningPathData"', '"./learning-path-data.mjs"')
+    .replace('"@/lib/safe-storage"', '"./safe-storage.mjs"')
 );
 const { ProgressDashboard } = await import(pathToFileURL(path.join(dir, "dash.mjs")).href);
 const { stub } = await import(pathToFileURL(path.join(dir, "use-progress.mjs")).href);
@@ -80,7 +84,7 @@ test("the empty state links to Start here and the learning paths", () => {
 test("recent activity items link to their article, in newest-first order", () => {
   stub.completed = { "theory-a": "2026-01-01T00:00:00.000Z", "coding-b": "2026-02-01T00:00:00.000Z" };
   const html = render();
-  const recent = html.slice(html.indexOf("Recent Activity"));
+  const recent = html.slice(html.indexOf("Recent Activity"), html.indexOf("Learning paths"));
   assert.deepEqual(links(recent), [["/coding/b", "Coding B"], ["/theory/a", "Theory A"]]);
   assert.ok(!recent.includes("No topics completed yet."));
 });
@@ -88,7 +92,23 @@ test("recent activity items link to their article, in newest-first order", () =>
 test("a completed item missing from the registry shows its id without a link", () => {
   stub.completed = { "gone-x": "2026-01-01T00:00:00.000Z" };
   const html = render();
-  const recent = html.slice(html.indexOf("Recent Activity"));
+  const recent = html.slice(html.indexOf("Recent Activity"), html.indexOf("Learning paths"));
   assert.deepEqual(links(recent), []);
   assert.ok(recent.includes("gone-x"));
+});
+
+test("learning paths block shows x/y per path and counts matching sdp-progress items", () => {
+  stub.completed = { "lld-parking-lot": "2026-02-01T00:00:00.000Z" };
+  const html = renderToStaticMarkup(
+    React.createElement(ProgressDashboard, {
+      knownIds: ["lld-parking-lot"],
+      registryMap: {
+        "lld-parking-lot": { id: "lld-parking-lot", title: "Parking Lot", category: "lld", href: "/lld/parking-lot" },
+      },
+      sections: PORTAL_SECTIONS,
+    })
+  );
+  const pathsSection = html.slice(html.indexOf("Learning paths"));
+  assert.ok(pathsSection.includes("Junior SDE (SDE I)"));
+  assert.match(pathsSection, /1 \/ 10/);
 });

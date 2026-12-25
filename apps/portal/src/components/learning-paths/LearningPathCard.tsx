@@ -2,13 +2,50 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { LearningPath } from "./LearningPathData";
+import { LearningPath, PathItem } from "./LearningPathData";
 import { readRecord } from "@/lib/safe-storage";
 import { browserStorage, resetPath } from "@/components/progress/reset-storage";
+import { useProgress } from "@/components/progress/use-progress";
+
+function contentIdFromHref(href: string): string | null {
+  const parts = href.split("/").filter(Boolean);
+  if (parts.length === 3 && parts[0] === "theory") {
+    return `theory-${parts[1]}-${parts[2]}`;
+  }
+  if (parts.length === 3 && parts[0] === "patterns") {
+    return `pattern-${parts[1]}-${parts[2]}`;
+  }
+  if (parts.length === 2 && parts[0] === "lld") {
+    return `lld-${parts[1]}`;
+  }
+  if (parts.length === 2 && parts[0] === "hld-concepts") {
+    return `hld-concept-${parts[1]}`;
+  }
+  if (parts.length === 2 && parts[0] === "hld") {
+    return `hld-${parts[1]}`;
+  }
+  if (parts.length === 3 && parts[0] === "genai" && parts[1] === "concepts") {
+    return `genai-concept-${parts[2]}`;
+  }
+  if (parts.length === 3 && parts[0] === "genai" && parts[1] === "lld") {
+    return `genai-lld-${parts[2]}`;
+  }
+  if (parts.length === 3 && parts[0] === "genai" && parts[1] === "hld") {
+    return `genai-hld-${parts[2]}`;
+  }
+  if (parts.length === 2 && parts[0] === "coding") {
+    return `coding-${parts[1]}`;
+  }
+  if (parts.length === 2 && parts[0] === "case-studies") {
+    return `case-study-${parts[1]}`;
+  }
+  return null;
+}
 
 export function LearningPathCard({ path }: { path: LearningPath }) {
   const STORAGE_KEY = `learning_path_progress_${path.id}`;
   const [completedItems, setCompletedItems] = useState<Record<string, boolean>>({});
+  const { progress, toggleComplete } = useProgress();
 
   useEffect(() => {
     setCompletedItems(
@@ -16,9 +53,20 @@ export function LearningPathCard({ path }: { path: LearningPath }) {
     );
   }, [STORAGE_KEY]);
 
-  const toggleItem = (id: string) => {
+  const isItemDone = (item: PathItem): boolean => {
+    if (completedItems[item.id]) return true;
+    const contentId = contentIdFromHref(item.href);
+    return Boolean(contentId && progress.completed[contentId]);
+  };
+
+  const toggleItem = (item: PathItem) => {
+    const currentlyDone = isItemDone(item);
+    const contentId = contentIdFromHref(item.href);
+    if (currentlyDone && contentId && progress.completed[contentId]) {
+      toggleComplete(contentId);
+    }
     setCompletedItems((prev) => {
-      const next = { ...prev, [id]: !prev[id] };
+      const next = { ...prev, [item.id]: !currentlyDone };
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
       } catch (e) {
@@ -42,7 +90,7 @@ export function LearningPathCard({ path }: { path: LearningPath }) {
   };
 
   const allItems = path.milestones.flatMap((m) => m.items);
-  const completedCount = allItems.filter((i) => completedItems[i.id]).length;
+  const completedCount = allItems.filter((i) => isItemDone(i)).length;
   const progressPercent = allItems.length > 0 ? Math.round((completedCount / allItems.length) * 100) : 0;
 
   return (
@@ -114,7 +162,8 @@ export function LearningPathCard({ path }: { path: LearningPath }) {
 
             <div className="space-y-3">
               {milestone.items.map((item) => {
-                const isDone = !!completedItems[item.id];
+                const isDone = isItemDone(item);
+                const inputId = `path-${path.id}-item-${item.id}`;
                 return (
                   <div
                     key={item.id}
@@ -126,10 +175,11 @@ export function LearningPathCard({ path }: { path: LearningPath }) {
                   >
                     <div className="flex items-start gap-3">
                       <input
+                        id={inputId}
                         type="checkbox"
                         checked={isDone}
-                        onChange={() => toggleItem(item.id)}
-                        className="mt-1 h-4 w-4 rounded border-gray-300 text-blue-600 dark:text-blue-400 focus:ring-blue-500 dark:border-gray-700 dark:bg-gray-800"
+                        onChange={() => toggleItem(item)}
+                        className="mt-1 h-4 w-4 cursor-pointer rounded border-gray-300 text-blue-600 dark:text-blue-400 focus:ring-blue-500 dark:border-gray-700 dark:bg-gray-800"
                       />
                       <div>
                         <Link
@@ -142,9 +192,12 @@ export function LearningPathCard({ path }: { path: LearningPath }) {
                         >
                           {item.title}
                         </Link>
-                        <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">
+                        <label
+                          htmlFor={inputId}
+                          className="mt-1 block cursor-pointer text-sm text-gray-600 dark:text-gray-400"
+                        >
                           {item.description}
-                        </p>
+                        </label>
                       </div>
                     </div>
 
