@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Breadcrumb } from "@/components/layout/Breadcrumb";
 import { SearchBox } from "@/components/layout/SearchBox";
-import { SectionNav } from "@/components/layout/SectionNav";
+import { SectionNav, UtilityNav } from "@/components/layout/SectionNav";
 import { ProgressBadge } from "@/components/progress/ProgressBadge";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
 import { MobileNav } from "@/components/layout/MobileNav";
@@ -34,9 +34,7 @@ export function AppShell({
             🎯 <span className="hidden sm:inline">System Design Prep</span>
           </Link>
           <div className="min-w-0 flex-1 flex flex-wrap justify-end gap-1 sm:gap-3 items-center">
-            <Link href="/progress" className="hidden md:inline-flex min-h-11 items-center px-2 text-sm font-medium text-muted hover:text-foreground">Progress</Link>
-            <Link href="/flashcards" className="hidden md:inline-flex min-h-11 items-center px-2 text-sm font-medium text-muted hover:text-foreground">Flashcards</Link>
-            <Link href="/resources" className="hidden md:inline-flex min-h-11 items-center px-2 text-sm font-medium text-muted hover:text-foreground">Resources</Link>
+            <UtilityNav />
             <ThemeToggle />
             <div className="shrink-0 [&>span]:px-2 [&>span]:py-0.5 sm:[&>span]:px-3 sm:[&>span]:py-1">
               <ProgressBadge totalItems={totalItems} />

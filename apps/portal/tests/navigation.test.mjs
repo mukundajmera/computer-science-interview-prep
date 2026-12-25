@@ -58,8 +58,13 @@ test("breadcrumb and section nav use route-aware matching", () => {
   assert.match(sectionNavSource, /isActiveSectionRoute\(pathname,\s*section\.href\)/);
   assert.match(sectionNavSource, /sidebarSections\.map/);
   assert.doesNotMatch(sectionNavSource, /pathname\.startsWith\(section\.href\)/);
+  assert.match(sectionNavSource, /dark:bg-blue-950 dark:text-blue-200/);
+  assert.match(sectionNavSource, /aria-current=\{getAriaCurrent\(pathname,\s*section\.href,\s*active\)\}/);
+  assert.match(sectionNavSource, /export function UtilityNav/);
+  assert.match(sectionNavSource, /aria-current=\{getAriaCurrent\(pathname,\s*link\.href,\s*active\)\}/);
   assert.match(layoutSource, /buildSectionSummaries\(\)/);
   assert.match(appShellSource, /<SectionNav sections=\{sections\}/);
+  assert.match(appShellSource, /<UtilityNav\s*\/>/);
   assert.match(layoutSource, /const routeHrefs = buildSearchIndex\(\)\.map\(\(entry\) => entry\.href\)/);
   assert.match(appShellSource, /<Breadcrumb routeHrefs=\{routeHrefs\}/);
   // The route check moved from Breadcrumb.tsx into buildCrumbs (src/lib/breadcrumbs.ts).
