@@ -225,7 +225,7 @@ test("article pages wire the outline, contents rail and prev/next together", () 
   assert.match(toc, /<details[^>]*lg:hidden/);
   assert.match(toc, /<summary[^>]*>\s*On this page\s*<\/summary>/);
   assert.match(toc, /aria-label="On this page"/);
-  assert.match(toc, /aria-current=\{[^}]*=== activeId \? "location" : undefined\}/);
+  assert.match(toc, /aria-current=\{isActive \? "location" : undefined\}/);
 
   const prevNext = readSource("../src/components/content/PrevNext.tsx");
   assert.match(prevNext, /buildRegistry\(\)/);
