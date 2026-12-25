@@ -32,6 +32,7 @@ async function importTypeScriptModule(relativePath) {
 
 const {
   buildArticleOutline,
+  buildTocGroups,
   demoteHeadings,
   selectTocHeadings,
   slugifyHeading,
@@ -163,6 +164,29 @@ test("the contents list offers the Markdown ## and ### headings (h3, h4) and nee
   assert.deepEqual(toc.map((heading) => heading.text), ["One", "Two"]);
 });
 
+test("buildTocGroups emits document entries, Diagrams and Code with grouped headings", () => {
+  const outline = buildArticleOutline(
+    [
+      { label: "Problem", html: "<h2>Problem</h2><h3>Constraints</h3>" },
+      { label: "Design", html: "<h2>Architecture</h2>" },
+    ],
+    [{ label: "Rubric", html: "<h2>Scoring</h2>" }],
+    { reservedIds: ["page-diagrams", "code"] }
+  );
+  const groups = buildTocGroups(outline, { hasDiagrams: true, hasCode: true });
+
+  assert.deepEqual(
+    groups.map((g) => ({ id: g.id, text: g.text, items: g.items.map((i) => i.id) })),
+    [
+      { id: "problem", text: "Problem", items: ["problem-1", "constraints"] },
+      { id: "design", text: "Design", items: ["architecture"] },
+      { id: "rubric", text: "Rubric", items: ["scoring"] },
+      { id: "page-diagrams", text: "Diagrams", items: [] },
+      { id: "code", text: "Code", items: [] },
+    ]
+  );
+});
+
 test("the reading measure, type scale and anchor styles are in place", () => {
   const renderer = readSource("../src/components/content/MarkdownRenderer.tsx");
   assert.match(renderer, /max-w-\[70ch\]/);
@@ -180,14 +204,16 @@ test("the reading measure, type scale and anchor styles are in place", () => {
   assert.ok(Number(leading[1]) >= 1.65, `line-height ${leading[1]} is under 1.65`);
 
   assert.match(css, /\.heading-anchor\s*\{[^}]*color:\s*var\(--muted\)/);
+  assert.match(css, /#code,[\s\S]*#page-diagrams[\s\S]*scroll-margin-top:\s*5rem/);
   assert.match(css, /\.table-scroll\s*\{[^}]*overflow-x:\s*auto/);
 });
 
 test("article pages wire the outline, contents rail and prev/next together", () => {
   const page = readSource("../src/components/content/ContentArticlePage.tsx");
-  assert.match(page, /buildArticleOutline\(sections, moreSections\)/);
-  assert.match(page, /tocHeadings\.length >= MIN_TOC_HEADINGS/);
-  assert.match(page, /<Toc items=\{tocHeadings\} \/>/);
+  assert.match(page, /buildArticleOutline\(sections, moreSections/);
+  assert.match(page, /buildTocGroups\(outline/);
+  assert.match(page, /tocEntryCount >= MIN_TOC_HEADINGS/);
+  assert.match(page, /<Toc groups=\{tocGroups\} \/>/);
   assert.match(page, /<PrevNext contentId=\{contentId\} \/>/);
   assert.match(page, /lg:flex/);
 
@@ -196,8 +222,10 @@ test("article pages wire the outline, contents rail and prev/next together", () 
   assert.match(toc, /new IntersectionObserver/);
   assert.match(toc, /observer\.disconnect\(\)/);
   assert.match(toc, /hidden lg:block/);
+  assert.match(toc, /<details[^>]*lg:hidden/);
+  assert.match(toc, /<summary[^>]*>\s*On this page\s*<\/summary>/);
   assert.match(toc, /aria-label="On this page"/);
-  assert.match(toc, /aria-current=\{item\.id === activeId \? "location" : undefined\}/);
+  assert.match(toc, /aria-current=\{[^}]*=== activeId \? "location" : undefined\}/);
 
   const prevNext = readSource("../src/components/content/PrevNext.tsx");
   assert.match(prevNext, /buildRegistry\(\)/);
@@ -276,6 +304,9 @@ function scanArticlePage(html) {
 
 function assertReadingContract(relativeFile, html, violations) {
   const seen = scanArticlePage(html);
+  const tocLevelHeadings = seen.headings.filter(
+    (heading) => heading.level >= 2 && heading.level <= 4
+  );
   const byLevel = seen.headings.filter(
     (heading) => heading.level === 3 || heading.level === 4
   );
@@ -303,15 +334,15 @@ function assertReadingContract(relativeFile, html, violations) {
   for (const href of seen.tocHrefs) {
     if (ids.indexOf(href) === -1) {
       violations.push(`${relativeFile}: contents link #${href} has no heading id`);
-    } else if (!byLevel.some((heading) => heading.id === href)) {
-      violations.push(`${relativeFile}: contents link #${href} is not an h3/h4 heading`);
+    } else if (!tocLevelHeadings.some((heading) => heading.id === href)) {
+      violations.push(`${relativeFile}: contents link #${href} is not an h2/h3/h4 heading`);
     }
   }
   if (byLevel.length >= 3 && seen.tocHrefs.length === 0) {
     violations.push(`${relativeFile}: ${byLevel.length} h3/h4 headings but no contents rail`);
   }
-  if (byLevel.length < 3 && seen.tocHrefs.length > 0) {
-    violations.push(`${relativeFile}: contents rail shown for only ${byLevel.length} h3/h4 headings`);
+  if (tocLevelHeadings.length < 3 && seen.tocHrefs.length > 0) {
+    violations.push(`${relativeFile}: contents rail shown for only ${tocLevelHeadings.length} h2/h3/h4 headings`);
   }
   if (seen.headings.length > 0 && !seen.hasMeasure) {
     violations.push(`${relativeFile}: no prose max-w-[70ch] measure class`);
@@ -423,7 +454,7 @@ test("the export scanner catches duplicated ids and dangling contents links", ()
       "heading without its own anchor link one",
       "heading anchors point nowhere one -> #missing",
       "contents link #gone has no heading id",
-      "contents rail shown for only 2 h3/h4 headings",
+      "contents rail shown for only 2 h2/h3/h4 headings",
     ]
   );
 

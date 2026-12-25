@@ -1,9 +1,11 @@
 import type { Difficulty } from "@/content/types";
 import type { MarkdownSection } from "@/content/markdown-sections";
 import {
+  ANCHOR_CLASS,
   buildArticleOutline,
+  buildTocGroups,
   MIN_TOC_HEADINGS,
-  selectTocHeadings,
+  type ArticleSection,
 } from "@/content/heading-anchors";
 import { DifficultyBadge } from "@/components/content/DifficultyBadge";
 import { MarkdownRenderer } from "@/components/content/MarkdownRenderer";
@@ -41,7 +43,7 @@ function MarkdownSectionList({
   sections,
   searchable,
 }: {
-  sections: MarkdownSection[];
+  sections: ArticleSection[];
   searchable: boolean;
 }) {
   return (
@@ -49,8 +51,20 @@ function MarkdownSectionList({
       {sections.map((section, index) => (
         <section key={section.label ?? index}>
           {section.label ? (
-            <h2 className="mb-3 text-lg font-semibold text-gray-700 dark:text-gray-200">
+            <h2
+              id={section.id}
+              className="mb-3 text-lg font-semibold text-gray-700 dark:text-gray-200"
+            >
               {section.label}
+              {section.id ? (
+                <a
+                  className={ANCHOR_CLASS}
+                  href={`#${section.id}`}
+                  aria-label="Link to this section"
+                >
+                  #
+                </a>
+              ) : null}
             </h2>
           ) : null}
           <MarkdownRenderer html={section.html} searchable={searchable} />
@@ -93,9 +107,20 @@ export function ContentArticlePage({
 
   // One page-scoped pass: heading ids stay unique across every Markdown file the
   // article renders, and the contents list is built from the same ids.
-  const outline = buildArticleOutline(sections, moreSections);
-  const tocHeadings = selectTocHeadings(outline.headings);
-  const hasToc = tocHeadings.length >= MIN_TOC_HEADINGS;
+  const reservedIds = [
+    ...(diagrams.length > 0 ? ["page-diagrams"] : []),
+    ...(codeFiles.length > 0 ? ["code"] : []),
+  ];
+  const outline = buildArticleOutline(sections, moreSections, { reservedIds });
+  const tocGroups = buildTocGroups(outline, {
+    hasDiagrams: diagrams.length > 0,
+    hasCode: codeFiles.length > 0,
+  });
+  const tocEntryCount = tocGroups.reduce(
+    (count, group) => count + (group.id ? 1 : 0) + group.items.length,
+    0
+  );
+  const hasToc = tocEntryCount >= MIN_TOC_HEADINGS;
 
   return (
     <div>
@@ -114,6 +139,8 @@ export function ContentArticlePage({
       ) : null}
 
       <div className="mt-6 lg:flex lg:items-start lg:gap-6 xl:gap-10">
+        {hasToc ? <Toc groups={tocGroups} /> : null}
+
         <div className="min-w-0 flex-1">
           {outline.sections.length > 0 ? (
             <MarkdownSectionList
@@ -134,23 +161,45 @@ export function ContentArticlePage({
           ) : null}
 
           {diagrams.length > 0 ? (
-            <div className="mt-10 border-t pt-8" id="page-diagrams">
-              <h2 className="mb-6 text-xl font-bold text-gray-800 dark:text-gray-100">Diagrams</h2>
+            <div className="mt-10 border-t pt-8">
+              <h2
+                id="page-diagrams"
+                className="mb-6 text-xl font-bold text-gray-800 dark:text-gray-100"
+              >
+                Diagrams
+                <a
+                  className={ANCHOR_CLASS}
+                  href="#page-diagrams"
+                  aria-label="Link to this section"
+                >
+                  #
+                </a>
+              </h2>
               <DiagramList diagrams={diagrams} />
             </div>
           ) : null}
 
           {codeFiles.length > 0 ? (
-            <div className="mt-10 border-t pt-8" id="code">
-              <h2 className="mb-6 text-xl font-bold text-gray-800 dark:text-gray-100">Code</h2>
+            <div className="mt-10 border-t pt-8">
+              <h2
+                id="code"
+                className="mb-6 text-xl font-bold text-gray-800 dark:text-gray-100"
+              >
+                Code
+                <a
+                  className={ANCHOR_CLASS}
+                  href="#code"
+                  aria-label="Link to this section"
+                >
+                  #
+                </a>
+              </h2>
               <CodeTabs languages={codeFiles} idPrefix="code" />
             </div>
           ) : null}
 
           <PrevNext contentId={contentId} />
         </div>
-
-        {hasToc ? <Toc items={tocHeadings} /> : null}
       </div>
     </div>
   );
