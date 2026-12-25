@@ -90,7 +90,7 @@ async function importRouteManifest() {
   ]);
   fs.writeFileSync(
     path.join(outputRoot, "registry.mjs"),
-    "export function listCodingPackPages() { return []; }\n"
+    "export function listCodingPackPages() { return []; }\nexport function listProblemBankTopics() { return []; }\nexport function listProblemBankProblems() { return []; }\n"
   );
   transpile("src/content/route-manifest.ts", "route-manifest.mjs", [
     [/from ["']@\/lib\/sections["']/g, 'from "./sections.mjs"'],
