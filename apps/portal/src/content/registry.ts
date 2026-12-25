@@ -1,6 +1,9 @@
+import fs from "fs";
+import path from "path";
 import { slugToTitle } from "@/lib/utils";
 import { CODING_SUPPORT_DIRS } from "@/content/coding-policy";
 import { listDirs, listMarkdownFiles, fileExists, loadFile } from "./loader";
+import { REPO_ROOT } from "./safe-content";
 import {
   parseLearningFrontmatter,
   type LearningMetadata,
@@ -525,4 +528,143 @@ export function getLearningMetadataForPath(
   markdownFile: string
 ): LearningMetadata | null {
   return getLearningMetadataByPath()[markdownFile] ?? null;
+}
+
+export interface ProblemBankTopic {
+  slug: string;
+  title: string;
+  href: string;
+  count: number;
+}
+
+export interface ProblemBankProblem {
+  id: string;
+  topic: string;
+  topicTitle: string;
+  slug: string;
+  title: string;
+  href: string;
+  markdownFile: string;
+  fsPath: string;
+  difficulty: Difficulty;
+  hasCodeBundle: boolean;
+}
+
+const PROBLEM_BANK_ROOT = "05-coding-problems/problem-bank";
+
+function slugifyProblemBankTopic(raw: string): string {
+  const slug = raw
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+  return slug || "general";
+}
+
+function mapProblemDifficulty(raw: unknown): Difficulty {
+  if (raw === "easy") return "beginner";
+  if (raw === "hard") return "advanced";
+  return "intermediate";
+}
+
+let _cachedProblemBankProblems: ProblemBankProblem[] | null = null;
+
+/** List all canonical problem-bank Markdown pages, each assigned to one topic. */
+export function listProblemBankProblems(): ProblemBankProblem[] {
+  if (_cachedProblemBankProblems) return _cachedProblemBankProblems;
+
+  const problems: ProblemBankProblem[] = [];
+
+  const planFile = `${PROBLEM_BANK_ROOT}/IMPLEMENTATION-PLAN.md`;
+  if (fileExists(planFile) && !isBlockedBySourceProvenance(planFile)) {
+    problems.push({
+      id: "coding-practice-overview-implementation-plan",
+      topic: "overview",
+      topicTitle: "Overview",
+      slug: "implementation-plan",
+      title: "Coding Problem Bank Implementation Plan",
+      href: "/coding/practice/overview/implementation-plan",
+      markdownFile: planFile,
+      fsPath: PROBLEM_BANK_ROOT,
+      difficulty: "beginner",
+      hasCodeBundle: false,
+    });
+  }
+
+  for (const dir of listDirs(PROBLEM_BANK_ROOT)) {
+    const base = `${PROBLEM_BANK_ROOT}/${dir}`;
+    const markdownFile = `${base}/README.md`;
+    if (!fileExists(markdownFile) || isBlockedBySourceProvenance(markdownFile)) {
+      continue;
+    }
+
+    let title = slugToTitle(dir);
+    let difficulty: Difficulty = "intermediate";
+    let topic = "general";
+
+    const metaPath = path.join(REPO_ROOT, base, "problem.json");
+    if (fs.existsSync(metaPath)) {
+      try {
+        const meta = JSON.parse(fs.readFileSync(metaPath, "utf-8")) as {
+          title?: unknown;
+          difficulty?: unknown;
+          patterns?: unknown;
+        };
+        if (typeof meta.title === "string" && meta.title.trim()) {
+          title = meta.title.trim();
+        }
+        difficulty = mapProblemDifficulty(meta.difficulty);
+        if (Array.isArray(meta.patterns) && typeof meta.patterns[0] === "string") {
+          topic = slugifyProblemBankTopic(meta.patterns[0]);
+        }
+      } catch {
+        // Fall back to slug-derived metadata if problem.json cannot be parsed.
+      }
+    }
+
+    problems.push({
+      id: `coding-practice-${dir}`,
+      topic,
+      topicTitle: slugToTitle(topic),
+      slug: dir,
+      title,
+      href: `/coding/practice/${topic}/${dir}`,
+      markdownFile,
+      fsPath: base,
+      difficulty,
+      hasCodeBundle: true,
+    });
+  }
+
+  problems.sort((a, b) => a.topic.localeCompare(b.topic) || a.slug.localeCompare(b.slug));
+  _cachedProblemBankProblems = problems;
+  return problems;
+}
+
+/** List all problem-bank topics with their problem counts. */
+export function listProblemBankTopics(): ProblemBankTopic[] {
+  const counts = new Map<string, { title: string; count: number }>();
+  for (const problem of listProblemBankProblems()) {
+    const existing = counts.get(problem.topic);
+    if (existing) {
+      existing.count += 1;
+    } else {
+      counts.set(problem.topic, { title: problem.topicTitle, count: 1 });
+    }
+  }
+
+  return Array.from(counts.entries())
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([slug, info]) => ({
+      slug,
+      title: info.title,
+      href: `/coding/practice/${slug}`,
+      count: info.count,
+    }));
+}
+
+/** List all problem-bank pages belonging to one topic in canonical order. */
+export function listProblemBankProblemsByTopic(
+  topicSlug: string
+): ProblemBankProblem[] {
+  return listProblemBankProblems().filter((problem) => problem.topic === topicSlug);
 }

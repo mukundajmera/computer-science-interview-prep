@@ -161,7 +161,7 @@ test("resource-links maps coding pack numbered files to /coding/<pack>/<page>", 
   );
   assert.equal(
     linksMod.repoPathToPortalRoute("05-coding-problems/problem-bank/README.md"),
-    null
+    "/coding/practice"
   );
 });
 

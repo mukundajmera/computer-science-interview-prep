@@ -1,6 +1,10 @@
 import type { CodingTopic, ContentItem, ContentRegistry } from "./types";
 import type { InterviewProblem } from "@/components/interview/interview-data";
-import { listCodingPackPages } from "@/content/registry";
+import {
+  listCodingPackPages,
+  listProblemBankProblems,
+  listProblemBankTopics,
+} from "@/content/registry";
 import { isPublicResourceCategorySlug } from "@/content/resource-policy";
 import { PORTAL_SECTIONS, type PortalSection } from "@/lib/sections";
 import { slugToTitle } from "@/lib/slug-title";
@@ -267,6 +271,40 @@ export function createRouteManifest(input: RouteManifestInput): RouteManifest {
       id: resource.id,
       description: resource.category,
     });
+  }
+
+  const problemBankTopics = listProblemBankTopics();
+  const problemBankProblems = listProblemBankProblems();
+  if (problemBankTopics.length > 0 || problemBankProblems.length > 0) {
+    addRoute(routes, seen, {
+      href: "/coding/practice",
+      title: "Coding Problem Bank",
+      section: "Coding Patterns",
+      source: "section",
+      description: "Canonical coding practice problems organized by topic",
+    });
+
+    for (const topic of problemBankTopics) {
+      addRoute(routes, seen, {
+        href: topic.href,
+        title: `${topic.title} Practice`,
+        section: "Coding Patterns",
+        source: "section",
+        description: `${topic.count} practice ${topic.count === 1 ? "problem" : "problems"}`,
+      });
+    }
+
+    for (const problem of problemBankProblems) {
+      addRoute(routes, seen, {
+        href: problem.href,
+        title: problem.title,
+        section: "Coding Patterns",
+        source: "content",
+        id: problem.id,
+        difficulty: problem.difficulty,
+        status: "complete",
+      });
+    }
   }
 
   for (const deck of input.flashcardDecks ?? []) {

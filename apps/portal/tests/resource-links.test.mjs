@@ -386,13 +386,13 @@ test("rewritePortalHref maps flashcards, quiz answers, and new portal route root
   }
 });
 
-test("rewritePortalHref preserves non-routed coding support directories as source links", () => {
+test("rewritePortalHref maps problem-bank docs to practice routes while preserving collections as source links", () => {
   const codingSource = "05-coding-problems/README.md";
   const codingRoute = "/coding";
 
   assert.equal(
     rewritePortalHref("./problem-bank/README.md", codingSource, codingRoute),
-    `${repositoryUrl}/blob/main/05-coding-problems/problem-bank/README.md`
+    "practice/"
   );
   assert.equal(
     rewritePortalHref(
@@ -400,7 +400,23 @@ test("rewritePortalHref preserves non-routed coding support directories as sourc
       codingSource,
       codingRoute
     ),
-    `${repositoryUrl}/blob/main/05-coding-problems/problem-bank/IMPLEMENTATION-PLAN.md`
+    "practice/overview/implementation-plan/"
+  );
+  assert.equal(
+    rewritePortalHref(
+      "./problem-bank/lc-0001-two-sum/README.md",
+      codingSource,
+      codingRoute
+    ),
+    "practice/array/lc-0001-two-sum/"
+  );
+  assert.equal(
+    rewritePortalHref(
+      "./problem-bank/lc-0001-two-sum/solutions.json",
+      codingSource,
+      codingRoute
+    ),
+    `${repositoryUrl}/blob/main/05-coding-problems/problem-bank/lc-0001-two-sum/solutions.json`
   );
   assert.equal(
     rewritePortalHref("./collections/README.md", codingSource, codingRoute),

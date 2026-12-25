@@ -46,7 +46,10 @@ async function importTypeScriptModule(relativePath) {
 
   fs.writeFileSync(
     path.join(outputRoot, "registry.mjs"),
-    `export function listCodingPackPages() { return []; }\n`
+    `export function listCodingPackPages() { return []; }
+export function listProblemBankTopics() { return []; }
+export function listProblemBankProblems() { return []; }
+`
   );
   const transpiled = ts.transpileModule(source, {
     compilerOptions: {
