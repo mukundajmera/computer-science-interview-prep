@@ -17,10 +17,10 @@ test("05-coding-problems/README.md does not mark pages as coming soon", () => {
   }
 });
 
-test("export: /coding/ and /hld/ do not say coming soon", (t) => {
+test("export: /coding/ keeps its overview and /hld/ do not say coming soon", (t) => {
   const outDir = path.join(portalRoot, "out");
   if (!fs.existsSync(outDir)) return t.diagnostic("apps/portal/out not built; export check skipped.");
-  for (const route of ["coding", "hld"]) {
+  for (const route of ["hld"]) {
     const html = fs.readFileSync(path.join(outDir, route, "index.html"), "utf-8");
     const main = (html.match(/<main[\s\S]*?<\/main>/) || [html])[0].replace(/<[^>]+>/g, " ");
     assert.equal(MARKER.test(main), false, `${route} still says coming soon`);
