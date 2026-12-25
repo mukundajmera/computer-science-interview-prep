@@ -1,3 +1,4 @@
+import { socialImages, socialImageUrl } from "@/lib/social-image";
 import type { Metadata } from "next";
 import Script from "next/script";
 import "katex/dist/katex.min.css";
@@ -27,8 +28,9 @@ export const metadata: Metadata = {
     type: "website",
     siteName: SITE_TITLE,
     locale: "en_US",
+    images: socialImages(),
   },
-  twitter: { card: "summary" },
+  twitter: { card: "summary_large_image", images: [socialImageUrl()] },
   robots: { index: true, follow: true },
 };
 
