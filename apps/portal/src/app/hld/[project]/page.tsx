@@ -60,10 +60,12 @@ export default async function HLDProjectPage({ params }: Props) {
     { key: "problem", label: "Problem" },
     { key: "design", label: "Design" },
     { key: "approach", label: "Approach" },
+    { key: "walkthrough", label: "Code Walkthrough" },
   ] as const;
   const tabs = await loadMarkdownSections(project.docs, docEntries, project.href, renderOptions);
 
   const depthEntries = [
+    { key: "capacity", label: "Capacity" },
     { key: "rubric", label: "📊 Scoring Rubric" },
     { key: "pitfalls", label: "⚠️ Common Pitfalls" },
     { key: "followUps", label: "🔄 Follow-Up Variants" },

@@ -176,6 +176,8 @@ export function buildRegistry(): ContentRegistry {
     // A folder with no problem and no design is tooling (04-hld-projects/tools), not a lesson.
     if (!problem && !design) continue;
     const approach = checkDoc(base, "APPROACH.md");
+    const walkthrough = checkDoc(base, "CODE-WALKTHROUGH.md");
+    const capacity = checkDoc(base, "CAPACITY.md");
     const rubric = checkDoc(base, "RUBRIC.md");
     const pitfalls = checkDoc(base, "PITFALLS.md");
     const followUps = checkDoc(base, "FOLLOW-UPS.md");
@@ -193,6 +195,8 @@ export function buildRegistry(): ContentRegistry {
         problem,
         design,
         approach,
+        walkthrough,
+        capacity,
         rubric,
         pitfalls,
         followUps,
