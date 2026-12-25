@@ -231,6 +231,8 @@ test("wiring: LLD, HLD project, HLD concept, pattern and GenAI pages load their 
 });
 
 const outDir = path.join(portalRoot, "out");
+// Section headings carry a "#" anchor link after the label, so match the label then an optional anchor.
+const hasH2 = (html, label) => html.includes(`>${label}</h2>`) || html.includes(`>${label}<a class="heading-anchor"`);
 test("export: every pattern page shows all of its non-empty Java and Python files", (t) => {
   if (!fs.existsSync(outDir)) return t.diagnostic("apps/portal/out not built; export check skipped.");
   const root = path.resolve(portalRoot, "../..", "01-design-patterns");
@@ -256,7 +258,7 @@ test("export: every pattern page shows all of its non-empty Java and Python file
       assert.equal((html.match(/<h4 class="font-mono/g) || []).length, expected, `${cat}/${slug} files shown`);
       // Match on the heading text, not the class list: the heading picked up a dark: text
       // variant in the dark-mode sweep and pinning the literal class breaks on cosmetic changes.
-      assert.equal(/<h2[^>]*>Code<\/h2>/.test(html), expected > 0, `${cat}/${slug} Code heading`);
+      assert.equal(/<h2[^>]*>Code(?:<a[^>]*>#<\/a>)?<\/h2>/.test(html), expected > 0, `${cat}/${slug} Code heading`);
       checked++;
     }
   }
@@ -288,7 +290,7 @@ test("export: every LLD, HLD project and HLD concept page shows all of its non-e
       const expected = count(path.join(root, slug, "java"), ".java") + count(path.join(root, slug, "python"), ".py");
       const shown = (html.match(/<h4 class="font-mono/g) || []).length;
       assert.equal(shown, expected, `${route}/${slug}: ${shown} files shown, ${expected} on disk`);
-      assert.equal(/<h2[^>]*>Code<\/h2>/.test(html), expected > 0, `${route}/${slug} Code heading`);
+      assert.equal(/<h2[^>]*>Code(?:<a[^>]*>#<\/a>)?<\/h2>/.test(html), expected > 0, `${route}/${slug} Code heading`);
       if (expected > 0) withCode++;
       checked++;
     }
@@ -369,7 +371,7 @@ test("export: GenAI LLD, HLD and concept pages show every document and code file
       assert.equal((html.match(/<h4 class="font-mono/g) || []).length, expected, `genai/${route}/${slug} code files`);
       for (const [key, [file, label]] of Object.entries(L)) {
         const shownLabel = route === "concepts" && key === "interviewQA" ? "Interview Q&amp;A" : label;
-        const onPage = html.includes(`>${shownLabel}</h2>`);
+        const onPage = hasH2(html, shownLabel);
         const onDisk = fs.existsSync(path.join(dir, file));
         assert.equal(onPage, onDisk && shownFor[route].includes(key), `genai/${route}/${slug}: ${label} on page=${onPage}, on disk=${onDisk}`);
         if (onPage) { docsChecked++; seenDocs.add(`${route}:${key}`); }
@@ -385,7 +387,7 @@ test("export: GenAI LLD, HLD and concept pages show every document and code file
   // The named missing material from the audit is on the portal.
   const page = (r) => fs.readFileSync(path.join(outDir, r, "index.html"), "utf-8");
   assert.ok(page("genai/hld/ai-coding-copilot").includes(">Examples</button>"), "ai-coding-copilot examples tab");
-  assert.ok(page("genai/concepts/rag-architecture").includes(">Advanced RAG</h2>"));
+  assert.ok(hasH2(page("genai/concepts/rag-architecture"), "Advanced RAG"));
 });
 
 test("export: LLD pages show their rubric, pitfalls, follow-ups and strong answer exactly when the files exist", (t) => {
@@ -399,7 +401,7 @@ test("export: LLD pages show their rubric, pitfalls, follow-ups and strong answe
     if (!fs.existsSync(f)) continue;
     const html = fs.readFileSync(f, "utf-8");
     for (const [file, label] of docs) {
-      const onPage = html.includes(`>${label}</h2>`);
+      const onPage = hasH2(html, label);
       assert.equal(onPage, fs.existsSync(path.join(root, slug, file)), `lld/${slug}: ${label}`);
       if (onPage) shown[file]++;
     }

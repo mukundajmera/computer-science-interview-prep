@@ -23,7 +23,16 @@ export interface ArticleHeading {
 /** Shape of a rendered Markdown section (structurally `MarkdownSection`). */
 export interface ArticleSection {
   label?: string;
+  id?: string;
   html: string;
+  headings?: ArticleHeading[];
+}
+
+/** One top-level group in the on-page contents list. */
+export interface TocGroup {
+  id: string;
+  text: string;
+  items: ArticleHeading[];
 }
 
 /** Options for {@link buildArticleOutline}. */
@@ -33,6 +42,8 @@ export interface ArticleOutlineOptions {
    * enclosing page prints its own `h1`. Defaults to `true`.
    */
   demote?: boolean;
+  /** Ids already claimed by non-Markdown sections (such as `#code` and `#page-diagrams`). */
+  reservedIds?: readonly string[];
 }
 
 /** Sections with anchors applied, plus the headings collected across them. */
@@ -172,6 +183,10 @@ function annotateSections(
   demote: boolean
 ): ArticleSection[] {
   return sections.map((section) => {
+    const sectionId =
+      section.id ??
+      (section.label ? uniqueHeadingId(section.label, used) : undefined);
+    const sectionHeadings: ArticleHeading[] = [];
     const html = section.html.replace(
       HEADING_PATTERN,
       (
@@ -190,15 +205,23 @@ function annotateSections(
         const level = demote ? Math.min(rawLevel + 1, 6) : rawLevel;
         const text = headingPlainText(innerHtml);
         const id = uniqueHeadingId(text, used);
-        headings.push({ id, text, level });
+        const heading = { id, text, level };
+        headings.push(heading);
+        sectionHeadings.push(heading);
         return `<h${level}${attributes} id="${id}">${innerHtml}${anchorMarkup(
           id
         )}</h${level}>`;
       }
     );
-    const labeled: ArticleSection = { html: wrapWideTables(html) };
+    const labeled: ArticleSection = {
+      html: wrapWideTables(html),
+      headings: sectionHeadings,
+    };
     if (section.label !== undefined) {
       labeled.label = section.label;
+    }
+    if (sectionId !== undefined) {
+      labeled.id = sectionId;
     }
     return labeled;
   });
@@ -217,6 +240,9 @@ export function buildArticleOutline(
 ): ArticleOutline {
   const demote = options.demote ?? true;
   const used: Record<string, boolean> = {};
+  for (const id of options.reservedIds ?? []) {
+    used[id] = true;
+  }
   const headings: ArticleHeading[] = [];
   return {
     sections: annotateSections(sections, used, headings, demote),
@@ -235,4 +261,31 @@ export function selectTocHeadings(
   return headings.filter(
     (heading) => heading.level === 3 || heading.level === 4
   );
+}
+
+/**
+ * Groups TOC headings under their document section, followed by Diagrams and
+ * Code entries when present. Unlabelled sections emit a group with empty
+ * `id`/`text` so single-document pages keep a flat list.
+ */
+export function buildTocGroups(
+  outline: ArticleOutline,
+  options: { hasDiagrams?: boolean; hasCode?: boolean } = {}
+): TocGroup[] {
+  const groups: TocGroup[] = [];
+  for (const section of [...outline.sections, ...outline.moreSections]) {
+    const items = selectTocHeadings(section.headings ?? []);
+    if (section.label && section.id) {
+      groups.push({ id: section.id, text: section.label, items });
+    } else if (items.length > 0) {
+      groups.push({ id: "", text: "", items });
+    }
+  }
+  if (options.hasDiagrams) {
+    groups.push({ id: "page-diagrams", text: "Diagrams", items: [] });
+  }
+  if (options.hasCode) {
+    groups.push({ id: "code", text: "Code", items: [] });
+  }
+  return groups;
 }

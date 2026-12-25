@@ -72,16 +72,24 @@ body {
 /* Heading anchor links (SITE-03). The element carries a class, so the
    class-excluding prose rules above deliberately leave it unstyled. Muted keeps
    the marker above 4.5:1 in both themes. */
-.prose .heading-anchor {
+.heading-anchor {
   margin-left: 0.35rem;
   color: var(--muted);
   font-weight: 400;
   font-size: 0.85em;
   text-decoration: none;
 }
-.prose .heading-anchor:hover,
-.prose .heading-anchor:focus-visible {
+.heading-anchor:hover,
+.heading-anchor:focus-visible {
   color: var(--accent);
+}
+
+/* Offset anchor scroll targets below the sticky header (WG-016). */
+#code,
+#page-diagrams,
+section > h2[id],
+.prose :where(h2, h3, h4, h5, h6)[id] {
+  scroll-margin-top: 5rem;
 }
 
 /* Wide tables and code blocks scroll inside their own box (SITE-03 / SITE-07).
