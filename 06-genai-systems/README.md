@@ -52,9 +52,9 @@ This section bridges the gap between classical distributed systems knowledge (co
 
 | Subfolder | Content | Status |
 |-----------|---------|--------|
-| [00-concepts](./00-concepts/) | GenAI concepts & trade-offs | ✅ 14 concepts; currentness ledger/checker active |
+| [00-concepts](./00-concepts/) | GenAI concepts & trade-offs | ✅ 20 concepts; currentness ledger/checker active |
 | [01-llm-lld-projects](./01-llm-lld-projects/) | Python-first LLD components | ✅ 17 of 17 shipped; practice parity refresh active |
-| [02-llm-hld-projects](./02-llm-hld-projects/) | Full GenAI system designs | ✅ 8 projects; currentness/evaluation refresh active |
+| [02-llm-hld-projects](./02-llm-hld-projects/) | Full GenAI system designs | ✅ 16 projects; currentness/evaluation refresh active |
 
 Inventory is complete by current folder count. Volatile provider/model/pricing/safety claims are tracked in [`../resources/GENAI-CURRENTNESS-LEDGER.md`](../resources/GENAI-CURRENTNESS-LEDGER.md) and validated with `python3 -B scripts/check_genai_currentness.py`.
 
@@ -132,6 +132,10 @@ GenAI systems don't exist in a vacuum—they rely on the same distributed system
 - [x] Streaming & KV-Cache
 - [x] Token / Cost / Latency Planning
 - [x] GenAI Design Patterns
+- [x] [Agents, MCP, and Memory Architectures](./00-concepts/agents-mcp-memory/) — Stateful agents, MCP, and memory architectures.
+- [x] [Fine-Tuning and Adaptation](./00-concepts/fine-tuning-and-adaptation/) — Decision flow for RAG, prompting, and fine-tuning with SFT/LoRA/QLoRA memory math.
+- [x] [LLM Inference Serving](./00-concepts/inference-serving/) — Efficiently deploying Large Language Models in production to serve user requests.
+- [x] [LLMOps, Observability, Multi-Tenancy, and Cost Budgets](./00-concepts/llmops-observability/) — Operating foundation models with observability, tenant controls, and cost budgets.
 
 ### GenAI LLD Components
 - [x] Document Chunker & Metadata Indexer
@@ -161,6 +165,14 @@ GenAI systems don't exist in a vacuum—they rely on the same distributed system
 - [ ] [Semantic Retrieval Platform](./02-llm-hld-projects/semantic-retrieval-platform/) ⚠️
 - [x] [LLM Inference Serving Engine](./02-llm-hld-projects/llm-inference-serving-engine/)
 - [x] [Multi-Tenant Enterprise RAG](./02-llm-hld-projects/multi-tenant-enterprise-rag/)
+- [x] [AI Search Engine](./02-llm-hld-projects/ai-search-engine/) — Search with query decomposition, hybrid retrieval, reranking, grounded citations, and streaming.
+- [x] [LoRA Fine-Tuning Pipeline](./02-llm-hld-projects/fine-tuning-pipeline/) — A multi-tenant LoRA training control plane with scheduling, checkpoints, evaluation gates, and adapter rollback.
+- [x] [LLM Inference Serving Platform](./02-llm-hld-projects/inference-serving-platform/) — Multi-tenant serving with quotas, routing, batching, shared KV cache, and worker retries.
+- [ ] [LLM Evaluation & Safety Platform](./02-llm-hld-projects/llm-evaluation-safety-platform/) — Legacy design consolidated into the LLM Evaluation & Benchmark Platform.
+- [ ] [LLM Safety & Eval Platform](./02-llm-hld-projects/llm-safety-eval-platform/) — Legacy design consolidated into the LLM Evaluation & Benchmark Platform.
+- [x] [Recommendation System with Feature Store](./02-llm-hld-projects/recommendation-feature-store/) — Streaming and batch features feed an online store and point-in-time offline log for retrieval and ranking.
+- [x] [Text-to-SQL Analytics Assistant](./02-llm-hld-projects/text-to-sql-assistant/) — Natural-language warehouse analytics with guarded SQL, row-level security, sandbox execution, and caching.
+- [x] [Real-Time Voice Assistant](./02-llm-hld-projects/voice-assistant/) — A streaming voice pipeline with endpointing, ASR, LLM, TTS, barge-in, and per-session state.
 
 ---
 

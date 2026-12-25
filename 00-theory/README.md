@@ -18,6 +18,7 @@ This section covers the foundational concepts every software engineer should mas
 | [Cheat Sheets](./cheat-sheets/) | Quick references & back-of-the-envelope numbers | ⭐ Beginner |
 | [Data Structures](./data-structures/) | Spatial indexing, Quadtrees, Geohash, Hash Tables | ⭐⭐⭐ Advanced |
 | [Big Data Structures](./big-data-structures/) | Bloom filters, HyperLogLog, LSM trees | ⭐⭐⭐ Advanced |
+| [Concurrency](./concurrency/) | Deadlock conditions, lock-free structures, ring buffers, and synchronization primitives | ⭐⭐⭐ Advanced |
 | [Distributed Systems](./distributed-systems/) | Write-Ahead Logs, LSM-trees | ⭐⭐⭐ Advanced |
 
 ---

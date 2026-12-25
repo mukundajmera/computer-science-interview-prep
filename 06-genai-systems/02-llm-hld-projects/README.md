@@ -16,6 +16,14 @@ Full system design case studies for LLM-powered applications. Each project follo
 | 6 | [Semantic Retrieval Platform](./semantic-retrieval-platform/) | Low-latency, permission-aware retrieval APIs for RAG apps | Hybrid retrieval, ACL filtering, reranking, index lifecycle | ⭐⭐⭐⭐ | ⚠️ |
 | 7 | [LLM Inference Serving Engine](./llm-inference-serving-engine/) | High-throughput, low-latency LLM serving API | Continuous batching, PagedAttention KV cache, Tensor Parallelism | ⭐⭐⭐⭐⭐ | ✅ |
 | 8 | [Multi-Tenant Enterprise RAG](./multi-tenant-enterprise-rag/) | Enterprise RAG with strict ACLs and tenant isolation | Single-stage ACL filtering, hybrid search, cross-encoder reranking | ⭐⭐⭐⭐⭐ | ✅ |
+| 9 | [AI Search Engine](./ai-search-engine/) | Search with query decomposition, hybrid retrieval, reranking, grounded citations, and streamed answers | Query decomposition, hybrid retrieval, reranking | ⭐⭐⭐⭐ | ✅ |
+| 10 | [LoRA Fine-Tuning Pipeline](./fine-tuning-pipeline/) | Multi-tenant training control plane with data curation, scheduling, checkpoints, evaluation gates, and adapter rollback | LoRA, eval gates, adapter lifecycle | ⭐⭐⭐⭐ | ✅ |
+| 11 | [LLM Inference Serving Platform](./inference-serving-platform/) | Multi-tenant serving with quotas, routing, batching, shared KV cache, and worker retries | Quotas, batching, KV cache | ⭐⭐⭐⭐⭐ | ✅ |
+| 12 | [LLM Evaluation & Safety Platform](./llm-evaluation-safety-platform/) | Legacy project consolidated into the LLM Evaluation & Benchmark Platform | Consolidated legacy project | ⭐⭐⭐⭐ | ⚠️ |
+| 13 | [LLM Safety & Eval Platform](./llm-safety-eval-platform/) | Legacy project consolidated into the LLM Evaluation & Benchmark Platform | Consolidated legacy project | ⭐⭐⭐⭐ | ⚠️ |
+| 14 | [Recommendation System with Feature Store](./recommendation-feature-store/) | Streaming and batch features share definitions, with online and point-in-time offline stores feeding retrieval and ranking | Feature store, retrieve-rank-rerank | ⭐⭐⭐⭐ | ✅ |
+| 15 | [Text-to-SQL Analytics Assistant](./text-to-sql-assistant/) | Warehouse analytics via schema retrieval, guarded SQL, row-level security, sandboxing, and caching | Text-to-SQL, guarded execution | ⭐⭐⭐⭐ | ✅ |
+| 16 | [Real-Time Voice Assistant](./voice-assistant/) | Streaming VAD, ASR, LLM, and TTS with barge-in and per-session state under a 500ms first-audio budget | Streaming speech, barge-in | ⭐⭐⭐⭐⭐ | ✅ |
 
 ---
 
@@ -54,4 +62,4 @@ In addition to the standard HLD template, each GenAI project includes:
 
 ---
 
-*All 8 GenAI HLD projects are available! Pick the system closest to your interview prompt and start designing. 🚀*
+*All 16 GenAI HLD project folders are tracked above; legacy consolidated projects are marked ⚠️. Pick an active system closest to your interview prompt and start designing. 🚀*

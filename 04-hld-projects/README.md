@@ -35,6 +35,7 @@ Interview-oriented system design case studies with a broad doc-pack catalog. Dia
 | [Content Delivery Network](./content-delivery-network/) | ⭐⭐⭐⭐ | ✅ |
 | [Distributed Cache](./distributed-cache/) | ⭐⭐⭐⭐ | ✅ |
 | [Distributed Tracing](./distributed-tracing/) | ⭐⭐⭐⭐ | ✅ |
+| [Distributed Tracing System](./distributed-tracing-system/) | ⭐⭐⭐⭐ | ✅ |
 | [Distributed Unique ID Generator (Snowflake)](./distributed-unique-id-snowflake/) | ⭐⭐⭐⭐ | ✅ |
 | [Stock Exchange Matching Engine](./stock-exchange-matching-engine/) | ⭐⭐⭐⭐ | ✅ |
 | [Online Auction](./online-auction/) | ⭐⭐⭐⭐ | ✅ |

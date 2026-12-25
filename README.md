@@ -270,7 +270,7 @@ Track your preparation by checking off completed items:
 - [ ] Bot Detection Platform
 
 ### GenAI Systems
-**Concepts** (14)
+**Concepts** (20)
 - [x] RAG Architecture
 - [x] LLM-Oriented System Design
 - [x] Prompting, Tools & Agents
@@ -283,6 +283,14 @@ Track your preparation by checking off completed items:
 - [x] Streaming & KV-Cache
 - [x] Token / Cost / Latency Planning
 - [x] GenAI Design Patterns
+- [x] Model Adaptation & LoRA
+- [x] RoPE Positional Embedding
+- [x] Attention Variants: MHA, MQA & GQA
+- [x] Preference Alignment: RLHF, PPO & DPO
+- [x] Agents, MCP, and Memory Architectures — Stateful, autonomous, and tool-augmented agents with memory architectures.
+- [x] Fine-Tuning and Adaptation — Decision flow for RAG vs prompting vs fine-tuning, with memory math for SFT, LoRA, and QLoRA.
+- [x] LLM Inference Serving — LLM inference serving is the complex process of efficiently deploying Large Language Models in production to serve user requests.
+- [x] LLMOps, Observability, Multi-Tenancy, and Cost Budgets — LLMOps extends traditional MLOps by addressing the unique challenges of operationalizing foundation models.
 
 **LLD Components** (17)
 - [x] Document Chunker & Metadata Indexer
@@ -295,14 +303,22 @@ Track your preparation by checking off completed items:
 - [x] LLM Request Orchestrator
 - [x] Evaluation Harness
 
-**HLD Systems** (10)
+**HLD Systems** (16)
 - [x] [Document Q&A (RAG)](06-genai-systems/02-llm-hld-projects/document-qa-rag/)
 - [x] [Multi-Tenant Chat Assistant](06-genai-systems/02-llm-hld-projects/multi-tenant-chat-assistant/)
 - [x] [AI Coding Copilot](06-genai-systems/02-llm-hld-projects/ai-coding-copilot/)
 - [x] [Agentic Workflow Orchestrator](06-genai-systems/02-llm-hld-projects/agentic-workflow-orchestrator/)
-- [x] [LLM Evaluation & Safety Platform](06-genai-systems/02-llm-hld-projects/llm-evaluation-safety-platform/)
-- [x] [LLM Safety & Eval Platform (Governance-Focused)](06-genai-systems/02-llm-hld-projects/llm-safety-eval-platform/)
+- [ ] [LLM Evaluation & Safety Platform](06-genai-systems/02-llm-hld-projects/llm-evaluation-safety-platform/)
+- [ ] [LLM Safety & Eval Platform (Governance-Focused)](06-genai-systems/02-llm-hld-projects/llm-safety-eval-platform/)
 - [x] [Semantic Retrieval Platform](06-genai-systems/02-llm-hld-projects/semantic-retrieval-platform/)
+- [x] [LLM Inference Serving Engine](06-genai-systems/02-llm-hld-projects/llm-inference-serving-engine/)
+- [x] [Multi-Tenant Enterprise RAG](06-genai-systems/02-llm-hld-projects/multi-tenant-enterprise-rag/)
+- [x] [AI Search Engine](06-genai-systems/02-llm-hld-projects/ai-search-engine/) — Multi-tenant AI search engine (Perplexity-style): query decomposition, hybrid retrieval, cross-encoder reranking, grounded generation with citations, streamed answers.
+- [x] [LoRA Fine-Tuning Pipeline](06-genai-systems/02-llm-hld-projects/fine-tuning-pipeline/) — Multi-tenant LoRA fine-tuning control plane: data curation, FIFO scheduling, checkpointing, eval gates, adapter registry with hot-swap and rollback, GPU-hour costing.
+- [x] [LLM Inference Serving Platform](06-genai-systems/02-llm-hld-projects/inference-serving-platform/) — Multi-tenant LLM serving: API gateway quotas, model/prefix-aware routing with canary weights, continuous batching, paged KV cache with prefix sharing, and worker-failure retries.
+- [x] [Recommendation System with Feature Store](06-genai-systems/02-llm-hld-projects/recommendation-feature-store/) — Two-path feature platform: streaming and batch feature computation over one shared definition (no training-serving skew), an online store, an offline log with point-in-time joins, and a retrieve-rank-rerank inference path.
+- [x] [Text-to-SQL Analytics Assistant](06-genai-systems/02-llm-hld-projects/text-to-sql-assistant/) — Natural-language analytics over a data warehouse: schema retrieval, semantic-layer mapping, guarded SQL generation, row-level security, sandboxed execution, self-correction, and caching.
+- [x] [Real-Time Voice Assistant](06-genai-systems/02-llm-hld-projects/voice-assistant/) — Streaming voice pipeline: VAD endpointing, streaming ASR, streaming LLM, streaming TTS, barge-in cancellation, and per-session conversation state, under a 500ms time-to-first-audio budget.
 
 ---
 
