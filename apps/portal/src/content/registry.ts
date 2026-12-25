@@ -34,7 +34,46 @@ import type {
   GenAIHLDProject,
   CodingTopic,
   CaseStudy,
+  Difficulty,
 } from "./types";
+
+export interface CodingPackPage {
+  id: string;
+  topic: string;
+  slug: string;
+  title: string;
+  href: string;
+  markdownFile: string;
+  difficulty: Difficulty;
+}
+
+const CODING_PACK_PAGE_FILE = /^\d{2}-[a-z0-9-]+\.md$/;
+
+/** List the numbered sub-pages (`01-*.md` .. `08-*.md`) of a coding topic pack. */
+export function listCodingPackPages(topic: CodingTopic): CodingPackPage[] {
+  return listMarkdownFiles(topic.fsPath)
+    .filter((file) => CODING_PACK_PAGE_FILE.test(file))
+    .map((file) => {
+      const slug = file.replace(/\.md$/, "");
+      const markdownFile = `${topic.fsPath}/${file}`;
+      return {
+        id: `coding-${topic.topic}-${slug}`,
+        topic: topic.topic,
+        slug,
+        title: slugToTitle(slug),
+        href: `/coding/${topic.topic}/${slug}`,
+        markdownFile,
+        difficulty: topic.difficulty,
+      };
+    })
+    .filter((page) => !isBlockedBySourceProvenance(page.markdownFile));
+}
+
+/** List all numbered sub-pages across every coding topic pack in registry order. */
+export function listAllCodingPackPages(): CodingPackPage[] {
+  const { codingTopics } = buildRegistry();
+  return codingTopics.flatMap((topic) => listCodingPackPages(topic));
+}
 
 function checkDoc(base: string, name: string): string | null {
   const p = `${base}/${name}`;
@@ -471,7 +510,10 @@ export function getLearningMetadataByPath(): Record<string, LearningMetadata> {
     collect(g.docs.problem);
     collect(g.docs.design);
   }
-  for (const c of registry.codingTopics) collect(c.markdownFile);
+  for (const c of registry.codingTopics) {
+    collect(c.markdownFile);
+    for (const p of listCodingPackPages(c)) collect(p.markdownFile);
+  }
   for (const s of registry.caseStudies) collect(s.markdownFile);
 
   _cachedLearningMetadata = collected;

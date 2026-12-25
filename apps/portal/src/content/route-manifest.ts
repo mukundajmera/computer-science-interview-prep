@@ -1,5 +1,6 @@
-import type { ContentItem, ContentRegistry } from "./types";
+import type { CodingTopic, ContentItem, ContentRegistry } from "./types";
 import type { InterviewProblem } from "@/components/interview/interview-data";
+import { listCodingPackPages } from "@/content/registry";
 import { isPublicResourceCategorySlug } from "@/content/resource-policy";
 import { PORTAL_SECTIONS, type PortalSection } from "@/lib/sections";
 import { slugToTitle } from "@/lib/slug-title";
@@ -241,6 +242,19 @@ export function createRouteManifest(input: RouteManifestInput): RouteManifest {
         difficulty: item.difficulty,
         status: item.status,
       });
+      if (item.category === "coding-topic") {
+        for (const packPage of listCodingPackPages(item as CodingTopic)) {
+          addRoute(routes, seen, {
+            href: packPage.href,
+            title: packPage.title,
+            section: group.section,
+            source: "content",
+            id: packPage.id,
+            difficulty: packPage.difficulty,
+            status: item.status,
+          });
+        }
+      }
     }
   }
 
