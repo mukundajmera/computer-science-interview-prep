@@ -22,8 +22,8 @@ test("HLD registry and page wire Code Walkthrough and Capacity documents", () =>
     registry.indexOf("// --- 04-hld-projects ---"),
     registry.indexOf("// --- 06-genai-systems/00-concepts ---")
   );
-  assert.match(hldRegistry, /walkthrough: checkDoc\(base, "CODE-WALKTHROUGH\.md"\)/);
-  assert.match(hldRegistry, /capacity: checkDoc\(base, "CAPACITY\.md"\)/);
+  assert.match(hldRegistry, /walkthrough(?::| =) checkDoc\(base, "CODE-WALKTHROUGH\.md"\)/);
+  assert.match(hldRegistry, /capacity(?::| =) checkDoc\(base, "CAPACITY\.md"\)/);
 
   const page = read("src/app/hld/[project]/page.tsx");
   assert.match(page, /key: "walkthrough", label: "Code Walkthrough"/);
