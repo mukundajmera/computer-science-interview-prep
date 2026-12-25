@@ -254,7 +254,7 @@ test("root layout sets the shared metadata defaults from the site URL", () => {
   assert.match(source, /description: SITE_DESCRIPTION/);
   assert.match(source, /openGraph: \{/);
   assert.match(source, /siteName: SITE_TITLE/);
-  assert.match(source, /twitter: \{ card: "summary" \}/);
+  assert.match(source, /twitter: \{ card: "summary_large_image", images: \[socialImageUrl\(\)\] \}/);
   assert.match(source, /robots: \{ index: true, follow: true \}/);
   assert.doesNotMatch(
     source,

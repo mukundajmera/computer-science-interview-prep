@@ -1,3 +1,4 @@
+import { socialImages, socialImageUrl } from "@/lib/social-image";
 import type { Metadata } from "next";
 import { loadFile } from "@/content/loader";
 import { renderPortalMarkdown } from "@/content/portal-markdown";
@@ -67,10 +68,13 @@ export function buildArticleMetadata({
       title,
       url: canonical,
       description: summary,
+      images: socialImages(),
     },
     twitter: {
+      card: "summary_large_image",
       title: `${title} | ${SITE_TITLE}`,
       description: summary,
+      images: [socialImageUrl()],
     },
     ...(robots || noindex
       ? { robots: robots ?? { index: false, follow: true } }
