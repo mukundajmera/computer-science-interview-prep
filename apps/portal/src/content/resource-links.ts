@@ -1,3 +1,4 @@
+import fs from "fs";
 import path from "path";
 import { CODING_SUPPORT_DIRS } from "@/content/coding-policy";
 import { isPublicResourceCategorySlug } from "@/content/resource-policy";
@@ -95,6 +96,67 @@ const HLD_PROJECT_DOCS = new Set([
 const HLD_CONCEPT_DOCS = new Set(["README", "THEORY", "INTERVIEW-QA"]);
 const CODING_TOPIC_DOCS = new Set(["README", "PROBLEMS"]);
 const CODING_PACK_PAGE_DOC = /^\d{2}-[a-z0-9-]+$/;
+const problemBankTopicCache = new Map<string, string | null>();
+
+function slugifyProblemBankTopic(raw: string): string {
+  const slug = raw
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+  return slug || "general";
+}
+
+function resolveProblemBankRepoRoot(): string | null {
+  const candidates = [
+    process.env.REPO_ROOT ? path.resolve(process.env.REPO_ROOT) : null,
+    process.cwd(),
+    path.resolve(process.cwd(), "../.."),
+  ];
+  for (const candidate of candidates) {
+    if (
+      candidate &&
+      fs.existsSync(path.join(candidate, "05-coding-problems", "problem-bank"))
+    ) {
+      return candidate;
+    }
+  }
+  return null;
+}
+
+function getProblemBankTopic(problemSlug: string): string | null {
+  if (problemBankTopicCache.has(problemSlug)) {
+    return problemBankTopicCache.get(problemSlug) ?? null;
+  }
+
+  const root = resolveProblemBankRepoRoot();
+  if (!root) return null;
+
+  const metaPath = path.join(
+    root,
+    "05-coding-problems",
+    "problem-bank",
+    problemSlug,
+    "problem.json"
+  );
+  let topic: string | null = null;
+  if (fs.existsSync(metaPath)) {
+    try {
+      const meta = JSON.parse(fs.readFileSync(metaPath, "utf-8")) as {
+        patterns?: unknown;
+      };
+      if (Array.isArray(meta.patterns) && typeof meta.patterns[0] === "string") {
+        topic = slugifyProblemBankTopic(meta.patterns[0]);
+      } else {
+        topic = "general";
+      }
+    } catch {
+      topic = "general";
+    }
+  }
+
+  problemBankTopicCache.set(problemSlug, topic);
+  return topic;
+}
 const GENAI_CONCEPT_DOCS = new Set([
   "README",
   "ADVANCED-RAG",
@@ -308,6 +370,30 @@ export function repoPathToPortalRoute(
 
   if (root === "05-coding-problems") {
     if (segments.length === 1) return "/coding";
+    if (second === "problem-bank") {
+      if (hasPathExtension(repoPath) && !/\.md$/i.test(repoPath)) return null;
+      if (segments.length === 2 || (segments.length === 3 && third === "README")) {
+        return fileExists("05-coding-problems/problem-bank/README.md")
+          ? "/coding/practice"
+          : null;
+      }
+      if (segments.length === 3 && third === "IMPLEMENTATION-PLAN") {
+        return fileExists("05-coding-problems/problem-bank/IMPLEMENTATION-PLAN.md")
+          ? "/coding/practice/overview/implementation-plan"
+          : null;
+      }
+      if (
+        third &&
+        (segments.length === 3 || (segments.length === 4 && fourth === "README"))
+      ) {
+        if (!fileExists(`05-coding-problems/problem-bank/${third}/README.md`)) {
+          return null;
+        }
+        const topic = getProblemBankTopic(third);
+        return topic ? `/coding/practice/${topic}/${third}` : null;
+      }
+      return null;
+    }
     if (second && CODING_SUPPORT_DIRS.has(second)) return null;
     if (segments.length === 2) {
       return isSectionDoc(second) ? "/coding" : `/coding/${second}`;

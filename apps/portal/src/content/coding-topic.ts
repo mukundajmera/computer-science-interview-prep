@@ -1,5 +1,5 @@
 import type { CodingTopic } from "./types";
-import type { CodingPackPage } from "./registry";
+import type { CodingPackPage, ProblemBankProblem } from "./registry";
 import { loadFile } from "./loader";
 import { renderPortalMarkdown } from "./portal-markdown";
 import { loadCodeBundle, type CodeLanguage } from "./code-files";
@@ -29,6 +29,29 @@ export async function loadCodingPackPageContent(
     page.href
   );
   return { html };
+}
+
+/**
+ * Render one canonical problem-bank Markdown page and its Java/Python solution
+ * bundle. Returns `null` when the file is missing or blocked by provenance.
+ */
+export async function loadProblemBankProblemContent(
+  problem: ProblemBankProblem
+): Promise<{ section: MarkdownSection; codeFiles: CodeLanguage[] } | null> {
+  if (isBlockedBySourceProvenance(problem.markdownFile)) return null;
+
+  const raw = loadFile(problem.markdownFile);
+  if (!raw) return null;
+
+  const { html } = await renderPortalMarkdown(
+    raw,
+    problem.markdownFile,
+    problem.href
+  );
+  return {
+    section: { html },
+    codeFiles: problem.hasCodeBundle ? loadCodeBundle(problem.fsPath) : [],
+  };
 }
 
 /**
