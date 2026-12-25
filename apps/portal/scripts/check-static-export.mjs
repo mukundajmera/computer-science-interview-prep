@@ -575,7 +575,8 @@ export function validateCodingTopicContent(
       }
     }
     const practiceLinks = (problemsMarkdown.match(/problem-bank\//g) ?? []).length;
-    const practiceAnchors = (html.match(/problem-bank\//g) ?? []).length;
+    // Problem-bank files open inside the site under /coding/practice/, so count both link forms.
+    const practiceAnchors = (html.match(/problem-bank\/|href="[^"]*\/practice\/[^"]+"|href="practice\/[^"]+"/g) ?? []).length;
     if (practiceAnchors < practiceLinks) {
       failures.push(
         `${topic}: ${practiceAnchors} problem-bank links on the page, ${practiceLinks} in PROBLEMS.md`
