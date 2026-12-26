@@ -431,7 +431,7 @@ Use these in your interviews:
 
 ## 📚 Sources
 
-- [Instagram Engineering Blog](https://instagram-engineering.com/)
+- [Meta Engineering Blog (Instagram posts)](https://engineering.fb.com/)
 - [High Scalability: "Instagram Architecture"](http://highscalability.com/)
 - [Wired: "The Inside Story of How Instagram Grew to 500 Million Users"](https://www.wired.com/)
 - [PyCon: "Scaling Instagram" by Mike Krieger](https://www.youtube.com/watch?v=oNA2C1vC8FQ)

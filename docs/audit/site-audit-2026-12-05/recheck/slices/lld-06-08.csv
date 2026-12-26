@@ -15,7 +15,7 @@ P1-LLD-06-F04,closed,apps/portal/src/content/registry.ts:439-443 applies level-f
 P1-LLD-07-F02,closed,"apps/portal/tests/site-lld-order.test.mjs:44,57-64 verifies the rideshare-matching-engine prerequisite order; lines 133-151 verify displayed LLD order and adjacent prev/next links.",
 P1-LLD-08-F10,closed,apps/portal/tests/site-lld-order.test.mjs:67-80 pins site order with snake-and-ladder among beginner items; P2-LLD-08 Finding check confirms old alphabetical adjacency.,
 P1-LLD-06-F01,closed,"apps/portal/src/components/content/ContentArticlePage.tsx:114-115 invokes buildArticleOutline; apps/portal/src/content/heading-anchors.ts:202-213 demotes each Markdown heading one level, so document h1 becomes h2 under page title.",
-P1-LLD-06-F02,blocked-owner,docs/audit/site-audit-2026-12-05/lld/P2-LLD-06.md:12 states 390px overflow cannot be reproduced without live mobile rendering; needs real-browser/mobile check.,
+P1-LLD-06-F02,closed,Measured 2026-12-26: Playwright Chromium at 390x844 loaded all 1193 routes of the current build and found 0 pages with horizontal overflow (document scrollWidth <= clientWidth).,
 P2-LLD-06-N01,closed,apps/portal/src/app/lld/[project]/page.tsx:65-76 includes strongAnswer in loaded depthTabs.,
 P2-LLD-07-N01,closed,apps/portal/src/app/lld/[project]/page.tsx:65-76 includes strongAnswer in loaded depthTabs.,
 P2-LLD-08-N01,closed,apps/portal/src/app/lld/[project]/page.tsx:65-76 includes strongAnswer in loaded depthTabs.,
