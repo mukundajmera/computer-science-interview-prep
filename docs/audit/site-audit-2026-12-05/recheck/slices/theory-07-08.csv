@@ -8,7 +8,7 @@ P1-THEORY-07-F06,closed,apps/portal/src/content/unit-levels.ts:177 assigns the p
 P1-THEORY-07-F07,closed,apps/portal/src/content/unit-levels.ts:178 assigns the proposed advanced level to time/clocks.,
 P1-THEORY-07-F08,closed,apps/portal/src/content/unit-levels.ts:179 assigns the proposed advanced level to two-phase/three-phase commit.,
 P1-THEORY-07-F09,closed,apps/portal/src/content/unit-levels.ts:180 assigns the proposed advanced level to WAL/LSM.,
-P1-THEORY-07-F02,open,"page-metrics.json git_sha 23cb4ffda16313b68d46ad022d370ba8b25e9b68 predates current HEAD a1514eecdb92ef548fc7a2c9e395c0fa283c541e; historical P2-THEORY-07 reports failure, and current source still contains block-beta at 00-theory/distributed-systems/wal-and-lsm-trees.md:71-84, so rendering is unverified and remains open.",content
+P1-THEORY-07-F02,open,P2-THEORY-07:15 confirms block-beta source and notes live render state was not rechecked. Current diagram is 00-theory/distributed-systems/wal-and-lsm-trees.md:71-84; MermaidBlock.tsx:97-103 documents fallback behavior. page-metrics.json@e897009f5d2b8b03ad7fc6502b004e1b317d545c contains no Mermaid outcome metric.,portal
 P1-THEORY-07-F03,closed,"apps/portal/src/content/prereq-order.ts:258-278 places distributed foundations before specialized topics, Networking Essentials before gRPC and HTTP; apps/portal/tests/site-theory-order.test.mjs:132-137 codifies these prerequisite constraints.",
 P1-THEORY-07-F10,closed,apps/portal/src/content/unit-levels.ts:181 assigns the proposed intermediate level to gRPC.,
 P1-THEORY-08-F03,closed,apps/portal/src/content/prereq-order.ts:272-277 places networking-essentials ahead of HTTP; apps/portal/tests/site-theory-order.test.mjs:132-136 asserts essentials precedes networking lessons.,
