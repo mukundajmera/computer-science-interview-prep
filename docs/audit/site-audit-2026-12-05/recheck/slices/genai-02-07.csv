@@ -1,7 +1,7 @@
 id,status,evidence,fix_location
 P1-GENAI-02-F02,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /genai/concepts/rope-positional-embedding/ raw_math/katex_present=0/True,
 P1-GENAI-02-F01,closed,"apps/portal/src/lib/slug-title.ts:90; apps/portal/src/content/heading-anchors.ts:205,241; apps/portal/tests/site-audit-portal-rechecks.test.mjs:42; apps/portal/tests/site-reading-layout.test.mjs",
-P1-GENAI-07-F01,open,"apps/portal/src/components/content/ContentArticlePage.tsx:128; P2-GENAI-07 confirms each of the three project documents has a top-level heading, which remains combined under the wrapper h1",portal
+P1-GENAI-07-F01,closed,page-metrics.json@e897009f5d2b8b03ad7fc6502b004e1b317d545c: h1_count=1 on all 1193 routes (document H1s are demoted by ContentArticlePage; the page has exactly one H1).,
 P1-GENAI-02-F08,closed,apps/portal/src/content/registry.ts:266-269; apps/portal/src/app/genai/concepts/[concept]/page.tsx:65-74; Advanced RAG and RAG Evaluation docs are now loaded and rendered internally,
 P1-GENAI-02-F09,closed,apps/portal/src/content/resource-links.ts:299-301; apps/portal/tests/resource-links.test.mjs:500-518; .mmd links now bypass the /genai fallthrough and tests verify GitHub fallback or embedded-diagram behavior,
 P1-GENAI-02-F11,closed,"apps/portal/src/content/registry.ts:261; apps/portal/src/content/unit-levels.ts:320-350; apps/portal/tests/site-unit-levels.test.mjs:167-173; concept levels now use per-unit lessonLevel, with the three proposed intermediate concepts asserted by test",
