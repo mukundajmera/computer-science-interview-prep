@@ -15,7 +15,7 @@ graph TD
 ```
 
 ### Dijkstra Step
-Dijkstra's algorithm finds the shortest path from a source to all other nodes in a graph with non-negative edge weights.
+Dijkstra's algorithm finds the shortest path from a source to all other nodes in a graph with non-negative edge weights. At each step, a min-heap (priority queue) pops the unvisited node `u` with the smallest tentative distance and relaxes each outgoing edge `(u, v)` of weight `w`: if `dist[u] + w < dist[v]`, update `dist[v]` and push `(dist[v], v)` onto the heap.
 
 ```mermaid
 graph LR
@@ -32,5 +32,5 @@ graph LR
 | Dependency Resolution | Agentic workflow orchestrator components like task dependencies and topological ordering. |
 | Shortest Path | Network routing, delivery systems. |
 
-## 🔗 Cross-links
+## Cross-links
 - [Agentic Workflow Orchestrator](../../06-genai-systems/02-llm-hld-projects/agentic-workflow-orchestrator/)

@@ -28,6 +28,14 @@ A reliable opening line:
 
 ## Interview formats
 
+Different interview environments change how much tooling control you have and how you should pace your prompts.
+
+AI coding interviews typically follow one of two formats, each requiring a slightly different pacing and prompting strategy.
+
+AI-enabled coding interviews generally fall into two formats depending on whether the tooling is hosted or your own.
+
+AI-enabled coding interviews generally follow one of two formats, each requiring a slightly different execution posture.
+
 ### Structured (platform-based)
 
 Typical traits:

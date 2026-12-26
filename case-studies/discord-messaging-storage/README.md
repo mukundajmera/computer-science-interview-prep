@@ -47,12 +47,22 @@ The cost model worth stating in an interview: the same channel key that makes re
 
 An illustrative layout (not real IDs):
 
-```text
-channel 1234, bucket A (earlier window)     channel 1234, bucket B (current window)
-  msg 8810..  10:00:01  "hello"               msg 8841..  09:15:22  "morning"
-  msg 8811..  10:00:04  "world"               msg 8842..  09:15:40  "hi all"
-channel 9876, bucket A (earlier window)
-  msg 8825..  11:41:00  "gg"
+```mermaid
+flowchart LR
+    subgraph C1234["Channel 1234"]
+        direction LR
+        B1["Bucket A (earlier window, immutable)<br/>msg 8810.. 10:00:01 'hello'<br/>msg 8811.. 10:00:04 'world'"]
+        B2["Bucket B (current window)<br/>msg 8841.. 09:15:22 'morning'<br/>msg 8842.. 09:15:40 'hi all'"]
+        B3["Bucket C (next window)"]
+        B2 -->|"window closes (rollover)"| B3
+    end
+
+    subgraph C9876["Channel 9876"]
+        B9["Bucket A (earlier window)<br/>msg 8825.. 11:41:00 'gg'"]
+    end
+
+    Read["Read latest screen"] -->|"single-partition read"| B2
+    B2 -->|"scroll-back past window"| B1
 ```
 
 - Reading a channel's latest screen = read bucket B of channel 1234, newest first: one partition, sequential.

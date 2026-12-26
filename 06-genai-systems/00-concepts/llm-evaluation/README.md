@@ -20,6 +20,8 @@ LLM Evaluation is the systematic process of measuring the **quality, safety, and
 
 ## Core Ideas
 
+Effective LLM evaluation combines pre-deployment offline benchmarks with continuous online monitoring and structured quality rubrics.
+
 ### 1. Offline vs Online Evaluation
 
 ```text

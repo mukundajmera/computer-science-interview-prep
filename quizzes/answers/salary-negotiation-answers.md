@@ -2,6 +2,14 @@
 
 ## Detailed Answers
 
+Each answer below explains the core negotiation principle and why rigid or narrow alternatives reduce leverage.
+
+Use the explanations below to review why each recommended negotiation tactic preserves leverage and relationship quality.
+
+Each answer below explains the recommended negotiation move and why common alternatives weaken your position.
+
+Review the rationale for each correct option and why common alternatives fall short.
+
 ### Question 1
 1. **D**
 

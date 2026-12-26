@@ -28,7 +28,7 @@ The agent loop is the heartbeat of any autonomous AI system. It governs how the 
 4. **Observation**: The system executes the tool and feeds the result back to the agent.
 5. **Reflection**: The agent evaluates the observation against its goal. If the goal is met, it synthesizes a final response; otherwise, the loop iterates.
 
-This loop relies heavily on the orchestration capabilities described in [agentic-workflow-orchestrator](../../02-llm-hld-projects/agentic-workflow-orchestrator/).
+This loop relies heavily on the orchestration capabilities described in [agentic-workflow-orchestrator](../../02-llm-hld-projects/agentic-workflow-orchestrator/). While reactive agents wait for user input, proactive agents can also initiate this loop from schedules, triggers, or background monitors, which requires durable execution and reliable background scheduling.
 
 ### 1.2 Multi-Agent Systems
 
@@ -161,26 +161,6 @@ Prefer a simpler design when a single prompt with retrieval answers the question
 | Human approval before side effects | Limits the damage from a bad action | Slower runs and an interrupted user experience |
 
 A practical default is to start with the smallest loop that works: a few well-described tools, a hard iteration and token budget, working memory only, and approval gates on irreversible actions. Add memory tiers and more tools only when evaluations show a specific gap.
-
----
-
-## Extended Topic Dive: The Evolution of Autonomous Systems
-
-The journey from simple reactive bots to proactive, autonomous agents is marked by significant architectural shifts. Understanding these transitions is key to designing robust systems.
-
-### Stateless to Stateful
-
-Early LLM applications were completely stateless. Each API call to the model required sending the entire conversation history. While simple, this approach scales poorly. 
-As applications grow, the context window fills up, leading to increased latency and costs. Stateful architectures, supported by a [conversation-memory-store](../../01-llm-lld-projects/conversation-memory-store/), externalize this state. The orchestration layer manages the state, deciding what to load into context and what to archive.
-
-### Reactive to Proactive
-
-Reactive systems wait for user input before acting. Proactive agents can initiate actions based on triggers, schedules, or background monitoring. For example, a proactive agent might monitor an email inbox, categorize incoming messages, and automatically draft replies or create Jira tickets without waiting for a user prompt.
-Proactive systems require robust background scheduling and durable execution to ensure reliability.
-
-### Implicit to Explicit Reasoning
-
-Standard prompting often relies on the LLM's implicit ability to leap from prompt to answer. Agentic workflows enforce explicit reasoning, often through frameworks like Chain-of-Thought (CoT) or ReAct. By forcing the model to explicitly state its reasoning ("Thought: I need to search for..."), the system becomes more interpretable, debuggable, and accurate.
 
 ---
 
@@ -383,12 +363,6 @@ To mitigate latency and reduce API costs, advanced agent systems implement conte
 
 By leveraging prefix caching (supported by several modern model providers), the orchestrator can cache the KV (Key-Value) states of these static prefix tokens. When the agent loop iterates, only the new tokens (the latest thought and tool observation) need to be processed by the full attention mechanism. This drastically reduces the time-to-first-token (TTFT) for subsequent reasoning steps, allowing complex agent loops to execute much faster while consuming significantly fewer computational resources.
 
-### Conclusion
-
-The evolution from simple chatbots to sophisticated, agentic systems requires a deep understanding of state, orchestration, and interface standardization. By leveraging MCP for tool abstraction, tiered memory for state management, and robust orchestration frameworks for durable execution, architects can build systems that reliably solve complex, multi-step problems in enterprise environments.
-
-See the accompanying `INTERVIEW-QA.md` for a deep dive into specific technical questions and edge cases related to these architectures.
-
 ## Architecture Diagrams
 
 The diagrams below show the memory and tool path (an agent reads working memory, calls tools through a router, then writes back to long-term memory), the message flow between an MCP host and a server, and how an orchestrator routes tools.
@@ -439,3 +413,9 @@ Standalone diagram sources in the shared GenAI diagram folder:
 
 - [Agent loop](../../diagrams/agent_loop.mmd) - shows the observe, think, act cycle, with each tool result fed back into the next observation.
 - [Agent loop with guardrails](../../diagrams/gen_pat_agent.mmd) - shows the plan, act, observe loop with a tool registry, working-memory state, an iteration budget, a goal check, and a fallback when the budget runs out.
+
+## Conclusion
+
+The evolution from simple chatbots to sophisticated, agentic systems requires a deep understanding of state, orchestration, and interface standardization. By leveraging MCP for tool abstraction, tiered memory for state management, and robust orchestration frameworks for durable execution, architects can build systems that reliably solve complex, multi-step problems in enterprise environments.
+
+See the accompanying `INTERVIEW-QA.md` for a deep dive into specific technical questions and edge cases related to these architectures.

@@ -34,6 +34,14 @@ Most misses come from execution, not lack of experience: wrong story selection, 
 
 ## Common pitfalls
 
+Watch for these recurring failure modes when rehearsing your stories and reviewing mock feedback.
+
+Watch for these recurring failure modes when preparing and delivering behavioral stories.
+
+Avoid these recurring mistakes that weaken otherwise strong behavioral stories.
+
+Watch out for these recurring traps that weaken otherwise strong behavioral stories.
+
 ### 1) Missing the underlying assessment
 Answer sounds polished but addresses the wrong signal.
 

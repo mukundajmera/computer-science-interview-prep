@@ -2,6 +2,14 @@
 
 **Answers**
 
+Review the correct choices and why each distractor falls short for distributed streaming and queue semantics.
+
+Each answer below pairs the correct option with a brief explanation and notes why the distractors fall short.
+
+Review each answer, its core reasoning, and why the alternative options fall short.
+
+Review the explanations and distractor breakdowns below for each question.
+
 ## Question 1
 
 1. **A** - The Partition

@@ -443,11 +443,11 @@ Use these in your interviews:
 
 | Year | Scale | Change |
 |------|-------|--------|
-| 1995 | N/A | Monolithic C/C++ application running on a single database. |
-| 2001 | N/A | Transitioned to a Service-Oriented Architecture (SOA). |
-| 2007 | N/A | Published the Dynamo paper, cementing their move to eventual consistency. |
-| 2015 | N/A | Fully embraced AWS managed services for internal retail operations. |
-| 2020 | N/A | Implemented advanced machine learning for routing and fulfillment optimization. |
+| 1995 | not published | Monolithic C/C++ application running on a single database. |
+| 2001 | not published | Transitioned to a Service-Oriented Architecture (SOA). |
+| 2007 | not published | Published the Dynamo paper, cementing their move to eventual consistency. |
+| 2015 | not published | Fully embraced AWS managed services for internal retail operations. |
+| 2020 | not published | Implemented advanced machine learning for routing and fulfillment optimization. |
 
 ## Design It Yourself
 

@@ -408,13 +408,6 @@ Use these in your interviews:
 
 ---
 
-## 📚 Sources
-
-- [Twitter Engineering Blog: "The Infrastructure Behind Twitter Scale"](https://blog.twitter.com/engineering)
-- [QCon: "Timelines at Scale" by Raffi Krikorian](https://www.infoq.com/presentations/Twitter-Timeline-Scalability/)
-- [High Scalability: "How Twitter Handles 3,000 Images Per Second"](http://highscalability.com/)
-- [InfoQ: "Flying Faster with Heron"](https://www.infoq.com/presentations/twitter-heron/)
-
 ## Failures, Incidents and What They Changed
 
 1. **Justin Bieber Effect (2010)**
@@ -439,7 +432,7 @@ Use these in your interviews:
    - **Blast Radius**: Brief global outage where timelines failed to load for many regions.
    - **Fix**: Implementing strict circuit breaking at the Finagle RPC layer and ensuring graceful degradation (serving cached timelines instead of failing).
    - **Interview Lesson**: Microservice architectures require strong circuit breakers and fallback mechanisms to prevent cascading failures.
-   - **Source**: [not public]
+   - **Source**: none verified (no public postmortem URL)
 
 ## Evolution Timeline
 
@@ -463,6 +456,8 @@ Use these in your interviews:
 
 **Link**: Try building this in the [News Feed](../../04-hld-projects/news-feed/) project.
 
+---
+
 ## High-Level Incident Architecture
 
 ```mermaid
@@ -485,3 +480,12 @@ In the early days, Twitter faced significant challenges with database load due t
 Redis enabled Twitter to store pre-computed timelines (arrays of tweet IDs) directly in memory, drastically reducing read latency. However, as the user base expanded, managing Redis memory limits became a bottleneck. The engineering team implemented techniques like limiting the timeline cache to a fixed number of recent tweets (e.g., 800) per active user, falling back to database queries for older data or inactive users. This hybrid approach balanced memory costs with performance.
 
 This hybrid caching mechanism, carefully tuned to balance read amplification and memory constraints, became a foundational pattern for handling fan-out read models across the social media industry.
+
+---
+
+## 📚 Sources
+
+- [Twitter Engineering Blog: "The Infrastructure Behind Twitter Scale"](https://blog.twitter.com/engineering)
+- [QCon: "Timelines at Scale" by Raffi Krikorian](https://www.infoq.com/presentations/Twitter-Timeline-Scalability/)
+- High Scalability: "How Twitter Handles 3,000 Images Per Second" (article URL unverified)
+- [InfoQ: "Flying Faster with Heron"](https://www.infoq.com/presentations/twitter-heron/)

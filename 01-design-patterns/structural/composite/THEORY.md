@@ -72,28 +72,17 @@ class Directory implements FileSystemItem {
 }
 ```
 
-## 📈 Worked Numeric Example
+## 📈 Worked Example
 
-Consider a file system with millions of files and directories. We want to calculate the size of the root directory.
+Consider a file system with 100,000 files and directories, an average directory tree depth of 5, and 10 items per directory.
 
-Let's assume an average directory tree depth of 5, and each directory contains 10 items (mix of files and folders).
-
-If we do type checking (`instanceof`) at every level:
-Type check takes ~2ns.
-Virtual method call takes ~1ns.
-
-For a tree of 100,000 files:
-Without Composite (Manual Type Checking):
-- 100,000 type checks = 200,000ns = 0.2ms
-- 100,000 method calls = 100,000ns = 0.1ms
-Total = ~0.3ms plus complex conditional branching which ruins CPU branch prediction.
+Without Composite (manual type checking):
+- The client must branch on `instanceof File` vs. `instanceof Directory` at every node, performing explicit type checks alongside recursive traversal.
+- Every new node type (such as `Symlink` or `Archive`) requires updating client conditional logic.
 
 With Composite:
-- 100,000 virtual method calls (Uniformly polymorphic)
-Total = 100,000ns = 0.1ms.
-CPU branch prediction works optimally because it's a uniform interface call.
-
-Furthermore, cyclomatic complexity for the client drops from O(TreeDepth * Branches) to O(1) – a single call to `root.getSize()`.
+- The client makes a single uniform call to `root.getSize()`, and each node delegates `getSize()` through the `FileSystemItem` interface.
+- Total traversal work still scales linearly with the number of nodes in the tree ($O(N)$), while client-side branching is reduced to a single polymorphic dispatch without `instanceof` checks.
 
 ```mermaid
 graph TD
@@ -198,4 +187,3 @@ Finally, remember that the uniform interface is the core promise of the Composit
 The goal is always to treat the part and the whole in exactly the same way. By keeping the interface robust and the traversal mechanisms efficient, you ensure that the system remains easy to extend and maintain, regardless of how large or deep the tree structure becomes.
 
 Make sure you understand these nuances when answering system design questions. A naive implementation of a tree is easy, but an optimized, thread-safe, memory-efficient implementation using the Composite pattern shows seniority.
-

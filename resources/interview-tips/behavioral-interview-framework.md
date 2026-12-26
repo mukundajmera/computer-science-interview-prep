@@ -138,6 +138,14 @@ CARL = **Context, Actions, Results, Learnings**.
 
 ## Follow-up Questions
 
+Expect interviewers to probe beyond your initial summary with targeted follow-ups across four areas.
+
+Expect interviewers to probe any part of your story along these four dimensions to test depth and ownership.
+
+Expect interviewers to probe beneath your initial story with targeted follow-ups across these four dimensions.
+
+Prepare for probing follow-ups across these four dimensions to demonstrate depth and ownership.
+
 ### Actions
 - Why did you choose this path over alternatives?
 - What trade-off did you intentionally accept?

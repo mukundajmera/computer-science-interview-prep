@@ -424,11 +424,11 @@ Use these in your interviews:
 
 | Year | Scale | Change |
 |------|-------|--------|
-| 2005 | N/A | Launched on a simple LAMP stack (Linux, Apache, MySQL, PHP/Python). |
-| 2006 | N/A | Acquired by Google; began migrating metadata to Bigtable and video files to Google File System (GFS). |
-| 2011 | N/A | Created Vitess to horizontally scale their massive MySQL metadata footprint. |
-| 2016 | N/A | Migrated deeply to neural networks (TensorFlow) for video recommendations. |
-| 2020 | N/A | Began utilizing specialized hardware (VCUs - Video Coding Units) to dramatically reduce transcoding costs. |
+| 2005 | not published | Launched on a simple LAMP stack (Linux, Apache, MySQL, PHP/Python). |
+| 2006 | not published | Acquired by Google; began migrating metadata to Bigtable and video files to Google File System (GFS). |
+| 2011 | not published | Created Vitess to horizontally scale their massive MySQL metadata footprint. |
+| 2016 | not published | Migrated deeply to neural networks (TensorFlow) for video recommendations. |
+| 2020 | not published | Began utilizing specialized hardware (VCUs - Video Coding Units) to dramatically reduce transcoding costs. |
 
 ## Design It Yourself
 
@@ -457,6 +457,10 @@ graph TD
     style Cache fill:#f99,stroke:#333,stroke-width:2px
 ```
 
+## Interview Mapping Update (March 2026)
+
+- Mapped to [04-hld-projects/realtime-metrics-platform/](../../04-hld-projects/realtime-metrics-platform/) Top-K variant and [02-lld-projects/youtube-top-k/](../../02-lld-projects/youtube-top-k/) for stream-aggregation interview drills.
+
 ## 📚 Sources
 
 - [Vitess: YouTube's Database Scaling Story](https://vitess.io/docs/19.0/overview/)
@@ -465,9 +469,3 @@ graph TD
 - [Content ID How It Works](https://support.google.com/youtube/answer/2797370)
 - [Argos: Video Coding Units at YouTube](https://blog.youtube/inside-youtube/new-era-video-infrastructure/)
 - [YouTube BGP Hijack Case Study](https://www.ripe.net/publications/news/industry-developments/youtube-hijacking-a-ripe-ncc-ris-case-study/)
-
----
-
-## Interview Mapping Update (March 2026)
-
-- Mapped to `04-hld-projects/realtime-metrics-platform/` Top-K variant and `02-lld-projects/youtube-top-k/` for stream-aggregation interview drills.

@@ -231,6 +231,8 @@ graph LR;
 
 ## Trade-off Tables
 
+The tables below summarize the primary hardware, latency, and quality trade-offs when choosing a parallelism strategy or weight quantization scheme.
+
 ### Tensor Parallelism vs Pipeline Parallelism
 | Feature | Tensor Parallelism (TP) | Pipeline Parallelism (PP) |
 |---------|------------------------|---------------------------|

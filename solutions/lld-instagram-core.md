@@ -8,6 +8,14 @@
 
 ## Phase 1 — Requirements Clarification
 
+Clarify the core user flows, feed consistency expectations, and runtime constraints before modeling entities.
+
+Start by scoping the core social feed workflows, pagination guarantees, and non-functional constraints before modeling entities.
+
+Align on core feed, privacy, and consistency expectations before modeling entities.
+
+Clarify the core user actions, feed consistency expectations, and non-functional constraints before modeling entities.
+
 ### Functional
 1. Support core operations for Instagram Core (photo/video posting and feed composition).
 2. Small follow graph yields deterministic fanout-write/read feeds with stable cursor ordering and no duplicate posts between pages.

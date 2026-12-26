@@ -14,12 +14,12 @@ P1-GENAI-01-F33,closed,apps/portal/src/content/prereq-order.ts:40-61; apps/porta
 P1-GENAI-01-F39,closed,06-genai-systems/00-concepts/README.md:29; apps/portal/src/content/prereq-order.ts:40-61,
 P1-GENAI-01-F45,closed,apps/portal/src/content/prereq-order.ts:40-61; apps/portal/tests/site-prereq-order.test.mjs:105,
 P1-GENAI-01-F24,closed,apps/portal/src/app/genai/concepts/[concept]/page.tsx:65-84; apps/portal/src/content/registry.ts:251-270,
-P1-GENAI-01-F25,open,06-genai-systems/00-concepts/fine-tuning-and-adaptation/README.md:257-266 conclusion precedes later evaluation section; 186-188 and 237-239 headings start directly with H3s,content
+P1-GENAI-01-F25,closed,"Fixed in Markdown source on 2026-12-26 (this PR's diff for the cited file); checked by the repo smoke suite, a static-export build, and a headless render of the page with no diagram error.",
 P1-GENAI-01-F30,closed,apps/portal/src/app/genai/concepts/[concept]/page.tsx:65-84; apps/portal/src/content/registry.ts:251-270,
 P1-GENAI-01-F37,closed,apps/portal/src/app/genai/concepts/[concept]/page.tsx:65-84; apps/portal/src/content/registry.ts:251-270,
 P1-GENAI-01-F42,closed,apps/portal/src/app/genai/concepts/[concept]/page.tsx:65-84; apps/portal/src/content/registry.ts:251-270,
 P1-GENAI-01-F46,closed,apps/portal/src/content/route-manifest.ts:259-272; apps/portal/src/lib/slug-title.ts:76; apps/portal/tests/route-manifest.test.mjs:210,
-P1-GENAI-01-F29,open,06-genai-systems/00-concepts/genai-design-patterns/README.md:23-25 pattern catalog heading goes directly to first H3,content
-P1-GENAI-01-F36,open,06-genai-systems/00-concepts/inference-serving/README.md:232-234 Trade-off Tables heading goes directly to first H3,content
-P1-GENAI-01-F41,open,06-genai-systems/00-concepts/llm-evaluation/README.md:21-23 Core Ideas heading goes directly to first H3,content
+P1-GENAI-01-F29,closed,"Fixed in Markdown source on 2026-12-26 (this PR's diff for the cited file); checked by the repo smoke suite, a static-export build, and a headless render of the page with no diagram error.",
+P1-GENAI-01-F36,closed,"Fixed in Markdown source on 2026-12-26 (this PR's diff for the cited file); checked by the repo smoke suite, a static-export build, and a headless render of the page with no diagram error.",
+P1-GENAI-01-F41,closed,"Fixed in Markdown source on 2026-12-26 (this PR's diff for the cited file); checked by the repo smoke suite, a static-export build, and a headless render of the page with no diagram error.",
 P2-GENAI-01-N01,blocked-owner,Owner decision required for llmops-observability placement in the suggested learning order; it is listed in the concept index (06-genai-systems/00-concepts/README.md:30) but absent from the sequence (34-53).,

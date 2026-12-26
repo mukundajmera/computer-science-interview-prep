@@ -22,6 +22,8 @@ This catalog provides a reference for system design interviews and production ar
 
 ## 🏗️ Pattern Catalog
 
+Each pattern below pairs a recurring LLM system problem with its core components, trade-offs, and a reference architecture.
+
 ### 1. RAG Pattern (Retrieval-Augmented Generation)
 
 **Problem**: LLM needs access to knowledge that isn't in its training data (private docs, recent information).

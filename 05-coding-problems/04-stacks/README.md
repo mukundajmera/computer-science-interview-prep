@@ -19,6 +19,20 @@ sequenceDiagram
     E->>S: Push 6
     Note over S: Stack state trace: [(0, 1), (2, 5), (3, 6)]
     E->>S: Push 2 (pop 6: area=6*1, pop 5: area=5*2)
+    Note over S: Stack state trace: [(0, 1), (2, 2)]
+    E->>S: Push 3
+    Note over S: Stack state trace: [(0, 1), (2, 2), (5, 3)]
+    E->>S: End of array (pop 3: area=3*1, pop 2: area=2*4, pop 1: area=1*6)
+    Note over S: Max area = 10
+    Note over S: Stack state trace: [(0, 1), (2, 2)]
+    E->>S: Push 3
+    Note over S: Stack state trace: [(0, 1), (2, 2), (5, 3)]
+    S->>S: End of array: pop 3 (area=3*1), pop 2 (area=2*4), pop 1 (area=1*6)
+    Note over S: Max rectangle area = 10
+    Note over S: Stack state trace: [(0, 1), (2, 2)]
+    E->>S: Push 3
+    Note over S: Stack state trace: [(0, 1), (2, 2), (5, 3)]
+    E->>S: End of array (pop 3: area=3*1, pop 2: area=2*4, pop 1: area=1*6)
 ```
 
 ---

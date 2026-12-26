@@ -185,6 +185,8 @@ It is vital to recognize that many commercial LLM APIs explicitly forbid using t
 
 ## Advanced Implementation Details
 
+Production fine-tuning depends on consistent dataset formatting, distributed training choices, disciplined hyperparameter tuning, and post-training evaluation and safety checks.
+
 ### Data Formatting Requirements
 When preparing a dataset for Supervised Fine-Tuning (SFT), the format must be meticulously consistent. A common approach is using the ChatML format or specific system/user/assistant delimitations.
 ```json
@@ -236,6 +238,8 @@ Fine-tuning can inadvertently bypass safety guardrails built into the base model
 
 ## Detailed Case Studies in Fine-Tuning
 
+The following case studies illustrate how teams combine supervised fine-tuning, LoRA, DPO, and RAG to solve domain-specific production constraints.
+
 ### Case Study 1: Medical Domain Adaptation
 A healthcare company wanted an LLM to assist doctors in summarizing patient notes.
 - **Challenge:** Off-the-shelf models hallucinated medical terms and failed to follow the strict SOAPI (Subjective, Objective, Assessment, Plan, Interventions) format.
@@ -253,13 +257,6 @@ A consumer brand wanted their support chatbot to reflect their brand's specific 
 - **Challenge:** Prompt engineering the tone was brittle; the model often reverted to standard, verbose AI-speak after a few turns of conversation.
 - **Approach:** The company used DPO (Direct Preference Optimization). They curated a dataset where the "chosen" response was rewritten by copywriters to match the brand voice, and the "rejected" response was the generic AI output.
 - **Outcome:** The DPO-trained model consistently maintained the brand voice across long conversations without requiring complex prompt instructions, reducing token costs.
-
-## Conclusion
-
-
-The decision between Prompting, RAG, and Fine-Tuning is not mutually exclusive. The most robust GenAI systems often combine all three: they use a fine-tuned model tailored to a specific domain, augment it with RAG for real-time factual accuracy, and utilize prompt engineering to dynamically steer behavior. Mastery of memory math, data curation, and modern adaptation techniques like QLoRA and DPO empowers engineers to build systems that are both highly performant and economically viable.
-
-
 
 ## Evaluating Fine-Tuned Models: Beyond Perplexity
 
@@ -341,3 +338,15 @@ Standalone diagram sources in the shared GenAI diagram folder:
 
 - [LoRA architecture](../../diagrams/lora_arch.mmd) - shows the input going through the frozen pre-trained weights and through the two low-rank matrices, then added into the output.
 - [Multi-tenant LoRA serving](../../diagrams/lora_serve.mmd) - shows requests for different adapters batched together, a host-memory adapter store, a GPU adapter cache, and a shared base model with a batched low-rank kernel.
+
+## Conclusion
+
+The decision between Prompting, RAG, and Fine-Tuning is not mutually exclusive. The most robust GenAI systems often combine all three: they use a fine-tuned model tailored to a specific domain, augment it with RAG for real-time factual accuracy, and utilize prompt engineering to dynamically steer behavior. Mastery of memory math, data curation, and modern adaptation techniques like QLoRA and DPO empowers engineers to build systems that are both highly performant and economically viable.
+
+
+
+
+
+
+
+
