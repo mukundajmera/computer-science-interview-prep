@@ -36,7 +36,8 @@ function loadAssembly(stubs) {
     path.join(dir, "loader.mjs"),
     `import fs from "node:fs";
 const files = JSON.parse(fs.readFileSync(new URL("./files.json", import.meta.url), "utf-8"));
-export function loadFile(p) { return Object.prototype.hasOwnProperty.call(files, p) ? files[p] : null; }\n`
+export function loadFile(p) { return Object.prototype.hasOwnProperty.call(files, p) ? files[p] : null; }
+export function listMarkdownFiles(dir) { return Object.keys(files).filter((p) => p.startsWith(dir + "/")).map((p) => p.slice(dir.length + 1)).filter((p) => !p.includes("/")); }\n`
   );
   fs.writeFileSync(
     path.join(dir, "portal-markdown.mjs"),
@@ -54,12 +55,14 @@ export function loadCodeBundle(folder) { calls.push(folder); return [{ id: "java
     `export const blocked = new Set(${JSON.stringify(stubs.blocked ?? [])});
 export function isBlockedBySourceProvenance(p) { return blocked.has(p); }\n`
   );
+  fs.writeFileSync(path.join(dir, "slug-title.mjs"), `export function slugToTitle(value) { return value.replace(/-/g, " ").replace(/\\b\\w/g, (c) => c.toUpperCase()); }\n`);
   const src = readSrc("src/content/coding-topic.ts")
     .replace(/"\.\/loader"/g, '"./loader.mjs"')
     .replace(/"\.\/portal-markdown"/g, '"./portal-markdown.mjs"')
     .replace(/"\.\/code-files"/g, '"./code-files.mjs"')
     .replace(/"\.\/source-provenance"/g, '"./source-provenance.mjs"');
-  fs.writeFileSync(path.join(dir, "coding-topic.mjs"), compile(src));
+  const resolvedSrc = src.replace(/"@\/lib\/slug-title"/g, '"./slug-title.mjs"');
+  fs.writeFileSync(path.join(dir, "coding-topic.mjs"), compile(resolvedSrc));
   return {
     dir,
     module: import(pathToFileURL(path.join(dir, "coding-topic.mjs")).href),
@@ -100,6 +103,27 @@ test("a topic page renders the README, then its PROBLEMS.md, plus its code", asy
   assert.match(page.sections[1].html, /data-route="\/coding\/08-dfs"/, "links resolve for the topic route");
   assert.deepEqual(calls, ["05-coding-problems/08-dfs"], "code comes from the topic folder");
   assert.equal(page.codeFiles.length, 1);
+});
+
+test("a coding pack topic page embeds every numbered walkthrough in order", async () => {
+  const files = {
+    [TOPIC.markdownFile]: "# Pack",
+    [TOPIC.problemsFile]: "# Problems",
+    "05-coding-problems/08-dfs/01-overview.md": "# Overview\n\nWalkthrough one.",
+    "05-coding-problems/08-dfs/02-tree-traversal.md": "# Traversal\n\nWalkthrough two.",
+  };
+  const harness = loadAssembly({ files });
+  const { loadCodingTopicContent } = await harness.module;
+  const page = await loadCodingTopicContent(TOPIC);
+
+  assert.deepEqual(page.sections.map((section) => section.label), [
+    undefined,
+    undefined,
+    "01 Overview",
+    "02 Tree Traversal",
+  ]);
+  assert.match(page.sections[2].html, /Walkthrough one/);
+  assert.match(page.sections[3].html, /Walkthrough two/);
 });
 
 test("a topic with no PROBLEMS.md keeps a single section and no Problems heading", async () => {

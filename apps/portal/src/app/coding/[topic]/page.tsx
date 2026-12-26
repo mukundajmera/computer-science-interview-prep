@@ -8,6 +8,15 @@ import {
   buildArticleMetadata,
 } from "@/lib/article-metadata";
 import { trackTitle } from "@/lib/route-titles";
+import { listInterviewProblems } from "@/content/interviews";
+import Link from "next/link";
+
+const COMPANION_WALKTHROUGHS: Readonly<Record<string, string>> = {
+  "01-two-pointers": "two-pointers",
+  "02-sliding-window": "sliding-window",
+  "06-binary-search": "binary-search",
+  "07-heap": "heap-priority-queue",
+};
 
 interface Props {
   params: { topic: string };
@@ -43,16 +52,32 @@ export default async function CodingTopicPage({ params }: Props) {
   const topic = findTopic(params);
   if (!topic) notFound();
 
-  const { sections, codeFiles } = await loadCodingTopicContent(topic);
+  const { sections, codeFiles } = await loadCodingTopicContent(
+    topic,
+    listInterviewProblems()
+  );
+  const companionSlug = COMPANION_WALKTHROUGHS[topic.topic];
 
   return (
-    <ContentArticlePage
-      title={topic.title}
-      difficulty={topic.difficulty}
-      contentId={topic.id}
-      sections={sections}
-      emptyText="Content coming soon."
-      codeFiles={codeFiles}
-    />
+    <>
+      {companionSlug ? (
+        <div className="mx-auto mb-4 max-w-[70ch]">
+          <Link
+            href={`/coding/${companionSlug}`}
+            className="text-sm text-accent underline underline-offset-4"
+          >
+            Read the companion pattern walkthrough
+          </Link>
+        </div>
+      ) : null}
+      <ContentArticlePage
+        title={topic.title}
+        difficulty={topic.difficulty}
+        contentId={topic.id}
+        sections={sections}
+        emptyText="Content coming soon."
+        codeFiles={codeFiles}
+      />
+    </>
   );
 }

@@ -176,3 +176,13 @@ test("coding/[topic]/[page]/page.tsx exports generateStaticParams, generateMetad
   assert.match(routeSrc, /loadCodingPackPageContent/);
   assert.match(routeSrc, /Pack page navigation/);
 });
+
+test("numbered coding tracks link to their companion pattern walkthroughs", () => {
+  const topicSrc = fs.readFileSync(
+    path.join(portalRoot, "src/app/coding/[topic]/page.tsx"),
+    "utf-8"
+  );
+  assert.match(topicSrc, /COMPANION_WALKTHROUGHS/);
+  assert.match(topicSrc, /"07-heap": "heap-priority-queue"/);
+  assert.match(topicSrc, /Read the companion pattern walkthrough/);
+});
