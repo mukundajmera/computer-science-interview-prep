@@ -1,14 +1,14 @@
 id,status,evidence,fix_location
-P1-GENAI-04-F11,unknown,,
-P1-GENAI-04-F17,unknown,,
-P1-GENAI-04-F18,unknown,,
-P1-GENAI-04-F10,unknown,,
-P1-GENAI-04-F12,unknown,,
-P1-GENAI-04-F14,unknown,,
-P1-GENAI-04-F15,unknown,,
-P1-GENAI-04-F16,unknown,,
-P1-GENAI-04-F09,unknown,,
-P1-GENAI-04-F13,unknown,,
+P1-GENAI-04-F11,open,"apps/portal/src/content/registry.ts:299-307,457 and apps/portal/src/content/unit-order.ts:10-14: current genaiHLD order is level then incoming sorted folder order, not prerequisite order; inference-serving-platform precedes llm-inference-serving-engine, contrary to proposal.",portal
+P1-GENAI-04-F17,closed,"apps/portal/src/content/registry.ts:299-304 skips a project when its README is deprecated; llm-evaluation-safety-platform/README.md:1 begins Deprecated, so it is omitted from the active registry and cannot receive its active lesson level badge.",
+P1-GENAI-04-F18,closed,"apps/portal/src/content/registry.ts:299-304 skips a project when its README is deprecated; llm-safety-eval-platform/README.md:1 begins Deprecated, so it is omitted from the active registry and cannot receive its active lesson level badge.",
+P1-GENAI-04-F10,open,"apps/portal/src/content/registry.ts:299-307,457 and apps/portal/src/content/unit-order.ts:10-14: fine-tuning-pipeline is intermediate while document-qa-rag is advanced, so level ordering puts fine-tuning first, contrary to proposal placing it after foundational RAG.",portal
+P1-GENAI-04-F12,open,"apps/portal/src/content/registry.ts:303-307,457 and apps/portal/src/content/unit-order.ts:10-14: both evaluation benchmark and inference-engine projects are advanced and retain folder order, placing llm-eval-benchmark-platform before llm-inference-serving-engine, contrary to proposal after serving foundations.",portal
+P1-GENAI-04-F14,open,"apps/portal/src/content/registry.ts:303-307,457 and apps/portal/src/content/unit-order.ts:10-14: inference-serving-platform alphabetically precedes llm-inference-serving-engine within the advanced level; proposal asks for engine before platform.",portal
+P1-GENAI-04-F15,closed,"apps/portal/src/content/registry.ts:299-304 excludes projects with deprecated README; llm-safety-eval-platform/README.md:1 begins Deprecated, removing it from the active sequence.",
+P1-GENAI-04-F16,closed,"apps/portal/src/content/registry.ts:299-307,457 and apps/portal/src/content/unit-order.ts:10-14: multi-tenant-chat-assistant is an advanced project and sorts after the foundational and serving/evaluation folders in the active sequence.",
+P1-GENAI-04-F09,open,"apps/portal/src/content/registry.ts:299-307,457 and apps/portal/src/content/unit-order.ts:10-14: document-qa-rag is advanced and sorts after intermediate fine-tuning-pipeline, contrary to proposal for introductory RAG before deeper fine-tuning.",portal
+P1-GENAI-04-F13,closed,"apps/portal/src/content/registry.ts:299-304 excludes projects whose README begins Deprecated; llm-evaluation-safety-platform/README.md:1 begins Deprecated, so this retired page is absent from active registry ordering.",
 P1-GENAI-04-F01,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /genai/hld/document-qa-rag/ h1_count=1,
 P1-GENAI-04-F02,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /genai/hld/fine-tuning-pipeline/ h1_count=1,
 P1-GENAI-04-F03,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /genai/hld/inference-serving-platform/ h1_count=1,
@@ -17,4 +17,4 @@ P1-GENAI-04-F05,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a0
 P1-GENAI-04-F06,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /genai/hld/llm-inference-serving-engine/ h1_count=1,
 P1-GENAI-04-F07,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /genai/hld/llm-safety-eval-platform/ h1_count=1,
 P1-GENAI-04-F08,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /genai/hld/multi-tenant-chat-assistant/ h1_count=1,
-P2-GENAI-04-N01,unknown,,
+P2-GENAI-04-N01,closed,"apps/portal/src/content/registry.ts:299-304 skips deprecated projects; both 06-genai-systems/02-llm-hld-projects/llm-evaluation-safety-platform/README.md:1 and llm-safety-eval-platform/README.md:1 begin Deprecated, so neither appears as a coming-soon active project.",

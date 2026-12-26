@@ -1,25 +1,25 @@
 id,status,evidence,fix_location
-P1-GENAI-03-F01,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /genai/concepts/safety-eval/ h1_count=1,
-P1-GENAI-03-F02,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /genai/concepts/safety-governance/ h1_count=1,
-P1-GENAI-03-F03,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /genai/concepts/streaming-kv-cache/ h1_count=1,
-P1-GENAI-03-F04,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /genai/concepts/token-cost-latency/ h1_count=1,
-P1-GENAI-03-F05,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /genai/concepts/vector-databases/ h1_count=1,
-P1-GENAI-03-F06,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /genai/hld/agentic-workflow-orchestrator/ h1_count=1,
-P1-GENAI-03-F07,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /genai/hld/ai-coding-copilot/ h1_count=1,
-P1-GENAI-03-F08,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /genai/hld/ai-search-engine/ h1_count=1,
-P1-GENAI-03-F14,unknown,,
-P1-GENAI-03-F15,unknown,,
-P1-GENAI-03-F16,unknown,,
-P1-GENAI-03-F17,unknown,,
-P1-GENAI-03-F11,unknown,,
-P1-GENAI-03-F09,unknown,,
-P1-GENAI-03-F10,unknown,,
-P1-GENAI-03-F12,unknown,,
-P1-GENAI-03-F13,unknown,,
-P1-GENAI-03-F18,unknown,,
-P1-GENAI-03-F19,unknown,,
-P1-GENAI-03-F20,unknown,,
-P1-GENAI-03-F21,unknown,,
-P1-GENAI-03-F22,unknown,,
-P1-GENAI-03-F23,unknown,,
-P2-GENAI-03-N01,unknown,,
+P1-GENAI-03-F01,open,Stale snapshot page-metrics.json git_sha=23cb4ffda16313b68d46ad022d370ba8b25e9b68 predates current page source; current wrapper H1 at apps/portal/src/components/content/ContentArticlePage.tsx:128 plus Markdown H1 at 06-genai-systems/00-concepts/safety-eval/README.md:1 reproduce duplicate.,portal
+P1-GENAI-03-F02,open,Stale page-metrics.json git_sha=23cb4ffda16313b68d46ad022d370ba8b25e9b68 predates current page source; wrapper H1 at apps/portal/src/components/content/ContentArticlePage.tsx:128 plus Markdown H1 at 06-genai-systems/00-concepts/safety-governance/README.md:1 reproduce duplicate.,portal
+P1-GENAI-03-F03,open,Stale page-metrics.json git_sha=23cb4ffda16313b68d46ad022d370ba8b25e9b68 predates current page source; wrapper H1 at apps/portal/src/components/content/ContentArticlePage.tsx:128 plus Markdown H1 at 06-genai-systems/00-concepts/streaming-kv-cache/README.md:1 reproduce duplicate.,portal
+P1-GENAI-03-F04,open,Stale page-metrics.json git_sha=23cb4ffda16313b68d46ad022d370ba8b25e9b68 predates current page source; wrapper H1 at apps/portal/src/components/content/ContentArticlePage.tsx:128 plus Markdown H1 at 06-genai-systems/00-concepts/token-cost-latency/README.md:1 reproduce duplicate.,portal
+P1-GENAI-03-F05,open,Stale page-metrics.json git_sha=23cb4ffda16313b68d46ad022d370ba8b25e9b68 predates current page source; wrapper H1 at apps/portal/src/components/content/ContentArticlePage.tsx:128 plus Markdown H1 at 06-genai-systems/00-concepts/vector-databases/README.md:1 reproduce duplicate.,portal
+P1-GENAI-03-F06,open,"Stale page-metrics.json git_sha=23cb4ffda16313b68d46ad022d370ba8b25e9b68 predates current page source; wrapper H1 at apps/portal/src/components/content/ContentArticlePage.tsx:128; route renders three documents at apps/portal/src/app/genai/hld/[project]/page.tsx:126-135, whose source H1s are at 06-genai-systems/02-llm-hld-projects/agentic-workflow-orchestrator/PROBLEM.md:1, DESIGN.md:1 and APPROACH.md:1.",portal
+P1-GENAI-03-F07,open,"Stale page-metrics.json git_sha=23cb4ffda16313b68d46ad022d370ba8b25e9b68 predates current page source; wrapper H1 at apps/portal/src/components/content/ContentArticlePage.tsx:128; route renders three documents at apps/portal/src/app/genai/hld/[project]/page.tsx:126-135, whose source H1s are at 06-genai-systems/02-llm-hld-projects/ai-coding-copilot/PROBLEM.md:1, DESIGN.md:1 and APPROACH.md:1.",portal
+P1-GENAI-03-F08,open,"Stale page-metrics.json git_sha=23cb4ffda16313b68d46ad022d370ba8b25e9b68 predates current page source; wrapper H1 at apps/portal/src/components/content/ContentArticlePage.tsx:128; route renders three documents at apps/portal/src/app/genai/hld/[project]/page.tsx:126-135, whose source H1s are at 06-genai-systems/02-llm-hld-projects/ai-search-engine/PROBLEM.md:1, DESIGN.md:1 and APPROACH.md:1.",portal
+P1-GENAI-03-F14,closed,"Supplemental docs are now included as depthTabs: rubric, pitfalls, comparison, etc. at apps/portal/src/app/genai/hld/[project]/page.tsx:136-149 and passed to ContentArticlePage at :151-159; registry maps these docs at apps/portal/src/content/registry.ts:315-322.",
+P1-GENAI-03-F15,closed,"Supplemental interview docs are now included: interviewGuide tab at apps/portal/src/app/genai/hld/[project]/page.tsx:139-146, passed in moreSections at :151-159; registry maps interviewGuide at apps/portal/src/content/registry.ts:315-322.",
+P1-GENAI-03-F16,closed,"Supplemental interview docs are now included: rubric, pitfalls and interviewQA tabs at apps/portal/src/app/genai/hld/[project]/page.tsx:139-146; registry maps them at apps/portal/src/content/registry.ts:315-322.",
+P1-GENAI-03-F17,closed,"Current level for token-cost-latency is intermediate, matching proposal: apps/portal/src/content/unit-levels.ts:307-328 (line 326).",
+P1-GENAI-03-F11,not-reproducible,"Phase 2 P2-GENAI-03.md Finding check explicitly marks F11 NOT SUPPORTED: its claimed token-before-streaming prerequisite conflicts with curated order, which is streaming (#10) before token economics (#11); source confirms at 06-genai-systems/00-concepts/README.md:46-47 and apps/portal/src/content/prereq-order.ts:45-46.",
+P1-GENAI-03-F09,closed,Current curated concept order places safety-eval at rank 16 after foundations and evaluation: apps/portal/src/content/prereq-order.ts:40-61; registry applies GENAI_CONCEPT_ORDER at apps/portal/src/content/registry.ts:454-455.,
+P1-GENAI-03-F10,closed,Governance now precedes safety evaluation in the curated order: apps/portal/src/content/prereq-order.ts:53-56; registry applies GENAI_CONCEPT_ORDER at apps/portal/src/content/registry.ts:454-455.,
+P1-GENAI-03-F12,closed,"Current explicit sequence puts token-cost-latency first, vector-databases second, and streaming-kv-cache fifth, resolving the cited ordering (and keeping vector retrieval foundational): apps/portal/src/content/prereq-order.ts:40-47; registry applies sequence at apps/portal/src/content/registry.ts:454-455.",
+P1-GENAI-03-F13,closed,"Current explicit GenAI concept sequence places vector-databases second, not last: apps/portal/src/content/prereq-order.ts:40-43; registry applies it at apps/portal/src/content/registry.ts:454-455.",
+P1-GENAI-03-F18,closed,"Current level for vector-databases is intermediate, matching proposal: apps/portal/src/content/unit-levels.ts:307-328 (line 327).",
+P1-GENAI-03-F19,open,"HLD order still groups by level then keeps source folder order within level: apps/portal/src/content/registry.ts:457 and apps/portal/src/content/unit-order.ts:9-15, 35-43. Agentic Workflow is first advanced project (apps/portal/src/content/unit-levels.ts:350-354), ahead of retrieval/search and coding designs, so prerequisite ordering concern remains.",portal
+P1-GENAI-03-F20,open,"Among advanced GenAI HLD pages, registry order still follows folder-name order: apps/portal/src/content/registry.ts:457; apps/portal/src/content/loader.ts:81-91; level tie order is incoming order at apps/portal/src/content/unit-order.ts:35-43. Agentic → coding copilot → search sequence remains, not prerequisite-first.",portal
+P1-GENAI-03-F21,open,Advanced HLD order still follows folder-name order after level grouping: apps/portal/src/content/registry.ts:457; apps/portal/src/content/loader.ts:81-91; apps/portal/src/content/unit-order.ts:35-43. Search remains after agentic/coding despite retrieval being prerequisite for dependent designs.,portal
+P1-GENAI-03-F22,closed,Current APPROACH has substantive decision/trade-off paragraphs for eight deep dives (e.g. query decomposition and bounded fanout at 06-genai-systems/02-llm-hld-projects/ai-search-engine/APPROACH.md:5-7); supplemental rubric/pitfalls/QA are surfaced as moreSections at apps/portal/src/app/genai/hld/[project]/page.tsx:136-149.,
+P1-GENAI-03-F23,closed,"Current level for safety-governance is intermediate, matching proposal: apps/portal/src/content/unit-levels.ts:307-328 (line 324).",
+P2-GENAI-03-N01,open,The HLD page reads PROBLEM/DESIGN/APPROACH and depth docs only (apps/portal/src/app/genai/hld/[project]/page.tsx:126-149); registry docs map has no README/status document field (apps/portal/src/content/registry.ts:311-322). Source README contains a version/status table and index at 06-genai-systems/02-llm-hld-projects/ai-search-engine/README.md:5-13.,portal

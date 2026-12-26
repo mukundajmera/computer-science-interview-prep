@@ -8,10 +8,10 @@ P1-GENAI-06-F05,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a0
 P1-GENAI-06-F06,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /genai/lld/prompt-builder/ h1_count=1,
 P1-GENAI-06-F07,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /genai/lld/retriever-ranker/ h1_count=1,
 P1-GENAI-06-F08,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /genai/lld/safety-filter-policy-engine/ h1_count=1,
-P1-GENAI-05-F03,unknown,,
-P1-GENAI-05-F04,unknown,,
-P1-GENAI-06-F09,unknown,,
-P1-GENAI-06-F10,unknown,,
-P1-GENAI-06-F12,unknown,,
-P1-GENAI-05-F02,unknown,,
+P1-GENAI-05-F03,open,"Confirmed: the HLD route includes only problem/design/approach tabs (apps/portal/src/app/genai/hld/[project]/page.tsx:47-58); voice-assistant PROBLEM.md links comparison/pitfalls/rubric (06-genai-systems/02-llm-hld-projects/voice-assistant/PROBLEM.md:38,106-108) and APPROACH.md links comparison/strong-answer (…/APPROACH.md:51,56). Supplemental materials still leave portal; P2-GENAI-05 confirms.",portal
+P1-GENAI-05-F04,open,"Confirmed ordering concern: GenAI HLD registry iterates listDirs (apps/portal/src/content/registry.ts:298-305), listDirs sorts names (apps/portal/src/content/loader.ts:80-91), and PrevNext inherits registry order (apps/portal/src/components/content/PrevNext.tsx:22-27); P2-GENAI-05 confirms observed order. Curated prerequisite sequence is not implemented.",portal
+P1-GENAI-06-F09,open,"Confirmed: GenAI LLD registry iterates listDirs (apps/portal/src/content/registry.ts:274-283), listDirs sorts names (apps/portal/src/content/loader.ts:80-91), and PrevNext inherits registry order (apps/portal/src/components/content/PrevNext.tsx:22-27). P2-GENAI-06 confirms current sequence; proposed prerequisite order remains absent. Related order tests could not start: node --test ... reported ERR_MODULE_NOT_FOUND typescript.",portal
+P1-GENAI-06-F10,blocked-owner,"Needs rendered browser/timed mobile-width check: P2-GENAI-06 says 390px wide count requires rendered DOM; Mermaid has local horizontal scrolling (apps/portal/src/components/content/MermaidBlock.tsx:59-63), but the wide element identity/visible defect cannot be verified from source.",
+P1-GENAI-06-F12,blocked-owner,"Needs rendered browser/timed mobile-width check: P2-GENAI-06 says 390px wide count requires rendered DOM; Mermaid has local horizontal scrolling (apps/portal/src/components/content/MermaidBlock.tsx:59-63), but the wide element identity/visible defect cannot be verified from source.",
+P1-GENAI-05-F02,open,"Confirmed duplicate content remains: DESIGN.md has repeated deep-dive headings at 215 and 260 (06-genai-systems/02-llm-hld-projects/semantic-retrieval-platform/DESIGN.md:215-262), and APPROACH.md repeats the advanced scenarios heading at 90 and 125 (06-genai-systems/02-llm-hld-projects/semantic-retrieval-platform/APPROACH.md:90-129); P2-GENAI-05 corroborates.",content
 P1-GENAI-06-F11,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /genai/lld/prompt-builder/ words_in_main=13079,
