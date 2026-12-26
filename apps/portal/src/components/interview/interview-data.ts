@@ -901,7 +901,7 @@ export const INTERVIEW_PROBLEMS: InterviewProblem[] = [
   },
   {
     slug: "key-value-store-lsm",
-    title: "Key Value Store LSM",
+    title: "Key-Value Store (LSM)",
     type: "lld",
     difficulty: "advanced",
     solutionPath: "solutions/lld-key-value-store-lsm.md",

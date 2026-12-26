@@ -7,6 +7,7 @@ import { renderMarkdown } from "@/content/loader";
 import { FlashcardViewer } from "./FlashcardViewer";
 import { pageMetadata } from "@/lib/page-metadata";
 import { flashcardDeckMeta } from "@/lib/route-titles";
+import { DifficultyBadge } from "@/components/content/DifficultyBadge";
 
 export async function generateStaticParams() {
   const decks = getAllDecks();
@@ -45,6 +46,8 @@ export default async function DeckPage({ params }: { params: { deck: string } })
         <div>
           <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100">{deckData.title}</h1>
           <p className="text-sm text-gray-500 dark:text-gray-400">{deckData.cardCount} cards • {deckData.category}</p>
+          <p className="mt-2 max-w-2xl text-sm text-gray-600 dark:text-gray-400">{deckData.description}</p>
+          <DifficultyBadge difficulty={deckData.difficulty} />
         </div>
       </div>
       

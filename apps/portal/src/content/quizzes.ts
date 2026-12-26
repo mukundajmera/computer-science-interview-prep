@@ -16,6 +16,11 @@ export interface QuizEntry {
 
 let cachedQuizEntries: QuizEntry[] | null = null;
 
+const QUIZ_TITLES: Record<string, string> = {
+  "os-concurrency": "OS & Concurrency Quiz",
+  "rag-vector-db": "RAG and Vector DB Quiz",
+};
+
 export function listQuizEntries(): QuizEntry[] {
   if (cachedQuizEntries) return cachedQuizEntries;
 
@@ -31,7 +36,7 @@ export function listQuizEntries(): QuizEntry[] {
       return {
         id: `quiz-${slug}`,
         slug,
-        title: `${slugToTitle(slug)} Quiz`,
+        title: QUIZ_TITLES[slug] ?? `${slugToTitle(slug)} Quiz`,
         href: `/quizzes/${slug}`,
         markdownFile: `quizzes/${file}`,
         answerMarkdownFile: hasAnswers ? answerMarkdownFile : null,

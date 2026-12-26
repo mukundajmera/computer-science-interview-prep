@@ -56,14 +56,14 @@ export default async function PatternPage({ params }: Props) {
   const pattern = findPattern(params);
   if (!pattern) notFound();
 
-  const mdPath = patternDocPath(pattern);
-  const raw = mdPath ? loadFile(mdPath) : null;
-  const pageDiagrams = loadPageDiagrams(pattern.fsPath, [mdPath], {
+  const mdPaths = [...new Set([pattern.docs.theory, pattern.docs.readme].filter((file): file is string => Boolean(file)))];
+  const pageDiagrams = loadPageDiagrams(pattern.fsPath, mdPaths, {
     files: [`diagrams/patterns/${pattern.fsPath.split("/").slice(-2).join("/")}.mmd`],
   });
-  const html = raw && mdPath
-    ? (await renderPortalMarkdown(raw, mdPath, pattern.href, { diagramPaths: pageDiagrams.paths })).html
-    : null;
+  const sections = await Promise.all(mdPaths.map(async (docPath) => {
+    const raw = loadFile(docPath);
+    return raw ? { html: (await renderPortalMarkdown(raw, docPath, pattern.href, { diagramPaths: pageDiagrams.paths })).html } : null;
+  }));
 
   return (
     <ContentArticlePage
@@ -71,7 +71,7 @@ export default async function PatternPage({ params }: Props) {
       subtitle={`Category: ${pattern.patternCategory}`}
       difficulty={pattern.difficulty}
       contentId={pattern.id}
-      sections={html ? [{ html }] : []}
+      sections={sections.filter((section): section is { html: string } => section !== null)}
       diagrams={pageDiagrams.diagrams}
       codeFiles={loadCodeBundle(pattern.fsPath)}
       emptyText="No documentation available for this pattern yet."
