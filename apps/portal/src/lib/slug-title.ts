@@ -87,6 +87,7 @@ export const WORD_CASING: Readonly<Record<string, string>> = {
   linkedin: "LinkedIn",
   llmops: "LLMOps",
   lora: "LoRA",
+  rope: "RoPE",
   mlops: "MLOps",
   mongodb: "MongoDB",
   mysql: "MySQL",

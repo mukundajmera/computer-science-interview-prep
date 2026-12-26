@@ -65,6 +65,7 @@ export interface HLDConcept extends ContentItem {
   docs: {
     theory: string | null;
     interviewQA: string | null;
+    supplemental: string[];
   };
 }
 
