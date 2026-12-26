@@ -34,7 +34,7 @@ Its outcomes are what can be checked. The repository checkers report zero gaps f
 
 ## Open work
 
-1. **Site audit findings.** Re-check each of the 1,017 rows in [`FINDINGS-INDEX.csv`](../audit/site-audit-2026-12-05/FINDINGS-INDEX.csv) against today's site, record closed or open, then fix what is open. This is the only large approved item.
+1. **Site audit findings.** The authoritative merged verdict snapshot is [`STATUS.csv`](../audit/site-audit-2026-12-05/recheck/STATUS.csv), summarized in [`RECHECK-SUMMARY.md`](../audit/site-audit-2026-12-05/recheck/RECHECK-SUMMARY.md): 1,044 findings — 620 closed, 301 open, 110 blocked-owner, 13 not-reproducible, 0 unknown. Triage and fix the open findings; resolve owner decisions and verification holds before changing their status. This is the only large approved item.
 2. `06-genai-systems/conftest.py` from the former private backlog.
 3. Owner decisions:
    - Branch protection on `main` is off.
