@@ -1,17 +1,17 @@
 id,status,evidence,fix_location
-P1-RESOURCES-01-F01,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /resources/cheatsheets/complexity-reference/ h1_count=1; /resources/cheatsheets/genai-system-design-one-pager/ h1_count=1; /resources/cheatsheets/hld-components-map/ h1_count=1; /resources/cheatsheets/pattern-decision-tree/ h1_count=1,
-P1-RESOURCES-02-F01,unknown,,
-P1-RESOURCES-02-F02,unknown,,
-P1-RESOURCES-03-F01,unknown,,
-P1-RESOURCES-01-F02,unknown,,
-P1-RESOURCES-03-F03,unknown,,
-P1-RESOURCES-01-F04,unknown,,
-P1-RESOURCES-02-F05,unknown,,
-P1-RESOURCES-03-F05,unknown,,
-P1-RESOURCES-02-F03,unknown,,
-P1-RESOURCES-02-F04,unknown,,
-P1-RESOURCES-03-F04,unknown,,
-P1-RESOURCES-01-F03,unknown,,
-P1-RESOURCES-02-F06,unknown,,
-P1-RESOURCES-03-F02,unknown,,
-P2-RESOURCES-01-N01,unknown,,
+P1-RESOURCES-01-F01,closed,"Spot-check: metrics snapshot has git_sha 23cb4ffda16313b68d46ad022d370ba8b25e9b68 (older than current HEAD 96e56e58fd97363816ebaea0f2134972a1a279c9); current source independently confirms remediation: apps/portal/src/app/resources/[category]/[resource]/page.tsx:60,67-70 renders page H1 and builds outline; apps/portal/src/content/heading-anchors.ts:202-205 demotes Markdown headings to h2.",
+P1-RESOURCES-02-F01,closed,"apps/portal/src/app/resources/[category]/[resource]/page.tsx:60,67-70 renders the page H1 and builds an outline; apps/portal/src/content/heading-anchors.ts:202-205 demotes Markdown headings, so Markdown # titles become h2.",
+P1-RESOURCES-02-F02,closed,apps/portal/src/app/resources/[category]/[resource]/page.tsx:34-39 exports generateMetadata using resourceDetailMeta; apps/portal/src/lib/route-titles.ts:70-74 returns the resource-specific title.,
+P1-RESOURCES-03-F01,closed,"apps/portal/src/app/resources/[category]/[resource]/page.tsx:60,67-70 renders the page H1 and builds an outline; apps/portal/src/content/heading-anchors.ts:202-205 demotes Markdown headings, so Markdown # titles become h2.",
+P1-RESOURCES-01-F02,blocked-owner,apps/portal/src/content/resources.ts:16-23 defines ResourceEntry without a difficulty field; owner must decide levels for resource detail pages.,
+P1-RESOURCES-03-F03,blocked-owner,apps/portal/src/content/resources.ts:16-23 defines ResourceEntry without a difficulty field; owner must decide whether resource detail pages receive level labels.,
+P1-RESOURCES-01-F04,closed,"apps/portal/src/app/resources/[category]/[resource]/page.tsx:60-61,72-78 computes and renders SiblingNav; apps/portal/src/content/resource-nav.ts:21-33 provides same-category previous/next links.",
+P1-RESOURCES-02-F05,closed,apps/portal/src/app/resources/[category]/[resource]/page.tsx:72-78 renders SiblingNav with prev/next; apps/portal/src/content/resource-nav.ts:21-33 computes neighbors.,
+P1-RESOURCES-03-F05,closed,apps/portal/src/app/resources/[category]/[resource]/page.tsx:72-78 renders SiblingNav with prev/next; apps/portal/src/content/resource-nav.ts:21-33 computes neighbors.,
+P1-RESOURCES-02-F03,blocked-owner,apps/portal/src/content/resources.ts:16-23 defines ResourceEntry without a difficulty field; owner must decide whether resource detail pages receive level labels.,
+P1-RESOURCES-02-F04,open,"apps/portal/src/content/loader.ts:101-104 sorts Markdown filenames, and apps/portal/src/content/resources.ts:82-99 maps that returned order directly into resource entries; proposed progression order is not implemented.",portal
+P1-RESOURCES-03-F04,open,"apps/portal/src/content/loader.ts:101-104 sorts Markdown filenames, and apps/portal/src/content/resources.ts:82-99 maps that returned order directly into resource entries; proposed interview progression is not implemented.",portal
+P1-RESOURCES-01-F03,open,"apps/portal/src/content/loader.ts:101-104 sorts Markdown filenames, and apps/portal/src/content/resources.ts:82-99 maps that returned order directly into resource entries; proposed curated learning order is not implemented.",portal
+P1-RESOURCES-02-F06,open,"Current source still has the reported section headings immediately followed by child headings: resources/interview-tips/ai-coding-interview-playbook.md:29,31; resources/interview-tips/ai-coding-practice-drills.md:7,9; resources/interview-tips/architecture-review-defense.md:20,22; resources/interview-tips/behavioral-interview-framework.md:139,141; resources/interview-tips/behavioral-pitfalls.md:35,37; resources/interview-tips/build-vs-buy.md:20,22. Short framing copy or a hierarchy adjustment remains applicable.",content
+P1-RESOURCES-03-F02,closed,apps/portal/src/app/resources/[category]/[resource]/page.tsx:34-39 exports generateMetadata using resourceDetailMeta; apps/portal/src/lib/route-titles.ts:70-74 returns the resource-specific title.,
+P2-RESOURCES-01-N01,closed,"apps/portal/src/app/resources/[category]/[resource]/page.tsx:34-39 exports generateMetadata; apps/portal/src/lib/route-titles.ts:70-74 supplies the page-specific title, fixing the P2 generic-title issue.",
