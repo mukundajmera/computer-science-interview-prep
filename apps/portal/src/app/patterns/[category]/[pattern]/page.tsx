@@ -56,7 +56,7 @@ export default async function PatternPage({ params }: Props) {
   const pattern = findPattern(params);
   if (!pattern) notFound();
 
-  const mdPaths = [...new Set([pattern.docs.theory, pattern.docs.readme].filter((file): file is string => Boolean(file)))];
+  const mdPaths = Array.from(new Set([pattern.docs.theory, pattern.docs.readme].filter((file): file is string => Boolean(file))));
   const pageDiagrams = loadPageDiagrams(pattern.fsPath, mdPaths, {
     files: [`diagrams/patterns/${pattern.fsPath.split("/").slice(-2).join("/")}.mmd`],
   });

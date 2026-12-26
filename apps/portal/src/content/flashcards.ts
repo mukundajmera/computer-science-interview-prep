@@ -47,7 +47,7 @@ export function getAllDecks(): FlashcardDeck[] {
     const content = fs.readFileSync(filePath, "utf-8");
     
     const titleMatch = content.match(/^#\s+(.+)$/m);
-    const title = titleMatch ? titleMatch[1].trim().replace(/^(?:\p{Extended_Pictographic}|\uFE0F|\u200D|\s)+/gu, "").replace(" Flashcards", "").replace(" Flashcard", "") : id;
+    const title = titleMatch ? titleMatch[1].trim().replace(/^[^A-Za-z0-9]+/, "").replace(" Flashcards", "").replace(" Flashcard", "") : id;
     const description = content
       .replace(/^#\s+[^\n]+\n?/, "")
       .split(/\n(?=#{2,3}\s|---\s*$)/m)[0]
