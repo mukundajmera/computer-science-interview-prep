@@ -1,14 +1,14 @@
 id,status,evidence,fix_location
-P1-INTERVIEW-08-F01,unknown,,
-P1-INTERVIEW-06-F03,unknown,,
-P1-INTERVIEW-07-F02,unknown,,
-P1-INTERVIEW-08-F02,unknown,,
-P1-INTERVIEW-06-F02,unknown,,
-P1-INTERVIEW-07-F04,unknown,,
-P1-INTERVIEW-06-F01,unknown,,
-P1-INTERVIEW-07-F03,unknown,,
-P1-INTERVIEW-08-F04,unknown,,
-P1-INTERVIEW-07-F01,unknown,,
-P1-INTERVIEW-06-F04,unknown,,
-P1-INTERVIEW-06-F05,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /interview/lld/key-value-store-lsm/ h1_count=1; /interview/lld/linkedin-connection/ h1_count=1; /interview/lld/lru-cache/ h1_count=1,
-P1-INTERVIEW-08-F03,unknown,,
+P1-INTERVIEW-08-F01,blocked-owner,Owner decision required before expanding/reframing short interview sessions; P1-INTERVIEW-08 recommends a timed-practice framing and problem-material links; P2-INTERVIEW-08 confirms generic stepper + separate reveal at apps/portal/src/app/interview/[type]/[project]/page.tsx:43-53. No page-content change made.,
+P1-INTERVIEW-06-F03,open,"Current route renders InterviewStepper with template/title/type/slug at apps/portal/src/app/interview/[type]/[project]/page.tsx:43-50 and no level badge; current curated LLD entries remain advanced at apps/portal/src/components/interview/interview-data.ts:910-920, conflicting with P1-INTERVIEW-06 intermediate proposals for library-management and linkedin-connection.",portal
+P1-INTERVIEW-07-F02,open,"Current session route passes template/title/type/slug only to InterviewStepper at apps/portal/src/app/interview/[type]/[project]/page.tsx:43-50; curated entries for online-shopping-cart and others remain advanced at apps/portal/src/components/interview/interview-data.ts:994-1005, while P1-INTERVIEW-07 proposes intermediate for online-shopping-cart and several others.",portal
+P1-INTERVIEW-08-F02,open,"Current session route passes template/title/type/slug only to InterviewStepper at apps/portal/src/app/interview/[type]/[project]/page.tsx:43-50; tic-tac-toe and vending-machine are both still curated as advanced at apps/portal/src/components/interview/interview-data.ts:1092-1110, contrary to P1-INTERVIEW-08 beginner proposals.",portal
+P1-INTERVIEW-06-F02,closed,Current route computes adjacent interview items at apps/portal/src/app/interview/[type]/[project]/page.tsx:41 and renders SiblingNav with prev/next/back props at lines 54-60.,
+P1-INTERVIEW-07-F04,closed,Current route computes adjacent interview items at apps/portal/src/app/interview/[type]/[project]/page.tsx:41 and renders SiblingNav with prev/next/back props at lines 54-60.,
+P1-INTERVIEW-06-F01,open,The current LLD interview catalog still sorts by title alphabetically: apps/portal/src/content/interviews.ts:73-90. P1-INTERVIEW-06 proposes prerequisite/level ordering; this remains a portal-source discrepancy.,portal
+P1-INTERVIEW-07-F03,open,"The current LLD interview catalog still sorts by title alphabetically: apps/portal/src/content/interviews.ts:73-90, contrary to P1-INTERVIEW-07 suggested learner progression.",portal
+P1-INTERVIEW-08-F04,closed,Current route computes interviewNav at apps/portal/src/app/interview/[type]/[project]/page.tsx:41 and renders SiblingNav with previous/next and return-link props at lines 54-60.,
+P1-INTERVIEW-07-F01,blocked-owner,"Owner decision required before expanding/reframing the short interview sessions; P2-INTERVIEW-07 confirms wrapper answers vs substantive in-file answers, and the session keeps the coach answer behind SolutionReveal at apps/portal/src/app/interview/[type]/[project]/page.tsx:51-53. No content change made.",
+P1-INTERVIEW-06-F04,closed,Current session page now provides generateMetadata and returns problem-specific interviewSessionMeta at apps/portal/src/app/interview/[type]/[project]/page.tsx:25-29 (page-metrics snapshot git_sha 23cb4ff predates current HEAD 2fe3aa0). ,
+P1-INTERVIEW-06-F05,open,"Spot-check found partial correction only: current curated LinkedIn and LRU titles are corrected at apps/portal/src/components/interview/interview-data.ts:917-920 and 938-942, but key-value remains ""Key Value Store LSM"" at lines 903-907, not the proposed ""Key-Value Store (LSM)"". The page-metrics snapshot git_sha 23cb4ff predates current HEAD 2fe3aa0; verdict relies on current source title.",portal
+P1-INTERVIEW-08-F03,open,The current LLD interview catalog still sorts by title alphabetically at apps/portal/src/content/interviews.ts:73-90; P1-INTERVIEW-08 recommends a beginner-to-advanced/prerequisite order.,portal

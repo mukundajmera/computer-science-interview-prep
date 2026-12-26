@@ -1,20 +1,20 @@
 id,status,evidence,fix_location
-P1-INTERVIEW-01-F03,unknown,,
-P1-INTERVIEW-01-F05,unknown,,
-P1-INTERVIEW-02-F01,unknown,,
-P1-INTERVIEW-03-F02,unknown,,
-P1-INTERVIEW-04-F01,unknown,,
-P1-INTERVIEW-01-F04,unknown,,
-P1-INTERVIEW-02-F02,unknown,,
-P1-INTERVIEW-03-F04,unknown,,
-P1-INTERVIEW-04-F02,unknown,,
-P1-INTERVIEW-01-F02,unknown,,
-P1-INTERVIEW-03-F03,unknown,,
-P1-INTERVIEW-04-F06,unknown,,
-P1-INTERVIEW-03-F01,unknown,,
-P1-INTERVIEW-04-F04,unknown,,
-P1-INTERVIEW-04-F05,unknown,,
-P1-INTERVIEW-04-F03,unknown,,
-P1-INTERVIEW-01-F06,unknown,,
-P1-INTERVIEW-01-F01,unknown,,
-P1-INTERVIEW-02-F03,unknown,,
+P1-INTERVIEW-01-F03,blocked-owner,P2-INTERVIEW-01.md:17 confirms no session difficulty badge; apps/portal/src/app/interview/[type]/[project]/page.tsx:45-50 passes title/type/slug but no difficulty. Per §7 level labels on reveal/session pages require owner decision.,
+P1-INTERVIEW-01-F05,blocked-owner,P1-INTERVIEW-01.md Level proposals identifies Intermediate; solutions/coding-dynamic-programming.md:3-5 says Difficulty: Intermediate while apps/portal/src/content/interviews.ts:29-34 assigns advanced. Reconciliation of the level label is an owner decision.,
+P1-INTERVIEW-02-F01,blocked-owner,P2-INTERVIEW-02.md:15 confirms no session difficulty badge; apps/portal/src/app/interview/[type]/[project]/page.tsx:45-50 passes no difficulty. Per §7 level labels on reveal/session pages require owner decision.,
+P1-INTERVIEW-03-F02,blocked-owner,P2-INTERVIEW-03.md:16 confirms no session difficulty badge; apps/portal/src/app/interview/[type]/[project]/page.tsx:45-50 passes no difficulty. Per §7 level labels on reveal/session pages require owner decision.,
+P1-INTERVIEW-04-F01,blocked-owner,P2-INTERVIEW-04.md:15 confirms no session difficulty badge; apps/portal/src/app/interview/[type]/[project]/page.tsx:45-50 passes no difficulty. Per §7 level labels on reveal/session pages require owner decision.,
+P1-INTERVIEW-01-F04,open,"P2-INTERVIEW-01.md:18 confirms original absence; current apps/portal/src/app/interview/[type]/[project]/page.tsx:41,54-60 calls interviewNav and renders SiblingNav. However page-metrics.json git_sha 23cb4ffda16313b68d46ad022d370ba8b25e9b68 predates current HEAD 2fe3aa0d758cc575d949dc2595a8062687a5d022; no rebuilt render snapshot, so keep open pending rendered-page verification.",portal
+P1-INTERVIEW-02-F02,open,"P2-INTERVIEW-02.md:16 confirms original absence; current apps/portal/src/app/interview/[type]/[project]/page.tsx:41,54-60 calls interviewNav and renders SiblingNav. However page-metrics.json git_sha 23cb4ffda16313b68d46ad022d370ba8b25e9b68 predates current HEAD 2fe3aa0d758cc575d949dc2595a8062687a5d022; no rebuilt render snapshot, so keep open pending rendered-page verification.",portal
+P1-INTERVIEW-03-F04,open,"P2-INTERVIEW-03.md:18 confirms original absence; current apps/portal/src/app/interview/[type]/[project]/page.tsx:41,54-60 calls interviewNav and renders SiblingNav. However page-metrics.json git_sha 23cb4ffda16313b68d46ad022d370ba8b25e9b68 predates current HEAD 2fe3aa0d758cc575d949dc2595a8062687a5d022; no rebuilt render snapshot, so keep open pending rendered-page verification.",portal
+P1-INTERVIEW-04-F02,open,"P2-INTERVIEW-04.md:16 confirms original absence; current apps/portal/src/app/interview/[type]/[project]/page.tsx:41,54-60 calls interviewNav and renders SiblingNav. However page-metrics.json git_sha 23cb4ffda16313b68d46ad022d370ba8b25e9b68 predates current HEAD 2fe3aa0d758cc575d949dc2595a8062687a5d022; no rebuilt render snapshot, so keep open pending rendered-page verification.",portal
+P1-INTERVIEW-01-F02,open,P2-INTERVIEW-01.md:16 confirms advanced HLD entries lead the catalog; apps/portal/src/components/interview/interview-data.ts:475-501 starts with advanced HLD entries while beginner Parking Lot is at :531-537. Recommended hub/catalog ordering change is under apps/portal/src/.,portal
+P1-INTERVIEW-03-F03,open,P2-INTERVIEW-03.md:17 confirms registration order is not documented as prerequisite/level order; apps/portal/src/app/interview/page.tsx:31-38 maps listInterviewProblems() directly and interview-data.ts:473-501 shows the initial curated sequence. Recommended sequence change targets apps/portal/src/.,portal
+P1-INTERVIEW-04-F06,open,"P2-INTERVIEW-04.md:20 confirms LLD alphabetical sorting; apps/portal/src/content/interviews.ts:73-90 sorts with title.localeCompare, and interview-data.ts:784-802 registers the referenced cases. Recommended ordering fix targets apps/portal/src/.",portal
+P1-INTERVIEW-03-F01,blocked-owner,P2-INTERVIEW-03.md:15 confirms generic 26-line HLD answers; solutions/hld-ad-click-aggregator.md:1-5 is a short pointer to the canonical answer. Expanding short interview answers is owner-gated per §7.,
+P1-INTERVIEW-04-F04,open,P2-INTERVIEW-04.md:18 confirms the reveal points away; solutions/lld-atm-system.md:9-14 directs to the canonical answer and :18-22 contains only takeaways. Recommended fix is content under solutions/.,content
+P1-INTERVIEW-04-F05,open,"P2-INTERVIEW-04.md:19 confirms unrelated transfer material; solutions/lld-atm-system.md:20-22 discusses concurrent transfers, account balances, and lock ordering instead of ATM-specific behavior. Recommended fix is content under solutions/.",content
+P1-INTERVIEW-04-F03,blocked-owner,P2-INTERVIEW-04.md:17 confirms 24-word answer; solutions/lld-ad-click-aggregator.md:1-5 is only a pointer to the canonical answer. Expanding short interview answers is owner-gated per §7.,
+P1-INTERVIEW-01-F06,open,"P2-INTERVIEW-01.md:20 confirms plain-text related-resource paths; solutions/behavioral-leadership-deep-dive.md:77-80 lists the resources in backticks, not as links. Recommended fix is content under solutions/.",content
+P1-INTERVIEW-01-F01,open,"P2-INTERVIEW-01.md:15 confirms hub description omits tracks; apps/portal/src/app/interview/page.tsx:45 says only system design and behavioral although interview-setup.tsx:32-40 exposes HLD, LLD, Coding Patterns, and Behavioral tabs. Recommended fix targets apps/portal/src/.",portal
+P1-INTERVIEW-02-F03,open,P2-INTERVIEW-02.md:17 confirms the GenAI HLD sequence lacks prerequisite cues; apps/portal/src/components/interview/interview-data.ts:616-711 registers the sequence without prerequisite fields. Recommended progression change targets apps/portal/src/.,portal
