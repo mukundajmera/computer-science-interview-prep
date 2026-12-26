@@ -314,3 +314,12 @@ Parallel-safety invariant: re-check tasks write only their own slice CSV; fix wa
 4. **Level labels on reveal, quiz and resource pages** — whether these utility pages should carry difficulty badges at all.
 5. **SITE-12** (progress sync behind login) — deferred.
 6. **World-class batch 4 (AT-255..AT-2863)** — never approved; 73 IDs already appear in merged PRs, the other 2,536 remain a plan only. Listed here solely for an explicit run/don't-run decision; no task in this plan executes any of it.
+
+
+## Status, 2026-12-26
+
+Done and merged: RW-001 to RW-063 (re-check of all 1044 findings), RW-064 portal fixes (batches in PRs 1000, 1004, 1005 to 1008), RW-065 (links), the first content pass (PR 1002) and the closing of rows held only for browser or test checks (PRs 1003, 1009).
+
+Ledger now: 865 closed, 128 open, 38 blocked-owner, 13 not reproducible.
+
+Left: ordering that puts prerequisites before level for HLD concepts, theory and GenAI pages (the existing tests pin a level-first order, so this needs one deliberate change to those tests), expanding the short interview and reveal pages, a second content pass, and the final sweep (RW-081).
