@@ -69,7 +69,7 @@ test("the registry orders every section with orderByLevel", () => {
   for (const call of [
     "genaiConcepts: orderExplicit(genaiConcepts, folderOf, GENAI_CONCEPT_ORDER)",
     "genaiLLD: orderByLevel(genaiLLD)",
-    "genaiHLD: orderByLevel(genaiHLD)",
+    "genaiHLD: orderByLevel(genaiHLD, () => \"\", (item) => genaiHldRank(folderOf(item)))",
     "caseStudies: orderExplicit(caseStudies, folderOf, CASE_STUDY_ORDER)",
   ]) {
     assert.ok(registry.includes(call), call);

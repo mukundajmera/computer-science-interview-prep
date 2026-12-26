@@ -39,6 +39,18 @@ export function buildCrumbs(pathname: string, routeHrefs: readonly string[]): Cr
     }
   }
 
+  if (segments[0] === "genai" && segments[1] === "concepts") {
+    const conceptsHref = "/genai/concepts";
+    const crumbs: Crumb[] = [
+      { label: "GenAI", href: "/genai", isCurrent: false, isRoute: known.has("/genai") },
+      { label: "Concepts", href: conceptsHref, isCurrent: segments.length === 2, isRoute: segments.length === 2 ? false : known.has(conceptsHref) },
+    ];
+    if (segments.length === 3) {
+      crumbs.push({ label: slugToTitle(segments[2]), href: pathname, isCurrent: true, isRoute: known.has(pathname) });
+    }
+    return crumbs;
+  }
+
   return segments.map((seg, i) => {
     const own = "/" + segments.slice(0, i + 1).join("/");
     const isCurrent = i === segments.length - 1;

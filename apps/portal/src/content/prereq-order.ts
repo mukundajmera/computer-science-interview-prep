@@ -29,6 +29,24 @@ export const CASE_STUDY_ORDER: readonly string[] = [
   "github-copilot",
 ];
 
+/** GenAI HLD projects in prerequisite order; retired safety pages stay out of this active list. */
+export const GENAI_HLD_ORDER: readonly string[] = [
+  "ai-search-engine",
+  "semantic-retrieval-platform",
+  "document-qa-rag",
+  "fine-tuning-pipeline",
+  "llm-inference-serving-engine",
+  "inference-serving-platform",
+  "llm-eval-benchmark-platform",
+  "recommendation-feature-store",
+  "multi-tenant-enterprise-rag",
+  "multi-tenant-chat-assistant",
+  "text-to-sql-assistant",
+  "voice-assistant",
+  "agentic-workflow-orchestrator",
+  "ai-coding-copilot",
+];
+
 /**
  * GenAI concepts: every before/after rule for concept pages in P1-GENAI-01
  * (F10, F17, F21, F27, F33, F39, F45), P1-GENAI-02 ("Ordering Recommendations")

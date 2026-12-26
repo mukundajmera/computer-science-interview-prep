@@ -1,10 +1,11 @@
 import type { CodingTopic } from "./types";
 import type { CodingPackPage, ProblemBankProblem } from "./registry";
-import { loadFile } from "./loader";
+import { listMarkdownFiles, loadFile } from "./loader";
 import { renderPortalMarkdown } from "./portal-markdown";
 import { loadCodeBundle, type CodeLanguage } from "./code-files";
 import { isBlockedBySourceProvenance } from "./source-provenance";
 import type { MarkdownSection } from "./markdown-sections";
+import { slugToTitle } from "@/lib/slug-title";
 
 export interface CodingTopicContent {
   sections: MarkdownSection[];
@@ -60,7 +61,8 @@ export async function loadProblemBankProblemContent(
  * topic folder. PROBLEMS.md keeps its own title, so it needs no section label.
  */
 export async function loadCodingTopicContent(
-  topic: CodingTopic
+  topic: CodingTopic,
+  solutionEntries: Array<{ type: string; slug: string; solutionPath: string }> = []
 ): Promise<CodingTopicContent> {
   const sections: MarkdownSection[] = [];
 
@@ -69,7 +71,8 @@ export async function loadCodingTopicContent(
     const { html } = await renderPortalMarkdown(
       readme,
       topic.markdownFile,
-      topic.href
+      topic.href,
+      { solutionEntries }
     );
     sections.push({ html });
   }
@@ -81,10 +84,27 @@ export async function loadCodingTopicContent(
       const { html } = await renderPortalMarkdown(
         problems,
         problemsFile,
-        topic.href
+        topic.href,
+        { solutionEntries }
       );
       sections.push({ html });
     }
+  }
+
+  // Keep the complete numbered walkthrough track on the topic page as well as
+  // on its individual routes, so learners can read the pack without GitHub.
+  const walkthroughFiles = listMarkdownFiles(topic.fsPath).filter((name) =>
+    /^\d{2}-[a-z0-9-]+\.md$/.test(name)
+  );
+  for (const file of walkthroughFiles) {
+    const markdownFile = `${topic.fsPath}/${file}`;
+    if (isBlockedBySourceProvenance(markdownFile)) continue;
+    const raw = loadFile(markdownFile);
+    if (!raw) continue;
+    const { html } = await renderPortalMarkdown(raw, markdownFile, topic.href, {
+      solutionEntries,
+    });
+    sections.push({ label: slugToTitle(file.replace(/\.md$/, "")), html });
   }
 
   return { sections, codeFiles: loadCodeBundle(topic.fsPath) };

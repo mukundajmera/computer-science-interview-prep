@@ -5,7 +5,6 @@ import { renderPortalMarkdown } from "@/content/portal-markdown";
 import { getQuizEntry, listQuizEntries, listQuizSlugs } from "@/content/quizzes";
 import { neighborsOf } from "@/content/neighbors";
 import { SiblingNav } from "@/components/content/SiblingNav";
-import { slugToTitle } from "@/lib/utils";
 import { QuizViewer } from "@/components/interview/QuizViewer";
 import { getStructuredQuiz } from "@/content/quiz-parser";
 import { renderQuizMarkdown } from "@/content/quiz-render";
@@ -61,7 +60,7 @@ export default async function QuizPage({ params }: Props) {
   return (
     <div data-pagefind-body="">
       <h1 className="mb-4 text-2xl font-bold">
-        📋 {slugToTitle(params.quiz)} Quiz
+        📋 {quiz.title}
       </h1>
       <BestScoreBadge
         slug={params.quiz}

@@ -19,6 +19,7 @@ export interface FlashcardDeck {
   category: string;
   difficulty: Difficulty;
   cardCount: number;
+  description: string;
   cards: Flashcard[];
 }
 
@@ -46,23 +47,29 @@ export function getAllDecks(): FlashcardDeck[] {
     const content = fs.readFileSync(filePath, "utf-8");
     
     const titleMatch = content.match(/^#\s+(.+)$/m);
-    const title = titleMatch ? titleMatch[1].trim().replace(" Flashcards", "").replace(" Flashcard", "") : id;
+    const title = titleMatch ? titleMatch[1].trim().replace(/^[^A-Za-z0-9]+/, "").replace(" Flashcards", "").replace(" Flashcard", "") : id;
+    const description = content
+      .replace(/^#\s+[^\n]+\n?/, "")
+      .split(/\n(?=#{2,3}\s|---\s*$)/m)[0]
+      .replace(/<p\b[^>]*>[\s\S]*?<\/p>/gi, "")
+      .replace(/\s+/g, " ")
+      .trim();
     
     const category = getFlashcardsCategory(id);
     const cards: Flashcard[] = [];
     
     const cardSections = content.split(/###\s+Card\s+\d+/i);
     for (let i = 1; i < cardSections.length; i++) {
-      const section = cardSections[i];
+      const section = cardSections[i].split(/(?=^##\s+|^---+\s*$|^<p\b)/m)[0];
       
       const frontMatch = section.match(/(?:\*\*Front:\*\*|Front:)\s*([\s\S]*?)(?=(?:\*\*Back:\*\*|Back:)|$)/i);
       const backMatch = section.match(/(?:\*\*Back:\*\*|Back:)\s*([\s\S]*?)$/i);
       
       let front = frontMatch ? frontMatch[1].trim() : "";
-      front = front.replace(/---+$/, "").trim();
+      front = cleanCardText(front);
       
       let back = backMatch ? backMatch[1].trim() : "";
-      back = back.replace(/---+$/, "").trim();
+      back = cleanBackText(back);
       
       if (!back) {
          back = "*(Question-only flashcard. Answer verbally and check your understanding against the source material.)*";
@@ -85,6 +92,7 @@ export function getAllDecks(): FlashcardDeck[] {
         title,
         category,
         difficulty: "intermediate", 
+        description,
         cardCount: cards.length,
         cards,
       });
@@ -93,6 +101,18 @@ export function getAllDecks(): FlashcardDeck[] {
   
   // Curriculum order from the audit (prereq-order.ts); a deck not named there goes last.
   return orderExplicit(decks, (deck) => deck.id, FLASHCARD_DECK_ORDER);
+}
+
+export function cleanCardText(text: string): string {
+  return text
+    .replace(/^---+\s*$/gm, "")
+    .replace(/^##\s+.*$/gm, "")
+    .replace(/<p\b[^>]*>[\s\S]*?<\/p>/gi, "")
+    .trim();
+}
+
+export function cleanBackText(text: string): string {
+  return cleanCardText(text).replace(/(?:\*\*Back:\*\*|\bBack:)\s*/gi, "").trim();
 }
 
 let cachedDecks: FlashcardDeck[] | null = null;

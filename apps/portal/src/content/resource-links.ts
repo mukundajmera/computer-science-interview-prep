@@ -326,7 +326,9 @@ export function repoPathToPortalRoute(
     if (segments.length === 2) {
       return second === "README" ? "/patterns" : `/patterns/${second}`;
     }
-    if (segments.length === 3) return `/patterns/${second}/${third}`;
+    if (segments.length === 3) {
+      return third === "README" ? `/patterns/${second}` : `/patterns/${second}/${third}`;
+    }
     if (segments.length === 4 && DESIGN_PATTERN_DOCS.has(fourth)) {
       return `/patterns/${second}/${third}`;
     }
@@ -396,6 +398,9 @@ export function repoPathToPortalRoute(
     }
     if (second && CODING_SUPPORT_DIRS.has(second)) return null;
     if (segments.length === 2) {
+      // These root-level reference documents have no dedicated portal page;
+      // do not redirect their links back to the Coding index itself.
+      if (second === "TOP-20" || second === "PATTERN-SD-MAP") return null;
       return isSectionDoc(second) ? "/coding" : `/coding/${second}`;
     }
     if (segments.length === 3) {

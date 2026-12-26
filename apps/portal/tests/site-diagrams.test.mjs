@@ -259,7 +259,7 @@ test("registry pin: HLD concepts read INTERVIEW-QA.md, gate completeness on it a
   const block = reg.slice(start, reg.indexOf("// ---", start));
   assert.ok(block.includes('const interviewQA = checkDoc(base, "INTERVIEW-QA.md");'));
   assert.ok(block.includes('status: theory && interviewQA ? "complete" : "coming-soon"'));
-  assert.match(block, /docs: \{\s*theory,\s*interviewQA,\s*\}/);
+  assert.match(block, /docs: \{\s*theory,\s*interviewQA,\s*supplemental: conceptSupplementalDocs\(concept, base\),\s*\}/);
 });
 
 test("diagramId collapses runs of separators and trims the ends", () => {

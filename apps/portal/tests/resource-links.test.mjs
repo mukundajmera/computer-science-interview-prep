@@ -147,7 +147,7 @@ test("rewriteResourceHref maps repo-relative content links to basePath-safe port
   );
   assert.equal(
     rewriteResourceHref("../../05-coding-problems/TOP-20.md", source),
-    "../../../coding/"
+    `${repositoryUrl}/blob/main/05-coding-problems/TOP-20.md`
   );
   assert.equal(rewriteResourceHref("../../README.md", source), "../../../");
   assert.equal(
@@ -343,6 +343,31 @@ test("rewritePortalHref preserves GitHub-only practice assets as source links", 
       codingRoute
     ),
     "../../quizzes/bfs-dfs/"
+  );
+});
+
+test("coding reference docs do not loop to /coding and coach answers resolve in portal", () => {
+  const source = "05-coding-problems/sliding-window/README.md";
+  const route = "/coding/sliding-window";
+  assert.equal(
+    rewritePortalHref("../PATTERN-SD-MAP.md", source, route),
+    `${repositoryUrl}/blob/main/05-coding-problems/PATTERN-SD-MAP.md`
+  );
+  assert.equal(
+    rewritePortalHref("../TOP-20.md", source, route),
+    `${repositoryUrl}/blob/main/05-coding-problems/TOP-20.md`
+  );
+  assert.equal(
+    rewritePortalHref("../../solutions/coding-sliding-window.md", source, route, {
+      solutionEntries: [
+        {
+          type: "coding",
+          slug: "sliding-window-pack",
+          solutionPath: "solutions/coding-sliding-window.md",
+        },
+      ],
+    }),
+    "../../interview/coding/sliding-window-pack/"
   );
 });
 
