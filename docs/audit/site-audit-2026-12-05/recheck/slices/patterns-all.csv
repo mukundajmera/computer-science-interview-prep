@@ -10,7 +10,7 @@ P1-PATTERNS-02-F10,closed,"apps/portal/src/content/unit-levels.ts:226 now assign
 P1-PATTERNS-01-F03,closed,"apps/portal/src/content/prereq-order.ts:112-135 defines deliberate pattern order; apps/portal/src/content/registry.ts:434-438 applies PATTERN_ORDER to registry entries, which feeds listings and PrevNext.",
 P1-PATTERNS-02-F09,closed,"apps/portal/src/content/prereq-order.ts:112-117 orders creational patterns Singleton, Factory Method, Builder, Prototype, Abstract Factory; apps/portal/src/content/registry.ts:434-438 applies that rank to pattern registry.",
 P1-PATTERNS-03-F03,closed,"apps/portal/src/content/unit-levels.ts:233 assigns structural/composite advanced, matching the P1 recommendation.",
-P1-PATTERNS-03-F05,open,"P2-PATTERNS-03:15 confirms unsupported fixed timing, branch-prediction and O(1) complexity claims remain; current source 01-design-patterns/structural/composite/THEORY.md:77-96. page-metrics.json@e897009f5d2b8b03ad7fc6502b004e1b317d545c is not relevant to claim accuracy.",content
+P1-PATTERNS-03-F05,closed,"Fixed in Markdown source on 2026-12-26 (this PR's diff for the cited file); checked by the repo smoke suite, a static-export build, and a headless render of the page with no diagram error.",
 P1-PATTERNS-02-F01,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /patterns/behavioral/observer/ h1_count=1,
 P1-PATTERNS-02-F02,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /patterns/behavioral/state/ h1_count=1,
 P1-PATTERNS-02-F03,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /patterns/behavioral/strategy/ h1_count=1,

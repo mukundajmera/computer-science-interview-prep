@@ -10,7 +10,7 @@ P1-CASESTUDIES-01-F15,closed,apps/portal/src/content/prereq-order.ts:19-29 order
 P1-CASESTUDIES-01-F17,closed,apps/portal/src/content/registry.ts:349-354 skips directories without README.md; apps/portal/tests/site-prereq-order.test.mjs:53-55 excludes diagrams from lesson directories.,
 P1-CASESTUDIES-01-F23,closed,apps/portal/src/content/prereq-order.ts:19-23 places discord after whatsapp and before Uber/Airbnb/Amazon; registry.ts:463 applies the explicit order.,
 P1-CASESTUDIES-01-F26,closed,apps/portal/src/content/prereq-order.ts:27-29 places GitHub Copilot directly after ChatGPT; registry.ts:463 applies the explicit order.,
-P1-CASESTUDIES-01-F30,open,case-studies/google-spanner-truetime/README.md:113-115 still only points to diagrams/architecture.mmd rather than embedding a Mermaid block; the referenced diagram is a separate file.,content
+P1-CASESTUDIES-01-F30,closed,"Fixed in Markdown source on 2026-12-26 (this PR's diff for the cited file); checked by the repo smoke suite, a static-export build, and a headless render of the page with no diagram error.",
 P1-CASESTUDIES-01-F31,closed,"apps/portal/src/content/prereq-order.ts:25-29 orders Stripe, Google Spanner, Snowflake, then ChatGPT/GitHub, matching the proposal; registry.ts:463 applies CASE_STUDY_ORDER.",
 P1-CASESTUDIES-01-F03,open,"apps/portal/src/content/unit-levels.ts:399-418 assigns advanced to every listed case study, while case-studies/README.md:88-109 classifies studies across Beginner, Intermediate, and Advanced; the index has no per-section level resolution.",portal
 P1-CASESTUDIES-01-F18,closed,apps/portal/src/content/registry.ts:349-354 skips case-studies/diagrams before constructing a study entry; unit-levels.ts:399-418 only lists real study slugs.,

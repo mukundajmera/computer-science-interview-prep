@@ -50,6 +50,31 @@ The first scaling answer was a look-aside cache in front of MySQL: web servers c
 ### Phase 3: TAO, a Purpose-Built Graph Store
 Look-aside memcache over sharded MySQL left two gaps: graph traversals were awkward (application code stitched objects and edges together by hand), and the cache API was a generic key-value interface with no notion of associations. TAO replaced the ad-hoc layering with a single geographically distributed data store that exposes objects and associations directly, keeps its own write-through cache tiers, and still uses MySQL for durable storage underneath. The memcache paper's look-aside tier and TAO coexist as two generations of the same idea: move the read path to memory, keep writes simple and durable.
 
+```mermaid
+flowchart TD
+    Web["Web Servers"] -->|"Look-aside UDP get / TCP set"| MC["Memcache Tier<br>(Cluster, Regional Pool, Gutter)"]
+    Web -->|"Graph object & assoc reads/writes"| Follower["TAO Follower Cache"]
+    Follower -->|"Miss / write"| Leader["TAO Leader Cache"]
+    MC -->|"Miss fill"| DB[("Sharded MySQL")]
+    Leader -->|"Write-through / read"| DB
+    DB -->|"mcsqueal invalidations"| MC
+    DB -->|"Replication stream"| ReplicaDB[("Replica Region MySQL")]
+    ReplicaDB -->|"Local invalidations"| ReplicaCache["Replica Region Caches"]
+```
+
+```mermaid
+flowchart TD
+    Client["Web Tier"] -->|"UDP get / TCP set"| MC["Look-Aside Memcache<br>(Cluster + Regional Pools)"]
+    Client -->|"object & assoc queries"| Follower["TAO Follower Cache Tier"]
+    Follower -->|"miss / write"| Leader["TAO Leader Cache Tier<br>(per-shard serializer)"]
+    MC -->|"miss (lease token)"| MySQL[("Sharded MySQL<br>(Master Region)")]
+    Leader -->|"write-through"| MySQL
+    MySQL -->|"committed SQL"| Mcsqueal["mcsqueal Invalidation Daemon"]
+    Mcsqueal -.->|"batched deletes"| MC
+    MySQL -.->|"async replication"| Replica[("MySQL Read Replicas<br>(Replica Regions)")]
+    Leader -.->|"async refill / invalidate"| Follower
+```
+
 ---
 
 ## 3. The Memcache Tier in Depth
@@ -142,6 +167,21 @@ Two concrete writes show the machinery working:
 The pattern to carry into an interview: the write is acknowledged only after the durable commit, and everything after the commit is propagation. Correctness is decided at one point, by one leader, at one database.
 
 ---
+
+## Architecture Diagram
+
+```mermaid
+flowchart TD
+    Client["Web / App Tier"] -->|"look-aside get (UDP) / lease"| MC["Memcache Tier<br/>(Cluster & Regional Pools)"]
+    MC -->|"miss / gutter failover"| DB[("Sharded MySQL<br/>(Master Region)")]
+    Client -->|"graph reads & writes"| TAO_F["TAO Follower Cache"]
+    TAO_F -->|"miss / write-through"| TAO_L["TAO Leader Cache<br/>(1 per shard)"]
+    TAO_L -->|"commit"| DB
+    TAO_L -.->|"async refill / invalidate"| TAO_F
+    DB -->|"replication stream"| ReplicaDB[("MySQL Read Replicas<br/>(Replica Regions)")]
+    DB -->|"committed SQL -> batched deletes"| McSqueal["mcsqueal Invalidation Daemon"]
+    McSqueal -.->|"invalidate keys"| MC
+```
 
 ## 5. Failure Modes and How the System Handles Them
 

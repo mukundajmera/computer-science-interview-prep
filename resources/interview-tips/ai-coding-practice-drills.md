@@ -6,6 +6,14 @@ Timed drills to build control, verification discipline, and communication in AI-
 
 ## 45/60-minute drill formats
 
+Choose the drill length that matches your target loop and timebox each phase strictly.
+
+Use these timeboxed structures to practice orienting, prompting in small phases, and verifying changes under interview pressure.
+
+Use these time-boxed schedules to practice pacing across orientation, prompting, implementation, and verification.
+
+Use these timed breakdowns to practice scoping, prompting, verification, and trade-off explanation under interview pressure.
+
 ### 45-minute drill
 
 | Segment | Time | Goal |

@@ -10,6 +10,14 @@
 
 ## 🗣️ Interview Script
 
+Use these talking points to narrate your design decisions concisely across each phase of the interview.
+
+Walk through each phase below in order so the interviewer sees how requirements, patterns, concurrency, and production isolation fit together.
+
+Use these talking points to narrate your design decisions step by step during the interview.
+
+Walk through requirements, core abstractions, concurrency, and production extensions in sequence.
+
 ### 1. Requirements Gathering
 **Say:** "Our judge must handle asynchronous submissions, execute them against test cases with time and memory limits, and support multiple languages. I'll design it to be easily extensible using design patterns and ensure thread-safety for concurrent submissions."
 

@@ -1,7 +1,7 @@
 # Backtracking
 
-## 📖 Theory
-Backtracking is a general algorithmic technique for solving problems recursively by trying to build a solution incrementally, one piece at a time, and removing those solutions that fail to satisfy the constraints of the problem at any point of time (by time, here, is referred to the time elapsed till reaching any level of the search tree). 
+## Theory
+Backtracking is a general algorithmic technique for solving problems recursively by trying to build a solution incrementally, one piece at a time, and abandoning branches that fail to satisfy the problem's constraints.
 
 ### Choose, Explore, Unchoose
 The core of backtracking is the template:
@@ -9,7 +9,7 @@ The core of backtracking is the template:
 2. **Explore**: Recurse using the choice.
 3. **Unchoose**: Undo the choice (remove from path) to try other possibilities.
 
-### Mermaid Diagram
+### Decision Tree Flow
 ```mermaid
 graph TD
     A[Start] --> B[Choose Option 1]
@@ -24,7 +24,7 @@ graph TD
     G -. Unchoose .-> C
 ```
 
-## 🧭 System Design Relevance
+## System Design Relevance
 | Concept | Relevance |
 |---------|-----------|
 | Dependency Resolution | Build systems and package managers use similar tree-search techniques to resolve graph dependencies. |

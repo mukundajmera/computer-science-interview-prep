@@ -441,7 +441,7 @@ Use these in your interviews:
 
 ## Interview Mapping Update (March 2026)
 
-- Mapped to `04-hld-projects/news-feed/` Instagram variant and `02-lld-projects/instagram-core/` for interview-style practice progression.
+- Mapped to [04-hld-projects/news-feed/](../../04-hld-projects/news-feed/) Instagram variant and [02-lld-projects/instagram-core/](../../02-lld-projects/instagram-core/) for interview-style practice progression.
 
 ## Failures, Incidents and What They Changed
 

@@ -26,6 +26,8 @@ LLM-Oriented System Design is the practice of applying classical system design p
 
 ## Core Ideas
 
+LLM system design adapts classical requirements, capacity estimation, APIs, and data models to token budgets, context windows, and probabilistic outputs.
+
 ### 1. Mapping System Design Steps to LLM Applications
 
 Every classical system design step has an LLM-specific counterpart:
@@ -200,7 +202,7 @@ Real-Time Path:                      Batch Path:
 
 **Key steps**:
 1. **Gateway** — authenticate, rate-limit by tokens/min, log request metadata
-2. **Prompt Builder** — assemble system prompt, inject variables, count tokens ([see Prompt Builder LLD](../../01-llm-lld-projects/))
+2. **Prompt Builder** — assemble system prompt, inject variables, count tokens ([see Prompt Builder LLD](../../01-llm-lld-projects/prompt-builder/))
 3. **Context Assembly** — retrieve relevant docs via vector search, pack within budget
 4. **Router/Cascade** — select model based on task type, complexity, or cost policy
 5. **Model Inference** — call LLM with KV cache, stream tokens back

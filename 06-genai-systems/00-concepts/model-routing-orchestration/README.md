@@ -9,7 +9,7 @@ Together, routing and orchestration solve a fundamental production problem: no s
 ## Why do we need it?
 
 **Problem it solves**: A production GenAI system handles thousands of diverse requests:
-- "What's 2+2?" → A 7B model answers instantly for $0.0001
+- "Classify this support ticket into billing, technical, or account" → A 7B model answers quickly at minimal cost
 - "Summarize this 50-page legal contract and identify key risks" → Needs GPT-4 or Claude with 100K context
 - Sending both to GPT-4 wastes ~$50K/month on trivial queries
 
@@ -128,9 +128,9 @@ A practical router needs three components:
 
 | Query | Label | Route |
 |-------|-------|-------|
-| "What time is it in Tokyo?" | simple | GPT-3.5 / small model |
+| "Extract the order ID and status from this shipping confirmation email" | simple | Small / fast model |
 | "Compare and contrast microservices vs monolith for a fintech startup" | complex | GPT-4 |
-| "Translate 'hello' to French" | simple | GPT-3.5 / small model |
+| "Classify whether this product review is positive, neutral, or negative" | simple | Small / fast model |
 | "Write a Python async web scraper with error handling and rate limiting" | complex | GPT-4 |
 
 ### 5. Frameworks & Tools

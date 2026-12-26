@@ -421,7 +421,7 @@ Use these in your interviews:
    - **Blast Radius**: Elevated p99 latency in search results rendering, reducing conversion rates.
    - **Fix**: Deployed Chronon (their ML feature platform) to pre-compute and serve features via low-latency key-value stores rather than computing them on the fly.
    - **Interview Lesson**: Complex ML models require pre-computation of features; you cannot calculate deep personalization purely at runtime for high-traffic searches.
-   - **Source**: [https://medium.com/airbnb-engineering/chronon-airbnbs-ml-feature-platform-is-now-open-source-d9c4dba859e8](https://medium.com/airbnb-engineering/chronon-airbnbs-ml-feature-platform-is-now-open-source-d9c4dba859e8)
+   - **Source**: [Chronon: Airbnb's ML Feature Platform](https://medium.com/airbnb-engineering/chronon-airbnbs-ml-feature-platform-is-now-open-source-d9c4dba859e8)
 
 ## Evolution Timeline
 

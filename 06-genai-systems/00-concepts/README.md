@@ -50,6 +50,7 @@ Core concepts and trade-offs for designing LLM-powered systems. Each topic build
 14. RoPE Positional Embedding → Scaling context windows via relative rotation
 15. Attention Variants        → MHA, MQA, GQA and the KV-cache memory dial
 16. Preference Alignment      → RLHF, PPO and DPO for post-SFT preference tuning
+17. Agents, MCP & Memory      → Stateful, tool-augmented agents, MCP, and tiered memory
 ```
 
 ---

@@ -75,6 +75,6 @@ Demonstrate leadership beyond task execution:
 ---
 
 ## Related Resources
-- `resources/interview-tips/behavioral-big-tech-calibration.md`
-- `resources/interview-tips/behavioral-special-interview-types.md`
-- `resources/interview-tips/behavioral-pitfalls.md`
+- [Behavioral Big-Tech Calibration](../resources/interview-tips/behavioral-big-tech-calibration.md)
+- [Behavioral Special Interview Types](../resources/interview-tips/behavioral-special-interview-types.md)
+- [Behavioral Interview Pitfalls](../resources/interview-tips/behavioral-pitfalls.md)

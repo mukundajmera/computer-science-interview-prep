@@ -2,7 +2,7 @@
 
 ## Theory
 
-The Prefix Sum pattern is a powerful technique for quickly answering range queries on an array. By precomputing a cumulative sum array, where each element at index `i` stores the sum of all elements from the start of the array up to `i`, we can calculate the sum of any continuous subarray in O(1) time instead of O(N) time.
+The Prefix Sum pattern precomputes cumulative totals to answer range queries on an array quickly. By storing a cumulative sum array where each element at index `i` holds the sum of all elements from the start of the array up to `i`, we can calculate the sum of any continuous subarray in O(1) time instead of O(N) time.
 
 This pattern is often combined with Hash Maps to solve problems like finding a subarray that sums to a specific target value. In 2D grids, it can be extended to compute the sum of rectangular submatrices efficiently.
 
@@ -21,7 +21,7 @@ Prefix array `P` where `P[i] = P[i-1] + arr[i]` (with `P[-1] = 0` conceptually, 
 
 To find the sum of elements from index 1 to 3 (`[2, 3, 4]`), we do `P[4] - P[1] = 10 - 1 = 9`.
 
-## Architecture Diagram (Mermaid)
+## Prefix Sum Query Flow
 
 ```mermaid
 graph TD

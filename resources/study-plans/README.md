@@ -12,6 +12,7 @@ Choose the plan that fits your timeline and goals.
 | 📚 **1-Month Deep Dive** | 4 weeks | Comprehensive preparation, building foundation | [1-month-plan.md](1-month-plan.md) |
 | 📘 **60-Day Plan** | 8-9 weeks | SDE II to Senior, comprehensive structured pace | [60-day-plan.md](60-day-plan.md) |
 | 📙 **90-Day Plan** | 12-13 weeks | Staff, Principal & Architect, extreme depth | [90-day-plan.md](90-day-plan.md) |
+| ⚡ **System Design in a Hurry** | 2–3 days | Last-minute HLD and LLD checklist before an interview | [system-design-in-a-hurry.md](system-design-in-a-hurry.md) |
 | 🎯 **Topic-Based** | Flexible | Targeted learning, filling specific gaps | [topic-based-plan.md](topic-based-plan.md) |
 | 🤖 **GenAI Crash Track** | 1–2 weeks | RAG, GenAI HLDs & LLDs, fast ramp-up | [genai-crash-track.md](genai-crash-track.md) |
 | 🧠 **GenAI Deep Dive** | 4 weeks | Full GenAI prep: concepts, LLDs, HLDs, safety/eval | [genai-deep-dive.md](genai-deep-dive.md) |

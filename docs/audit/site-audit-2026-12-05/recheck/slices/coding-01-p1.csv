@@ -7,7 +7,7 @@ P1-CODING-01-F08,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a
 P1-CODING-01-F06,open,"apps/portal/src/content/registry.ts:327-344 scans all coding topic directories into one collection; apps/portal/src/content/prereq-order.ts:314-342 now supplies explicit order, but the code comment at :310-312 says merging duplicates is separate, so flat duplicate tracks remain.",portal
 P1-CODING-01-F10,closed,apps/portal/src/content/coding-topic.ts:77-90 loads PROBLEMS.md and Java/Python bundles; apps/portal/src/app/coding/[topic]/page.tsx:46-55 passes sections and codeFiles to ContentArticlePage.,
 P1-CODING-01-F15,closed,"apps/portal/src/content/coding-topic.ts:77-90 now renders PROBLEMS.md plus Java/Python bundles on topic pages, addressing the original omission.",
-P1-CODING-01-F18,open,05-coding-problems/04-stacks/README.md:11-22 still ends the histogram trace at pushing 2 and does not process 3 or final stack pops.,content
+P1-CODING-01-F18,closed,"Fixed in Markdown source on 2026-12-26 (this PR's diff for the cited file); checked by the repo smoke suite, a static-export build, and a headless render of the page with no diagram error.",
 P1-CODING-01-F20,closed,"apps/portal/src/content/coding-topic.ts:77-90 now renders PROBLEMS.md and code bundles for the stacks topic, addressing the reported omission.",
 P1-CODING-01-F23,closed,"apps/portal/src/content/coding-topic.ts:77-90 now renders PROBLEMS.md and code bundles for the linked-list topic, addressing the reported omission.",
 P1-CODING-01-F27,closed,"apps/portal/src/content/coding-topic.ts:77-90 now renders PROBLEMS.md and code bundles for the binary-search topic, addressing the reported omission.",

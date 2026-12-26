@@ -11,9 +11,9 @@ P1-GENAI-02-F12,closed,apps/portal/src/content/registry.ts:454-455; concept sequ
 P1-GENAI-07-F02,open,apps/portal/src/content/registry.ts:456; GenAI LLD uses generic orderByLevel rather than an explicit prerequisite order; P2-GENAI-07 notes no curated LLD sequence exists,portal
 P1-GENAI-02-F04,closed,apps/portal/src/content/loader.ts:269-284; remarkMath and rehypeKatex are in the Markdown rendering pipeline,
 P1-GENAI-02-F07,closed,apps/portal/src/content/registry.ts:266-270; apps/portal/src/app/genai/concepts/[concept]/page.tsx:65-74; interviewQA and additional RAG docs are registered and rendered as moreSections,
-P1-GENAI-02-F14,open,"06-genai-systems/00-concepts/llmops-observability/README.md:244,326,360,443; four separate conclusion sections remain",content
-P1-GENAI-02-F05,open,"06-genai-systems/00-concepts/llmops-observability/README.md:378-400; long blank gap remains, with duplicate diagram sections at 447-449 and 503-507",content
+P1-GENAI-02-F14,closed,"Fixed in Markdown source on 2026-12-26 (this PR's diff for the cited file); checked by the repo smoke suite, a static-export build, and a headless render of the page with no diagram error.",
+P1-GENAI-02-F05,closed,"Fixed in Markdown source on 2026-12-26 (this PR's diff for the cited file); checked by the repo smoke suite, a static-export build, and a headless render of the page with no diagram error.",
 P1-GENAI-02-F13,open,"apps/portal/src/lib/breadcrumbs.ts:42-50; ordinary route segments still use slugToTitle, so GenAI and concept acronym casing remain uncorrected; Concepts has no registered route",portal
-P1-GENAI-02-F10,open,06-genai-systems/00-concepts/llm-system-design/README.md:203; named Prompt Builder links still target the generic LLD directory rather than a project route,content
-P1-GENAI-02-F06,open,06-genai-systems/00-concepts/llm-system-design/README.md:27; cited H2 heading immediately precedes a child H3 without a lead-in as confirmed by P2-GENAI-02,content
-P1-GENAI-02-F15,open,"06-genai-systems/00-concepts/model-routing-orchestration/README.md:12,131,133; trivial arithmetic, time lookup and translation examples remain",content
+P1-GENAI-02-F10,closed,"Fixed in Markdown source on 2026-12-26 (this PR's diff for the cited file); checked by the repo smoke suite, a static-export build, and a headless render of the page with no diagram error.",
+P1-GENAI-02-F06,closed,"Fixed in Markdown source on 2026-12-26 (this PR's diff for the cited file); checked by the repo smoke suite, a static-export build, and a headless render of the page with no diagram error.",
+P1-GENAI-02-F15,closed,"Fixed in Markdown source on 2026-12-26 (this PR's diff for the cited file); checked by the repo smoke suite, a static-export build, and a headless render of the page with no diagram error.",

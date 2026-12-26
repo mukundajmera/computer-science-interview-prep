@@ -63,6 +63,22 @@ The most recent phase is about the traffic above the pods: pushing cacheable wor
 
 The phase also changes where engineers spend their time. When the edge, the queue, and the pods are doing their jobs, the remaining risk concentrates in correctness details: reservation expiry, payment retry semantics, cache invalidation for prices that change mid-sale. Those are the problems sections 5 and 7 spend their words on.
 
+```mermaid
+flowchart TD
+    Buyer["Buyers & Traffic"] --> Edge["Edge Cache<br>(storefront pages & static assets)"]
+    Edge -->|"browse hit"| Buyer
+    Edge -->|"checkout / dynamic"| Bot["Bot Filtering & Challenge"]
+    Bot --> LB["Scriptable Load Balancer (Lua)<br>Per-Shop Admission Queue"]
+    LB -->|"queued (polling page + token)"| Buyer
+    LB -->|"admitted at configured rate"| App
+
+    subgraph TenantPod["Tenant Pod (isolated slice)"]
+        App["Rails App Workers"] --> Cache["Memcached & Redis"]
+        App --> DB[("Sharded MySQL Primary<br>(atomic inventory decrement)")]
+        App -->|"defer non-critical work"| Jobs["Background Job Workers"]
+    end
+```
+
 ---
 
 ## 3. Pod-Based Tenant Isolation
@@ -84,6 +100,16 @@ There is a second, quieter gap: pods isolate steady-state capacity, but not ever
 ---
 
 ## 4. Surviving the Flash Sale Write Spike
+
+```mermaid
+flowchart TD
+    Buyer["Buyers"] -->|"Browse"| Edge["Edge Cache"]
+    Buyer -->|"Checkout"| Bot["Bot Filtering"]
+    Bot --> LB["Scriptable Load Balancer<br>(Lua per-shop queue + polling page)"]
+    LB -->|"Admitted at configured rate"| Pod["Tenant Pod<br>(Rails App + Memcached/Redis)"]
+    Pod -->|"Atomic conditional decrement"| DB[("Shop MySQL Shard")]
+    Pod -->|"Defer non-critical work"| Jobs["Background Jobs"]
+```
 
 ### The Shape of the Problem
 A product drop concentrates a merchant's weekly write volume into minutes. Every buyer performs the same sequence: add to cart, enter checkout, reserve inventory, pay. None of these steps are cacheable, they all serialize on the same small set of inventory rows, and the buyers arrive faster than any checkout path can process them. The platform cannot make checkout faster than inventory semantics allow, so it must control the rate at which buyers are *admitted* to checkout.
@@ -117,6 +143,18 @@ Shopify publishes bot protection as a merchant-facing feature (Shopify Help Cent
 When load exceeds even the throttled plan, the platform sheds work by criticality. Non-essential paths (analytics beacons, recommendation widgets, non-urgent background jobs) are deferred or disabled first; Shopify's 2021 post on offloading work into background jobs describes the general pattern of moving anything that need not happen on the request path off it. The protected core is the shortest possible chain: storefront read, cart, checkout, payment, order confirmation.
 
 ---
+
+## Architecture Diagram
+
+```mermaid
+flowchart TD
+    Buyer["Buyers & Traffic"] -->|"browse (cacheable)"| Edge["Edge Cache<br/>(absorbs storefront reads)"]
+    Buyer -->|"checkout (write spike)"| Bot["Bot Filter & Challenge"]
+    Bot --> LB["Scriptable Load Balancer (Lua)<br/>Per-shop admission queue + polling token"]
+    LB -->|"admitted at sustainable rate"| Pod["Isolated Tenant Pod<br/>(Rails Workers, Redis, Memcached)"]
+    Pod -->|"atomic conditional decrement"| Shard[("MySQL Shop Shard<br/>(single primary per shop)")]
+    Pod -.->|"sheddable non-critical work"| Jobs["Background Jobs"]
+```
 
 ## 5. Inventory Contention
 

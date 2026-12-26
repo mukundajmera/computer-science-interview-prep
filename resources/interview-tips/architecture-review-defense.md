@@ -19,6 +19,14 @@ For delivery habits, pair this with [Communication Guide](communication-guide.md
 
 ## 🧠 Steel-Manning Objections & What to Concede
 
+Handling pushback well means restating the strongest version of a concern and knowing which decisions are reversible.
+
+Handling pushback effectively means acknowledging the strongest version of a reviewer's concern and distinguishing reversible choices from core invariants.
+
+Handle pushback constructively by proving you understand the reviewer's strongest concern and distinguishing reversible choices from hard invariants.
+
+Handling pushback well requires proving you understand the reviewer's strongest concern and knowing which decisions are negotiable.
+
 ### How to Steel-Man an Objection
 - **Weak response:** "That probably won't happen because our traffic is steady."
 - **Steel-man response:** "Your concern is that if downstream retries spike during a partial outage, our synchronous billing call will exhaust worker threads and cascade into checkout. That's a real risk—here is the bulkhead and circuit breaker bound we added, and here is what still fails if the outage lasts over 10 minutes."

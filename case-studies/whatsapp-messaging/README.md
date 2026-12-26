@@ -404,7 +404,7 @@ Use these in your interviews:
 
 ## 📚 Sources
 
-- [High Scalability: "The WhatsApp Architecture Facebook Bought For $19 Billion"](http://highscalability.com/)
+- High Scalability: "The WhatsApp Architecture Facebook Bought For $19 Billion" (article URL unverified)
 - [Wired: "How WhatsApp Grew to Nearly Half a Billion Users"](https://www.wired.com/)
 - [Rick Reed's Erlang Factory Talk: "Scaling to Millions of Simultaneous Connections"](https://www.erlang-factory.com/)
 - [Facebook Engineering: "Building for a Billion Users"](https://engineering.fb.com/)
