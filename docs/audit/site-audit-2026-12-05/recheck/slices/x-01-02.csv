@@ -1,22 +1,22 @@
 id,status,evidence,fix_location
-P1-X01-F01,unknown,,
-P1-X01-F05,unknown,,
-P1-X02-F02,unknown,,
-P1-X02-F03,unknown,,
-P1-X02-F05,unknown,,
-P1-X02-F07,unknown,,
-P1-X02-F08,unknown,,
-P1-X02-F10,unknown,,
-P1-X02-F12,unknown,,
-P1-X02-F13,unknown,,
-P1-X01-F02,unknown,,
-P1-X01-F03,unknown,,
-P1-X01-F06,unknown,,
-P1-X02-F01,unknown,,
-P1-X02-F04,unknown,,
-P1-X02-F06,unknown,,
-P1-X02-F09,unknown,,
-P1-X02-F11,unknown,,
-P1-X02-F14,unknown,,
-P1-X01-F04,unknown,,
-P2-X02-N01,unknown,,
+P1-X01-F01,open,P2-X01 reconfirms uniform section badges and cites registry assignments and contradictory case-study path: docs/audit/site-audit-2026-12-05/cross-cutting/P2-X01.md:15; still-failing portal fix at :32.,portal
+P1-X01-F05,open,P2-X01 verifies utility/index routes enter catalogs and receive badges: docs/audit/site-audit-2026-12-05/cross-cutting/P2-X01.md:19; still-failing portal fix at :35.,portal
+P1-X02-F02,open,AWS target remains 404/dead in current snapshot (links-2026-12.csv:2); P2-X02 confirms source citation and 404: docs/audit/site-audit-2026-12-05/cross-cutting/P2-X02.md:18.,content
+P1-X02-F03,closed,InfoQ Instagram target is removed-from-source in current snapshot: docs/audit/site-audit-2026-12-05/recheck/links-2026-12.csv:27; P2-X02 confirmed it was the finding target at :19.,
+P1-X02-F05,closed,All three LinkedIn targets are removed-from-source in current snapshot: docs/audit/site-audit-2026-12-05/recheck/links-2026-12.csv:19-21; P2-X02 confirms the target set at :21.,
+P1-X02-F07,closed,"All five Spotify targets are removed-from-source in current snapshot: docs/audit/site-audit-2026-12-05/recheck/links-2026-12.csv:15-18,28; P2-X02 confirms target list at :23.",
+P1-X02-F08,open,TechCrunch target remains 404/dead in current snapshot while the InfoQ target was removed: docs/audit/site-audit-2026-12-05/recheck/links-2026-12.csv:25-26; P2-X02 confirms source URLs at :24.,content
+P1-X02-F10,closed,"All five Uber target URLs are removed-from-source in current snapshot: docs/audit/site-audit-2026-12-05/recheck/links-2026-12.csv:11-14,29; P2-X02 confirms target list at :26.",
+P1-X02-F12,closed,YouTube engineering target is removed-from-source in current snapshot: docs/audit/site-audit-2026-12-05/recheck/links-2026-12.csv:31; P2-X02 confirms source citation at :28.,
+P1-X02-F13,open,ZooKeeper current-documentation URL remains 404/dead in current snapshot: docs/audit/site-audit-2026-12-05/recheck/links-2026-12.csv:32; P2-X02 identifies a working versioned page and source link at :29.,content
+P1-X01-F02,open,P2-X01 verifies difficulty:2 frontmatter is not used for project badges and identifies slug-map cause: docs/audit/site-audit-2026-12-05/cross-cutting/P2-X01.md:16; still-failing portal fix at :33.,portal
+P1-X01-F03,open,P2-X01 verifies the staged case-study path conflicts with alphabetical registry prev/next ordering: docs/audit/site-audit-2026-12-05/cross-cutting/P2-X01.md:17; still-failing portal fix at :34.,portal
+P1-X01-F06,open,P2-X01 recounts 784 SITE records versus prior 785 claim and says gap cause remains unknown: docs/audit/site-audit-2026-12-05/cross-cutting/P2-X01.md:20; inventory scope discrepancy remains unresolved.,content
+P1-X02-F01,closed,Current link snapshot has the Elasticsearch target removed from source and Chronon returns 200: docs/audit/site-audit-2026-12-05/recheck/links-2026-12.csv:23-24; P2-X02 identified these two targets: docs/audit/site-audit-2026-12-05/cross-cutting/P2-X02.md:17.,
+P1-X02-F04,blocked-owner,"Current snapshot still times out for instagram-engineering.com: docs/audit/site-audit-2026-12-05/recheck/links-2026-12.csv:22. P2-X02 says a second fetcher loaded it but no real-browser verification was done: docs/audit/site-audit-2026-12-05/cross-cutting/P2-X02.md:20,61; needs real-browser check.",
+P1-X02-F06,blocked-owner,"ACM target remains 403/blocked in current snapshot: docs/audit/site-audit-2026-12-05/recheck/links-2026-12.csv:10. P2-X02 says second fetcher loaded it but no real-browser check was performed: docs/audit/site-audit-2026-12-05/cross-cutting/P2-X02.md:22,61; needs real-browser access decision.",
+P1-X02-F09,blocked-owner,"Twitter engineering target remains 403/blocked; the distributed-log target is removed-from-source: docs/audit/site-audit-2026-12-05/recheck/links-2026-12.csv:3-4. P2-X02 says reader access unresolved and no real-browser check was done: docs/audit/site-audit-2026-12-05/cross-cutting/P2-X02.md:25,61; needs real-browser check.",
+P1-X02-F11,blocked-owner,"The Uber URL still produces 406/error in current snapshot: docs/audit/site-audit-2026-12-05/recheck/links-2026-12.csv:30. P2-X02 says reader availability unresolved and no real-browser check was done: docs/audit/site-audit-2026-12-05/cross-cutting/P2-X02.md:27,61; needs real-browser check.",
+P1-X02-F14,closed,All five MySQL targets are removed-from-source in current snapshot: docs/audit/site-audit-2026-12-05/recheck/links-2026-12.csv:5-9; P2-X02 confirms target set at :30.,
+P1-X01-F04,open,P2-X01 confirms contradictory level-rubric signals versus GenAI prerequisites: docs/audit/site-audit-2026-12-05/cross-cutting/P2-X01.md:18; rubric/prerequisite documentation ambiguity remains.,content
+P2-X02-N01,blocked-owner,"Phase 2 reports 29 crawled URLs absent from sitemap and identifies manifest inputs, but explicitly leaves intentionality undecided: docs/audit/site-audit-2026-12-05/cross-cutting/P2-X02.md:38,64; requires owner decision on sitemap inclusion.",
