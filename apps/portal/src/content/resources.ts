@@ -1,4 +1,4 @@
-import { fileExists, listDirs, listMarkdownFiles } from "@/content/loader";
+import { fileExists, listDirs, listMarkdownFiles, loadFile } from "@/content/loader";
 import {
   compareResourceCategorySlugs,
   getResourceCategoryDetails,
@@ -88,11 +88,39 @@ export function listResourceCategoryEntries(): ResourceEntry[] {
   return cachedResourceCategoryEntries;
 }
 
+function readmeLinkOrder(categorySlug: string): Map<string, number> {
+  const order = new Map<string, number>();
+  const readme = loadFile(`resources/${categorySlug}/README.md`, {
+    allowedRoots: categoryAllowedRoots(categorySlug),
+  });
+  if (!readme) return order;
+
+  const linkRe = /\[[^\]]+\]\(([^)\s]+)\)/g;
+  let match: RegExpExecArray | null;
+  while ((match = linkRe.exec(readme)) !== null) {
+    const rawTarget = match[1].split("#")[0].replace(/^\.\//, "");
+    if (
+      !rawTarget ||
+      rawTarget === "README.md" ||
+      rawTarget.indexOf("/") !== -1 ||
+      !/\.md$/i.test(rawTarget) ||
+      /^[a-z][a-z0-9+.-]*:/i.test(rawTarget)
+    ) {
+      continue;
+    }
+    if (!order.has(rawTarget)) {
+      order.set(rawTarget, order.size);
+    }
+  }
+  return order;
+}
+
 export function listResourceEntries(): ResourceEntry[] {
   if (cachedResourceEntries) return cachedResourceEntries;
 
-  cachedResourceEntries = listResourceCategories().flatMap((category) =>
-    listMarkdownFiles(`resources/${category.slug}`, {
+  cachedResourceEntries = listResourceCategories().flatMap((category) => {
+    const readmeOrder = readmeLinkOrder(category.slug);
+    return listMarkdownFiles(`resources/${category.slug}`, {
       allowedRoots: categoryAllowedRoots(category.slug),
     })
       .filter((file) => file !== "README.md")
@@ -101,16 +129,25 @@ export function listResourceEntries(): ResourceEntry[] {
         const slug = file.replace(/\.md$/, "");
         const difficulty = RESOURCE_LEVELS[`${category.slug}/${slug}`];
         return {
-          id: `resource-${category.slug}-${slug}`,
-          title: slugToTitle(slug),
-          href: `/resources/${category.slug}/${slug}`,
-          categorySlug: category.slug,
-          category: category.label,
-          markdownFile: `resources/${category.slug}/${file}`,
-          ...(difficulty ? { difficulty } : {}),
+          file,
+          entry: {
+            id: `resource-${category.slug}-${slug}`,
+            title: slugToTitle(slug),
+            href: `/resources/${category.slug}/${slug}`,
+            categorySlug: category.slug,
+            category: category.label,
+            markdownFile: `resources/${category.slug}/${file}`,
+            ...(difficulty ? { difficulty } : {}),
+          },
         };
       })
-  );
+      .sort((a, b) => {
+        const rankA = readmeOrder.get(a.file) ?? Number.MAX_SAFE_INTEGER;
+        const rankB = readmeOrder.get(b.file) ?? Number.MAX_SAFE_INTEGER;
+        return rankA - rankB || a.entry.title.localeCompare(b.entry.title);
+      })
+      .map((item) => item.entry);
+  });
 
   return cachedResourceEntries;
 }

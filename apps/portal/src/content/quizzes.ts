@@ -1,4 +1,5 @@
 import { fileExists, listMarkdownFiles, loadFile } from "@/content/loader";
+import { QUIZ_ORDER } from "@/content/prereq-order";
 import { isBlockedBySourceProvenance } from "@/content/source-provenance";
 import type { Difficulty } from "@/content/types";
 import { slugToTitle } from "@/lib/utils";
@@ -45,6 +46,17 @@ export function parseQuizDifficulty(markdown: string | null): Difficulty {
   return "intermediate";
 }
 
+const QUIZ_LEVEL_RANK: Readonly<Record<Difficulty, number>> = {
+  beginner: 0,
+  intermediate: 1,
+  advanced: 2,
+};
+
+function quizOrderRank(slug: string): number {
+  const index = QUIZ_ORDER.indexOf(slug);
+  return index === -1 ? Number.MAX_SAFE_INTEGER : index;
+}
+
 export function listQuizEntries(): QuizEntry[] {
   if (cachedQuizEntries) return cachedQuizEntries;
 
@@ -70,7 +82,14 @@ export function listQuizEntries(): QuizEntry[] {
         icon: "📋",
         actionLabel: "Take quiz",
       };
-    });
+    })
+    .sort(
+      (a, b) =>
+        quizOrderRank(a.slug) - quizOrderRank(b.slug) ||
+        QUIZ_LEVEL_RANK[a.difficulty ?? "intermediate"] -
+          QUIZ_LEVEL_RANK[b.difficulty ?? "intermediate"] ||
+        a.title.localeCompare(b.title)
+    );
 
   return cachedQuizEntries;
 }

@@ -43,6 +43,22 @@ async function importQuizzesModule() {
     }).outputText
   );
 
+  fs.writeFileSync(
+    path.join(outputRoot, "prereq-order.mjs"),
+    ts.transpileModule(
+      fs.readFileSync(
+        fileURLToPath(new URL("../src/content/prereq-order.ts", import.meta.url)),
+        "utf-8"
+      ),
+      {
+        compilerOptions: {
+          module: ts.ModuleKind.ES2022,
+          target: ts.ScriptTarget.ES2022,
+        },
+      }
+    ).outputText
+  );
+
   const modulePath = fileURLToPath(
     new URL("../src/content/quizzes.ts", import.meta.url)
   );
@@ -56,6 +72,11 @@ async function importQuizzesModule() {
   });
   const outputSource = transpiled.outputText
     .replace(/from ["']@\/content\/loader["']/g, 'from "./loader.mjs"')
+    // Added for QUIZ_ORDER import in src/content/quizzes.ts.
+    .replace(
+      /from ["']@\/content\/prereq-order["']/g,
+      'from "./prereq-order.mjs"'
+    )
     .replace(
       /from ["']@\/content\/source-provenance["']/g,
       'from "./source-provenance.mjs"'
@@ -79,10 +100,12 @@ test("quiz discovery tracks answer-key availability separately from quiz pages",
     listQuizSlugs,
   } = await importQuizzesModule();
 
+  // Updated for QUIZ_ORDER + level + title sorting: "graphs" is in QUIZ_ORDER;
+  // unlisted fixtures ("blocked-answer", "missing-answer") sort by level then title.
   assert.deepEqual(listQuizSlugs(), [
     "graphs",
-    "missing-answer",
     "blocked-answer",
+    "missing-answer",
   ]);
   assert.deepEqual(listQuizAnswerSlugs(), ["graphs"]);
 
@@ -94,8 +117,8 @@ test("quiz discovery tracks answer-key availability separately from quiz pages",
     ]),
     [
       ["graphs", true, "quizzes/answers/graphs-answers.md"],
-      ["missing-answer", false, null],
       ["blocked-answer", false, null],
+      ["missing-answer", false, null],
     ]
   );
   assert.equal(getQuizEntry("blocked-quiz"), null);

@@ -3,6 +3,7 @@ import {
   type InterviewProblem,
 } from "@/components/interview/interview-data";
 import { listMarkdownFiles } from "@/content/loader";
+import { LLD_INTERVIEW_ORDER } from "@/content/prereq-order";
 import { isBlockedBySourceProvenance } from "@/content/source-provenance";
 import { lessonLevel, projectLevel } from "@/content/unit-levels";
 import { slugToTitle } from "@/lib/slug-title";
@@ -70,6 +71,17 @@ export function listCodingInterviewProblems(): InterviewProblem[] {
 }
 
 
+const LEVEL_RANK: Readonly<Record<InterviewProblem["difficulty"], number>> = {
+  beginner: 0,
+  intermediate: 1,
+  advanced: 2,
+};
+
+function lldOrderRank(slug: string): number {
+  const index = LLD_INTERVIEW_ORDER.indexOf(slug);
+  return index === -1 ? Number.MAX_SAFE_INTEGER : index;
+}
+
 export function listLldInterviewProblems(): InterviewProblem[] {
   return listMarkdownFiles("solutions")
     .filter((file) => /^lld-[a-z0-9-]+\.md$/.test(file))
@@ -87,7 +99,12 @@ export function listLldInterviewProblems(): InterviewProblem[] {
         solutionPath: `solutions/${file}`,
       };
     })
-    .sort((a, b) => a.title.localeCompare(b.title));
+    .sort(
+      (a, b) =>
+        lldOrderRank(a.slug) - lldOrderRank(b.slug) ||
+        LEVEL_RANK[a.difficulty] - LEVEL_RANK[b.difficulty] ||
+        a.title.localeCompare(b.title)
+    );
 }
 
 export function listInterviewProblems(): InterviewProblem[] {
