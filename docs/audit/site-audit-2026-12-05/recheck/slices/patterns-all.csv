@@ -1,16 +1,16 @@
 id,status,evidence,fix_location
 P1-PATTERNS-01-F02,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /patterns/behavioral/chain-of-responsibility/ h1_count=1; /patterns/behavioral/command/ h1_count=1; /patterns/behavioral/interpreter/ h1_count=1; /patterns/behavioral/iterator/ h1_count=1; /patterns/behavioral/mediator/ h1_count=1,
-P1-PATTERNS-03-F02,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /patterns/structural/ h1_count=1,
+P1-PATTERNS-03-F02,closed,"apps/portal/src/app/patterns/[category]/page.tsx:23-24 exports category-specific generateMetadata, resolving the generic category-title issue.",
 P1-PATTERNS-04-F01,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /patterns/structural/facade/ h1_count=1,
 P1-PATTERNS-04-F02,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /patterns/structural/flyweight/ h1_count=1,
 P1-PATTERNS-04-F03,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /patterns/structural/proxy/ h1_count=1,
-P1-PATTERNS-02-F11,unknown,,
-P1-PATTERNS-02-F12,unknown,,
-P1-PATTERNS-02-F10,unknown,,
-P1-PATTERNS-01-F03,unknown,,
-P1-PATTERNS-02-F09,unknown,,
-P1-PATTERNS-03-F03,unknown,,
-P1-PATTERNS-03-F05,unknown,,
+P1-PATTERNS-02-F11,open,"01-design-patterns/creational/abstract-factory/THEORY.md:150-155 links the Java/Python implementation directories but does not state that the full implementations are off-page; the P2 finding remains reproducible. Metrics snapshot git_sha 23cb4ffda16313b68d46ad022d370ba8b25e9b68 predates HEAD 96e56e58fd97363816ebaea0f2134972a1a279c9; source judged, not stale metrics.",content
+P1-PATTERNS-02-F12,open,"01-design-patterns/creational/builder/THEORY.md:219-225 lists six Java/Python version links without stating that complete implementations are off-page; the P2 finding remains reproducible. Metrics snapshot git_sha 23cb4ffda16313b68d46ad022d370ba8b25e9b68 predates HEAD 96e56e58fd97363816ebaea0f2134972a1a279c9; source judged, not stale metrics.",content
+P1-PATTERNS-02-F10,closed,"apps/portal/src/content/unit-levels.ts:226 now assigns creational/abstract-factory advanced, matching 01-design-patterns/creational/README.md:29-30. Metrics snapshot git_sha 23cb4ffda16313b68d46ad022d370ba8b25e9b68 predates HEAD 96e56e58fd97363816ebaea0f2134972a1a279c9; current source used.",
+P1-PATTERNS-01-F03,closed,"apps/portal/src/content/prereq-order.ts:112-135 defines deliberate pattern order; apps/portal/src/content/registry.ts:434-438 applies PATTERN_ORDER to registry entries, which feeds listings and PrevNext.",
+P1-PATTERNS-02-F09,closed,"apps/portal/src/content/prereq-order.ts:112-117 orders creational patterns Singleton, Factory Method, Builder, Prototype, Abstract Factory; apps/portal/src/content/registry.ts:434-438 applies that rank to pattern registry.",
+P1-PATTERNS-03-F03,closed,"apps/portal/src/content/unit-levels.ts:233 assigns structural/composite advanced, matching the P1 recommendation.",
+P1-PATTERNS-03-F05,open,"01-design-patterns/structural/composite/THEORY.md:82-96 still asserts fixed ~2ns/~1ns timings, unsupported branch-prediction claims, and O(1) client cyclomatic complexity; 01-design-patterns/structural/composite/THEORY.md:149-150 and :190 discuss Visitor and concurrency, but do not substantiate those performance claims. Metrics snapshot git_sha 23cb4ffda16313b68d46ad022d370ba8b25e9b68 predates HEAD 96e56e58fd97363816ebaea0f2134972a1a279c9; source judged.",content
 P1-PATTERNS-02-F01,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /patterns/behavioral/observer/ h1_count=1,
 P1-PATTERNS-02-F02,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /patterns/behavioral/state/ h1_count=1,
 P1-PATTERNS-02-F03,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /patterns/behavioral/strategy/ h1_count=1,
@@ -20,5 +20,5 @@ P1-PATTERNS-02-F06,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a5
 P1-PATTERNS-02-F07,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /patterns/creational/builder/ h1_count=1,
 P1-PATTERNS-02-F08,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /patterns/creational/ h1_count=1,
 P1-PATTERNS-03-F01,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /patterns/creational/factory-method/ h1_count=1; /patterns/creational/prototype/ h1_count=1; /patterns/creational/singleton/ h1_count=1; /patterns/structural/adapter/ h1_count=1; /patterns/structural/bridge/ h1_count=1,
-P1-PATTERNS-03-F04,unknown,,
-P1-PATTERNS-01-F01,unknown,,
+P1-PATTERNS-03-F04,closed,apps/portal/src/content/prereq-order.ts:118-124 specifies structural ordering; apps/portal/src/content/registry.ts:434-438 applies PATTERN_ORDER to registry entries consumed by PrevNext.tsx:22-27.,
+P1-PATTERNS-01-F01,closed,apps/portal/src/app/patterns/page.tsx:8 exports route-specific hubMetadata; apps/portal/src/app/patterns/[category]/page.tsx:23-24 exports category-specific generateMetadata. Current source addresses the generic-title finding.,
