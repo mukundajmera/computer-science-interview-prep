@@ -1,17 +1,17 @@
 id,status,evidence,fix_location
-P1-CASESTUDIES-02-F01,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /case-studies/instagram-feed/ h1_count=1; /case-studies/linkedin-feed/ h1_count=1; /case-studies/meta-memcache-tao/ h1_count=1; /case-studies/netflix-streaming/ h1_count=1; /case-studies/shopify-flash-sale/ h1_count=1; /case-studies/snowflake-data-warehouse/ h1_count=1; /case-studies/spotify-streaming/ h1_count=1; /case-studies/stripe-ledger-engine/ h1_count=1,
-P1-CASESTUDIES-02-F04,unknown,,
-P1-CASESTUDIES-02-F05,unknown,,
-P1-CASESTUDIES-02-F13,unknown,,
-P1-CASESTUDIES-02-F07,unknown,,
-P1-CASESTUDIES-02-F08,unknown,,
-P1-CASESTUDIES-02-F09,unknown,,
-P1-CASESTUDIES-02-F14,unknown,,
-P1-CASESTUDIES-02-F02,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /case-studies/linkedin-feed/ h1_count=1; /case-studies/meta-memcache-tao/ h1_count=1,
-P1-CASESTUDIES-02-F06,unknown,,
-P1-CASESTUDIES-02-F10,unknown,,
-P1-CASESTUDIES-02-F12,unknown,,
-P1-CASESTUDIES-02-F11,unknown,,
-P1-CASESTUDIES-02-F03,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /case-studies/instagram-feed/ words_in_main=2665; /case-studies/linkedin-feed/ words_in_main=2401; /case-studies/meta-memcache-tao/ words_in_main=7254; /case-studies/shopify-flash-sale/ words_in_main=6930; /case-studies/snowflake-data-warehouse/ words_in_main=4297,
-P1-CASESTUDIES-02-F15,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /case-studies/instagram-feed/ words_in_main=2665; /case-studies/linkedin-feed/ words_in_main=2401; /case-studies/netflix-streaming/ words_in_main=2723; /case-studies/spotify-streaming/ words_in_main=2383,
-P2-CASESTUDIES-02-N01,unknown,,
+P1-CASESTUDIES-02-F01,closed,page-metrics.json@23cb4ffda16313b68d46ad022d370ba8b25e9b68: /case-studies/instagram-feed h1_count=1; source pages unchanged since snapshot git_sha (git diff --name-status 23cb4ff..HEAD -- case-studies apps/portal/src returned no paths).,
+P1-CASESTUDIES-02-F04,open,case-studies/snowflake-data-warehouse/README.md:292 links architecture.mmd rather than embedding a Mermaid block; P2-CASESTUDIES-02.md:40 still lists this as failing.,content
+P1-CASESTUDIES-02-F05,open,case-studies/stripe-ledger-engine/README.md:49 links architecture.mmd; P2-CASESTUDIES-02.md:41 still lists this as failing.,content
+P1-CASESTUDIES-02-F13,open,apps/portal/src/content/loader.ts:88-91 sorts directory names alphabetically; P1-CASESTUDIES-02.md ordering notes recommend prerequisite/domain progression instead.,portal
+P1-CASESTUDIES-02-F07,blocked-owner,case-studies/instagram-feed/README.md:434 still links instagram-engineering.com; recheck/links-2026-12.csv:22 records TimeoutError. Owner/browser check required; prior InfoQ URL is removed from source per links-2026-12.csv:27.,
+P1-CASESTUDIES-02-F08,closed,recheck/links-2026-12.csv:19-21 marks all three reported LinkedIn URLs removed-from-source; current case-studies/linkedin-feed/README.md:480-481 has replacement sources.,
+P1-CASESTUDIES-02-F09,closed,"recheck/links-2026-12.csv:15-18,28 marks all five reported Spotify URLs removed-from-source; current case-studies/spotify-streaming/README.md:472-475 has replacement sources.",
+P1-CASESTUDIES-02-F14,open,"case-studies/stripe-ledger-engine/README.md:228-355 retains generic sections 12-18; lines 51-53 contain duplicate separators. Marker noted in report is absent now, but remaining structural/padding defects persist.",content
+P1-CASESTUDIES-02-F02,closed,page-metrics.json@23cb4ffda16313b68d46ad022d370ba8b25e9b68: /case-studies/linkedin-feed h1_count=1; /case-studies/meta-memcache-tao h1_count=1; source pages unchanged since snapshot git_sha.,
+P1-CASESTUDIES-02-F06,open,Command output: grep -n mermaid case-studies/meta-memcache-tao/README.md case-studies/shopify-flash-sale/README.md returned no matches; P2-CASESTUDIES-02.md:19 confirms both have zero Mermaid blocks and no .mmd link.,content
+P1-CASESTUDIES-02-F10,not-reproducible,"case-studies/P2-CASESTUDIES-02.md:22 says the ACM DOI loaded 2026-12-06 with the correct title; the crawler 403 was bot blocking, so the finding is not supported.",
+P1-CASESTUDIES-02-F12,open,"case-studies/README.md:88-99 labels Instagram/LinkedIn Beginner and Netflix/Spotify Intermediate; apps/portal/src/content/registry.ts:359 uses lessonLevel, so README learning path conflicts with the Advanced level proposal in P2-CASESTUDIES-02.md:50-57.",content
+P1-CASESTUDIES-02-F11,open,case-studies/instagram-feed/README.md:444 still presents both related project paths as inline code rather than Markdown links.,content
+P1-CASESTUDIES-02-F03,open,apps/portal/src/app/globals.css:27 only clips horizontal overflow; P2-CASESTUDIES-02.md:17 confirms cause but says exact wide-element counts CANNOT TELL. page-metrics.json git_sha=23cb4ffda16313b68d46ad022d370ba8b25e9b68 has no overflow_390px/overflow_1280px fields; metrics cannot revalidate counts.,portal
+P1-CASESTUDIES-02-F15,closed,"page-metrics.json@23cb4ffda16313b68d46ad022d370ba8b25e9b68: instagram-feed=2665, linkedin-feed=2401, netflix-streaming=2723, spotify-streaming=2383 words_in_main; source pages unchanged since snapshot git_sha.",
+P2-CASESTUDIES-02-N01,closed,case-studies/linkedin-feed/README.md:436 now says Source: none verified and no longer contains a raw URL as link text; P2-CASESTUDIES-02.md:33 identifies the raw URL readability issue.,
