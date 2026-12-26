@@ -1,13 +1,13 @@
 id,status,evidence,fix_location
-P1-X07-F06,unknown,,
-P1-X07-F08,unknown,,
-P1-X07-F10,unknown,,
-P1-X07-F11,unknown,,
-P1-X07-F01,unknown,,
-P1-X07-F02,unknown,,
-P1-X07-F03,unknown,,
-P1-X07-F04,unknown,,
-P1-X07-F05,unknown,,
-P1-X07-F07,unknown,,
-P1-X07-F09,unknown,,
-P2-X07-N01,unknown,,
+P1-X07-F06,open,"Current registry explicitly orders GenAI concepts and level-orders both project groups (apps/portal/src/content/registry.ts:454-457), but committed page-metrics.json git_sha=23cb4ffda16313b68d46ad022d370ba8b25e9b68 predates HEAD=52e276020cd0fee0abb445fd0f52473812bd0707; current rendering cannot be checked without a prohibited build.",portal
+P1-X07-F08,open,"Current registry explicitly orders case studies (apps/portal/src/content/registry.ts:463-464), but committed page-metrics.json git_sha=23cb4ffda16313b68d46ad022d370ba8b25e9b68 predates HEAD=52e276020cd0fee0abb445fd0f52473812bd0707; cannot verify current page rendering without a prohibited build.",portal
+P1-X07-F10,open,Quiz entries map listMarkdownFiles directly and return that order (apps/portal/src/content/quizzes.ts:22-44); loader sorts file names (apps/portal/src/content/loader.ts:101-104). Snapshot git_sha=23cb4ffda16313b68d46ad022d370ba8b25e9b68 predates HEAD=52e276020cd0fee0abb445fd0f52473812bd0707.,portal
+P1-X07-F11,open,"Flashcard levels remain hard-coded intermediate (apps/portal/src/content/flashcards.ts:82-95), while committed metrics git_sha=23cb4ffda16313b68d46ad022d370ba8b25e9b68 predates HEAD=52e276020cd0fee0abb445fd0f52473812bd0707; rendered badges cannot be revalidated without a prohibited build.",portal
+P1-X07-F01,open,"Current portal source includes orderByLevel/theoryRank (apps/portal/src/content/registry.ts:429-433), but committed page-metrics.json git_sha=23cb4ffda16313b68d46ad022d370ba8b25e9b68 predates HEAD=52e276020cd0fee0abb445fd0f52473812bd0707; cannot validate the current rendered level/order without a prohibited build.",portal
+P1-X07-F02,open,"Current portal source includes orderByLevel/patternRank (apps/portal/src/content/registry.ts:434-438), but committed page-metrics.json git_sha=23cb4ffda16313b68d46ad022d370ba8b25e9b68 predates HEAD=52e276020cd0fee0abb445fd0f52473812bd0707; cannot validate the current rendered level/order without a prohibited build.",portal
+P1-X07-F03,open,"Current portal source includes orderByLevel/lldRank (apps/portal/src/content/registry.ts:439-443), but committed page-metrics.json git_sha=23cb4ffda16313b68d46ad022d370ba8b25e9b68 predates HEAD=52e276020cd0fee0abb445fd0f52473812bd0707; cannot validate the current rendered order without a prohibited build.",portal
+P1-X07-F04,open,"Current portal source includes orderByLevel/hldProjectRank (apps/portal/src/content/registry.ts:449-453), but committed page-metrics.json git_sha=23cb4ffda16313b68d46ad022d370ba8b25e9b68 predates HEAD=52e276020cd0fee0abb445fd0f52473812bd0707; cannot validate current rendered levels/order without a prohibited build.",portal
+P1-X07-F05,open,"Current registry orders HLD concepts by level and explicit rank (apps/portal/src/content/registry.ts:444-448), but committed page-metrics.json git_sha=23cb4ffda16313b68d46ad022d370ba8b25e9b68 predates HEAD=52e276020cd0fee0abb445fd0f52473812bd0707; cannot validate current rendered order/badges without a prohibited build.",portal
+P1-X07-F07,open,"Current coding registry applies orderByLevel and codingRank (apps/portal/src/content/registry.ts:458-462), but committed page-metrics.json git_sha=23cb4ffda16313b68d46ad022d370ba8b25e9b68 predates HEAD=52e276020cd0fee0abb445fd0f52473812bd0707; rendered badges/order cannot be validated without a prohibited build.",portal
+P1-X07-F09,open,"Resource entries still come from listMarkdownFiles order with no per-category override (apps/portal/src/content/resources.ts:79-99), and loader sorts Markdown file names (apps/portal/src/content/loader.ts:101-104); metrics snapshot git_sha=23cb4ffda16313b68d46ad022d370ba8b25e9b68 is stale vs HEAD=52e276020cd0fee0abb445fd0f52473812bd0707.",portal
+P2-X07-N01,open,"Current registry now uses projectLevel for LLD/HLD folders (apps/portal/src/content/registry.ts:165-175, 228-234); site-unit-levels test asserts key-to-folder parity (apps/portal/tests/site-unit-levels.test.mjs:96-108), but execution failed because TypeScript is absent, and metrics snapshot git_sha=23cb4ffda16313b68d46ad022d370ba8b25e9b68 is stale vs HEAD=52e276020cd0fee0abb445fd0f52473812bd0707.",portal
