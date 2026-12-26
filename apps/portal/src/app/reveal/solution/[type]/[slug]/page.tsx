@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { MarkdownRenderer } from "@/components/content/MarkdownRenderer";
 import { DiagramList } from "@/components/content/DiagramList";
+import { DifficultyBadge } from "@/components/content/DifficultyBadge";
 import { buildArticleOutline } from "@/content/heading-anchors";
 import { listInterviewProblems } from "@/content/interviews";
 import { renderStaticRevealMarkdown } from "@/content/static-reveal";
@@ -53,6 +54,9 @@ export default async function StaticSolutionRevealPage({ params }: Props) {
 
   return (
     <>
+      <div className="mb-4">
+        <DifficultyBadge difficulty={problem.difficulty} />
+      </div>
       <article data-pagefind-ignore="" data-reveal-content="">
         <MarkdownRenderer html={outline.sections[0]?.html ?? reveal.html} searchable={false} />
         <DiagramList diagrams={reveal.diagrams} />

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { MarkdownRenderer } from "@/components/content/MarkdownRenderer";
+import { DifficultyBadge } from "@/components/content/DifficultyBadge";
 import { TaskListProgress } from "@/components/content/TaskListProgress";
 import { loadFile } from "@/content/loader";
 import { buildArticleOutline } from "@/content/heading-anchors";
@@ -63,7 +64,10 @@ export default async function ResourceDetailPage({ params }: Props) {
   return (
     <div>
       <div className="mb-5">
-        <p className="text-sm font-medium text-blue-700 dark:text-blue-400">{entry.category}</p>
+        <div className="flex flex-wrap items-center gap-2">
+          <p className="text-sm font-medium text-blue-700 dark:text-blue-400">{entry.category}</p>
+          {entry.difficulty ? <DifficultyBadge difficulty={entry.difficulty} /> : null}
+        </div>
         <h1 className="mt-1 text-2xl font-bold">{entry.title}</h1>
       </div>
       <TaskListProgress route={entry.href}>

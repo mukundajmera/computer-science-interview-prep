@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { MarkdownRenderer } from "@/components/content/MarkdownRenderer";
+import { DifficultyBadge } from "@/components/content/DifficultyBadge";
 import { buildArticleOutline } from "@/content/heading-anchors";
-import { listQuizAnswerSlugs, listQuizEntries } from "@/content/quizzes";
+import { getQuizEntry, listQuizAnswerSlugs, listQuizEntries } from "@/content/quizzes";
 import { quizAnswerNav } from "@/content/reveal-nav";
 import { SiblingNav } from "@/components/content/SiblingNav";
 import { slugToTitle } from "@/lib/utils";
@@ -39,11 +40,17 @@ export default async function StaticQuizAnswerRevealPage({ params }: Props) {
   );
   if (!reveal) notFound();
 
+  const quiz = getQuizEntry(params.quiz);
   const outline = buildArticleOutline([{ html: reveal.html }], [], { demote: false });
   const nav = quizAnswerNav(listQuizEntries(), params.quiz);
 
   return (
     <>
+      {quiz?.difficulty ? (
+        <div className="mb-4">
+          <DifficultyBadge difficulty={quiz.difficulty} />
+        </div>
+      ) : null}
       <article data-pagefind-ignore="" data-reveal-content="">
         <MarkdownRenderer html={outline.sections[0]?.html ?? reveal.html} searchable={false} />
       </article>

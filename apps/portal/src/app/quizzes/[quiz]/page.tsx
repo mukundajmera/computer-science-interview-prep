@@ -9,6 +9,7 @@ import { QuizViewer } from "@/components/interview/QuizViewer";
 import { getStructuredQuiz } from "@/content/quiz-parser";
 import { renderQuizMarkdown } from "@/content/quiz-render";
 import { BestScoreBadge } from "../best-score-badge";
+import { DifficultyBadge } from "@/components/content/DifficultyBadge";
 import { pageMetadata } from "@/lib/page-metadata";
 import { quizMeta } from "@/lib/route-titles";
 
@@ -59,9 +60,12 @@ export default async function QuizPage({ params }: Props) {
 
   return (
     <div data-pagefind-body="">
-      <h1 className="mb-4 text-2xl font-bold">
-        📋 {quiz.title}
-      </h1>
+      <div className="mb-4 flex flex-wrap items-center gap-3">
+        <h1 className="text-2xl font-bold">
+          📋 {quiz.title}
+        </h1>
+        <DifficultyBadge difficulty={quiz.difficulty ?? "intermediate"} />
+      </div>
       <BestScoreBadge
         slug={params.quiz}
         total={structuredQuiz?.questions.length ?? 0}

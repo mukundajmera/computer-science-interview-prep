@@ -1,7 +1,7 @@
 id,status,evidence,fix_location
-P1-REVEAL-01-F01,blocked-owner,apps/portal/src/app/reveal/quiz-answer/[quiz]/page.tsx:45-49 renders the answer article without any level badge; level labeling requires the owner decision specified by T-RECHECK §7.,
-P1-REVEAL-02-F01,blocked-owner,apps/portal/src/app/reveal/quiz-answer/[quiz]/page.tsx:45-49 renders the answer article without any level badge; level labeling requires the owner decision specified by T-RECHECK §7.,
-P1-REVEAL-03-F02,blocked-owner,apps/portal/src/app/reveal/quiz-answer/[quiz]/page.tsx:45-49 renders the answer article without any level badge; level labeling requires the owner decision specified by T-RECHECK §7.,
+P1-REVEAL-01-F01,closed,Coordinator-approved choice: show the unit's existing level. Done: reveal quiz-answer and solution pages render the unit level badge; tests/level-badges.test.mjs pins it; headless render of the built pages shows the badge (2026-12-26).,
+P1-REVEAL-02-F01,closed,Coordinator-approved choice: show the unit's existing level. Done: reveal quiz-answer and solution pages render the unit level badge; tests/level-badges.test.mjs pins it; headless render of the built pages shows the badge (2026-12-26).,
+P1-REVEAL-03-F02,closed,Coordinator-approved choice: show the unit's existing level. Done: reveal quiz-answer and solution pages render the unit level badge; tests/level-badges.test.mjs pins it; headless render of the built pages shows the badge (2026-12-26).,
 P1-REVEAL-01-F02,closed,apps/portal/src/app/reveal/quiz-answer/[quiz]/page.tsx:50-56 renders SiblingNav with quiz-answer previous/next and back links.,
 P1-REVEAL-02-F02,closed,apps/portal/src/app/reveal/quiz-answer/[quiz]/page.tsx:50-56 renders SiblingNav with quiz-answer previous/next and back links.,
 P1-REVEAL-03-F03,closed,apps/portal/src/app/reveal/quiz-answer/[quiz]/page.tsx:50-56 renders SiblingNav with quiz-answer previous/next and back links.,

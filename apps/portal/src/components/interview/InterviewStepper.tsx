@@ -2,6 +2,8 @@
 
 import { useState, useEffect, useCallback, useRef } from "react";
 import { browserStorage, resetInterviewSession } from "@/components/progress/reset-storage";
+import { DifficultyBadge } from "@/components/content/DifficultyBadge";
+import type { Difficulty } from "@/content/types";
 import { readRecord } from "@/lib/safe-storage";
 import type { InterviewTemplate } from "./interview-data";
 
@@ -10,6 +12,7 @@ interface Props {
   problemTitle: string;
   type: string;
   slug: string;
+  difficulty?: Difficulty;
 }
 
 function timerDisplay(
@@ -23,7 +26,7 @@ function timerDisplay(
   return formatTime(remaining);
 }
 
-export function InterviewStepper({ template, problemTitle, type, slug }: Props) {
+export function InterviewStepper({ template, problemTitle, type, slug, difficulty }: Props) {
   const storageKey = `interview-session-${type}-${slug}`;
   const [currentStep, setCurrentStep] = useState(0);
   const [elapsedByStep, setElapsedByStep] = useState<number[]>(() =>
@@ -249,6 +252,7 @@ export function InterviewStepper({ template, problemTitle, type, slug }: Props) 
         <span className="rounded-full bg-blue-100 px-3 py-1 text-xs font-semibold text-blue-800 dark:bg-blue-900 dark:text-blue-200">
           {template.label} · {template.totalMin} min
         </span>
+        {difficulty ? <DifficultyBadge difficulty={difficulty} /> : null}
       </div>
 
       {/* Step progress bar */}

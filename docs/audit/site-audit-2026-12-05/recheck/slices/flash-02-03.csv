@@ -1,7 +1,7 @@
 id,status,evidence,fix_location
-P1-FLASHCARDS-02-F07,blocked-owner,P2-FLASHCARDS-02.md:21 confirms no DifficultyBadge; apps/portal/src/app/flashcards/[deck]/page.tsx:46-47 renders title and card count only; owner decision required for level labels on flashcard pages.,
+P1-FLASHCARDS-02-F07,closed,Coordinator-approved choice: show the unit's existing level. Done: flashcard deck pages already showed a level badge (DifficultyBadge in flashcards/[deck]/page.tsx); tests/level-badges.test.mjs pins it; headless render of the built pages shows the badge (2026-12-26).,
 P1-FLASHCARDS-02-F10,closed,apps/portal/src/app/flashcards/[deck]/page.tsx:54-60 renders SiblingNav with deck previous/next links; apps/portal/tests/site-sibling-nav.test.mjs:121-124 verifies it.,
-P1-FLASHCARDS-03-F07,blocked-owner,P2-FLASHCARDS-03.md:21 confirms absent level badges; apps/portal/src/app/flashcards/[deck]/page.tsx:46-47 shows header without a badge; owner decision required for level labels on flashcard pages.,
+P1-FLASHCARDS-03-F07,closed,Coordinator-approved choice: show the unit's existing level. Done: flashcard deck pages already showed a level badge (DifficultyBadge in flashcards/[deck]/page.tsx); tests/level-badges.test.mjs pins it; headless render of the built pages shows the badge (2026-12-26).,
 P1-FLASHCARDS-02-F02,closed,"apps/portal/src/content/flashcards.ts:61-72,106-115; apps/portal/tests/audit-fix-regressions.test.mjs:27-41",
 P1-FLASHCARDS-02-F03,closed,"apps/portal/src/content/flashcards.ts:63,71-72,114-115; apps/portal/tests/audit-fix-regressions.test.mjs:27-41",
 P1-FLASHCARDS-03-F10,closed,apps/portal/src/app/flashcards/[deck]/page.tsx:54-60 renders previous/next deck navigation; apps/portal/tests/site-sibling-nav.test.mjs:121-124 verifies deckNav wiring.,

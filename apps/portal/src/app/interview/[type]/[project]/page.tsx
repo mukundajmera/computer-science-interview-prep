@@ -47,6 +47,7 @@ export default async function InterviewSessionPage({ params }: Props) {
         problemTitle={problem.title}
         type={problem.type}
         slug={problem.slug}
+        difficulty={problem.difficulty}
       />
       <SolutionReveal
         revealHref={`../../../reveal/solution/${problem.type}/${problem.slug}/`}

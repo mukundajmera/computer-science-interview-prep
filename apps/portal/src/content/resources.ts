@@ -5,6 +5,7 @@ import {
   isPublicResourceCategorySlug,
 } from "@/content/resource-policy";
 import { isBlockedBySourceProvenance } from "@/content/source-provenance";
+import type { Difficulty } from "@/content/types";
 import { slugToTitle } from "@/lib/utils";
 
 export interface ResourceCategory {
@@ -20,7 +21,18 @@ export interface ResourceEntry {
   categorySlug: string;
   category: string;
   markdownFile: string;
+  difficulty?: Difficulty;
 }
+
+const RESOURCE_LEVELS: Readonly<Record<string, Difficulty>> = {
+  "study-plans/60-day-plan": "intermediate",
+  "study-plans/90-day-plan": "advanced",
+  "interview-tips/capacity-planning-and-cost": "advanced",
+  "interview-tips/build-vs-buy": "advanced",
+  "interview-tips/architecture-review-defense": "advanced",
+  "interview-tips/engineering-strategy": "advanced",
+  "interview-tips/staff-engineer-archetypes": "advanced",
+};
 
 let cachedResourceCategories: ResourceCategory[] | null = null;
 let cachedResourceCategoryEntries: ResourceEntry[] | null = null;
@@ -87,6 +99,7 @@ export function listResourceEntries(): ResourceEntry[] {
       .filter((file) => !isBlockedBySourceProvenance(`resources/${category.slug}/${file}`))
       .map((file) => {
         const slug = file.replace(/\.md$/, "");
+        const difficulty = RESOURCE_LEVELS[`${category.slug}/${slug}`];
         return {
           id: `resource-${category.slug}-${slug}`,
           title: slugToTitle(slug),
@@ -94,6 +107,7 @@ export function listResourceEntries(): ResourceEntry[] {
           categorySlug: category.slug,
           category: category.label,
           markdownFile: `resources/${category.slug}/${file}`,
+          ...(difficulty ? { difficulty } : {}),
         };
       })
   );

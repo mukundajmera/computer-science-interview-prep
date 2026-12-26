@@ -25,6 +25,9 @@ async function importQuizzesModule() {
         "quizzes/answers/graphs-answers.md",
         "quizzes/answers/blocked-answer-answers.md",
       ].includes(relativePath);
+    }
+    export function loadFile() {
+      return null;
     }\n`
   );
   fs.writeFileSync(
