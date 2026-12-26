@@ -9,6 +9,7 @@ export const metadata = pageMetadata("/flashcards", {
 
 export default function FlashcardsPage() {
   const decks = getCachedDecks();
+  const categories = Array.from(new Set(decks.map((deck) => deck.category)));
 
   return (
     <div data-pagefind-body="" className="max-w-6xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
@@ -17,7 +18,7 @@ export default function FlashcardsPage() {
           🧠 Interview Flashcards
         </h1>
         <p className="text-lg text-gray-600 dark:text-gray-300">
-          Review core concepts across High-Level Design, Low-Level Design, and GenAI.
+          Review core concepts across {categories.join(", ")}.
         </p>
       </div>
       

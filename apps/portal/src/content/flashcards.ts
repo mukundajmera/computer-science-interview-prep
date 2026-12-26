@@ -33,6 +33,16 @@ export function getFlashcardsCategory(id: string): string {
   return "Coding";
 }
 
+function getFlashcardDifficulty(id: string, category: string): Difficulty {
+  if (
+    id.includes("distributed-storage") ||
+    id.includes("system-design") ||
+    (category === "GenAI" && id.includes("hld"))
+  ) return "advanced";
+  if (id.includes("coding-warm")) return "beginner";
+  return "intermediate";
+}
+
 export function getAllDecks(): FlashcardDeck[] {
   if (!fs.existsSync(FLASHCARDS_DIR)) {
     return [];
@@ -91,7 +101,7 @@ export function getAllDecks(): FlashcardDeck[] {
         id,
         title,
         category,
-        difficulty: "intermediate", 
+        difficulty: getFlashcardDifficulty(id, category),
         description,
         cardCount: cards.length,
         cards,
