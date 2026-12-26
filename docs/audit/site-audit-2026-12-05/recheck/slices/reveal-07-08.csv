@@ -1,21 +1,21 @@
 id,status,evidence,fix_location
-P1-REVEAL-08-F03,unknown,,
-P1-REVEAL-08-F04,unknown,,
-P1-REVEAL-08-F05,unknown,,
-P1-REVEAL-07-F02,unknown,,
-P1-REVEAL-07-F03,unknown,,
-P1-REVEAL-08-F06,unknown,,
-P1-REVEAL-08-F07,unknown,,
-P1-REVEAL-08-F08,unknown,,
-P1-REVEAL-08-F09,unknown,,
-P1-REVEAL-08-F10,unknown,,
-P1-REVEAL-08-F11,unknown,,
-P1-REVEAL-08-F12,unknown,,
-P1-REVEAL-08-F13,unknown,,
-P1-REVEAL-08-F14,unknown,,
-P1-REVEAL-08-F15,unknown,,
-P1-REVEAL-08-F16,unknown,,
-P1-REVEAL-08-F17,unknown,,
-P1-REVEAL-07-F01,unknown,,
-P1-REVEAL-08-F01,unknown,,
-P1-REVEAL-08-F02,unknown,,
+P1-REVEAL-08-F03,open,solutions/lld-ad-click-aggregator.md:3-5 identifies a generic LLD challenge and sends the reader to the Strong Answer; the reveal page itself does not include that answer. P2 confirmation: docs/audit/site-audit-2026-12-05/reveal/P2-REVEAL-08.md:17.,content
+P1-REVEAL-08-F04,open,solutions/lld-amazon-locker.md:9-19 explicitly calls itself a coach wrapper and directs readers to the authoritative STRONG-ANSWER for the full answer and progression. P2 confirmation: docs/audit/site-audit-2026-12-05/reveal/P2-REVEAL-08.md:18.,content
+P1-REVEAL-08-F05,open,solutions/lld-atm-system.md:9-14 says the definitive canonical answer is elsewhere and links to it; the reveal page still defers the full answer. P2 confirmation: docs/audit/site-audit-2026-12-05/reveal/P2-REVEAL-08.md:19.,content
+P1-REVEAL-07-F02,open,"solutions/hld-content-moderation.md:4 labels this Advanced; lines 15-18 only ask the candidate to model capacity and quantify constraints, while lines 34-50 give a short pipeline and generic trade-offs without numerical scale or production failure analysis. P2 confirmation: docs/audit/site-audit-2026-12-05/reveal/P2-REVEAL-07.md:11-12.",content
+P1-REVEAL-07-F03,closed,"Navigation is now implemented in apps/portal/src/app/reveal/solution/[type]/[slug]/page.tsx:52-64 (solutionNav plus SiblingNav with prev, next and back link); this supersedes the historical P2 observation at docs/audit/site-audit-2026-12-05/reveal/P2-REVEAL-07.md:20-21.",
+P1-REVEAL-08-F06,closed,"apps/portal/src/app/reveal/solution/[type]/[slug]/page.tsx:52-64 creates solutionNav and renders SiblingNav with prev, next and a back-to-session link; historical absence is recorded in docs/audit/site-audit-2026-12-05/reveal/P2-REVEAL-08.md:20-31.",
+P1-REVEAL-08-F07,closed,"apps/portal/src/app/reveal/solution/[type]/[slug]/page.tsx:52-64 creates solutionNav and renders SiblingNav with prev, next and a back-to-session link; historical absence is recorded in docs/audit/site-audit-2026-12-05/reveal/P2-REVEAL-08.md:20-31.",
+P1-REVEAL-08-F08,closed,"apps/portal/src/app/reveal/solution/[type]/[slug]/page.tsx:52-64 creates solutionNav and renders SiblingNav with prev, next and a back-to-session link; historical absence is recorded in docs/audit/site-audit-2026-12-05/reveal/P2-REVEAL-08.md:20-31.",
+P1-REVEAL-08-F09,closed,"apps/portal/src/app/reveal/solution/[type]/[slug]/page.tsx:52-64 creates solutionNav and renders SiblingNav with prev, next and a back-to-session link; historical absence is recorded in docs/audit/site-audit-2026-12-05/reveal/P2-REVEAL-08.md:20-31.",
+P1-REVEAL-08-F10,closed,"apps/portal/src/app/reveal/solution/[type]/[slug]/page.tsx:52-64 creates solutionNav and renders SiblingNav with prev, next and a back-to-session link; historical absence is recorded in docs/audit/site-audit-2026-12-05/reveal/P2-REVEAL-08.md:20-31.",
+P1-REVEAL-08-F11,closed,"apps/portal/src/app/reveal/solution/[type]/[slug]/page.tsx:52-64 creates solutionNav and renders SiblingNav with prev, next and a back-to-session link; historical absence is recorded in docs/audit/site-audit-2026-12-05/reveal/P2-REVEAL-08.md:20-31.",
+P1-REVEAL-08-F12,closed,"apps/portal/src/app/reveal/solution/[type]/[slug]/page.tsx:52-64 creates solutionNav and renders SiblingNav with prev, next and a back-to-session link; historical absence is recorded in docs/audit/site-audit-2026-12-05/reveal/P2-REVEAL-08.md:20-31.",
+P1-REVEAL-08-F13,closed,"apps/portal/src/app/reveal/solution/[type]/[slug]/page.tsx:52-64 creates solutionNav and renders SiblingNav with prev, next and a back-to-session link; historical absence is recorded in docs/audit/site-audit-2026-12-05/reveal/P2-REVEAL-08.md:20-31.",
+P1-REVEAL-08-F14,closed,"apps/portal/src/app/reveal/solution/[type]/[slug]/page.tsx:52-64 creates solutionNav and renders SiblingNav with prev, next and a back-to-session link; historical absence is recorded in docs/audit/site-audit-2026-12-05/reveal/P2-REVEAL-08.md:20-31.",
+P1-REVEAL-08-F15,closed,"apps/portal/src/app/reveal/solution/[type]/[slug]/page.tsx:52-64 creates solutionNav and renders SiblingNav with prev, next and a back-to-session link; historical absence is recorded in docs/audit/site-audit-2026-12-05/reveal/P2-REVEAL-08.md:20-31.",
+P1-REVEAL-08-F16,closed,"apps/portal/src/app/reveal/solution/[type]/[slug]/page.tsx:52-64 creates solutionNav and renders SiblingNav with prev, next and a back-to-session link; historical absence is recorded in docs/audit/site-audit-2026-12-05/reveal/P2-REVEAL-08.md:20-31.",
+P1-REVEAL-08-F17,closed,"apps/portal/src/app/reveal/solution/[type]/[slug]/page.tsx:52-64 creates solutionNav and renders SiblingNav with prev, next and a back-to-session link; historical absence is recorded in docs/audit/site-audit-2026-12-05/reveal/P2-REVEAL-08.md:20-31.",
+P1-REVEAL-07-F01,open,Current source remains a pointer page: solutions/hld-job-scheduler.md:1-5; the earlier P2 confirmation of the repeated generic outline is at docs/audit/site-audit-2026-12-05/reveal/P2-REVEAL-07.md:15-16. Current wrapper still does not supply a worked answer.,content
+P1-REVEAL-08-F01,open,solutions/hld-social-post-search.md:3-5 is only a generic challenge statement and link to the answer; no social-search design is present. Historical confirmation: docs/audit/site-audit-2026-12-05/reveal/P2-REVEAL-08.md:15.,content
+P1-REVEAL-08-F02,open,"solutions/hld-web-crawler.md:3-5 is only a generic challenge statement and link to the answer; no crawler frontier, politeness, deduplication, fetch or index design is present. Historical confirmation: docs/audit/site-audit-2026-12-05/reveal/P2-REVEAL-08.md:16.",content

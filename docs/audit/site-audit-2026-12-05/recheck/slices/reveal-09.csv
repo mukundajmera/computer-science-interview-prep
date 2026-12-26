@@ -1,14 +1,14 @@
 id,status,evidence,fix_location
-P1-REVEAL-09-F02,unknown,,
-P1-REVEAL-09-F03,unknown,,
-P1-REVEAL-09-F04,unknown,,
-P1-REVEAL-09-F05,unknown,,
-P1-REVEAL-09-F06,unknown,,
-P1-REVEAL-09-F07,unknown,,
-P1-REVEAL-09-F08,unknown,,
-P1-REVEAL-09-F09,unknown,,
-P1-REVEAL-09-F10,unknown,,
-P1-REVEAL-09-F11,unknown,,
-P1-REVEAL-09-F13,unknown,,
-P1-REVEAL-09-F12,unknown,,
-P1-REVEAL-09-F01,unknown,,
+P1-REVEAL-09-F02,not-reproducible,"apps/portal/src/content/reveal-markdown.ts:25-30,58-62 — a qualifying wrapper link is resolved to and rendered from its STRONG-ANSWER.md target, so the reveal displays the canonical answer instead of the short wrapper.",
+P1-REVEAL-09-F03,not-reproducible,"apps/portal/src/content/reveal-markdown.ts:25-30,58-62 — a qualifying wrapper link is resolved to and rendered from its STRONG-ANSWER.md target, so the reveal displays the canonical answer instead of the short wrapper.",
+P1-REVEAL-09-F04,not-reproducible,"apps/portal/src/content/reveal-markdown.ts:25-30,58-62 — this wrapper has one STRONG-ANSWER link, no code fence, and four headings (within POINTER_MAX_HEADINGS); matching target content is rendered in the reveal.",
+P1-REVEAL-09-F05,not-reproducible,"apps/portal/src/content/reveal-markdown.ts:25-30,58-62 — a qualifying wrapper link is resolved to and rendered from its STRONG-ANSWER.md target, so the reveal displays the canonical answer instead of the short wrapper.",
+P1-REVEAL-09-F06,not-reproducible,"apps/portal/src/content/reveal-markdown.ts:25-30,58-62 — a qualifying wrapper link is resolved to and rendered from its STRONG-ANSWER.md target, so the reveal displays the canonical answer instead of the short wrapper.",
+P1-REVEAL-09-F07,not-reproducible,"apps/portal/src/content/reveal-markdown.ts:25-30,58-62 — a qualifying wrapper link is resolved to and rendered from its STRONG-ANSWER.md target, so the reveal displays the canonical answer instead of the short wrapper.",
+P1-REVEAL-09-F08,not-reproducible,"apps/portal/src/content/reveal-markdown.ts:25-30,58-62 — a qualifying wrapper link is resolved to and rendered from its STRONG-ANSWER.md target, so the reveal displays the canonical answer instead of the short wrapper.",
+P1-REVEAL-09-F09,open,solutions/lld-connect-four.md:9-19 — the answer points readers to the canonical breakdown and reference contracts; code implementations remain outside this on-page solution. Snapshot metric context is stale: page-metrics.json git_sha 23cb4ff differs from current HEAD 188acb9.,content
+P1-REVEAL-09-F10,open,"solutions/lld-food-delivery-platform.md:26-28 — the advertised full implementation is only a literal repository path, not an on-page code sample or clickable link. Snapshot metric context is stale: page-metrics.json git_sha 23cb4ff differs from current HEAD 188acb9.",content
+P1-REVEAL-09-F11,open,solutions/lld-hotel-management-system.md:3-25 — the page contains a verbal outline and no implementation link or code. Snapshot metric context is stale: page-metrics.json git_sha 23cb4ff differs from current HEAD 188acb9.,content
+P1-REVEAL-09-F13,not-reproducible,"apps/portal/src/app/reveal/solution/[type]/[slug]/page.tsx:51-66 computes solutionNav and renders SiblingNav with prev, next, and return-to-interview link. Snapshot page-metrics.json git_sha 23cb4ff predates current HEAD 188acb9 and cannot establish current navigation behavior.",
+P1-REVEAL-09-F12,open,"apps/portal/src/content/interviews.ts:73-90 sorts LLD entries by title.localeCompare; docs/backlog/site-audit/LEVEL-RUBRIC.md:17-18 requires prerequisites, then level, then interview frequency, not alphabetical order.",portal
+P1-REVEAL-09-F01,open,"solutions/lld-hotel-management-system.md:3-5 — the Verbal Pacing heading is followed directly by a numbered subheading, without body content. page-metrics.json git_sha 23cb4ff differs from current HEAD 188acb9; this verdict relies on current source, not snapshot metrics.",content
