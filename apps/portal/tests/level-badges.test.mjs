@@ -40,6 +40,7 @@ async function importQuizzesForDifficultyTest() {
       return files[relativePath] ?? null;
     }\n`
   );
+  fs.writeFileSync(path.join(outputRoot, "prereq-order.mjs"), `export const QUIZ_ORDER = [];\n`);
   fs.writeFileSync(
     path.join(outputRoot, "source-provenance.mjs"),
     `export function isBlockedBySourceProvenance() { return false; }\n`
@@ -60,6 +61,7 @@ async function importQuizzesForDifficultyTest() {
   });
   const outputSource = transpiled.outputText
     .replace(/from ["']@\/content\/loader["']/g, 'from "./loader.mjs"')
+    .replace(/from ["']@\/content\/prereq-order["']/g, 'from "./prereq-order.mjs"')
     .replace(/from ["']@\/content\/source-provenance["']/g, 'from "./source-provenance.mjs"')
     .replace(/from ["']@\/lib\/utils["']/g, 'from "./utils.mjs"');
   const outputPath = path.join(outputRoot, "quizzes.mjs");

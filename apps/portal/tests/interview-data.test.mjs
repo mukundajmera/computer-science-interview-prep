@@ -102,7 +102,27 @@ async function importInterviewsModule() {
     .replace(
       /from ["']@\/content\/unit-levels["']/g,
       'from "./unit-levels.mjs"'
+    )
+    // Added for LLD_INTERVIEW_ORDER import in src/content/interviews.ts.
+    .replace(
+      /from ["']@\/content\/prereq-order["']/g,
+      'from "./prereq-order.mjs"'
     );
+  fs.writeFileSync(
+    path.join(outputRoot, "prereq-order.mjs"),
+    ts.transpileModule(
+      fs.readFileSync(
+        fileURLToPath(new URL("../src/content/prereq-order.ts", import.meta.url)),
+        "utf-8"
+      ),
+      {
+        compilerOptions: {
+          module: ts.ModuleKind.ES2022,
+          target: ts.ScriptTarget.ES2022,
+        },
+      }
+    ).outputText
+  );
   fs.writeFileSync(
     path.join(outputRoot, "unit-levels.mjs"),
     ts.transpileModule(

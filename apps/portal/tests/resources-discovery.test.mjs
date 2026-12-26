@@ -21,6 +21,9 @@ async function importResourcesModule() {
       globalThis.__RESOURCE_CALLS__.push(["fileExists", relativePath, options]);
       return globalThis.__RESOURCE_EXISTS__.has(relativePath);
     }
+    export function loadFile() {
+      return null;
+    }
     export function listMarkdownFiles(relativePath, options = {}) {
       globalThis.__RESOURCE_CALLS__.push(["listMarkdownFiles", relativePath, options]);
       return globalThis.__RESOURCE_FILES__[relativePath] ?? [];
