@@ -39,6 +39,14 @@ export function buildCrumbs(pathname: string, routeHrefs: readonly string[]): Cr
     }
   }
 
+  if (segments[0] === "genai" && segments[1] === "concepts" && segments.length === 3) {
+    const topicHref = pathname;
+    return [
+      { label: "GenAI Systems", href: "/genai", isCurrent: false, isRoute: known.has("/genai") },
+      { label: slugToTitle(segments[2]), href: topicHref, isCurrent: true, isRoute: known.has(topicHref) },
+    ];
+  }
+
   return segments.map((seg, i) => {
     const own = "/" + segments.slice(0, i + 1).join("/");
     const isCurrent = i === segments.length - 1;

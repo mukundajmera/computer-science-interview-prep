@@ -215,7 +215,7 @@ export function ProgressDashboard({ knownIds, registryMap, sections }: Props) {
                   <Link href={s.href} className="text-blue-700 dark:text-blue-400 hover:underline">{s.label}</Link>
                 </span>
               ))}
-            {" "}— quiz attempts, flashcard grades, and interview step notes/timers are saved locally in this browser.
+            {" "}— quiz attempts, flashcard grades, and interview step notes/timers are saved locally in this browser. Start Here, Resources, and this Progress Tracker are navigation tools, not completion-counted curriculum units.
           </p>
         </section>
 

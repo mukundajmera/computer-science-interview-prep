@@ -30,7 +30,7 @@ const questions = [
     id: 3,
     question: "How comfortable are you with concepts like Consistent Hashing, Paxos/Raft, and LSM Trees?",
     options: [
-      { text: "What are those?", value: 1 },
+      { text: "I am not familiar with these concepts yet", value: 1 },
       { text: "I know the high-level concepts", value: 2 },
       { text: "I can explain how they work and their trade-offs", value: 3 },
       { text: "I have implemented them or debugged deep issues in systems using them", value: 4 },
@@ -132,7 +132,7 @@ export function LevelAssessment() {
       <div className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-800 dark:bg-gray-950">
         <div className="text-center">
           <h3 className="text-2xl font-bold text-gray-900 dark:text-gray-100">
-            You are testing at a <span className="text-blue-600 dark:text-blue-400">{result}</span> level!
+            Your current preparation aligns with the <span className="text-blue-600 dark:text-blue-400">{result}</span> level.
           </h3>
           <p className="mt-2 text-gray-600 dark:text-gray-400">
             Based on your answers, here is your recommended starting track:
