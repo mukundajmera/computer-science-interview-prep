@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import { DifficultyBadge } from "@/components/content/DifficultyBadge";
 import { LearningPath, PathItem } from "./LearningPathData";
 import { readRecord } from "@/lib/safe-storage";
 import { browserStorage, resetPath } from "@/components/progress/reset-storage";
@@ -201,7 +202,8 @@ export function LearningPathCard({ path }: { path: LearningPath }) {
                       </div>
                     </div>
 
-                    <div className="shrink-0 text-right">
+                    <div className="flex shrink-0 items-center gap-2 text-right">
+                      {item.difficulty ? <DifficultyBadge difficulty={item.difficulty} /> : null}
                       <span className="inline-block rounded-full bg-gray-200/70 px-2.5 py-0.5 text-xs font-medium text-gray-700 dark:bg-gray-700 dark:text-gray-300">
                         ~{item.estimatedHours}h
                       </span>

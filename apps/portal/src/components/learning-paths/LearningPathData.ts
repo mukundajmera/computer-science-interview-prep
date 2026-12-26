@@ -1,9 +1,12 @@
+import type { Difficulty } from "@/content/types";
+
 export interface PathItem {
   id: string;
   title: string;
   href: string;
   description: string;
   estimatedHours: number;
+  difficulty?: Difficulty;
 }
 
 export interface PathCategory {

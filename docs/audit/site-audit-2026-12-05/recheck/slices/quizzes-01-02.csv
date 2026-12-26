@@ -1,6 +1,6 @@
 id,status,evidence,fix_location
 P1-QUIZZES-01-F03,open,quizzes/bit-manipulation-quiz.md:3-8 labels it Advanced but starts with recall of n & (n - 1); the P2 report confirms this rubric mismatch.,content
-P1-QUIZZES-02-F01,blocked-owner,apps/portal/src/content/quizzes.ts:5-14 defines no level field; apps/portal/src/app/quizzes/[quiz]/page.tsx:61-82 renders no level badge. Owner decision required before adding level labels to quiz pages.,
+P1-QUIZZES-02-F01,closed,"Coordinator-approved choice: show the unit's existing level. Done: quiz pages render a level badge parsed from the quiz source (src/content/quizzes.ts parseQuizDifficulty, quizzes/[quiz]/page.tsx); tests/level-badges.test.mjs pins it; headless render of the built pages shows the badge (2026-12-26).",
 P1-QUIZZES-02-F05,open,quizzes/graph-algorithms-quiz.md:3-8 labels Advanced while describing standard graph algorithms and asks a basic Dijkstra property question; P2 agrees with Intermediate proposal.,content
 P1-QUIZZES-02-F04,closed,"apps/portal/src/content/quiz-render.ts:4-6,12-23 sends question Markdown through the renderer; apps/portal/tests/site-quiz-parser-sections.test.mjs:164-194 checks all quiz question/explanation fragments for stray Markdown.",
 P1-QUIZZES-02-F02,closed,"apps/portal/src/app/quizzes/[quiz]/page.tsx:59,76-82 computes neighbors and renders SiblingNav; apps/portal/src/components/content/SiblingNav.tsx:31-60 displays previous/next links.",
