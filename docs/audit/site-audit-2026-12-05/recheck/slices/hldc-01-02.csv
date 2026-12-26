@@ -1,19 +1,19 @@
 id,status,evidence,fix_location
-P1-HLDCONCEPTS-01-F03,unknown,,
-P1-HLDCONCEPTS-01-F04,unknown,,
-P1-HLDCONCEPTS-01-F05,unknown,,
-P1-HLDCONCEPTS-01-F06,unknown,,
-P1-HLDCONCEPTS-01-F07,unknown,,
-P1-HLDCONCEPTS-01-F08,unknown,,
-P1-HLDCONCEPTS-01-F09,unknown,,
-P1-HLDCONCEPTS-02-F01,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /hld-concepts/consistent-hashing/ h1_count=1,
-P1-HLDCONCEPTS-02-F02,unknown,,
-P1-HLDCONCEPTS-01-F02,unknown,,
-P1-HLDCONCEPTS-01-F12,unknown,,
-P1-HLDCONCEPTS-01-F13,unknown,,
-P1-HLDCONCEPTS-01-F15,unknown,,
-P1-HLDCONCEPTS-01-F01,unknown,,
-P1-HLDCONCEPTS-01-F14,unknown,,
-P1-HLDCONCEPTS-02-F03,unknown,,
-P1-HLDCONCEPTS-01-F11,unknown,,
-P1-HLDCONCEPTS-01-F10,unknown,,
+P1-HLDCONCEPTS-01-F03,open,"03-hld-concepts/api-design/THEORY.md:1 and INTERVIEW-QA.md:1 are H1s; apps/portal/src/components/content/ContentArticlePage.tsx:128 adds the wrapper H1, and apps/portal/src/app/hld-concepts/[concept]/page.tsx:57-61 renders both docs.",content
+P1-HLDCONCEPTS-01-F04,open,03-hld-concepts/api-gateway/THEORY.md:1 and INTERVIEW-QA.md:1 are H1s; apps/portal/src/components/content/ContentArticlePage.tsx:128 adds wrapper H1 and hld-concepts/[concept]/page.tsx:57-61 renders both docs.,content
+P1-HLDCONCEPTS-01-F05,open,03-hld-concepts/cache-invalidation-patterns/THEORY.md:1 and INTERVIEW-QA.md:1 are H1s; apps/portal/src/components/content/ContentArticlePage.tsx:128 adds wrapper H1 and hld-concepts/[concept]/page.tsx:57-61 renders both docs.,content
+P1-HLDCONCEPTS-01-F06,open,03-hld-concepts/caching/THEORY.md:8 and INTERVIEW-QA.md:1 are H1s; apps/portal/src/components/content/ContentArticlePage.tsx:128 adds wrapper H1 and hld-concepts/[concept]/page.tsx:57-61 renders both docs.,content
+P1-HLDCONCEPTS-01-F07,open,03-hld-concepts/cap-theorem/THEORY.md:1 and INTERVIEW-QA.md:1 are H1s; apps/portal/src/components/content/ContentArticlePage.tsx:128 adds wrapper H1 and hld-concepts/[concept]/page.tsx:57-61 renders both docs.,content
+P1-HLDCONCEPTS-01-F08,open,03-hld-concepts/cassandra/THEORY.md:1 and INTERVIEW-QA.md:1 are H1s; apps/portal/src/components/content/ContentArticlePage.tsx:128 adds wrapper H1 and hld-concepts/[concept]/page.tsx:57-61 renders both docs.,content
+P1-HLDCONCEPTS-01-F09,open,03-hld-concepts/cdn/THEORY.md:1 and INTERVIEW-QA.md:1 are H1s; apps/portal/src/components/content/ContentArticlePage.tsx:128 adds wrapper H1 and hld-concepts/[concept]/page.tsx:57-61 renders both docs.,content
+P1-HLDCONCEPTS-02-F01,open,"Triage metric is stale: page-metrics.json git_sha 23cb4ffda16313b68d46ad022d370ba8b25e9b68 predates HEAD 9583850a49d3d38cc6ad1b6591ae60828271bfb0; current 03-hld-concepts/consistent-hashing/THEORY.md:8 and INTERVIEW-QA.md:1 are H1s, with wrapper H1 at ContentArticlePage.tsx:128.",content
+P1-HLDCONCEPTS-02-F02,open,"03-hld-concepts/data-partitioning/README.md:11-19 documents Java/Python code versions, but hld-concepts/[concept]/page.tsx:57-61 only renders the registered Theory and Interview Q&A documents; no implementation link is surfaced in THEORY.md.",content
+P1-HLDCONCEPTS-01-F02,closed,"apps/portal/src/content/registry.ts:197-202 calls lessonLevel(""hld-concept"", concept); apps/portal/src/content/unit-levels.ts:239-247 contains per-concept assignments including advanced api-gateway, cache-invalidation-patterns, cassandra, and cdn.",
+P1-HLDCONCEPTS-01-F12,closed,apps/portal/src/content/unit-levels.ts:242 assigns api-gateway advanced; registry.ts:201 uses lessonLevel; apps/portal/tests/site-unit-levels.test.mjs:82-85 checks HLD concept keys and levels (test execution blocked: missing typescript package).,
+P1-HLDCONCEPTS-01-F13,closed,apps/portal/src/content/unit-levels.ts:243 assigns cache-invalidation-patterns advanced; registry.ts:201 uses lessonLevel; apps/portal/tests/site-unit-levels.test.mjs:82-85 checks HLD concept keys and levels (test execution blocked: missing typescript package).,
+P1-HLDCONCEPTS-01-F15,closed,apps/portal/src/content/unit-levels.ts:247 assigns cdn advanced; registry.ts:201 uses lessonLevel; apps/portal/tests/site-unit-levels.test.mjs:82-85 checks HLD concept keys and levels (test execution blocked: missing typescript package).,
+P1-HLDCONCEPTS-01-F01,closed,apps/portal/src/content/registry.ts:444-448 applies hldConceptRank; apps/portal/src/content/prereq-order.ts:149-170 defines HLD_CONCEPT_ORDER; 03-hld-concepts/README.md:183-200 is the referenced recommended study order.,
+P1-HLDCONCEPTS-01-F14,closed,apps/portal/src/content/unit-levels.ts:246 assigns cassandra advanced; registry.ts:201 uses lessonLevel; apps/portal/tests/site-unit-levels.test.mjs:82-85 checks HLD concept keys and levels (test execution blocked: missing typescript package).,
+P1-HLDCONCEPTS-02-F03,closed,"apps/portal/src/content/loader.ts:88-90 directory discovery is alphabetical, but registry.ts:397-400 applies HLD_CONCEPT_ORDER; registry.ts:444-448 orders concepts by hldConceptRank; apps/portal/tests/site-hld-concepts-order.test.mjs:22-23 asserts the HLD order (test execution blocked: missing typescript package).",
+P1-HLDCONCEPTS-01-F11,closed,apps/portal/src/content/loader.ts:3-5 imports remarkMath and rehypeKatex; 03-hld-concepts/cache-invalidation-patterns/THEORY.md:131-139 contains the math notation covered by the active renderer.,
+P1-HLDCONCEPTS-01-F10,closed,03-hld-concepts/api-gateway/THEORY.md:257-259 now has a real Markdown heading and paragraph; no escaped newline sequence remains (the P1-cited line 256 issue is resolved).,
