@@ -326,7 +326,9 @@ export function repoPathToPortalRoute(
     if (segments.length === 2) {
       return second === "README" ? "/patterns" : `/patterns/${second}`;
     }
-    if (segments.length === 3) return `/patterns/${second}/${third}`;
+    if (segments.length === 3) {
+      return third === "README" ? `/patterns/${second}` : `/patterns/${second}/${third}`;
+    }
     if (segments.length === 4 && DESIGN_PATTERN_DOCS.has(fourth)) {
       return `/patterns/${second}/${third}`;
     }

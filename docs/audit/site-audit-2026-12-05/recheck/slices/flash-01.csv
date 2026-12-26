@@ -6,7 +6,7 @@ P1-FLASHCARDS-01-F12,closed,"apps/portal/src/lib/flashcard-index.ts:6-13 clamps 
 P1-FLASHCARDS-01-F02,closed,apps/portal/src/content/flashcards.ts:94-95 applies the explicit curriculum deck order; apps/portal/tests/site-flashcard-order.test.mjs:116-123 checks the loader and exported index order.,
 P1-FLASHCARDS-01-F05,open,flashcards/ai-coding-interview.md:12-14 still contains two Back: fields in Card 1; apps/portal/src/content/flashcards.ts:58-59 captures from the first Back: through the section end.,content
 P1-FLASHCARDS-01-F06,blocked-owner,flashcards/AGENTS.md:7 requires question-only Markdown decks and forbids answers in primary files; P2-FLASHCARDS-01.md Finding check explicitly leaves whether site answers may be added to Mukund.,
-P1-FLASHCARDS-01-F11,open,apps/portal/src/content/flashcards.ts:54-59 splits only on Card headings and captures through section end; flashcards/backtracking.md:37-40 shows a ## Core Patterns heading before the next card.,portal
+P1-FLASHCARDS-01-F11,closed,"apps/portal/src/content/flashcards.ts:61-72,106-115; apps/portal/tests/audit-fix-regressions.test.mjs:27-41",
 P1-FLASHCARDS-01-F13,closed,apps/portal/src/app/flashcards/[deck]/FlashcardViewer.tsx:293-311 now pairs the white/gray card faces with dark:bg-gray-900 and dark:bg-gray-800 respectively.,
 P1-FLASHCARDS-01-F07,blocked-owner,flashcards/AGENTS.md:7 requires question-only Markdown decks; P2-FLASHCARDS-01.md Finding check documents the unresolved choice between retaining/removing current templated answers.,
 P1-FLASHCARDS-01-F08,open,apps/portal/src/app/flashcards/FlashcardCatalog.tsx:95-105 renders title/category/card count/difficulty but not deck description; flashcards/README.md:18-19 documents distinct focus descriptions for the two AI decks.,portal

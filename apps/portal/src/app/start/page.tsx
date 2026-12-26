@@ -68,10 +68,10 @@ export default function StartPage() {
               { id: "04", title: "HLD Projects", desc: "Real-world systems: Chat apps, Ride-sharing, URL shorteners.", link: "/hld", color: "bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-300" },
               { id: "05", title: "Coding Patterns", desc: "Algorithm templates for interviews.", link: "/coding", color: "bg-orange-100 text-orange-800 dark:bg-orange-900/30 dark:text-orange-300" },
               { id: "06", title: "GenAI Systems", desc: "LLMs, RAG architectures, Vector DBs, and agentic workflows.", link: "/genai", color: "bg-rose-100 text-rose-800 dark:bg-rose-900/30 dark:text-rose-300" },
-              { id: "CS", title: "Case Studies", desc: "See how real systems apply the concepts in this curriculum.", link: "/case-studies", color: "bg-teal-100 text-teal-800 dark:bg-teal-900/30 dark:text-teal-300" },
-              { id: "Q", title: "Quizzes", desc: "Check your understanding with topic-focused assessments.", link: "/quizzes", color: "bg-violet-100 text-violet-800 dark:bg-violet-900/30 dark:text-violet-300" },
-              { id: "FC", title: "Flashcards", desc: "Review concepts with spaced-repetition decks.", link: "/flashcards", color: "bg-fuchsia-100 text-fuchsia-800 dark:bg-fuchsia-900/30 dark:text-fuchsia-300" },
-              { id: "IM", title: "Interview Mode", desc: "Practice structured design problems under interview conditions.", link: "/interview", color: "bg-indigo-100 text-indigo-800 dark:bg-indigo-900/30 dark:text-indigo-300" },
+              { id: "CS", title: "Case Studies", desc: "See how real systems apply the concepts in this curriculum.", link: "/case-studies", color: "bg-teal-100 text-teal-800 dark:bg-teal-900/30 dark:text-gray-100" },
+              { id: "Q", title: "Quizzes", desc: "Check your understanding with topic-focused assessments.", link: "/quizzes", color: "bg-violet-100 text-violet-800 dark:bg-violet-900/30 dark:text-gray-100" },
+              { id: "FC", title: "Flashcards", desc: "Review concepts with spaced-repetition decks.", link: "/flashcards", color: "bg-fuchsia-100 text-fuchsia-800 dark:bg-fuchsia-900/30 dark:text-gray-100" },
+              { id: "IM", title: "Interview Mode", desc: "Practice structured design problems under interview conditions.", link: "/interview", color: "bg-indigo-100 text-indigo-800 dark:bg-indigo-900/30 dark:text-gray-100" },
             ].map((item, idx) => (
               <div key={item.id} className={`relative flex flex-col items-center md:flex-row ${idx % 2 === 0 ? "md:flex-row-reverse" : ""}`}>
                 <div className="absolute left-1/2 flex h-8 w-8 -translate-x-1/2 items-center justify-center rounded-full border-4 border-white bg-gray-200 dark:border-gray-950 dark:bg-gray-800 hidden md:flex">

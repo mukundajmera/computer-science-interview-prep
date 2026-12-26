@@ -1,6 +1,6 @@
 id,status,evidence,fix_location
 P1-X06-F04,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /lld/payment-gateway-router/ h1_count=1; /hld/ecommerce-backend/ h1_count=1; /hld-concepts/kafka/ h1_count=1; /patterns/structural/composite/ h1_count=1,
-P1-X05-F02,open,"apps/portal/src/app/start/page.tsx:63-70 now includes 05/Coding, but still omits Case Studies from the listed curriculum map; line 124 retains STRONG-ANSWER. P2-X05:16 confirmed the omissions and internal label.",portal
+P1-X05-F02,closed,apps/portal/src/app/start/page.tsx:69-72; apps/portal/tests/audit-fix-regressions.test.mjs:10-18,
 P1-X05-F10,blocked-owner,"apps/portal/src/content/quizzes.ts:5-15 QuizEntry has no difficulty metadata; P2-X05:24 confirms all 41 quizzes are unbadged. Per §7, level labels on quiz pages require an owner decision.",
 P1-X06-F02,blocked-owner,"P2-X06:16 labels the one-unrendered-after-wait symptom CANNOT TELL; MermaidBlock.tsx:122-132 discovers diagrams for serial rendering, but the timing result cannot be settled from source alone. Needs browser/timed run.",
 P1-X05-F08,blocked-owner,P2-X05:22 confirmed 38 short reveal pages (historical). Refreshed page-metrics.json@e897009f5d2b8b03ad7fc6502b004e1b317d545c includes current /reveal routes and word counts; short-page expansion is an owner/editorial decision. Reveal page renders Markdown via apps/portal/src/app/reveal/solution/[type]/[slug]/page.tsx:24-30.,

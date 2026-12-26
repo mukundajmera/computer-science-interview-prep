@@ -6,8 +6,8 @@ P1-X04-F04,closed,apps/portal/src/app/lld/[project]/page.tsx:65-75 includes stro
 P1-X04-F05,closed,apps/portal/src/app/hld/[project]/page.tsx:67-90 includes depth docs and passes loadCodeBundle; apps/portal/src/content/code-files.ts:102-107 loads Java/Python source and tests.,
 P1-X04-F06,closed,apps/portal/src/app/genai/lld/[project]/page.tsx:67-87 renders rubric/pitfalls/follow-ups and passes loadCodeBundle; apps/portal/src/content/code-files.ts:102-107 loads Python files including tests.,
 P1-X04-F07,closed,apps/portal/src/app/genai/hld/[project]/page.tsx:136-159 renders rubric/pitfalls/follow-ups/comparison/strong-answer and passes loadCodeBundle.,
-P1-X04-F02,open,apps/portal/src/app/patterns/[category]/[pattern]/page.tsx:28-30 selects THEORY.md ahead of README.md and :59-65 renders only that selected markdown; the observer README-only diagram remains omitted.,portal
-P1-X03-F03,open,"apps/portal/src/content/route-manifest.ts:454-470 registers reveal routes only at full solution/quiz-answer depth; no intermediate /reveal or /reveal/solution parent routes are added, so breadcrumb intermediate links remain unavailable (Breadcrumb.tsx:25-35 links only route crumbs).",portal
+P1-X04-F02,closed,apps/portal/src/app/patterns/[category]/[pattern]/page.tsx:59-75; apps/portal/tests/audit-fix-regressions.test.mjs:21-25,
+P1-X03-F03,closed,apps/portal/src/lib/breadcrumbs.ts:42-47; apps/portal/tests/audit-fix-regressions.test.mjs:50-54,
 P1-X03-F01,closed,"apps/portal/src/app/layout.tsx:64-68 has the skip anchor; apps/portal/src/components/layout/AppShell.tsx:54 renders <main id=""main-content"" tabIndex={-1}> directly.",
 P1-X03-F07,open,apps/portal/src/app/patterns/[category]/page.tsx:35-40 renders the category header and content list only; it has no adjacent-category navigation.,portal
 P1-X03-F04,closed,apps/portal/src/app/quizzes/[quiz]/page.tsx:59-82 computes quiz neighbors and renders SiblingNav.,

@@ -61,8 +61,8 @@ export default async function StaticSolutionRevealPage({ params }: Props) {
         kind="solution"
         prev={nav.prev}
         next={nav.next}
-        backHref="/interview"
-        backLabel="All interview tracks"
+        backHref={`/interview/${problem.type}/${problem.slug}`}
+        backLabel="Back to the interview session"
       />
     </>
   );

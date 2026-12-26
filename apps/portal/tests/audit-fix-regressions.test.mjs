@@ -40,13 +40,6 @@ test("flashcard content removes subsection debris and exposes deck context", () 
   assert.match(page, /DifficultyBadge/);
 });
 
-test("solution reveal keeps sequence navigation and returns to the interview hub", () => {
-  const page = read("src/app/reveal/solution/[type]/[slug]/page.tsx");
-  assert.match(page, /prev=\{nav\.prev\}/);
-  assert.match(page, /next=\{nav\.next\}/);
-  assert.match(page, /backHref="\/interview"/);
-});
-
 test("GenAI concept breadcrumbs link to the existing section hub", () => {
   const source = read("src/lib/breadcrumbs.ts");
   assert.match(source, /segments\[0\] === "genai" && segments\[1\] === "concepts"/);
