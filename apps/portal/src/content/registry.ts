@@ -19,6 +19,7 @@ import {
   CODING_TOPIC_ORDER,
   LLD_PROJECT_ORDER,
   HLD_PROJECT_ORDER,
+  GENAI_HLD_ORDER,
 } from "./prereq-order";
 import { isDraftContent, type DraftFlag } from "./draft-detection";
 import {
@@ -81,6 +82,18 @@ export function listAllCodingPackPages(): CodingPackPage[] {
 function checkDoc(base: string, name: string): string | null {
   const p = `${base}/${name}`;
   return fileExists(p) ? filterAllowedPortalSourcePath(p) : null;
+}
+
+function conceptSupplementalDocs(concept: string, base: string): string[] {
+  const namesByConcept: Readonly<Record<string, readonly string[]>> = {
+    mlops: ["feature-store-architecture.md", "model-inference-serving.md"],
+    "network-protocol-evolution": ["COMPARISON.md", "PITFALLS.md", "FOLLOW-UPS.md"],
+    observability: ["distributed-tracing-opentelemetry.md"],
+    "nosql-databases": ["README.md"],
+  };
+  return (namesByConcept[concept] ?? [])
+    .map((name) => checkDoc(base, name))
+    .filter((doc): doc is string => doc !== null);
 }
 
 function isDeprecatedReadme(readmePath: string): boolean {
@@ -205,6 +218,7 @@ export function buildRegistry(): ContentRegistry {
       docs: {
         theory,
         interviewQA,
+        supplemental: conceptSupplementalDocs(concept, base),
       },
     });
   }
@@ -424,6 +438,12 @@ export function buildRegistry(): ContentRegistry {
     return rank;
   };
 
+  const genaiHldRank = (project: string) => {
+    const rank = GENAI_HLD_ORDER.indexOf(project);
+    if (rank < 0) throw new Error(`prereq-order: GenAI HLD project "${project}" is not in GENAI_HLD_ORDER`);
+    return rank;
+  };
+
   // Every list, sidebar and previous/next chain reads this order: easiest first.
   _cachedRegistry = {
     theory: orderByLevel(
@@ -454,7 +474,7 @@ export function buildRegistry(): ContentRegistry {
     // Audit-supplied prerequisite order overrides the level order here (prereq-order.ts).
     genaiConcepts: orderExplicit(genaiConcepts, folderOf, GENAI_CONCEPT_ORDER),
     genaiLLD: orderByLevel(genaiLLD),
-    genaiHLD: orderByLevel(genaiHLD),
+    genaiHLD: orderByLevel(genaiHLD, () => "", (item) => genaiHldRank(folderOf(item))),
     codingTopics: orderByLevel(
       codingTopics,
       () => "",
