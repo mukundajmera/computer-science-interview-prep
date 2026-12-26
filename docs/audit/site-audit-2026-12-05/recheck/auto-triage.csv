@@ -1,0 +1,1045 @@
+id,verdict,reason
+P1-GENAI-01-F35,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /genai/concepts/inference-serving/ raw_math/katex_present=0/True
+P1-GENAI-02-F02,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /genai/concepts/rope-positional-embedding/ raw_math/katex_present=0/True
+P1-CASESTUDIES-01-F06,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /case-studies/airbnb-search/ h1_count=1
+P1-CASESTUDIES-01-F09,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /case-studies/amazon-orders/ h1_count=1
+P1-CASESTUDIES-01-F14,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /case-studies/chatgpt-inference/ h1_count=1
+P1-CASESTUDIES-01-F21,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /case-studies/discord-messaging-storage/ h1_count=1
+P1-CASESTUDIES-01-F25,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /case-studies/github-copilot/ h1_count=1
+P1-CASESTUDIES-01-F27,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /case-studies/google-spanner-truetime/ h1_count=1
+P1-CASESTUDIES-02-F01,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /case-studies/instagram-feed/ h1_count=1; /case-studies/linkedin-feed/ h1_count=1; /case-studies/meta-memcache-tao/ h1_count=1; /case-studies/netflix-streaming/ h1_count=1; /case-studies/shopify-flash-sale/ h1_count=1; /case-studies/snowflake-data-warehouse/ h1_count=1; /case-studies/spotify-streaming/ h1_count=1; /case-studies/stripe-ledger-engine/ h1_count=1
+P1-CASESTUDIES-03-F01,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /case-studies/twitter-timeline/ h1_count=1; /case-studies/uber-realtime/ h1_count=1; /case-studies/whatsapp-messaging/ h1_count=1; /case-studies/youtube-video/ h1_count=1
+P1-CODING-01-F01,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /coding/ h1_count=1
+P1-CODING-02-F01,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /coding/08-dfs/ h1_count=1; /coding/09-bfs/ h1_count=1; /coding/10-backtracking/ h1_count=1; /coding/11-graphs/ h1_count=1; /coding/12-dynamic-programming/ h1_count=1; /coding/13-greedy/ h1_count=1; /coding/14-trie/ h1_count=1; /coding/15-prefix-sum/ h1_count=1
+P1-CODING-03-F01,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /coding/16-matrices/ h1_count=1; /coding/17-union-find/ h1_count=1; /coding/backtracking/ h1_count=1; /coding/bfs-dfs/ h1_count=1; /coding/binary-search/ h1_count=1; /coding/dynamic-programming/ h1_count=1; /coding/greedy/ h1_count=1
+P1-GENAI-01-F07,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /genai/concepts/agents-mcp-memory/ h1_count=1
+P1-GENAI-01-F12,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /genai/concepts/attention-variants-gqa-mqa/ h1_count=1
+P1-GENAI-01-F18,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /genai/concepts/dpo-preference-optimization/ h1_count=1
+P1-GENAI-01-F22,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /genai/concepts/fine-tuning-and-adaptation/ h1_count=1
+P1-GENAI-01-F28,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /genai/concepts/genai-design-patterns/ h1_count=1
+P1-GENAI-01-F34,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /genai/concepts/inference-serving/ h1_count=1
+P1-GENAI-01-F40,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /genai/concepts/llm-evaluation/ h1_count=1
+P1-GENAI-02-F01,unknown,page list unresolved or absent from page metrics
+P1-GENAI-03-F01,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /genai/concepts/safety-eval/ h1_count=1
+P1-GENAI-03-F02,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /genai/concepts/safety-governance/ h1_count=1
+P1-GENAI-03-F03,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /genai/concepts/streaming-kv-cache/ h1_count=1
+P1-GENAI-03-F04,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /genai/concepts/token-cost-latency/ h1_count=1
+P1-GENAI-03-F05,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /genai/concepts/vector-databases/ h1_count=1
+P1-GENAI-03-F06,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /genai/hld/agentic-workflow-orchestrator/ h1_count=1
+P1-GENAI-03-F07,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /genai/hld/ai-coding-copilot/ h1_count=1
+P1-GENAI-03-F08,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /genai/hld/ai-search-engine/ h1_count=1
+P1-GENAI-05-F01,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /genai/hld/multi-tenant-enterprise-rag/ h1_count=1
+P1-GENAI-06-F01,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /genai/lld/conversation-memory-store/ h1_count=1
+P1-GENAI-06-F02,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /genai/lld/embedding-service/ h1_count=1
+P1-GENAI-06-F03,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /genai/lld/evaluation-harness/ h1_count=1
+P1-GENAI-06-F04,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /genai/lld/llm-request-orchestrator/ h1_count=1
+P1-GENAI-06-F05,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /genai/lld/multi-agent-orchestrator/ h1_count=1
+P1-GENAI-06-F06,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /genai/lld/prompt-builder/ h1_count=1
+P1-GENAI-06-F07,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /genai/lld/retriever-ranker/ h1_count=1
+P1-GENAI-06-F08,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /genai/lld/safety-filter-policy-engine/ h1_count=1
+P1-GENAI-07-F01,unknown,page list unresolved or absent from page metrics
+P1-HLD-01-F01,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /hld/ad-click-aggregator/ h1_count=1
+P1-HLD-01-F02,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /hld/api-gateway/ h1_count=1
+P1-HLD-01-F03,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /hld/bot-detection-platform/ h1_count=1
+P1-HLD-01-F04,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /hld/bot-detection/ h1_count=1
+P1-HLD-01-F05,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /hld/brokerage-platform/ h1_count=1
+P1-HLD-01-F06,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /hld/chat-service/ h1_count=1
+P1-HLD-01-F07,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /hld/collaborative-doc-editor/ h1_count=1
+P1-HLD-03-F01,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /hld/distributed-object-storage/ h1_count=1
+P1-HLD-03-F02,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /hld/distributed-tracing-system/ h1_count=1
+P1-HLD-03-F03,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /hld/distributed-tracing/ h1_count=1
+P1-HLD-03-F04,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /hld/distributed-unique-id-snowflake/ h1_count=1
+P1-HLD-03-F05,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /hld/distributed-workflow-orchestrator/ h1_count=1
+P1-HLD-03-F06,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /hld/ecommerce-backend/ h1_count=1
+P1-HLD-03-F07,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /hld/file-storage/ h1_count=1
+P1-HLD-03-F08,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /hld/google-maps/ h1_count=1
+P1-HLD-04-F01,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /hld/job-scheduler/ h1_count=1
+P1-HLD-04-F02,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /hld/kafka-distributed-broker/ h1_count=1
+P1-HLD-04-F03,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /hld/key-value-store/ h1_count=1
+P1-HLD-04-F04,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /hld/live-comments/ h1_count=1
+P1-HLD-04-F05,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /hld/live-video-streaming-pipeline/ h1_count=1
+P1-HLD-04-F06,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /hld/metrics-monitoring/ h1_count=1
+P1-HLD-04-F07,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /hld/multi-region-active-active/ h1_count=1
+P1-HLD-04-F08,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /hld/nearby-friends/ h1_count=1
+P1-HLD-05-F01,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /hld/news-feed/ h1_count=1
+P1-HLD-07-F02,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /hld/typeahead-autocomplete/ h1_count=1
+P1-HLD-07-F03,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /hld/unique-id-generator/ h1_count=1
+P1-HLD-07-F04,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /hld/url-shortener/ h1_count=1
+P1-HLD-07-F05,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /hld/video-recommendations/ h1_count=1
+P1-HLD-07-F06,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /hld/video-streaming/ h1_count=1
+P1-HLD-07-F07,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /hld/web-crawler/ h1_count=1
+P1-HLDCONCEPTS-01-F03,unknown,page list unresolved or absent from page metrics
+P1-HLDCONCEPTS-01-F04,unknown,page list unresolved or absent from page metrics
+P1-HLDCONCEPTS-01-F05,unknown,page list unresolved or absent from page metrics
+P1-HLDCONCEPTS-01-F06,unknown,page list unresolved or absent from page metrics
+P1-HLDCONCEPTS-01-F07,unknown,page list unresolved or absent from page metrics
+P1-HLDCONCEPTS-01-F08,unknown,page list unresolved or absent from page metrics
+P1-HLDCONCEPTS-01-F09,unknown,page list unresolved or absent from page metrics
+P1-HLDCONCEPTS-02-F01,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /hld-concepts/consistent-hashing/ h1_count=1
+P1-HLDCONCEPTS-04-F01,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /hld-concepts/flink/ h1_count=1
+P1-HLDCONCEPTS-04-F02,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /hld-concepts/idempotency/ h1_count=1
+P1-HLDCONCEPTS-04-F03,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /hld-concepts/kafka/ h1_count=1
+P1-HLDCONCEPTS-04-F04,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /hld-concepts/large-blob-handling/ h1_count=1
+P1-HLDCONCEPTS-04-F05,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /hld-concepts/load-balancing/ h1_count=1
+P1-HLDCONCEPTS-04-F06,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /hld-concepts/logical-clocks-truetime/ h1_count=1
+P1-HLDCONCEPTS-04-F07,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /hld-concepts/long-running-tasks/ h1_count=1
+P1-HLDCONCEPTS-04-F08,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /hld-concepts/message-queue-evolution/ h1_count=1
+P1-HLDCONCEPTS-05-F01,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /hld-concepts/message-queues/ h1_count=1
+P1-HLDCONCEPTS-08-F01,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /hld-concepts/sql-fundamentals/ h1_count=1
+P1-HLDCONCEPTS-08-F02,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /hld-concepts/sql-vs-nosql/ h1_count=1
+P1-HLDCONCEPTS-08-F03,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /hld-concepts/storage-engine-internals/ h1_count=1
+P1-HLDCONCEPTS-08-F04,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /hld-concepts/stream-processing/ h1_count=1
+P1-HLDCONCEPTS-08-F05,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /hld-concepts/time-series-databases/ h1_count=1
+P1-HLDCONCEPTS-08-F06,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /hld-concepts/websockets/ h1_count=1
+P1-HLDCONCEPTS-08-F07,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /hld-concepts/workflow-orchestration/ h1_count=1
+P1-HLDCONCEPTS-08-F08,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /hld-concepts/write-scaling/ h1_count=1
+P1-HLDCONCEPTS-09-F01,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /hld-concepts/zookeeper/ h1_count=1
+P1-LLD-01-F04,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /lld/ad-click-aggregator/ h1_count=1
+P1-LLD-01-F07,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /lld/amazon-locker/ h1_count=1
+P1-LLD-01-F10,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /lld/api-gateway-middleware/ h1_count=1
+P1-LLD-01-F13,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /lld/api-gateway/ h1_count=1
+P1-LLD-01-F17,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /lld/atm-system/ h1_count=1
+P1-LLD-01-F20,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /lld/car-rental/ h1_count=1
+P1-LLD-01-F23,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /lld/chess-game/ h1_count=1
+P1-LLD-02-F01,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /lld/circuit-breaker-engine/ h1_count=1; /lld/circuit-breaker/ h1_count=1; /lld/connect-four/ h1_count=1; /lld/deck-of-cards/ h1_count=1; /lld/distributed-counter/ h1_count=1; /lld/dynamic-config-feature-flag/ h1_count=1; /lld/dynamic-config-service/ h1_count=1; /lld/elevator-system/ h1_count=1; /lld/connect-four/ h1_count=1
+P1-LLD-03-F01,unknown,page list unresolved or absent from page metrics
+P1-LLD-05-F01,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /lld/lru-cache/ h1_count=1
+P1-LLD-05-F02,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /lld/market-alert-engine/ h1_count=1
+P1-LLD-05-F03,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /lld/meeting-room-scheduler/ h1_count=1
+P1-LLD-05-F04,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /lld/message-queue/ h1_count=1
+P1-LLD-05-F05,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /lld/movie-ticket-booking/ h1_count=1
+P1-LLD-05-F06,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /lld/multi-policy-cache/ h1_count=1
+P1-LLD-05-F07,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /lld/notification-service/ h1_count=1
+P1-LLD-05-F08,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /lld/online-auction/ h1_count=1
+P1-LLD-07-F01,unknown,page list unresolved or absent from page metrics
+P1-LLD-08-F01,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /lld/tic-tac-toe/ h1_count=1
+P1-LLD-08-F02,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /lld/unix-vfs/ h1_count=1
+P1-LLD-08-F03,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /lld/vending-machine/ h1_count=1
+P1-LLD-08-F04,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /lld/web-crawler/ h1_count=1
+P1-LLD-08-F05,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /lld/webhook-dispatcher/ h1_count=1
+P1-LLD-08-F06,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /lld/youtube-top-k/ h1_count=1
+P1-PATTERNS-01-F02,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /patterns/behavioral/chain-of-responsibility/ h1_count=1; /patterns/behavioral/command/ h1_count=1; /patterns/behavioral/interpreter/ h1_count=1; /patterns/behavioral/iterator/ h1_count=1; /patterns/behavioral/mediator/ h1_count=1
+P1-PATTERNS-03-F02,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /patterns/structural/ h1_count=1
+P1-PATTERNS-04-F01,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /patterns/structural/facade/ h1_count=1
+P1-PATTERNS-04-F02,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /patterns/structural/flyweight/ h1_count=1
+P1-PATTERNS-04-F03,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /patterns/structural/proxy/ h1_count=1
+P1-RESOURCES-01-F01,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /resources/cheatsheets/complexity-reference/ h1_count=1; /resources/cheatsheets/genai-system-design-one-pager/ h1_count=1; /resources/cheatsheets/hld-components-map/ h1_count=1; /resources/cheatsheets/pattern-decision-tree/ h1_count=1
+P1-RESOURCES-02-F01,unknown,page list unresolved or absent from page metrics
+P1-RESOURCES-02-F02,unknown,page list unresolved or absent from page metrics
+P1-RESOURCES-03-F01,unknown,page list unresolved or absent from page metrics
+P1-RESOURCES-04-F01,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /resources/templates/behavioral-story-template/ h1_count=1; /resources/templates/ h1_count=1; /resources/study-plans/1-month-plan/ h1_count=1
+P1-RESOURCES-05-F01,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /resources/templates/hld-template/ h1_count=1
+P1-RESOURCES-06-F01,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /resources/templates/lld-template/ h1_count=1
+P1-THEORY-01-F01,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /theory/big-data-structures/README/ h1_count=1
+P1-THEORY-01-F02,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /theory/big-data-structures/merkle-tree/ h1_count=1
+P1-THEORY-01-F03,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /theory/big-data-structures/trie/ h1_count=1
+P1-THEORY-01-F04,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /theory/cheat-sheets/complexity-reference/ h1_count=1
+P1-THEORY-01-F05,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /theory/cheat-sheets/design-tradeoffs/ h1_count=1
+P1-THEORY-03-F01,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /theory/concurrency/lock-free-data-structures-and-aba/ h1_count=1
+P1-THEORY-03-F02,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /theory/concurrency/ring-buffers/ h1_count=1
+P1-THEORY-03-F03,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /theory/concurrency/synchronization-primitives-and-barriers/ h1_count=1
+P1-THEORY-03-F04,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /theory/data-structures/advanced-hash-tables/ h1_count=1
+P1-THEORY-03-F05,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /theory/data-structures/b-trees-and-b-plus-trees/ h1_count=1
+P1-THEORY-03-F06,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /theory/data-structures/big-data-structures/ h1_count=1
+P1-THEORY-03-F07,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /theory/data-structures/inverted-indexes-and-roaring-bitmaps/ h1_count=1
+P1-THEORY-04-F01,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /theory/data-structures/ring-buffers-and-gorilla-compression/ h1_count=1
+P1-THEORY-04-F02,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /theory/data-structures/spatial-and-multidimensional-indexing/ h1_count=1
+P1-THEORY-04-F03,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /theory/database-concepts/acid-properties/ h1_count=1
+P1-THEORY-04-F04,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /theory/database-concepts/aries-recovery-algorithm/ h1_count=1
+P1-THEORY-04-F05,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /theory/database-concepts/b-plus-tree-indexing-and-latch-crabbing/ h1_count=1
+P1-THEORY-04-F06,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /theory/database-concepts/change-data-capture/ h1_count=1
+P1-THEORY-04-F07,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /theory/database-concepts/columnar-storage/ h1_count=1
+P1-THEORY-04-F08,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /theory/database-concepts/ h1_count=1
+P1-THEORY-05-F01,unknown,page list unresolved or absent from page metrics
+P1-THEORY-06-F01,unknown,page list unresolved or absent from page metrics
+P1-THEORY-07-F01,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /theory/networking-basics/grpc/ h1_count=1
+P1-THEORY-08-F01,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /theory/networking-basics/http-https/ h1_count=1; /theory/networking-basics/networking-essentials/ h1_count=1; /theory/networking-basics/rest-api-design/ h1_count=1; /theory/networking-basics/tcp-udp-and-congestion-control/ h1_count=1
+P1-THEORY-08-F02,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /theory/oop-principles/ h1_count=1
+P1-THEORY-09-F01,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /theory/oop-principles/encapsulation-abstraction/ h1_count=1; /theory/oop-principles/solid-principles/ h1_count=1; /theory/security-and-auth/ h1_count=1
+P1-THEORY-10-F01,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /theory/system-design-fundamentals/back-of-envelope/ h1_count=1; /theory/system-design-fundamentals/byzantine-fault-tolerance/ h1_count=1; /theory/system-design-fundamentals/cap-theorem/ h1_count=1
+P1-THEORY-11-F01,unknown,page list unresolved or absent from page metrics
+P1-THEORY-12-F01,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /theory/system-design-fundamentals/system-design-interview-delivery-framework/ h1_count=1
+P1-X06-F04,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /lld/payment-gateway-router/ h1_count=1; /hld/ecommerce-backend/ h1_count=1; /hld-concepts/kafka/ h1_count=1; /patterns/structural/composite/ h1_count=1
+P1-CASESTUDIES-01-F05,unknown,theme requires judgment
+P1-CASESTUDIES-01-F15,unknown,theme requires judgment
+P1-CASESTUDIES-01-F17,unknown,page list unresolved or absent from page metrics
+P1-CASESTUDIES-01-F23,unknown,theme requires judgment
+P1-CASESTUDIES-01-F26,unknown,theme requires judgment
+P1-CASESTUDIES-01-F30,unknown,theme requires judgment
+P1-CASESTUDIES-01-F31,unknown,theme requires judgment
+P1-CASESTUDIES-02-F04,unknown,theme requires judgment
+P1-CASESTUDIES-02-F05,unknown,theme requires judgment
+P1-CASESTUDIES-02-F13,unknown,page list unresolved or absent from page metrics
+P1-CODING-01-F03,unknown,theme requires judgment
+P1-CODING-01-F04,unknown,theme requires judgment
+P1-CODING-01-F13,unknown,theme requires judgment
+P1-CODING-03-F03,unknown,theme requires judgment
+P1-CODING-03-F04,unknown,theme requires judgment
+P1-CODING-03-F05,unknown,theme requires judgment
+P1-CODING-03-F06,unknown,theme requires judgment
+P1-CODING-03-F07,unknown,theme requires judgment
+P1-CODING-03-F08,unknown,theme requires judgment
+P1-CODING-03-F09,unknown,theme requires judgment
+P1-CODING-03-F10,unknown,theme requires judgment
+P1-CODING-03-F11,unknown,theme requires judgment
+P1-CODING-03-F12,unknown,theme requires judgment
+P1-CODING-04-F05,unknown,theme requires judgment
+P1-CODING-04-F06,unknown,theme requires judgment
+P1-CODING-04-F07,unknown,theme requires judgment
+P1-CODING-04-F09,unknown,theme requires judgment
+P1-CODING-04-F10,unknown,theme requires judgment
+P1-CODING-04-F11,unknown,theme requires judgment
+P1-CODING-04-F12,unknown,theme requires judgment
+P1-GENAI-01-F09,unknown,theme requires judgment
+P1-GENAI-01-F15,unknown,theme requires judgment
+P1-GENAI-01-F26,unknown,theme requires judgment
+P1-GENAI-01-F31,unknown,theme requires judgment
+P1-GENAI-01-F38,unknown,theme requires judgment
+P1-GENAI-01-F43,unknown,theme requires judgment
+P1-GENAI-02-F08,unknown,theme requires judgment
+P1-GENAI-02-F09,unknown,theme requires judgment
+P1-GENAI-03-F14,unknown,theme requires judgment
+P1-GENAI-03-F15,unknown,theme requires judgment
+P1-GENAI-03-F16,unknown,theme requires judgment
+P1-GENAI-05-F03,unknown,theme requires judgment
+P1-HLD-02-F02,unknown,theme requires judgment
+P1-HLD-03-F09,unknown,theme requires judgment
+P1-HLDCONCEPTS-02-F02,unknown,theme requires judgment
+P1-HLDCONCEPTS-05-F03,unknown,theme requires judgment
+P1-HLDCONCEPTS-06-F02,unknown,theme requires judgment
+P1-HLDCONCEPTS-06-F03,unknown,theme requires judgment
+P1-HLDCONCEPTS-09-F02,unknown,theme requires judgment
+P1-INTERVIEW-08-F01,unknown,theme requires judgment
+P1-LLD-01-F05,unknown,theme requires judgment
+P1-LLD-01-F08,unknown,theme requires judgment
+P1-LLD-01-F11,unknown,theme requires judgment
+P1-LLD-01-F14,unknown,theme requires judgment
+P1-LLD-01-F18,unknown,theme requires judgment
+P1-LLD-01-F21,unknown,theme requires judgment
+P1-LLD-01-F24,unknown,theme requires judgment
+P1-LLD-02-F02,unknown,theme requires judgment
+P1-LLD-04-F01,unknown,page list unresolved or absent from page metrics
+P1-LLD-08-F07,unknown,theme requires judgment
+P1-PATTERNS-02-F11,unknown,theme requires judgment
+P1-PATTERNS-02-F12,unknown,theme requires judgment
+P1-RESOURCES-04-F03,unknown,theme requires judgment
+P1-REVEAL-08-F03,unknown,theme requires judgment
+P1-REVEAL-08-F04,unknown,theme requires judgment
+P1-REVEAL-08-F05,unknown,theme requires judgment
+P1-REVEAL-09-F02,unknown,theme requires judgment
+P1-REVEAL-09-F03,unknown,theme requires judgment
+P1-REVEAL-09-F04,unknown,theme requires judgment
+P1-REVEAL-09-F05,unknown,theme requires judgment
+P1-REVEAL-09-F06,unknown,theme requires judgment
+P1-REVEAL-09-F07,unknown,theme requires judgment
+P1-REVEAL-09-F08,unknown,theme requires judgment
+P1-REVEAL-09-F09,unknown,theme requires judgment
+P1-REVEAL-09-F10,unknown,theme requires judgment
+P1-REVEAL-09-F11,unknown,theme requires judgment
+P1-REVEAL-10-F03,unknown,page list unresolved or absent from page metrics
+P1-REVEAL-10-F04,unknown,page list unresolved or absent from page metrics
+P1-REVEAL-11-F01,unknown,page list unresolved or absent from page metrics
+P1-REVEAL-12-F01,unknown,page list unresolved or absent from page metrics
+P1-REVEAL-12-F02,unknown,page list unresolved or absent from page metrics
+P1-REVEAL-13-F01,unknown,theme requires judgment
+P1-REVEAL-13-F02,unknown,theme requires judgment
+P1-X03-F02,unknown,theme requires judgment
+P1-X04-F01,unknown,page list unresolved or absent from page metrics
+P1-X04-F03,unknown,page list unresolved or absent from page metrics
+P1-X04-F04,unknown,page list unresolved or absent from page metrics
+P1-X04-F05,unknown,page list unresolved or absent from page metrics
+P1-X04-F06,unknown,page list unresolved or absent from page metrics
+P1-X04-F07,unknown,page list unresolved or absent from page metrics
+P1-X05-F02,unknown,theme requires judgment
+P1-CASESTUDIES-01-F03,unknown,theme requires judgment
+P1-CASESTUDIES-01-F18,unknown,page list unresolved or absent from page metrics
+P1-CORE-01-F02,unknown,theme requires judgment
+P1-CORE-01-F11,unknown,theme requires judgment
+P1-CORE-01-F14,unknown,theme requires judgment
+P1-FLASHCARDS-01-F01,unknown,theme requires judgment
+P1-FLASHCARDS-01-F09,unknown,theme requires judgment
+P1-FLASHCARDS-02-F07,unknown,theme requires judgment
+P1-FLASHCARDS-02-F10,unknown,theme requires judgment
+P1-FLASHCARDS-03-F07,unknown,theme requires judgment
+P1-GENAI-01-F03,unknown,theme requires judgment
+P1-GENAI-01-F16,unknown,theme requires judgment
+P1-GENAI-01-F32,unknown,theme requires judgment
+P1-GENAI-01-F44,unknown,theme requires judgment
+P1-GENAI-02-F11,unknown,page list unresolved or absent from page metrics
+P1-GENAI-03-F17,unknown,theme requires judgment
+P1-GENAI-04-F11,unknown,theme requires judgment
+P1-GENAI-04-F17,unknown,theme requires judgment
+P1-GENAI-04-F18,unknown,theme requires judgment
+P1-GENAI-07-F03,unknown,theme requires judgment
+P1-HLD-01-F10,unknown,theme requires judgment
+P1-HLD-01-F11,unknown,theme requires judgment
+P1-HLD-01-F12,unknown,theme requires judgment
+P1-HLD-02-F03,unknown,theme requires judgment
+P1-HLD-02-F04,unknown,theme requires judgment
+P1-HLD-02-F05,unknown,theme requires judgment
+P1-HLD-02-F06,unknown,theme requires judgment
+P1-HLD-02-F07,unknown,theme requires judgment
+P1-HLD-05-F04,unknown,theme requires judgment
+P1-HLD-05-F05,unknown,theme requires judgment
+P1-HLD-05-F06,unknown,theme requires judgment
+P1-HLD-05-F07,unknown,theme requires judgment
+P1-HLD-06-F11,unknown,theme requires judgment
+P1-HLD-06-F12,unknown,theme requires judgment
+P1-HLD-06-F13,unknown,theme requires judgment
+P1-HLD-06-F14,unknown,theme requires judgment
+P1-HLD-06-F15,unknown,theme requires judgment
+P1-HLD-06-F16,unknown,theme requires judgment
+P1-HLD-07-F01,unknown,page list unresolved or absent from page metrics
+P1-HLD-07-F08,unknown,theme requires judgment
+P1-HLD-07-F09,unknown,theme requires judgment
+P1-HLD-07-F11,unknown,theme requires judgment
+P1-HLD-07-F12,unknown,page list unresolved or absent from page metrics
+P1-HLDCONCEPTS-01-F02,unknown,theme requires judgment
+P1-HLDCONCEPTS-01-F12,unknown,theme requires judgment
+P1-HLDCONCEPTS-01-F13,unknown,theme requires judgment
+P1-HLDCONCEPTS-01-F15,unknown,theme requires judgment
+P1-HLDCONCEPTS-03-F07,unknown,theme requires judgment
+P1-HLDCONCEPTS-03-F08,unknown,theme requires judgment
+P1-HLDCONCEPTS-03-F09,unknown,theme requires judgment
+P1-HLDCONCEPTS-03-F10,unknown,theme requires judgment
+P1-HLDCONCEPTS-03-F11,unknown,theme requires judgment
+P1-HLDCONCEPTS-03-F12,unknown,theme requires judgment
+P1-HLDCONCEPTS-03-F13,unknown,theme requires judgment
+P1-HLDCONCEPTS-07-F09,unknown,theme requires judgment
+P1-HLDCONCEPTS-07-F10,unknown,theme requires judgment
+P1-HLDCONCEPTS-07-F11,unknown,theme requires judgment
+P1-INTERVIEW-01-F03,unknown,theme requires judgment
+P1-INTERVIEW-01-F05,unknown,theme requires judgment
+P1-INTERVIEW-02-F01,unknown,page list unresolved or absent from page metrics
+P1-INTERVIEW-03-F02,unknown,page list unresolved or absent from page metrics
+P1-INTERVIEW-04-F01,unknown,page list unresolved or absent from page metrics
+P1-INTERVIEW-05-F01,unknown,theme requires judgment
+P1-INTERVIEW-05-F02,unknown,theme requires judgment
+P1-INTERVIEW-05-F03,unknown,theme requires judgment
+P1-INTERVIEW-05-F04,unknown,theme requires judgment
+P1-INTERVIEW-05-F05,unknown,theme requires judgment
+P1-INTERVIEW-05-F06,unknown,theme requires judgment
+P1-INTERVIEW-05-F07,unknown,theme requires judgment
+P1-INTERVIEW-05-F08,unknown,theme requires judgment
+P1-INTERVIEW-05-F09,unknown,theme requires judgment
+P1-INTERVIEW-05-F10,unknown,theme requires judgment
+P1-INTERVIEW-05-F11,unknown,theme requires judgment
+P1-INTERVIEW-05-F12,unknown,theme requires judgment
+P1-INTERVIEW-05-F13,unknown,theme requires judgment
+P1-INTERVIEW-05-F14,unknown,theme requires judgment
+P1-INTERVIEW-06-F03,unknown,page list unresolved or absent from page metrics
+P1-INTERVIEW-07-F02,unknown,page list unresolved or absent from page metrics
+P1-INTERVIEW-08-F02,unknown,page list unresolved or absent from page metrics
+P1-LLD-01-F15,unknown,theme requires judgment
+P1-LLD-02-F03,unknown,theme requires judgment
+P1-LLD-02-F04,unknown,theme requires judgment
+P1-LLD-05-F09,unknown,theme requires judgment
+P1-LLD-05-F10,unknown,theme requires judgment
+P1-LLD-05-F15,unknown,theme requires judgment
+P1-LLD-06-F03,unknown,theme requires judgment
+P1-LLD-07-F03,unknown,page list unresolved or absent from page metrics
+P1-LLD-08-F08,unknown,theme requires judgment
+P1-LLD-08-F09,unknown,theme requires judgment
+P1-PATTERNS-02-F10,unknown,theme requires judgment
+P1-QUIZZES-01-F03,unknown,theme requires judgment
+P1-QUIZZES-02-F01,unknown,page list unresolved or absent from page metrics
+P1-QUIZZES-02-F05,unknown,theme requires judgment
+P1-QUIZZES-03-F02,unknown,page list unresolved or absent from page metrics
+P1-QUIZZES-04-F02,unknown,page list unresolved or absent from page metrics
+P1-QUIZZES-05-F01,unknown,theme requires judgment
+P1-RESOURCES-01-F02,unknown,page list unresolved or absent from page metrics
+P1-RESOURCES-03-F03,unknown,page list unresolved or absent from page metrics
+P1-RESOURCES-06-F02,unknown,page list unresolved or absent from page metrics
+P1-REVEAL-01-F01,unknown,page list unresolved or absent from page metrics
+P1-REVEAL-02-F01,unknown,page list unresolved or absent from page metrics
+P1-REVEAL-03-F02,unknown,page list unresolved or absent from page metrics
+P1-REVEAL-04-F02,unknown,page list unresolved or absent from page metrics
+P1-REVEAL-06-F03,unknown,theme requires judgment
+P1-REVEAL-07-F02,unknown,theme requires judgment
+P1-REVEAL-10-F05,unknown,page list unresolved or absent from page metrics
+P1-REVEAL-11-F03,unknown,page list unresolved or absent from page metrics
+P1-REVEAL-12-F03,unknown,page list unresolved or absent from page metrics
+P1-THEORY-01-F06,unknown,theme requires judgment
+P1-THEORY-01-F07,unknown,theme requires judgment
+P1-THEORY-01-F08,unknown,theme requires judgment
+P1-THEORY-01-F09,unknown,theme requires judgment
+P1-THEORY-01-F10,unknown,theme requires judgment
+P1-THEORY-01-F11,unknown,theme requires judgment
+P1-THEORY-01-F12,unknown,theme requires judgment
+P1-THEORY-02-F09,unknown,theme requires judgment
+P1-THEORY-02-F10,unknown,theme requires judgment
+P1-THEORY-02-F11,unknown,theme requires judgment
+P1-THEORY-02-F12,unknown,theme requires judgment
+P1-THEORY-02-F13,unknown,theme requires judgment
+P1-THEORY-02-F14,unknown,theme requires judgment
+P1-THEORY-03-F08,unknown,page list unresolved or absent from page metrics
+P1-THEORY-03-F09,unknown,theme requires judgment
+P1-THEORY-04-F09,unknown,theme requires judgment
+P1-THEORY-04-F10,unknown,theme requires judgment
+P1-THEORY-04-F11,unknown,theme requires judgment
+P1-THEORY-04-F12,unknown,theme requires judgment
+P1-THEORY-04-F13,unknown,theme requires judgment
+P1-THEORY-04-F14,unknown,theme requires judgment
+P1-THEORY-05-F03,unknown,theme requires judgment
+P1-THEORY-06-F03,unknown,theme requires judgment
+P1-THEORY-06-F04,unknown,theme requires judgment
+P1-THEORY-06-F05,unknown,theme requires judgment
+P1-THEORY-06-F06,unknown,theme requires judgment
+P1-THEORY-06-F07,unknown,theme requires judgment
+P1-THEORY-06-F08,unknown,theme requires judgment
+P1-THEORY-06-F09,unknown,theme requires judgment
+P1-THEORY-07-F04,unknown,theme requires judgment
+P1-THEORY-07-F05,unknown,theme requires judgment
+P1-THEORY-07-F06,unknown,theme requires judgment
+P1-THEORY-07-F07,unknown,theme requires judgment
+P1-THEORY-07-F08,unknown,theme requires judgment
+P1-THEORY-07-F09,unknown,theme requires judgment
+P1-THEORY-09-F03,unknown,theme requires judgment
+P1-THEORY-09-F04,unknown,theme requires judgment
+P1-THEORY-09-F05,unknown,theme requires judgment
+P1-THEORY-09-F06,unknown,theme requires judgment
+P1-THEORY-09-F07,unknown,theme requires judgment
+P1-THEORY-10-F06,unknown,theme requires judgment
+P1-THEORY-10-F07,unknown,theme requires judgment
+P1-THEORY-11-F02,unknown,theme requires judgment
+P1-THEORY-11-F03,unknown,theme requires judgment
+P1-THEORY-11-F04,unknown,theme requires judgment
+P1-THEORY-11-F05,unknown,theme requires judgment
+P1-THEORY-11-F06,unknown,theme requires judgment
+P1-THEORY-11-F07,unknown,theme requires judgment
+P1-THEORY-11-F08,unknown,theme requires judgment
+P1-THEORY-11-F09,unknown,theme requires judgment
+P1-THEORY-11-F10,unknown,theme requires judgment
+P1-THEORY-12-F02,unknown,theme requires judgment
+P1-X01-F01,unknown,theme requires judgment
+P1-X01-F05,unknown,page list unresolved or absent from page metrics
+P1-X05-F10,unknown,theme requires judgment
+P1-X07-F06,unknown,theme requires judgment
+P1-X07-F08,unknown,theme requires judgment
+P1-X07-F10,unknown,theme requires judgment
+P1-X07-F11,unknown,theme requires judgment
+P1-CASESTUDIES-01-F11,unknown,theme requires judgment
+P1-CASESTUDIES-02-F07,unknown,theme requires judgment
+P1-CASESTUDIES-02-F08,unknown,theme requires judgment
+P1-CASESTUDIES-02-F09,unknown,theme requires judgment
+P1-CASESTUDIES-03-F04,unknown,theme requires judgment
+P1-CASESTUDIES-03-F06,unknown,theme requires judgment
+P1-CASESTUDIES-03-F09,unknown,theme requires judgment
+P1-HLDCONCEPTS-03-F02,unknown,theme requires judgment
+P1-THEORY-03-F10,unknown,theme requires judgment
+P1-X02-F02,unknown,theme requires judgment
+P1-X02-F03,unknown,theme requires judgment
+P1-X02-F05,unknown,theme requires judgment
+P1-X02-F07,unknown,theme requires judgment
+P1-X02-F08,unknown,theme requires judgment
+P1-X02-F10,unknown,theme requires judgment
+P1-X02-F12,unknown,theme requires judgment
+P1-X02-F13,unknown,theme requires judgment
+P1-CASESTUDIES-01-F28,unknown,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /case-studies/google-spanner-truetime/ raw_math/katex_present=2/True
+P1-CODING-01-F08,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /coding/01-two-pointers/ raw_math/katex_present=0/True
+P1-CODING-02-F02,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /coding/09-bfs/ raw_math/katex_present=0/True
+P1-CODING-02-F03,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /coding/12-dynamic-programming/ raw_math/katex_present=0/True
+P1-CODING-02-F04,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /coding/13-greedy/ raw_math/katex_present=0/True
+P1-CODING-04-F08,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /coding/union-find/ raw_math/katex_present=0/False
+P1-GENAI-01-F13,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /genai/concepts/attention-variants-gqa-mqa/ raw_math/katex_present=0/True
+P1-GENAI-01-F19,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /genai/concepts/dpo-preference-optimization/ raw_math/katex_present=0/True
+P1-GENAI-02-F03,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /genai/concepts/model-adaptation-lora/ raw_math/katex_present=0/True
+P1-QUIZZES-02-F04,unknown,theme requires judgment
+P1-QUIZZES-03-F01,unknown,theme requires judgment
+P1-THEORY-06-F02,unknown,theme requires judgment
+P1-THEORY-07-F02,unknown,theme requires judgment
+P1-X04-F02,unknown,theme requires judgment
+P1-X06-F02,unknown,theme requires judgment
+P1-CASESTUDIES-01-F16,unknown,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /case-studies/chatgpt-inference/ has_prev/has_next=False/False
+P1-CASESTUDIES-01-F19,unknown,page list unresolved or absent from page metrics
+P1-CASESTUDIES-01-F20,unknown,page list unresolved or absent from page metrics
+P1-CASESTUDIES-01-F24,unknown,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /case-studies/discord-messaging-storage/ has_prev/has_next=False/False
+P1-CORE-01-F17,unknown,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /progress/ has_prev/has_next=False/False
+P1-FLASHCARDS-01-F10,unknown,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /flashcards/ai-coding-interview/ has_prev/has_next=False/False; /flashcards/ai-coding-interviews/ has_prev/has_next=False/False; /flashcards/applied-ml-system-design/ has_prev/has_next=False/False; /flashcards/backtracking/ has_prev/has_next=False/False; /flashcards/behavioral-interviews/ has_prev/has_next=False/False
+P1-FLASHCARDS-01-F12,unknown,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /flashcards/ai-coding-interview/ has_prev/has_next=False/False; /flashcards/ai-coding-interviews/ has_prev/has_next=False/False; /flashcards/applied-ml-system-design/ has_prev/has_next=False/False; /flashcards/backtracking/ has_prev/has_next=False/False; /flashcards/behavioral-interviews/ has_prev/has_next=False/False
+P1-FLASHCARDS-02-F02,unknown,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /flashcards/distributed-storage-consensus/ has_prev/has_next=False/False; /flashcards/distributed-systems-core/ has_prev/has_next=False/False; /flashcards/dynamic-programming/ has_prev/has_next=False/False; /flashcards/genai-inference-serving/ has_prev/has_next=False/False
+P1-FLASHCARDS-02-F03,unknown,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /flashcards/genai-system-design/ has_prev/has_next=False/False
+P1-FLASHCARDS-03-F10,unknown,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /flashcards/infra-technologies/ has_prev/has_next=False/False; /flashcards/lld-concepts/ has_prev/has_next=False/False; /flashcards/lld-projects/ has_prev/has_next=False/False; /flashcards/networking-and-protocols/ has_prev/has_next=False/False; /flashcards/salary-negotiation/ has_prev/has_next=False/False; /flashcards/sliding-window/ has_prev/has_next=False/False
+P1-FLASHCARDS-03-F11,unknown,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /flashcards/infra-technologies/ has_prev/has_next=False/False; /flashcards/lld-concepts/ has_prev/has_next=False/False; /flashcards/lld-projects/ has_prev/has_next=False/False; /flashcards/networking-and-protocols/ has_prev/has_next=False/False; /flashcards/salary-negotiation/ has_prev/has_next=False/False; /flashcards/sliding-window/ has_prev/has_next=False/False
+P1-GENAI-03-F11,unknown,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /genai/concepts/streaming-kv-cache/ has_prev/has_next=False/False
+P1-GENAI-04-F10,unknown,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /genai/hld/fine-tuning-pipeline/ has_prev/has_next=False/False
+P1-GENAI-04-F12,unknown,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /genai/hld/llm-eval-benchmark-platform/ has_prev/has_next=False/False
+P1-GENAI-04-F14,unknown,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /genai/hld/llm-inference-serving-engine/ has_prev/has_next=False/False
+P1-GENAI-04-F15,unknown,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /genai/hld/llm-safety-eval-platform/ has_prev/has_next=False/False
+P1-GENAI-04-F16,unknown,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /genai/hld/multi-tenant-chat-assistant/ has_prev/has_next=False/False
+P1-HLDCONCEPTS-04-F11,unknown,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /hld-concepts/kafka/ has_prev/has_next=False/False
+P1-HLDCONCEPTS-04-F12,unknown,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /hld-concepts/large-blob-handling/ has_prev/has_next=False/False
+P1-HLDCONCEPTS-04-F13,unknown,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /hld-concepts/load-balancing/ has_prev/has_next=False/False
+P1-HLDCONCEPTS-04-F15,unknown,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /hld-concepts/long-running-tasks/ has_prev/has_next=False/False
+P1-HLDCONCEPTS-04-F16,unknown,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /hld-concepts/message-queue-evolution/ has_prev/has_next=False/False
+P1-HLDCONCEPTS-07-F03,unknown,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /hld-concepts/real-time-updates/ has_prev/has_next=False/False
+P1-HLDCONCEPTS-07-F06,unknown,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /hld-concepts/search-systems/ has_prev/has_next=False/False
+P1-HLDCONCEPTS-07-F07,unknown,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /hld-concepts/service-discovery/ has_prev/has_next=False/False
+P1-INTERVIEW-01-F04,unknown,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /interview/behavioral/behavioral-big-three/ has_prev/has_next=False/False; /interview/behavioral/behavioral-leadership-deep-dive/ has_prev/has_next=False/False; /interview/behavioral/behavioral-special-rounds/ has_prev/has_next=False/False; /interview/coding/backtracking-pack/ has_prev/has_next=False/False
+P1-INTERVIEW-02-F02,unknown,page list unresolved or absent from page metrics
+P1-INTERVIEW-03-F04,unknown,page list unresolved or absent from page metrics
+P1-INTERVIEW-04-F02,unknown,page list unresolved or absent from page metrics
+P1-INTERVIEW-05-F29,unknown,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /interview/lld/car-rental/ has_prev/has_next=False/False
+P1-INTERVIEW-05-F30,unknown,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /interview/lld/chess-game/ has_prev/has_next=False/False
+P1-INTERVIEW-05-F31,unknown,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /interview/lld/connect-four/ has_prev/has_next=False/False
+P1-INTERVIEW-05-F32,unknown,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /interview/lld/deck-of-cards/ has_prev/has_next=False/False
+P1-INTERVIEW-05-F33,unknown,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /interview/lld/distributed-counter/ has_prev/has_next=False/False
+P1-INTERVIEW-05-F34,unknown,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /interview/lld/dynamic-config-service/ has_prev/has_next=False/False
+P1-INTERVIEW-05-F35,unknown,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /interview/lld/elevator-system/ has_prev/has_next=False/False
+P1-INTERVIEW-05-F36,unknown,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /interview/lld/file-system/ has_prev/has_next=False/False
+P1-INTERVIEW-05-F37,unknown,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /interview/lld/finite-state-machine/ has_prev/has_next=False/False
+P1-INTERVIEW-05-F38,unknown,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /interview/lld/food-delivery-platform/ has_prev/has_next=False/False
+P1-INTERVIEW-05-F39,unknown,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /interview/lld/hotel-management-system/ has_prev/has_next=False/False
+P1-INTERVIEW-05-F40,unknown,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /interview/lld/hotel-reservation/ has_prev/has_next=False/False
+P1-INTERVIEW-05-F41,unknown,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /interview/lld/instagram-core/ has_prev/has_next=False/False
+P1-INTERVIEW-05-F42,unknown,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /interview/lld/inventory-management/ has_prev/has_next=False/False
+P1-INTERVIEW-06-F02,unknown,page list unresolved or absent from page metrics
+P1-INTERVIEW-07-F04,unknown,page list unresolved or absent from page metrics
+P1-LLD-01-F26,unknown,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /lld/chess-game/ has_prev/has_next=False/False
+P1-QUIZZES-02-F02,unknown,page list unresolved or absent from page metrics
+P1-QUIZZES-03-F04,unknown,page list unresolved or absent from page metrics
+P1-QUIZZES-04-F04,unknown,page list unresolved or absent from page metrics
+P1-QUIZZES-05-F03,unknown,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /quizzes/two-pointers/ has_prev/has_next=False/False
+P1-QUIZZES-05-F05,unknown,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /quizzes/union-find/ has_prev/has_next=False/False
+P1-RESOURCES-01-F04,unknown,page list unresolved or absent from page metrics
+P1-RESOURCES-02-F05,unknown,page list unresolved or absent from page metrics
+P1-RESOURCES-03-F05,unknown,page list unresolved or absent from page metrics
+P1-RESOURCES-04-F07,unknown,page list unresolved or absent from page metrics
+P1-RESOURCES-05-F05,unknown,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /resources/templates/coding-pattern-pack-template/ has_prev/has_next=False/False
+P1-RESOURCES-05-F06,unknown,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /resources/templates/curriculum-evidence-contract/ has_prev/has_next=False/False
+P1-RESOURCES-05-F07,unknown,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /resources/templates/distributed-systems-architecture-rubric/ has_prev/has_next=False/False
+P1-RESOURCES-05-F08,unknown,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /resources/templates/genai-concept-template/ has_prev/has_next=False/False
+P1-RESOURCES-05-F09,unknown,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /resources/templates/genai-hld-project-template/ has_prev/has_next=False/False
+P1-RESOURCES-05-F10,unknown,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /resources/templates/genai-lld-project-template/ has_prev/has_next=False/False
+P1-RESOURCES-05-F11,unknown,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /resources/templates/hld-concept-template/ has_prev/has_next=False/False
+P1-RESOURCES-05-F12,unknown,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /resources/templates/hld-project-pack-template/ has_prev/has_next=False/False
+P1-RESOURCES-05-F13,unknown,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /resources/templates/hld-template/ has_prev/has_next=False/False
+P1-RESOURCES-05-F14,unknown,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /resources/templates/lld-project-pack-template/ has_prev/has_next=False/False
+P1-RESOURCES-06-F04,unknown,page list unresolved or absent from page metrics
+P1-REVEAL-01-F02,unknown,page list unresolved or absent from page metrics
+P1-REVEAL-02-F02,unknown,page list unresolved or absent from page metrics
+P1-REVEAL-03-F03,unknown,page list unresolved or absent from page metrics
+P1-REVEAL-04-F03,unknown,page list unresolved or absent from page metrics
+P1-REVEAL-05-F07,unknown,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /reveal/solution/coding/greedy-pack/ has_prev/has_next=False/False
+P1-REVEAL-05-F08,unknown,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /reveal/solution/coding/heap-priority-queue-pack/ has_prev/has_next=False/False
+P1-REVEAL-05-F09,unknown,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /reveal/solution/coding/sliding-window-pack/ has_prev/has_next=False/False
+P1-REVEAL-05-F10,unknown,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /reveal/solution/coding/trie-pack/ has_prev/has_next=False/False
+P1-REVEAL-05-F11,unknown,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /reveal/solution/coding/two-pointers-pack/ has_prev/has_next=False/False
+P1-REVEAL-05-F12,unknown,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /reveal/solution/coding/union-find-pack/ has_prev/has_next=False/False
+P1-REVEAL-05-F13,unknown,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /reveal/solution/genai-hld/agentic-workflow-orchestrator/ has_prev/has_next=False/False
+P1-REVEAL-05-F14,unknown,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /reveal/solution/genai-hld/ai-coding-copilot/ has_prev/has_next=False/False
+P1-REVEAL-05-F15,unknown,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /reveal/solution/genai-hld/ai-search-engine/ has_prev/has_next=False/False
+P1-REVEAL-05-F16,unknown,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /reveal/solution/genai-hld/document-qa-rag/ has_prev/has_next=False/False
+P1-REVEAL-05-F17,unknown,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /reveal/solution/genai-hld/fine-tuning-pipeline/ has_prev/has_next=False/False
+P1-REVEAL-05-F18,unknown,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /reveal/solution/genai-hld/inference-serving-platform/ has_prev/has_next=False/False
+P1-REVEAL-06-F02,unknown,page list unresolved or absent from page metrics
+P1-REVEAL-07-F03,unknown,page list unresolved or absent from page metrics
+P1-REVEAL-08-F06,unknown,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /reveal/solution/hld/realtime-metrics-platform/ has_prev/has_next=False/False
+P1-REVEAL-08-F07,unknown,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /reveal/solution/hld/ride-sharing/ has_prev/has_next=False/False
+P1-REVEAL-08-F08,unknown,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /reveal/solution/hld/scaling-patterns/ has_prev/has_next=False/False
+P1-REVEAL-08-F09,unknown,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /reveal/solution/hld/social-post-search/ has_prev/has_next=False/False
+P1-REVEAL-08-F10,unknown,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /reveal/solution/hld/ticketing-platform/ has_prev/has_next=False/False
+P1-REVEAL-08-F11,unknown,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /reveal/solution/hld/url-shortener/ has_prev/has_next=False/False
+P1-REVEAL-08-F12,unknown,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /reveal/solution/hld/video-recommendations/ has_prev/has_next=False/False
+P1-REVEAL-08-F13,unknown,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /reveal/solution/hld/video-streaming/ has_prev/has_next=False/False
+P1-REVEAL-08-F14,unknown,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /reveal/solution/hld/web-crawler/ has_prev/has_next=False/False
+P1-REVEAL-08-F15,unknown,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /reveal/solution/lld/ad-click-aggregator/ has_prev/has_next=False/False
+P1-REVEAL-08-F16,unknown,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /reveal/solution/lld/amazon-locker/ has_prev/has_next=False/False
+P1-REVEAL-08-F17,unknown,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /reveal/solution/lld/atm-system/ has_prev/has_next=False/False
+P1-REVEAL-09-F13,unknown,page list unresolved or absent from page metrics
+P1-REVEAL-10-F01,unknown,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /reveal/solution/lld/instagram-core/ has_prev/has_next=False/False
+P1-REVEAL-10-F07,unknown,page list unresolved or absent from page metrics
+P1-REVEAL-11-F05,unknown,page list unresolved or absent from page metrics
+P1-REVEAL-12-F05,unknown,page list unresolved or absent from page metrics
+P1-REVEAL-13-F04,unknown,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /reveal/solution/lld/youtube-top-k/ has_prev/has_next=False/False
+P1-THEORY-03-F12,unknown,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /theory/concurrency/synchronization-primitives-and-barriers/ has_prev/has_next=False/False
+P1-X03-F03,unknown,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /reveal/solution/lld/live-comments/ has_prev/has_next=False/False; /genai/concepts/agents-mcp-memory/ has_prev/has_next=False/False
+P1-X05-F08,unknown,page list unresolved or absent from page metrics
+P1-CASESTUDIES-01-F04,unknown,theme requires judgment
+P1-CASESTUDIES-01-F08,unknown,theme requires judgment
+P1-CASESTUDIES-01-F12,unknown,theme requires judgment
+P1-CASESTUDIES-03-F12,unknown,page list unresolved or absent from page metrics
+P1-CODING-01-F06,unknown,theme requires judgment
+P1-CODING-02-F13,unknown,theme requires judgment
+P1-CODING-02-F14,unknown,theme requires judgment
+P1-CODING-02-F15,unknown,theme requires judgment
+P1-CODING-03-F13,unknown,theme requires judgment
+P1-CODING-03-F15,unknown,theme requires judgment
+P1-CODING-03-F16,unknown,theme requires judgment
+P1-CODING-03-F17,unknown,theme requires judgment
+P1-CODING-03-F18,unknown,theme requires judgment
+P1-CODING-03-F19,unknown,theme requires judgment
+P1-CODING-03-F20,unknown,theme requires judgment
+P1-CODING-03-F21,unknown,theme requires judgment
+P1-CODING-03-F22,unknown,theme requires judgment
+P1-CODING-04-F13,unknown,theme requires judgment
+P1-CODING-04-F14,unknown,theme requires judgment
+P1-CODING-04-F15,unknown,theme requires judgment
+P1-CODING-04-F16,unknown,theme requires judgment
+P1-CODING-04-F17,unknown,theme requires judgment
+P1-FLASHCARDS-01-F02,unknown,theme requires judgment
+P1-FLASHCARDS-02-F08,unknown,theme requires judgment
+P1-FLASHCARDS-02-F09,unknown,theme requires judgment
+P1-FLASHCARDS-03-F08,unknown,theme requires judgment
+P1-GENAI-01-F04,unknown,theme requires judgment
+P1-GENAI-01-F10,unknown,theme requires judgment
+P1-GENAI-01-F17,unknown,theme requires judgment
+P1-GENAI-01-F21,unknown,theme requires judgment
+P1-GENAI-01-F27,unknown,theme requires judgment
+P1-GENAI-01-F33,unknown,theme requires judgment
+P1-GENAI-01-F39,unknown,theme requires judgment
+P1-GENAI-01-F45,unknown,theme requires judgment
+P1-GENAI-02-F12,unknown,theme requires judgment
+P1-GENAI-03-F09,unknown,theme requires judgment
+P1-GENAI-03-F10,unknown,theme requires judgment
+P1-GENAI-03-F12,unknown,theme requires judgment
+P1-GENAI-03-F13,unknown,theme requires judgment
+P1-GENAI-03-F18,unknown,theme requires judgment
+P1-GENAI-03-F19,unknown,theme requires judgment
+P1-GENAI-03-F20,unknown,theme requires judgment
+P1-GENAI-03-F21,unknown,theme requires judgment
+P1-GENAI-04-F09,unknown,theme requires judgment
+P1-GENAI-04-F13,unknown,theme requires judgment
+P1-GENAI-05-F04,unknown,page list unresolved or absent from page metrics
+P1-GENAI-06-F09,unknown,page list unresolved or absent from page metrics
+P1-GENAI-07-F02,unknown,page list unresolved or absent from page metrics
+P1-HLD-01-F09,unknown,theme requires judgment
+P1-HLD-02-F08,unknown,page list unresolved or absent from page metrics
+P1-HLD-04-F09,unknown,page list unresolved or absent from page metrics
+P1-HLD-05-F02,unknown,page list unresolved or absent from page metrics
+P1-HLD-05-F03,unknown,theme requires judgment
+P1-HLD-07-F10,unknown,theme requires judgment
+P1-HLD-07-F13,unknown,theme requires judgment
+P1-HLDCONCEPTS-01-F01,unknown,page list unresolved or absent from page metrics
+P1-HLDCONCEPTS-01-F14,unknown,theme requires judgment
+P1-HLDCONCEPTS-02-F03,unknown,page list unresolved or absent from page metrics
+P1-HLDCONCEPTS-03-F04,unknown,page list unresolved or absent from page metrics
+P1-HLDCONCEPTS-04-F09,unknown,theme requires judgment
+P1-HLDCONCEPTS-04-F10,unknown,theme requires judgment
+P1-HLDCONCEPTS-04-F14,unknown,theme requires judgment
+P1-HLDCONCEPTS-05-F02,unknown,page list unresolved or absent from page metrics
+P1-HLDCONCEPTS-06-F05,unknown,page list unresolved or absent from page metrics
+P1-HLDCONCEPTS-07-F02,unknown,theme requires judgment
+P1-HLDCONCEPTS-07-F04,unknown,theme requires judgment
+P1-HLDCONCEPTS-07-F05,unknown,theme requires judgment
+P1-HLDCONCEPTS-07-F08,unknown,theme requires judgment
+P1-HLDCONCEPTS-07-F12,unknown,theme requires judgment
+P1-HLDCONCEPTS-08-F09,unknown,theme requires judgment
+P1-INTERVIEW-01-F02,unknown,theme requires judgment
+P1-INTERVIEW-03-F03,unknown,page list unresolved or absent from page metrics
+P1-INTERVIEW-04-F06,unknown,theme requires judgment
+P1-INTERVIEW-05-F15,unknown,theme requires judgment
+P1-INTERVIEW-05-F16,unknown,theme requires judgment
+P1-INTERVIEW-05-F17,unknown,theme requires judgment
+P1-INTERVIEW-05-F18,unknown,theme requires judgment
+P1-INTERVIEW-05-F19,unknown,theme requires judgment
+P1-INTERVIEW-05-F20,unknown,theme requires judgment
+P1-INTERVIEW-05-F21,unknown,theme requires judgment
+P1-INTERVIEW-05-F22,unknown,theme requires judgment
+P1-INTERVIEW-05-F23,unknown,theme requires judgment
+P1-INTERVIEW-05-F24,unknown,theme requires judgment
+P1-INTERVIEW-05-F25,unknown,theme requires judgment
+P1-INTERVIEW-05-F26,unknown,theme requires judgment
+P1-INTERVIEW-05-F27,unknown,theme requires judgment
+P1-INTERVIEW-05-F28,unknown,theme requires judgment
+P1-INTERVIEW-06-F01,unknown,page list unresolved or absent from page metrics
+P1-INTERVIEW-07-F03,unknown,page list unresolved or absent from page metrics
+P1-INTERVIEW-08-F04,unknown,page list unresolved or absent from page metrics
+P1-LLD-01-F02,unknown,theme requires judgment
+P1-LLD-01-F03,unknown,theme requires judgment
+P1-LLD-01-F06,unknown,theme requires judgment
+P1-LLD-01-F09,unknown,theme requires judgment
+P1-LLD-01-F12,unknown,theme requires judgment
+P1-LLD-01-F16,unknown,theme requires judgment
+P1-LLD-01-F19,unknown,theme requires judgment
+P1-LLD-01-F22,unknown,theme requires judgment
+P1-LLD-01-F25,unknown,theme requires judgment
+P1-LLD-02-F05,unknown,theme requires judgment
+P1-LLD-03-F02,unknown,page list unresolved or absent from page metrics
+P1-LLD-04-F03,unknown,page list unresolved or absent from page metrics
+P1-LLD-05-F11,unknown,theme requires judgment
+P1-LLD-05-F12,unknown,theme requires judgment
+P1-LLD-05-F13,unknown,theme requires judgment
+P1-LLD-05-F14,unknown,theme requires judgment
+P1-LLD-05-F16,unknown,theme requires judgment
+P1-LLD-05-F17,unknown,theme requires judgment
+P1-LLD-05-F18,unknown,theme requires judgment
+P1-LLD-06-F04,unknown,theme requires judgment
+P1-LLD-07-F02,unknown,page list unresolved or absent from page metrics
+P1-LLD-08-F10,unknown,theme requires judgment
+P1-PATTERNS-01-F03,unknown,theme requires judgment
+P1-PATTERNS-02-F09,unknown,theme requires judgment
+P1-PATTERNS-03-F03,unknown,theme requires judgment
+P1-QUIZZES-01-F04,unknown,theme requires judgment
+P1-QUIZZES-01-F05,unknown,theme requires judgment
+P1-QUIZZES-01-F06,unknown,theme requires judgment
+P1-QUIZZES-01-F07,unknown,theme requires judgment
+P1-QUIZZES-01-F08,unknown,theme requires judgment
+P1-QUIZZES-01-F09,unknown,theme requires judgment
+P1-QUIZZES-01-F10,unknown,theme requires judgment
+P1-QUIZZES-01-F11,unknown,theme requires judgment
+P1-QUIZZES-01-F12,unknown,theme requires judgment
+P1-QUIZZES-02-F03,unknown,page list unresolved or absent from page metrics
+P1-QUIZZES-03-F03,unknown,page list unresolved or absent from page metrics
+P1-QUIZZES-04-F03,unknown,page list unresolved or absent from page metrics
+P1-RESOURCES-02-F03,unknown,page list unresolved or absent from page metrics
+P1-RESOURCES-02-F04,unknown,page list unresolved or absent from page metrics
+P1-RESOURCES-03-F04,unknown,theme requires judgment
+P1-RESOURCES-04-F04,unknown,page list unresolved or absent from page metrics
+P1-RESOURCES-04-F05,unknown,page list unresolved or absent from page metrics
+P1-REVEAL-03-F05,unknown,page list unresolved or absent from page metrics
+P1-REVEAL-09-F12,unknown,page list unresolved or absent from page metrics
+P1-REVEAL-10-F06,unknown,page list unresolved or absent from page metrics
+P1-REVEAL-11-F04,unknown,page list unresolved or absent from page metrics
+P1-REVEAL-13-F03,unknown,theme requires judgment
+P1-THEORY-01-F13,unknown,theme requires judgment
+P1-THEORY-04-F15,unknown,theme requires judgment
+P1-THEORY-05-F02,unknown,theme requires judgment
+P1-THEORY-06-F10,unknown,page list unresolved or absent from page metrics
+P1-THEORY-07-F03,unknown,theme requires judgment
+P1-THEORY-07-F10,unknown,theme requires judgment
+P1-THEORY-08-F03,unknown,theme requires judgment
+P1-THEORY-08-F05,unknown,theme requires judgment
+P1-THEORY-09-F02,unknown,theme requires judgment
+P1-THEORY-09-F08,unknown,theme requires judgment
+P1-THEORY-11-F11,unknown,page list unresolved or absent from page metrics
+P1-THEORY-12-F03,unknown,theme requires judgment
+P1-X01-F02,unknown,theme requires judgment
+P1-X01-F03,unknown,theme requires judgment
+P1-X05-F06,unknown,theme requires judgment
+P1-X06-F05,unknown,theme requires judgment
+P1-X06-F07,unknown,theme requires judgment
+P1-X07-F01,unknown,theme requires judgment
+P1-X07-F02,unknown,theme requires judgment
+P1-X07-F03,unknown,theme requires judgment
+P1-X07-F04,unknown,theme requires judgment
+P1-X07-F05,unknown,theme requires judgment
+P1-X07-F07,unknown,theme requires judgment
+P1-CODING-01-F10,unknown,theme requires judgment
+P1-CODING-01-F15,unknown,theme requires judgment
+P1-CODING-01-F18,unknown,theme requires judgment
+P1-CODING-01-F20,unknown,theme requires judgment
+P1-CODING-01-F23,unknown,theme requires judgment
+P1-CODING-01-F27,unknown,theme requires judgment
+P1-CODING-01-F31,unknown,theme requires judgment
+P1-CODING-02-F05,unknown,theme requires judgment
+P1-CODING-02-F06,unknown,theme requires judgment
+P1-CODING-02-F07,unknown,theme requires judgment
+P1-CODING-02-F08,unknown,theme requires judgment
+P1-CODING-02-F09,unknown,theme requires judgment
+P1-CODING-02-F10,unknown,theme requires judgment
+P1-CODING-02-F11,unknown,theme requires judgment
+P1-CODING-02-F12,unknown,theme requires judgment
+P1-CORE-01-F05,unknown,theme requires judgment
+P1-FLASHCARDS-01-F05,unknown,theme requires judgment
+P1-FLASHCARDS-01-F06,unknown,theme requires judgment
+P1-FLASHCARDS-01-F11,unknown,theme requires judgment
+P1-FLASHCARDS-01-F13,unknown,theme requires judgment
+P1-FLASHCARDS-02-F04,unknown,theme requires judgment
+P1-FLASHCARDS-03-F02,unknown,theme requires judgment
+P1-FLASHCARDS-03-F03,unknown,theme requires judgment
+P1-FLASHCARDS-03-F04,unknown,theme requires judgment
+P1-FLASHCARDS-03-F05,unknown,theme requires judgment
+P1-GENAI-01-F14,unknown,theme requires judgment
+P1-GENAI-01-F20,unknown,theme requires judgment
+P1-GENAI-01-F24,unknown,theme requires judgment
+P1-GENAI-01-F25,unknown,theme requires judgment
+P1-GENAI-01-F30,unknown,theme requires judgment
+P1-GENAI-01-F37,unknown,theme requires judgment
+P1-GENAI-01-F42,unknown,theme requires judgment
+P1-GENAI-02-F04,unknown,theme requires judgment
+P1-GENAI-02-F07,unknown,page list unresolved or absent from page metrics
+P1-GENAI-03-F22,unknown,theme requires judgment
+P1-HLD-03-F20,unknown,theme requires judgment
+P1-INTERVIEW-03-F01,unknown,theme requires judgment
+P1-INTERVIEW-04-F04,unknown,theme requires judgment
+P1-INTERVIEW-04-F05,unknown,theme requires judgment
+P1-PATTERNS-03-F05,unknown,theme requires judgment
+P1-QUIZZES-03-F05,unknown,theme requires judgment
+P1-RESOURCES-04-F06,unknown,theme requires judgment
+P1-REVEAL-07-F01,unknown,page list unresolved or absent from page metrics
+P1-REVEAL-08-F01,unknown,theme requires judgment
+P1-REVEAL-08-F02,unknown,theme requires judgment
+P1-REVEAL-09-F01,unknown,theme requires judgment
+P1-THEORY-03-F11,unknown,theme requires judgment
+P1-X03-F01,unknown,page list unresolved or absent from page metrics
+P1-X05-F04,unknown,theme requires judgment
+P1-GENAI-01-F08,unknown,theme requires judgment
+P1-INTERVIEW-07-F01,unknown,page list unresolved or absent from page metrics
+P1-X06-F03,unknown,theme requires judgment
+P1-CODING-01-F25,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /coding/05-linked-list/ words_in_main=2329
+P1-FLASHCARDS-02-F05,unknown,content expansion is owner decision for this section
+P1-FLASHCARDS-02-F11,unknown,content expansion is owner decision for this section
+P1-INTERVIEW-04-F03,unknown,content expansion is owner decision for this section
+P1-THEORY-10-F02,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /theory/system-design-fundamentals/back-of-envelope/ words_in_main=762
+P1-THEORY-10-F03,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /theory/system-design-fundamentals/cap-theorem/ words_in_main=2415
+P1-THEORY-10-F04,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /theory/system-design-fundamentals/client-server-architecture/ words_in_main=1324
+P1-THEORY-10-F05,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /theory/system-design-fundamentals/concurrency-in-lld/ words_in_main=673
+P1-X06-F01,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /quizzes/design-patterns/ words_in_main=2850; /quizzes/lld-projects/ words_in_main=2584
+P1-RESOURCES-04-F02,unknown,page list unresolved or absent from page metrics
+P1-CASESTUDIES-02-F14,unknown,theme requires judgment
+P1-CORE-01-F12,unknown,theme requires judgment
+P1-CORE-01-F13,unknown,theme requires judgment
+P1-FLASHCARDS-01-F07,unknown,theme requires judgment
+P1-FLASHCARDS-02-F06,unknown,theme requires judgment
+P1-FLASHCARDS-02-F12,unknown,theme requires judgment
+P1-FLASHCARDS-03-F06,unknown,theme requires judgment
+P1-GENAI-02-F14,unknown,theme requires judgment
+P1-CASESTUDIES-02-F02,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /case-studies/linkedin-feed/ h1_count=1; /case-studies/meta-memcache-tao/ h1_count=1
+P1-CASESTUDIES-03-F02,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /case-studies/whatsapp-messaging/ h1_count=1; /case-studies/youtube-video/ h1_count=1
+P1-CODING-01-F09,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /coding/01-two-pointers/ h1_count=1
+P1-CODING-01-F12,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /coding/02-sliding-window/ h1_count=1
+P1-CODING-01-F14,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /coding/03-intervals/ h1_count=1
+P1-CODING-01-F19,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /coding/04-stacks/ h1_count=1
+P1-CODING-01-F22,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /coding/05-linked-list/ h1_count=1
+P1-CODING-01-F26,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /coding/06-binary-search/ h1_count=1
+P1-CODING-01-F30,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /coding/07-heap/ h1_count=1
+P1-CODING-03-F02,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /coding/bfs-dfs/ h1_count=1
+P1-CODING-03-F23,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /coding/binary-search/ h1_count=1
+P1-CODING-04-F01,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /coding/sliding-window/ h1_count=1
+P1-CODING-04-F02,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /coding/trie/ h1_count=1
+P1-CODING-04-F03,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /coding/two-pointers/ h1_count=1
+P1-CODING-04-F04,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /coding/union-find/ h1_count=1
+P1-CORE-01-F10,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /start-here/ h1_count=1
+P1-FLASHCARDS-03-F13,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /flashcards/infra-technologies/ h1_count=1; /flashcards/lld-concepts/ h1_count=1; /flashcards/lld-projects/ h1_count=1; /flashcards/networking-and-protocols/ h1_count=1; /flashcards/salary-negotiation/ h1_count=1; /flashcards/sliding-window/ h1_count=1
+P1-GENAI-01-F06,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /genai/ h1_count=1
+P1-GENAI-04-F01,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /genai/hld/document-qa-rag/ h1_count=1
+P1-GENAI-04-F02,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /genai/hld/fine-tuning-pipeline/ h1_count=1
+P1-GENAI-04-F03,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /genai/hld/inference-serving-platform/ h1_count=1
+P1-GENAI-04-F04,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /genai/hld/llm-eval-benchmark-platform/ h1_count=1
+P1-GENAI-04-F05,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /genai/hld/llm-evaluation-safety-platform/ h1_count=1
+P1-GENAI-04-F06,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /genai/hld/llm-inference-serving-engine/ h1_count=1
+P1-GENAI-04-F07,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /genai/hld/llm-safety-eval-platform/ h1_count=1
+P1-GENAI-04-F08,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /genai/hld/multi-tenant-chat-assistant/ h1_count=1
+P1-HLD-01-F08,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /hld/api-gateway/ h1_count=1
+P1-HLD-02-F01,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /hld/content-delivery-network/ h1_count=1
+P1-HLD-06-F01,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /hld/realtime-gaming-leaderboard/ h1_count=1
+P1-HLD-06-F02,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /hld/realtime-metrics-platform/ h1_count=1
+P1-HLD-06-F03,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /hld/ride-sharing/ h1_count=1
+P1-HLD-06-F04,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /hld/search-autocomplete/ h1_count=1
+P1-HLD-06-F05,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /hld/social-graph-engine-tao/ h1_count=1
+P1-HLD-06-F06,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /hld/social-post-search/ h1_count=1
+P1-HLD-06-F07,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /hld/stock-exchange-matching-engine/ h1_count=1
+P1-HLD-06-F08,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /hld/ticketing-platform/ h1_count=1
+P1-HLDCONCEPTS-03-F01,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /hld-concepts/dns/ h1_count=1
+P1-HLDCONCEPTS-06-F01,unknown,page list unresolved or absent from page metrics
+P1-HLDCONCEPTS-07-F01,unknown,page list unresolved or absent from page metrics
+P1-INTERVIEW-06-F04,unknown,page list unresolved or absent from page metrics
+P1-INTERVIEW-06-F05,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /interview/lld/key-value-store-lsm/ h1_count=1; /interview/lld/linkedin-connection/ h1_count=1; /interview/lld/lru-cache/ h1_count=1
+P1-LLD-01-F01,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /lld/ h1_count=1
+P1-LLD-04-F02,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /lld/instagram-core/ h1_count=1
+P1-LLD-06-F01,unknown,page list unresolved or absent from page metrics
+P1-PATTERNS-02-F01,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /patterns/behavioral/observer/ h1_count=1
+P1-PATTERNS-02-F02,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /patterns/behavioral/state/ h1_count=1
+P1-PATTERNS-02-F03,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /patterns/behavioral/strategy/ h1_count=1
+P1-PATTERNS-02-F04,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /patterns/behavioral/template-method/ h1_count=1
+P1-PATTERNS-02-F05,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /patterns/behavioral/visitor/ h1_count=1
+P1-PATTERNS-02-F06,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /patterns/creational/abstract-factory/ h1_count=1
+P1-PATTERNS-02-F07,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /patterns/creational/builder/ h1_count=1
+P1-PATTERNS-02-F08,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /patterns/creational/ h1_count=1
+P1-PATTERNS-03-F01,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /patterns/creational/factory-method/ h1_count=1; /patterns/creational/prototype/ h1_count=1; /patterns/creational/singleton/ h1_count=1; /patterns/structural/adapter/ h1_count=1; /patterns/structural/bridge/ h1_count=1
+P1-QUIZZES-01-F01,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /quizzes/ h1_count=1
+P1-QUIZZES-02-F06,unknown,page list unresolved or absent from page metrics
+P1-QUIZZES-04-F01,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /quizzes/os-concurrency/ h1_count=1; /quizzes/rag-vector-db/ h1_count=1
+P1-RESOURCES-05-F02,unknown,page list unresolved or absent from page metrics
+P1-REVEAL-01-F03,unknown,page list unresolved or absent from page metrics
+P1-REVEAL-03-F01,unknown,page list unresolved or absent from page metrics
+P1-REVEAL-04-F01,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: / h1_count=1
+P1-REVEAL-06-F01,unknown,page list unresolved or absent from page metrics
+P1-REVEAL-10-F02,unknown,page list unresolved or absent from page metrics
+P1-THEORY-02-F01,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /theory/cheat-sheets/interview-followups/ h1_count=1
+P1-THEORY-02-F02,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /theory/cheat-sheets/lld-patterns-guide/ h1_count=1
+P1-THEORY-02-F03,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /theory/cheat-sheets/performance-numbers/ h1_count=1
+P1-THEORY-02-F04,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /theory/complexity-analysis/big-o-notation/ h1_count=1
+P1-THEORY-02-F05,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /theory/complexity-analysis/common-complexities/ h1_count=1
+P1-THEORY-02-F06,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /theory/concurrency/deadlock-theory-and-coffman-conditions/ h1_count=1
+P1-THEORY-02-F07,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /theory/complexity-analysis/ h1_count=1
+P1-THEORY-02-F08,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /theory/concurrency/ h1_count=1
+P1-THEORY-05-F04,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /theory/distributed-systems/ h1_count=1
+P1-X05-F03,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /start-here/ h1_count=1
+P1-X05-F09,unknown,page list unresolved or absent from page metrics
+P1-X06-F06,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: / h1_count=1; /coding/ h1_count=1; /patterns/ h1_count=1; /resources/study-plans/genai-deep-dive/ h1_count=1; /reveal/quiz-answer/hld-concepts/ h1_count=1
+P1-CASESTUDIES-02-F06,unknown,theme requires judgment
+P1-CORE-01-F08,unknown,theme requires judgment
+P1-GENAI-02-F05,unknown,theme requires judgment
+P1-INTERVIEW-01-F06,unknown,theme requires judgment
+P1-CASESTUDIES-03-F11,unknown,theme requires judgment
+P1-CODING-01-F05,unknown,theme requires judgment
+P1-CODING-02-F18,unknown,theme requires judgment
+P1-CODING-03-F14,unknown,theme requires judgment
+P1-CORE-01-F06,unknown,theme requires judgment
+P1-CORE-01-F15,unknown,theme requires judgment
+P1-FLASHCARDS-01-F08,unknown,theme requires judgment
+P1-FLASHCARDS-01-F14,unknown,theme requires judgment
+P1-INTERVIEW-01-F01,unknown,theme requires judgment
+P1-RESOURCES-05-F03,unknown,page list unresolved or absent from page metrics
+P1-X01-F06,unknown,theme requires judgment
+P1-X03-F07,unknown,theme requires judgment
+P1-X05-F07,unknown,page list unresolved or absent from page metrics
+P1-CASESTUDIES-01-F07,unknown,theme requires judgment
+P1-CASESTUDIES-02-F10,unknown,theme requires judgment
+P1-CASESTUDIES-03-F05,unknown,theme requires judgment
+P1-HLDCONCEPTS-05-F05,unknown,theme requires judgment
+P1-X02-F01,unknown,theme requires judgment
+P1-X02-F04,unknown,theme requires judgment
+P1-X02-F06,unknown,theme requires judgment
+P1-X02-F09,unknown,theme requires judgment
+P1-X02-F11,unknown,theme requires judgment
+P1-X02-F14,unknown,theme requires judgment
+P1-X06-F10,unknown,theme requires judgment
+P1-X06-F11,unknown,theme requires judgment
+P1-HLDCONCEPTS-01-F11,unknown,page list unresolved or absent from page metrics
+P1-CASESTUDIES-01-F22,unknown,theme requires judgment
+P1-CODING-02-F20,unknown,theme requires judgment
+P1-GENAI-06-F10,unknown,theme requires judgment
+P1-GENAI-06-F12,unknown,theme requires judgment
+P1-CODING-01-F07,unknown,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /coding/ has_prev/has_next=False/False
+P1-CODING-01-F33,unknown,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /coding/07-heap/ has_prev/has_next=False/False
+P1-CORE-01-F07,unknown,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /start/ has_prev/has_next=False/False
+P1-CORE-01-F16,unknown,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /learning-paths/ has_prev/has_next=False/False
+P1-GENAI-01-F05,unknown,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /genai/ has_prev/has_next=False/False
+P1-GENAI-02-F13,unknown,page list unresolved or absent from page metrics
+P1-THEORY-05-F05,unknown,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /theory/distributed-systems/ has_prev/has_next=False/False
+P1-X03-F04,unknown,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /quizzes/networking-fundamentals/ has_prev/has_next=False/False
+P1-X03-F05,unknown,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /interview/hld/url-shortener/ has_prev/has_next=False/False
+P1-X03-F06,unknown,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /flashcards/design-patterns/ has_prev/has_next=False/False
+P1-CASESTUDIES-02-F12,unknown,page list unresolved or absent from page metrics
+P1-CODING-01-F24,unknown,theme requires judgment
+P1-CODING-01-F28,unknown,theme requires judgment
+P1-GENAI-01-F02,unknown,theme requires judgment
+P1-GENAI-01-F46,unknown,page list unresolved or absent from page metrics
+P1-HLD-03-F10,unknown,theme requires judgment
+P1-HLD-03-F11,unknown,theme requires judgment
+P1-HLD-03-F12,unknown,theme requires judgment
+P1-HLD-03-F13,unknown,theme requires judgment
+P1-HLD-03-F14,unknown,theme requires judgment
+P1-HLD-03-F15,unknown,theme requires judgment
+P1-HLD-03-F16,unknown,theme requires judgment
+P1-HLD-03-F17,unknown,theme requires judgment
+P1-HLD-06-F10,unknown,theme requires judgment
+P1-HLDCONCEPTS-09-F03,unknown,theme requires judgment
+P1-INTERVIEW-02-F03,unknown,page list unresolved or absent from page metrics
+P1-INTERVIEW-08-F03,unknown,page list unresolved or absent from page metrics
+P1-PATTERNS-03-F04,unknown,theme requires judgment
+P1-QUIZZES-01-F02,unknown,theme requires judgment
+P1-QUIZZES-05-F02,unknown,theme requires judgment
+P1-QUIZZES-05-F04,unknown,theme requires judgment
+P1-RESOURCES-01-F03,unknown,theme requires judgment
+P1-RESOURCES-05-F04,unknown,page list unresolved or absent from page metrics
+P1-RESOURCES-06-F03,unknown,page list unresolved or absent from page metrics
+P1-REVEAL-05-F01,unknown,theme requires judgment
+P1-REVEAL-05-F02,unknown,theme requires judgment
+P1-REVEAL-05-F03,unknown,theme requires judgment
+P1-REVEAL-05-F04,unknown,theme requires judgment
+P1-REVEAL-05-F05,unknown,theme requires judgment
+P1-REVEAL-05-F06,unknown,theme requires judgment
+P1-REVEAL-06-F04,unknown,page list unresolved or absent from page metrics
+P1-REVEAL-12-F04,unknown,page list unresolved or absent from page metrics
+P1-THEORY-08-F04,unknown,theme requires judgment
+P1-THEORY-10-F08,unknown,theme requires judgment
+P1-X01-F04,unknown,page list unresolved or absent from page metrics
+P1-X05-F01,unknown,theme requires judgment
+P1-X06-F08,unknown,theme requires judgment
+P1-X07-F09,unknown,theme requires judgment
+P1-CASESTUDIES-01-F02,unknown,theme requires judgment
+P1-CASESTUDIES-02-F11,unknown,theme requires judgment
+P1-CASESTUDIES-03-F07,unknown,theme requires judgment
+P1-CASESTUDIES-03-F08,unknown,theme requires judgment
+P1-CASESTUDIES-03-F10,unknown,theme requires judgment
+P1-CODING-01-F16,unknown,theme requires judgment
+P1-CODING-01-F21,unknown,theme requires judgment
+P1-CODING-01-F32,unknown,theme requires judgment
+P1-CODING-02-F16,unknown,theme requires judgment
+P1-CODING-02-F19,unknown,theme requires judgment
+P1-CORE-01-F01,unknown,theme requires judgment
+P1-CORE-01-F03,unknown,theme requires judgment
+P1-CORE-01-F04,unknown,theme requires judgment
+P1-CORE-01-F09,unknown,theme requires judgment
+P1-CORE-01-F19,unknown,theme requires judgment
+P1-CORE-01-F20,unknown,theme requires judgment
+P1-FLASHCARDS-01-F03,unknown,theme requires judgment
+P1-FLASHCARDS-01-F15,unknown,theme requires judgment
+P1-FLASHCARDS-03-F09,unknown,theme requires judgment
+P1-FLASHCARDS-03-F12,unknown,theme requires judgment
+P1-GENAI-01-F11,unknown,theme requires judgment
+P1-GENAI-01-F23,unknown,theme requires judgment
+P1-GENAI-01-F29,unknown,theme requires judgment
+P1-GENAI-01-F36,unknown,theme requires judgment
+P1-GENAI-01-F41,unknown,theme requires judgment
+P1-GENAI-02-F10,unknown,theme requires judgment
+P1-GENAI-05-F02,unknown,theme requires judgment
+P1-HLD-03-F21,unknown,theme requires judgment
+P1-HLDCONCEPTS-01-F10,unknown,page list unresolved or absent from page metrics
+P1-HLDCONCEPTS-03-F03,unknown,theme requires judgment
+P1-REVEAL-02-F03,unknown,theme requires judgment
+P1-REVEAL-03-F04,unknown,theme requires judgment
+P1-X05-F05,unknown,theme requires judgment
+P1-X06-F09,unknown,theme requires judgment
+P1-CASESTUDIES-01-F29,unknown,theme requires judgment
+P1-HLD-05-F08,unknown,theme requires judgment
+P1-LLD-05-F19,unknown,theme requires judgment
+P1-LLD-06-F02,unknown,theme requires judgment
+P1-RESOURCES-04-F08,unknown,theme requires judgment
+P1-CASESTUDIES-01-F10,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /case-studies/amazon-orders/ words_in_main=2387
+P1-CASESTUDIES-01-F13,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /case-studies/amazon-orders/ words_in_main=2387
+P1-CASESTUDIES-02-F03,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /case-studies/instagram-feed/ words_in_main=2665; /case-studies/linkedin-feed/ words_in_main=2401; /case-studies/meta-memcache-tao/ words_in_main=7254; /case-studies/shopify-flash-sale/ words_in_main=6930; /case-studies/snowflake-data-warehouse/ words_in_main=4297
+P1-CASESTUDIES-02-F15,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /case-studies/instagram-feed/ words_in_main=2665; /case-studies/linkedin-feed/ words_in_main=2401; /case-studies/netflix-streaming/ words_in_main=2723; /case-studies/spotify-streaming/ words_in_main=2383
+P1-CASESTUDIES-03-F03,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /case-studies/twitter-timeline/ words_in_main=2767; /case-studies/whatsapp-messaging/ words_in_main=2866; /case-studies/youtube-video/ words_in_main=2440
+P1-CODING-01-F11,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /coding/01-two-pointers/ words_in_main=2489
+P1-CODING-01-F17,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /coding/03-intervals/ words_in_main=1822
+P1-CODING-01-F29,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /coding/06-binary-search/ words_in_main=2013
+P1-CODING-02-F17,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /coding/08-dfs/ words_in_main=2011
+P1-GENAI-02-F06,unknown,page list unresolved or absent from page metrics
+P1-GENAI-06-F11,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /genai/lld/prompt-builder/ words_in_main=13079
+P1-HLD-03-F18,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /hld/distributed-tracing-system/ words_in_main=7244
+P1-HLD-03-F19,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /hld/distributed-workflow-orchestrator/ words_in_main=13712
+P1-HLD-03-F22,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /hld/ecommerce-backend/ words_in_main=29884
+P1-HLD-03-F23,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /hld/file-storage/ words_in_main=20618
+P1-HLD-06-F09,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /hld/realtime-metrics-platform/ words_in_main=10236
+P1-HLDCONCEPTS-04-F17,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /hld-concepts/kafka/ words_in_main=10538
+P1-HLDCONCEPTS-05-F04,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /hld-concepts/microservice-security/ words_in_main=3861; /hld-concepts/mongodb/ words_in_main=16992
+P1-HLDCONCEPTS-06-F04,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /hld-concepts/object-storage/ words_in_main=6969
+P1-RESOURCES-02-F06,unknown,content expansion is owner decision for this section
+P1-REVEAL-11-F02,unknown,content expansion is owner decision for this section
+P1-THEORY-09-F09,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /theory/security-and-auth/application-security-and-threat-modeling/ words_in_main=1603
+P1-CASESTUDIES-01-F01,unknown,expected title or casing is not unambiguous
+P1-CODING-01-F02,unknown,expected title or casing is not unambiguous
+P1-CORE-01-F18,unknown,expected title or casing is not unambiguous
+P1-FLASHCARDS-01-F04,unknown,expected title or casing is not unambiguous
+P1-FLASHCARDS-02-F01,unknown,expected title or casing is not unambiguous
+P1-FLASHCARDS-03-F01,unknown,expected title or casing is not unambiguous
+P1-GENAI-01-F01,unknown,expected title or casing is not unambiguous
+P1-HLDCONCEPTS-03-F05,unknown,expected title or casing is not unambiguous
+P1-HLDCONCEPTS-03-F06,unknown,expected title or casing is not unambiguous
+P1-PATTERNS-01-F01,unknown,expected title or casing is not unambiguous
+P1-RESOURCES-03-F02,unknown,page list unresolved or absent from page metrics
+P1-CASESTUDIES-03-F13,unknown,page list unresolved or absent from page metrics
+P1-GENAI-02-F15,unknown,theme requires judgment
+P1-THEORY-06-F11,unknown,theme requires judgment
+P1-GENAI-03-F23,unknown,theme requires judgment
+P2-CASESTUDIES-01-N01,unknown,theme requires judgment
+P2-CASESTUDIES-02-N01,unknown,theme requires judgment
+P2-CASESTUDIES-03-N01,unknown,theme requires judgment
+P2-CODING-04-N01,unknown,theme requires judgment
+P2-CORE-01-N01,unknown,theme requires judgment
+P2-CORE-01-N02,unknown,theme requires judgment
+P2-X02-N01,unknown,page list unresolved or absent from page metrics
+P2-X04-N01,unknown,page list unresolved or absent from page metrics
+P2-X07-N01,unknown,theme requires judgment
+P2-GENAI-01-N01,unknown,theme requires judgment
+P2-GENAI-03-N01,unknown,theme requires judgment
+P2-GENAI-04-N01,unknown,theme requires judgment
+P2-HLD-01-N01,unknown,theme requires judgment
+P2-HLD-02-N01,unknown,theme requires judgment
+P2-HLD-03-N01,unknown,theme requires judgment
+P2-HLD-03-N02,unknown,theme requires judgment
+P2-HLD-04-N01,unknown,theme requires judgment
+P2-HLDCONCEPTS-06-N01,unknown,theme requires judgment
+P2-LLD-02-N01,unknown,page list unresolved or absent from page metrics
+P2-LLD-03-N01,unknown,page list unresolved or absent from page metrics
+P2-LLD-05-N01,unknown,page list unresolved or absent from page metrics
+P2-LLD-06-N01,unknown,page list unresolved or absent from page metrics
+P2-LLD-07-N01,unknown,page list unresolved or absent from page metrics
+P2-LLD-08-N01,unknown,theme requires judgment
+P2-RESOURCES-01-N01,unknown,page list unresolved or absent from page metrics
+P2-THEORY-10-N01,unknown,theme requires judgment

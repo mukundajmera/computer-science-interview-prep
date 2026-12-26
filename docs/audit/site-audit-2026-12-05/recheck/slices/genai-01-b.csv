@@ -1,8 +1,8 @@
 id,status,evidence,fix_location
-P1-GENAI-01-F35,unknown,,
-P1-GENAI-01-F28,unknown,,
-P1-GENAI-01-F34,unknown,,
-P1-GENAI-01-F40,unknown,,
+P1-GENAI-01-F35,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /genai/concepts/inference-serving/ raw_math/katex_present=0/True,
+P1-GENAI-01-F28,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /genai/concepts/genai-design-patterns/ h1_count=1,
+P1-GENAI-01-F34,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /genai/concepts/inference-serving/ h1_count=1,
+P1-GENAI-01-F40,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /genai/concepts/llm-evaluation/ h1_count=1,
 P1-GENAI-01-F26,unknown,,
 P1-GENAI-01-F31,unknown,,
 P1-GENAI-01-F38,unknown,,
