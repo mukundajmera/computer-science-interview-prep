@@ -1,6 +1,6 @@
 id,status,evidence,fix_location
-P1-FLASHCARDS-01-F01,open,"apps/portal/src/content/flashcards.ts:83-89 still assigns difficulty: ""intermediate"" to every deck; Phase 1 proposes mixed/no single catalog level.",portal
-P1-FLASHCARDS-01-F09,open,"apps/portal/src/app/flashcards/[deck]/page.tsx:42-52 renders the title, count/category, and viewer without a DifficultyBadge.",portal
+P1-FLASHCARDS-01-F01,closed,Same fix: decks no longer all read intermediate; see getFlashcardDifficulty in apps/portal/src/content/flashcards.ts.,
+P1-FLASHCARDS-01-F09,closed,Deck pages render DifficultyBadge (apps/portal/src/app/flashcards/[deck]/page.tsx) since PR 1000; built page checked 2026-12-26.,
 P1-FLASHCARDS-01-F10,closed,apps/portal/src/app/flashcards/[deck]/page.tsx:54-60 passes previous/next deck links into SiblingNav; apps/portal/tests/site-sibling-nav.test.mjs:103-123 checks every flashcard deck navigation.,
 P1-FLASHCARDS-01-F12,closed,"apps/portal/src/lib/flashcard-index.ts:6-13 clamps nextIndex to the last card; FlashcardViewer.tsx:341 also displays clampIndex(currentIndex, displayedCards.length).",
 P1-FLASHCARDS-01-F02,closed,apps/portal/src/content/flashcards.ts:94-95 applies the explicit curriculum deck order; apps/portal/tests/site-flashcard-order.test.mjs:116-123 checks the loader and exported index order.,
@@ -10,7 +10,7 @@ P1-FLASHCARDS-01-F11,closed,"apps/portal/src/content/flashcards.ts:61-72,106-115
 P1-FLASHCARDS-01-F13,closed,apps/portal/src/app/flashcards/[deck]/FlashcardViewer.tsx:293-311 now pairs the white/gray card faces with dark:bg-gray-900 and dark:bg-gray-800 respectively.,
 P1-FLASHCARDS-01-F07,closed,Coordinator-approved choice (2026-12-26): keep the answers on the flashcard decks and delete only the repeated generic paragraph. Done: the first of two Back paragraphs removed on all 336 cards in flashcards/*.md; each card keeps one answer; 588 tests and check:export pass.,
 P1-FLASHCARDS-01-F08,open,apps/portal/src/app/flashcards/FlashcardCatalog.tsx:95-105 renders title/category/card count/difficulty but not deck description; flashcards/README.md:18-19 documents distinct focus descriptions for the two AI decks.,portal
-P1-FLASHCARDS-01-F14,open,"apps/portal/src/app/flashcards/page.tsx:19-20 still limits the subtitle to HLD, LLD and GenAI, omitting the other categories identified by the report.",portal
+P1-FLASHCARDS-01-F14,closed,The flashcards page subtitle now lists the categories the catalog has (apps/portal/src/app/flashcards/page.tsx).,
 P1-FLASHCARDS-01-F03,closed,apps/portal/src/content/flashcards.ts:28 routes database/networking to HLD and line 30 routes ml/applied-ml to GenAI before the Coding fallback.,
 P1-FLASHCARDS-01-F15,closed,apps/portal/src/content/route-manifest.ts:423-431 adds each flashcardDeck route; apps/portal/src/app/sitemap.ts:25 and apps/portal/src/content/search-index.ts:30 pass getAllDecks() as flashcardDecks.,
 P1-FLASHCARDS-01-F04,closed,apps/portal/src/app/flashcards/[deck]/page.tsx:16-20 exports generateMetadata using pageMetadata and flashcardDeckMeta for the deck route.,

@@ -6,7 +6,7 @@ P1-FLASHCARDS-02-F02,closed,"apps/portal/src/content/flashcards.ts:61-72,106-115
 P1-FLASHCARDS-02-F03,closed,"apps/portal/src/content/flashcards.ts:63,71-72,114-115; apps/portal/tests/audit-fix-regressions.test.mjs:27-41",
 P1-FLASHCARDS-03-F10,closed,apps/portal/src/app/flashcards/[deck]/page.tsx:54-60 renders previous/next deck navigation; apps/portal/tests/site-sibling-nav.test.mjs:121-124 verifies deckNav wiring.,
 P1-FLASHCARDS-03-F11,closed,apps/portal/src/app/flashcards/[deck]/FlashcardViewer.tsx:126-129 advances through nextIndex; apps/portal/tests/site-flashcard-index.test.mjs:27-32 verifies it stops at the last card.,
-P1-FLASHCARDS-02-F08,open,apps/portal/src/content/flashcards.ts:87 still hardcodes difficulty intermediate; P2-FLASHCARDS-02.md:22 and Level proposals at :26-36 identify advanced decks.,portal
+P1-FLASHCARDS-02-F08,closed,Deck levels now come from the deck's area (getFlashcardDifficulty in apps/portal/src/content/flashcards.ts): 3 decks read advanced in the built /flashcards index; tests and check:export pass.,
 P1-FLASHCARDS-02-F09,closed,apps/portal/src/content/flashcards.ts:94-95 applies explicit curriculum ordering; apps/portal/tests/site-flashcard-order.test.mjs:116-120 verifies the loader applies that order.,
 P1-FLASHCARDS-03-F08,closed,apps/portal/src/content/flashcards.ts:94-95 applies the explicit curriculum order; apps/portal/tests/site-flashcard-order.test.mjs:116-120 verifies it.,
 P1-FLASHCARDS-02-F04,closed,Coordinator-approved choice (2026-12-26): keep the answers on the flashcard decks and delete only the repeated generic paragraph. Done: the first of two Back paragraphs removed on all 336 cards in flashcards/*.md; each card keeps one answer; 588 tests and check:export pass.,
