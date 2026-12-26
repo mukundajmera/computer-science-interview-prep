@@ -1,17 +1,17 @@
 id,status,evidence,fix_location
-P1-THEORY-05-F01,unknown,,
-P1-THEORY-06-F01,unknown,,
-P1-THEORY-05-F03,unknown,,
-P1-THEORY-06-F03,unknown,,
-P1-THEORY-06-F04,unknown,,
-P1-THEORY-06-F05,unknown,,
-P1-THEORY-06-F06,unknown,,
-P1-THEORY-06-F07,unknown,,
-P1-THEORY-06-F08,unknown,,
-P1-THEORY-06-F09,unknown,,
-P1-THEORY-06-F02,unknown,,
-P1-THEORY-05-F02,unknown,,
-P1-THEORY-06-F10,unknown,,
-P1-THEORY-05-F04,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /theory/distributed-systems/ h1_count=1,
-P1-THEORY-05-F05,unknown,,
-P1-THEORY-06-F11,unknown,,
+P1-THEORY-05-F01,open,"Current source still has the wrapper H1 at apps/portal/src/components/content/ContentArticlePage.tsx:128 and source H1s at 00-theory/database-concepts/data-modeling.md:1, database-normalization-theory.md:1, indexing.md:1, replication.md:1, rum-conjecture.md:1, sharding.md:1, sql-vs-nosql.md:1. Snapshot sha 23cb4ffda16313b68d46ad022d370ba8b25e9b68 predates current HEAD a1514eecdb92ef548fc7a2c9e395c0fa283c541e; current source confirms duplicate headings.",content
+P1-THEORY-06-F01,open,"Current source still has the wrapper H1 at apps/portal/src/components/content/ContentArticlePage.tsx:128 and source H1s at 00-theory/distributed-systems/atomic-commit-2pc-3pc.md:1, crdt-conflict-free-replicated-data-types.md:1, crdt-foundations.md:1, kafka-storage-internals.md:1, logical-time-and-vector-clocks.md:1, paxos-consensus-family.md:1, paxos-consensus-variants.md:1, fallacies-of-distributed-computing.md:8. Snapshot sha 23cb4ffda16313b68d46ad022d370ba8b25e9b68 predates current HEAD a1514eecdb92ef548fc7a2c9e395c0fa283c541e; current source confirms duplicates.",content
+P1-THEORY-05-F03,open,Current registry uses explicit per-article lessonLevel at apps/portal/src/content/registry.ts:126-131 and the current map contains P1 proposed levels at apps/portal/src/content/unit-levels.ts:160-174. Required site-unit-levels portal test could not run: node --test failed with ERR_MODULE_NOT_FOUND for typescript; therefore not closed pending required passing test.,portal
+P1-THEORY-06-F03,open,Current lesson level mapping matches the P1 proposal at apps/portal/src/content/unit-levels.ts:167-174 and registry reads it at apps/portal/src/content/registry.ts:126-131. Required site-unit-levels portal test could not run: node --test failed with ERR_MODULE_NOT_FOUND for typescript; not closed pending required passing test.,portal
+P1-THEORY-06-F04,open,Current lesson level mapping matches the P1 proposal at apps/portal/src/content/unit-levels.ts:167-174 and registry reads it at apps/portal/src/content/registry.ts:126-131. Required site-unit-levels portal test could not run: node --test failed with ERR_MODULE_NOT_FOUND for typescript; not closed pending required passing test.,portal
+P1-THEORY-06-F05,open,Current lesson level mapping matches the P1 proposal at apps/portal/src/content/unit-levels.ts:167-174 and registry reads it at apps/portal/src/content/registry.ts:126-131. Required site-unit-levels portal test could not run: node --test failed with ERR_MODULE_NOT_FOUND for typescript; not closed pending required passing test.,portal
+P1-THEORY-06-F06,open,Current lesson level mapping matches the P1 proposal at apps/portal/src/content/unit-levels.ts:171-174 and registry reads it at apps/portal/src/content/registry.ts:126-131. Required site-unit-levels portal test could not run: node --test failed with ERR_MODULE_NOT_FOUND for typescript; not closed pending required passing test.,portal
+P1-THEORY-06-F07,open,Current lesson level mapping matches the P1 proposal at apps/portal/src/content/unit-levels.ts:171-174 and registry reads it at apps/portal/src/content/registry.ts:126-131. Required site-unit-levels portal test could not run: node --test failed with ERR_MODULE_NOT_FOUND for typescript; not closed pending required passing test.,portal
+P1-THEORY-06-F08,open,Current lesson level mapping matches the P1 proposal at apps/portal/src/content/unit-levels.ts:173-174 and registry reads it at apps/portal/src/content/registry.ts:126-131. Required site-unit-levels portal test could not run: node --test failed with ERR_MODULE_NOT_FOUND for typescript; not closed pending required passing test.,portal
+P1-THEORY-06-F09,open,Current lesson level mapping matches the P1 proposal at apps/portal/src/content/unit-levels.ts:174 and registry reads it at apps/portal/src/content/registry.ts:126-131. Required site-unit-levels portal test could not run: node --test failed with ERR_MODULE_NOT_FOUND for typescript; not closed pending required passing test.,portal
+P1-THEORY-06-F02,open,"Source diagram remains block-beta at 00-theory/distributed-systems/kafka-storage-internals.md:41-51 and runtime fallback to source text is apps/portal/src/components/content/MermaidBlock.tsx:97-103. Crawl snapshot sha 23cb4ffda16313b68d46ad022d370ba8b25e9b68 predates current HEAD a1514eecdb92ef548fc7a2c9e395c0fa283c541e, so its render metric is stale; no fresh build/browser render was allowed.",content
+P1-THEORY-05-F02,open,"The level-first order and registry rank still do not equal the P1 suggested exact database sequence: apps/portal/src/content/unit-order.ts:10-15 and apps/portal/src/content/registry.ts:427-433; source rank at apps/portal/src/content/prereq-order.ts:246-255 places normalization/SQL before data-modeling, while level grouping changes displayed order. Required portal test could not run: node --test ... failed with ERR_MODULE_NOT_FOUND for typescript. Metrics sha 23cb4ffda16313b68d46ad022d370ba8b25e9b68 predates HEAD.",portal
+P1-THEORY-06-F10,open,"Current code now includes a curated THEORY_PAGE_ORDER at apps/portal/src/content/prereq-order.ts:258-271 and applies rank plus difficulty order at apps/portal/src/content/registry.ts:427-433. Displayed sequence is still determined by level-first behavior at apps/portal/src/content/unit-order.ts:10-15; required site-learning-order/site-prereq-order tests could not run because typescript is absent (ERR_MODULE_NOT_FOUND), so this order finding is not closed.",portal
+P1-THEORY-05-F04,closed,Current section route defines generateMetadata at apps/portal/src/app/theory/[topicArea]/page.tsx:20-22; the prior missing-metadata cause is resolved.,
+P1-THEORY-05-F05,blocked-owner,Owner decision required: whether a theory catalog is intentionally exempt from prev/next navigation or should participate in the reading chain. Current catalog renders PageHeader and ContentList only at apps/portal/src/app/theory/[topicArea]/page.tsx:30-35; not changed pending owner choice.,
+P1-THEORY-06-F11,closed,Current prose explains the join-semilattice directly and no longer calls it magic: 00-theory/distributed-systems/crdt-conflict-free-replicated-data-types.md:27-35.,
