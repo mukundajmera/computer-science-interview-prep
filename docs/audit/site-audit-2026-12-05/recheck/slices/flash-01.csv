@@ -1,16 +1,16 @@
 id,status,evidence,fix_location
-P1-FLASHCARDS-01-F01,unknown,,
-P1-FLASHCARDS-01-F09,unknown,,
-P1-FLASHCARDS-01-F10,unknown,,
-P1-FLASHCARDS-01-F12,unknown,,
-P1-FLASHCARDS-01-F02,unknown,,
-P1-FLASHCARDS-01-F05,unknown,,
-P1-FLASHCARDS-01-F06,unknown,,
-P1-FLASHCARDS-01-F11,unknown,,
-P1-FLASHCARDS-01-F13,unknown,,
-P1-FLASHCARDS-01-F07,unknown,,
-P1-FLASHCARDS-01-F08,unknown,,
-P1-FLASHCARDS-01-F14,unknown,,
-P1-FLASHCARDS-01-F03,unknown,,
-P1-FLASHCARDS-01-F15,unknown,,
-P1-FLASHCARDS-01-F04,unknown,,
+P1-FLASHCARDS-01-F01,open,"apps/portal/src/content/flashcards.ts:83-89 still assigns difficulty: ""intermediate"" to every deck; Phase 1 proposes mixed/no single catalog level.",portal
+P1-FLASHCARDS-01-F09,open,"apps/portal/src/app/flashcards/[deck]/page.tsx:42-52 renders the title, count/category, and viewer without a DifficultyBadge.",portal
+P1-FLASHCARDS-01-F10,closed,apps/portal/src/app/flashcards/[deck]/page.tsx:54-60 passes previous/next deck links into SiblingNav; apps/portal/tests/site-sibling-nav.test.mjs:103-123 checks every flashcard deck navigation.,
+P1-FLASHCARDS-01-F12,closed,"apps/portal/src/lib/flashcard-index.ts:6-13 clamps nextIndex to the last card; FlashcardViewer.tsx:341 also displays clampIndex(currentIndex, displayedCards.length).",
+P1-FLASHCARDS-01-F02,closed,apps/portal/src/content/flashcards.ts:94-95 applies the explicit curriculum deck order; apps/portal/tests/site-flashcard-order.test.mjs:116-123 checks the loader and exported index order.,
+P1-FLASHCARDS-01-F05,open,flashcards/ai-coding-interview.md:12-14 still contains two Back: fields in Card 1; apps/portal/src/content/flashcards.ts:58-59 captures from the first Back: through the section end.,content
+P1-FLASHCARDS-01-F06,blocked-owner,flashcards/AGENTS.md:7 requires question-only Markdown decks and forbids answers in primary files; P2-FLASHCARDS-01.md Finding check explicitly leaves whether site answers may be added to Mukund.,
+P1-FLASHCARDS-01-F11,open,apps/portal/src/content/flashcards.ts:54-59 splits only on Card headings and captures through section end; flashcards/backtracking.md:37-40 shows a ## Core Patterns heading before the next card.,portal
+P1-FLASHCARDS-01-F13,closed,apps/portal/src/app/flashcards/[deck]/FlashcardViewer.tsx:293-311 now pairs the white/gray card faces with dark:bg-gray-900 and dark:bg-gray-800 respectively.,
+P1-FLASHCARDS-01-F07,blocked-owner,flashcards/AGENTS.md:7 requires question-only Markdown decks; P2-FLASHCARDS-01.md Finding check documents the unresolved choice between retaining/removing current templated answers.,
+P1-FLASHCARDS-01-F08,open,apps/portal/src/app/flashcards/FlashcardCatalog.tsx:95-105 renders title/category/card count/difficulty but not deck description; flashcards/README.md:18-19 documents distinct focus descriptions for the two AI decks.,portal
+P1-FLASHCARDS-01-F14,open,"apps/portal/src/app/flashcards/page.tsx:19-20 still limits the subtitle to HLD, LLD and GenAI, omitting the other categories identified by the report.",portal
+P1-FLASHCARDS-01-F03,closed,apps/portal/src/content/flashcards.ts:28 routes database/networking to HLD and line 30 routes ml/applied-ml to GenAI before the Coding fallback.,
+P1-FLASHCARDS-01-F15,closed,apps/portal/src/content/route-manifest.ts:423-431 adds each flashcardDeck route; apps/portal/src/app/sitemap.ts:25 and apps/portal/src/content/search-index.ts:30 pass getAllDecks() as flashcardDecks.,
+P1-FLASHCARDS-01-F04,closed,apps/portal/src/app/flashcards/[deck]/page.tsx:16-20 exports generateMetadata using pageMetadata and flashcardDeckMeta for the deck route.,
