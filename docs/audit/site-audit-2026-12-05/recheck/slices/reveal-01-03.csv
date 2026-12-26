@@ -1,12 +1,12 @@
 id,status,evidence,fix_location
-P1-REVEAL-01-F01,unknown,,
-P1-REVEAL-02-F01,unknown,,
-P1-REVEAL-03-F02,unknown,,
-P1-REVEAL-01-F02,unknown,,
-P1-REVEAL-02-F02,unknown,,
-P1-REVEAL-03-F03,unknown,,
-P1-REVEAL-03-F05,unknown,,
-P1-REVEAL-01-F03,unknown,,
-P1-REVEAL-03-F01,unknown,,
-P1-REVEAL-02-F03,unknown,,
-P1-REVEAL-03-F04,unknown,,
+P1-REVEAL-01-F01,blocked-owner,apps/portal/src/app/reveal/quiz-answer/[quiz]/page.tsx:45-49 renders the answer article without any level badge; level labeling requires the owner decision specified by T-RECHECK §7.,
+P1-REVEAL-02-F01,blocked-owner,apps/portal/src/app/reveal/quiz-answer/[quiz]/page.tsx:45-49 renders the answer article without any level badge; level labeling requires the owner decision specified by T-RECHECK §7.,
+P1-REVEAL-03-F02,blocked-owner,apps/portal/src/app/reveal/quiz-answer/[quiz]/page.tsx:45-49 renders the answer article without any level badge; level labeling requires the owner decision specified by T-RECHECK §7.,
+P1-REVEAL-01-F02,closed,apps/portal/src/app/reveal/quiz-answer/[quiz]/page.tsx:50-56 renders SiblingNav with quiz-answer previous/next and back links.,
+P1-REVEAL-02-F02,closed,apps/portal/src/app/reveal/quiz-answer/[quiz]/page.tsx:50-56 renders SiblingNav with quiz-answer previous/next and back links.,
+P1-REVEAL-03-F03,closed,apps/portal/src/app/reveal/quiz-answer/[quiz]/page.tsx:50-56 renders SiblingNav with quiz-answer previous/next and back links.,
+P1-REVEAL-03-F05,open,"apps/portal/src/content/quizzes.ts:22-25 builds quiz entries from listMarkdownFiles; apps/portal/src/content/loader.ts:99-104 sorts markdown filenames alphabetically, and apps/portal/src/content/reveal-nav.ts:13-18 follows that quiz index order.",portal
+P1-REVEAL-01-F03,closed,"apps/portal/src/app/reveal/quiz-answer/[quiz]/page.tsx:21-28 exports generateMetadata using quiz title and pageMetadata, so this is no longer the generic layout title.",
+P1-REVEAL-03-F01,closed,apps/portal/src/app/reveal/quiz-answer/[quiz]/page.tsx:21-28 exports generateMetadata from quiz.title via pageMetadata; the generic-title finding is no longer present.,
+P1-REVEAL-02-F03,open,"quizzes/answers/intervals-sweepline-answers.md:10,17 retain malformed dangling-quote fragments, matching the confirmed P2-REVEAL-02 finding.",content
+P1-REVEAL-03-F04,open,"quizzes/answers/message-queues-streaming-answers.md:3,5 has Answers immediately followed by Question 1; quizzes/answers/salary-negotiation-answers.md:3,5 likewise has Detailed Answers followed immediately by Question 1.",content
