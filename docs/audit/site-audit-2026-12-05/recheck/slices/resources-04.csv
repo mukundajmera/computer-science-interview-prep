@@ -1,9 +1,9 @@
 id,status,evidence,fix_location
-P1-RESOURCES-04-F01,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /resources/templates/behavioral-story-template/ h1_count=1; /resources/templates/ h1_count=1; /resources/study-plans/1-month-plan/ h1_count=1,
-P1-RESOURCES-04-F03,unknown,,
-P1-RESOURCES-04-F07,unknown,,
-P1-RESOURCES-04-F04,unknown,,
-P1-RESOURCES-04-F05,unknown,,
-P1-RESOURCES-04-F06,unknown,,
-P1-RESOURCES-04-F02,unknown,,
-P1-RESOURCES-04-F08,unknown,,
+P1-RESOURCES-04-F01,closed,"Current-source spot-check: apps/portal/src/app/resources/[category]/[resource]/page.tsx:60-70 renders the route title h1 and Markdown from buildArticleOutline; apps/portal/src/content/heading-anchors.ts:236-249 defaults demote=true and annotates headings at line 205 with level+1, demoting Markdown # headings to h2. The old page-metrics snapshot is @23cb4ffda16313b68d46ad022d370ba8b25e9b68 and predates current HEAD.",
+P1-RESOURCES-04-F03,closed,"resources/study-plans/system-design-in-a-hurry.md:7-11 defines a checklist goal and usage; :15 onward gives timed phases (Day 1 Morning) and actionable tasks, so the formerly reported stub is now a substantive plan.",
+P1-RESOURCES-04-F07,closed,apps/portal/src/app/resources/[category]/[resource]/page.tsx:60-78 computes resourceNav and renders SiblingNav with previous/next/back links; apps/portal/tests/site-sibling-nav.test.mjs:235-242 asserts resource routes wire those links.,
+P1-RESOURCES-04-F04,blocked-owner,apps/portal/src/content/resources.ts:16-23 ResourceEntry has no difficulty field; the current detail route at apps/portal/src/app/resources/[category]/[resource]/page.tsx:63-79 renders category and title but no level badge. Adding proposed labels is an owner decision.,
+P1-RESOURCES-04-F05,open,apps/portal/src/content/resources.ts:82-99 maps listMarkdownFiles output directly; apps/portal/src/content/loader.ts:94-104 sorts Markdown filenames alphabetically. resources/study-plans/README.md:9-17 declares a different curated order (1-week before 1-month and Topic-Based before GenAI tracks).,portal
+P1-RESOURCES-04-F06,open,"resources/study-plans/README.md:9-17 lists seven plans and omits system-design-in-a-hurry; apps/portal/src/content/resources.ts:82-99 auto-discovers markdown files other than README.md, so the page is discoverable without index placement.",content
+P1-RESOURCES-04-F02,closed,apps/portal/src/app/resources/[category]/[resource]/page.tsx:34-39 exports generateMetadata and supplies resourceDetailMeta; apps/portal/tests/site-titles.test.mjs:87-100 checks dynamic-route metadata including resources.,
+P1-RESOURCES-04-F08,blocked-owner,"page-metrics.json@23cb4ffda16313b68d46ad022d370ba8b25e9b68 reports overflow_390px wide=17 (P1-RESOURCES-04 F08); snapshot git_sha differs from current HEAD 188acb9627d9d0c08a78826b6ff99331f829c192, so the viewport evidence is stale for current source. Needs a current mobile-browser/timed rendering check; no build run per task restriction.",
