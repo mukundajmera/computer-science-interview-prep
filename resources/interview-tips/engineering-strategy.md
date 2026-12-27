@@ -72,6 +72,8 @@ When asked to pitch a strategy you drove or design one on the spot, use a 4-minu
 
 ## Practice Questions and Short Answers
 
+This section covers How do you distinguish a technical strategy from an architecture design?, Two product teams disagree with your platform standard because it slows their next launch. How do you respond?, When should you build a shared platform versus letting teams solve problems locally?, How do you know if a technical strategy is working six months in?, What if an executive pushes for a full rewrite instead of an incremental migration?, and Describe a time your technical strategy had to pivot mid-execution..
+
 ### 1. How do you distinguish a technical strategy from an architecture design?
 An architecture design specifies components, interfaces, and data flow for a system. A technical strategy explains *why* the organization must move from its current state to a target state, which trade-offs govern decisions across teams, and how investments sequence over time to deliver business value.
 

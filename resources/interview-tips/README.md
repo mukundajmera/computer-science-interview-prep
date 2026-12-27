@@ -33,6 +33,8 @@ Guides to excel in different interview formats.
 
 ## 🎯 General Interview Strategy
 
+This section covers Before the Interview, During the Interview, and After the Interview.
+
 ### Before the Interview
 1. **Review 2-3 systems** you're most comfortable with
 2. **Practice drawing diagrams** quickly and clearly
@@ -57,6 +59,8 @@ Guides to excel in different interview formats.
 ---
 
 ## ⏱️ Time Management
+
+This section covers For LLD (45-60 min interview) and For HLD (45-60 min interview).
 
 ### For LLD (45-60 min interview)
 
@@ -85,6 +89,8 @@ Guides to excel in different interview formats.
 
 ## 📋 Interview Day Checklist
 
+This section covers Technical Prep, Logistics, and Mindset.
+
 ### Technical Prep
 - [ ] Review CONCEPTS.md cheatsheet
 - [ ] Practice one HLD problem end-to-end
@@ -106,6 +112,8 @@ Guides to excel in different interview formats.
 ---
 
 ## 💬 Useful Phrases
+
+This section covers Starting the Interview, During Design, When Stuck, and Handling Feedback.
 
 ### Starting the Interview
 - "Before I start designing, I have a few clarifying questions..."

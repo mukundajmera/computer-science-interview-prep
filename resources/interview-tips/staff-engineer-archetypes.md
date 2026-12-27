@@ -25,6 +25,8 @@ These four shapes are defined by the primary operating lever an engineer uses to
 
 ## Accountabilities and Interviewer Signals by Shape
 
+This section covers Execution Anchor, Boundary Custodian, Deep-Risk Specialist, and Organizational Multiplier.
+
 ### 1. Execution Anchor
 - **Accountable for:** Translating fuzzy product bets into concrete milestones, spotting integration risks early, mentoring senior engineers through design reviews, and keeping delivery predictable when requirements shift.
 - **Signals interviewers look for:** Evidence that a complex initiative shipped faster or safer *because* you scoped it cleanly, delegated well, and removed blockers for other engineers rather than doing every hard task yourself.

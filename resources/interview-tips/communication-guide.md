@@ -16,6 +16,8 @@ Technical skills alone aren't enough. Interviewers evaluate:
 
 ## 📢 Think Out Loud
 
+This section covers Why It Matters, How to Do It, Phrases for Thinking Out Loud, and Practice Tips.
+
 ### Why It Matters
 - Shows your thought process
 - Allows interviewer to help guide you
@@ -47,6 +49,8 @@ Technical skills alone aren't enough. Interviewers evaluate:
 
 ## 📐 Structure Your Answers
 
+This section covers The Three-Part Structure, Example, and Transition Phrases.
+
 ### The Three-Part Structure
 
 1. **Introduction** - State what you're about to explain
@@ -77,6 +81,8 @@ Technical skills alone aren't enough. Interviewers evaluate:
 
 ## 🧠 Behavioral Answer Delivery
 
+This section covers High-Signal Sequence, Fast Calibration Checklist, and Behavioral Follow-Up Prompts.
+
 ### High-Signal Sequence
 1. Decode the tested signal (ownership, conflict, ambiguity, communication, growth).
 2. Select one story with scope calibrated to your target level.
@@ -102,6 +108,8 @@ Related:
 ---
 
 ## 📊 Use Diagrams Effectively
+
+This section covers Why Diagrams Matter, Diagram Best Practices, and Example Diagram Narration.
 
 ### Why Diagrams Matter
 - Visual communication is faster
@@ -148,6 +156,8 @@ Related:
 
 ## ❓ Ask Good Questions
 
+This section covers Types of Questions to Ask, Timing Your Questions, and Questions to Avoid.
+
 ### Types of Questions to Ask
 
 **Clarifying scope:**
@@ -185,6 +195,8 @@ Related:
 
 ## 🔄 Handle Feedback Gracefully
 
+This section covers Mindset, How to Respond to Feedback, Phrases for Handling Feedback, and Don't Do This.
+
 ### Mindset
 - Feedback is **collaboration**, not criticism
 - Interviewers want you to **succeed**
@@ -221,6 +233,8 @@ Related:
 
 ## ⏱️ Time Management Tips
 
+This section covers Pacing Guidelines, How to Pace Yourself, and Signaling Transitions.
+
 ### Pacing Guidelines
 
 | Interview Length | Phase Timing |
@@ -250,6 +264,8 @@ Related:
 ---
 
 ## 💬 Useful Phrases Cheatsheet
+
+This section covers Starting the Interview, During Design, When Stuck, and Wrapping Up.
 
 ### Starting the Interview
 
@@ -290,6 +306,8 @@ Related:
 
 ## 🚫 Common Communication Mistakes
 
+This section covers Avoid These Behaviors.
+
 ### Avoid These Behaviors
 
 | Mistake | Why It's Bad | What to Do Instead |
@@ -305,6 +323,8 @@ Related:
 ---
 
 ## 🎭 Body Language (Video Interviews)
+
+This section covers Do's and Don'ts.
 
 ### Do's
 - ✅ Look at the camera when speaking
@@ -323,6 +343,8 @@ Related:
 ---
 
 ## 📝 Practice Exercises
+
+This section covers Exercise 1: Explain to a Non-Technical Person, Exercise 2: Record Yourself, Exercise 3: Partner Practice, and Exercise 4: Diagram Under Time Pressure.
 
 ### Exercise 1: Explain to a Non-Technical Person
 Pick a system and explain it as if to someone without technical background. This forces clarity.
