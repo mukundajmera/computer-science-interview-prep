@@ -21,6 +21,7 @@ interface Props {
 export function ProgressDashboard({ knownIds, registryMap, sections }: Props) {
   const { progress, completedCount, toggleComplete, removeLegacy, validateProgressFile, importProgress } = useProgress(knownIds);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const [notice, setNotice] = useState<string | null>(null);
   const [pathTicks, setPathTicks] = useState<Record<string, Record<string, boolean>>>({});
 
   useEffect(() => {
@@ -96,7 +97,7 @@ export function ProgressDashboard({ knownIds, registryMap, sections }: Props) {
       // queued it, so release the object URL on the next task.
       setTimeout(() => URL.revokeObjectURL(url), 0);
     } catch {
-      alert(
+      setNotice(
         `Could not save ${fileName || "the progress file"}. The browser blocked the download.`
       );
     }
@@ -107,13 +108,13 @@ export function ProgressDashboard({ knownIds, registryMap, sections }: Props) {
     if (!file) return;
     const reader = new FileReader();
     reader.onerror = () => {
-      alert(`Could not read ${file.name}.`);
+      setNotice(`Could not read ${file.name}.`);
     };
     reader.onload = (event) => {
       const content = event.target?.result as string;
       const validation = validateProgressFile(content);
       if (!validation.ok) {
-        alert(`Could not import progress: ${validation.error}`);
+        setNotice(`Could not import progress: ${validation.error}`);
         return;
       }
 
@@ -139,9 +140,9 @@ export function ProgressDashboard({ knownIds, registryMap, sections }: Props) {
 
       const result = importProgress(content, mode);
       if (result.ok) {
-        alert(mode === "merge" ? "Progress merged successfully!" : "Progress imported successfully!");
+        setNotice(mode === "merge" ? "Progress merged successfully!" : "Progress imported successfully!");
       } else {
-        alert(`Could not import progress: ${result.error}`);
+        setNotice(`Could not import progress: ${result.error}`);
       }
     };
     reader.readAsText(file);
@@ -164,6 +165,17 @@ export function ProgressDashboard({ knownIds, registryMap, sections }: Props) {
 
   return (
     <div className="max-w-4xl">
+      {notice && (
+        <p
+          role="status"
+          className="mb-4 flex items-start justify-between gap-3 rounded border border-blue-200 bg-blue-50 px-3 py-2 text-sm text-blue-900 dark:border-blue-800 dark:bg-blue-950 dark:text-blue-100"
+        >
+          <span>{notice}</span>
+          <button type="button" onClick={() => setNotice(null)} className="shrink-0 font-medium underline">
+            Dismiss
+          </button>
+        </p>
+      )}
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold">📈 Progress Dashboard</h1>

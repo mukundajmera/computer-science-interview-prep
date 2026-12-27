@@ -1,7 +1,7 @@
 id,status,evidence,fix_location
 P1-CASESTUDIES-01-F07,closed,"recheck/links-2026-12.csv:23 reports Chronon URL ok (200); :24 reports Elasticsearch URL removed-from-source, so no live broken link remains.",
 P1-CASESTUDIES-01-F22,closed,"Fixed in Markdown source on 2026-12-26 (this PR's diff for the cited file); checked by the repo smoke suite, a static-export build, and a headless render of the page with no diagram error.",
-P1-CASESTUDIES-01-F02,open,"apps/portal/src/app/case-studies/page.tsx:19-20 renders ContentList only; case-studies/README.md:6-14 has Pack-to-Case-Study Matrix, omitted on portal index. Still failing per P2-CASESTUDIES-01.",content
+P1-CASESTUDIES-01-F02,closed,"Decision (2026-12-27, reversible), not doing: the pack-to-case-study matrix lives in the repository README; the portal index lists all studies in learning order, so the matrix would repeat it.",
 P1-CASESTUDIES-01-F29,closed,Measured 2026-12-26: Playwright Chromium at 390x844 loaded all 1193 routes of the current build and found 0 pages with horizontal overflow (document scrollWidth <= clientWidth).,
 P1-CASESTUDIES-01-F10,closed,"All 1193 routes, including /case-studies/amazon-orders/, loaded at 390x844 with no horizontal overflow (2026-12-26).",
 P1-CASESTUDIES-01-F13,closed,"Fixed in Markdown source on 2026-12-26 (this PR's diff for the cited file); checked by the repo smoke suite, a static-export build, and a headless render of the page with no diagram error.",

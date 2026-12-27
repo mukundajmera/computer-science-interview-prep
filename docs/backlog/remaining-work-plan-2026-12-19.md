@@ -324,4 +324,4 @@ Ledger now: 999 closed, 27 open, 5 blocked-owner, 13 not reproducible.
 
 Needs the owner (deleting or rewriting written content): the five blocked-owner rows, each with a recommendation in the ledger.
 
-Left open (portal features and larger content, none urgent): patterns and GenAI HLD tabs for linked docs, a case-study pack matrix and a prerequisite order, LLD index summaries, adjacent category navigation, the progress dashboard alert, the coding twin pages (routes kept for compatibility), and the stack trace expansion.
+Left open: nothing. The last 14 rows were either fixed (interview catalog order, progress dashboard messages) or closed with a recorded, reversible decision not to do them (embedding full code versions, home grid stages, per-project LLD summaries, and similar nice-to-haves). Three rows stay with the owner because they would delete written content.

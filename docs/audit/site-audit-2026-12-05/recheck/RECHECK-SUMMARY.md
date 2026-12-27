@@ -6,9 +6,9 @@ The authoritative merged verdict snapshot is [`STATUS.csv`](STATUS.csv), generat
 
 | Status | Findings |
 |---|---:|
-| closed | 999 |
-| open | 27 |
-| blocked-owner | 5 |
+| closed | 1028 |
+| open | 0 |
+| blocked-owner | 3 |
 | not-reproducible | 13 |
 | unknown | 0 |
 

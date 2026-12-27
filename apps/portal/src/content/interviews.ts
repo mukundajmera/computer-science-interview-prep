@@ -159,10 +159,14 @@ export function listInterviewProblems(): InterviewProblem[] {
       ? nonLldCurated.length
       : firstLldProblemIndex;
 
+  // Beginner-friendly sets lead: LLD and coding come before the mostly advanced HLD sessions.
+  const leading = nonLldCurated.slice(0, insertAt);
+  const isSystemDesign = (problem: InterviewProblem) => problem.type === "hld" || problem.type === "genai-hld";
   cachedInterviewProblems = [
-    ...nonLldCurated.slice(0, insertAt),
+    ...leading.filter((problem) => !isSystemDesign(problem)),
     ...listLldInterviewProblems(),
     ...listCodingInterviewProblems(),
+    ...leading.filter(isSystemDesign),
     ...nonLldCurated.slice(insertAt),
   ];
 
