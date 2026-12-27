@@ -85,13 +85,13 @@ Deep-dive analyses of production systems at massive scale.
 
 ## 📈 Learning Path
 
-### 🟢 Beginner
-Start with simpler fan-out and feed problems:
+### 🟢 Start here
+Begin with the simpler fan-out and feed problems (every case study is a full-system walkthrough, rated Advanced on the site):
 1. **[Twitter Timeline](twitter-timeline/)** - Classic fan-out on write vs read
 2. **[Instagram Feed](instagram-feed/)** - Photo storage and feed ranking
 3. **[LinkedIn Feed](linkedin-feed/)** - Graph-based professional network
 
-### 🟡 Intermediate
+### 🟡 Next
 Infrastructure and reliability challenges:
 4. **[Netflix Streaming](netflix-streaming/)** - CDN and video delivery
 5. **[WhatsApp Messaging](whatsapp-messaging/)** - Real-time messaging at scale

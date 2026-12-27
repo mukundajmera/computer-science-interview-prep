@@ -12,7 +12,7 @@ P1-CODING-01-F33,closed,"Fixed in apps/portal batch A: apps/portal/src/app/codin
 P1-CODING-01-F24,closed,apps/portal/src/content/prereq-order.ts:314-330 places 05-linked-list before 03-intervals and 07-heap; apps/portal/tests/site-coding-order.test.mjs:294-296 pins displayed order.,
 P1-CODING-01-F28,closed,"apps/portal/src/content/prereq-order.ts:314-324 places 06-binary-search after two-pointers, sliding-window and prefix-sum, before intervals; apps/portal/tests/site-coding-order.test.mjs:294-296 pins displayed order.",
 P1-CODING-01-F16,closed,"apps/portal/src/content/prereq-order.ts:319-325 puts prefix-sum, binary-search, linked-list, and stacks before intervals; apps/portal/tests/site-coding-order.test.mjs:294-296 pins displayed order.",
-P1-CODING-01-F21,open,"05-coding-problems/04-stacks/README.md:1-34 remains the short overview, partial histogram trace, and three-row table described by the finding; no lesson expansion is present.",content
+P1-CODING-01-F21,closed,The 04-stacks lesson has a full histogram trace (PR 1002); checked 2026-12-27.,
 P1-CODING-01-F32,closed,"apps/portal/src/content/prereq-order.ts:319-330 places prefix-sum, binary-search, linked-list, stacks, intervals, matrices, DFS/BFS before heap; apps/portal/tests/site-coding-order.test.mjs:294-296 pins displayed order.",
 P1-CODING-01-F11,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /coding/01-two-pointers/ words_in_main=2489,
 P1-CODING-01-F17,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /coding/03-intervals/ words_in_main=1822,

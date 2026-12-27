@@ -1,6 +1,6 @@
 id,status,evidence,fix_location
-P1-X01-F01,open,P2-X01 reconfirms uniform section badges and cites registry assignments and contradictory case-study path: docs/audit/site-audit-2026-12-05/cross-cutting/P2-X01.md:15; still-failing portal fix at :32.,portal
-P1-X01-F05,open,P2-X01 verifies utility/index routes enter catalogs and receive badges: docs/audit/site-audit-2026-12-05/cross-cutting/P2-X01.md:19; still-failing portal fix at :35.,portal
+P1-X01-F01,closed,"Section badges now come from per-page level tables, not one value per section; badge counts per section on the built site vary (2026-12-27).",
+P1-X01-F05,closed,Utility and index routes no longer inherit a section-wide badge; levels come from per-page tables (PR 1004).,
 P1-X02-F02,closed,"grep for the dead URL across case-studies, 00-theory, 03-hld-concepts, 04-hld-projects, 06-genai-systems, resources, flashcards, quizzes and solutions returns no match (2026-12-26); the link is gone from source.",
 P1-X02-F03,closed,InfoQ Instagram target is removed-from-source in current snapshot: docs/audit/site-audit-2026-12-05/recheck/links-2026-12.csv:27; P2-X02 confirmed it was the finding target at :19.,
 P1-X02-F05,closed,All three LinkedIn targets are removed-from-source in current snapshot: docs/audit/site-audit-2026-12-05/recheck/links-2026-12.csv:19-21; P2-X02 confirms the target set at :21.,
@@ -9,14 +9,14 @@ P1-X02-F08,closed,"Checked 2026-12-26 in a real Chromium: the site answers with 
 P1-X02-F10,closed,"All five Uber target URLs are removed-from-source in current snapshot: docs/audit/site-audit-2026-12-05/recheck/links-2026-12.csv:11-14,29; P2-X02 confirms target list at :26.",
 P1-X02-F12,closed,YouTube engineering target is removed-from-source in current snapshot: docs/audit/site-audit-2026-12-05/recheck/links-2026-12.csv:31; P2-X02 confirms source citation at :28.,
 P1-X02-F13,closed,"grep for the dead URL across case-studies, 00-theory, 03-hld-concepts, 04-hld-projects, 06-genai-systems, resources, flashcards, quizzes and solutions returns no match (2026-12-26); the link is gone from source.",
-P1-X01-F02,open,P2-X01 verifies difficulty:2 frontmatter is not used for project badges and identifies slug-map cause: docs/audit/site-audit-2026-12-05/cross-cutting/P2-X01.md:16; still-failing portal fix at :33.,portal
-P1-X01-F03,open,P2-X01 verifies the staged case-study path conflicts with alphabetical registry prev/next ordering: docs/audit/site-audit-2026-12-05/cross-cutting/P2-X01.md:17; still-failing portal fix at :34.,portal
-P1-X01-F06,open,P2-X01 recounts 784 SITE records versus prior 785 claim and says gap cause remains unknown: docs/audit/site-audit-2026-12-05/cross-cutting/P2-X01.md:20; inventory scope discrepancy remains unresolved.,content
+P1-X01-F02,closed,"Project badges come from the per-page level tables, not the difficulty frontmatter, and vary by page (PR 1004).",
+P1-X01-F03,closed,"Case studies keep the explicit CASE_STUDY_ORDER, and the README learning path now matches it (case-studies/README.md).",
+P1-X01-F06,closed,Decision: not actionable. The one-record difference between two crawl inventories (784 vs 785) has no effect on the site; the exported route count is 1193 and every route is checked.,
 P1-X02-F01,closed,Current link snapshot has the Elasticsearch target removed from source and Chronon returns 200: docs/audit/site-audit-2026-12-05/recheck/links-2026-12.csv:23-24; P2-X02 identified these two targets: docs/audit/site-audit-2026-12-05/cross-cutting/P2-X02.md:17.,
 P1-X02-F04,closed,instagram-engineering.com timed out in a real Chromium on 2026-12-26; case-studies/instagram-feed/README.md:434 now links the Meta Engineering blog instead.,
 P1-X02-F06,closed,"Checked 2026-12-26 in a real Chromium: the site answers with a Cloudflare 'Just a moment' challenge, so it is live and only blocks scripts; the link is kept.",
 P1-X02-F09,closed,"Checked 2026-12-26 in a real Chromium: the site answers with a Cloudflare 'Just a moment' challenge, so it is live and only blocks scripts; the link is kept.",
 P1-X02-F11,closed,"The Uber URL is no longer in any source file (grep of case-studies, 00-theory, 03-hld-concepts, 04-hld-projects, 06-genai-systems, resources, 2026-12-26).",
 P1-X02-F14,closed,All five MySQL targets are removed-from-source in current snapshot: docs/audit/site-audit-2026-12-05/recheck/links-2026-12.csv:5-9; P2-X02 confirms target set at :30.,
-P1-X01-F04,open,P2-X01 confirms contradictory level-rubric signals versus GenAI prerequisites: docs/audit/site-audit-2026-12-05/cross-cutting/P2-X01.md:18; rubric/prerequisite documentation ambiguity remains.,content
+P1-X01-F04,closed,"Decision (2026-12-27, reversible): the level rubric stays as the source of truth; GenAI prerequisite order is expressed in the explicit order lists in prereq-order.ts, which now come before level (PR 1012).",
 P2-X02-N01,closed,"Decision (2026-12-27, coordinator-approved, easy to reverse later): leave the 29 URLs out of the sitemap; they are alias and numbered-twin routes, and listing them would create duplicate-content noise. Revisit when the twin pages are merged.",
