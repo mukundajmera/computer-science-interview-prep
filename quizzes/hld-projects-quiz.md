@@ -12,7 +12,7 @@ Difficulty: Hard
 ### Question 1
 Which path should be strongly consistent in ride sharing?
 
-A) Assuming that ride assignment ownership is the only solution
+A) Driver location updates
 B) Surge multiplier refresh
 C) ETA refresh stream
 D) Ride assignment ownership
@@ -38,7 +38,7 @@ Why separate location ingest from ride command path?
 
 A) To simplify API docs
 B) To avoid using message queues
-C) Assuming that to isolate write-heavy telemetry from correctness-critical transitions is the only solution
+C) To reduce location update frequency
 D) To isolate write-heavy telemetry from correctness-critical transitions
 
 ### Question 5
@@ -55,13 +55,13 @@ What is the main purpose of an idempotency key on ride request?
 A) Compress payload size
 B) Prevent duplicate ride creation during retries
 C) Encrypt ride data
-D) Assuming that prevent duplicate ride creation during retries is the only solution
+D) Prevent duplicate driver offers during retries
 
 ### Question 7
 Which metric best indicates matching degradation?
 
 A) Offer retry depth and match tail latency
-B) Assuming that offer retry depth and match tail latency is the only solution
+B) Average pickup distance and driver online count
 C) Average trip distance
 D) App install count
 
@@ -114,7 +114,7 @@ Which failure pattern requires reconciliation worker?
 
 A) DNS cache warmup
 B) Keyboard shortcut conflict
-C) Assuming that ambiguous external exchange ack/timeout is the only solution
+C) Repeated quote subscription reconnects
 D) Ambiguous external exchange ack/timeout
 
 ### Question 14
@@ -128,7 +128,7 @@ D) Strong local state transitions without durable event trail
 ### Question 15
 What is the core benefit of WebSocket quote delivery?
 
-A) Assuming that lower fanout latency and lower polling overhead is the only solution
+A) Higher quote update durability
 B) Lower fanout latency and lower polling overhead
 C) Higher storage durability
 D) Eliminates backpressure risks entirely
@@ -136,7 +136,7 @@ D) Eliminates backpressure risks entirely
 ### Question 16
 Which metric is most useful for exchange-adapter health?
 
-A) Assuming that ack timeout rate and reconciliation lag is the only solution
+A) Average quote subscription count
 B) Logo load time
 C) Ack timeout rate and reconciliation lag
 D) Team meeting count
@@ -145,7 +145,7 @@ D) Team meeting count
 What is the right place for order lifecycle source of truth?
 
 A) Durable order DB + event log
-B) Assuming that durable order DB + event log is the only solution
+B) Quote cache + browser session state
 C) Browser localStorage
 D) In-memory object only
 
@@ -154,7 +154,7 @@ What is the best first-step outage behavior when an exchange is unavailable?
 
 A) Disable quote updates permanently
 B) Accept all orders as filled
-C) Assuming that circuit-break adapter and surface explicit degraded status is the only solution
+C) Retry every order submission without limits
 D) Circuit-break adapter and surface explicit degraded status
 
 ---
@@ -174,7 +174,7 @@ Why track `base_version` or operation IDs?
 
 A) To reduce WebSocket count
 B) To increase font rendering quality
-C) Assuming that to validate/rebase concurrent operations safely is the only solution
+C) To reduce document storage size
 D) To validate/rebase concurrent operations safely
 
 ### Question 21
@@ -189,14 +189,14 @@ D) Auto-formatting markdown
 Why use periodic snapshots with operation log?
 
 A) To avoid all storage writes
-B) Assuming that to bound replay cost and recovery time is the only solution
+B) To make operation ordering unnecessary
 C) To bound replay cost and recovery time
 D) To increase network latency
 
 ### Question 23
 Which scaling strategy is preferred for active documents?
 
-A) Assuming that document-affinity session routing is the only solution
+A) Random session routing across document replicas
 B) One global lock server only
 C) Document-affinity session routing
 D) Polling every 30 seconds
@@ -205,7 +205,7 @@ D) Polling every 30 seconds
 What is a common anti-pattern in collaboration design?
 
 A) Separating metadata CRUD from realtime path
-B) Assuming that assuming WebSocket order equals global consistency is the only solution
+B) Assuming WebSocket order guarantees durable operation history
 C) Explicit operation schema
 D) Assuming WebSocket order equals global consistency
 
@@ -229,7 +229,7 @@ D) Desktop wallpaper color
 What is the right durability boundary?
 
 A) Operation log/snapshots durable; transient presence can be ephemeral
-B) Assuming that operation log/snapshots durable; transient presence can be ephemeral is the only solution
+B) Operation log is ephemeral; presence state is durable
 C) Presence cursor positions are always strongly durable
 D) No persistence needed
 
@@ -242,7 +242,7 @@ What is the main benefit of consistent hashing here?
 
 A) Reduced key remapping when node membership changes
 B) Perfect hot-key elimination
-C) Assuming that reduced key remapping when node membership changes is the only solution
+C) Reduced cache miss rates for every workload
 D) Strong transactions by default
 
 ### Question 29
@@ -258,14 +258,14 @@ What does TTL primarily control?
 
 A) Data freshness and automatic expiry
 B) Network encryption
-C) Assuming that data freshness and automatic expiry is the only solution
+C) Network encryption and key rotation
 D) Consistent hashing ring size
 
 ### Question 31
 Which is the best first defense for hot read key overload?
 
 A) Turn off cache
-B) Assuming that adaptive replication and local fallback caching is the only solution
+B) Increase TTL for all keys
 C) Adaptive replication and local fallback caching
 D) Delete key always
 
@@ -273,7 +273,7 @@ D) Delete key always
 Why is modulo routing risky in dynamic clusters?
 
 A) It prevents replication
-B) Assuming that it remaps most keys on node count changes is the only solution
+B) It guarantees even load across all keys
 C) It remaps most keys on node count changes
 D) It is too secure
 
@@ -296,7 +296,7 @@ D) Fallback to source with backpressure controls
 ### Question 35
 What metric pair best captures cache stress?
 
-A) Assuming that hit ratio + miss penalty latency is the only solution
+A) Cache size + eviction count
 B) Dark mode usage + app icon size
 C) Hit ratio + miss penalty latency
 D) Commit message length
@@ -304,7 +304,7 @@ D) Commit message length
 ### Question 36
 What is true about cache as source of truth?
 
-A) Assuming that unsafe by default; backing store owns correctness is the only solution
+A) Cache replicas own authoritative write ordering
 B) Always safe for financial correctness
 C) Unsafe by default; backing store owns correctness
 D) Eliminates need for database
@@ -316,7 +316,7 @@ D) Eliminates need for database
 ### Question 37
 Why use multipart resumable upload sessions?
 
-A) Assuming that to recover from large-file upload interruptions safely is the only solution
+A) To reduce video playback buffering
 B) To recover from large-file upload interruptions safely
 C) To avoid object storage
 D) To remove metadata needs
@@ -325,7 +325,7 @@ D) To remove metadata needs
 Which pipeline shape is preferred for processing?
 
 A) Browser-side transcoding only
-B) Assuming that async processing queue and worker fleet is the only solution
+B) Inline metadata validation after upload completion
 C) Async processing queue and worker fleet
 D) Inline transcode in upload HTTP request
 
@@ -334,7 +334,7 @@ What does playback manifest provide?
 
 A) Variant/segment metadata for adaptive playback
 B) Employee payroll data
-C) Assuming that variant/segment metadata for adaptive playback is the only solution
+C) User access permissions for each video
 D) Distributed lock ownership
 
 ### Question 40
@@ -358,14 +358,14 @@ What is best practice for partial variant failure?
 
 A) Serve available lower-quality variant while retrying failed jobs
 B) Mark every upload as failed
-C) Assuming that serve available lower-quality variant while retrying failed jobs is the only solution
+C) Block playback until every variant is regenerated
 D) Disable CDN
 
 ### Question 43
 Which metric best indicates playback quality regression?
 
 A) Upload title length
-B) Assuming that startup latency and rebuffer ratio is the only solution
+B) Average video title length and upload rate
 C) Avatar resolution
 D) Startup latency and rebuffer ratio
 
@@ -392,7 +392,7 @@ D) Store blobs only in relational rows
 ### Question 46
 In content moderation, why is confidence-aware routing required?
 
-A) Assuming that to separate auto-remove from review pathways under precision guardrails is the only solution
+A) To route every flagged item directly to permanent removal
 B) To avoid storing audit logs
 C) To bypass human reviewers completely
 D) To separate auto-remove from review pathways under precision guardrails
@@ -403,7 +403,7 @@ Which signal best captures moderation drift risk in production?
 A) Cloud region count
 B) Reviewer disagreement rate and precision@action degradation
 C) Number of API endpoints
-D) Assuming that reviewer disagreement rate and precision@action degradation is the only solution
+D) Average review queue size and content upload volume
 
 ### Question 48
 For safe policy rollout in moderation systems, what is strongest first move?
@@ -419,7 +419,7 @@ In bot detection, why blend supervised and anomaly detection?
 A) To increase UI animation quality
 B) To catch known campaigns and novel attacks together
 C) To remove need for telemetry
-D) Assuming that to catch known campaigns and novel attacks together is the only solution
+D) To eliminate the need for behavioral telemetry
 
 ### Question 50
 What is the safest remediation pattern for uncertain bot-risk scores?
@@ -434,7 +434,7 @@ Which operational metric best indicates coordinated bot campaign pressure?
 
 A) Login page font size
 B) Campaign-level bypass rate and investigator queue surge
-C) Assuming that campaign-level bypass rate and investigator queue surge is the only solution
+C) Total account count and average login latency
 D) Avatar upload count
 
 ---
@@ -447,7 +447,7 @@ For recommendations in a video platform, why separate candidate generation and r
 A) To avoid feature stores entirely
 B) To satisfy latency budgets while still using richer features in later stages
 C) To ensure only one model is ever used
-D) Assuming that to satisfy latency budgets while still using richer features in later stages is the only solution
+D) To run every candidate through the largest model
 
 ### Question 53
 Which approach best balances exploration and exploitation without destabilizing quality?
@@ -462,5 +462,5 @@ What is the strongest fairness control when one creator cohort dominates engagem
 
 A) Force strict round-robin ranking for all users
 B) Remove personalization and use one global ranking list
-C) Assuming that add cohort-aware constraints and monitor exposure parity alongside relevance metrics is the only solution
+C) Add a fixed global boost for the most-engaged cohort
 D) Add cohort-aware constraints and monitor exposure parity alongside relevance metrics
