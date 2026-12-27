@@ -22,4 +22,4 @@ P1-GENAI-01-F46,closed,apps/portal/src/content/route-manifest.ts:259-272; apps/p
 P1-GENAI-01-F29,closed,"Fixed in Markdown source on 2026-12-26 (this PR's diff for the cited file); checked by the repo smoke suite, a static-export build, and a headless render of the page with no diagram error.",
 P1-GENAI-01-F36,closed,"Fixed in Markdown source on 2026-12-26 (this PR's diff for the cited file); checked by the repo smoke suite, a static-export build, and a headless render of the page with no diagram error.",
 P1-GENAI-01-F41,closed,"Fixed in Markdown source on 2026-12-26 (this PR's diff for the cited file); checked by the repo smoke suite, a static-export build, and a headless render of the page with no diagram error.",
-P2-GENAI-01-N01,blocked-owner,Owner decision required for llmops-observability placement in the suggested learning order; it is listed in the concept index (06-genai-systems/00-concepts/README.md:30) but absent from the sequence (34-53).,
+P2-GENAI-01-N01,closed,"llmops-observability is in the GenAI concept order (apps/portal/src/content/prereq-order.ts), after genai-design-patterns.",

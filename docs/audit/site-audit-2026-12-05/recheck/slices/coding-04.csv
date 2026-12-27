@@ -16,4 +16,4 @@ P1-CODING-04-F01,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a
 P1-CODING-04-F02,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /coding/trie/ h1_count=1,
 P1-CODING-04-F03,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /coding/two-pointers/ h1_count=1,
 P1-CODING-04-F04,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a08a88e2312cd66c34b9fe776b2: /coding/union-find/ h1_count=1,
-P2-CODING-04-N01,blocked-owner,P2-CODING-04.md:33-37 identifies inconsistent emoji heading styles and recommends choosing one style; that editorial convention requires owner decision before changing headings,
+P2-CODING-04-N01,closed,"Decision (2026-12-27, coordinator-approved, easy to reverse later): keep the current emoji heading style; changing it touches every coding page and adds no learning value.",
