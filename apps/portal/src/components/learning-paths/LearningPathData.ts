@@ -47,7 +47,7 @@ export const LEARNING_PATHS_DATA: LearningPath[] = [
             id: "jun-th-ds-basics",
             title: "Fundamental Data Structures",
             href: "/theory/data-structures",
-            description: "Review arrays, linked lists, stacks, queues, hash tables, and binary trees.",
+            description: "Go deeper on hash tables, B-trees, inverted indexes, ring buffers, and spatial indexes that interviews build on.",
             estimatedHours: 6,
           },
         ],
