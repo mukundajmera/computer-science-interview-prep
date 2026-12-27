@@ -36,7 +36,7 @@ D) Requirements -> capacity -> interfaces -> architecture -> deep dives
 ### Question 4
 A strong wrap-up should include:
 
-A) Assuming that final design + key trade-off + risk note is the only solution
+A) Final design + key trade-off only
 B) Final design + key trade-off + risk note
 C) Future roadmap only
 D) A list of all tools considered
@@ -66,7 +66,7 @@ Best CAP framing in interviews:
 
 A) Label the whole system AP or CP once
 B) Choose per operation based on business harm and failure mode
-C) Assuming that choose per operation based on business harm and failure mode is the only solution
+C) Choose per system based on average uptime and latency
 D) Always choose consistency
 
 ### Question 8
@@ -90,7 +90,7 @@ CAP consistency is closest to:
 
 A) Network throughput
 B) SQL schema constraints
-C) Assuming that read visibility behavior under partition is the only solution
+C) Write durability guarantees during normal operation
 D) Read visibility behavior under partition
 
 ---
@@ -119,12 +119,12 @@ Range sharding is strongest for:
 A) Range scans over adjacent key intervals
 B) Hot-key mitigation by itself
 C) Strictly random access with no ordering
-D) Assuming that range scans over adjacent key intervals is the only solution
+D) Point lookups over unrelated key intervals
 
 ### Question 14
 Hash sharding risk with modulo routing:
 
-A) Assuming that significant remap when shard count changes is the only solution
+A) Minor remap when shard count changes
 B) Strong consistency by default
 C) No routing layer needed
 D) Significant remap when shard count changes
@@ -144,7 +144,7 @@ D) Scatter-gather on every request
 ### Question 16
 Primary operational benefit of consistent hashing:
 
-A) Assuming that reduced key remapping on node membership changes is the only solution
+A) Reduced replica lag during node membership changes
 B) Automatic hotspot elimination
 C) Elimination of replica needs
 D) Reduced key remapping on node membership changes
@@ -153,7 +153,7 @@ D) Reduced key remapping on node membership changes
 Virtual nodes are mainly used to:
 
 A) Encrypt shard traffic
-B) Assuming that improve distribution and support weighted capacity is the only solution
+B) Improve write throughput and eliminate replica lag
 C) Replace replication
 D) Improve distribution and support weighted capacity
 
@@ -199,14 +199,14 @@ If write throughput is moderate and stable, first move is usually:
 A) Optimize schema/indexing and validate headroom
 B) Multi-region active-active rollout
 C) CRDT adoption
-D) Assuming that optimize schema/indexing and validate headroom is the only solution
+D) Add read replicas and validate headroom
 
 ### Question 23
 A healthy anti-premature-sharding statement is:
 
 A) "I will shard when measured pressure exceeds safe headroom"
 B) "Sharding is always future-proof"
-C) Assuming that "I will shard when measured pressure exceeds safe headroom" is the only solution
+C) "I will shard when the dataset reaches a fixed size"
 D) "I will shard now to avoid future migration"
 
 ### Question 24
@@ -222,7 +222,7 @@ Which metric pair best gates migration rollout?
 
 A) P99 latency impact and data parity checks
 B) Number of meetings and code churn
-C) Assuming that p99 latency impact and data parity checks is the only solution
+C) P99 latency impact and deployment duration
 D) Team availability and sprint velocity
 
 ---
@@ -249,7 +249,7 @@ D) Stop serving traffic globally
 Shard at 95% CPU while others are 35%. First response:
 
 A) Diagnose skew type, apply short-term guardrails, then structural fix
-B) Assuming that diagnose skew type, apply short-term guardrails, then structural fix is the only solution
+B) Add replicas to the hot shard, then rebalance the cluster
 C) Immediate full rearchitecture
 D) Ignore if SLA not breached today
 
@@ -265,7 +265,7 @@ D) Change routing in one deploy without verification
 Staff-level closing signal in interviews:
 
 A) Tying each major component to a measured risk and fallback plan
-B) Assuming that tying each major component to a measured risk and fallback plan is the only solution
+B) Tying each component to a technology choice and cost estimate
 C) Listing many technologies without linkage
 D) Ending after diagram only
 
@@ -300,7 +300,7 @@ D) Use cache-aside with targeted invalidations and TTL refreshers
 ### Question 34
 Which tactic balances latency and freshness for read-heavy APIs?
 
-A) Assuming that stale-while-revalidate: serve cached data and refresh asynchronously is the only solution
+A) Cache-aside: serve cached data and refresh synchronously
 B) Stale-while-revalidate: serve cached data and refresh asynchronously
 C) Serve from replicas without any refresh logic
 D) Always hit the primary data store for every request
@@ -314,7 +314,7 @@ During unpredictable write spikes, the safest first move is to:
 
 A) Queue writes through a durable buffer and batch them against the primary database
 B) Start sharding immediately across hundreds of partitions
-C) Queue writes through a durable buffer and batch them against the primary cache in most system architectures
+C) Queue writes through a durable buffer and batch them against the read replicas
 D) Disable monitoring until traffic subsides
 
 ### Question 36
@@ -350,7 +350,7 @@ Which upload strategy best supports resumable transfers for multi-gigabyte files
 
 A) Split the upload into multiple chunked requests tracked by a session coordinator
 B) Upload the entire blob in one synchronous request to the database
-C) Split the upload into single chunked requests tracked by a session coordinator in most system architectures
+C) Split the upload into one request tracked by a session coordinator
 D) Retry at the network layer without tracking chunks
 
 ### Question 40
@@ -372,7 +372,7 @@ D) Sending blobs as email attachments
 ### Question 42
 Ensuring blob integrity and access controls requires:
 
-A) Assuming that signed URLs, checksum validation, and metadata tags is the only solution
+A) Signed URLs, checksum validation, and client-side cache tags
 B) Trusting clients to verify integrity offline
 C) Random identifiers and no validation
 D) Signed URLs, checksum validation, and metadata tags
@@ -385,7 +385,7 @@ D) Signed URLs, checksum validation, and metadata tags
 Coordinating background jobs reliably is best done with:
 
 A) Workers retrying independently without centralized status
-B) Assuming that a job tracker, durable queue, and lease-based worker coordination is the only solution
+B) A job tracker, best-effort queue, and lease-based worker coordination
 C) A job tracker, durable queue, and lease-based worker coordination
 D) Unlimited threads per request with no tracking
 
@@ -437,7 +437,7 @@ D) Downgrade to SSE, then long polling, without replay cursor support
 Which controls are most important for persistent real-time channels?
 
 A) Unlimited idle sockets and no heartbeat
-B) Assuming that heartbeats, idle timeout, per-connection fanout caps, and jittered reconnect is the only solution
+B) Heartbeats, idle timeout, unlimited per-connection fanout, and jittered reconnect
 C) Heartbeats, idle timeout, per-connection fanout caps, and jittered reconnect
 D) Disable auth refresh on long-lived sessions
 
@@ -471,12 +471,12 @@ Distributed locking is safest when paired with:
 A) Single lock for the entire service domain
 B) Lease expiry plus fencing tokens validated at write boundary
 C) Client-side mutex only
-D) Assuming that lease expiry plus fencing tokens validated at write boundary is the only solution
+D) Lease expiry plus client-side fencing tokens validated before writes
 
 ### Question 54
 When should you introduce a workflow orchestrator over event choreography?
 
-A) Assuming that multi-step cross-service flows needing retries, compensation, and checkpoints is the only solution
+A) Single-step cross-service flows needing retries and checkpoints
 B) Single-service, single-step operations
 C) Multi-step cross-service flows needing retries, compensation, and checkpoints
 D) Stateless telemetry ingestion
@@ -489,7 +489,7 @@ D) Stateless telemetry ingestion
 Which system most strongly requires key-level contention control for correctness?
 
 A) Daily batch ETL
-B) Assuming that online auction highest-bid update is the only solution
+B) Online auction bid history pagination
 C) Online auction highest-bid update
 D) Log archive pipeline
 
@@ -506,7 +506,7 @@ In social post search, what is the safest source-of-truth model?
 
 A) Search index as only write store
 B) Client-side index only
-C) Assuming that oLTP as source, async index projection is the only solution
+C) OLTP as source, synchronous index projection
 D) OLTP as source, async index projection
 
 ### Question 58
@@ -515,13 +515,13 @@ Top-K at very high volume should prefer:
 A) Random sampling only
 B) Precomputed windowed ranking
 C) Query-time global scan
-D) Assuming that precomputed windowed ranking is the only solution
+D) Query-time global ranking on every request
 
 ### Question 59
 Price-drop notification workflows are best modeled as:
 
 A) Static cron report
-B) Assuming that durable multi-step workflow is the only solution
+B) Stateless single-step workflow
 C) Spreadsheet export job
 D) Durable multi-step workflow
 
@@ -537,7 +537,7 @@ D) Embedded in cache key
 What is a common anti-pattern in online auction design?
 
 A) Idempotent bid submission
-B) Assuming that ignoring close-time race semantics is the only solution
+B) Partitioning accepted bids by auction ID
 C) Durable accepted-bid storage
 D) Ignoring close-time race semantics
 
@@ -571,7 +571,7 @@ Social search relevance and freshness trade-offs should be:
 A) Hidden from requirements
 B) Solved only by bigger servers
 C) Explicitly stated and measured
-D) Assuming that explicitly stated and measured is the only solution
+D) Explicitly stated but not measured
 
 ### Question 66
 In a staged rollout across many new projects, strongest quality guard is:
@@ -590,7 +590,7 @@ In an AI-enabled coding interview, best first step is:
 
 A) Clarify requirements and constraints, then phase the plan
 B) Focus only on prompt style
-C) Never clarify requirements and constraints, then phase the plan during normal operations
+C) Phase the plan first, then clarify requirements and constraints
 D) Start optimizing complexity immediately
 
 ### Question 68
@@ -607,13 +607,13 @@ In structured platform rounds, what is usually most critical early?
 A) Building custom tooling
 B) Codebase orientation and phase pacing
 C) Multi-model benchmarking
-D) Assuming that codebase orientation and phase pacing is the only solution
+D) Tool customization and prompt tuning
 
 ### Question 70
 For open-ended rounds, strongest signal is:
 
 A) Avoiding tests to move faster
-B) Assuming that demonstrating structured workflow, verification, and explainability is the only solution
+B) Demonstrating structured workflow without verification
 C) Demonstrating structured workflow, verification, and explainability
 D) Deferring architecture decisions to later
 
@@ -623,13 +623,13 @@ Which orientation checkpoint is highest value before implementation?
 A) Memorizing all filenames
 B) Rewriting modules to preferred style
 C) Identifying entry flow and key invariants
-D) Assuming that identifying entry flow and key invariants is the only solution
+D) Identifying entry flow and preferred coding style
 
 ### Question 72
 What is the safest verify loop after AI-generated edits?
 
 A) No verification if code looks correct
-B) Assuming that walkthrough + targeted checks + tests is the only solution
+B) Walkthrough + broad refactor + full regression suite
 C) Walkthrough + targeted checks + tests
 D) Code walkthrough only
 
@@ -647,4 +647,4 @@ If time pressure forces one cut, least safe to skip is:
 A) Last optimization brainstorm
 B) Extra benchmark scenario
 C) Final verification checkpoint
-D) Assuming that final verification checkpoint is the only solution
+D) Final design summary
