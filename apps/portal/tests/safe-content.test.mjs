@@ -416,26 +416,34 @@ test("every wrapper in solutions/ resolves to its STRONG-ANSWER and real solutio
     assert.ok(raw.split(/\s+/).length < 250, `${rel} is longer than a wrapper`);
     stubs.push(file);
   }
-  assert.equal(stubs.filter((f) => f.startsWith("lld-")).length, 34);
-  for (const f of ["lld-task-planner.md", "lld-deck-of-cards.md", "lld-payment-system.md", "lld-atm-system.md", "lld-lru-cache.md", "lld-parking-lot.md", "lld-library-management.md", "lld-ad-click-aggregator.md"]) {
-    assert.ok(stubs.includes(f), f);
+  // Audit RW-064 (short interview pages, 2026-12): 33 pointer pages were rewritten as standalone
+  // 350 to 550 word answers that still link to their STRONG-ANSWER. They are no longer wrappers.
+  const rewritten = ["hld-ad-click-aggregator.md", "hld-job-scheduler.md", "hld-live-comments.md", "hld-metrics-monitoring.md", "hld-online-auction.md", "hld-payment-system.md", "hld-price-tracking-service.md", "hld-social-post-search.md", "hld-web-crawler.md", "lld-ad-click-aggregator.md", "lld-car-rental.md", "lld-chess-game.md", "lld-elevator-system.md", "lld-finite-state-machine.md", "lld-hotel-reservation.md", "lld-job-scheduler.md", "lld-library-management.md", "lld-linkedin-connection.md", "lld-live-comments.md", "lld-message-queue.md", "lld-movie-ticket-booking.md", "lld-online-shopping-cart.md", "lld-price-tracking-service.md", "lld-rate-limiter.md", "lld-restaurant-management.md", "lld-ride-sharing-system.md", "lld-snake-and-ladder.md", "lld-splitwise.md", "lld-task-planner.md", "lld-tic-tac-toe.md", "lld-web-crawler.md", "lld-webhook-dispatcher.md", "lld-youtube-top-k.md"];
+  for (const f of rewritten) {
+    const raw = fs.readFileSync(path.join(dir, f), "utf-8");
+    assert.ok(!stubs.includes(f), `${f} should be a standalone answer, not a wrapper`);
+    assert.ok(raw.split(/\s+/).length >= 300, `${f} is too short for a standalone answer`);
+    assert.ok(/STRONG-ANSWER\.md\)/.test(raw), `${f} lost its link to the canonical answer`);
   }
-  // Audit step 8f (P1-REVEAL-07-F01): nine HLD files held a generic template outline (no
-  // problem-specific content); each is now a wrapper for its project's STRONG-ANSWER.md.
-  assert.deepEqual(
-    stubs.filter((f) => f.startsWith("hld-")),
-    ["hld-ad-click-aggregator.md", "hld-job-scheduler.md", "hld-live-comments.md", "hld-metrics-monitoring.md", "hld-online-auction.md", "hld-payment-system.md", "hld-price-tracking-service.md", "hld-social-post-search.md", "hld-web-crawler.md"].sort()
-  );
-  assert.equal(stubs.length, 43);
+  assert.equal(stubs.filter((f) => f.startsWith("hld-")).length, 0);
+  for (const f of ["lld-task-planner.md", "lld-deck-of-cards.md", "lld-payment-system.md", "lld-atm-system.md", "lld-lru-cache.md", "lld-parking-lot.md", "lld-library-management.md"]) {
+    assert.ok(stubs.includes(f) || untouchedWithLink.includes(f), f);
+  }
   // No remaining HLD solution carries the generic template phrases.
   for (const file of fs.readdirSync(dir).filter((f) => f.startsWith("hld-") && f.endsWith(".md"))) {
     const raw = fs.readFileSync(path.join(dir, file), "utf-8");
     assert.equal(/Clarify FR\/NFR and hard constraints|Clarify core functional requirements and strict out-of-scope|Present explicit read path, write path, and async path/.test(raw), false, file);
   }
   // Real content that cites the strong answer (code fences or a full outline) is not replaced.
-  assert.deepEqual(untouchedWithLink, [
+  const realContent = [
     "lld-amazon-locker.md", "lld-connect-four.md", "lld-instagram-core.md", "lld-logging-framework.md",
     "lld-meeting-room-scheduler.md", "lld-multi-policy-cache.md", "lld-online-auction.md",
     "lld-social-post-search.md", "lld-stack-overflow.md", "lld-text-editor.md", "lld-unix-vfs.md",
-  ]);
+  ];
+  // Pages that cite the strong answer and are not wrappers: the original real solutions plus
+  // the pages rewritten as standalone answers (checked above).
+  assert.deepEqual(
+    untouchedWithLink.filter((f) => !rewritten.includes(f)),
+    realContent
+  );
 });
