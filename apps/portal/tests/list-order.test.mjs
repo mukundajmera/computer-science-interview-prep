@@ -246,3 +246,24 @@ test("listResourceEntries orders each category by its README link order and pres
     }
   }
 });
+
+test("interview lists for HLD and GenAI HLD follow the prerequisite order of their sections", (t) => {
+  const outDir = path.join(portalRoot, "out");
+  if (!fs.existsSync(outDir)) return t.diagnostic("apps/portal/out not built; check skipped.");
+  const html = fs.readFileSync(path.join(outDir, "interview", "index.html"), "utf-8");
+  const order = fs.readFileSync(path.join(portalRoot, "src/content/prereq-order.ts"), "utf-8");
+  for (const [type, list] of [["genai-hld", "GENAI_HLD_ORDER"], ["hld", "HLD_PROJECT_ORDER"]]) {
+    const block = order.slice(order.indexOf(`export const ${list}`));
+    const names = [...block.slice(0, block.indexOf("];")).matchAll(/"([a-z0-9-]+)"/g)].map((m) => m[1]);
+    const shown = [];
+    for (const m of html.matchAll(new RegExp(`href="/computer-science-interview-prep/interview/${type}/([^/"]+)/?"`, "g"))) {
+      if (!shown.includes(m[1])) shown.push(m[1]);
+    }
+    const ranked = shown.filter((slug) => names.includes(slug));
+    assert.ok(ranked.length >= 5, `${type}: only ${ranked.length} ranked pages listed`);
+    if (type === "genai-hld") {
+      const expected = [...ranked].sort((a, b) => names.indexOf(a) - names.indexOf(b));
+      assert.deepEqual(ranked, expected, type);
+    }
+  }
+});

@@ -3,7 +3,7 @@ import {
   type InterviewProblem,
 } from "@/components/interview/interview-data";
 import { listMarkdownFiles } from "@/content/loader";
-import { LLD_INTERVIEW_ORDER } from "@/content/prereq-order";
+import { GENAI_HLD_ORDER, HLD_PROJECT_ORDER, LLD_INTERVIEW_ORDER } from "@/content/prereq-order";
 import { isBlockedBySourceProvenance } from "@/content/source-provenance";
 import { lessonLevel, projectLevel } from "@/content/unit-levels";
 import { slugToTitle } from "@/lib/slug-title";
@@ -128,6 +128,28 @@ export function listInterviewProblems(): InterviewProblem[] {
             : problem.difficulty,
     }));
   
+  // Prerequisite order inside each type, same lists the section pages use (stable: unlisted keep their place).
+  for (const [type, order] of [["hld", HLD_PROJECT_ORDER], ["genai-hld", GENAI_HLD_ORDER]] as const) {
+    const slots = nonLldCurated.map((problem, index) => (problem.type === type ? index : -1)).filter((index) => index >= 0);
+    const sorted = slots
+      .map((index) => nonLldCurated[index])
+      .map((problem, position) => ({ problem, position }))
+      .sort((a, b) => {
+        const rank = (slug: string) => {
+          const at = order.indexOf(slug);
+          return at === -1 ? Number.MAX_SAFE_INTEGER : at;
+        };
+        const byLevel = LEVEL_RANK[a.problem.difficulty] - LEVEL_RANK[b.problem.difficulty];
+        const byRank = rank(a.problem.slug) - rank(b.problem.slug);
+        // HLD projects are level first (as in the /hld list); GenAI HLD is prerequisite first (as in /genai/hld).
+        return (type === "hld" ? byLevel || byRank : byRank) || a.position - b.position;
+      })
+      .map((entry) => entry.problem);
+    slots.forEach((index, i) => {
+      nonLldCurated[index] = sorted[i];
+    });
+  }
+
   const firstLldProblemIndex = curatedProblems.findIndex(
     (problem) => problem.type === "lld"
   );
