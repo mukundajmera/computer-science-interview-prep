@@ -69,13 +69,13 @@ test("the registry orders every section with orderByLevel", () => {
   for (const call of [
     "genaiConcepts: orderExplicit(genaiConcepts, folderOf, GENAI_CONCEPT_ORDER)",
     "genaiLLD: orderByLevel(genaiLLD)",
-    "genaiHLD: orderByLevel(genaiHLD, () => \"\", (item) => genaiHldRank(folderOf(item)))",
+    "genaiHLD: orderByLevel(genaiHLD, () => \"\", (item) => genaiHldRank(folderOf(item)), true)",
     "caseStudies: orderExplicit(caseStudies, folderOf, CASE_STUDY_ORDER)",
   ]) {
     assert.ok(registry.includes(call), call);
   }
   assert.ok(
-    /theory: orderByLevel\(\s*theory,\s*\(item\) => item\.topicArea,\s*\(item\) => theoryRank\(item\.href\.replace\("\/theory\/", ""\)\)\s*\)/.test(
+    /theory: orderByLevel\(\s*theory,\s*\(item\) => item\.topicArea,\s*\(item\) => theoryRank\(item\.href\.replace\("\/theory\/", ""\)\),\s*true\s*\)/.test(
       registry
     )
   );
@@ -95,7 +95,7 @@ test("the registry orders every section with orderByLevel", () => {
     )
   );
   assert.ok(
-    /hldConcepts: orderByLevel\(\s*hldConcepts,\s*\(\) => "",\s*\(item\) => hldConceptRank\(folderOf\(item\)\)\s*\)/.test(
+    /hldConcepts: orderByLevel\(\s*hldConcepts,\s*\(\) => "",\s*\(item\) => hldConceptRank\(folderOf\(item\)\),\s*true\s*\)/.test(
       registry
     )
   );
@@ -124,7 +124,7 @@ test("orderByLevel breaks ties inside a level with the editorial rank, never acr
 
 // --- exported pages: every previous/next chain climbs in level ---------------
 
-const PREREQ_ORDERED = ["/genai/concepts/", "/case-studies/"];
+const PREREQ_ORDERED = ["/genai/concepts/", "/case-studies/", "/hld-concepts/", "/theory/", "/genai/hld/"];
 const RANK = { beginner: 0, intermediate: 1, advanced: 2 };
 const BASE = "/computer-science-interview-prep";
 
@@ -207,7 +207,7 @@ test("section index lists follow the learning order", (t) => {
   }
   const level = routeLevels();
   const wrong = [];
-  for (const section of ["lld", "hld", "hld-concepts"]) {
+  for (const section of ["lld", "hld"]) {
     const html = fs.readFileSync(path.join(outDir, section, "index.html"), "utf-8");
     const hrefs = [...html.matchAll(new RegExp(`href="${BASE}(/${section}/[^"/]+/)"`, "g"))].map(
       (match) => match[1]

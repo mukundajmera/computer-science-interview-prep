@@ -449,7 +449,8 @@ export function buildRegistry(): ContentRegistry {
     theory: orderByLevel(
       theory,
       (item) => item.topicArea,
-      (item) => theoryRank(item.href.replace("/theory/", ""))
+      (item) => theoryRank(item.href.replace("/theory/", "")),
+      true
     ),
     patterns: orderByLevel(
       patterns,
@@ -464,7 +465,8 @@ export function buildRegistry(): ContentRegistry {
     hldConcepts: orderByLevel(
       hldConcepts,
       () => "",
-      (item) => hldConceptRank(folderOf(item))
+      (item) => hldConceptRank(folderOf(item)),
+      true
     ),
     hldProjects: orderByLevel(
       hldProjects,
@@ -474,7 +476,7 @@ export function buildRegistry(): ContentRegistry {
     // Audit-supplied prerequisite order overrides the level order here (prereq-order.ts).
     genaiConcepts: orderExplicit(genaiConcepts, folderOf, GENAI_CONCEPT_ORDER),
     genaiLLD: orderByLevel(genaiLLD),
-    genaiHLD: orderByLevel(genaiHLD, () => "", (item) => genaiHldRank(folderOf(item))),
+    genaiHLD: orderByLevel(genaiHLD, () => "", (item) => genaiHldRank(folderOf(item)), true),
     codingTopics: orderByLevel(
       codingTopics,
       () => "",

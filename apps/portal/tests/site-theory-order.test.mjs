@@ -197,7 +197,12 @@ test("every rule between two pages of one level holds in the order", () => {
   assert.deepEqual(broken, []);
 });
 
-test("rules across levels are overridden by level order, and the list is exactly the known one", () => {
+test("rules across levels now hold too, because the editorial order comes before level", () => {
+  const brokenAcross = RULES.filter(([a, b]) => LEVELS[a] !== LEVELS[b] && !(at(a) < at(b))).map(([a, b]) => `${a}<${b}`);
+  assert.deepEqual(brokenAcross, []);
+});
+
+test("the cross-level rules are exactly the known list", () => {
   assert.deepEqual(
     [...LEVEL_OVERRIDDEN].sort(),
     [
@@ -217,7 +222,7 @@ test("rules across levels are overridden by level order, and the list is exactly
   );
 });
 
-// The order the site shows (topic areas A to Z, then level, then the editorial rank), pinned in full.
+// The order the site shows (topic areas A to Z, then the editorial prerequisite rank, which comes before level), pinned in full.
 const PINNED_SITE_ORDER = [
   "big-data-structures/README",
   "big-data-structures/trie",
@@ -233,36 +238,36 @@ const PINNED_SITE_ORDER = [
   "concurrency/synchronization-primitives-and-barriers",
   "concurrency/lock-free-data-structures-and-aba",
   "concurrency/ring-buffers",
+  "data-structures/inverted-indexes-and-roaring-bitmaps",
   "data-structures/b-trees-and-b-plus-trees",
   "data-structures/spatial-and-multidimensional-indexing",
-  "data-structures/inverted-indexes-and-roaring-bitmaps",
   "data-structures/ring-buffers-and-gorilla-compression",
   "data-structures/advanced-hash-tables",
   "data-structures/big-data-structures",
-  "database-concepts/acid-properties",
-  "database-concepts/data-modeling",
-  "database-concepts/indexing",
-  "database-concepts/rum-conjecture",
-  "database-concepts/columnar-storage",
-  "database-concepts/database-normalization-theory",
   "database-concepts/b-plus-tree-indexing-and-latch-crabbing",
   "database-concepts/aries-recovery-algorithm",
+  "database-concepts/acid-properties",
+  "database-concepts/data-modeling",
+  "database-concepts/database-normalization-theory",
   "database-concepts/sql-vs-nosql",
+  "database-concepts/indexing",
+  "database-concepts/rum-conjecture",
   "database-concepts/replication",
   "database-concepts/sharding",
   "database-concepts/change-data-capture",
+  "database-concepts/columnar-storage",
+  "distributed-systems/time-clocks-and-ordering",
   "distributed-systems/fallacies-of-distributed-computing",
   "distributed-systems/logical-time-and-vector-clocks",
+  "distributed-systems/wal-and-lsm-trees",
+  "distributed-systems/quorum-consistency-and-anti-entropy",
+  "distributed-systems/raft-consensus-protocol",
   "distributed-systems/crdt-foundations",
   "distributed-systems/crdt-conflict-free-replicated-data-types",
   "distributed-systems/kafka-storage-internals",
   "distributed-systems/swim-gossip-protocol",
   "distributed-systems/paxos-consensus-family",
-  "distributed-systems/time-clocks-and-ordering",
-  "distributed-systems/wal-and-lsm-trees",
   "distributed-systems/paxos-consensus-variants",
-  "distributed-systems/quorum-consistency-and-anti-entropy",
-  "distributed-systems/raft-consensus-protocol",
   "distributed-systems/two-phase-and-three-phase-commit",
   "distributed-systems/atomic-commit-2pc-3pc",
   "networking-basics/networking-essentials",
@@ -271,31 +276,31 @@ const PINNED_SITE_ORDER = [
   "networking-basics/websockets",
   "networking-basics/grpc",
   "networking-basics/tcp-udp-and-congestion-control",
-  "oop-principles/encapsulation-abstraction",
   "oop-principles/solid-principles",
+  "oop-principles/encapsulation-abstraction",
   "oop-principles/composition-vs-inheritance",
   "oop-principles/dry-kiss-yagni",
-  "security-and-auth/cryptography-tls-and-password-hashing",
-  "security-and-auth/oauth2-and-oidc-protocols",
   "security-and-auth/application-security-and-threat-modeling",
+  "security-and-auth/cryptography-tls-and-password-hashing",
   "security-and-auth/authentication-sessions-and-jwts",
   "security-and-auth/authorization-rbac-abac-rebac",
-  "system-design-fundamentals/back-of-envelope",
+  "security-and-auth/oauth2-and-oidc-protocols",
   "system-design-fundamentals/client-server-architecture",
   "system-design-fundamentals/horizontal-vs-vertical-scaling",
   "system-design-fundamentals/sync-vs-async",
   "system-design-fundamentals/monolith-vs-microservices",
   "system-design-fundamentals/stateless-vs-stateful",
+  "system-design-fundamentals/cap-theorem",
+  "system-design-fundamentals/pacelc-theorem",
+  "system-design-fundamentals/back-of-envelope",
   "system-design-fundamentals/concurrency-in-lld",
   "system-design-fundamentals/concurrency-paradigms",
   "system-design-fundamentals/system-design-interview-delivery-framework",
-  "system-design-fundamentals/lambda-vs-kappa-architecture",
-  "system-design-fundamentals/cap-theorem",
-  "system-design-fundamentals/pacelc-theorem",
   "system-design-fundamentals/memory-models-and-cache-coherence",
   "system-design-fundamentals/flp-impossibility",
   "system-design-fundamentals/distributed-snapshots-chandy-lamport",
   "system-design-fundamentals/byzantine-fault-tolerance",
+  "system-design-fundamentals/lambda-vs-kappa-architecture",
 ];
 
 test("the order the site shows is pinned page by page", () => {
@@ -303,7 +308,6 @@ test("the order the site shows is pinned page by page", () => {
   const shown = [...ORDER].sort(
     (a, b) =>
       areas.indexOf(areaOf(a)) - areas.indexOf(areaOf(b)) ||
-      RANK[LEVELS[a]] - RANK[LEVELS[b]] ||
       at(a) - at(b)
   );
   assert.deepEqual(shown, PINNED_SITE_ORDER);
