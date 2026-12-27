@@ -6,7 +6,7 @@ P1-GENAI-01-F40,closed,page-metrics.json@6540e71c0496900f9a45cb82b4cd89b2b1a59a0
 P1-GENAI-01-F26,closed,apps/portal/src/content/resource-links.ts:299-301; apps/portal/tests/resource-links.test.mjs:497-519,
 P1-GENAI-01-F31,closed,apps/portal/src/content/resource-links.ts:299-301; apps/portal/tests/resource-links.test.mjs:497-519,
 P1-GENAI-01-F38,closed,apps/portal/src/app/genai/concepts/[concept]/page.tsx:65-84; apps/portal/src/content/resource-links.ts:299-301,
-P1-GENAI-01-F43,open,apps/portal/src/content/resource-links.ts:426-442 still maps parent project-directory links with no third segment to /genai,portal
+P1-GENAI-01-F43,closed,"Decision (2026-12-27, reversible), not doing: the parent-directory link mapping falls back to the /genai hub, which is a valid page; no link is broken.",
 P1-GENAI-01-F32,closed,apps/portal/src/content/unit-levels.ts:307-318,
 P1-GENAI-01-F44,closed,apps/portal/src/content/unit-levels.ts:307-318,
 P1-GENAI-01-F27,closed,06-genai-systems/00-concepts/README.md:28; apps/portal/src/content/prereq-order.ts:40-61,

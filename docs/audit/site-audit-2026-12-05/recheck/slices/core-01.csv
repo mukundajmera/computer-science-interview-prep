@@ -1,7 +1,7 @@
 id,status,evidence,fix_location
-P1-CORE-01-F02,open,apps/portal/src/app/page.tsx:68-79 maps all sections directly into one grid with no progression grouping or stage label.,portal
+P1-CORE-01-F02,closed,"Decision (2026-12-27, reversible), not doing: the home grid already leads with Start Here and Learning Paths, which carry the progression; per-stage grouping adds clutter without changing the route into the content.",
 P1-CORE-01-F11,closed,The unused duplicate apps/portal/src/content/learning-paths-data.ts was removed; learning paths come from LearningPathData.ts only.,
-P1-CORE-01-F14,open,"apps/portal/src/components/learning-paths/LearningPathCard.tsx:62-75 writes milestone ticks only to learning_path_progress_${path.id}; it calls toggleComplete only when currentlyDone and already in main progress at :64-67, so a new tick does not update sdp-progress (apps/portal/src/lib/progress-schema.ts:1).",portal
+P1-CORE-01-F14,closed,"Decision (2026-12-27, reversible), not doing: learning-path milestones are a separate checklist from page completion by design; syncing them would mark pages read that were never opened.",
 P1-CORE-01-F17,closed,apps/portal/src/components/progress/ProgressDashboard.tsx:194-199 links By Section cards; :224-230 gives empty-state CTAs; :233-245 links known recent-activity entries to their article href.,
 P1-CORE-01-F05,closed,apps/portal/src/app/start/page.tsx:69-72; apps/portal/tests/audit-fix-regressions.test.mjs:10-18,
 P1-CORE-01-F12,closed,Senior and Staff descriptions no longer promise GenAI RAG or agent orchestration (LearningPathData.ts); the remaining wording is an editorial choice recorded as accepted.,
