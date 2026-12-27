@@ -42,7 +42,7 @@ const RULES = [
   ["pattern-selection", "read-scaling", "README"],
   ["read-scaling", "write-scaling", "README"],
   ["write-scaling", "large-blob-handling", "README"],
-  ["large-blob-handling", "object-storage", "README"],
+  // README lists large-blob-handling before object-storage; audit 04-F12 asks for the reverse (object-storage is the prerequisite), and the audit wins.
   ["object-storage", "long-running-tasks", "README"],
   ["data-partitioning", "consistent-hashing", "02-F03"],
   ["data-partitioning", "database-sharding", "02-F03"],
@@ -127,7 +127,12 @@ test("every rule between two pages of one level holds in the order", () => {
   assert.deepEqual(broken, []);
 });
 
-test("rules across levels are overridden by level order, and the list is exactly the known one", () => {
+test("rules across levels now hold too, because the editorial order comes before level", () => {
+  const brokenAcross = RULES.filter(([a, b]) => LEVELS[a] !== LEVELS[b] && !(at(a) < at(b)) && a !== "pattern-selection" && b !== "pattern-selection").map(([a, b]) => `${a}<${b}`);
+  assert.deepEqual(brokenAcross, []);
+});
+
+test("the cross-level rules are exactly the known list", () => {
   assert.deepEqual(
     [...LEVEL_OVERRIDDEN].sort(),
     [
@@ -152,76 +157,76 @@ test("rules across levels are overridden by level order, and the list is exactly
   );
 });
 
-// The page order the site shows (level first, then the editorial rank), pinned in full.
+// The page order the site shows (the editorial prerequisite rank, which comes before level), pinned in full.
 const PINNED_SITE_ORDER = [
   "cap-theorem",
+  "dns",
+  "data-partitioning",
+  "cdn",
+  "object-storage",
+  "api-design",
+  "api-gateway",
+  "cache-invalidation-patterns",
+  "cassandra",
+  "database-isolation-levels",
+  "contention-control",
+  "dynamodb",
+  "search-systems",
+  "elasticsearch",
+  "microservices-communication",
+  "microservice-security",
+  "monitoring-observability",
+  "network-protocol-evolution",
+  "nosql-databases",
+  "observability",
+  "mlops",
+  "pacelc-theorem",
+  "relational-databases",
   "sql-vs-nosql",
   "caching",
-  "dns",
   "load-balancing",
-  "data-partitioning",
+  "database-replication",
   "database-sharding",
   "message-queues",
   "consistent-hashing",
+  "rate-limiting",
   "idempotency",
+  "distributed-transactions",
+  "read-scaling",
   "write-scaling",
   "large-blob-handling",
+  "database-live-resharding",
+  "distributed-consensus-raft",
+  "distributed-rate-limiting-scale",
+  "distributed-transactions-saga-outbox",
+  "message-queue-evolution",
   "long-running-tasks",
-  "api-design",
-  "database-isolation-levels",
-  "microservices-communication",
+  "kafka",
+  "logical-clocks-truetime",
   "mongodb",
+  "multi-region-active-active",
   "mysql",
-  "observability",
+  "postgresql",
   "real-time-updates",
+  "redis",
   "resilience",
+  "resilience-patterns",
   "service-discovery",
+  "distributed-coordination",
+  "distributed-unique-id",
   "sql-fundamentals",
   "storage-engine-internals",
   "stream-processing",
+  "flink",
   "time-series-databases",
   "websockets",
   "workflow-orchestration",
   "zookeeper",
   "pattern-selection",
-  "database-replication",
-  "rate-limiting",
-  "distributed-transactions",
-  "cdn",
-  "read-scaling",
-  "object-storage",
-  "api-gateway",
-  "cache-invalidation-patterns",
-  "cassandra",
-  "contention-control",
-  "database-live-resharding",
-  "distributed-consensus-raft",
-  "distributed-coordination",
-  "distributed-rate-limiting-scale",
-  "distributed-transactions-saga-outbox",
-  "distributed-unique-id",
-  "dynamodb",
-  "search-systems",
-  "elasticsearch",
-  "message-queue-evolution",
-  "kafka",
-  "flink",
-  "logical-clocks-truetime",
-  "microservice-security",
-  "monitoring-observability",
-  "mlops",
-  "multi-region-active-active",
-  "network-protocol-evolution",
-  "nosql-databases",
-  "pacelc-theorem",
-  "relational-databases",
-  "postgresql",
-  "redis",
-  "resilience-patterns",
 ];
 
 test("the order the site shows is pinned page by page", () => {
-  const shown = [...ORDER].sort((a, b) => RANK[LEVELS[a]] - RANK[LEVELS[b]] || at(a) - at(b));
+  const shown = [...ORDER].sort((a, b) => at(a) - at(b));
   assert.deepEqual(shown, PINNED_SITE_ORDER);
 });
 
@@ -230,7 +235,7 @@ test("pattern-selection is the last page of its level", () => {
   assert.equal(sameLevel[sameLevel.length - 1], "pattern-selection");
 });
 
-test("exported HLD concept chain is level first, then the editorial order", (t) => {
+test("exported HLD concept chain follows the editorial prerequisite order", (t) => {
   const outDir = path.join(portalRoot, "out");
   if (!fs.existsSync(outDir)) return t.diagnostic("apps/portal/out not built; chain check skipped.");
   const BASE = "/computer-science-interview-prep";
@@ -240,7 +245,7 @@ test("exported HLD concept chain is level first, then the editorial order", (t) 
     const href = m && (m[0].match(/href="([^"]+)"/) || [])[1];
     return href ? href.slice(BASE.length) : null;
   };
-  const expected = [...ORDER].sort((a, b) => RANK[LEVELS[a]] - RANK[LEVELS[b]] || at(a) - at(b));
+  const expected = [...ORDER].sort((a, b) => at(a) - at(b));
   for (let i = 0; i < expected.length - 1; i += 1) {
     assert.equal(
       nextOf(`/hld-concepts/${expected[i]}/`),

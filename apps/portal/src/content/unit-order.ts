@@ -18,7 +18,9 @@ export function orderByLevel<T extends { difficulty: Difficulty }>(
   items: readonly T[],
   groupOf: (item: T) => string = () => "",
   /** Optional editorial rank: breaks ties between pages of the same level, before the incoming order. */
-  rankOf: (item: T) => number = () => 0
+  rankOf: (item: T) => number = () => 0,
+  /** When true the curated rank comes before level, so a prerequisite may sit before an easier page. */
+  rankFirst = false
 ): T[] {
   const groups: string[] = [];
   const byGroup = new Map<string, T[]>();
@@ -36,10 +38,11 @@ export function orderByLevel<T extends { difficulty: Difficulty }>(
   for (const group of groups) {
     const bucket = (byGroup.get(group) ?? []).map((item, index) => ({ item, index }));
     bucket.sort(
-      (a, b) =>
-        LEVEL_RANK[a.item.difficulty] - LEVEL_RANK[b.item.difficulty] ||
-        rankOf(a.item) - rankOf(b.item) ||
-        a.index - b.index
+      (a, b) => {
+        const byLevel = LEVEL_RANK[a.item.difficulty] - LEVEL_RANK[b.item.difficulty];
+        const byRank = rankOf(a.item) - rankOf(b.item);
+        return (rankFirst ? byRank || byLevel : byLevel || byRank) || a.index - b.index;
+      }
     );
     for (const entry of bucket) ordered.push(entry.item);
   }

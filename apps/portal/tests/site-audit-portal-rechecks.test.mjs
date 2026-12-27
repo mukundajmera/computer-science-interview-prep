@@ -36,7 +36,7 @@ test("GenAI HLD navigation uses the prerequisite order for serving and evaluatio
   const positions = sequence.map((id) => order.indexOf(`"${id}"`));
   assert.ok(positions.every((position) => position >= 0));
   assert.deepEqual([...positions].sort((a, b) => a - b), positions);
-  assert.match(registry, /genaiHLD: orderByLevel\(genaiHLD, \(\) => "", \(item\) => genaiHldRank\(folderOf\(item\)\)\)/);
+  assert.match(registry, /genaiHLD: orderByLevel\(genaiHLD, \(\) => "", \(item\) => genaiHldRank\(folderOf\(item\)\), true\)/);
 });
 
 test("RoPE uses the established technical casing in generated titles", () => {
