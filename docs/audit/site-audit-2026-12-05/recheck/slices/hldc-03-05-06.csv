@@ -20,6 +20,6 @@ P1-HLDCONCEPTS-05-F05,closed,"All five MySQL documentation URLs were removed fro
 P1-HLDCONCEPTS-03-F03,open,03-hld-concepts/distributed-coordination/THEORY.md:431 begins the repeated ZooKeeper Overview; P2-HLDCONCEPTS-03 Finding check documents overlapping duplicated headings/content through line 528.,content
 P1-HLDCONCEPTS-05-F04,closed,Measured 2026-12-26: Chromium at 390x844 loaded all 1193 routes of the current build and none has horizontal overflow.,
 P1-HLDCONCEPTS-06-F04,closed,Measured 2026-12-26: Chromium at 390x844 loaded all 1193 routes of the current build and none has horizontal overflow.,
-P1-HLDCONCEPTS-03-F05,open,"apps/portal/src/content/registry.ts:199 calls slugToTitle(concept), which yields the title from the lowercase slug; P2-HLDCONCEPTS-03 confirms live DNS title is “Dns” and slug title helper has no acronym exception.",portal
-P1-HLDCONCEPTS-03-F06,open,"apps/portal/src/content/registry.ts:199 calls slugToTitle(concept), which yields “Dynamodb” from the lowercase slug; P2-HLDCONCEPTS-03 Finding check confirms the mechanism at registry.ts:248 and utils.ts:2-7.",portal
+P1-HLDCONCEPTS-03-F05,closed,Built title now reads DNS (HLD Concept); casing table in apps/portal/src/lib/slug-title.ts (checked 2026-12-27).,
+P1-HLDCONCEPTS-03-F06,closed,Built title now reads DynamoDB (HLD Concept); casing table in apps/portal/src/lib/slug-title.ts (checked 2026-12-27).,
 P2-HLDCONCEPTS-06-N01,closed,apps/portal/src/content/registry.ts:87-96; apps/portal/src/app/hld-concepts/[concept]/page.tsx:69-84; apps/portal/tests/site-audit-portal-rechecks.test.mjs:10-23,

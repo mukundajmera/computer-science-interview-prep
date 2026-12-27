@@ -89,6 +89,7 @@ export function LevelAssessment() {
             { label: "View Junior Learning Path", href: "/learning-paths/#junior" },
             { label: "00 Theory", href: "/theory" },
             { label: "01 Patterns", href: "/patterns" },
+            { label: "Coding Patterns", href: "/coding" },
           ],
         };
       case "Mid":
