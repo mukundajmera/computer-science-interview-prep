@@ -12,7 +12,7 @@ Difficulty: Medium-Hard
 ### Question 1
 Best first step before choosing DynamoDB keys is:
 
-A) Assuming that listing top access patterns is the only solution
+A) Estimating peak request volume before choosing keys
 B) Choosing WCU/RCU defaults
 C) Creating all possible GSIs
 D) Listing top access patterns
@@ -21,7 +21,7 @@ D) Listing top access patterns
 A good partition key should primarily:
 
 A) Minimize storage cost only
-B) Assuming that distribute traffic evenly and match key lookups is the only solution
+B) Minimize write amplification across all indexes
 C) Be low-cardinality
 D) Distribute traffic evenly and match key lookups
 
@@ -37,7 +37,7 @@ D) PartiQL full-table scan
 LSI differs from GSI mainly because LSI:
 
 A) Costs zero extra writes
-B) Assuming that must share base partition key and be defined at table creation is the only solution
+B) Can be added after table creation without rebuilding the table
 C) Must share base partition key and be defined at table creation
 D) Uses a different partition key
 
@@ -47,7 +47,7 @@ Hot partition mitigation usually starts with:
 A) Full migration to SQL
 B) Better key design and traffic spreading
 C) Disabling cache
-D) Assuming that better key design and traffic spreading is the only solution
+D) Relying on adaptive capacity to resolve sustained skew
 
 ---
 
@@ -73,7 +73,7 @@ D) Index creation syntax
 B-tree indexes are typically best for:
 
 A) Equality/range/order predicates on sortable columns
-B) Assuming that equality/range/order predicates on sortable columns is the only solution
+B) Prefix matching and full-text search on large text fields
 C) Every JSONB containment query
 D) Distributed locking
 
@@ -103,7 +103,7 @@ Watermarks in Flink are mainly for:
 A) Event-time progress tracking
 B) Authentication
 C) Storage compression
-D) Assuming that event-time progress tracking is the only solution
+D) Processing-time progress tracking
 
 ### Question 12
 Exactly-once end-to-end requires:
@@ -135,7 +135,7 @@ Backpressure typically indicates:
 A) Every component is healthy
 B) Downstream or operator bottlenecks
 C) Better recall
-D) Assuming that downstream or operator bottlenecks is the only solution
+D) Increased parallelism always fixes the issue
 
 ---
 
@@ -155,7 +155,7 @@ Ephemeral znode behavior is useful because it:
 A) Encodes client/session liveness
 B) Persists forever
 C) Replaces Kafka offsets
-D) Assuming that encodes client/session liveness is the only solution
+D) Coordinates writes across replicated clusters
 
 ### Question 18
 TSDB partitioning by time mainly helps:
@@ -163,12 +163,12 @@ TSDB partitioning by time mainly helps:
 A) Random cross-series joins
 B) SQL normalization
 C) Range pruning and retention
-D) Assuming that range pruning and retention is the only solution
+D) Balancing writes evenly across time partitions
 
 ### Question 19
 Cardinality in TSDB context refers to:
 
-A) Assuming that unique series combinations is the only solution
+A) Number of measurements stored per host
 B) Unique series combinations
 C) Number of dashboards
 D) Number of CPUs
@@ -179,7 +179,7 @@ Bloom filters are valuable because they can:
 A) Say “definitely not present” cheaply
 B) Replace all indexes
 C) Store original records
-D) Assuming that say “definitely not present” cheaply is the only solution
+D) Report that a value is definitely present
 
 ---
 
@@ -198,14 +198,14 @@ IVF primarily trades:
 
 A) Build simplicity for tuneable recall/latency behavior
 B) SQL joins for vectors
-C) Assuming that build simplicity for tuneable recall/latency behavior is the only solution
+C) Exact recall without query-time tuning
 D) Replication for consistency
 
 ### Question 23
 A retrieval stack should enforce ACL filters:
 
 A) Never for performance
-B) Assuming that in retrieval service/server path is the only solution
+B) In client-side UI before search begins
 C) Only after generation
 D) In retrieval service/server path
 
@@ -223,7 +223,7 @@ HyperLogLog is used for:
 A) sorting large arrays
 B) distinct count estimation
 C) exact frequency counting
-D) Assuming that distinct count estimation is the only solution
+D) Exact distinct count tracking
 
 ### Question 26
 Count-Min Sketch is best at:
@@ -231,12 +231,12 @@ Count-Min Sketch is best at:
 A) SQL joins
 B) exact topological sorting
 C) approximate frequency tracking
-D) Assuming that approximate frequency tracking is the only solution
+D) Exact frequency tracking with no overcount
 
 ### Question 27
 A strong staff-level statement about TSDB is:
 
-A) Assuming that “Use TSDB when ingest/query economics justify specialization.” is the only solution
+A) “Use TSDB as the default store for all time-stamped data.”
 B) “Use TSDB when ingest/query economics justify specialization.”
 C) “TSDB replaces all data stores.”
 D) “Ignore retention plans.”
@@ -247,12 +247,12 @@ A safe index migration for retrieval systems is usually:
 A) skip quality checks
 B) dual index + shadow validation + staged cutover
 C) immediate hard switch
-D) Assuming that dual index + shadow validation + staged cutover is the only solution
+D) Single index + staged validation + immediate cutover
 
 ### Question 29
 Most dangerous vector DB pitfall is:
 
-A) Assuming that no reindex/versioning strategy is the only solution
+A) “Using the same embedding model for every query type.”
 B) measuring latency
 C) using top-k
 D) no reindex/versioning strategy
@@ -261,6 +261,6 @@ D) no reindex/versioning strategy
 Best final wrap-up pattern in these designs is:
 
 A) vendor pricing table only
-B) Assuming that architecture + key trade-off + evolution trigger is the only solution
+B) component diagram without operational trade-offs
 C) tool list only
 D) architecture + key trade-off + evolution trigger
