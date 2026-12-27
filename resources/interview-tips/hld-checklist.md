@@ -20,6 +20,8 @@ A step-by-step framework for acing System Design interviews.
 
 ## 1️⃣ Requirements Clarification (5-10 min)
 
+This section covers What to Do, Questions to Ask, Example Dialogue, Document Your Requirements, Checklist, and Red Flags to Avoid.
+
 ### What to Do
 - **Understand the system's purpose**
 - **Identify core features** (must-have vs nice-to-have)
@@ -27,6 +29,8 @@ A step-by-step framework for acing System Design interviews.
 - **Define non-functional requirements**
 
 ### Questions to Ask
+
+This section covers Functional Requirements, Scale & Traffic, and Non-Functional Requirements.
 
 #### Functional Requirements
 - "What are the core features we need to support?"
@@ -92,6 +96,8 @@ A step-by-step framework for acing System Design interviews.
 
 ## 2️⃣ Back-of-Envelope Estimation (5 min)
 
+This section covers What to Do, Key Formulas, Example: Twitter Estimation, Quick Reference Numbers, What to Say, and Checklist.
+
 ### What to Do
 - Calculate QPS (queries per second)
 - Estimate storage needs
@@ -155,6 +161,8 @@ Bandwidth = QPS × Average request/response size
 ---
 
 ## 3️⃣ API Design (5-10 min)
+
+This section covers What to Do, API Template, Example: Twitter APIs, API Design Tips, What to Say, and Checklist.
 
 ### What to Do
 - Define core endpoints
@@ -255,6 +263,8 @@ Response: 200 OK
 
 ## 4️⃣ Data Model (5-10 min)
 
+This section covers What to Do, Database Selection, Example: Twitter Schema, What to Say, and Checklist.
+
 ### What to Do
 - Choose database type (SQL vs NoSQL)
 - Design schema
@@ -328,6 +338,8 @@ TTL: 24 hours
 ---
 
 ## 5️⃣ High-Level Architecture (10-15 min)
+
+This section covers What to Do, Core Components to Consider, Example: Twitter Architecture, Component Descriptions, Data Flow, and and more.
 
 ### What to Do
 - Draw the architecture diagram
@@ -435,6 +447,8 @@ TTL: 24 hours
 
 ## 6️⃣ Deep Dives (10-15 min)
 
+This section covers What to Do, Common Deep Dive Topics, Example Deep Dives, What to Say, and Checklist.
+
 ### What to Do
 - Pick 2-3 important components
 - Explain in detail
@@ -452,6 +466,8 @@ TTL: 24 hours
 | **Reliability** | Failures, retries, monitoring |
 
 ### Example Deep Dives
+
+This section covers Fan-out Strategy (Twitter Timeline) and Caching Strategy.
 
 #### Fan-out Strategy (Twitter Timeline)
 
@@ -517,6 +533,8 @@ Eviction: LRU with TTL
 ---
 
 ## 7️⃣ Bottlenecks & Trade-offs (5 min)
+
+This section covers What to Do, Common Bottlenecks, Trade-offs to Discuss, Example Discussion, Follow-up Questions to Prepare, and Checklist.
 
 ### What to Do
 - Identify potential bottlenecks

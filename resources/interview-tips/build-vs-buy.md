@@ -19,6 +19,8 @@ Pair this guide with [Capacity Planning & Cost](capacity-planning-and-cost.md) f
 
 ## 💰 Total Cost of Ownership (TCO) & Exit Cost
 
+This section covers What Teams Miss in TCO and Managing Lock-In & Exit Cost.
+
 ### What Teams Miss in TCO
 - **Hidden Build costs:** Initial build is only the down payment. Include ongoing upgrades, security patching, on-call pager load, hiring/onboarding ramp, and the opportunity cost of features your team did not ship.
 - **Hidden Buy costs:** Seat or usage-tier cliffs at scale, data egress into/out of the vendor, custom glue code, and procurement/security review lead time.
@@ -32,6 +34,8 @@ Lock-in is manageable when you design the exit path before signing:
 ---
 
 ## 🧮 Worked Example: Managed vs. Self-Hosted Event Streaming
+
+This section covers Stated Assumptions, 3-Year TCO Comparison, and Weighted Scorecard (`1` = weak, `5` = strong).
 
 ### Stated Assumptions
 - **Context:** A `10`-engineer backend team needs a durable event bus for `2,000` avg events/sec (`6,000` peak), `1 KB` payload, `7`-day retention, targeting launch in `6` weeks.

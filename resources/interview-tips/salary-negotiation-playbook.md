@@ -43,6 +43,8 @@ The strongest outcomes usually come from:
 
 ## Stakeholder map
 
+This section covers Hiring manager, Recruiter, and Finance / compensation committee.
+
 ### Hiring manager
 
 **Motivation:** close headcount with high-confidence fit.  
@@ -97,6 +99,8 @@ The strongest outcomes usually come from:
 
 ## Global track
 
+This section covers Baseline guidance and Risk controls.
+
 ### Baseline guidance
 
 - Use location-adjusted market benchmarking for role/level.
@@ -114,6 +118,8 @@ The strongest outcomes usually come from:
 ---
 
 ## India track
+
+This section covers India-specific calibration points and India-specific risk controls.
 
 ### India-specific calibration points
 

@@ -20,12 +20,16 @@ A step-by-step framework for acing Low-Level Design interviews.
 
 ## 1️⃣ Clarify Requirements (5 min)
 
+This section covers What to Do, Questions to Ask, Example Dialogue, Checklist, and Red Flags to Avoid.
+
 ### What to Do
 - **Listen carefully** to the problem statement
 - **Take notes** on key requirements
 - **Ask clarifying questions** before designing
 
 ### Questions to Ask
+
+This section covers Functional Requirements, Non-Functional Requirements, and Scope Boundaries.
 
 #### Functional Requirements
 - "What are the core features we need to support?"
@@ -75,6 +79,8 @@ A step-by-step framework for acing Low-Level Design interviews.
 
 ## 2️⃣ Identify Core Entities (5 min)
 
+This section covers What to Do, Technique: Noun Extraction, For Each Entity, Note, What to Say, and Checklist.
+
 ### What to Do
 - **Find the nouns** in the problem statement
 - **List candidate entities** (classes/objects)
@@ -117,6 +123,8 @@ Read the problem statement and underline nouns:
 ---
 
 ## 3️⃣ Define Relationships (5 min)
+
+This section covers What to Do, Relationship Types, Draw the Hierarchy, Relationship Questions, What to Say, and Checklist.
 
 ### What to Do
 - Map how entities connect
@@ -165,6 +173,8 @@ ParkingLot (Singleton)
 ---
 
 ## 4️⃣ Choose Design Patterns (5 min)
+
+This section covers What to Do, Pattern Quick Reference, Common LLD Pattern Combinations, What to Say, When NOT to Use Patterns, and Checklist.
 
 ### What to Do
 - Match problems to patterns
@@ -215,6 +225,8 @@ ParkingLot (Singleton)
 ---
 
 ## 5️⃣ Design Classes (15-20 min)
+
+This section covers What to Do, Class Design Template, SOLID Checklist, Key Classes to Cover, What to Say, and Checklist.
 
 ### What to Do
 - Define class structure
@@ -295,6 +307,8 @@ public class ParkingSpot {
 ---
 
 ## 6️⃣ Handle Edge Cases (5-10 min)
+
+This section covers What to Do, Common Edge Cases, and Validation Example.
 
 ### What to Do
 - Identify potential edge cases
@@ -431,6 +445,8 @@ public void parkVehicle(Vehicle vehicle) {
 
 ## 7️⃣ Discuss Complexity (5 min)
 
+This section covers What to Do, Analysis Example, Optimization Example, What to Say, and Checklist.
+
 ### What to Do
 - Analyze time complexity of key operations
 - Analyze space complexity
@@ -492,6 +508,8 @@ Before wrapping up, verify:
 ---
 
 ## 🗣️ Closing the Interview
+
+This section covers What to Say and Questions to Ask.
 
 ### What to Say
 

@@ -55,6 +55,8 @@ Handling pushback well requires proving you understand the reviewer's strongest 
 
 ## 🧮 Worked Example: Defending a Billing Service Extraction
 
+This section covers Stated Assumptions, Handling Two Tough Objections, and Resulting Mini Decision Record.
+
 ### Stated Assumptions
 - **Proposal:** Extract invoice generation and payment capture out of a shared e-commerce monolith into an isolated Billing Service to enforce strict ledger auditing and independent deploys.
 - **Scale & Constraints:** `500` peak checkout TPS, zero double-charge tolerance, `99.95%` availability target, 1-quarter migration window with `6` engineers.

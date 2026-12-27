@@ -23,6 +23,8 @@ For foundational unit shortcuts and QPS conversions, review [Back-of-Envelope Es
 
 ## 🧮 Worked Example: Event Ingestion & Query Service
 
+This section covers Stated Assumptions and Step-by-Step Math.
+
 ### Stated Assumptions
 - **Scale:** `10M` DAU; `10` write events/user/day (`100M` writes/day) and `20` reads/user/day (`200M` reads/day).
 - **Peak & Payloads:** `3x` peak factor; `1 KB` (`1,000 B`) write payload; `2 KB` (`2,000 B`) read response; decimal units (`1 GB = 10^9 B`, `1 TB = 1,000 GB`, `30` days/month).

@@ -17,6 +17,8 @@ Mistakes to avoid in system design interviews and how to prevent them.
 
 ## 🏗️ LLD Interview Pitfalls
 
+This section covers Pitfall 1: Jumping to Code Without Design, Pitfall 2: Ignoring SOLID Principles, Pitfall 3: Over-Engineering Simple Problems, Pitfall 4: Not Discussing Trade-offs, Pitfall 5: Forgetting Edge Cases, and and more.
+
 ### Pitfall 1: Jumping to Code Without Design
 
 **What It Looks Like:**
@@ -198,6 +200,8 @@ class NotificationService { void notify() { } }
 
 ## ☁️ HLD Interview Pitfalls
 
+This section covers Pitfall 1: Not Asking Clarifying Questions, Pitfall 2: Skipping Estimations, Pitfall 3: Single Points of Failure, Pitfall 4: Not Discussing Trade-offs, Pitfall 5: Ignoring CAP Theorem, and and more.
+
 ### Pitfall 1: Not Asking Clarifying Questions
 
 **What It Looks Like:**
@@ -349,6 +353,8 @@ Always calculate:
 
 ## 🗣️ Communication Pitfalls
 
+This section covers Pitfall 1: Not Thinking Out Loud, Pitfall 2: Ignoring Interviewer Feedback, and Pitfall 3: Giving Up Too Easily.
+
 ### Pitfall 1: Not Thinking Out Loud
 
 **What It Looks Like:**
@@ -404,6 +410,8 @@ Always calculate:
 
 ## ⏱️ General Pitfalls
 
+This section covers Pitfall 1: Poor Time Management, Pitfall 2: Not Drawing Diagrams, and Pitfall 3: Using Buzzwords Without Understanding.
+
 ### Pitfall 1: Poor Time Management
 
 **What It Looks Like:**
@@ -443,6 +451,8 @@ Always calculate:
 ---
 
 ## 🧠 Behavioral Interview Pitfalls
+
+This section covers Pitfall 1: Missing the Underlying Signal, Pitfall 2: Context Overload, Action Deficit, Pitfall 3: The \"We\" Disease, Pitfall 4: Story-Scale Mismatch, Pitfall 5: Fairy-Tale Endings, and and more.
 
 ### Pitfall 1: Missing the Underlying Signal
 
@@ -549,6 +559,8 @@ Behavioral deep dive:
 
 ## 🤖 AI-Enabled Coding Interview Pitfalls
 
+This section covers Pitfall 1: Planless Prompting, Pitfall 2: Passive AI Acceptance, Pitfall 3: Unverified Edits, and Pitfall 4: Silent Execution.
+
 ### Pitfall 1: Planless Prompting
 
 **What It Looks Like:**
@@ -611,6 +623,8 @@ Behavioral deep dive:
 ---
 
 ## ✅ Pre-Interview Checklist
+
+This section covers Avoid These By Preparation and During the Interview.
 
 ### Avoid These By Preparation:
 
